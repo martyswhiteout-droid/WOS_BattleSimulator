@@ -106,6 +106,10 @@ TURN_PARAMS = {
     # suite green, 22-battle Brier 0.1817 (vs 0.2011 legacy). The legacy hazard this retires:
     # an additive DD/DT sum reaching exactly -100% floors at -1.0 and zeroes damage
     # (Gen15_Rally_WM: Estrella S3 + 3x Wu Ming = -100% DT -> Infantry immune -> 99/100 "hold").
+    # 2026-09-28 refresh-window fix (PATCH_NOTES.md): sim-level winners 9/13; the displayed-win%
+    # Brier is 0.2179 under legacy AND multiplicative (the 0.1817 gap closed) because winprob's
+    # decisive_disagree override now contradicts a correct sim on RAW_04/RAW_05 (RAW_05 recorded
+    # in golden_baseline.json; display rework pending).
     "modifier_stacking": "multiplicative",
     # Skill packets scaled to the A4 report's per-skill kill columns: real
     # skill-attributed kills are ~7% of casualties; K_skill=1.0 produced 38-50%
@@ -621,9 +625,24 @@ def _add_active_effect(active_effects: list[_ActiveEffect], effect: _ActiveEffec
             continue
         if existing.expires_after < effect.starts_at - 1:
             continue
+        # A re-fire that overlaps or abuts the live window REFRESHES it: the
+        # window is re-anchored on the newest firing so every row's own
+        # duration (_row_active_for_effect: starts_at + duration - 1) restarts
+        # and the pattern repeats for the whole battle. Keeping the ORIGINAL
+        # start (pre-2026-09-28) left every cadence == duration skill dark after
+        # its first window while its triggers kept counting (Ursar S2, Vulcanus
+        # S3, Rufus S2, Dominic S2, Elif S3, Ahmose S3, Logan S1; 70 timed rows /
+        # 26 skills, 73 / 29 with T10+ troops) - found by the Gen-16 QA gate (docs/GEN16_QA_GATE.md
+        # MAJOR-1), fixed on Martin's decision 2026-09-28 (PATCH_NOTES.md,
+        # ENGINE_HANDOFF_refresh_window.md). Probe: scripts/refresh_window_sweep.py.
+        # ASSUMPTION (QA Round 4, N1): a re-fire's window never starts before the
+        # live window's start, so max() == the newest window. True for every
+        # catalog skill today (the only delayed-start skill, Ahmose S1, fires
+        # every 4 turns for 2, so it never re-fires into a live window); a
+        # delayed-start skill with cadence <= duration would need effect.starts_at.
         active_effects[idx] = _ActiveEffect(
             effect.skill,
-            min(existing.starts_at, effect.starts_at),
+            max(existing.starts_at, effect.starts_at),
             max(existing.expires_after, effect.expires_after),
         )
         return

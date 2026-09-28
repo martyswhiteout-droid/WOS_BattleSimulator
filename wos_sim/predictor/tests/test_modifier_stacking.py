@@ -36,6 +36,29 @@ def _own_enemy(path):
     return profile_from_dict(d["own"]), profile_from_dict(d["enemy"])
 
 
+def _cliff_scenario():
+    """Gen15_Rally_WM with own joiners 3x Wu Ming + Gatot: the garrison
+    Infantry carry Estrella S3 + 3x Wu Ming S1 = EXACTLY -100% additive
+    Normal DT (the legacy immunity-cliff artefact these tests exhibit).
+
+    2026-09-28: the refresh-window engine fix (pvp_turn_engine._add_active_effect
+    re-anchors a refreshed window on its newest firing) made the rally's Dominic
+    S2 "+25% target damage taken for 1 turn, every strike" live on EVERY turn --
+    it was dark after turn 1 before -- which lifts the sum to -75% and removes
+    the floor artefact from the fixture as saved. The rally's Lancer lead is
+    therefore swapped to Estrella (Gen-15 Lancer, no target-DT effect anywhere
+    in her kit; Karol would NOT work, his S2 +25% Infantry DT lifts the sum), so
+    the exact four-quarter stack is preserved. Re-measured (n=100, seed=4471):
+    legacy hold 0.97 (identical on the pre-fix engine), dt_multiplicative 0.00,
+    multiplicative 0.00."""
+    d = _load(_GEN15_RALLY_WM)
+    own = profile_from_dict(d["own"])
+    own.joiners = ["Wu Ming"] * 3 + ["Gatot"]
+    enemy = profile_from_dict(d["enemy"])
+    enemy.lead_heroes = dict(enemy.lead_heroes, Lancer="Estrella")
+    return own, enemy
+
+
 def _stack():
     astat = {A: 100.0, D: 100.0, L: 100.0, H: 100.0}
     return TypeStack(TroopType.INFANTRY, 12, 100_000, 100_000, dict(astat), 100.0)
@@ -64,15 +87,15 @@ def test_legacy_is_byte_identical(monkeypatch):
     # Frozen pre-change signature: under the additive rule, Gen15_Rally_WM's garrison
     # Infantry carry Estrella S3 + 3x Wu Ming S1 = exactly -100% Normal DT, the sum
     # floors at -1.0 and incoming damage is multiplied by 0 -- an immunity cliff that
-    # held 99/100 runs (n=100, seed=4471, measured 2026-09-11). Legacy must still do it.
-    wm = os.path.join(os.path.dirname(__file__), "..", "..", "..", "Scenarios", "Gend15", "Gen15_Rally_WM.json")
-    if os.path.exists(wm):
-        import json
-        d = json.load(open(wm, encoding="utf-8"))
-        o = profile_from_dict(d["own"]); o.joiners = ["Wu Ming"] * 3 + ["Gatot"]
-        fc = api.predict(o, profile_from_dict(d["enemy"]), n=100, seed=4471,
+    # held 99/100 runs (n=100, seed=4471, measured 2026-09-11) on the pre-2026-09-28 engine;
+    # 0.97 on the _cliff_scenario fixture since the refresh-window fix. Legacy must still do it.
+    # 2026-09-28: scenario via _cliff_scenario() (rally Lancer lead -> Estrella,
+    # see its docstring); the frozen legacy signature re-measured at 0.97.
+    if os.path.exists(_GEN15_RALLY_WM):
+        o, e = _cliff_scenario()
+        fc = api.predict(o, e, n=100, seed=4471,
                          params={"engine": "turn", "modifier_stacking": "legacy"})
-        assert fc.sim_hold_rate.p == pytest.approx(0.99, abs=1e-12), fc.sim_hold_rate.p
+        assert fc.sim_hold_rate.p == pytest.approx(0.97, abs=1e-12), fc.sim_hold_rate.p
 
 
 def test_dt_composes_multiplicatively():
@@ -151,6 +174,7 @@ def test_mode_reaches_engine_through_api():
     """
     own, enemy = _own_enemy(_GEN15_RALLY_WM)
     assert own.joiners == ["Wu Ming", "Wu Ming", "Wu Ming", "Gatot"]
+    own, enemy = _cliff_scenario()   # 2026-09-28: see _cliff_scenario's docstring
 
     results = {}
     for mode in ("legacy", "dt_multiplicative", "multiplicative"):
@@ -190,7 +214,8 @@ def test_default_does_not_reproduce_the_immunity_cliff():
     Under "legacy", the garrison Infantry carry Estrella S3 + 3x Wu Ming S1 =
     exactly -100% additive Normal DT; the sum floors at -1.0 and
     base_strike_damage's max(0.0, 1.0 + tgt.dt) zeroes ALL incoming Normal
-    damage -- literal immunity, which held 99/100 runs (n=100, seed=4471,
+    damage -- literal immunity, which held 99/100 runs (0.97 on the _cliff_scenario
+    fixture since 2026-09-28; n=100, seed=4471,
     measured 2026-09-11; see test_legacy_is_byte_identical's frozen
     signature). prod(1+x_i) of four 0.75 factors (0.3164) gets very tough but
     can never land on exactly -1.0 for any finite stack, so the shipped
@@ -198,15 +223,12 @@ def test_default_does_not_reproduce_the_immunity_cliff():
     through every turn and NOT reproduce the ~99% hold."""
     if not os.path.exists(_GEN15_RALLY_WM):
         pytest.skip(f"fixture not found: {_GEN15_RALLY_WM}")
-    d = _load(_GEN15_RALLY_WM)
-    own = profile_from_dict(d["own"])
-    own.joiners = ["Wu Ming"] * 3 + ["Gatot"]
-    enemy = profile_from_dict(d["enemy"])
+    own, enemy = _cliff_scenario()   # 2026-09-28: see _cliff_scenario's docstring
     fc = api.predict(own, enemy, n=100, seed=4471,
                      params={"engine": "turn"})  # NO mode key: exercise the shipped default
     assert fc.sim_hold_rate.p < 0.5, (
         "the shipped default modifier_stacking must not reproduce legacy's "
-        "additive -100% DT floor (measured 0.99 hold, an immunity-cliff "
+        "additive -100% DT floor (measured 0.99 hold, 0.97 since 2026-09-28, an immunity-cliff "
         f"artifact); got sim_hold_rate.p={fc.sim_hold_rate.p}"
     )
 
