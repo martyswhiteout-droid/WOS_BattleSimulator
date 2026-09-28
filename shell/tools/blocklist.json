@@ -2,13 +2,13 @@
  "version": 1,
  "algorithm": "phash",
  "hash_bits": 64,
- "built": "2026-08-04",
+ "built": "2026-09-28",
  "roots": [
   "prototype/avatars",
   "prototype/assets",
   "wos_sim/data/avatars"
  ],
- "image_count": 355,
+ "image_count": 367,
  "unreadable": [],
  "entries": [
   {
@@ -18,6 +18,10 @@
   {
    "hash": "e9a123fd82daa24e",
    "source": "avatars/Ahmose.png"
+  },
+  {
+   "hash": "8ac8707b852ceea7",
+   "source": "avatars/Aisling.png"
   },
   {
    "hash": "adea4e24bcdd2232",
@@ -252,6 +256,10 @@
    "source": "avatars/Rufus.jpg"
   },
   {
+   "hash": "feb13181993ac879",
+   "source": "avatars/Seigel.png"
+  },
+  {
    "hash": "cc69b1c6bcc73819",
    "source": "avatars/Seo-yoon.jpg"
   },
@@ -262,6 +270,10 @@
   {
    "hash": "e994c29e8587f2ca",
    "source": "avatars/Sonya.jpg"
+  },
+  {
+   "hash": "839a74e8c30fee85",
+   "source": "avatars/Ursar.png"
   },
   {
    "hash": "d6ec4184fc17cb25",
@@ -316,26 +328,6 @@
    "source": "assets/Backdrop/Backdrop6.png"
   },
   {
-   "hash": "c4e41b936ddb644c",
-   "source": "assets/Icons/Infantry.png"
-  },
-  {
-   "hash": "c3c37538193c568f",
-   "source": "assets/Icons/Lancer.png"
-  },
-  {
-   "hash": "c5aaf817459ba2e8",
-   "source": "assets/Icons/download.png"
-  },
-  {
-   "hash": "c4c83e3b69a72395",
-   "source": "assets/Icons/marksman.png"
-  },
-  {
-   "hash": "981b736c63a69e92",
-   "source": "assets/Icons/upload.png"
-  },
-  {
    "hash": "959e4a610fc23f96",
    "source": "assets/hero_skills/ahmose/skill_1.png"
   },
@@ -346,6 +338,18 @@
   {
    "hash": "9d3f68e0c6851e96",
    "source": "assets/hero_skills/ahmose/skill_3.png"
+  },
+  {
+   "hash": "9569469643847fd3",
+   "source": "assets/hero_skills/aisling/skill_1.png"
+  },
+  {
+   "hash": "c59911671eb447cd",
+   "source": "assets/hero_skills/aisling/skill_2.png"
+  },
+  {
+   "hash": "c53e13e117c14fc6",
+   "source": "assets/hero_skills/aisling/skill_3.png"
   },
   {
    "hash": "909dd36661d84fc3",
@@ -872,6 +876,18 @@
    "source": "assets/hero_skills/rufus/skill_3.png"
   },
   {
+   "hash": "c0991567c7991fc5",
+   "source": "assets/hero_skills/seigel-6/skill_1.png"
+  },
+  {
+   "hash": "95c8619d07e71ed2",
+   "source": "assets/hero_skills/seigel-6/skill_2.png"
+  },
+  {
+   "hash": "c93034cfc39d0fb2",
+   "source": "assets/hero_skills/seigel-6/skill_3.png"
+  },
+  {
    "hash": "949f41f052e79693",
    "source": "assets/hero_skills/seo-yoon/skill_1.png"
   },
@@ -898,6 +914,18 @@
   {
    "hash": "9569419616937bd6",
    "source": "assets/hero_skills/sonya/skill_3.png"
+  },
+  {
+   "hash": "9d9e147143c507db",
+   "source": "assets/hero_skills/ursar/skill_1.png"
+  },
+  {
+   "hash": "959d5264464b4f73",
+   "source": "assets/hero_skills/ursar/skill_2.png"
+  },
+  {
+   "hash": "9497316b466c4fc9",
+   "source": "assets/hero_skills/ursar/skill_3.png"
   },
   {
    "hash": "c4c8313796c16fda",
@@ -972,16 +1000,32 @@
    "source": "assets/hero_skills/zinman/skill_3.png"
   },
   {
+   "hash": "c5aaf817459ba2e8",
+   "source": "assets/Icons/download.png"
+  },
+  {
+   "hash": "c4e41b936ddb644c",
+   "source": "assets/Icons/Infantry.png"
+  },
+  {
+   "hash": "c3c37538193c568f",
+   "source": "assets/Icons/Lancer.png"
+  },
+  {
+   "hash": "c4c83e3b69a72395",
+   "source": "assets/Icons/marksman.png"
+  },
+  {
+   "hash": "981b736c63a69e92",
+   "source": "assets/Icons/upload.png"
+  },
+  {
    "hash": "fd87608742c887f6",
    "source": "assets/troop_skill_crop_contact.png"
   },
   {
    "hash": "f5876087429987fc",
    "source": "assets/troop_skill_crop_contact_right.png"
-  },
-  {
-   "hash": "bf9578c2dac8ca82",
-   "source": "assets/troop_skills/Incandescent Field.png"
   },
   {
    "hash": "f24849f78c38d29d",
@@ -998,6 +1042,10 @@
   {
    "hash": "8885175ede7aba28",
    "source": "assets/troop_skills/crystal_shield.png"
+  },
+  {
+   "hash": "bf9578c2dac8ca82",
+   "source": "assets/troop_skills/Incandescent Field.png"
   },
   {
    "hash": "81980fc76f5e5c58",

@@ -8,6 +8,8 @@ from wos_sim.loader import load_hero_profiles, load_hero_roster, load_skill_book
 from wos_sim import pvp_turn_engine
 from wos_sim.models import (
     AffectingSide,
+    CombatContext,
+    DamageCategory,
     EffectReceiver,
     SkillAttribute,
     SkillSource,
@@ -238,6 +240,90 @@ class TestCatalogCoverage(unittest.TestCase):
         self.assertEqual(_skill_trigger_unit(hank_def), TriggerUnit.STRIKES)
         self.assertTrue(all(row.duration is None for row in hank_skill_2))
         self.assertFalse(hank_def.deals_damage)
+
+    def test_gen16_heroes_are_loaded_with_full_catalog_rows(self):
+        profiles = load_hero_profiles()
+        roster = load_hero_roster()
+        book = load_skill_book()
+        expected = {
+            "Seigel": TroopType.INFANTRY,
+            "Ursar": TroopType.LANCER,
+            "Aisling": TroopType.MARKSMAN,
+        }
+        for hero, troop in expected.items():
+            self.assertEqual(profiles[hero].generation, "16")
+            self.assertEqual(profiles[hero].troop_type, troop)
+            self.assertEqual(roster.get(hero).troop_type, troop)
+            self.assertEqual(hero_generation(hero), 16)
+            self.assertAlmostEqual(roster.get(hero).get(StatType.ATTACK), 21.317)
+            self.assertAlmostEqual(roster.get(hero).get(StatType.LETHALITY), 5.325)
+            self.assertAlmostEqual(hero_stat(16, StatType.ATTACK), 21.317)
+            self.assertAlmostEqual(hero_stat(16, StatType.LETHALITY), 5.325)
+            self.assertEqual(
+                {source for source in (SkillSource.SKILL_1, SkillSource.SKILL_2,
+                                       SkillSource.SKILL_3, SkillSource.WIDGET)
+                 if any(row.source == source for row in book.for_hero(hero))},
+                {SkillSource.SKILL_1, SkillSource.SKILL_2,
+                 SkillSource.SKILL_3, SkillSource.WIDGET},
+            )
+
+        ursar_skill_3 = tuple(row for row in book.for_hero("Ursar")
+                              if row.source == SkillSource.SKILL_3)
+        ursar_def = _make_hero_skill("Ursar", SkillSource.SKILL_3, ursar_skill_3,
+                                     "attacker", "captain", TroopType.LANCER, 0)
+        self.assertEqual(_skill_frequency(ursar_def), 2.0)
+        self.assertEqual(_skill_trigger_unit(ursar_def), TriggerUnit.STRIKES)
+        self.assertTrue(ursar_def.deals_damage)
+
+        for source in (SkillSource.SKILL_2, SkillSource.SKILL_3):
+            aisling_rows = tuple(row for row in book.for_hero("Aisling")
+                                 if row.source == source)
+            aisling_def = _make_hero_skill("Aisling", source, aisling_rows,
+                                           "attacker", "captain",
+                                           TroopType.MARKSMAN, 0)
+            self.assertEqual(_skill_frequency(aisling_def), 3.0)
+            self.assertEqual(_skill_trigger_unit(aisling_def), TriggerUnit.TURNS)
+            self.assertTrue(aisling_def.deals_damage)
+
+        aisling_skill_1 = tuple(row for row in book.for_hero("Aisling")
+                                if row.source == SkillSource.SKILL_1)
+        aisling_s1_def = _make_hero_skill("Aisling", SkillSource.SKILL_1,
+                                          aisling_skill_1, "attacker", "captain",
+                                          TroopType.MARKSMAN, 0)
+        self.assertTrue(aisling_s1_def.is_passive)
+
+        seigel_skill_3 = [row for row in book.for_hero("Seigel")
+                          if row.source == SkillSource.SKILL_3]
+        self.assertEqual(
+            {row.damage_category: row.amount for row in seigel_skill_3},
+            {DamageCategory.NORMAL: -0.25, DamageCategory.SKILLS: -0.30},
+        )
+
+        seigel_skill_2_foe = [row for row in book.for_hero("Seigel")
+                              if row.source == SkillSource.SKILL_2
+                              and row.side == AffectingSide.FOE]
+        self.assertEqual({row.receiver for row in seigel_skill_2_foe},
+                         {EffectReceiver.LANCER, EffectReceiver.MARKSMAN})
+        self.assertTrue(all(row.amount == -0.35 for row in seigel_skill_2_foe))
+        seigel_skill_2_friend = [row for row in book.for_hero("Seigel")
+                                 if row.source == SkillSource.SKILL_2
+                                 and row.side == AffectingSide.FRIEND]
+        self.assertEqual(len(seigel_skill_2_friend), 1)
+        self.assertEqual(seigel_skill_2_friend[0].receiver, EffectReceiver.INFANTRY)
+        self.assertEqual(seigel_skill_2_friend[0].amount, -0.20)
+
+        widget_expect = {
+            "Seigel": (CombatContext.GARRISON, SkillAttribute.LETHALITY),
+            "Ursar": (CombatContext.RALLY, SkillAttribute.ATTACK),
+            "Aisling": (CombatContext.GARRISON, SkillAttribute.DEFENSE),
+        }
+        for hero, (context, attribute) in widget_expect.items():
+            widget_rows = [row for row in book.for_hero(hero)
+                          if row.source == SkillSource.WIDGET]
+            self.assertTrue(widget_rows)
+            self.assertTrue(all(row.context == context for row in widget_rows))
+            self.assertTrue(all(row.attribute == attribute for row in widget_rows))
+            self.assertTrue(all(row.amount == 0.15 for row in widget_rows))
 
     def test_source_normalization_fixes_sign_side_and_per_proc(self):
         book = load_skill_book()
@@ -799,6 +885,16 @@ class TestCatalogCoverage(unittest.TestCase):
             mods.normal_dd[("defender", TroopType.INFANTRY)],
             -0.50,
         )
+        # The refreshed window must stay live on the turn AFTER the re-proc
+        # (turn 3 here): a refresh re-anchors the row durations, it does not
+        # keep the first firing's clock (refresh-window fix, 2026-09-28).
+        mods3 = pvp_turn_engine._build_mods(
+            pvp_turn_engine._Mods(), active, 3, stacks, stacks)
+        self.assertAlmostEqual(
+            mods3.normal_dd[("defender", TroopType.INFANTRY)],
+            -0.50,
+        )
+        self.assertEqual(active[0].starts_at, 2)
 
     def test_add_active_effect_dedup_guard_still_holds_under_multiplicative(self):
         """Regression guard for the multiplicative-composition default
@@ -1208,6 +1304,22 @@ class TestTurnEngineIntegration(unittest.TestCase):
                      for skill in row["skills"]]
         self.assertIn("widget", own_slots)
 
+    def test_gen16_trio_captains_emit_named_skill_telemetry(self):
+        gen16_leads = {"Infantry": "Seigel", "Lancer": "Ursar", "Marksman": "Aisling"}
+        fc = api.predict(
+            _side("rally", leads=gen16_leads, widgets_in_panel=False),
+            _side("garrison", leads=gen16_leads, widgets_in_panel=False),
+            n=2, seed=3, params={"engine": "turn", "rate": 50.0},
+        )
+        self.assertEqual(fc.engine_path, "pvp_turn_engine")
+        own_skill_names = {
+            skill["name"]
+            for row in fc.skill_telemetry["own"] if row["kind"] == "hero"
+            for skill in row["skills"]
+        }
+        for expected_name in ("Armor of Night", "Poison Tips", "Forest Fury"):
+            self.assertIn(expected_name, own_skill_names)
+
     def test_t12_anchor_jsons_are_scoreable_from_report_files(self):
         for filename in ("pvp_t12_report_001.json", "pvp_t12_report_002.json"):
             with self.subTest(filename=filename):
@@ -1310,6 +1422,460 @@ class TestSourceAuditHelpers(unittest.TestCase):
         tokens = workbook_tokens([row])
         self.assertIn("20% chance", tokens)
         self.assertIn("50%", tokens)
+
+
+# =============================================================================
+# Gen-16 encoding pin (Seigel / Ursar / Aisling) -- QA gate MAJOR-2, 2026-09-28.
+# The field table below is ported from the independent QA gate's
+# qa/qa_rows_audit.py EXPECTED table (35/35 rows verified against the live
+# wiki text at level 5); the engine-semantics checks are ported from
+# qa/qa_engine_semantics.py B1-B14. Mutation-tested: qa/qa_test_mutation.py's
+# 24 in-memory encoding mutants are all KILLED by this section (see the QA
+# gate's re-verification kit for the harness).
+# =============================================================================
+_G16_I, _G16_L, _G16_M = "Infantry", "Lancer", "Marksman"
+_G16_ALL3 = (_G16_I, _G16_L, _G16_M)
+_G16_CATEGORY = {
+    "Attack": "Offensive", "Lethality": "Offensive", "Defense": "Defensive",
+    "Health": "Defensive", "Damage Dealt": "Damage Dealt",
+    "Damage Taken": "Damage Taken",
+}
+
+
+def _g16_sb(source, side, receiver, attribute, amount, dmg="Both"):
+    return dict(source=source, context="All", side=side, receiver=receiver,
+                attribute=attribute, specific_target=None, amount=amount,
+                mechanic="Stats-based", probability=None, amount_per_proc=None,
+                frequency=None, trigger_unit=None, duration=None,
+                duration_unit=None, damage_category=dmg,
+                category=_G16_CATEGORY[attribute])
+
+
+def _g16_widget(context, side, receiver, attribute, amount):
+    return dict(source="Widget", context=context, side=side, receiver=receiver,
+                attribute=attribute, specific_target=None, amount=amount,
+                mechanic="Stats-based", probability=None, amount_per_proc=None,
+                frequency=None, trigger_unit=None, duration=None,
+                duration_unit=None, damage_category="Both",
+                category=_G16_CATEGORY[attribute])
+
+
+def _g16_tb(source, side, receiver, attribute, per_proc, frequency, trigger_unit,
+           duration, duration_unit, dmg, target=None):
+    ev = per_proc * min(duration / frequency, 1.0)
+    return dict(source=source, context="All", side=side, receiver=receiver,
+                attribute=attribute, specific_target=target, amount=ev,
+                mechanic="Turn-based", probability=1.0, amount_per_proc=per_proc,
+                frequency=frequency, trigger_unit=trigger_unit, duration=duration,
+                duration_unit=duration_unit, damage_category=dmg,
+                category=_G16_CATEGORY[attribute])
+
+
+# hero -> list of expected row-dicts (one per atomic SkillEffect); see the
+# _g16_sb/_g16_widget/_g16_tb builders above for the field meanings.
+_G16_EXPECTED = {
+    "Seigel": [
+        *[_g16_sb("Skill 1", "Friend", c, "Health", 0.25) for c in _G16_ALL3],
+        _g16_sb("Skill 2", "Friend", _G16_I, "Attack", -0.20),
+        _g16_sb("Skill 2", "Foe", _G16_L, "Attack", -0.35),
+        _g16_sb("Skill 2", "Foe", _G16_M, "Attack", -0.35),
+        _g16_sb("Skill 3", "Friend", _G16_I, "Damage Taken", -0.25, dmg="Normal"),
+        _g16_sb("Skill 3", "Friend", _G16_I, "Damage Taken", -0.30, dmg="Skills"),
+        *[_g16_widget("Garrison", "Friend", c, "Lethality", 0.15) for c in _G16_ALL3],
+    ],
+    "Ursar": [
+        *[_g16_sb("Skill 1", "Foe", c, "Attack", -0.25) for c in _G16_ALL3],
+        *[_g16_tb("Skill 2", "Friend", c, "Lethality", 0.30, 2.0, "Turns", 2.0,
+                 "Turns", "Both") for c in (_G16_L, _G16_M)],
+        *[_g16_tb("Skill 2", "Foe", c, "Defense", -0.30, 2.0, "Turns", 1.0,
+                 "Turns", "Both") for c in _G16_ALL3],
+        _g16_tb("Skill 3", "Friend", _G16_L, "Damage Dealt", 1.0, 2.0, "Strikes",
+               1.0, "Turns", "Skills"),
+        _g16_tb("Skill 3", "Foe", "Target", "Damage Taken", 0.25, 2.0, "Strikes",
+               1.0, "Turns", "Both", target="Target"),
+        *[_g16_widget("Rally", "Friend", c, "Attack", 0.15) for c in _G16_ALL3],
+    ],
+    "Aisling": [
+        *[_g16_sb("Skill 1", "Friend", c, "Damage Dealt", 0.20) for c in _G16_ALL3],
+        _g16_tb("Skill 2", "Friend", _G16_M, "Damage Dealt", 1.5, 3.0, "Turns",
+               1.0, "Turns", "Skills"),
+        *[_g16_tb("Skill 2", "Foe", c, "Damage Dealt", -0.30, 3.0, "Turns", 1.0,
+                 "Turns", "Both") for c in _G16_ALL3],
+        _g16_tb("Skill 3", "Friend", _G16_M, "Damage Dealt", 0.40, 3.0, "Turns",
+               1.0, "Turns", "Skills"),
+        *[_g16_widget("Garrison", "Friend", c, "Defense", 0.15) for c in _G16_ALL3],
+    ],
+}
+_G16_ROW_COUNTS = {
+    ("Seigel", "Skill 1"): 3, ("Seigel", "Skill 2"): 3, ("Seigel", "Skill 3"): 2,
+    ("Seigel", "Widget"): 3,
+    ("Ursar", "Skill 1"): 3, ("Ursar", "Skill 2"): 5, ("Ursar", "Skill 3"): 2,
+    ("Ursar", "Widget"): 3,
+    ("Aisling", "Skill 1"): 3, ("Aisling", "Skill 2"): 4, ("Aisling", "Skill 3"): 1,
+    ("Aisling", "Widget"): 3,
+}
+_G16_STATS = {
+    "Seigel": (TroopType.INFANTRY, 21.317, 5.325),
+    "Ursar": (TroopType.LANCER, 21.317, 5.325),
+    "Aisling": (TroopType.MARKSMAN, 21.317, 5.325),
+}
+
+
+def _g16_panel(value=5.0):
+    return {(c, s): value for c in _G16_ALL3
+            for s in ("Attack", "Defense", "Lethality", "Health")}
+
+
+def _g16_side(role, leads=None, joiners=None, *, widgets_in_panel=True,
+             panel_val=5.0, total=300_000, tier=6, fc=1):
+    return SideProfile(
+        role=role, troops_total=total, panel=_g16_panel(panel_val),
+        formation={"Infantry": 0.4, "Lancer": 0.3, "Marksman": 0.3},
+        quality={c: ClassQuality(tier=tier, fc=fc, t12_stack=0) for c in _G16_ALL3},
+        lead_heroes=dict(leads or {}), joiners=list(joiners or []),
+        widgets_in_panel=widgets_in_panel)
+
+
+def _g16_build(own, enemy):
+    return construct.build(Matchup(own, enemy), apply_legacy_skills=False)
+
+
+def _g16_defs(con, params=None):
+    merged = dict(con.engine_params)
+    merged.update(params or {})
+    return skill_defs_from_matchup(con, merged), merged
+
+
+def _g16_passive(con, defs):
+    a = pvp_turn_engine._clone_units(con.attacker_units)
+    d = pvp_turn_engine._clone_units(con.defender_units)
+    return pvp_turn_engine._passive_mods(defs, a, d)
+
+
+def _g16_run_recorded(con, defs, merged, seed, max_turns=4000):
+    """Run the REAL simulate_turns() with _build_mods instrumented to record
+    (turn, mods, front-troop-per-side) every turn -- same technique as the QA
+    gate's qa/qa_engine_semantics.py run_recorded(), so refresh/re-anchor
+    behaviour is exercised through the actual production code path."""
+    rec = []
+    orig = pvp_turn_engine._build_mods
+
+    def wrapper(base, active, turn, a, d, dependents=None):
+        m = orig(base, active, turn, a, d, dependents)
+        fronts = {"attacker": pvp_turn_engine._front(a),
+                  "defender": pvp_turn_engine._front(d)}
+        rec.append((turn, m, {k: (v.troop if v else None)
+                              for k, v in fronts.items()}))
+        return m
+
+    pvp_turn_engine._build_mods = wrapper
+    try:
+        res = simulate_turns(con.attacker_units, con.defender_units, defs,
+                             params=merged, rng=random.Random(seed),
+                             max_turns=max_turns)
+    finally:
+        pvp_turn_engine._build_mods = orig
+    return res, rec
+
+
+class TestGen16Encoding(unittest.TestCase):
+    """Pin every SkillBook field + the roster stat block for the Gen-16 trio,
+    so a wrong sign/side/receiver/cadence/magnitude in
+    loader._SUPPLEMENTAL_SKILL_ROWS / _SUPPLEMENTAL_HEROES fails here first."""
+
+    def test_row_counts_per_hero_and_source_catch_dropped_rows(self):
+        from wos_sim.loader import _SUPPLEMENTAL_SKILL_ROWS
+        counts = {}
+        for row in _SUPPLEMENTAL_SKILL_ROWS:
+            if row[0] in _G16_EXPECTED:
+                key = (row[0], row[1])
+                counts[key] = counts.get(key, 0) + 1
+        self.assertEqual(counts, _G16_ROW_COUNTS)
+        for hero, expected_rows in _G16_EXPECTED.items():
+            expected_total = sum(n for (h, _s), n in _G16_ROW_COUNTS.items() if h == hero)
+            self.assertEqual(len(expected_rows), expected_total, hero)
+
+    def test_all_35_gen16_rows_match_the_expected_table_field_by_field(self):
+        from wos_sim.assemble import expected_amount
+        book = load_skill_book()
+        for hero, expected_rows in _G16_EXPECTED.items():
+            with self.subTest(hero=hero):
+                unmatched = list(book.for_hero(hero))
+                self.assertEqual(
+                    len(unmatched), len(expected_rows),
+                    f"{hero}: SkillBook has {len(unmatched)} rows, expected {len(expected_rows)}")
+                for expected in expected_rows:
+                    candidates = [
+                        row for row in unmatched
+                        if row.source == expected["source"] and row.side == expected["side"]
+                        and row.receiver == expected["receiver"]
+                        and row.attribute == expected["attribute"]
+                        and row.damage_category == expected["damage_category"]
+                    ]
+                    self.assertEqual(
+                        len(candidates), 1,
+                        f"{hero} {expected['source']} {expected['side']}/"
+                        f"{expected['receiver']}/{expected['attribute']}/"
+                        f"{expected['damage_category']}: {len(candidates)} candidate rows")
+                    row = candidates[0]
+                    unmatched.remove(row)
+                    with self.subTest(hero=hero, source=expected["source"],
+                                      side=expected["side"], receiver=expected["receiver"],
+                                      attribute=expected["attribute"]):
+                        self.assertEqual(row.context, expected["context"])
+                        self.assertEqual(row.mechanic, expected["mechanic"])
+                        self.assertEqual(row.specific_target, expected["specific_target"])
+                        self.assertEqual(row.probability, expected["probability"])
+                        self.assertEqual(row.frequency, expected["frequency"])
+                        self.assertEqual(row.trigger_unit, expected["trigger_unit"])
+                        self.assertEqual(row.duration, expected["duration"])
+                        self.assertEqual(row.duration_unit, expected["duration_unit"])
+                        self.assertEqual(row.category, expected["category"])
+                        if expected["amount_per_proc"] is None:
+                            self.assertIsNone(row.amount_per_proc)
+                            self.assertAlmostEqual(row.amount, expected["amount"], places=6)
+                        else:
+                            self.assertAlmostEqual(
+                                row.amount_per_proc, expected["amount_per_proc"], places=6)
+                            # loader.py's `amount` is a display EV rounded to 4dp
+                            # (e.g. Aisling S3 0.1333 for the true 0.4/3 = 0.1333...)
+                            self.assertAlmostEqual(row.amount, expected["amount"], places=4)
+                            self.assertAlmostEqual(
+                                expected_amount(row), expected["amount"], places=4)
+                self.assertEqual(unmatched, [], f"{hero}: unexpected extra rows {unmatched}")
+
+    def test_gen16_supplemental_hero_stats_and_troop_types(self):
+        from wos_sim.loader import _SUPPLEMENTAL_HEROES
+        for hero, (troop, atk_def, leth_hp) in _G16_STATS.items():
+            with self.subTest(hero=hero):
+                actual_troop, gen, values = _SUPPLEMENTAL_HEROES[hero]
+                self.assertEqual(actual_troop, troop)
+                self.assertEqual(gen, "16")
+                self.assertAlmostEqual(values[StatType.ATTACK], atk_def, places=6)
+                self.assertAlmostEqual(values[StatType.DEFENSE], atk_def, places=6)
+                self.assertAlmostEqual(values[StatType.LETHALITY], leth_hp, places=6)
+                self.assertAlmostEqual(values[StatType.HEALTH], leth_hp, places=6)
+
+
+class TestGen16EngineSemantics(unittest.TestCase):
+    """Behavioural (not just data) pin for the Gen-16 timed/proc skills,
+    ported from the QA gate's qa/qa_engine_semantics.py B1-B14. Uses the real
+    construct.build -> skill_defs_from_matchup -> simulate_turns seam, so a
+    wiring bug (wrong owner class, wrong trigger troop, engine refresh
+    regression) fails here even if the SkillBook rows are correct."""
+
+    def _ursar_skill2_first_four_turns(self):
+        own = _g16_side("rally", {"Lancer": "Ursar"}, total=2_000_000)
+        enemy = _g16_side("garrison", {}, panel_val=5.01, total=2_000_000)
+        con = _g16_build(own, enemy)
+        defs, merged = _g16_defs(con, {"rate": 3.0})
+        _res, rec = _g16_run_recorded(con, defs, merged, seed=101)
+        first_four = {turn: mods for turn, mods, _fronts in rec if turn <= 4}
+        self.assertEqual(set(first_four), {1, 2, 3, 4})
+        return first_four
+
+    def _assert_ursar_skill2_turn(self, mods, turn):
+        for troop in (TroopType.LANCER, TroopType.MARKSMAN):
+            self.assertAlmostEqual(
+                mods.stat.get(("attacker", troop, L), 0.0), 0.30, places=9,
+                msg=f"turn {turn} {troop} Lethality")
+        self.assertAlmostEqual(
+            mods.stat.get(("attacker", TroopType.INFANTRY, L), 0.0), 0.0, places=9)
+        want_def = -0.30 if turn in (1, 3) else 0.0
+        for troop in (TroopType.INFANTRY, TroopType.LANCER, TroopType.MARKSMAN):
+            self.assertAlmostEqual(
+                mods.stat.get(("defender", troop, D), 0.0), want_def, places=9,
+                msg=f"turn {turn} {troop} Defense")
+
+    def test_ursar_skill2_first_window_applies_lethality_and_defense(self):
+        """Ursar S2's FIRST window (turns 1-2) must apply on every engine:
+        own Lancer+Marksman Lethality +30% on turns 1 and 2, enemy Defense -30%
+        on turn 1 only (1-turn duration). This half is NOT subject to the
+        refresh-window limitation, so it must never be silenced."""
+        first_four = self._ursar_skill2_first_four_turns()
+        for turn in (1, 2):
+            self._assert_ursar_skill2_turn(first_four[turn], turn)
+
+    def test_ursar_skill2_turns_3_and_4_stay_live_after_refresh(self):
+        """Ursar S2 (every 2 turns, 2-turn window) re-fires exactly as its previous
+        window ends. The refreshed window must re-anchor on the newest firing so
+        turns 3 and 4 carry the rows again: own Lancer+Marksman Lethality +30%
+        on both, enemy Defense -30% on turn 3 only. Before the 2026-09-28 fix
+        _add_active_effect kept the FIRST firing's start and the skill went dark
+        from turn 3 on (docs/GEN16_QA_GATE.md MAJOR-1; PATCH_NOTES.md). This test
+        was an expectedFailure tripwire until the fix landed."""
+        first_four = self._ursar_skill2_first_four_turns()
+        for turn in (3, 4):
+            self._assert_ursar_skill2_turn(first_four[turn], turn)
+
+    def test_ursar_skill3_deals_damage_every_two_lancer_strikes_and_debuffs_enemy_front(self):
+        own = _g16_side("rally", {"Lancer": "Ursar"}, total=2_000_000)
+        enemy = _g16_side("garrison", {}, panel_val=5.01, total=2_000_000)
+        con = _g16_build(own, enemy)
+        defs, merged = _g16_defs(con, {"rate": 3.0})
+        s3 = next(s for s in defs if s.owner == "Ursar" and s.slot == "skill_3")
+        self.assertTrue(s3.deals_damage)
+        self.assertEqual(_skill_frequency(s3), 2.0)
+        self.assertEqual(_skill_trigger_unit(s3), TriggerUnit.STRIKES)
+        self.assertEqual(pvp_turn_engine._direct_trigger_troops(s3), [TroopType.LANCER])
+        res, rec = _g16_run_recorded(con, defs, merged, seed=103)
+        s3_turns = {r.turn for r in res.turn_log
+                   if any(p["name"] == "Ursar" and p["slot"] == "skill_3" for p in r.procs)}
+        self.assertTrue(s3_turns)
+        for turn, mods, fronts in rec:
+            front = fronts["defender"]
+            with self.subTest(turn=turn):
+                want = 1.25 if turn in s3_turns else 1.0
+                got = mods.normal_dt_mult.get(("defender", front), 1.0) if front else 1.0
+                self.assertAlmostEqual(got, want, places=9)
+                for troop in (TroopType.INFANTRY, TroopType.LANCER, TroopType.MARKSMAN):
+                    if troop == front:
+                        continue
+                    self.assertAlmostEqual(
+                        mods.normal_dt_mult.get(("defender", troop), 1.0), 1.0, places=9)
+        tel = res.skill_telemetry["attacker"]["heroes"]
+        kills = {sk["slot"]: sk["kills"]
+                for sk in next(h for h in tel if h["hero"] == "Ursar")["skills"]}
+        self.assertGreater(kills.get("skill_3", 0), 0)
+        self.assertEqual(kills.get("skill_1", 0), 0)
+        self.assertEqual(kills.get("skill_2", 0), 0)
+
+    def test_aisling_skill2_every_three_turns_debuffs_enemy_damage_and_packet_ratio(self):
+        own = _g16_side("rally", {"Marksman": "Aisling"}, total=2_000_000)
+        enemy = _g16_side("garrison", {}, panel_val=5.01, total=2_000_000)
+        con = _g16_build(own, enemy)
+        defs, merged = _g16_defs(con, {"rate": 3.0})
+        a2 = next(s for s in defs if s.owner == "Aisling" and s.slot == "skill_2")
+        a3 = next(s for s in defs if s.owner == "Aisling" and s.slot == "skill_3")
+        for skill in (a2, a3):
+            self.assertTrue(skill.deals_damage)
+            self.assertEqual(_skill_frequency(skill), 3.0)
+            self.assertEqual(_skill_trigger_unit(skill), TriggerUnit.TURNS)
+            self.assertEqual(pvp_turn_engine._direct_trigger_troops(skill), [TroopType.MARKSMAN])
+        res, rec = _g16_run_recorded(con, defs, merged, seed=107)
+        a2_turns = {r.turn for r in res.turn_log
+                   if any(p["name"] == "Aisling" and p["slot"] == "skill_2" for p in r.procs)}
+        self.assertTrue(a2_turns)
+        for turn, mods, _fronts in rec:
+            want = 0.7 if turn in a2_turns else 1.0
+            with self.subTest(turn=turn):
+                for troop in (TroopType.INFANTRY, TroopType.LANCER, TroopType.MARKSMAN):
+                    for channel in ("normal_dd_mult", "skill_dd_mult"):
+                        got = getattr(mods, channel).get(("defender", troop), 1.0)
+                        self.assertAlmostEqual(got, want, places=9)
+        own_units = pvp_turn_engine._clone_units(con.attacker_units)
+        enemy_units = pvp_turn_engine._clone_units(con.defender_units)
+        mods0 = _g16_passive(con, defs)
+        pp = dict(pvp_turn_engine.BEST_PARAMS)
+        pp.update(pvp_turn_engine.TURN_PARAMS)
+        p2 = pvp_turn_engine._skill_packets(a2, [TroopType.MARKSMAN], own_units, enemy_units,
+                                           mods0, pp, 1.0, 1.0, 1.0, 1.0)
+        p3 = pvp_turn_engine._skill_packets(a3, [TroopType.MARKSMAN], own_units, enemy_units,
+                                           mods0, pp, 1.0, 1.0, 1.0, 1.0)
+        self.assertEqual(len(p2), 1)
+        self.assertEqual(len(p3), 1)
+        self.assertEqual(p2[0].source_troop, TroopType.MARKSMAN)
+        self.assertAlmostEqual(p2[0].magnitude / p3[0].magnitude, 1.5 / 0.4, places=6)
+
+    def test_aisling_skill1_is_passive_damage_dealt_buff_on_all_own_classes(self):
+        own = _g16_side("rally", {"Marksman": "Aisling"})
+        enemy = _g16_side("garrison", {}, panel_val=5.01)
+        con = _g16_build(own, enemy)
+        defs, _merged = _g16_defs(con)
+        a1 = next(s for s in defs if s.owner == "Aisling" and s.slot == "skill_1")
+        self.assertTrue(a1.is_passive)
+        mods = _g16_passive(con, defs)
+        for troop in (TroopType.INFANTRY, TroopType.LANCER, TroopType.MARKSMAN):
+            self.assertAlmostEqual(mods.normal_dd_mult.get(("attacker", troop)), 1.20, places=9)
+            self.assertAlmostEqual(mods.skill_dd_mult.get(("attacker", troop)), 1.20, places=9)
+            self.assertIsNone(mods.normal_dd_mult.get(("defender", troop)))
+
+    def test_seigel_skill1_buffs_own_health_on_all_classes(self):
+        own = _g16_side("rally", {"Infantry": "Seigel"})
+        enemy = _g16_side("garrison", {}, panel_val=5.01)
+        con = _g16_build(own, enemy)
+        defs, _merged = _g16_defs(con)
+        mods = _g16_passive(con, defs)
+        for troop in (TroopType.INFANTRY, TroopType.LANCER, TroopType.MARKSMAN):
+            self.assertAlmostEqual(mods.stat.get(("attacker", troop, H)), 0.25, places=9)
+            self.assertNotIn(("defender", troop, H), mods.stat)
+
+    def test_seigel_skill2_debuffs_own_infantry_and_enemy_lancer_marksman_only(self):
+        own = _g16_side("rally", {"Infantry": "Seigel"})
+        enemy = _g16_side("garrison", {}, panel_val=5.01)
+        con = _g16_build(own, enemy)
+        defs, _merged = _g16_defs(con)
+        mods = _g16_passive(con, defs)
+        self.assertAlmostEqual(mods.stat.get(("attacker", TroopType.INFANTRY, A)), -0.20, places=9)
+        self.assertAlmostEqual(mods.stat.get(("defender", TroopType.LANCER, A)), -0.35, places=9)
+        self.assertAlmostEqual(mods.stat.get(("defender", TroopType.MARKSMAN, A)), -0.35, places=9)
+        self.assertNotIn(("defender", TroopType.INFANTRY, A), mods.stat)
+        self.assertNotIn(("attacker", TroopType.LANCER, A), mods.stat)
+        self.assertNotIn(("attacker", TroopType.MARKSMAN, A), mods.stat)
+
+    def test_seigel_skill3_splits_damage_taken_by_channel_on_own_infantry_only(self):
+        own = _g16_side("rally", {"Infantry": "Seigel"})
+        enemy = _g16_side("garrison", {}, panel_val=5.01)
+        con = _g16_build(own, enemy)
+        defs, _merged = _g16_defs(con)
+        mods = _g16_passive(con, defs)
+        self.assertAlmostEqual(mods.normal_dt.get(("attacker", TroopType.INFANTRY)), -0.25, places=9)
+        self.assertAlmostEqual(mods.skill_dt.get(("attacker", TroopType.INFANTRY)), -0.30, places=9)
+        self.assertAlmostEqual(mods.normal_dt_mult.get(("attacker", TroopType.INFANTRY)), 0.75, places=9)
+        self.assertAlmostEqual(mods.skill_dt_mult.get(("attacker", TroopType.INFANTRY)), 0.70, places=9)
+        for troop in (TroopType.LANCER, TroopType.MARKSMAN):
+            self.assertIsNone(mods.normal_dt.get(("attacker", troop)))
+            self.assertIsNone(mods.skill_dt.get(("attacker", troop)))
+
+    def test_gen16_widgets_are_scoped_to_the_right_role_and_attribute(self):
+        cases = [
+            ("Seigel", "Infantry", "garrison", "Lethality", L),
+            ("Ursar", "Lancer", "rally", "Attack", A),
+            ("Aisling", "Marksman", "garrison", "Defense", D),
+        ]
+        for hero, cls, own_role, _attr_name, stat_enum in cases:
+            with self.subTest(hero=hero):
+                other_role = "rally" if own_role == "garrison" else "garrison"
+                own = _g16_side(own_role, {cls: hero}, widgets_in_panel=False)
+                enemy = _g16_side(other_role, {}, panel_val=5.01, widgets_in_panel=False)
+                con = _g16_build(own, enemy)
+                defs, _merged = _g16_defs(con)
+                widget_defs = [s for s in defs if s.owner == hero and s.slot == "widget"]
+                self.assertEqual(len(widget_defs), 1)
+                own_side = "attacker" if own_role == "rally" else "defender"
+                mods = _g16_passive(con, defs)
+                for troop in (TroopType.INFANTRY, TroopType.LANCER, TroopType.MARKSMAN):
+                    self.assertAlmostEqual(
+                        mods.stat.get((own_side, troop, stat_enum)), 0.15, places=9)
+
+                # never appears on the opposite role
+                own_wrong = _g16_side(other_role, {cls: hero}, widgets_in_panel=False)
+                enemy_wrong = _g16_side(own_role, {}, panel_val=5.01, widgets_in_panel=False)
+                con_wrong = _g16_build(own_wrong, enemy_wrong)
+                defs_wrong, _ = _g16_defs(con_wrong)
+                self.assertEqual(
+                    [s for s in defs_wrong if s.owner == hero and s.slot == "widget"], [])
+
+                # never a widget def when the widget is folded into the panel
+                own_panel = _g16_side(own_role, {cls: hero}, widgets_in_panel=True)
+                con_panel = _g16_build(own_panel, enemy)
+                defs_panel, _ = _g16_defs(con_panel)
+                self.assertEqual(
+                    [s for s in defs_panel if s.owner == hero and s.slot == "widget"], [])
+
+    def test_gen16_trio_as_joiners_only_emit_skill_1(self):
+        own = _g16_side("rally", {}, ["Seigel", "Ursar", "Aisling"], widgets_in_panel=False)
+        enemy = _g16_side("garrison", {}, panel_val=5.01)
+        con = _g16_build(own, enemy)
+        defs, _merged = _g16_defs(con)
+        joiner_defs = [(s.owner, s.slot) for s in defs if s.role == "joiner"
+                      and s.owner in ("Seigel", "Ursar", "Aisling")]
+        self.assertEqual(sorted(joiner_defs),
+                        [("Aisling", "skill_1"), ("Seigel", "skill_1"), ("Ursar", "skill_1")])
+        mods = _g16_passive(con, defs)
+        self.assertAlmostEqual(mods.stat.get(("attacker", TroopType.INFANTRY, H)), 0.25, places=9)
+        self.assertAlmostEqual(mods.stat.get(("defender", TroopType.LANCER, A)), -0.25, places=9)
+        self.assertAlmostEqual(mods.normal_dd_mult.get(("attacker", TroopType.MARKSMAN)), 1.20, places=9)
 
 
 if __name__ == "__main__":

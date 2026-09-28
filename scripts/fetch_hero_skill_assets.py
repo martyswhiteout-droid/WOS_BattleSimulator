@@ -9,6 +9,7 @@ The simulator's numeric skill effects still come from the workbook/model code.
 """
 from __future__ import annotations
 
+import argparse
 import html
 import hashlib
 import json
@@ -29,11 +30,18 @@ AVATAR_MANIFEST = AVATAR_DIR / "manifest.json"
 FRONTEND_JS = ROOT / "prototype" / "assets" / "skill_display.js"
 TROOP_DISPLAY = DATA_DIR / "troop_skills.json"
 BASE_URL = "https://www.whiteoutsurvival.wiki/heroes/{slug}/"
+# Wiki typos in skill TITLES, corrected for display (in-game spelling). The
+# effect text stays wiki-verbatim; skill_source_audit keeps the wiki spelling
+# as its live-page anchor via _TITLE_ALIASES.
+SKILL_NAME_FIXES = {
+    ("Aisling", "skill_2"): "Rock Storm",   # wiki: "Rock Strom"
+}
 SLUG_OVERRIDES = {
     "Gwen": "gwen-2",
     "Hank": "hank-2",
     "Ling Xue": "ling-shuang",
     "Nora": "gwen",
+    "Seigel": "seigel-6",
     "Viveca": "viveca-2",
 }
 
@@ -138,6 +146,8 @@ def fetch_hero(hero: str, meta: dict) -> tuple[dict | None, str | None]:
     skills = extract_expedition_skills(page)
     if not skills:
         return None, f"found no expedition skills at {url}"
+    for skill in skills:
+        skill["name"] = SKILL_NAME_FIXES.get((hero, skill["slot"]), skill["name"])
 
     avatar_url = extract_profile_image(page)
     if avatar_url:
@@ -167,27 +177,17 @@ def fetch_hero(hero: str, meta: dict) -> tuple[dict | None, str | None]:
     }, None
 
 
-def main() -> int:
-    heroes = json.loads(HERO_GENERATIONS.read_text(encoding="utf-8"))
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
-    ASSET_DIR.mkdir(parents=True, exist_ok=True)
-    out = {
+def _empty_output() -> dict:
+    return {
         "source": "https://www.whiteoutsurvival.wiki/heroes/",
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "level_assumption": "All expedition skills are treated as level 5 / max; effect text keeps the wiki's full level ladder.",
         "heroes": {},
         "errors": {},
     }
-    for hero, meta in sorted(heroes.items()):
-        record, error = fetch_hero(hero, meta)
-        if record:
-            out["heroes"][hero] = record
-            print(f"ok {hero}")
-        else:
-            out["errors"][hero] = error
-            print(f"ERR {hero}: {error}")
 
-    data_path = DATA_DIR / "hero_skills.json"
+
+def _write_outputs(out: dict, data_path: Path) -> None:
     data_path.write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
 
     troop = json.loads(TROOP_DISPLAY.read_text(encoding="utf-8")) if TROOP_DISPLAY.exists() else {}
@@ -201,6 +201,59 @@ def main() -> int:
     FRONTEND_JS.write_text(js, encoding="utf-8")
     print(f"wrote {data_path}")
     print(f"wrote {FRONTEND_JS}")
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--only", nargs="+", metavar="HERO",
+        help="fetch only these heroes and merge them into the existing "
+             "hero_skills.json / skill_display.js instead of refetching "
+             "every hero (all other heroes' records are left untouched)",
+    )
+    args = parser.parse_args(argv)
+
+    heroes = json.loads(HERO_GENERATIONS.read_text(encoding="utf-8"))
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    ASSET_DIR.mkdir(parents=True, exist_ok=True)
+    data_path = DATA_DIR / "hero_skills.json"
+
+    if args.only:
+        out = (json.loads(data_path.read_text(encoding="utf-8"))
+               if data_path.exists() else _empty_output())
+        out.setdefault("heroes", {})
+        out["errors"] = {}  # this run's errors only; other heroes' records are untouched
+        fetched_at = datetime.now(timezone.utc).isoformat()
+        for name in args.only:
+            if name not in heroes:
+                out["errors"][name] = "not found in hero_generations.json"
+                print(f"ERR {name}: not found in hero_generations.json")
+                continue
+            record, error = fetch_hero(name, heroes[name])
+            if record:
+                record["fetched_at"] = fetched_at
+                out["heroes"][name] = record
+                print(f"ok {name}")
+            else:
+                out["errors"][name] = error
+                print(f"ERR {name}: {error}")
+        # `generated_at` is the full-refresh timestamp: a --only merge never
+        # touches it (MINOR-1, Gen-16 QA gate 2026-09-28) -- only the
+        # freshly-fetched heroes' own `fetched_at` above changes. An untouched
+        # existing record keeps whatever `fetched_at` (or none) it already had.
+    else:
+        out = _empty_output()
+        for hero, meta in sorted(heroes.items()):
+            record, error = fetch_hero(hero, meta)
+            if record:
+                out["heroes"][hero] = record
+                print(f"ok {hero}")
+            else:
+                out["errors"][hero] = error
+                print(f"ERR {hero}: {error}")
+
+    out["heroes"] = dict(sorted(out["heroes"].items()))  # alphabetical in both modes
+    _write_outputs(out, data_path)
     return 0 if not out["errors"] else 1
 
 

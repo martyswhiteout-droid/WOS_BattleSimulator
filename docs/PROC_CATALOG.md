@@ -138,13 +138,17 @@ Martin-confirmed in report_001 notes and triangulated for Vulcanus S3 2026-07-18
 | Gwen | S2 | every 5 | Attacks | note: ATTACKS unit exists in-catalog |
 | Gordon | S1/S2/S3 | every 2 Strikes / 3 Turns / 4 Turns | — | HERO_KITS measured; class-locked aura |
 | Gatot | S2 | once per attack | — | `triggers == rounds` exactly — the premier 1v1 clock |
+| Ursar (Gen-16) | S2 | every 2 | Turns | Horn of the Ancients — encoded from wiki text 2026-09-28 (the wiki does not state a cadence; house convention = longest stated duration, per Vulcanus S3). CORROBORATED: Lab Rat report `FarSeer_1v1_T1InfvT1Inf_Ursarlvl2_..._013710.json` shows 139 observed S2 triggers vs 138 predicted by every-2-turns (`docs/GEN16_QA_GATE.md` B16); every-1 (260) and every-3 (94) are rejected (Engine: the refresh-window defect that silenced this after turn 2 was FIXED 2026-09-28 - `PATCH_NOTES.md`.) |
+| Ursar (Gen-16) | S3 | every 2 | Strikes (Lan) | Poison Tips — encoded from wiki text 2026-09-28, cadence unvalidated |
+| Aisling (Gen-16) | S2 | every 3 | Turns, Marksman-gated | Rock Storm — encoded from wiki text 2026-09-28, cadence unvalidated |
+| Aisling (Gen-16) | S3 | every 3 | Turns, Marksman-gated | Forest Fury — encoded from wiki text 2026-09-28, cadence unvalidated |
 | display rule | — | — | — | Per-attack continuous skills (freq=1, no chance) display **Triggered=1** (report_001 note 9) — count-1 rows are always uninformative |
 
 ## 5. Stacking / refresh / floor rules (2026-07-07 audit, still binding in the engine)
 
-- Same-source reproc **refreshes** (merges min-start/max-expiry), never stacks — sole exception
-  **Lynn S3** (`pvp_turn_engine.py:570–589`).
-- Composed DD/DT multipliers **floored at −100%** (`_stack_view`, pvp_turn_engine.py:805–839).
+- Same-source reproc **refreshes** (merged window re-anchored on the NEWEST firing: max-start/max-expiry, so the pattern repeats all battle - fixed 2026-09-28, the pre-fix min-start merge silenced cadence==duration skills after their first window; `PATCH_NOTES.md`), never stacks — sole exception
+  **Lynn S3** (`pvp_turn_engine.py` `_add_active_effect` / `_skill_allows_self_stacking`).
+- Composed DD/DT multipliers **floored at −100%** (`_stack_view`, `pvp_turn_engine.py`).
 - Temporary (chance/turn) stat buffs enter an **additive EV pool**; permanent stat skills compose
   multiplicatively with `mod_gamma` DR + `stat_floor` (assemble.py:87–116).
 - **Duplicate joiner flags STACK additively** (dedup removed 2026-07-09 — guardrail comments in

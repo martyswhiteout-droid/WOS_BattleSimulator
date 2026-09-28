@@ -156,7 +156,7 @@ def main():
     hg_ok = (hero_stat(9, StatType.ATTACK) == 9.4075
              and hero_stat(9, StatType.ATTACK) == hero_stat(9, StatType.DEFENSE)
              and hero_stat(3, StatType.LETHALITY) == 0.7
-             and set(GEN_STAT) == set(range(1, 16))
+             and set(GEN_STAT) == set(range(1, 17))
              and hero_stat(15, StatType.ATTACK) == 19.6156
              and hero_stat(15, StatType.LETHALITY) == 4.9)
     # controlled Mia gen3 -> Fred gen9 lancer swap: +748% atk (buff .15), +650% def

@@ -43,6 +43,18 @@ VS Code launch configs (`.claude/launch.json`): `prototype` (port 8137) and `pro
   py scripts\fetch_hero_skill_assets.py
   ```
   (writes to `prototype/assets/` and `wos_sim/data/skill_display/`; numeric skill effects come from the workbook, not this scraper)
+- **Add a new hero generation (recipe used for Gen-15 and Gen-16, 2026-09-28):** no workbook edit needed —
+  1. `wos_sim/data/hero_generations.json` (+name → generation/troop), `wos_sim/hero_stats.py` `GEN_STAT` (the wiki hero page's
+     "Expedition Attack/Defense %" ÷100 and the exclusive-gear "Expedition Lethality/Health %" ÷100) and `prototype/index.html`
+     `ROSTER` + `HERO_GEN_STAT` (must stay in parity with the two Python tables);
+  2. `wos_sim/loader.py` `_SUPPLEMENTAL_HEROES` + `_SUPPLEMENTAL_SKILL_ROWS` (one atomic effect per row, workbook column order);
+  3. `py scripts\fetch_hero_skill_assets.py --only <Hero> [<Hero> ...]` (merges only those heroes into the display cache, downloads
+     portrait + skill icons, updates `prototype/avatars/manifest.json`; add a `SLUG_OVERRIDES` entry if the wiki slug is not the name);
+  4. `py scripts\build_widget_effects.py` (regenerates `prototype/assets/widget_effects.js` from the skill book's Widget rows) — then bump the `?v=` query on the two data `<script>` tags in `prototype/index.html` (`skill_display.js`, `widget_effects.js`) so returning browsers refetch the data files;
+  5. `py shell\tools\phash_blocklist.py build --roots prototype/avatars prototype/assets wos_sim/data/avatars --out shell\tools\blocklist.json`;
+  6. gates: `py -m pytest`, `py -m wos_sim.backtest` (pass count may only increase), `py -m wos_sim.regression`
+     (its "turn engine ranks anchors A1-A4" check already FAILS at HEAD — the engine is CONDITIONAL, see
+     `ENGINE_REBUILD/QA_REPORT.md` — so the gate here is NO NEW failures, not zero), `py -m wos_sim.skill_source_audit --hero <Hero>`.
 
 ## Deploy (Vercel — demo only; this is NOT the production push to WOSTests.com)
 

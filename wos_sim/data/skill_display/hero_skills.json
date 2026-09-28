@@ -30,6 +30,34 @@
         }
       ]
     },
+    "Aisling": {
+      "source_url": "https://www.whiteoutsurvival.wiki/heroes/aisling/",
+      "avatar": "avatars/Aisling.png",
+      "skills": [
+        {
+          "slot": "skill_1",
+          "name": "Songs of the Ancestors",
+          "effect": "Aisling's knowledge of the tribal harmonies of nature enthrall her troops, increasing their damage dealt by 4%/8%/12%/16%/20% .",
+          "source_icon_url": "https://gom-s3-user-avatar.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/03/hero_skill_icon_500614.png",
+          "icon": "assets/hero_skills/aisling/skill_1.png"
+        },
+        {
+          "slot": "skill_2",
+          "name": "Rock Storm",
+          "effect": "An expert in the use of long-range forest warfare, Aisling's Marksmen deal 30%/60%/90%/120%/150% extra damage every 3 turns while exhausted enemies are forced to reduce their damage by 6%/12%/18%/24%/30% for 1 turn.",
+          "source_icon_url": "https://gom-s3-user-avatar.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/03/hero_skill_icon_500615.png",
+          "icon": "assets/hero_skills/aisling/skill_2.png"
+        },
+        {
+          "slot": "skill_3",
+          "name": "Forest Fury",
+          "effect": "Aisling embodies the fury of the forest at a distance, granting Marksman attacks 8%/16%/24%/32%/40% extra damage against all enemy troops every 3 turns.",
+          "source_icon_url": "https://gom-s3-user-avatar.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/03/hero_skill_icon_500616.png",
+          "icon": "assets/hero_skills/aisling/skill_3.png"
+        }
+      ],
+      "fetched_at": "2026-09-27T16:32:13.447233+00:00"
+    },
     "Alonso": {
       "source_url": "https://www.whiteoutsurvival.wiki/heroes/alonso/",
       "avatar": "avatars/Alonso.png",
@@ -1176,6 +1204,34 @@
         }
       ]
     },
+    "Seigel": {
+      "source_url": "https://www.whiteoutsurvival.wiki/heroes/seigel-6/",
+      "avatar": "avatars/Seigel.png",
+      "skills": [
+        {
+          "slot": "skill_1",
+          "name": "Armor of Night",
+          "effect": "Seigel will always seek to bring the most advanced weapons and armor of the Night's Guard to his outfit, increasing Health by 5%/10%/15%/20%/25% for all troops.",
+          "source_icon_url": "https://gom-s3-user-avatar.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/03/hero_skill_icon_500594.png",
+          "icon": "assets/hero_skills/seigel-6/skill_1.png"
+        },
+        {
+          "slot": "skill_2",
+          "name": "Night's Defense",
+          "effect": "Seigel would rather blunt an enemy's spear than sharpen his own. His Infantry suffer 4%/8%/12%/16%/20% reduced Attack, but the additional protection reduces enemy Marksman and Lancer Attack by 7%/14%/21%/28%/35% .",
+          "source_icon_url": "https://gom-s3-user-avatar.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/03/hero_skill_icon_500595.png",
+          "icon": "assets/hero_skills/seigel-6/skill_2.png"
+        },
+        {
+          "slot": "skill_3",
+          "name": "Vanguard of Eternity",
+          "effect": "Seigel's inhuman defenses and iron will are transferred to Infantry under his command, reducing damage from normal attacks by 5%/10%/15%/20%/25% or 6%/12%/18%/24%/30% from enemy skills.",
+          "source_icon_url": "https://gom-s3-user-avatar.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/03/hero_skill_icon_500596.png",
+          "icon": "assets/hero_skills/seigel-6/skill_3.png"
+        }
+      ],
+      "fetched_at": "2026-09-27T16:32:13.447233+00:00"
+    },
     "Seo-yoon": {
       "source_url": "https://www.whiteoutsurvival.wiki/heroes/seo-yoon/",
       "avatar": "avatars/Seo-yoon.jpg",
@@ -1242,6 +1298,34 @@
           "icon": "assets/hero_skills/sonya/skill_3.png"
         }
       ]
+    },
+    "Ursar": {
+      "source_url": "https://www.whiteoutsurvival.wiki/heroes/ursar/",
+      "avatar": "avatars/Ursar.png",
+      "skills": [
+        {
+          "slot": "skill_1",
+          "name": "Forest Spores",
+          "effect": "Ursar is not above using the hallucinogenic spores of the underground to bewilder opponents, reducing enemy troops' Attack by 5%/10%/15%/20%/25% .",
+          "source_icon_url": "https://gom-s3-user-avatar.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/03/hero_skill_icon_500604.png",
+          "icon": "assets/hero_skills/ursar/skill_1.png"
+        },
+        {
+          "slot": "skill_2",
+          "name": "Horn of the Ancients",
+          "effect": "The horn of the elders encourages friends and terrifies foes, increasing Lancer and Marksman Lethality by 6%/12%/18%/24%/30% for 2 turns and reducing enemy troops' Defense by 6%/12%/18%/24%/30% for 1 turn.",
+          "source_icon_url": "https://gom-s3-user-avatar.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/03/hero_skill_icon_500605.png",
+          "icon": "assets/hero_skills/ursar/skill_2.png"
+        },
+        {
+          "slot": "skill_3",
+          "name": "Poison Tips",
+          "effect": "Ursar's poison-tipped spears ensure Lancers deal 20%/40%/60%/80%/100% extra damage every 2 attacks and increase damage received by targets by 5%/10%/15%/20%/25% for 1 turn.",
+          "source_icon_url": "https://gom-s3-user-avatar.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/03/hero_skill_icon_500606.png",
+          "icon": "assets/hero_skills/ursar/skill_3.png"
+        }
+      ],
+      "fetched_at": "2026-09-27T16:32:13.447233+00:00"
     },
     "Viveca": {
       "source_url": "https://www.whiteoutsurvival.wiki/heroes/viveca-2/",

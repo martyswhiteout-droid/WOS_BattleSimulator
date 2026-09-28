@@ -25,6 +25,7 @@ DEFAULT_REPORT = ROOT / "ENGINE_REBUILD" / "SKILL_SOURCE_AUDIT.md"
 WIKI_BASE = "https://www.whiteoutsurvival.wiki/heroes"
 HERO_SLUG_FIXES = {
     "Hank": "hank-2",
+    "Seigel": "seigel-6",
     "Viveca": "viveca-2",
 }
 _NUMBER_WORDS = {
@@ -146,10 +147,19 @@ def _cached_skill_rows(hero: str) -> list[dict]:
     return skill_display._hero_data().get("heroes", {}).get(hero, {}).get("skills") or []
 
 
+# display title (in-game spelling) -> wiki page spelling, for live-page anchoring
+_TITLE_ALIASES = {"Rock Storm": "Rock Strom"}
+
+
 def _find_skill_title(text: str, title: str) -> int:
     idx = text.find(title)
     if idx >= 0:
         return idx
+    alias = _TITLE_ALIASES.get(title)
+    if alias:
+        idx = text.find(alias)
+        if idx >= 0:
+            return idx
     base = re.sub(r"\s+Lv\.\d+\s*$", "", title).strip()
     match = re.search(rf"{re.escape(base)}\s+Lv\.\d+", text)
     return match.start() if match else -1

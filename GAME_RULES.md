@@ -77,8 +77,12 @@ Final stat = TroopBase × (1 + Σ standard bonuses) × (1 + Σ special bonuses, 
 - **Joiners (rally or garrison)**: per joiner only the slot-1 (flag) hero
   matters, and only that hero's FIRST expedition skill. Slots 2-3 and joiner
   widgets contribute nothing. Cap: 4 joiner contributions — the game keeps
-  the 4 highest-leveled first-skills among all joiners. Duplicates stack
-  **additively**.
+  the 4 highest-leveled first-skills among all joiners. Duplicates STACK
+  (dedup removed 2026-07-09) — but NOT additively: same-skill Damage-Taken
+  reductions compose multiplicatively, `Π(1 − x_i)` (MEASURED 2026-09-11,
+  Wu Ming ladder, see §6 note); Damage-Dealt increases are multiplicative by
+  symmetry only (UNMEASURED — Nora/Reina/Jessie ladders pending). The
+  earlier "additively" wording here pre-dated the measurement (fixed 2026-09-28).
 - Hero generation ≈ server age: gen 1 at day 0, +1 per 100 days; competitive
   captains field gen / gen−1. SR & legacy heroes are joiner-flags only —
   hence the workbook records only their Skill 1.
@@ -128,6 +132,13 @@ Final stat = TroopBase × (1 + Σ standard bonuses) × (1 + Σ special bonuses, 
   PAGE): TroopLoss ~ Attack×Lethality×(1+DD)×(1+enemy DT) vs (Def×HP)/unit HP.
 - **"Attacks" counters count the skill owner's side only** by default; the
   engine has a `count_enemy_attacks` flag for the occasional exception.
+- **Timed skills REPEAT (owner-confirmed 2026-09-28).** A skill that re-fires
+  while its previous effect window is still live REFRESHES that window - the
+  window is re-anchored on the newest firing, never stacked - so "every N
+  turns, X for N turns" is up for the whole battle (Ursar S2, Vulcanus S3, the
+  per-strike 1-turn rows of Rufus S2 / Dominic S2 / Elif S3 / Ahmose S3 / Logan
+  S1, consecutive chance procs). The pre-2026-09-28 engine kept the first
+  firing's start and went dark after the first window (`PATCH_NOTES.md`).
 
 ### Battle formula hypotheses (sources reviewed 2026-07-02, to be FITTED)
 
@@ -891,11 +902,16 @@ aggregation formula. Module wos_sim/hero_stats.py.
 
 - A LEAD hero's four stat values depend ONLY on its GENERATION (not the hero or
   class). Exact per-gen table (x100 = %; Attack==Defense, Lethality==Health):
-  g14 (17.9143, 4.475) g13 (16.2129, 4.05) g12 (14.5116, 3.625) g11 (12.8102,
-  3.23) g10 (11.1088, 2.775) g9 (9.4075, 2.32) g8 (7.8062, 1.93) g7 (6.5052,
-  1.605) g6 (5.4043, 1.335) g5 (4.4435, 1.11) g4 (3.7029, 0.925) g3 (2.9023,
-  0.7) g2 (2.4019, 0.6) g1 (2.0016, 0.5). Verified EXACT for gen 2-14 vs every
-  workbook hero; gen 1 is a mixed SR/legacy bucket (joiner-only, never leads).
+  g16 (21.317, 5.325; wiki hero page, PROVISIONAL pending a captured Gen-16
+  stat panel, 2026-09-28) g15 (19.6156, 4.9; wiki-sourced, later confirmed by
+  a panel capture) g14 (17.9143, 4.475) g13 (16.2129, 4.05) g12 (14.5116,
+  3.625) g11 (12.8102, 3.23) g10 (11.1088, 2.775) g9 (9.4075, 2.32) g8
+  (7.8062, 1.93) g7 (6.5052, 1.605) g6 (5.4043, 1.335) g5 (4.4435, 1.11) g4
+  (3.7029, 0.925) g3 (2.9023, 0.7) g2 (2.4019, 0.6) g1 (2.0016, 0.5). Verified
+  EXACT for gen 2-14 vs every workbook hero; gen 15-16 have no workbook row
+  (supplemental wiki values -- wos_sim/hero_stats.py GEN_STAT / loader.py
+  _SUPPLEMENTAL_HEROES); gen 1 is a mixed SR/legacy bucket (joiner-only, never
+  leads).
 - AGGREGATION (workbook formula, per class per stat):
   Scouted = (Base + HeroesEffect + Gear*Fudge) * (1 + Buff) + Buff,
   where HeroesEffect = the lead hero's gen value. So the hero enters ADDITIVELY

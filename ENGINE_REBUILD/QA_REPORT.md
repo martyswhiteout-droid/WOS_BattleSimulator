@@ -4,6 +4,18 @@
 > (2) the fitted TURN_PARAMS it locks are now subject to the no-fudge rule (`ENGINE_CHANGE_CHECKLIST.md`,
 > 07-09) and the km fudge was removed at HEAD (`036e4ed`) — current param ground truth is the CODE, not this doc.
 
+> **2026-09-28 (Gen-16 hero add, independent QA gate — `docs/GEN16_QA_GATE.md`):** the gate found a pre-existing engine
+> defect: `pvp_turn_engine._add_active_effect` keeps the FIRST firing's start when a window refreshes; skills whose cadence
+> equals their duration (Ursar S2, Vulcanus S3, Rufus S2, Dominic S2, Elif S3, Ahmose S3, Logan S1) are dark after their first
+> window while their triggers keep counting, and 19 more skills are partly dark (70 timed rows / 26 skills on the shipped tree). The one-line fix (re-anchor the merged window on the newest firing) was APPLIED on Martin's decision the same
+> day (`PATCH_NOTES.md`): G12 7/13 PASS, composition anchors identical, sim-level winners 9/13, 0 dark rows catalog-wide.
+> Accepted consequence: through `winprob`'s decisive-disagree branch RAW_05 displays 0.991 unflagged; recorded in
+> `golden_baseline.json::silent_miss_baseline` pending a display-branch rework (`ENGINE_HANDOFF_refresh_window.md` option b).
+> Near-even anchors resolve 25-30% faster (rate=168 was calibrated with the bug present; not re-tuned). Also fixed: `eval_reports.py`'s silent-miss detector matched
+> the directional note's "not near-even" text, so G12 could never fail on a silent miss since `41a17ea`; it now reads the
+> Forecast's `near_even`/`confidence` flags (after the fix: silent misses = [RAW_04, RAW_05], RAW_05 recorded in the baseline).
+> The CONDITIONAL verdict below is unchanged.
+
 # QA Report
 
 Date: 2026-07-08, fourth pass (supersedes the earlier reports below)

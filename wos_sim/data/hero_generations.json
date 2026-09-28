@@ -3,6 +3,10 @@
 "generation": 4,
 "troop": "Infantry"
 },
+"Aisling": {
+"generation": 16,
+"troop": "Marksman"
+},
 "Alonso": {
 "generation": 2,
 "troop": "Marksman"
@@ -179,6 +183,10 @@
 "generation": 11,
 "troop": "Marksman"
 },
+"Seigel": {
+"generation": 16,
+"troop": "Infantry"
+},
 "Seo-yoon": {
 "generation": "SR",
 "troop": "Marksman"
@@ -189,6 +197,10 @@
 },
 "Sonya": {
 "generation": 8,
+"troop": "Lancer"
+},
+"Ursar": {
+"generation": 16,
 "troop": "Lancer"
 },
 "Viveca": {

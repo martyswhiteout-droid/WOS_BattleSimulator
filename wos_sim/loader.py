@@ -328,6 +328,24 @@ _SUPPLEMENTAL_HEROES = {
         {StatType.ATTACK: 19.6156, StatType.DEFENSE: 19.6156,
          StatType.LETHALITY: 4.9, StatType.HEALTH: 4.9},
     ),
+    "Seigel": (
+        TroopType.INFANTRY,
+        "16",
+        {StatType.ATTACK: 21.317, StatType.DEFENSE: 21.317,
+         StatType.LETHALITY: 5.325, StatType.HEALTH: 5.325},
+    ),
+    "Ursar": (
+        TroopType.LANCER,
+        "16",
+        {StatType.ATTACK: 21.317, StatType.DEFENSE: 21.317,
+         StatType.LETHALITY: 5.325, StatType.HEALTH: 5.325},
+    ),
+    "Aisling": (
+        TroopType.MARKSMAN,
+        "16",
+        {StatType.ATTACK: 21.317, StatType.DEFENSE: 21.317,
+         StatType.LETHALITY: 5.325, StatType.HEALTH: 5.325},
+    ),
 }
 _SUPPLEMENTAL_SKILL_ROWS = [
     *[
@@ -396,6 +414,116 @@ _SUPPLEMENTAL_SKILL_ROWS = [
     *[
         ("Viveca", "Widget", "Rally", "Friend", troop, "Lethality", None, 0.15,
          "Stats-based", None, None, None, None, None, None, "Both", None, "Offensive")
+        for troop in ("Infantry", "Lancer", "Marksman")
+    ],
+    # Seigel (Gen-16 Infantry) - wiki whiteoutsurvival.wiki/heroes/seigel-6/
+    # S1 "Armor of Night": "increasing Health by 25% for all troops."
+    *[
+        ("Seigel", "Skill 1", "All", "Friend", troop, "Health", None, 0.25,
+         "Stats-based", None, None, None, None, None, None, "Both", None,
+         "Defensive")
+        for troop in ("Infantry", "Lancer", "Marksman")
+    ],
+    # S2 "Night's Defense": "His Infantry suffer 20% reduced Attack, but
+    # reduces enemy Marksman and Lancer Attack by 35%."
+    ("Seigel", "Skill 2", "All", "Friend", "Infantry", "Attack", None, -0.20,
+     "Stats-based", None, None, None, None, None, None, "Both", None,
+     "Offensive"),
+    *[
+        ("Seigel", "Skill 2", "All", "Foe", troop, "Attack", None, -0.35,
+         "Stats-based", None, None, None, None, None, None, "Both", None,
+         "Offensive")
+        for troop in ("Lancer", "Marksman")
+    ],
+    # S3 "Vanguard of Eternity": "Infantry under his command take 25% less
+    # damage from normal attacks, 30% less from enemy skills."
+    ("Seigel", "Skill 3", "All", "Friend", "Infantry", "Damage Taken", None,
+     -0.25, "Stats-based", None, None, None, None, None, None, "Normal",
+     None, "Damage Taken"),
+    ("Seigel", "Skill 3", "All", "Friend", "Infantry", "Damage Taken", None,
+     -0.30, "Stats-based", None, None, None, None, None, None, "Skills",
+     None, "Damage Taken"),
+    # Widget "Blacklight Halberd" / "Hell's Vow": "increase Defender Troops'
+    # Lethality by 15%."
+    *[
+        ("Seigel", "Widget", "Garrison", "Friend", troop, "Lethality", None,
+         0.15, "Stats-based", None, None, None, None, None, None, "Both",
+         None, "Offensive")
+        for troop in ("Infantry", "Lancer", "Marksman")
+    ],
+    # Ursar (Gen-16 Lancer) - wiki whiteoutsurvival.wiki/heroes/ursar/
+    # S1 "Forest Spores": "reducing enemy troops' Attack by 25%."
+    *[
+        ("Ursar", "Skill 1", "All", "Foe", troop, "Attack", None, -0.25,
+         "Stats-based", None, None, None, None, None, None, "Both", None,
+         "Offensive")
+        for troop in ("Infantry", "Lancer", "Marksman")
+    ],
+    # S2 "Horn of the Ancients": "increasing Lancer and Marksman Lethality by
+    # 30% for 2 turns and reducing enemy troops' Defense by 30% for 1 turn."
+    # No cadence stated -> house convention (Vulcanus S3): cadence = longest
+    # stated duration = every 2 turns. CORROBORATED by the Lab Rat report
+    # FarSeer_1v1_T1InfvT1Inf_Ursarlvl2_..._013710.json: 139 observed S2
+    # triggers vs 138 predicted by every-2-turns (docs/GEN16_QA_GATE.md B16).
+    *[
+        ("Ursar", "Skill 2", "All", "Friend", troop, "Lethality", None, 0.30,
+         "Turn-based", 1.0, 0.30, 2.0, "Turns", 2.0, "Turns", "Both", None,
+         "Offensive")
+        for troop in ("Lancer", "Marksman")
+    ],
+    *[
+        ("Ursar", "Skill 2", "All", "Foe", troop, "Defense", None, -0.15,
+         "Turn-based", 1.0, -0.30, 2.0, "Turns", 1.0, "Turns", "Both", None,
+         "Defensive")
+        for troop in ("Infantry", "Lancer", "Marksman")
+    ],
+    # S3 "Poison Tips": "Lancers deal 100% extra damage every 2 attacks and
+    # increase damage received by targets by 25% for 1 turn."
+    ("Ursar", "Skill 3", "All", "Friend", "Lancer", "Damage Dealt", None,
+     0.50, "Turn-based", 1.0, 1.0, 2.0, "Strikes", 1.0, "Turns", "Skills",
+     None, "Damage Dealt"),
+    ("Ursar", "Skill 3", "All", "Foe", "Target", "Damage Taken", "Target",
+     0.125, "Turn-based", 1.0, 0.25, 2.0, "Strikes", 1.0, "Turns", "Both",
+     None, "Damage Taken"),
+    # Widget "Progenitor Spear" / "Typhoon Drums": "increasing Rally Troops'
+    # Attack by 15%."
+    *[
+        ("Ursar", "Widget", "Rally", "Friend", troop, "Attack", None, 0.15,
+         "Stats-based", None, None, None, None, None, None, "Both", None,
+         "Offensive")
+        for troop in ("Infantry", "Lancer", "Marksman")
+    ],
+    # Aisling (Gen-16 Marksman) - wiki whiteoutsurvival.wiki/heroes/aisling/
+    # S1 "Songs of the Ancestors": "increasing her troops' damage dealt by 20%."
+    *[
+        ("Aisling", "Skill 1", "All", "Friend", troop, "Damage Dealt", None,
+         0.20, "Stats-based", None, None, None, None, None, None, "Both",
+         None, "Damage Dealt")
+        for troop in ("Infantry", "Lancer", "Marksman")
+    ],
+    # S2 "Rock Storm" (wiki spells it "Rock Strom"): "Marksmen deal 150%
+    # extra damage every 3 turns while exhausted enemies reduce their damage
+    # by 30% for 1 turn."
+    ("Aisling", "Skill 2", "All", "Friend", "Marksman", "Damage Dealt", None,
+     0.50, "Turn-based", 1.0, 1.5, 3.0, "Turns", 1.0, "Turns", "Skills",
+     None, "Damage Dealt"),
+    *[
+        ("Aisling", "Skill 2", "All", "Foe", troop, "Damage Dealt", None,
+         -0.10, "Turn-based", 1.0, -0.30, 3.0, "Turns", 1.0, "Turns", "Both",
+         None, "Damage Dealt")
+        for troop in ("Infantry", "Lancer", "Marksman")
+    ],
+    # S3 "Forest Fury": "Marksman attacks deal 40% extra damage against all
+    # enemy troops every 3 turns."
+    ("Aisling", "Skill 3", "All", "Friend", "Marksman", "Damage Dealt", None,
+     0.1333, "Turn-based", 1.0, 0.40, 3.0, "Turns", 1.0, "Turns", "Skills",
+     None, "Damage Dealt"),
+    # Widget "Cord of Destiny" / "Forest Guardian": "increasing Defender
+    # Troops' Defense by 15%."
+    *[
+        ("Aisling", "Widget", "Garrison", "Friend", troop, "Defense", None,
+         0.15, "Stats-based", None, None, None, None, None, None, "Both",
+         None, "Defensive")
         for troop in ("Infantry", "Lancer", "Marksman")
     ],
 ]

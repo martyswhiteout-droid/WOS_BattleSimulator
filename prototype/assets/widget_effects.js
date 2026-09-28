@@ -23,6 +23,29 @@ window.HERO_WIDGET_EFFECTS = {
       "amount": 0.15
     }
   ],
+  "Aisling": [
+    {
+      "context": "Garrison",
+      "side": "Friend",
+      "receiver": "Infantry",
+      "attribute": "Defense",
+      "amount": 0.15
+    },
+    {
+      "context": "Garrison",
+      "side": "Friend",
+      "receiver": "Lancer",
+      "attribute": "Defense",
+      "amount": 0.15
+    },
+    {
+      "context": "Garrison",
+      "side": "Friend",
+      "receiver": "Marksman",
+      "attribute": "Defense",
+      "amount": 0.15
+    }
+  ],
   "Alonso": [
     {
       "context": "Rally",
@@ -897,6 +920,29 @@ window.HERO_WIDGET_EFFECTS = {
       "amount": 0.15
     }
   ],
+  "Seigel": [
+    {
+      "context": "Garrison",
+      "side": "Friend",
+      "receiver": "Infantry",
+      "attribute": "Lethality",
+      "amount": 0.15
+    },
+    {
+      "context": "Garrison",
+      "side": "Friend",
+      "receiver": "Lancer",
+      "attribute": "Lethality",
+      "amount": 0.15
+    },
+    {
+      "context": "Garrison",
+      "side": "Friend",
+      "receiver": "Marksman",
+      "attribute": "Lethality",
+      "amount": 0.15
+    }
+  ],
   "Sonya": [
     {
       "context": "Garrison",
@@ -917,6 +963,29 @@ window.HERO_WIDGET_EFFECTS = {
       "side": "Friend",
       "receiver": "Marksman",
       "attribute": "Lethality",
+      "amount": 0.15
+    }
+  ],
+  "Ursar": [
+    {
+      "context": "Rally",
+      "side": "Friend",
+      "receiver": "Infantry",
+      "attribute": "Attack",
+      "amount": 0.15
+    },
+    {
+      "context": "Rally",
+      "side": "Friend",
+      "receiver": "Lancer",
+      "attribute": "Attack",
+      "amount": 0.15
+    },
+    {
+      "context": "Rally",
+      "side": "Friend",
+      "receiver": "Marksman",
+      "attribute": "Attack",
       "amount": 0.15
     }
   ],

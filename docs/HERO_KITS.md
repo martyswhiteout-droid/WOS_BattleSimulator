@@ -102,9 +102,25 @@ symmetric maxed hero sheets are the modeling assumption. Real marches carry
 THREE heroes (one per class) so every class panel gets its aura; the law
 consumes per-battle panels, so auras enter automatically.
 
-## Elif / Ursar
+## Elif
 
-Target-side debuff instruments (E-NIF batteries). Tooltips not yet captured.
+Target-side debuff instrument (E-NIF batteries). Tooltips not yet captured.
+
+## Ursar (Lancer hero, Gen-16)
+
+Wiki kit, level 5 / max (whiteoutsurvival.wiki/heroes/ursar/, captured 2026-09-28 —
+no controlled panel capture yet, so per-copy level/star/gear variance is unknown;
+same provisional status as the rest of the Gen-16 trio, see MINOR-2 in
+`docs/GEN16_QA_GATE.md`):
+
+| Slot | Name | Effect (L5) |
+|---|---|---|
+| S1 | Forest Spores | reducing enemy troops' Attack by 25% (passive, all classes) |
+| S2 | Horn of the Ancients | increasing Lancer and Marksman Lethality by 30% for 2 turns and reducing enemy troops' Defense by 30% for 1 turn (cadence not stated on the wiki page; encoded every 2 turns per house convention, corroborated by the Lab Rat report — `docs/PROC_CATALOG.md` §4) (Engine: the refresh-window defect that silenced this after turn 2 was FIXED 2026-09-28 - `PATCH_NOTES.md`.) |
+| S3 | Poison Tips | Lancers deal 100% extra damage every 2 attacks and increase damage received by targets by 25% for 1 turn |
+| Widget | Typhoon Drums | increasing Rally Troops' Attack by 15% |
+
+Encoding: `wos_sim/loader.py` `_SUPPLEMENTAL_SKILL_ROWS` (Ursar block).
 
 ---
 

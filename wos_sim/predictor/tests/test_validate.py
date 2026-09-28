@@ -36,6 +36,11 @@ class TestValidate(unittest.TestCase):
         own.lead_heroes = {"Infantry": "Hank", "Lancer": "Estrella", "Marksman": "Viveca"}
         validate.validate_matchup(Matchup(own, _ok_side("garrison")))   # no raise
 
+    def test_gen16_generation_catalog_heroes_are_known(self):
+        own = _ok_side("rally")
+        own.lead_heroes = {"Infantry": "Seigel", "Lancer": "Ursar", "Marksman": "Aisling"}
+        validate.validate_matchup(Matchup(own, _ok_side("garrison")))   # no raise
+
     def test_out_of_range_quality_rejected(self):
         bad = _ok_side("rally"); bad.quality = {"Infantry": ClassQuality(tier=13, fc=99, t12_stack=40)}
         with self.assertRaises(validate.InvalidInput):

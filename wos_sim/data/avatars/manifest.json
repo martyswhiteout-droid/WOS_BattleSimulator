@@ -459,6 +459,15 @@
     "bytes": 178288
   },
   {
+    "hero": "Aisling",
+    "troop_type": "Marksman",
+    "generation": "16",
+    "file": "Aisling.png",
+    "source_media": "E:\\WOS\\Battle Simulator\\prototype\\avatars\\Aisling.png",
+    "sha1": "a0f33c3ea18f5546ec1bb25e5d3b3dddf0588b26",
+    "bytes": 218040
+  },
+  {
     "hero": "Estrella",
     "troop_type": "Lancer",
     "generation": "15",
@@ -475,6 +484,24 @@
     "source_media": "E:\\WOS\\Battle Simulator\\prototype\\avatars\\Hank.png",
     "sha1": "bbeeb6f15e716d673b1ba3d9eb539c130d0fa61e",
     "bytes": 198142
+  },
+  {
+    "hero": "Seigel",
+    "troop_type": "Infantry",
+    "generation": "16",
+    "file": "Seigel.png",
+    "source_media": "E:\\WOS\\Battle Simulator\\prototype\\avatars\\Seigel.png",
+    "sha1": "43841c690ea3bee52dd38d269039275115b9742a",
+    "bytes": 204753
+  },
+  {
+    "hero": "Ursar",
+    "troop_type": "Lancer",
+    "generation": "16",
+    "file": "Ursar.png",
+    "source_media": "E:\\WOS\\Battle Simulator\\prototype\\avatars\\Ursar.png",
+    "sha1": "daf81683f5d902a49bee2bc6a81cf6838ac18fdd",
+    "bytes": 245483
   },
   {
     "hero": "Viveca",
