@@ -59,8 +59,13 @@ def evaluate(n: int = 200, seed: int = 4471):
         eng_winner = "own" if fc.p_win.p >= 0.5 else "enemy"
         own_surv = 1.0 - fc.army_losses["own"].median / 100.0
         near_even = "coin" if fc.p_win.p not in (0.0, 1.0) or "coin_flip" in (fc.engine_note or "") else ""
-        # honest near-even flag from engine_meta note
-        near = "Y" if "coin flip" in (fc.engine_note or "").lower() or "near-even" in (fc.engine_note or "").lower() else "-"
+        # honest near-even flag: read the Forecast's own flag fields. The note-text
+        # match used before 2026-09-28 ("near-even" in engine_note) was satisfied by
+        # the directional note "... this battle is not near-even" (winprob_calibrated,
+        # since 41a17ea), so every miss counted as flagged and the silent-miss gate
+        # could never fail (Gen-16 QA gate Round 2, R2-MAJOR-1).
+        near = "Y" if (bool(getattr(fc, "near_even", False))
+                       or str(getattr(fc, "confidence", "")) == "coin_flip") else "-"
         rows.append({
             "id": aid, "real": exp["real_winner"], "eng": eng_winner,
             "match": eng_winner == exp["real_winner"],
