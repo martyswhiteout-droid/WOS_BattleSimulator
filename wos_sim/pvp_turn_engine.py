@@ -600,6 +600,9 @@ def _backline_targets(owner: str, slot: str) -> tuple[TroopType, ...]:
 
 
 def _hero_skill_start_turn(hero: str, slot: str) -> int:
+    """Explicit first-fire overrides. Since 2026-09-30 every turn-cadence skill
+    defaults to firing first at turn N (see _make_hero_skill); the entries here
+    are kept as documentation of the measured cases (both equal their N)."""
     key = (hero.casefold(), slot)
     if key == ("cara", "skill_3"):
         return 2
@@ -715,6 +718,18 @@ def _make_hero_skill(hero: str, source: SkillSource, rows: tuple[SkillEffect, ..
         suppress_own_stat_passives=suppress_own_stat_passives,
         start_turn=_hero_skill_start_turn(hero, slot),
     )
+    # An "every N turns" skill fires first at the END of its first cycle (turn
+    # N), then every N: MEASURED on Vulcanus S3 (turns 3, 6, 9 ... - the Type-1
+    # law's clock, troop-passives.md) and Ahmose S1 (turns 5, 10, ... - the
+    # 2026-09-29 ladder: 673 turns -> 134 fires, which a turn-1 start would
+    # make 135). Before 2026-09-30 the default start was turn 1 (Gen-16 QA
+    # gate Round 4 N8). Per-strike / per-attack cadences use attack counters
+    # and chance skills have no cadence, so neither is touched. Explicit
+    # per-hero starts (_hero_skill_start_turn) are kept when later than N.
+    freq = _skill_frequency(skill)
+    unit = _skill_trigger_unit(skill)
+    if freq and freq > 1 and unit in (None, TriggerUnit.TURNS):
+        skill.start_turn = max(skill.start_turn, int(freq))
     return skill
 
 

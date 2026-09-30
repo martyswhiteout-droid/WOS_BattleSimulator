@@ -117,6 +117,8 @@ Pure chance rows (probability p, no cadence). Effects are per-proc (`amount_per_
 
 ## 4. Deterministic-cadence hero skills (NOT chance — the clock instruments)
 
+> **Phase (2026-09-30):** every-N-turn skills fire first at turn N (end of the first cycle) and then every N — measured on Vulcanus S3 (3, 6, 9) and Ahmose S1 (5, 10). The engine used turn 1 as the first fire for all but Ahmose/Cara until 2026-09-30 (`PATCH_NOTES.md`).
+
 `probability=1.0` cadence rows; their counters clock battles (`n = floor(T/k)`, floor convention
 Martin-confirmed in report_001 notes and triangulated for Vulcanus S3 2026-07-18).
 

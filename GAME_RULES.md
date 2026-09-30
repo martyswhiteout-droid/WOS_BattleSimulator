@@ -153,6 +153,11 @@ Final stat = TroopBase × (1 + Σ standard bonuses) × (1 + Σ special bonuses, 
   per-strike 1-turn rows of Rufus S2 / Dominic S2 / Elif S3 / Ahmose S3 / Logan
   S1, consecutive chance procs). The pre-2026-09-28 engine kept the first
   firing's start and went dark after the first window (`PATCH_NOTES.md`).
+- **"Every N turns" skills fire at the END of each cycle (turns N, 2N, 3N …),
+  not on turn 1** — measured on Vulcanus S3 (3, 6, 9; the Type-1 clock) and
+  Ahmose S1 (5, 10; 673 turns → 134 fires). Engine default since 2026-09-30
+  (`PATCH_NOTES.md`); per-strike/per-attack cadences count attack events
+  from 0 and are unaffected.
 
 ### Battle formula hypotheses (sources reviewed 2026-07-02, to be FITTED)
 

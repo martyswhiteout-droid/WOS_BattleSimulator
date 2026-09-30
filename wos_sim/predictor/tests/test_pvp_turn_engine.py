@@ -403,7 +403,8 @@ class TestCatalogCoverage(unittest.TestCase):
                               TroopType.INFANTRY)
 
         self.assertEqual(trigger_turns(vulcanus_2), [5, 10, 15, 20, 25])
-        self.assertEqual(trigger_turns(vulcanus_3), [1, 4, 7, 10, 13, 16, 19, 22, 25])
+        # every-N-turn skills fire first at turn N (Vulcanus S3 measured on 3, 6, 9 ...)
+        self.assertEqual(trigger_turns(vulcanus_3), [3, 6, 9, 12, 15, 18, 21, 24])
         self.assertEqual(trigger_turns(cara_3, 8), [2, 4, 6, 8])
         self.assertEqual(trigger_turns(ligeia_2, 8), [2, 4, 6, 8])
         # Ahmose S1: 4 attacks then a pause -> fires on turns 5, 10, ... (measured 2026-09-29)
@@ -1138,8 +1139,9 @@ class TestCatalogCoverage(unittest.TestCase):
             TroopType.INFANTRY: TypeStack(
                 TroopType.INFANTRY, 6, 200, 200, dict(astat), 100),
         }
+        # Vulcanus S3 fires first at turn 3 (end of its first 3-turn cycle, 2026-09-30)
         triggers = _trigger_count_for_skill(
-            skill, 1, stacks, 0, random.Random(0), {})
+            skill, 3, stacks, 0, random.Random(0), {})
         self.assertTrue(triggers)
 
 
@@ -1668,49 +1670,52 @@ class TestGen16EngineSemantics(unittest.TestCase):
     wiring bug (wrong owner class, wrong trigger troop, engine refresh
     regression) fails here even if the SkillBook rows are correct."""
 
-    def _ursar_skill2_first_four_turns(self):
+    def _ursar_skill2_first_turns(self, upto=5):
         own = _g16_side("rally", {"Lancer": "Ursar"}, total=2_000_000)
         enemy = _g16_side("garrison", {}, panel_val=5.01, total=2_000_000)
         con = _g16_build(own, enemy)
         defs, merged = _g16_defs(con, {"rate": 3.0})
         _res, rec = _g16_run_recorded(con, defs, merged, seed=101)
-        first_four = {turn: mods for turn, mods, _fronts in rec if turn <= 4}
-        self.assertEqual(set(first_four), {1, 2, 3, 4})
-        return first_four
+        first = {turn: mods for turn, mods, _fronts in rec if turn <= upto}
+        self.assertEqual(set(first), set(range(1, upto + 1)))
+        return first
 
     def _assert_ursar_skill2_turn(self, mods, turn):
+        # Ursar S2: every 2 turns, first fire on turn 2 (end of the first cycle);
+        # Lethality +30% for 2 turns (2-3, 4-5, ...), enemy Defense -30% for 1
+        # turn (2, 4, ...). Turn 1 carries nothing.
+        want_leth = 0.30 if turn >= 2 else 0.0
         for troop in (TroopType.LANCER, TroopType.MARKSMAN):
             self.assertAlmostEqual(
-                mods.stat.get(("attacker", troop, L), 0.0), 0.30, places=9,
+                mods.stat.get(("attacker", troop, L), 0.0), want_leth, places=9,
                 msg=f"turn {turn} {troop} Lethality")
         self.assertAlmostEqual(
             mods.stat.get(("attacker", TroopType.INFANTRY, L), 0.0), 0.0, places=9)
-        want_def = -0.30 if turn in (1, 3) else 0.0
+        want_def = -0.30 if (turn >= 2 and turn % 2 == 0) else 0.0
         for troop in (TroopType.INFANTRY, TroopType.LANCER, TroopType.MARKSMAN):
             self.assertAlmostEqual(
                 mods.stat.get(("defender", troop, D), 0.0), want_def, places=9,
                 msg=f"turn {turn} {troop} Defense")
 
     def test_ursar_skill2_first_window_applies_lethality_and_defense(self):
-        """Ursar S2's FIRST window (turns 1-2) must apply on every engine:
-        own Lancer+Marksman Lethality +30% on turns 1 and 2, enemy Defense -30%
-        on turn 1 only (1-turn duration). This half is NOT subject to the
-        refresh-window limitation, so it must never be silenced."""
-        first_four = self._ursar_skill2_first_four_turns()
-        for turn in (1, 2):
-            self._assert_ursar_skill2_turn(first_four[turn], turn)
+        """Ursar S2's FIRST window: nothing on turn 1, then on turn 2 (the end of
+        the first 2-turn cycle) own Lancer+Marksman Lethality +30% and enemy
+        Defense -30%; turn 3 keeps the Lethality (2-turn window) with no
+        Defense debuff (1-turn duration). First-fire-at-turn-N rule, 2026-09-30."""
+        first = self._ursar_skill2_first_turns()
+        for turn in (1, 2, 3):
+            self._assert_ursar_skill2_turn(first[turn], turn)
 
-    def test_ursar_skill2_turns_3_and_4_stay_live_after_refresh(self):
-        """Ursar S2 (every 2 turns, 2-turn window) re-fires exactly as its previous
-        window ends. The refreshed window must re-anchor on the newest firing so
-        turns 3 and 4 carry the rows again: own Lancer+Marksman Lethality +30%
-        on both, enemy Defense -30% on turn 3 only. Before the 2026-09-28 fix
-        _add_active_effect kept the FIRST firing's start and the skill went dark
-        from turn 3 on (docs/GEN16_QA_GATE.md MAJOR-1; PATCH_NOTES.md). This test
-        was an expectedFailure tripwire until the fix landed."""
-        first_four = self._ursar_skill2_first_four_turns()
-        for turn in (3, 4):
-            self._assert_ursar_skill2_turn(first_four[turn], turn)
+    def test_ursar_skill2_turns_4_and_5_stay_live_after_refresh(self):
+        """Ursar S2 re-fires on turn 4 exactly as its previous window (2-3) ends.
+        The refreshed window must re-anchor on the newest firing so turns 4 and 5
+        carry the rows again: Lethality +30% on both, enemy Defense -30% on turn
+        4 only. Before the 2026-09-28 fix _add_active_effect kept the FIRST
+        firing's start and the skill went dark after its first window
+        (docs/GEN16_QA_GATE.md MAJOR-1; PATCH_NOTES.md)."""
+        first = self._ursar_skill2_first_turns()
+        for turn in (4, 5):
+            self._assert_ursar_skill2_turn(first[turn], turn)
 
     def test_ursar_skill3_deals_damage_every_two_lancer_strikes_and_debuffs_enemy_front(self):
         own = _g16_side("rally", {"Lancer": "Ursar"}, total=2_000_000)

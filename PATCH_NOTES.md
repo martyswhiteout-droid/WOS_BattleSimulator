@@ -2,6 +2,12 @@
 
 Newest first. Engine changes carry their gate results (`py -m wos_sim.backtest` = G12, `py -m pytest wos_sim`, `py -m wos_sim.regression`).
 
+## 2026-09-30 (evening) — every-N-turn skills fire first at turn N
+
+**Engine.** A hero skill described as "every N turns" now fires first at the END of its first cycle (turn N) and then every N turns. Before, 15 such skills fired on turn 1 (Vulcanus S3, Bradley S3, Hank S3, Flora S3, Hendrik S2/S3, Aisling S2/S3, Ursar S2, Gordon S2/S3, Lloyd S2, Jeronimo S3, Sonya S3, Wayne S1, Renee S1); only Ahmose S1 (turn 5) and Cara S3 (turn 2) had explicit starts. Evidence: Vulcanus S3 fires on turns 3, 6, 9 (the Type-1 law's clock, `troop-passives.md`), and Ahmose S1 on 5, 10 (673 turns → 134 fires; a turn-1 start would give 135). Uptime is unchanged; the first window moves later and trigger counts drop by one per battle. Implemented in `_make_hero_skill` (`start_turn = max(explicit, N)` for turn-cadence skills); per-strike, per-attack and chance skills are untouched. Tests: cadence table (Vulcanus S3 → 3, 6, 9 …), Ursar S2 window tests (nothing on turn 1; Lethality 2–3 and 4–5, Defense on 2 and 4), the no-Marksmen captain-trigger test moved to turn 3.
+
+**Gates.** `py -m pytest wos_sim` 318 passed / 2 xfailed; G12 winner lock 7/13 (baseline 7), VERDICT PASS, every displayed p_win identical; composition anchors identical; regression only the pre-existing A1–A4 line (A1 8 → 9 turns); 22-battle calibration unchanged (calls 16/22, Brier 0.2179 / LOO 0.2177, no p_win move > 0.05).
+
 ## 2026-09-30 — Ahmose Viper Formation: 5-turn cycle, duplicate copies share one status; Norah ladder; A05 record corrected
 
 Source: Martin's 2026-09-29 Gatot-clock ladders (`wos_sim/data/experiments/Norah_Ahmose_2026-09-29`, 10 Type-1 reports ingested by Codex, registered in the corpus).
