@@ -65,6 +65,7 @@ FOLDER_PREFIXES = {
     "Meuller_Alpaca_v5_8_Battle": None,
     "FarSeerGatot_v3": None,
     "AlpacaGatot_FC1_T6_LanMM": None,
+    "Norah_Ahmose_2026-09-29": None,
 }
 
 # Section D: legacy free-text summaries at the experiments root.

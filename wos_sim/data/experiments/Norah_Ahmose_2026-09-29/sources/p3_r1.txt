@@ -1,0 +1,84 @@
+1 Gatot vs 3 Infantry (No heroes)
+X:767Y:489
+Local Time 
+2026-09-2922:44:33
+Battle Overview
+DEFEAT!
+[RTS]Colonel Muller
+[Labjminimart
+X:770Y:488
+X:767Y:492
+-0
+3
+Troops
+0
+Losses
+0
+Injured
+3
+0
+0
+Lightly Injured
+0
+0
+Survivors
+1
+Troop Power Comparison
+Infantry
+Lv.1.0
+3
+Stat Bonuses
++189.1%
+InfantryAttack
++172.8%
+-181.7%
+Infantry Defense
+-170.8%
++112.0%
+Infantry Lethality
++10.0%
++108.7%
+Infantry Health
++2.0%
++189.1%
+LancerAttack
++12.0%
++171.2%
+Lancer Defense
++10.0%
++105.3%
+Lancer Lethality
+-10.0%
+-102.6%
+Lancer Health
++2.0%
++189.1%
+Marksman Attack
++12.0%
++177.2%
+Marksman Defense
++10.0%
++121.2%
+MarksmanLethality
++10.0%
++118.6%
+Marksman Health
++4.0%
+Skill Details
+Infantry Hero: Vacant
+Gatot
+Triggered
+Kills
+Kills
+Triggered
+458
+Defender
+[RTS]Colonel Maller
+[RTS|MartysOtherFarm
+温1
+U
+0
+[RTSnanomart
+温1
+口
+3

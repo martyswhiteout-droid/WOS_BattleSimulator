@@ -1,0 +1,80 @@
+1 Gatot vs 3 Infantry (no Nora)
+X:767Y:489
+Local Time
+2026-09-2922:27:42
+BattleOverview
+VICTORY!
+[Lab]MartysOtherFarm
+[RTS]Martys Assistant
+X:765Y:487
+X:770Y:490
+6
+Troops
+3
+0
+Losses
+0
+0
+Injured
+3
+Lightly Injured
+0
+0
+1
+Survivors
+0
+Troop Power Comparison
+Infantry
+Lv.1.0
+Lv.1.0
+3
+Stat Bonuses
++198.3%
+InfantryAttack
++12.2%
++196.3%
+Infantry Defense
++2.2%
++10.0%
+InfantryLethality
++0.0%
++2.0%
+Infantry Health
++0.0%
++24.8%
+Lancer Attack
++12.2%
++22.8%
+Lancer Defense
++2.2%
++10.0%
+Lancer Lethality
++0.0%
++2.0%
+Lancer Health
++0.0%
++12.0%
+Marksman Attack
++12.2%
++10.0%
+Marksman Defense
++3.2%
++10.0%
+Marksman Lethality
++0.0%
++4.0%
+Marksman Health
++0.0%
+Skill Details
+Gatot
+Infantry Hero: Vacant
+Triggered
+Kills
+Kills
+Triggered
+281
+XAttacker
+[Lab]MartysOtherFarm
+温1
+3
+0

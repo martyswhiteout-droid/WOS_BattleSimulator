@@ -1,0 +1,300 @@
+{
+  "schema_version": 2,
+  "_type": "experiment_count",
+  "type": 1,
+  "battle_date": "2026-09-29 22:39:27",
+  "recommended_filename": "A02_minimart_v_ColonelMueller_1v3_T6InfvT1Inf_Gatot_2xAhmose_CaptainS1L1_1JoinersS1L1_20260929_223927.json",
+  "setup": "1 ordinary T6 Infantry attacker with Gatot vs 3 ordinary T1 Infantry defender; 2 Ahmose copies: captain S1 level 1, 1 joiners S1 level 1.",
+  "outcome": {
+    "winner": "attacker",
+    "attacker_result": "victory",
+    "defender_result": "defeat"
+  },
+  "turn_inference": {
+    "turns": 673,
+    "turns_range": [
+      673,
+      673
+    ],
+    "method": "gatot_kings_bestowal_trigger_count",
+    "clock_hero": "Gatot",
+    "cadence": "King's Bestowal triggers on each attack by Gatot's Infantry; one attacker Infantry unit.",
+    "trigger_count": 673,
+    "assumptions": [
+      "Turn count is inferred using the established local Gatot clock convention; not an explicit printed battle-duration field.",
+      "The trigger count itself is directly visible; Ahmose totals are not used as an independent turn clock."
+    ]
+  },
+  "attacker": {
+    "name": "[Lab]minimart",
+    "state": null,
+    "alliance": "Lab",
+    "coords": "X:767 Y:492",
+    "role": "attacker",
+    "power_loss": 0,
+    "troops": 1,
+    "losses": 0,
+    "injured": 0,
+    "lightly_injured": 0,
+    "survivors": 1,
+    "kills": null,
+    "deployed_class": "Infantry",
+    "tier_display": "Lv. 6.0",
+    "t12_skill_levels": null,
+    "stats_pct": {
+      "Infantry": {
+        "Attack": 172.8,
+        "Defense": 170.8,
+        "Lethality": 10,
+        "Health": 2
+      },
+      "Lancer": {
+        "Attack": 12,
+        "Defense": 10,
+        "Lethality": 10,
+        "Health": 2
+      },
+      "Marksman": {
+        "Attack": 12,
+        "Defense": 10,
+        "Lethality": 10,
+        "Health": 4
+      }
+    },
+    "stats_capture": {
+      "attack_defense": "visible",
+      "lethality_health": "visible",
+      "notes": "All 12 stat rows read independently from this report; percentages retain the displayed values."
+    },
+    "lead_heroes": {
+      "Infantry": {
+        "name": "Gatot",
+        "level": 20,
+        "stars": null
+      }
+    },
+    "hero_skills": [
+      {
+        "hero": "Gatot",
+        "slot": "Skill 1",
+        "name": "Golden Guard",
+        "level": null,
+        "effect": "Increases own Infantry Defense; level ladder is 6%/12%/18%/24%/30%. Applied level is not visible in this PDF.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "uncertain"
+      },
+      {
+        "hero": "Gatot",
+        "slot": "Skill 2",
+        "name": "King's Bestowal",
+        "level": null,
+        "effect": "Grants Infantry a shield each time they attack, lasting 1 turn; protection is Attack multiplied by 6%/12%/18%/24%/30% according to skill level. Applied level is not visible in this PDF.",
+        "triggers": 673,
+        "kills": 0,
+        "status": "uncertain"
+      }
+    ],
+    "troop_passives_active": [
+      {
+        "class": "Infantry",
+        "skill": "Master Brawler",
+        "unlock": "T1",
+        "effect": "+10% attack damage to Lancers",
+        "applies_in_this_battle": false,
+        "reason": "Opponent fields only Infantry."
+      }
+    ],
+    "specials": []
+  },
+  "defender": {
+    "name": "[RTS]Colonel Müller",
+    "state": null,
+    "alliance": "RTS",
+    "coords": "X:770 Y:488",
+    "role": "garrison",
+    "power_loss": -9,
+    "troops": 3,
+    "losses": 0,
+    "injured": 3,
+    "lightly_injured": 0,
+    "survivors": 0,
+    "kills": 0,
+    "deployed_class": "Infantry",
+    "tier_display": "Lv. 1.0",
+    "t12_skill_levels": null,
+    "stats_pct": {
+      "Infantry": {
+        "Attack": 306.7,
+        "Defense": 299.4,
+        "Lethality": 112,
+        "Health": 108.7
+      },
+      "Lancer": {
+        "Attack": 189.1,
+        "Defense": 171.2,
+        "Lethality": 105.3,
+        "Health": 102.6
+      },
+      "Marksman": {
+        "Attack": 189.1,
+        "Defense": 177.2,
+        "Lethality": 121.2,
+        "Health": 118.6
+      }
+    },
+    "stats_capture": {
+      "attack_defense": "visible",
+      "lethality_health": "visible",
+      "notes": "All 12 stat rows read independently from this report; percentages retain the displayed values."
+    },
+    "lead_heroes": {
+      "Infantry": {
+        "name": "Ahmose",
+        "level": 51,
+        "stars": null
+      }
+    },
+    "hero_skills": [
+      {
+        "hero": "Ahmose",
+        "slot": "Skill 1",
+        "name": "Viper Formation",
+        "level": 1,
+        "effect": "Ahmose revives the lost art of ancient guardians. His Infantry pauses the attack once every four times, reducing damage taken by Lancers and Marksmen by 10% and Infantry by 10% for 2 turns.",
+        "triggers": 268,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Ahmose",
+        "slot": "Skill 2",
+        "name": "Prayer of Flame",
+        "level": 1,
+        "effect": "Ahmose amplifies the combat spirit of friendly Infantry with the power of the Fire Crystal, increasing their damage by 20%.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Ahmose",
+        "slot": "Skill 3",
+        "name": "Blade of Light",
+        "level": 1,
+        "effect": "Ahmose infuses friendly Infantry's weapons with the essence of Fire Crystals, increasing his Infantries' damage dealt per attack by 12% and the target's damage taken by 5% for 1 turn.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Ahmose",
+        "slot": "Skill 1 (joiner 1; not separately reported)",
+        "name": "Viper Formation",
+        "level": 1,
+        "effect": "Ahmose revives the lost art of ancient guardians. His Infantry pauses the attack once every four times, reducing damage taken by Lancers and Marksmen by 10% and Infantry by 10% for 2 turns.",
+        "triggers": null,
+        "kills": null,
+        "status": "identified"
+      }
+    ],
+    "troop_passives_active": [
+      {
+        "class": "Infantry",
+        "skill": "Master Brawler",
+        "unlock": "T1",
+        "effect": "+10% attack damage to Lancers",
+        "applies_in_this_battle": false,
+        "reason": "Opponent fields only Infantry."
+      }
+    ],
+    "specials": [],
+    "participants": [
+      {
+        "player": "[RTS]Colonel Müller",
+        "is_captain": null,
+        "flag_hero": null,
+        "troops": 1,
+        "kills": 0,
+        "power_loss": -3,
+        "rows": []
+      },
+      {
+        "player": "[RTS]MartysOtherFarm",
+        "is_captain": false,
+        "flag_hero": "Ahmose",
+        "troops": 1,
+        "kills": 0,
+        "power_loss": -3,
+        "rows": []
+      },
+      {
+        "player": null,
+        "is_captain": null,
+        "flag_hero": null,
+        "troops": 1,
+        "kills": 0,
+        "power_loss": -3,
+        "rows": []
+      }
+    ],
+    "joiner_flags": [
+      "Ahmose"
+    ]
+  },
+  "notes": [
+    "Source PDF page 2, report 2 left-to-right; experiment A02. Battle tile X:767 Y:489; timestamp is displayed Local Time (timezone not printed). PDF SHA256 23c19734d057bc48dc92c30dd2c78bd31107efd2a998b04552d39c21ebc25589.",
+    "Attacker is RIGHT/RED with sword icon; defender is LEFT/BLUE with shield icon. DEFEAT refers to the left-side defender, so the attacker won.",
+    "Troop icons: attacker ordinary T6 Infantry, count 1; defender ordinary T1 Infantry, count 3. No Fire Crystal badge is visible on either troop card. No FC1 assumption carried from earlier experiments.",
+    "Hero card Lv. is hero experience level, separate from expedition skill level. Gatot is Lv.33 on page 1 and Lv.20 on pages 2-3. Only his first two expedition skill rows are displayed; no active Royal Legion row is recorded.",
+    "Gatot skill names and general effect descriptions mapped from local wos_sim/data/skill_display/hero_skills.json. These reports do not show Gatot skill levels; effect percentage is therefore not selected from the level ladder.",
+    "Skill kills are printed as '-' and normalized to 0, following the existing corpus convention. No numeric direct-skill kill was shown.",
+    "Type 1: ordinary T1/T6 Infantry and the displayed fixed-effect/fixed-cadence skills; no visible chance-based skills.",
+    "Ahmose descriptions transcribed from page 2 report 1 (all three level-1 tooltips) and page 3 report 2 (Viper Formation level 2). User confirms unchanged S2/S3=1 in the upgraded tests.",
+    "Skill Details displayed totals: Ahmose S1/S2/S3=268/1/1. Do not assign the S1 total to each copy. Per-copy trigger counts are not separately printed.",
+    "Skill Details shows an Ahmose hero Lv.51; the user-specified level 1 refers to skills, not that hero experience level. Page 2 report 2 separately shows the MartysOtherFarm joiner Ahmose at hero Lv.1.",
+    "Defender setup: 2 Ahmose copies = 1 captain plus 1 joiners. Captain skill levels: S1/S2/S3=1/1/1. Joiner skill levels are 1/1/1 per user; only their flag Skill 1 is represented as a joiner contribution.",
+    "The overview names the defended account; this is not treated as proof of which participant supplies the garrison captain hero. Unproven player-to-captain assignments remain null.",
+    "Third participant is outside the supplied crop; name is null. One troop and -3 power are the residuals of side totals after the two visible 1-troop/-3 cards. Kills=0 follows from the zero side casualties on the opponent. The hidden participant is not assigned a guessed name.",
+    "Participant rows are included only for expanded casualty tables. Injured displayed as -1 is normalized to casualty count 1. Collapsed rows remain []."
+  ],
+  "source_images": [
+    "E:/WOS/Screeenshots/Norah_AhmoseTests.pdf",
+    "pdf_page_2_report_2",
+    "sources/p2_r2.png",
+    "battle_overview",
+    "troop_power_comparison",
+    "stat_bonuses",
+    "skill_details"
+  ],
+  "_extraction": {
+    "extracted_by": "Codex: local RapidOCR ONNX plus visual verification of every report",
+    "timestamp": "2026-09-29",
+    "ocr_confidence": "high",
+    "manual_overrides": [
+      "User specifies four Norah experiments and six Ahmose experiments, including one zero-hero control per series.",
+      "User specifies all tested Norah skills are level 1; all Ahmose skills are level 1 except captain Viper Formation level 2 in page 3 reports 2 and 3.",
+      "User specifies page 3 report 2 has captain Ahmose S1/S2/S3=2/1/1 plus two Ahmose joiners at 1/1/1; page 3 report 3 has only captain Ahmose at 2/1/1 and no Ahmose joiners.",
+      "Troop icons, side roles, small counters and hero portraits were visually checked because OCR sometimes omits one-digit values or reads icons as numbers."
+    ]
+  },
+  "_validation": {
+    "arithmetic_checks": "pass",
+    "missing": [
+      "attacker.state",
+      "defender.state",
+      "attacker.lead_heroes.Infantry.stars",
+      "attacker.hero_skills[0].level",
+      "attacker.hero_skills[1].level",
+      "specials (special-bonus popup not provided)",
+      "defender.lead_heroes.Infantry.stars",
+      "defender.hero_skills[joiner 1].triggers (not separately reported)",
+      "attacker.kills (side total not printed in supplied crop)",
+      "defender.participants[].is_captain (combat-captain player identity not explicitly identified)",
+      "defender.participants[2].player (third card outside supplied crop)",
+      "defender.participants[].flag_hero (collapsed hero cards)"
+    ],
+    "suspicions": [
+      "Gatot S2=673 repeats in all three level-1 Ahmose reports. Each separate Skill Details panel was visually checked; keep the reported value. This is not an OCR carry-forward."
+    ]
+  }
+}

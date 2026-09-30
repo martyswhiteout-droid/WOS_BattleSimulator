@@ -1,0 +1,92 @@
+1 Gatot vs 3 Infantry (1 Ahmose with 1 Lvl 2 Viper formation)
+X:767Y:489
+Local Time
+2026-09-2922:48:03
+Battle Overview
+DEFEAT!
+[RTSJnanomart
+[Labjminimart
+X:765Y:489
+X:767Y:492
+6
+O
+3
+Troops
+0
+Losses
+0
+3
+Injured
+0
+0
+LightlyInjured
+0
+0
+Survivors
+Skill Details
+Infantry
+Ahmose
+Gatot
+Triggered
+Kills
+Kills
+Triggered
+Lv.1.0
+Lv.6.0
+3
+141
+Stat Bonuses
+705
++306.7%
+Ilnfantry Attack
++172.8%
++299.4%
+InfantryDefense
++170.8%
+[RTSjnanomart
++112.0%
+InfantryLethality
++10.0%
++108.7%
+Infantry Health
++2.0%
++189.1%
+Lancer Attack
++12.0%
+Lightly
+Kills
+Losses
+Injured
+Survivors
++171.2%
+Lancer Defense
++10.0%
+Injured
++105.3%
+Lancer Lethality
++10.0%
+D
+[RTS]MartysOtherFarm
++102.6%
+Lancer Health
++2.0%
+温1
++189.1%
+MarksmanAttack
++12.0%
++177.2%
+MarksmanDefense
++10.0%
++121.2%
+MarksmanLethality
++10.0%
+Lightly
+Kills
+Losses
+Injured
+Survivors
+Injured
++118.6%
+MarksmanHealth
++4.0%
+0

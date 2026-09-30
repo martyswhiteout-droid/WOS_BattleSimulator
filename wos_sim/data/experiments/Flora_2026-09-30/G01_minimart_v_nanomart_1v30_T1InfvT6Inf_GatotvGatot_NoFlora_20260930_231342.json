@@ -1,0 +1,291 @@
+{
+ "schema_version": 2,
+ "_type": "experiment_count",
+ "type": 1,
+ "battle_date": "2026-09-30 23:13:42",
+ "recommended_filename": "G01_minimart_v_nanomart_1v30_T1InfvT6Inf_GatotvGatot_NoFlora_20260930_231342.json",
+ "setup": "1 ordinary T1 Infantry attacker ([Lab]minimart, captain Gatot) vs a 30-troop Lv. 6.0 (T6) Infantry garrison (3 accounts x 10 troops; defended account [RTS]nanomart) with its own Gatot and no Flora; the garrison wins and the attacker's single troop is injured (the no-Flora baseline of the Flora-on-the-killer-side series).",
+ "outcome": {
+  "winner": "defender",
+  "attacker_result": "defeat",
+  "defender_result": "victory"
+ },
+ "turn_inference": {
+  "turns": 52,
+  "turns_range": [
+   52,
+   52
+  ],
+  "method": "gatot_kings_bestowal_trigger_count",
+  "clock_hero": "Gatot",
+  "cadence": "King's Bestowal triggers on each attack by Gatot's Infantry; one attacker Infantry unit; the garrison's Gatot displays the identical count.",
+  "trigger_count": 52,
+  "assumptions": [
+   "Turn count is inferred using the established local Gatot clock convention (one King's Bestowal trigger per attack/turn); it is not an explicit printed battle-duration field. Martin (2026-09-30) specifies the Skill 2 count as the turn clock for this series.",
+   "Both sides' Gatot Skill 2 rows read the same count (52/52); the attacker's own row is the clock (single attacker Infantry unit)."
+  ]
+ },
+ "attacker": {
+  "name": "[Lab]minimart",
+  "state": null,
+  "alliance": "Lab",
+  "coords": "X:767 Y:492",
+  "role": "attacker",
+  "power_loss": -3,
+  "troops": 1,
+  "losses": 0,
+  "injured": 1,
+  "lightly_injured": 0,
+  "survivors": 0,
+  "kills": null,
+  "deployed_class": "Infantry",
+  "tier_display": "Lv. 1.0",
+  "t12_skill_levels": null,
+  "stats_pct": {
+   "Infantry": {
+    "Attack": 172.8,
+    "Defense": 170.8,
+    "Lethality": 10,
+    "Health": 2
+   },
+   "Lancer": {
+    "Attack": 12,
+    "Defense": 10,
+    "Lethality": 10,
+    "Health": 2
+   },
+   "Marksman": {
+    "Attack": 12,
+    "Defense": 10,
+    "Lethality": 10,
+    "Health": 4
+   }
+  },
+  "stats_capture": {
+   "attack_defense": "visible",
+   "lethality_health": "visible",
+   "notes": "All 12 attacker (right-column) percentages read from this screenshot; not copied from an earlier report. Low-resolution screenshot: digits read at high magnification."
+  },
+  "lead_heroes": {
+   "Infantry": {
+    "name": "Gatot",
+    "level": null,
+    "stars": null
+   }
+  },
+  "hero_skills": [
+   {
+    "hero": "Gatot",
+    "slot": "Skill 1",
+    "name": "Golden Guard",
+    "level": null,
+    "effect": "Gatot commands his troops with imperial guard tactics, increasing his Infantry’s Defense by 6%/12%/18%/24%/30% . Skill level is not visible in this screenshot; this is the reference level ladder, not an assumed applied value.",
+    "triggers": 1,
+    "kills": 0,
+    "status": "uncertain"
+   },
+   {
+    "hero": "Gatot",
+    "slot": "Skill 2",
+    "name": "King's Bestowal",
+    "level": null,
+    "effect": "The great kings blesses Gatot’s Infantry, granting Infantry a Shield with protection equal to Attack* 6%/12%/18%/24%/30% each time they attack, for 1 turn. Skill level is not visible in this screenshot; this is the reference level ladder, not an assumed applied value.",
+    "triggers": 52,
+    "kills": 0,
+    "status": "uncertain"
+   }
+  ],
+  "troop_passives_active": [
+   {
+    "class": "Infantry",
+    "skill": "Master Brawler",
+    "unlock": "T1",
+    "effect": "+10% attack damage to Lancers",
+    "applies_in_this_battle": false,
+    "reason": "Opponent fields only Infantry."
+   }
+  ],
+  "specials": []
+ },
+ "defender": {
+  "name": "[RTS]nanomart",
+  "state": null,
+  "alliance": "RTS",
+  "coords": "X:765 Y:489",
+  "role": "garrison",
+  "power_loss": 0,
+  "troops": 30,
+  "losses": 0,
+  "injured": 0,
+  "lightly_injured": 0,
+  "survivors": 30,
+  "kills": 1,
+  "deployed_class": "Infantry",
+  "tier_display": "Lv. 6.0",
+  "t12_skill_levels": null,
+  "stats_pct": {
+   "Infantry": {
+    "Attack": 198.3,
+    "Defense": 188.3,
+    "Lethality": 0,
+    "Health": 0
+   },
+   "Lancer": {
+    "Attack": 24.8,
+    "Defense": 14.8,
+    "Lethality": 0,
+    "Health": 0
+   },
+   "Marksman": {
+    "Attack": 12,
+    "Defense": 3,
+    "Lethality": 0,
+    "Health": 0
+   }
+  },
+  "stats_capture": {
+   "attack_defense": "visible",
+   "lethality_health": "visible",
+   "notes": "Garrison column (left) read from this low-resolution screenshot at high magnification; all 12 values legible and consistent with the panel's colour coding (green = higher than the other side; the two-digit Lancer values are unmistakable next to the three-digit Infantry values). Lancer Attack/Defense read +24.8/+14.8, NOT the +229.3/+219.3 in Martin's list (see _validation.suspicions). The Garrison Stats Source selector is not displayed, so the source account is not established."
+  },
+  "lead_heroes": {
+   "Infantry": {
+    "name": "Gatot",
+    "level": null,
+    "stars": null
+   }
+  },
+  "hero_skills": [
+   {
+    "hero": "Gatot",
+    "slot": "Skill 1",
+    "name": "Golden Guard",
+    "level": null,
+    "effect": "Gatot commands his troops with imperial guard tactics, increasing his Infantry’s Defense by 6%/12%/18%/24%/30% . Skill level is not visible in this screenshot; this is the reference level ladder, not an assumed applied value.",
+    "triggers": 1,
+    "kills": 0,
+    "status": "uncertain"
+   },
+   {
+    "hero": "Gatot",
+    "slot": "Skill 2",
+    "name": "King's Bestowal",
+    "level": null,
+    "effect": "The great kings blesses Gatot’s Infantry, granting Infantry a Shield with protection equal to Attack* 6%/12%/18%/24%/30% each time they attack, for 1 turn. Skill level is not visible in this screenshot; this is the reference level ladder, not an assumed applied value.",
+    "triggers": 52,
+    "kills": 0,
+    "status": "uncertain"
+   }
+  ],
+  "troop_passives_active": [
+   {
+    "class": "Infantry",
+    "skill": "Master Brawler",
+    "unlock": "T1",
+    "effect": "+10% attack damage to Lancers",
+    "applies_in_this_battle": false,
+    "reason": "Opponent fields only Infantry."
+   }
+  ],
+  "specials": [],
+  "participants": [
+   {
+    "player": "[RTS]nanomart",
+    "is_captain": null,
+    "flag_hero": null,
+    "troops": 10,
+    "kills": 1,
+    "power_loss": 0,
+    "rows": [
+     {
+      "troop_type": "Infantry",
+      "fc_badge": null,
+      "kills": 1,
+      "losses": 0,
+      "injured": 0,
+      "lightly_injured": 0,
+      "survivors": 10
+     }
+    ]
+   },
+   {
+    "player": "[RTS]Martys Assistant",
+    "is_captain": null,
+    "flag_hero": null,
+    "troops": 10,
+    "kills": 0,
+    "power_loss": 0,
+    "rows": []
+   },
+   {
+    "player": "[RTS]MartysOtherFarm",
+    "is_captain": null,
+    "flag_hero": null,
+    "troops": 10,
+    "kills": 0,
+    "power_loss": 0,
+    "rows": []
+   }
+  ]
+ },
+ "notes": [
+  "Flora experiment G01 (G-series, Flora on the killer side): owner-supplied screenshot (session upload 3.png), copied to sources/G01_source.png (SHA256 965df6ee3c8c21071c790d6d73426e96fc6d629985ffd7d01a0c020996b48dfd). It is a composite of Battle Overview + Troop Power Comparison + Stat Bonuses (left column) and Skill Details + Defender participant cards (right column). The header shows battle tile X:767 Y:489 and the timestamp '2026-09-30 23:13:42'; the timestamp is the displayed local time (timezone not printed).",
+  "Layout is mirrored versus F01-F04: the attacker [Lab]minimart is RIGHT/RED with the sword icon (X:767 Y:492); the garrison [RTS]nanomart is LEFT/BLUE with the shield icon (X:765 Y:489) and is the account the overview names as defended. The VICTORY banner sits on the left, so it is the garrison's victory and the attacker's defeat. Attacker: Troops 1, Losses 0, Injured 1, Lightly Injured 0, Survivors 0, power loss -3. Garrison: Troops 30, Losses 0, Injured 0, Lightly Injured 0, Survivors 30, power loss displayed as '-0' (recorded as 0).",
+  "Troop Power Comparison shows Infantry only: garrison Lv. 6.0 x30 (T6; 'heroic' per Martin) and attacker Lv. 1.0 x1 (ordinary T1). No Fire Crystal badge is visible on either tile or on the participant troop icons, so fc_badge is null.",
+  "OWNER-SUPPLIED context (Martin, 2026-09-30), not read from the image: attacker = 1 ordinary T1 Infantry with captain Gatot; garrison = 30 'heroic' Infantry shown as Lv. 6.0 (T6) from three accounts x 10 troops ([RTS]nanomart, [RTS]Martys Assistant, [RTS]MartysOtherFarm) with its own captain Gatot; no Flora in this report; Gatot skill levels are not shown (null).",
+  "Skill Details shows a Gatot (Infantry hero) on BOTH sides. Each side's rows read Skill 1 Triggered=1 and Skill 2 Triggered=52, kills '-'; the two sides' counts are identical. Only these two Gatot rows are displayed; no Royal Legion row is recorded and no other unlocked skill is assumed. Skill names are mapped from the row icons to the local hero-skill catalog, as in F01-F04 and the Norah/Ahmose series.",
+  "No Flora row appears in Skill Details (only the two Gatot heroes) and both expanded participant cards show three empty hero slots; consistent with Martin's Flora count of 0.",
+  "Participant cards: all three collapsed headers are readable - [RTS]nanomart 10 troops / 1 kill, [RTS]Martys Assistant 10 / 0, [RTS]MartysOtherFarm 10 / 0 (power loss 0 on every card). nanomart and Martys Assistant are also expanded: all three hero slots are EMPTY on both; nanomart's troop row reads Kills 1, Losses 0, Injured 0, Lightly Injured 0, Survivors 10; Martys Assistant's troop row is cropped out. MartysOtherFarm stays collapsed (hero slots and troop row not visible); its flag_hero is null because Martin states G01 has no Flora. The garrison Gatot is in neither visible hero-slot set; by elimination it would sit on the MartysOtherFarm card (unproven, so is_captain stays null on all cards).",
+  "Participant card icons: person = troops, skull = kills, fist = power loss (the same fist icon as the overview power-loss row), broken-shield icon = 0 on every card (meaning not established; the schema has no field for it, so it is not recorded). Expanded cards show three hero slots and a troop row (Kills, Losses, Injured, Lightly Injured, Survivors).",
+  "Hero tile badges ('Lv.' = hero experience level, separate from skill level; a star row sits below) are too small to read at this resolution, so hero levels and stars are null. G04's higher-resolution capture reads garrison Gatot Lv.33, attacker Gatot Lv.20 and Flora Lv.1; those values are not copied into this file.",
+  "Stat Bonuses: left column = garrison, right column = attacker. All 24 displayed percentages were read from this screenshot; values below 10 (Health +2.0/+4.0, Marksman Defense +3.0) are genuine displayed percentages, not fractions. The Garrison Stats Source selector is not visible, so which garrison account's panel is shown is not established. G01's garrison Lancer Attack/Defense read +24.8%/+14.8% (green, above the attacker's 12.0/10.0), NOT +229.3%/+219.3% as in G02-G04 and in Martin's list; see suspicions.",
+  "Recorded as type 2 per Martin's series-level classification (Flora is a chance skill), although THIS report has no Flora and no other chance skill (T1/T6 Infantry plus fixed-cadence Gatot on both sides), so under the skill's own rule it would be deterministic (Type 1). Not registered in the Type-1 corpus either way; flip type to 1 only on Martin's word.",
+  "Skill kill counts are printed as '-' and normalized to 0 following the existing corpus convention. Attacker total kills is not printed and stays null. defender.kills = 1 equals the attacker's losses + injured and is the sum of the three participant kill figures read from the cards.",
+  "Type set to 1 (2026-09-30, orchestrator): no chance-based skill is present in G01 (no Flora; Gatot's skills are passives), so it is a deterministic Type-1 battle; the Flora rungs G02-G04 stay Type 2."
+ ],
+ "source_images": [
+  "sources/G01_source.png",
+  "battle_overview",
+  "troop_power_comparison",
+  "stat_bonuses",
+  "skill_details",
+  "defender_participants"
+ ],
+ "_extraction": {
+  "extracted_by": "Claude (Sonnet 5.5) subagent: direct visual read of the owner-supplied screenshot, no OCR engine",
+  "timestamp": "2026-09-30",
+  "ocr_confidence": "medium",
+  "manual_overrides": [
+   "Setup supplied by Martin (2026-09-30), recorded as user context, not as an OCR read: attacker = [Lab]minimart, 1 ordinary T1 Infantry ('Lv. 1.0'), captain Gatot; garrison = 30 'heroic' Infantry shown as 'Lv. 6.0' (T6) from three accounts x 10 troops ([RTS]nanomart, [RTS]Martys Assistant, [RTS]MartysOtherFarm), captain Gatot (both sides show a Gatot in Skill Details); the defended account named in the overview varies between reports.",
+   "Flora copies = 0 supplied by Martin (consistent with the image: no Flora row in Skill Details, no Flora portrait in the expanded cards). Gatot skill levels are not shown (null).",
+   "The Gatot Skill 2 (King's Bestowal) trigger count is the turn clock, identical on both sides (52/39/41/44 for G01-G04), per Martin; this report's count was also read directly from both sides' Skill Details rows.",
+   "Type 2 classification (Flora is a chance skill) and exclusion from the Type-1 corpus supplied by Martin."
+  ]
+ },
+ "_validation": {
+  "arithmetic_checks": "pass",
+  "missing": [
+   "attacker.state (not displayed)",
+   "defender.state (not displayed)",
+   "attacker.kills (not printed; attacker participant cards are not part of this screenshot)",
+   "attacker.lead_heroes.Infantry.level (hero-level badge unreadable at this resolution)",
+   "attacker.lead_heroes.Infantry.stars (star row not legible)",
+   "defender.lead_heroes.Infantry.level (hero-level badge unreadable at this resolution)",
+   "defender.lead_heroes.Infantry.stars (star row not legible)",
+   "attacker.hero_skills[0].level (Gatot Skill 1 level not shown)",
+   "attacker.hero_skills[1].level (Gatot Skill 2 level not shown)",
+   "defender.hero_skills[0].level (Gatot Skill 1 level not shown)",
+   "defender.hero_skills[1].level (Gatot Skill 2 level not shown)",
+   "defender.participants[].is_captain (captain identity not established)",
+   "defender.joiner_flags (captain/joiner assignment not established)",
+   "defender.participants[Martys Assistant].rows and participants[MartysOtherFarm].rows (troop row cropped / card collapsed)",
+   "defender.participants[MartysOtherFarm] hero slots (card collapsed)",
+   "specials (special-bonus popup not provided)"
+  ],
+  "suspicions": [
+   "Martin's list says the Stat Bonuses panels are identical in all four reports, but G01's garrison Lancer Attack/Defense read +24.8%/+14.8% (G02-G04 read +229.3%/+219.3%; the other 22 values match the list). Recorded as shown. Consistent with G01 having no Flora: Flora's Lancer-hero stat injection is +204.5 in F01 (216.7 vs 12.2), and 229.3 - 204.5 = 24.8, 219.3 - 204.5 = 14.8 (inference, not shown on the report). Confidence: the two-digit magnitude and the 10-point Attack-Defense gap are clear; the decimal digit (read as 8) is at the resolution limit of this 328 px screenshot (a crude glyph comparison favours 8 over 3), so re-check the source image if exact decimals matter.",
+   "type=2 follows Martin's series-level rule, but G01 has no chance skill and would qualify as Type 1 (see notes).",
+   "Gatot Skill 2 = 52 appears on both sides; read separately from each column and confirmed by Martin as expected (identical Infantry-attack clock)."
+  ]
+ }
+}

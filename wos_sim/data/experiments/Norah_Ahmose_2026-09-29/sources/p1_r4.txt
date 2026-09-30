@@ -1,0 +1,109 @@
+1 Gatot vs 3 Infantry 3xNora)
+X:767Y:489
+Local Time
+2026-09-29.22:31:04
+Battle Overview
+VICTORY!
+Skill Details
+[Lab]MartysOtherFarm
+[RTS]Martys Assistant
+X:765Y:487
+X:770Y:490
+Lv.33
+山
+Gatot
+6
+Infantry Hero: Vacant
+Sa
+Troops
+3
+Losses
+Triggered
+Kills
+Kills
+0
+0
+Triggered
+0
+Injured
+3
+0
+Lightly Injured
+0
+306
+1
+Survivors
+0
+Infantry
+LV
+Lancer Hero: Vacant
+Norah
+S3
+Lv.1.0
+Lv.1.0
+Triggered
+Kills
+Kills
+Triggered
+3
+Stat Bonuses
++198.3%
+Infantry Attack
++12.2%
+[RTS]minimart
++196.3%
+Infantry Defense
++2.2%
++10.0%
+Infantry Lethality
++0.0%
++2.0%
+Infantry Health
++0.0%
++24.8%
+Lancer Attack
++68.2%
++22.8%
+Lancer Defense
++58.2%
+Lightly
+Kills
+Losses
+Injured
+Survivors
+Injured
++10.0%
+Lancer Lethality
++0.0%
++2.0%
+Lancer Health
++0.0%
+0
+0
+0
+0
++12.0%
+Marksman Attack
++12.2%
+[RTSjnanomart
++10.0%
+Marksman Defense
++3.2%
+温
++10.0%
+Marksman Lethality
++0.0%
++4.0%
+Marksman Health
++0.0%
+LV
+Lightly
+Kills
+Losses
+Injured
+Survivors
+Injured
+0
+0
+0
+0

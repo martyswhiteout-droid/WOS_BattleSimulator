@@ -1,0 +1,84 @@
+MartysOtherFarm - Flora x2
+X-767Y:489
+2026-09-3022:19:00
+Skili Detals
+Gatot
+InfantryHero:Vacant
+Batte Overvlew
+Trgnare
+Kills
+Kills
+Triggered
+VICTORY!
+[Labminimart
+RTSnanomart
+X767Y:492
+X:765Y:489
+EBE
+Troops
+3
+Lancer Hero: Vacnnt
+Flora
+Losses
+0
+Injured
+3
+Kills
+Kills
+0
+Lightly Injured
+0
+Survivors
+381
+0
+Infantry
+Defender
+[RTSjnanomart
+Stat Bonuses
+[RTS]MartysOtherFarm
+-172.8%
+Infantry Attaek
++37.5%
+中
+-170.8%
+Infantry Defense
++27.5%
++10.0%
+Infantry Lethality
++0.0%
+2.0%
+Infantry Health
++0.0%
++12.0%
+Lancer Attack
++229.3%
+Kils
+Losses
+Injured
+Lightly
++10.0%
++219.3%
+Survivors
+Lancer Defense
+Injured
++10.0%
+Lancer Lethality
++0.0%
+Q
+口
++2.0%
+Lancer Health
++0.0%
++12.0%
+Marksman Attack
++12.0%
+[RTS]Martys Asslstant
+Marksman Defense
++10.0%
+3.0%
++10.0%
+Marksman Lethality
++0.0%
++4.0%
+Marksman Health
++0.0%

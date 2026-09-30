@@ -1,0 +1,84 @@
+1 Gatot vs 3 Infantry (2xAhmose)
+X:767Y:489
+Local Time
+2026-09-2922:39:27
+Battle Overview
+DEFEAT!
+[RTS]Colonel Muller
+[Lablminimart
+X:770Y:488
+X:767Y:492
+9
+3
+Troops
+1
+0
+Losses
+0
+3
+Injured
+0
+0
+Lightly Injured
+0
+0
+Survivors
+Troop Power Comparison
+Skill Details
+Infantry
+Lv.51
+Ahmose
+Gatot
+Lv.1.0
+Lv.6.0
+Triggered
+Kills
+Kills
+Triggered
+3
+268
+Stat Bonuses
++306.7%
+InfantryAttack
++172.8%
+673
++299.4%
+InfantryDefense
++170.8%
++112.0%
+Infantry Lethality
++10.0%
++108.7%
+Infantry Health
++2.0%
+Defender
++189.1%
+Lancer Attack
++12.0%
+[RTS]Colonel Maller
++171.2%
+Lancer Defense
++10.0%
++105.3%
+Lancer Lethality
++10.0%
+-3
+0
++102.6%
++2.0%
+[RTS]MartysOtherFarm
+Lancer Health
++189.1%
+Marksman Attack
++12.0%
+-3
+0
++177.2%
+Marksman Defense
++10.0%
++121.2%
+Marksman Lethality
++10.0%
++118.6%
+Marksman Health
++4.0%

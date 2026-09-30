@@ -1,0 +1,97 @@
+Nanomart - Flora x1
+X:767Y:489
+Skill Details
+2026-09-3022:17:47
+Gatot
+Infantry Hero:Vacant
+BattleOverview
+Triggered
+Kills
+Kills
+Triggered
+VICTORY!
+307
+(Labminimart
+[RTSInanomart
+X767Y:492
+X765Y:489
+Lancer Hero:Vacnnt
+Fora
+29
+Troops
+Kill
+Kill
+Triggered
+E
+Losses
+156
+0
+0
+Injured
+3
+Defender
+0
+Lightly Injured 
+0
+[RTSnanomart
+Survivors
+0
+品
+-3
+U
+[RTS|MartyaOtherFarm
+温
+v.10
+0
+-3
+D
+Stat Bonuses
+-172.8%
+Infantry Attackc
+-12.2%
+-170.8%
+Infantry DeFense
+2.2%
+Kills
+Losses
+Injured
+Lightly
+Injured
+Survivors
+-10.0%
+Infantry Lethallty
+-0.0%
+0
+0
+1
+-2.0%
+Infantry Health
+-0.0%
+[RTS]Martys Assistant
+%0ZI+
+Lancer Attack
+-216.7%
+D
+-3
+U
++10.0%
+Lancer Defense
+-206.7%
++10.0%
+Lancer Lethality
++0.0%
+2.0%
+Lancer Health
+0.0%
++12.0%
+Marksman Attack
+-12.2%
++10.0%
+Marlksman Defense
+-3.2%
+-10.0%
+Marksman Lethality
+0.0%
++4.0%
+Marlsman Health
+-0.0%

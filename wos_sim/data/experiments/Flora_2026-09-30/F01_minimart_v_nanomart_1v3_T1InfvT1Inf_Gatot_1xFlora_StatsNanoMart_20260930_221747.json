@@ -1,0 +1,280 @@
+{
+  "schema_version": 2,
+  "_type": "experiment_count",
+  "type": 2,
+  "battle_date": "2026-09-30 22:17:47",
+  "recommended_filename": "F01_minimart_v_nanomart_1v3_T1InfvT1Inf_Gatot_1xFlora_StatsNanoMart_20260930_221747.json",
+  "setup": "1 ordinary T1 Infantry attacker with Gatot vs 3 ordinary T1 Infantry defender with 1 Flora copies; defender garrison stats source NanoMart, captain identity not established.",
+  "outcome": {
+    "winner": "attacker",
+    "attacker_result": "victory",
+    "defender_result": "defeat"
+  },
+  "turn_inference": {
+    "turns": 307,
+    "turns_range": [
+      307,
+      307
+    ],
+    "method": "gatot_kings_bestowal_trigger_count",
+    "clock_hero": "Gatot",
+    "cadence": "King's Bestowal triggers each time Gatot's Infantry attacks; a single attacker Infantry unit.",
+    "trigger_count": 307,
+    "assumptions": [
+      "Using the established local Gatot clock convention: one trigger per attack/turn. This is inferred duration, not a printed duration field.",
+      "Flora is stochastic; her trigger count is not a turn clock and is not divided among hero copies."
+    ]
+  },
+  "attacker": {
+    "name": "[Lab]minimart",
+    "state": null,
+    "alliance": "Lab",
+    "coords": "X:767 Y:492",
+    "role": "attacker",
+    "power_loss": 0,
+    "troops": 1,
+    "losses": 0,
+    "injured": 0,
+    "lightly_injured": 0,
+    "survivors": 1,
+    "kills": null,
+    "deployed_class": "Infantry",
+    "tier_display": "Lv. 1.0",
+    "t12_skill_levels": null,
+    "stats_pct": {
+      "Infantry": {
+        "Attack": 172.8,
+        "Defense": 170.8,
+        "Lethality": 10,
+        "Health": 2
+      },
+      "Lancer": {
+        "Attack": 12,
+        "Defense": 10,
+        "Lethality": 10,
+        "Health": 2
+      },
+      "Marksman": {
+        "Attack": 12,
+        "Defense": 10,
+        "Lethality": 10,
+        "Health": 4
+      }
+    },
+    "stats_capture": {
+      "attack_defense": "visible",
+      "lethality_health": "visible",
+      "notes": "All 12 stat percentages visually checked in this report; no stats copied from prior battle sets."
+    },
+    "lead_heroes": {
+      "Infantry": {
+        "name": "Gatot",
+        "level": null,
+        "stars": null
+      }
+    },
+    "hero_skills": [
+      {
+        "hero": "Gatot",
+        "slot": "Skill 1",
+        "name": "Golden Guard",
+        "level": null,
+        "effect": "Gatot commands his troops with imperial guard tactics, increasing his Infantry’s Defense by 6%/12%/18%/24%/30% . Skill level is not visible in this PDF; this is the reference level ladder, not an assumed applied value.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "uncertain"
+      },
+      {
+        "hero": "Gatot",
+        "slot": "Skill 2",
+        "name": "King's Bestowal",
+        "level": null,
+        "effect": "The great kings blesses Gatot’s Infantry, granting Infantry a Shield with protection equal to Attack* 6%/12%/18%/24%/30% each time they attack, for 1 turn. Skill level is not visible in this PDF; this is the reference level ladder, not an assumed applied value.",
+        "triggers": 307,
+        "kills": 0,
+        "status": "uncertain"
+      }
+    ],
+    "troop_passives_active": [
+      {
+        "class": "Infantry",
+        "skill": "Master Brawler",
+        "unlock": "T1",
+        "effect": "+10% attack damage to Lancers",
+        "applies_in_this_battle": false,
+        "reason": "Opponent fields only Infantry."
+      }
+    ],
+    "specials": []
+  },
+  "defender": {
+    "name": "[RTS]nanomart",
+    "state": null,
+    "alliance": "RTS",
+    "coords": "X:765 Y:489",
+    "role": "garrison",
+    "power_loss": -9,
+    "troops": 3,
+    "losses": 0,
+    "injured": 3,
+    "lightly_injured": 0,
+    "survivors": 0,
+    "kills": 0,
+    "deployed_class": "Infantry",
+    "tier_display": "Lv. 1.0",
+    "t12_skill_levels": null,
+    "stats_pct": {
+      "Infantry": {
+        "Attack": 12.2,
+        "Defense": 2.2,
+        "Lethality": 0,
+        "Health": 0
+      },
+      "Lancer": {
+        "Attack": 216.7,
+        "Defense": 206.7,
+        "Lethality": 0,
+        "Health": 0
+      },
+      "Marksman": {
+        "Attack": 12.2,
+        "Defense": 3.2,
+        "Lethality": 0,
+        "Health": 0
+      }
+    },
+    "stats_capture": {
+      "attack_defense": "visible",
+      "lethality_health": "visible",
+      "notes": "Garrison Stats Source: [RTS]nanomart (user-confirmed; source selector cropped out). All 12 displayed stat percentages belong to this garrison panel. The named city owner and the combat captain must not be substituted for the stats source. Garrison Stats Source is not shown on the battle reports as it has been cropped out to save space. Garrison Captains do not always have to be the same as the Garrison Stats Source: the algorithm automatically picks the strongest stats player in the garrison as the Garrison Stats Source. In the first battle it was NanoMart because it was the only player that had a hero; in the following three battles MartysOtherFarm had the strongest defender stats. This context is supplied by Martin, not independently visible in the cropped report."
+    },
+    "lead_heroes": {
+      "Lancer": {
+        "name": "Flora",
+        "level": null,
+        "stars": null
+      }
+    },
+    "hero_skills": [
+      {
+        "hero": "Flora",
+        "slot": "Skill 1",
+        "name": "Enmiring Vines",
+        "level": null,
+        "effect": "Flora litters the ground with sharp vines to hobble enemy soldiers, granting all troops a 50% chance of increasing enemies' Damage Taken by 10%/20%/30%/40%/50% . Skill level is not visible in this PDF; this is the reference level ladder, not an assumed applied value.",
+        "triggers": 156,
+        "kills": 0,
+        "status": "uncertain"
+      }
+    ],
+    "troop_passives_active": [
+      {
+        "class": "Infantry",
+        "skill": "Master Brawler",
+        "unlock": "T1",
+        "effect": "+10% attack damage to Lancers",
+        "applies_in_this_battle": false,
+        "reason": "Opponent fields only Infantry."
+      }
+    ],
+    "specials": [],
+    "participants": [
+      {
+        "player": "[RTS]nanomart",
+        "is_captain": null,
+        "flag_hero": "Flora",
+        "troops": 1,
+        "kills": 0,
+        "power_loss": -3,
+        "rows": []
+      },
+      {
+        "player": "[RTS]MartysOtherFarm",
+        "is_captain": null,
+        "flag_hero": null,
+        "troops": 1,
+        "kills": 0,
+        "power_loss": -3,
+        "rows": [
+          {
+            "troop_type": "Infantry",
+            "fc_badge": null,
+            "kills": 0,
+            "losses": 0,
+            "injured": 1,
+            "lightly_injured": 0,
+            "survivors": 0
+          }
+        ]
+      },
+      {
+        "player": "[RTS]Martys Assistant",
+        "is_captain": null,
+        "flag_hero": null,
+        "troops": 1,
+        "kills": 0,
+        "power_loss": -3,
+        "rows": []
+      }
+    ]
+  },
+  "notes": [
+    "Flora experiment F01: source PDF page 1, column 1 left-to-right. Heading describes the garrison stats source and Flora-copy count. Battle tile X:767 Y:489. Source SHA256 90be25dedb18ab2b61c9cf9009f8827906dbc3d0e495c614fdb5162c4e097019.",
+    "Garrison Stats Source is not shown on the battle reports as it has been cropped out to save space. Garrison Captains do not always have to be the same as the Garrison Stats Source: the algorithm automatically picks the strongest stats player in the garrison as the Garrison Stats Source. In the first battle it was NanoMart because it was the only player that had a hero; in the following three battles MartysOtherFarm had the strongest defender stats. This context is supplied by Martin, not independently visible in the cropped report.",
+    "This report's Garrison Stats Source: [RTS]nanomart (confirmed by Martin). Defender overview account: [RTS]nanomart. Garrison captain identity is not established by the supplied crop; participants[].is_captain remains null.",
+    "The attacker is LEFT/RED with a sword icon; the defender is RIGHT/BLUE with a shield icon. The VICTORY banner refers to the attacker.",
+    "Troop icons show ordinary Lv.1.0 Infantry: attacker 1, defender 3. No Fire Crystal badge is visible on either troop icon. Flora is a Lancer hero, but no Lancer troops are deployed.",
+    "Flora copies on the defender side: 1. Report-level Flora S1 Triggered=156; this is the displayed total, not a separately reported count for each copy. Individual Flora trigger counts are not assigned.",
+    "Gatot Skill 1 Triggered=1; Skill 2 Triggered=307. Only these two Gatot rows and one Flora skill row are visible. No additional unlocked skill is assumed.",
+    "Skill names and descriptions mapped by displayed row/icon to the existing local hero-skill catalog. Flora S1 is Enmiring Vines: a 50% chance to increase enemies' Damage Taken by an amount determined by skill level. Neither skill tooltips nor skill levels are provided in this PDF. Unknown levels remain null; descriptions retain the full reference ladder.",
+    "Type 2 because Flora S1 is chance-based. Suitable for stochastic/distribution comparisons; not a deterministic exact-fit calibration report. Gatot still supplies a fixed-cadence attack-count clock within each observed battle.",
+    "Skill kill counts are '-' and normalized to 0 following the existing corpus convention. Attacker total kills is not explicitly shown and remains null rather than being inferred from defender injured=3.",
+    "Expanded participant injured=-1 is normalized to casualty count 1. Collapsed participant rows remain []; defender cards each show one troop, zero kills and power loss -3.",
+    "Hero experience levels and star counts are too small to resolve reliably; they remain null rather than being copied from earlier reports. Hero experience level is separate from skill level.",
+    "All 24 stat percentages per report are preserved as displayed. OCR misread several small plus signs as minus signs; the visual check confirmed these as nonnegative bonuses.",
+    "NanoMart is the sole Flora owner per user context and the x1 heading. MartysOtherFarm and Martys Assistant show empty hero slots; NanoMart is collapsed. Stats-source identity does not independently establish captain identity."
+  ],
+  "source_images": [
+    "E:\\WOS\\Screeenshots\\FloraTest.pdf",
+    "pdf_page_1",
+    "pdf_page_1_column_1",
+    "sources/report_01.png",
+    "battle_overview",
+    "troop_power_comparison",
+    "stat_bonuses",
+    "skill_details",
+    "defender_participants"
+  ],
+  "_extraction": {
+    "extracted_by": "Codex: local RapidOCR ONNX plus visual verification",
+    "timestamp": "2026-09-30",
+    "ocr_confidence": "high",
+    "manual_overrides": [
+      "Garrison Stats Source supplied by Martin: NanoMart in F01, MartysOtherFarm in F02/F03/F04; the stats-source selector is cropped out.",
+      "Garrison Stats Source is not shown on the battle reports as it has been cropped out to save space. Garrison Captains do not always have to be the same as the Garrison Stats Source: the algorithm automatically picks the strongest stats player in the garrison as the Garrison Stats Source. In the first battle it was NanoMart because it was the only player that had a hero; in the following three battles MartysOtherFarm had the strongest defender stats. This context is supplied by Martin, not independently visible in the cropped report.",
+      "Flora counts 1/2/3/1 transcribed from PDF headings and checked against visible participant hero cards.",
+      "Skill descriptions sourced from local wos_sim/data/skill_display/hero_skills.json, not printed tooltips. Actual skill levels remain unknown.",
+      "Visual corrections: percentage plus signs, small one-digit troop/casualty values, Gatot trigger counts OCR sometimes rendered as EBE or omitted, and exact participant names.",
+      "Participant hero ownership inferred by elimination where a card is collapsed; hidden fourth-report participant identified using user context, with residual troop/power counts explicitly noted."
+    ]
+  },
+  "_validation": {
+    "arithmetic_checks": "pass",
+    "missing": [
+      "attacker.state",
+      "defender.state",
+      "attacker.kills (not printed)",
+      "attacker.lead_heroes.Infantry.level",
+      "attacker.lead_heroes.Infantry.stars",
+      "defender.lead_heroes.Lancer.level",
+      "defender.lead_heroes.Lancer.stars",
+      "attacker.hero_skills[0].level",
+      "attacker.hero_skills[1].level",
+      "defender.hero_skills[0].level",
+      "defender.participants[].is_captain (captain identity not established)",
+      "defender.joiner_flags (captain/joiner assignment not established)",
+      "specials (special-bonus popup not provided)"
+    ],
+    "suspicions": []
+  }
+}

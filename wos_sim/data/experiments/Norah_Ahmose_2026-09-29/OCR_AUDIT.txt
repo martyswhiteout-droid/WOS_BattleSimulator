@@ -1,0 +1,17 @@
+A01: OCR paired rows=12; exact grid match=True
+A02: OCR paired rows=12; exact grid match=True
+A03: OCR paired rows=12; exact grid match=True
+A04: OCR paired rows=9; exact grid match=False
+  OCR=[[189.1, 172.8], [112.0, 10.0], [108.7, 2.0], [189.1, 12.0], [171.2, 10.0], [189.1, 12.0], [177.2, 10.0], [121.2, 10.0], [118.6, 4.0]]
+  Verified=[[189.1, 172.8], [181.7, 170.8], [112, 10], [108.7, 2], [189.1, 12], [171.2, 10], [105.3, 10], [102.6, 2], [189.1, 12], [177.2, 10], [121.2, 10], [118.6, 4]]
+A05: OCR paired rows=11; exact grid match=False
+  OCR=[[189.1, 172.8], [181.7, 170.8], [112.0, 10.0], [108.7, 2.0], [189.1, 12.0], [171.2, 10.0], [105.3, 10.0], [102.6, 2.0], [189.1, 12.0], [177.2, 10.0], [121.2, 10.0]]
+  Verified=[[189.1, 172.8], [181.7, 170.8], [112, 10], [108.7, 2], [189.1, 12], [171.2, 10], [105.3, 10], [102.6, 2], [189.1, 12], [177.2, 10], [121.2, 10], [118.6, 4]]
+A06: OCR paired rows=12; exact grid match=True
+N01: OCR paired rows=12; exact grid match=True
+N02: OCR paired rows=11; exact grid match=False
+  OCR=[[198.3, 12.2], [196.3, 2.2], [10.0, 0.0], [2.0, 0.0], [24.8, 68.2], [22.8, 58.2], [10.0, 0.0], [2.0, 0.0], [10.0, 3.2], [10.0, 0.0], [4.0, 0.0]]
+  Verified=[[198.3, 12.2], [196.3, 2.2], [10, 0], [2, 0], [24.8, 68.2], [22.8, 58.2], [10, 0], [2, 0], [12, 12.2], [10, 3.2], [10, 0], [4, 0]]
+N03: OCR paired rows=12; exact grid match=True
+N04: OCR paired rows=12; exact grid match=True
+A05 (2026-09-30): the OCR grid above is the A04 control panel; the true A05 panel = A06 (owner screenshot re-check). JSON corrected.

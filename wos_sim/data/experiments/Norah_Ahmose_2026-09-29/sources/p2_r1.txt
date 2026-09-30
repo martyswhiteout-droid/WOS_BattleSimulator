@@ -1,0 +1,102 @@
+1 Gatot vs 3 Infantry (1x Ahmose)
+X:767Y:489
+Local Time
+2026-09-2922:38:17
+Battle Overview
+DEFEAT!
+[RTS]Colonel Muller
+[Labjminimart
+X:770Y:488
+X:767Y:492
+0
+3
+Troops
+0
+Losses
+0
+3
+Injured
+0
+Lightly Injured
+0
+0
+Survivors
+1
+Troop Power Comparison
+Skill Details
+Infantry
+Lv.51
+Ahmose
+Gatot
+Lv.1.0
+Lv.6.0
+Triggered
+Kills
+Kills
+Triggered
+3
+Viper Formatlon Lv. 1
+Stat Bonuses
+Ahmose revives the lost art oF ancient
+134
+guardians. His Infantry pauses the
+attack once every four times, reducing
+damage taken by Lancers and
++306.7%
+Infantry Attack
++172.8%
+Marksmen by 10% and InFantry by 10%%
+for 2 turns.
+673
+Prayer of Flame Lv. 1
++299.4%
+Infantry Defense
++170.8%
+Ahmose amplifies the combat spirit oF
+friendly Infantry with the power of the
+Fire Crystal, increasing their damage
++112.0%
+InfantryLethality
++10.0%
+dealt by 20%
+Blade of Light Lv. 1
++108.7%
+Infantry Health
++2.0%
+Ahmose infuses friendly Infantry's
+Defender
+weapons with the essence of Fire
+Crystals, increasing his infantries’
++189.1%
+Lancer Attack
++12.0%
+damage dealt per attack by 12% and
+the target's damage talken by 5%% For 1
+turns.
+[RTS]Colonel Muller
++171.2%
+Lancer Defense
++10.0%
++105.3%
+Lancer Lethality
++10.0%
+-3
++102.6%
+Lancer Health
++2.0%
+[RTSjnanomart
++189.1%
+Marksman Attack
++12.0%
+-3
++177.2%
+Marksman Defense
++10.0%
+0
+[RTS]MartysOtherFarm
++121.2%
+Marksman Lethality
++10.0%
++118.6%
+Marksman Health
++4.0%

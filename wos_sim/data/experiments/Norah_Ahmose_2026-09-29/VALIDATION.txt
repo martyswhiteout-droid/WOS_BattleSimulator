@@ -1,0 +1,49 @@
+N01: PASS
+WARNING: attacker: stats_pct[Infantry][Health]=2 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+WARNING: attacker: stats_pct[Lancer][Health]=2 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+WARNING: attacker: stats_pct[Marksman][Health]=4 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+WARNING: defender: stats_pct[Infantry][Defense]=2.2 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+WARNING: defender: stats_pct[Lancer][Defense]=2.2 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+WARNING: defender: stats_pct[Marksman][Defense]=3.2 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+N02: PASS
+WARNING: attacker: stats_pct[Infantry][Health]=2 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+WARNING: attacker: stats_pct[Lancer][Health]=2 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+WARNING: attacker: stats_pct[Marksman][Health]=4 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+WARNING: defender: stats_pct[Infantry][Defense]=2.2 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+WARNING: defender: stats_pct[Marksman][Defense]=3.2 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+N03: PASS
+WARNING: attacker: stats_pct[Infantry][Health]=2 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+WARNING: attacker: stats_pct[Lancer][Health]=2 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+WARNING: attacker: stats_pct[Marksman][Health]=4 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+WARNING: defender: stats_pct[Infantry][Defense]=2.2 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+WARNING: defender: stats_pct[Marksman][Defense]=3.2 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+N04: PASS
+WARNING: attacker: stats_pct[Infantry][Health]=2 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+WARNING: attacker: stats_pct[Lancer][Health]=2 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+WARNING: attacker: stats_pct[Marksman][Health]=4 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+WARNING: defender: stats_pct[Infantry][Defense]=2.2 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+WARNING: defender: stats_pct[Marksman][Defense]=3.2 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+A01: PASS
+WARNING: attacker: stats_pct[Infantry][Health]=2 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+WARNING: attacker: stats_pct[Lancer][Health]=2 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+WARNING: attacker: stats_pct[Marksman][Health]=4 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+A02: PASS
+WARNING: attacker: stats_pct[Infantry][Health]=2 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+WARNING: attacker: stats_pct[Lancer][Health]=2 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+WARNING: attacker: stats_pct[Marksman][Health]=4 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+A03: PASS
+WARNING: attacker: stats_pct[Infantry][Health]=2 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+WARNING: attacker: stats_pct[Lancer][Health]=2 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+WARNING: attacker: stats_pct[Marksman][Health]=4 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+A04: PASS
+WARNING: attacker: stats_pct[Infantry][Health]=2 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+WARNING: attacker: stats_pct[Lancer][Health]=2 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+WARNING: attacker: stats_pct[Marksman][Health]=4 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+A05: PASS
+WARNING: attacker: stats_pct[Infantry][Health]=2 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+WARNING: attacker: stats_pct[Lancer][Health]=2 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+WARNING: attacker: stats_pct[Marksman][Health]=4 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+A06: PASS
+WARNING: attacker: stats_pct[Infantry][Health]=2 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+WARNING: attacker: stats_pct[Lancer][Health]=2 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+WARNING: attacker: stats_pct[Marksman][Health]=4 looks like a fraction, not a displayed percent (expect e.g. 176.2)

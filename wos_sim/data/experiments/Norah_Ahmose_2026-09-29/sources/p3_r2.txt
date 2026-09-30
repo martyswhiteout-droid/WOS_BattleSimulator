@@ -1,0 +1,90 @@
+1 Gatot vs 3 Infantry (3x Ahmose, of
+which 1 Lvl 2 Viper formation)
+X:767Y:489
+Local Time
+2026-09-2922:46:39
+Battle Overview
+DEFEAT!
+[RTS]Colonel Muller
+[Labjminimart
+X:770Y:488
+X:767Y:492
+9
+3
+Troops
+0
+Losses
+0
+3
+Injured
+0
+0
+Lightly Injured
+0
+0
+Survivors
+Iroop Power Comparison
+Skill Details
+Infantry
+Ahmose
+Gatot
+0147
+Lv.6.0
+3
+Triggered
+Kills
+Kills
+Triggered
+ViperFormation Lv.2
+Stat Bonuses
+Ahmose revives the lost art of ancient
+423
++189.1%
+Infantry Attack
++172.8%
+guardians. His Infantry pauses the
+attack once every four times, reducing
++181.7%
+InfantryDefense
++170.8%
+damage taken by Lancers and
+705
+Marksmen by 15% and Infantry by 25%
+for 2 turns.
++112.0%
+InfantryLethality
++10.0%
++108.7%
+InfantryHealth
++2.0%
++189.1%
+LancerAttack
++12.0%
+Defender
++171.2%
+Lancer Defense
++10.0%
+[RTS]Colonel Muller
++105.3%
+Lancer Lethality
++10.0%
+品
++102.6%
+LancerHealth
++2.0%
+-3
++189.1%
+Marksman Attack
++12.0%
+[RTS]MartysOtherFarm
++177.2%
+Marksman Defense
++10.0%
++121.2%
+Marksman Lethality
++10.0%
+3
++118.6%
+Marksman Health
+-4.0%
+[RTSjnanomart

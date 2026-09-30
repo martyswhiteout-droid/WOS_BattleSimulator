@@ -1,0 +1,87 @@
+MartysOtherFarm - Flora x1
+X-767Y:489
+2026-09-3022:20:37
+Skill Details
+Gatot
+Infantry Hero: Vacant
+BattleOvervlew
+Triggered
+Kills
+Kills
+Triggered
+VICTORY!
+EBE
+ILab,minimart
+[RTSinanomart
+X-767Y:492
+X765Y:489
+Lancer Hero:Vacant
+Flora
+9
+Troops
+3
+Kills
+Kills
+0
+Losses
+0
+180
+Injured
+3
+0
+Lightly Injured
+0
+Defender
+Survivors
+0
+[RTS|nanomart
+Troop Power Comparison
+Infantry
+LM10
+Lightly
+Kils
+Injured
+Injured
+Survivors
+3
+Stat Bonuses
+0
+0
+D
+-172.8%
+Infantry Attaclk
++37.5%
+[RTS]Martys Assistant
+170.87
+Infantry Defense
++27.5%
++10.0%
+Infantry Lethality
++0.0%
++2.0%
+Infantry Health
++0.0%
++12.0%
+Lancer Attack
++229.3%
++10.0%
+Lancer Defense
++219.3%
++10.0%
+Lancer Lethality
++0.0%
+2.0%
+Lancer Health
++0.0%
++12.0%
+Marksman Attack
++12.0%
++10.0%
+Marksman Defense
++3.0%
++10.0%
+Marksman Lethality
++0.0%
++4.0%
+Marksman Health
++0.0%

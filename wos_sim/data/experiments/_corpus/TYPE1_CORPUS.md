@@ -1,8 +1,8 @@
 # TYPE1_CORPUS — canonical Type-1 deterministic battle-report corpus
 
-Generated: 2026-07-19T13:06:59
+Generated: 2026-09-30T22:50:54
 
-**Total rows: 243**
+**Total rows: 253**
 
 ## Coverage
 
@@ -17,6 +17,7 @@ Generated: 2026-07-19T13:06:59
 | MuellerAlpaca_Gatot_2v2 | 16 |
 | MuellerAlpaca_Gatot_v4 | 15 |
 | ENIF | 12 |
+| Norah_Ahmose_2026-09-29 | 10 |
 | MuellerAlpaca_Gatot_v5 | 9 |
 | legacy | 9 |
 | Meuller_Alpaca_v5_8_Battle | 8 |
@@ -26,7 +27,7 @@ Generated: 2026-07-19T13:06:59
 
 | determinism | rows |
 |---|---|
-| clean | 123 |
+| clean | 133 |
 | vulcanus_deterministic | 95 |
 | gordon_deterministic | 16 |
 | legacy_unverified | 9 |
@@ -35,7 +36,7 @@ Generated: 2026-07-19T13:06:59
 
 | winner class | loser class | rows |
 |---|---|---|
-| Infantry | Infantry | 146 |
+| Infantry | Infantry | 156 |
 | Infantry | Lancer | 29 |
 | Infantry | Marksman | 28 |
 | Marksman | Infantry | 14 |
@@ -49,7 +50,7 @@ Generated: 2026-07-19T13:06:59
 
 | winner T | loser T | rows |
 |---|---|---|
-| T1 | T1 | 89 |
+| T1 | T1 | 93 |
 | T1 | T10 | 1 |
 | T1 | T2 | 1 |
 | T1 | T3 | 1 |
@@ -68,7 +69,7 @@ Generated: 2026-07-19T13:06:59
 | T4 | T2 | 1 |
 | T5 | T1 | 2 |
 | T5 | T2 | 1 |
-| T6 | T1 | 4 |
+| T6 | T1 | 10 |
 | T6 | T2 | 2 |
 | T6 | T6 | 17 |
 | T7 | T1 | 3 |
@@ -83,6 +84,8 @@ Generated: 2026-07-19T13:06:59
   - set `{'attacker_true_class': 'Infantry', 'attacker_naked': True}` — OCR mislabel: attacker was a NAKED INFANTRY (6 turns), not a Marksman. The real 1-named-MM battle took 3 turns at 11:19:36 and has NO JSON (see manual rows). Martin 2026-07-13. (verified_by: Martin 2026-07-13)
 - **NanoMart_1v1_T1LanvT1MM_SeoYoonlvl3_Vulcanus** (`NanoMart`, nanomart_ledger):
   - set `{'attacker_stats_pct': {'Lancer': {'Attack': 2.2, 'Defense': 0.2}}, 'defender_true_class': 'Infantry', 'defender_stats_pct': {'Infantry': {'Attack': 2.0, 'Defense': 0.0}}}` — OCR mislabel (Stage-5 flagged record anomaly, resolved): the DEFENDER is minimart's near-naked T1 INFANTRY (+2.0A/+0.0D), not a Marksman; attacker stays nanomart's naked T1 Lancer; defender wins in [79,81] (Vulcanus S2=13/S3=27). Source JSON corrected in-file by Martin; ledger not regenerated -- registry overrides. With the correction the row fits the frozen law at -6% (the known Vulcanus-dealer fold offset). L/H panel rows not visible (base assumed). (verified_by: Martin 2026-07-14 (screenshot re-check))
+- **A05_minimart_v_ColonelMueller_1v3_T6InfvT1Inf_Gatot_3xAhmose_CaptainS1L2_2JoinersS1L1_20260929_224639** (`Norah_Ahmose_2026-09-29`, json):
+  - set `{'defender_stats_pct': {'Infantry': {'Attack': 306.7, 'Defense': 299.4, 'Lethality': 112, 'Health': 108.7}, 'Lancer': {'Attack': 189.1, 'Defense': 171.2, 'Lethality': 105.3, 'Health': 102.6}, 'Marksman': {'Attack': 189.1, 'Defense': 177.2, 'Lethality': 121.2, 'Health': 118.6}}}` — Ingestion error: the defender Stat Bonuses panel recorded for A05 was the A04 control's (Infantry 189.1/181.7). Martin re-checked the source screenshot 2026-09-30: A05's panel equals A06's (306.7/299.4/112/108.7 Infantry), the same captain with only joiners changed. Source JSON corrected in-file the same day; this entry keeps the audit trail. (verified_by: Martin 2026-09-30 (screenshot re-check))
 
 ## Battles by folder
 
@@ -370,6 +373,21 @@ Generated: 2026-07-19T13:06:59
 | NanoMart_SetC_2v2_T1LanvT1Lan_SeoYoonlvl3_Vulcanus | 2xT1Lancer v 2xT1Lancer | attacker | None | vulcanus_deterministic | band_rederived_phase3(was 34-36) |
 | NanoMart_SetC_3v1_T1InfvT1Inf_SeoYoonlvl3_Vulcanus | 3xT1Infantry v 1xT1Infantry | attacker | None | vulcanus_deterministic | band_rederived_phase3(was 151-153) |
 
+### Norah_Ahmose_2026-09-29 (10 rows)
+
+| id | matchup | winner | turns | determinism | flags |
+|---|---|---|---|---|---|
+| A01_minimart_v_ColonelMueller_1v3_T6InfvT1Inf_Gatot_1xAhmose_CaptainS1L1_20260929_223817 | 1xT6Infantry v 3xT1Infantry | attacker | 673 | clean | other_hero_present |
+| A02_minimart_v_ColonelMueller_1v3_T6InfvT1Inf_Gatot_2xAhmose_CaptainS1L1_1JoinersS1L1_20260929_223927 | 1xT6Infantry v 3xT1Infantry | attacker | 673 | clean | other_hero_present |
+| A03_minimart_v_nanomart_1v3_T6InfvT1Inf_Gatot_3xAhmose_CaptainS1L1_2JoinersS1L1_20260929_224112 | 1xT6Infantry v 3xT1Infantry | attacker | 673 | clean | other_hero_present |
+| A04_minimart_v_ColonelMueller_1v3_T6InfvT1Inf_Gatot_NoDefenderHero_20260929_224433 | 1xT6Infantry v 3xT1Infantry | attacker | 458 | clean |  |
+| A05_minimart_v_ColonelMueller_1v3_T6InfvT1Inf_Gatot_3xAhmose_CaptainS1L2_2JoinersS1L1_20260929_224639 | 1xT6Infantry v 3xT1Infantry | attacker | 705 | clean | other_hero_present |
+| A06_minimart_v_nanomart_1v3_T6InfvT1Inf_Gatot_1xAhmose_CaptainS1L2_20260929_224803 | 1xT6Infantry v 3xT1Infantry | attacker | 705 | clean | other_hero_present |
+| N01_MartysOtherFarm_v_MartysAssistant_1v3_T1InfvT1Inf_Gatot_NoDefenderHero_20260929_222742 | 1xT1Infantry v 3xT1Infantry | attacker | 281 | clean |  |
+| N02_MartysOtherFarm_v_MartysAssistant_1v3_T1InfvT1Inf_Gatot_1xNorah_CaptainS1L1_20260929_222851 | 1xT1Infantry v 3xT1Infantry | attacker | 289 | clean | other_hero_present |
+| N03_MartysOtherFarm_v_MartysAssistant_1v3_T1InfvT1Inf_Gatot_2xNorah_CaptainS1L1_1JoinersS1L1_20260929_222947 | 1xT1Infantry v 3xT1Infantry | attacker | 297 | clean | other_hero_present |
+| N04_MartysOtherFarm_v_MartysAssistant_1v3_T1InfvT1Inf_Gatot_3xNorah_CaptainS1L1_2JoinersS1L1_20260929_223104 | 1xT1Infantry v 3xT1Infantry | attacker | 306 | clean | other_hero_present |
+
 ### legacy (9 rows)
 
 | id | matchup | winner | turns | determinism | flags |
@@ -377,7 +395,7 @@ Generated: 2026-07-19T13:06:59
 | exp0_beast | 20000xTNoneInfantry v ? | defender | None | legacy_unverified |  |
 | exp1_mirror_20k | ? v ? | attacker | None | legacy_unverified |  |
 | exp2_mirror_2k | ? v ? | attacker | None | legacy_unverified |  |
-| exp3a_lancer | 10000xTNoneLancer v 10000xTNoneMarksman | attacker | None | legacy_unverified | legacy_class_inferred |
+| exp3a_lancer | 10000xTNoneLancer v 10000xTNoneMarksman | attacker | None | legacy_unverified |  |
 | exp3b_lancer | ? v ? | defender | None | legacy_unverified |  |
 | exp4_inf_vs_lancer | 10000xTNoneInfantry v 10000xTNoneLancer | attacker | None | legacy_unverified |  |
 | exp4b_inf_vs_lancer_mueller_updated | 10000xTNoneInfantry v 10000xTNoneLancer | attacker | None | legacy_unverified |  |

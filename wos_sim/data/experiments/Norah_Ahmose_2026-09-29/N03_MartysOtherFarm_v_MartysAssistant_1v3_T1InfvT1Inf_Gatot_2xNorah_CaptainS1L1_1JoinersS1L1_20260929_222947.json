@@ -1,0 +1,283 @@
+{
+  "schema_version": 2,
+  "_type": "experiment_count",
+  "type": 1,
+  "battle_date": "2026-09-29 22:29:47",
+  "recommended_filename": "N03_MartysOtherFarm_v_MartysAssistant_1v3_T1InfvT1Inf_Gatot_2xNorah_CaptainS1L1_1JoinersS1L1_20260929_222947.json",
+  "setup": "1 ordinary T1 Infantry attacker with Gatot vs 3 ordinary T1 Infantry defender; 2 Norah copies: captain S1 level 1, 1 joiners S1 level 1.",
+  "outcome": {
+    "winner": "attacker",
+    "attacker_result": "victory",
+    "defender_result": "defeat"
+  },
+  "turn_inference": {
+    "turns": 297,
+    "turns_range": [
+      297,
+      297
+    ],
+    "method": "gatot_kings_bestowal_trigger_count",
+    "clock_hero": "Gatot",
+    "cadence": "King's Bestowal triggers on each attack by Gatot's Infantry; one attacker Infantry unit.",
+    "trigger_count": 297,
+    "assumptions": [
+      "Turn count is inferred using the established local Gatot clock convention; not an explicit printed battle-duration field.",
+      "The trigger count itself is directly visible; Ahmose totals are not used as an independent turn clock."
+    ]
+  },
+  "attacker": {
+    "name": "[Lab]MartysOtherFarm",
+    "state": null,
+    "alliance": "Lab",
+    "coords": "X:765 Y:487",
+    "role": "attacker",
+    "power_loss": 0,
+    "troops": 1,
+    "losses": 0,
+    "injured": 0,
+    "lightly_injured": 0,
+    "survivors": 1,
+    "kills": null,
+    "deployed_class": "Infantry",
+    "tier_display": "Lv. 1.0",
+    "t12_skill_levels": null,
+    "stats_pct": {
+      "Infantry": {
+        "Attack": 198.3,
+        "Defense": 196.3,
+        "Lethality": 10,
+        "Health": 2
+      },
+      "Lancer": {
+        "Attack": 24.8,
+        "Defense": 22.8,
+        "Lethality": 10,
+        "Health": 2
+      },
+      "Marksman": {
+        "Attack": 12,
+        "Defense": 10,
+        "Lethality": 10,
+        "Health": 4
+      }
+    },
+    "stats_capture": {
+      "attack_defense": "visible",
+      "lethality_health": "visible",
+      "notes": "All 12 stat rows read independently from this report; percentages retain the displayed values."
+    },
+    "lead_heroes": {
+      "Infantry": {
+        "name": "Gatot",
+        "level": 33,
+        "stars": null
+      }
+    },
+    "hero_skills": [
+      {
+        "hero": "Gatot",
+        "slot": "Skill 1",
+        "name": "Golden Guard",
+        "level": null,
+        "effect": "Increases own Infantry Defense; level ladder is 6%/12%/18%/24%/30%. Applied level is not visible in this PDF.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "uncertain"
+      },
+      {
+        "hero": "Gatot",
+        "slot": "Skill 2",
+        "name": "King's Bestowal",
+        "level": null,
+        "effect": "Grants Infantry a shield each time they attack, lasting 1 turn; protection is Attack multiplied by 6%/12%/18%/24%/30% according to skill level. Applied level is not visible in this PDF.",
+        "triggers": 297,
+        "kills": 0,
+        "status": "uncertain"
+      }
+    ],
+    "troop_passives_active": [
+      {
+        "class": "Infantry",
+        "skill": "Master Brawler",
+        "unlock": "T1",
+        "effect": "+10% attack damage to Lancers",
+        "applies_in_this_battle": false,
+        "reason": "Opponent fields only Infantry."
+      }
+    ],
+    "specials": []
+  },
+  "defender": {
+    "name": "[RTS]Martys Assistant",
+    "state": null,
+    "alliance": "RTS",
+    "coords": "X:770 Y:490",
+    "role": "garrison",
+    "power_loss": -9,
+    "troops": 3,
+    "losses": 0,
+    "injured": 3,
+    "lightly_injured": 0,
+    "survivors": 0,
+    "kills": 0,
+    "deployed_class": "Infantry",
+    "tier_display": "Lv. 1.0",
+    "t12_skill_levels": null,
+    "stats_pct": {
+      "Infantry": {
+        "Attack": 12.2,
+        "Defense": 2.2,
+        "Lethality": 0,
+        "Health": 0
+      },
+      "Lancer": {
+        "Attack": 68.2,
+        "Defense": 58.2,
+        "Lethality": 0,
+        "Health": 0
+      },
+      "Marksman": {
+        "Attack": 12.2,
+        "Defense": 3.2,
+        "Lethality": 0,
+        "Health": 0
+      }
+    },
+    "stats_capture": {
+      "attack_defense": "visible",
+      "lethality_health": "visible",
+      "notes": "All 12 stat rows read independently from this report; percentages retain the displayed values."
+    },
+    "lead_heroes": {
+      "Lancer": {
+        "name": "Norah",
+        "level": 1,
+        "stars": null
+      }
+    },
+    "hero_skills": [
+      {
+        "hero": "Norah",
+        "slot": "Skill 1",
+        "name": "Combined Arms",
+        "level": 1,
+        "effect": "Norah is well trained in combined arms tactics, decreasing Damage Taken by 3% and boosting Damage Dealt by 3% for Infantry and Marksman.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Norah",
+        "slot": "Skill 1 (joiner 1; not separately reported)",
+        "name": "Combined Arms",
+        "level": 1,
+        "effect": "Norah is well trained in combined arms tactics, decreasing Damage Taken by 3% and boosting Damage Dealt by 3% for Infantry and Marksman.",
+        "triggers": null,
+        "kills": null,
+        "status": "identified"
+      }
+    ],
+    "troop_passives_active": [
+      {
+        "class": "Infantry",
+        "skill": "Master Brawler",
+        "unlock": "T1",
+        "effect": "+10% attack damage to Lancers",
+        "applies_in_this_battle": false,
+        "reason": "Opponent fields only Infantry."
+      }
+    ],
+    "specials": [],
+    "participants": [
+      {
+        "player": "[RTS]Martys Assistant",
+        "is_captain": true,
+        "flag_hero": "Norah",
+        "troops": 1,
+        "kills": 0,
+        "power_loss": -3,
+        "rows": [
+          {
+            "troop_type": "Infantry",
+            "fc_badge": null,
+            "kills": 0,
+            "losses": 0,
+            "injured": 1,
+            "lightly_injured": 0,
+            "survivors": 0
+          }
+        ]
+      },
+      {
+        "player": "[RTS]minimart",
+        "is_captain": false,
+        "flag_hero": null,
+        "troops": 1,
+        "kills": 0,
+        "power_loss": -3,
+        "rows": []
+      },
+      {
+        "player": "[RTS]nanomart",
+        "is_captain": false,
+        "flag_hero": "Norah",
+        "troops": 1,
+        "kills": 0,
+        "power_loss": -3,
+        "rows": []
+      }
+    ],
+    "joiner_flags": [
+      "Norah"
+    ]
+  },
+  "notes": [
+    "Source PDF page 1, report 3 left-to-right; experiment N03. Battle tile X:767 Y:489; timestamp is displayed Local Time (timezone not printed). PDF SHA256 23c19734d057bc48dc92c30dd2c78bd31107efd2a998b04552d39c21ebc25589.",
+    "Attacker is LEFT/RED with sword icon; defender is RIGHT/BLUE with shield icon.",
+    "Troop icons: attacker ordinary T1 Infantry, count 1; defender ordinary T1 Infantry, count 3. No Fire Crystal badge is visible on either troop card. No FC1 assumption carried from earlier experiments.",
+    "Hero card Lv. is hero experience level, separate from expedition skill level. Gatot is Lv.33 on page 1 and Lv.20 on pages 2-3. Only his first two expedition skill rows are displayed; no active Royal Legion row is recorded.",
+    "Gatot skill names and general effect descriptions mapped from local wos_sim/data/skill_display/hero_skills.json. These reports do not show Gatot skill levels; effect percentage is therefore not selected from the level ladder.",
+    "Skill kills are printed as '-' and normalized to 0, following the existing corpus convention. No numeric direct-skill kill was shown.",
+    "Type 1: ordinary T1/T6 Infantry and the displayed fixed-effect/fixed-cadence skills; no visible chance-based skills.",
+    "Combined Arms Lv.1 description transcribed from page 1 report 2 tooltip and applied to the other level-1 Norah copies per user. Skill Details reports Triggered=1 even in the multi-Norah reports; this is retained exactly and is not multiplied by the number of copies.",
+    "Norah has one displayed expedition skill. No other Norah skills are assumed unlocked. Captain Norah hero Lv.1 is visible.",
+    "Defender setup: 2 Norah copies = 1 captain plus 1 joiners. Captain skill levels: S1=1.",
+    "Participant rows are included only for expanded casualty tables. Injured displayed as -1 is normalized to casualty count 1. Collapsed rows remain [].",
+    "Martys Assistant and nanomart show Norah; minimart is collapsed. Its no-Norah status follows the user-confirmed total of two copies. The nanomart casualty row is outside the crop."
+  ],
+  "source_images": [
+    "E:/WOS/Screeenshots/Norah_AhmoseTests.pdf",
+    "pdf_page_1_report_3",
+    "sources/p1_r3.png",
+    "battle_overview",
+    "troop_power_comparison",
+    "stat_bonuses",
+    "skill_details"
+  ],
+  "_extraction": {
+    "extracted_by": "Codex: local RapidOCR ONNX plus visual verification of every report",
+    "timestamp": "2026-09-29",
+    "ocr_confidence": "high",
+    "manual_overrides": [
+      "User specifies four Norah experiments and six Ahmose experiments, including one zero-hero control per series.",
+      "User specifies all tested Norah skills are level 1; all Ahmose skills are level 1 except captain Viper Formation level 2 in page 3 reports 2 and 3.",
+      "User specifies page 3 report 2 has captain Ahmose S1/S2/S3=2/1/1 plus two Ahmose joiners at 1/1/1; page 3 report 3 has only captain Ahmose at 2/1/1 and no Ahmose joiners.",
+      "Troop icons, side roles, small counters and hero portraits were visually checked because OCR sometimes omits one-digit values or reads icons as numbers."
+    ]
+  },
+  "_validation": {
+    "arithmetic_checks": "pass",
+    "missing": [
+      "attacker.state",
+      "defender.state",
+      "attacker.lead_heroes.Infantry.stars",
+      "attacker.hero_skills[0].level",
+      "attacker.hero_skills[1].level",
+      "specials (special-bonus popup not provided)",
+      "defender.lead_heroes.Lancer.stars",
+      "defender.hero_skills[joiner 1].triggers (not separately reported)",
+      "attacker.kills (side total not printed in supplied crop)"
+    ],
+    "suspicions": []
+  }
+}

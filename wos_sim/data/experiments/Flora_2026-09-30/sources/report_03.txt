@@ -1,0 +1,89 @@
+MartysOtherFarm - Flora x3
+X:767Y:489
+2026-09-3022:19:47
+Skill Details
+Gatot
+Battle Overvlew
+Triggernd
+Kills
+KIlls
+Triggered
+VICTORY!
+383
+[Labminimart
+RTSMartye Acsitnnt
+X-767Y:492
+X:770Y:490
+Lancer Hero:Vacant
+Flora
+Troops
+3
+Kills
+Kills
+Losses
+575
+Injured
+3
+Japuayaa
+Lightly Injured
+0
+[RTS]Martys Asslstant
+Survivors
+D
+Troop Power compurison
+中
+0
+nfantry
+[RTS|nanomart
+D
+中
+0
+La.10
+Lu.1.0
+Stat Bonuses
+Kils
+Injured
+Lightly
+Losses
+Survivors
+Injured
++172.8%
+Infantry Attack
++37.5%
+0
+-170.8%
+Infantry Defense
++27.5%
++10.0%
+Infantry Lethality
++0.0%
+[RTS]MartysOtherFarm
+中
+2.0%
+Inffantry Health
++0.0%
+国
++12.0%
+Lancer Attack
++229.3%
+%0'01+
+Lancer Defense
++219.3%
++10.0%
+Lancer Lethality
++0.0%
+2.0%
+Lancer Health
++0.0%
++12.0%
+Marksman Attaek
++12.0%
++10.0%
+Marksman Defense
++3.0%
++10.0%
+Marksman Lethality
++0.0%
++4.0%
+Marksman Health
++0.0%

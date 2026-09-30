@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-07-19T13:06:59",
+  "generated_at": "2026-09-30T22:50:54",
   "generator": "build_corpus.py",
-  "row_count": 243,
+  "row_count": 253,
   "rows": [
     {
       "id": "AlpacaMueller_21v1_FC1T6MMvT1Inf_NoAttackerHero_Gatotlvl1_20260712_194705",
@@ -30103,6 +30103,1474 @@
       "notes_excerpt": "3x T1 Infantry vs 1x T1 Infantry"
     },
     {
+      "id": "A01_minimart_v_ColonelMueller_1v3_T6InfvT1Inf_Gatot_1xAhmose_CaptainS1L1_20260929_223817",
+      "source_kind": "json",
+      "source_path": "wos_sim/data/experiments/Norah_Ahmose_2026-09-29/A01_minimart_v_ColonelMueller_1v3_T6InfvT1Inf_Gatot_1xAhmose_CaptainS1L1_20260929_223817.json",
+      "source_refs": [],
+      "folder": "Norah_Ahmose_2026-09-29",
+      "battle_ts": "2026-09-29 22:38:17",
+      "attacker": {
+        "name": "[Lab]minimart",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 6,
+            "fc": null,
+            "count": 1,
+            "base": {
+              "A": 7,
+              "D": 10,
+              "L": 6,
+              "H": 12
+            },
+            "panel_pct": {
+              "Attack": 172.8,
+              "Defense": 170.8,
+              "Lethality": 10,
+              "Health": 2
+            },
+            "eff": {
+              "A": 19.096,
+              "D": 27.08,
+              "L": 6.6,
+              "H": 12.24
+            }
+          }
+        ],
+        "heroes": [
+          {
+            "hero": "Gatot",
+            "slot": "Skill 1",
+            "name": "Golden Guard",
+            "level": null,
+            "triggers": 1,
+            "kills": 0
+          },
+          {
+            "hero": "Gatot",
+            "slot": "Skill 2",
+            "name": "King's Bestowal",
+            "level": null,
+            "triggers": 673,
+            "kills": 0
+          }
+        ],
+        "casualties": {
+          "troops": 1,
+          "losses": 0,
+          "injured": 0,
+          "lightly_injured": 0,
+          "survivors": 1,
+          "kills": null
+        }
+      },
+      "defender": {
+        "name": "[RTS]Colonel Müller",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 1,
+            "fc": null,
+            "count": 3,
+            "base": {
+              "A": 1,
+              "D": 4,
+              "L": 1,
+              "H": 6
+            },
+            "panel_pct": {
+              "Attack": 306.7,
+              "Defense": 299.4,
+              "Lethality": 112,
+              "Health": 108.7
+            },
+            "eff": {
+              "A": 4.067,
+              "D": 15.976,
+              "L": 2.12,
+              "H": 12.522
+            }
+          }
+        ],
+        "heroes": [
+          {
+            "hero": "Ahmose",
+            "slot": "Skill 1",
+            "name": "Viper Formation",
+            "level": 1,
+            "triggers": 134,
+            "kills": 0
+          },
+          {
+            "hero": "Ahmose",
+            "slot": "Skill 2",
+            "name": "Prayer of Flame",
+            "level": 1,
+            "triggers": 1,
+            "kills": 0
+          },
+          {
+            "hero": "Ahmose",
+            "slot": "Skill 3",
+            "name": "Blade of Light",
+            "level": 1,
+            "triggers": 1,
+            "kills": 0
+          }
+        ],
+        "casualties": {
+          "troops": 3,
+          "losses": 0,
+          "injured": 3,
+          "lightly_injured": 0,
+          "survivors": 0,
+          "kills": 0
+        }
+      },
+      "outcome": {
+        "winner": "attacker",
+        "turns": 673,
+        "turns_range": [
+          673,
+          673
+        ],
+        "turn_method": "gatot_kings_bestowal_trigger_count",
+        "clock": {
+          "side": "attacker",
+          "hero": "Gatot",
+          "skill": "King's Bestowal",
+          "triggers": 673
+        }
+      },
+      "determinism": "clean",
+      "flags": [
+        "other_hero_present"
+      ],
+      "corrections_applied": [],
+      "notes_excerpt": "1 ordinary T6 Infantry attacker with Gatot vs 3 ordinary T1 Infantry defender; 1 Ahmose copies: captain S1 level 1, 0 joiners S1 level 1."
+    },
+    {
+      "id": "A02_minimart_v_ColonelMueller_1v3_T6InfvT1Inf_Gatot_2xAhmose_CaptainS1L1_1JoinersS1L1_20260929_223927",
+      "source_kind": "json",
+      "source_path": "wos_sim/data/experiments/Norah_Ahmose_2026-09-29/A02_minimart_v_ColonelMueller_1v3_T6InfvT1Inf_Gatot_2xAhmose_CaptainS1L1_1JoinersS1L1_20260929_223927.json",
+      "source_refs": [],
+      "folder": "Norah_Ahmose_2026-09-29",
+      "battle_ts": "2026-09-29 22:39:27",
+      "attacker": {
+        "name": "[Lab]minimart",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 6,
+            "fc": null,
+            "count": 1,
+            "base": {
+              "A": 7,
+              "D": 10,
+              "L": 6,
+              "H": 12
+            },
+            "panel_pct": {
+              "Attack": 172.8,
+              "Defense": 170.8,
+              "Lethality": 10,
+              "Health": 2
+            },
+            "eff": {
+              "A": 19.096,
+              "D": 27.08,
+              "L": 6.6,
+              "H": 12.24
+            }
+          }
+        ],
+        "heroes": [
+          {
+            "hero": "Gatot",
+            "slot": "Skill 1",
+            "name": "Golden Guard",
+            "level": null,
+            "triggers": 1,
+            "kills": 0
+          },
+          {
+            "hero": "Gatot",
+            "slot": "Skill 2",
+            "name": "King's Bestowal",
+            "level": null,
+            "triggers": 673,
+            "kills": 0
+          }
+        ],
+        "casualties": {
+          "troops": 1,
+          "losses": 0,
+          "injured": 0,
+          "lightly_injured": 0,
+          "survivors": 1,
+          "kills": null
+        }
+      },
+      "defender": {
+        "name": "[RTS]Colonel Müller",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 1,
+            "fc": null,
+            "count": 3,
+            "base": {
+              "A": 1,
+              "D": 4,
+              "L": 1,
+              "H": 6
+            },
+            "panel_pct": {
+              "Attack": 306.7,
+              "Defense": 299.4,
+              "Lethality": 112,
+              "Health": 108.7
+            },
+            "eff": {
+              "A": 4.067,
+              "D": 15.976,
+              "L": 2.12,
+              "H": 12.522
+            }
+          }
+        ],
+        "heroes": [
+          {
+            "hero": "Ahmose",
+            "slot": "Skill 1",
+            "name": "Viper Formation",
+            "level": 1,
+            "triggers": 268,
+            "kills": 0
+          },
+          {
+            "hero": "Ahmose",
+            "slot": "Skill 2",
+            "name": "Prayer of Flame",
+            "level": 1,
+            "triggers": 1,
+            "kills": 0
+          },
+          {
+            "hero": "Ahmose",
+            "slot": "Skill 3",
+            "name": "Blade of Light",
+            "level": 1,
+            "triggers": 1,
+            "kills": 0
+          },
+          {
+            "hero": "Ahmose",
+            "slot": "Skill 1 (joiner 1; not separately reported)",
+            "name": "Viper Formation",
+            "level": 1,
+            "triggers": null,
+            "kills": null
+          }
+        ],
+        "casualties": {
+          "troops": 3,
+          "losses": 0,
+          "injured": 3,
+          "lightly_injured": 0,
+          "survivors": 0,
+          "kills": 0
+        }
+      },
+      "outcome": {
+        "winner": "attacker",
+        "turns": 673,
+        "turns_range": [
+          673,
+          673
+        ],
+        "turn_method": "gatot_kings_bestowal_trigger_count",
+        "clock": {
+          "side": "attacker",
+          "hero": "Gatot",
+          "skill": "King's Bestowal",
+          "triggers": 673
+        }
+      },
+      "determinism": "clean",
+      "flags": [
+        "other_hero_present"
+      ],
+      "corrections_applied": [],
+      "notes_excerpt": "1 ordinary T6 Infantry attacker with Gatot vs 3 ordinary T1 Infantry defender; 2 Ahmose copies: captain S1 level 1, 1 joiners S1 level 1."
+    },
+    {
+      "id": "A03_minimart_v_nanomart_1v3_T6InfvT1Inf_Gatot_3xAhmose_CaptainS1L1_2JoinersS1L1_20260929_224112",
+      "source_kind": "json",
+      "source_path": "wos_sim/data/experiments/Norah_Ahmose_2026-09-29/A03_minimart_v_nanomart_1v3_T6InfvT1Inf_Gatot_3xAhmose_CaptainS1L1_2JoinersS1L1_20260929_224112.json",
+      "source_refs": [],
+      "folder": "Norah_Ahmose_2026-09-29",
+      "battle_ts": "2026-09-29 22:41:12",
+      "attacker": {
+        "name": "[Lab]minimart",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 6,
+            "fc": null,
+            "count": 1,
+            "base": {
+              "A": 7,
+              "D": 10,
+              "L": 6,
+              "H": 12
+            },
+            "panel_pct": {
+              "Attack": 172.8,
+              "Defense": 170.8,
+              "Lethality": 10,
+              "Health": 2
+            },
+            "eff": {
+              "A": 19.096,
+              "D": 27.08,
+              "L": 6.6,
+              "H": 12.24
+            }
+          }
+        ],
+        "heroes": [
+          {
+            "hero": "Gatot",
+            "slot": "Skill 1",
+            "name": "Golden Guard",
+            "level": null,
+            "triggers": 1,
+            "kills": 0
+          },
+          {
+            "hero": "Gatot",
+            "slot": "Skill 2",
+            "name": "King's Bestowal",
+            "level": null,
+            "triggers": 673,
+            "kills": 0
+          }
+        ],
+        "casualties": {
+          "troops": 1,
+          "losses": 0,
+          "injured": 0,
+          "lightly_injured": 0,
+          "survivors": 1,
+          "kills": null
+        }
+      },
+      "defender": {
+        "name": "[RTS]nanomart",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 1,
+            "fc": null,
+            "count": 3,
+            "base": {
+              "A": 1,
+              "D": 4,
+              "L": 1,
+              "H": 6
+            },
+            "panel_pct": {
+              "Attack": 306.7,
+              "Defense": 299.4,
+              "Lethality": 112,
+              "Health": 108.7
+            },
+            "eff": {
+              "A": 4.067,
+              "D": 15.976,
+              "L": 2.12,
+              "H": 12.522
+            }
+          }
+        ],
+        "heroes": [
+          {
+            "hero": "Ahmose",
+            "slot": "Skill 1",
+            "name": "Viper Formation",
+            "level": 1,
+            "triggers": 402,
+            "kills": 0
+          },
+          {
+            "hero": "Ahmose",
+            "slot": "Skill 2",
+            "name": "Prayer of Flame",
+            "level": 1,
+            "triggers": 1,
+            "kills": 0
+          },
+          {
+            "hero": "Ahmose",
+            "slot": "Skill 3",
+            "name": "Blade of Light",
+            "level": 1,
+            "triggers": 1,
+            "kills": 0
+          },
+          {
+            "hero": "Ahmose",
+            "slot": "Skill 1 (joiner 1; not separately reported)",
+            "name": "Viper Formation",
+            "level": 1,
+            "triggers": null,
+            "kills": null
+          },
+          {
+            "hero": "Ahmose",
+            "slot": "Skill 1 (joiner 2; not separately reported)",
+            "name": "Viper Formation",
+            "level": 1,
+            "triggers": null,
+            "kills": null
+          }
+        ],
+        "casualties": {
+          "troops": 3,
+          "losses": 0,
+          "injured": 3,
+          "lightly_injured": 0,
+          "survivors": 0,
+          "kills": 0
+        }
+      },
+      "outcome": {
+        "winner": "attacker",
+        "turns": 673,
+        "turns_range": [
+          673,
+          673
+        ],
+        "turn_method": "gatot_kings_bestowal_trigger_count",
+        "clock": {
+          "side": "attacker",
+          "hero": "Gatot",
+          "skill": "King's Bestowal",
+          "triggers": 673
+        }
+      },
+      "determinism": "clean",
+      "flags": [
+        "other_hero_present"
+      ],
+      "corrections_applied": [],
+      "notes_excerpt": "1 ordinary T6 Infantry attacker with Gatot vs 3 ordinary T1 Infantry defender; 3 Ahmose copies: captain S1 level 1, 2 joiners S1 level 1."
+    },
+    {
+      "id": "A04_minimart_v_ColonelMueller_1v3_T6InfvT1Inf_Gatot_NoDefenderHero_20260929_224433",
+      "source_kind": "json",
+      "source_path": "wos_sim/data/experiments/Norah_Ahmose_2026-09-29/A04_minimart_v_ColonelMueller_1v3_T6InfvT1Inf_Gatot_NoDefenderHero_20260929_224433.json",
+      "source_refs": [],
+      "folder": "Norah_Ahmose_2026-09-29",
+      "battle_ts": "2026-09-29 22:44:33",
+      "attacker": {
+        "name": "[Lab]minimart",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 6,
+            "fc": null,
+            "count": 1,
+            "base": {
+              "A": 7,
+              "D": 10,
+              "L": 6,
+              "H": 12
+            },
+            "panel_pct": {
+              "Attack": 172.8,
+              "Defense": 170.8,
+              "Lethality": 10,
+              "Health": 2
+            },
+            "eff": {
+              "A": 19.096,
+              "D": 27.08,
+              "L": 6.6,
+              "H": 12.24
+            }
+          }
+        ],
+        "heroes": [
+          {
+            "hero": "Gatot",
+            "slot": "Skill 1",
+            "name": "Golden Guard",
+            "level": null,
+            "triggers": 1,
+            "kills": 0
+          },
+          {
+            "hero": "Gatot",
+            "slot": "Skill 2",
+            "name": "King's Bestowal",
+            "level": null,
+            "triggers": 458,
+            "kills": 0
+          }
+        ],
+        "casualties": {
+          "troops": 1,
+          "losses": 0,
+          "injured": 0,
+          "lightly_injured": 0,
+          "survivors": 1,
+          "kills": null
+        }
+      },
+      "defender": {
+        "name": "[RTS]Colonel Müller",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 1,
+            "fc": null,
+            "count": 3,
+            "base": {
+              "A": 1,
+              "D": 4,
+              "L": 1,
+              "H": 6
+            },
+            "panel_pct": {
+              "Attack": 189.1,
+              "Defense": 181.7,
+              "Lethality": 112,
+              "Health": 108.7
+            },
+            "eff": {
+              "A": 2.891,
+              "D": 11.268,
+              "L": 2.12,
+              "H": 12.522
+            }
+          }
+        ],
+        "heroes": [],
+        "casualties": {
+          "troops": 3,
+          "losses": 0,
+          "injured": 3,
+          "lightly_injured": 0,
+          "survivors": 0,
+          "kills": 0
+        }
+      },
+      "outcome": {
+        "winner": "attacker",
+        "turns": 458,
+        "turns_range": [
+          458,
+          458
+        ],
+        "turn_method": "gatot_kings_bestowal_trigger_count",
+        "clock": {
+          "side": "attacker",
+          "hero": "Gatot",
+          "skill": "King's Bestowal",
+          "triggers": 458
+        }
+      },
+      "determinism": "clean",
+      "flags": [],
+      "corrections_applied": [],
+      "notes_excerpt": "1 ordinary T6 Infantry attacker with Gatot vs 3 ordinary T1 Infantry defender; zero defender heroes (control)."
+    },
+    {
+      "id": "A05_minimart_v_ColonelMueller_1v3_T6InfvT1Inf_Gatot_3xAhmose_CaptainS1L2_2JoinersS1L1_20260929_224639",
+      "source_kind": "json",
+      "source_path": "wos_sim/data/experiments/Norah_Ahmose_2026-09-29/A05_minimart_v_ColonelMueller_1v3_T6InfvT1Inf_Gatot_3xAhmose_CaptainS1L2_2JoinersS1L1_20260929_224639.json",
+      "source_refs": [],
+      "folder": "Norah_Ahmose_2026-09-29",
+      "battle_ts": "2026-09-29 22:46:39",
+      "attacker": {
+        "name": "[Lab]minimart",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 6,
+            "fc": null,
+            "count": 1,
+            "base": {
+              "A": 7,
+              "D": 10,
+              "L": 6,
+              "H": 12
+            },
+            "panel_pct": {
+              "Attack": 172.8,
+              "Defense": 170.8,
+              "Lethality": 10,
+              "Health": 2
+            },
+            "eff": {
+              "A": 19.096,
+              "D": 27.08,
+              "L": 6.6,
+              "H": 12.24
+            }
+          }
+        ],
+        "heroes": [
+          {
+            "hero": "Gatot",
+            "slot": "Skill 1",
+            "name": "Golden Guard",
+            "level": null,
+            "triggers": 1,
+            "kills": 0
+          },
+          {
+            "hero": "Gatot",
+            "slot": "Skill 2",
+            "name": "King's Bestowal",
+            "level": null,
+            "triggers": 705,
+            "kills": 0
+          }
+        ],
+        "casualties": {
+          "troops": 1,
+          "losses": 0,
+          "injured": 0,
+          "lightly_injured": 0,
+          "survivors": 1,
+          "kills": null
+        }
+      },
+      "defender": {
+        "name": "[RTS]Colonel Müller",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 1,
+            "fc": null,
+            "count": 3,
+            "base": {
+              "A": 1,
+              "D": 4,
+              "L": 1,
+              "H": 6
+            },
+            "panel_pct": {
+              "Attack": 306.7,
+              "Defense": 299.4,
+              "Lethality": 112,
+              "Health": 108.7
+            },
+            "eff": {
+              "A": 4.067,
+              "D": 15.976,
+              "L": 2.12,
+              "H": 12.522
+            }
+          }
+        ],
+        "heroes": [
+          {
+            "hero": "Ahmose",
+            "slot": "Skill 1 (reported aggregate; mixed levels)",
+            "name": "Viper Formation",
+            "level": null,
+            "triggers": 423,
+            "kills": 0
+          },
+          {
+            "hero": "Ahmose",
+            "slot": "Skill 2",
+            "name": "Prayer of Flame",
+            "level": 1,
+            "triggers": 1,
+            "kills": 0
+          },
+          {
+            "hero": "Ahmose",
+            "slot": "Skill 3",
+            "name": "Blade of Light",
+            "level": 1,
+            "triggers": 1,
+            "kills": 0
+          },
+          {
+            "hero": "Ahmose",
+            "slot": "Skill 1 (captain; user-confirmed)",
+            "name": "Viper Formation",
+            "level": 2,
+            "triggers": null,
+            "kills": null
+          },
+          {
+            "hero": "Ahmose",
+            "slot": "Skill 1 (joiner 1; not separately reported)",
+            "name": "Viper Formation",
+            "level": 1,
+            "triggers": null,
+            "kills": null
+          },
+          {
+            "hero": "Ahmose",
+            "slot": "Skill 1 (joiner 2; not separately reported)",
+            "name": "Viper Formation",
+            "level": 1,
+            "triggers": null,
+            "kills": null
+          }
+        ],
+        "casualties": {
+          "troops": 3,
+          "losses": 0,
+          "injured": 3,
+          "lightly_injured": 0,
+          "survivors": 0,
+          "kills": 0
+        }
+      },
+      "outcome": {
+        "winner": "attacker",
+        "turns": 705,
+        "turns_range": [
+          705,
+          705
+        ],
+        "turn_method": "gatot_kings_bestowal_trigger_count",
+        "clock": {
+          "side": "attacker",
+          "hero": "Gatot",
+          "skill": "King's Bestowal",
+          "triggers": 705
+        }
+      },
+      "determinism": "clean",
+      "flags": [
+        "other_hero_present"
+      ],
+      "corrections_applied": [
+        {
+          "match_basename_prefix": "A05_minimart_v_ColonelMueller_1v3_T6InfvT1Inf_Gatot_3xAhmose_CaptainS1L2_2JoinersS1L1_20260929_224639",
+          "set": {
+            "defender_stats_pct": {
+              "Infantry": {
+                "Attack": 306.7,
+                "Defense": 299.4,
+                "Lethality": 112,
+                "Health": 108.7
+              },
+              "Lancer": {
+                "Attack": 189.1,
+                "Defense": 171.2,
+                "Lethality": 105.3,
+                "Health": 102.6
+              },
+              "Marksman": {
+                "Attack": 189.1,
+                "Defense": 177.2,
+                "Lethality": 121.2,
+                "Health": 118.6
+              }
+            }
+          },
+          "reason": "Ingestion error: the defender Stat Bonuses panel recorded for A05 was the A04 control's (Infantry 189.1/181.7). Martin re-checked the source screenshot 2026-09-30: A05's panel equals A06's (306.7/299.4/112/108.7 Infantry), the same captain with only joiners changed. Source JSON corrected in-file the same day; this entry keeps the audit trail.",
+          "verified_by": "Martin 2026-09-30 (screenshot re-check)"
+        }
+      ],
+      "notes_excerpt": "1 ordinary T6 Infantry attacker with Gatot vs 3 ordinary T1 Infantry defender; 3 Ahmose copies: captain S1 level 2, 2 joiners S1 level 1."
+    },
+    {
+      "id": "A06_minimart_v_nanomart_1v3_T6InfvT1Inf_Gatot_1xAhmose_CaptainS1L2_20260929_224803",
+      "source_kind": "json",
+      "source_path": "wos_sim/data/experiments/Norah_Ahmose_2026-09-29/A06_minimart_v_nanomart_1v3_T6InfvT1Inf_Gatot_1xAhmose_CaptainS1L2_20260929_224803.json",
+      "source_refs": [],
+      "folder": "Norah_Ahmose_2026-09-29",
+      "battle_ts": "2026-09-29 22:48:03",
+      "attacker": {
+        "name": "[Lab]minimart",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 6,
+            "fc": null,
+            "count": 1,
+            "base": {
+              "A": 7,
+              "D": 10,
+              "L": 6,
+              "H": 12
+            },
+            "panel_pct": {
+              "Attack": 172.8,
+              "Defense": 170.8,
+              "Lethality": 10,
+              "Health": 2
+            },
+            "eff": {
+              "A": 19.096,
+              "D": 27.08,
+              "L": 6.6,
+              "H": 12.24
+            }
+          }
+        ],
+        "heroes": [
+          {
+            "hero": "Gatot",
+            "slot": "Skill 1",
+            "name": "Golden Guard",
+            "level": null,
+            "triggers": 1,
+            "kills": 0
+          },
+          {
+            "hero": "Gatot",
+            "slot": "Skill 2",
+            "name": "King's Bestowal",
+            "level": null,
+            "triggers": 705,
+            "kills": 0
+          }
+        ],
+        "casualties": {
+          "troops": 1,
+          "losses": 0,
+          "injured": 0,
+          "lightly_injured": 0,
+          "survivors": 1,
+          "kills": null
+        }
+      },
+      "defender": {
+        "name": "[RTS]nanomart",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 1,
+            "fc": null,
+            "count": 3,
+            "base": {
+              "A": 1,
+              "D": 4,
+              "L": 1,
+              "H": 6
+            },
+            "panel_pct": {
+              "Attack": 306.7,
+              "Defense": 299.4,
+              "Lethality": 112,
+              "Health": 108.7
+            },
+            "eff": {
+              "A": 4.067,
+              "D": 15.976,
+              "L": 2.12,
+              "H": 12.522
+            }
+          }
+        ],
+        "heroes": [
+          {
+            "hero": "Ahmose",
+            "slot": "Skill 1",
+            "name": "Viper Formation",
+            "level": 2,
+            "triggers": 141,
+            "kills": 0
+          },
+          {
+            "hero": "Ahmose",
+            "slot": "Skill 2",
+            "name": "Prayer of Flame",
+            "level": 1,
+            "triggers": 1,
+            "kills": 0
+          },
+          {
+            "hero": "Ahmose",
+            "slot": "Skill 3",
+            "name": "Blade of Light",
+            "level": 1,
+            "triggers": 1,
+            "kills": 0
+          }
+        ],
+        "casualties": {
+          "troops": 3,
+          "losses": 0,
+          "injured": 3,
+          "lightly_injured": 0,
+          "survivors": 0,
+          "kills": 0
+        }
+      },
+      "outcome": {
+        "winner": "attacker",
+        "turns": 705,
+        "turns_range": [
+          705,
+          705
+        ],
+        "turn_method": "gatot_kings_bestowal_trigger_count",
+        "clock": {
+          "side": "attacker",
+          "hero": "Gatot",
+          "skill": "King's Bestowal",
+          "triggers": 705
+        }
+      },
+      "determinism": "clean",
+      "flags": [
+        "other_hero_present"
+      ],
+      "corrections_applied": [],
+      "notes_excerpt": "1 ordinary T6 Infantry attacker with Gatot vs 3 ordinary T1 Infantry defender; 1 Ahmose copies: captain S1 level 2, 0 joiners S1 level 1."
+    },
+    {
+      "id": "N01_MartysOtherFarm_v_MartysAssistant_1v3_T1InfvT1Inf_Gatot_NoDefenderHero_20260929_222742",
+      "source_kind": "json",
+      "source_path": "wos_sim/data/experiments/Norah_Ahmose_2026-09-29/N01_MartysOtherFarm_v_MartysAssistant_1v3_T1InfvT1Inf_Gatot_NoDefenderHero_20260929_222742.json",
+      "source_refs": [],
+      "folder": "Norah_Ahmose_2026-09-29",
+      "battle_ts": "2026-09-29 22:27:42",
+      "attacker": {
+        "name": "[Lab]MartysOtherFarm",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 1,
+            "fc": null,
+            "count": 1,
+            "base": {
+              "A": 1,
+              "D": 4,
+              "L": 1,
+              "H": 6
+            },
+            "panel_pct": {
+              "Attack": 198.3,
+              "Defense": 196.3,
+              "Lethality": 10,
+              "Health": 2
+            },
+            "eff": {
+              "A": 2.983,
+              "D": 11.852,
+              "L": 1.1,
+              "H": 6.12
+            }
+          }
+        ],
+        "heroes": [
+          {
+            "hero": "Gatot",
+            "slot": "Skill 1",
+            "name": "Golden Guard",
+            "level": null,
+            "triggers": 1,
+            "kills": 0
+          },
+          {
+            "hero": "Gatot",
+            "slot": "Skill 2",
+            "name": "King's Bestowal",
+            "level": null,
+            "triggers": 281,
+            "kills": 0
+          }
+        ],
+        "casualties": {
+          "troops": 1,
+          "losses": 0,
+          "injured": 0,
+          "lightly_injured": 0,
+          "survivors": 1,
+          "kills": 3
+        }
+      },
+      "defender": {
+        "name": "[RTS]Martys Assistant",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 1,
+            "fc": null,
+            "count": 3,
+            "base": {
+              "A": 1,
+              "D": 4,
+              "L": 1,
+              "H": 6
+            },
+            "panel_pct": {
+              "Attack": 12.2,
+              "Defense": 2.2,
+              "Lethality": 0,
+              "Health": 0
+            },
+            "eff": {
+              "A": 1.122,
+              "D": 4.088,
+              "L": 1.0,
+              "H": 6.0
+            }
+          }
+        ],
+        "heroes": [],
+        "casualties": {
+          "troops": 3,
+          "losses": 0,
+          "injured": 3,
+          "lightly_injured": 0,
+          "survivors": 0,
+          "kills": null
+        }
+      },
+      "outcome": {
+        "winner": "attacker",
+        "turns": 281,
+        "turns_range": [
+          281,
+          281
+        ],
+        "turn_method": "gatot_kings_bestowal_trigger_count",
+        "clock": {
+          "side": "attacker",
+          "hero": "Gatot",
+          "skill": "King's Bestowal",
+          "triggers": 281
+        }
+      },
+      "determinism": "clean",
+      "flags": [],
+      "corrections_applied": [],
+      "notes_excerpt": "1 ordinary T1 Infantry attacker with Gatot vs 3 ordinary T1 Infantry defender; zero defender heroes (control)."
+    },
+    {
+      "id": "N02_MartysOtherFarm_v_MartysAssistant_1v3_T1InfvT1Inf_Gatot_1xNorah_CaptainS1L1_20260929_222851",
+      "source_kind": "json",
+      "source_path": "wos_sim/data/experiments/Norah_Ahmose_2026-09-29/N02_MartysOtherFarm_v_MartysAssistant_1v3_T1InfvT1Inf_Gatot_1xNorah_CaptainS1L1_20260929_222851.json",
+      "source_refs": [],
+      "folder": "Norah_Ahmose_2026-09-29",
+      "battle_ts": "2026-09-29 22:28:51",
+      "attacker": {
+        "name": "[Lab]MartysOtherFarm",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 1,
+            "fc": null,
+            "count": 1,
+            "base": {
+              "A": 1,
+              "D": 4,
+              "L": 1,
+              "H": 6
+            },
+            "panel_pct": {
+              "Attack": 198.3,
+              "Defense": 196.3,
+              "Lethality": 10,
+              "Health": 2
+            },
+            "eff": {
+              "A": 2.983,
+              "D": 11.852,
+              "L": 1.1,
+              "H": 6.12
+            }
+          }
+        ],
+        "heroes": [
+          {
+            "hero": "Gatot",
+            "slot": "Skill 1",
+            "name": "Golden Guard",
+            "level": null,
+            "triggers": 1,
+            "kills": 0
+          },
+          {
+            "hero": "Gatot",
+            "slot": "Skill 2",
+            "name": "King's Bestowal",
+            "level": null,
+            "triggers": 289,
+            "kills": 0
+          }
+        ],
+        "casualties": {
+          "troops": 1,
+          "losses": 0,
+          "injured": 0,
+          "lightly_injured": 0,
+          "survivors": 1,
+          "kills": null
+        }
+      },
+      "defender": {
+        "name": "[RTS]Martys Assistant",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 1,
+            "fc": null,
+            "count": 3,
+            "base": {
+              "A": 1,
+              "D": 4,
+              "L": 1,
+              "H": 6
+            },
+            "panel_pct": {
+              "Attack": 12.2,
+              "Defense": 2.2,
+              "Lethality": 0,
+              "Health": 0
+            },
+            "eff": {
+              "A": 1.122,
+              "D": 4.088,
+              "L": 1.0,
+              "H": 6.0
+            }
+          }
+        ],
+        "heroes": [
+          {
+            "hero": "Norah",
+            "slot": "Skill 1",
+            "name": "Combined Arms",
+            "level": 1,
+            "triggers": 1,
+            "kills": 0
+          }
+        ],
+        "casualties": {
+          "troops": 3,
+          "losses": 0,
+          "injured": 3,
+          "lightly_injured": 0,
+          "survivors": 0,
+          "kills": null
+        }
+      },
+      "outcome": {
+        "winner": "attacker",
+        "turns": 289,
+        "turns_range": [
+          289,
+          289
+        ],
+        "turn_method": "gatot_kings_bestowal_trigger_count",
+        "clock": {
+          "side": "attacker",
+          "hero": "Gatot",
+          "skill": "King's Bestowal",
+          "triggers": 289
+        }
+      },
+      "determinism": "clean",
+      "flags": [
+        "other_hero_present"
+      ],
+      "corrections_applied": [],
+      "notes_excerpt": "1 ordinary T1 Infantry attacker with Gatot vs 3 ordinary T1 Infantry defender; 1 Norah copies: captain S1 level 1, 0 joiners S1 level 1."
+    },
+    {
+      "id": "N03_MartysOtherFarm_v_MartysAssistant_1v3_T1InfvT1Inf_Gatot_2xNorah_CaptainS1L1_1JoinersS1L1_20260929_222947",
+      "source_kind": "json",
+      "source_path": "wos_sim/data/experiments/Norah_Ahmose_2026-09-29/N03_MartysOtherFarm_v_MartysAssistant_1v3_T1InfvT1Inf_Gatot_2xNorah_CaptainS1L1_1JoinersS1L1_20260929_222947.json",
+      "source_refs": [],
+      "folder": "Norah_Ahmose_2026-09-29",
+      "battle_ts": "2026-09-29 22:29:47",
+      "attacker": {
+        "name": "[Lab]MartysOtherFarm",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 1,
+            "fc": null,
+            "count": 1,
+            "base": {
+              "A": 1,
+              "D": 4,
+              "L": 1,
+              "H": 6
+            },
+            "panel_pct": {
+              "Attack": 198.3,
+              "Defense": 196.3,
+              "Lethality": 10,
+              "Health": 2
+            },
+            "eff": {
+              "A": 2.983,
+              "D": 11.852,
+              "L": 1.1,
+              "H": 6.12
+            }
+          }
+        ],
+        "heroes": [
+          {
+            "hero": "Gatot",
+            "slot": "Skill 1",
+            "name": "Golden Guard",
+            "level": null,
+            "triggers": 1,
+            "kills": 0
+          },
+          {
+            "hero": "Gatot",
+            "slot": "Skill 2",
+            "name": "King's Bestowal",
+            "level": null,
+            "triggers": 297,
+            "kills": 0
+          }
+        ],
+        "casualties": {
+          "troops": 1,
+          "losses": 0,
+          "injured": 0,
+          "lightly_injured": 0,
+          "survivors": 1,
+          "kills": null
+        }
+      },
+      "defender": {
+        "name": "[RTS]Martys Assistant",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 1,
+            "fc": null,
+            "count": 3,
+            "base": {
+              "A": 1,
+              "D": 4,
+              "L": 1,
+              "H": 6
+            },
+            "panel_pct": {
+              "Attack": 12.2,
+              "Defense": 2.2,
+              "Lethality": 0,
+              "Health": 0
+            },
+            "eff": {
+              "A": 1.122,
+              "D": 4.088,
+              "L": 1.0,
+              "H": 6.0
+            }
+          }
+        ],
+        "heroes": [
+          {
+            "hero": "Norah",
+            "slot": "Skill 1",
+            "name": "Combined Arms",
+            "level": 1,
+            "triggers": 1,
+            "kills": 0
+          },
+          {
+            "hero": "Norah",
+            "slot": "Skill 1 (joiner 1; not separately reported)",
+            "name": "Combined Arms",
+            "level": 1,
+            "triggers": null,
+            "kills": null
+          }
+        ],
+        "casualties": {
+          "troops": 3,
+          "losses": 0,
+          "injured": 3,
+          "lightly_injured": 0,
+          "survivors": 0,
+          "kills": 0
+        }
+      },
+      "outcome": {
+        "winner": "attacker",
+        "turns": 297,
+        "turns_range": [
+          297,
+          297
+        ],
+        "turn_method": "gatot_kings_bestowal_trigger_count",
+        "clock": {
+          "side": "attacker",
+          "hero": "Gatot",
+          "skill": "King's Bestowal",
+          "triggers": 297
+        }
+      },
+      "determinism": "clean",
+      "flags": [
+        "other_hero_present"
+      ],
+      "corrections_applied": [],
+      "notes_excerpt": "1 ordinary T1 Infantry attacker with Gatot vs 3 ordinary T1 Infantry defender; 2 Norah copies: captain S1 level 1, 1 joiners S1 level 1."
+    },
+    {
+      "id": "N04_MartysOtherFarm_v_MartysAssistant_1v3_T1InfvT1Inf_Gatot_3xNorah_CaptainS1L1_2JoinersS1L1_20260929_223104",
+      "source_kind": "json",
+      "source_path": "wos_sim/data/experiments/Norah_Ahmose_2026-09-29/N04_MartysOtherFarm_v_MartysAssistant_1v3_T1InfvT1Inf_Gatot_3xNorah_CaptainS1L1_2JoinersS1L1_20260929_223104.json",
+      "source_refs": [],
+      "folder": "Norah_Ahmose_2026-09-29",
+      "battle_ts": "2026-09-29 22:31:04",
+      "attacker": {
+        "name": "[Lab]MartysOtherFarm",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 1,
+            "fc": null,
+            "count": 1,
+            "base": {
+              "A": 1,
+              "D": 4,
+              "L": 1,
+              "H": 6
+            },
+            "panel_pct": {
+              "Attack": 198.3,
+              "Defense": 196.3,
+              "Lethality": 10,
+              "Health": 2
+            },
+            "eff": {
+              "A": 2.983,
+              "D": 11.852,
+              "L": 1.1,
+              "H": 6.12
+            }
+          }
+        ],
+        "heroes": [
+          {
+            "hero": "Gatot",
+            "slot": "Skill 1",
+            "name": "Golden Guard",
+            "level": null,
+            "triggers": 1,
+            "kills": 0
+          },
+          {
+            "hero": "Gatot",
+            "slot": "Skill 2",
+            "name": "King's Bestowal",
+            "level": null,
+            "triggers": 306,
+            "kills": 0
+          }
+        ],
+        "casualties": {
+          "troops": 1,
+          "losses": 0,
+          "injured": 0,
+          "lightly_injured": 0,
+          "survivors": 1,
+          "kills": null
+        }
+      },
+      "defender": {
+        "name": "[RTS]Martys Assistant",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 1,
+            "fc": null,
+            "count": 3,
+            "base": {
+              "A": 1,
+              "D": 4,
+              "L": 1,
+              "H": 6
+            },
+            "panel_pct": {
+              "Attack": 12.2,
+              "Defense": 2.2,
+              "Lethality": 0,
+              "Health": 0
+            },
+            "eff": {
+              "A": 1.122,
+              "D": 4.088,
+              "L": 1.0,
+              "H": 6.0
+            }
+          }
+        ],
+        "heroes": [
+          {
+            "hero": "Norah",
+            "slot": "Skill 1",
+            "name": "Combined Arms",
+            "level": 1,
+            "triggers": 1,
+            "kills": 0
+          },
+          {
+            "hero": "Norah",
+            "slot": "Skill 1 (joiner 1; not separately reported)",
+            "name": "Combined Arms",
+            "level": 1,
+            "triggers": null,
+            "kills": null
+          },
+          {
+            "hero": "Norah",
+            "slot": "Skill 1 (joiner 2; not separately reported)",
+            "name": "Combined Arms",
+            "level": 1,
+            "triggers": null,
+            "kills": null
+          }
+        ],
+        "casualties": {
+          "troops": 3,
+          "losses": 0,
+          "injured": 3,
+          "lightly_injured": 0,
+          "survivors": 0,
+          "kills": 0
+        }
+      },
+      "outcome": {
+        "winner": "attacker",
+        "turns": 306,
+        "turns_range": [
+          306,
+          306
+        ],
+        "turn_method": "gatot_kings_bestowal_trigger_count",
+        "clock": {
+          "side": "attacker",
+          "hero": "Gatot",
+          "skill": "King's Bestowal",
+          "triggers": 306
+        }
+      },
+      "determinism": "clean",
+      "flags": [
+        "other_hero_present"
+      ],
+      "corrections_applied": [],
+      "notes_excerpt": "1 ordinary T1 Infantry attacker with Gatot vs 3 ordinary T1 Infantry defender; 3 Norah copies: captain S1 level 1, 2 joiners S1 level 1."
+    },
+    {
       "id": "exp0_beast",
       "source_kind": "legacy_summary",
       "source_path": "wos_sim/data/experiments/exp0_beast.json",
@@ -30333,9 +31801,7 @@
         }
       },
       "determinism": "legacy_unverified",
-      "flags": [
-        "legacy_class_inferred"
-      ],
+      "flags": [],
       "corrections_applied": [],
       "notes_excerpt": "ATTACHMENT-2 battle (23:23:25): 10k PURE LANCER vs 10k PURE MARKSMAN, Lv 6.0 (no skills/procs => DETERMINISTIC). Attacker (Lancer) WON with 4205 survivors (~42%) per Martin."
     },

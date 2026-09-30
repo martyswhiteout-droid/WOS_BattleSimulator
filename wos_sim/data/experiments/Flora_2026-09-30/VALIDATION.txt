@@ -1,0 +1,21 @@
+F01: PASS
+WARNING: attacker: stats_pct[Infantry][Health]=2 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+WARNING: attacker: stats_pct[Lancer][Health]=2 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+WARNING: attacker: stats_pct[Marksman][Health]=4 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+WARNING: defender: stats_pct[Infantry][Defense]=2.2 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+WARNING: defender: stats_pct[Marksman][Defense]=3.2 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+F02: PASS
+WARNING: attacker: stats_pct[Infantry][Health]=2 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+WARNING: attacker: stats_pct[Lancer][Health]=2 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+WARNING: attacker: stats_pct[Marksman][Health]=4 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+WARNING: defender: stats_pct[Marksman][Defense]=3 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+F03: PASS
+WARNING: attacker: stats_pct[Infantry][Health]=2 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+WARNING: attacker: stats_pct[Lancer][Health]=2 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+WARNING: attacker: stats_pct[Marksman][Health]=4 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+WARNING: defender: stats_pct[Marksman][Defense]=3 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+F04: PASS
+WARNING: attacker: stats_pct[Infantry][Health]=2 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+WARNING: attacker: stats_pct[Lancer][Health]=2 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+WARNING: attacker: stats_pct[Marksman][Health]=4 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+WARNING: defender: stats_pct[Marksman][Defense]=3 looks like a fraction, not a displayed percent (expect e.g. 176.2)

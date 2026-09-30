@@ -71,6 +71,33 @@
    },
    "reason": "OCR mislabel (Stage-5 flagged record anomaly, resolved): the DEFENDER is minimart's near-naked T1 INFANTRY (+2.0A/+0.0D), not a Marksman; attacker stays nanomart's naked T1 Lancer; defender wins in [79,81] (Vulcanus S2=13/S3=27). Source JSON corrected in-file by Martin; ledger not regenerated -- registry overrides. With the correction the row fits the frozen law at -6% (the known Vulcanus-dealer fold offset). L/H panel rows not visible (base assumed).",
    "verified_by": "Martin 2026-07-14 (screenshot re-check)"
+  },
+  {
+   "match_basename_prefix": "A05_minimart_v_ColonelMueller_1v3_T6InfvT1Inf_Gatot_3xAhmose_CaptainS1L2_2JoinersS1L1_20260929_224639",
+   "set": {
+    "defender_stats_pct": {
+     "Infantry": {
+      "Attack": 306.7,
+      "Defense": 299.4,
+      "Lethality": 112,
+      "Health": 108.7
+     },
+     "Lancer": {
+      "Attack": 189.1,
+      "Defense": 171.2,
+      "Lethality": 105.3,
+      "Health": 102.6
+     },
+     "Marksman": {
+      "Attack": 189.1,
+      "Defense": 177.2,
+      "Lethality": 121.2,
+      "Health": 118.6
+     }
+    }
+   },
+   "reason": "Ingestion error: the defender Stat Bonuses panel recorded for A05 was the A04 control's (Infantry 189.1/181.7). Martin re-checked the source screenshot 2026-09-30: A05's panel equals A06's (306.7/299.4/112/108.7 Infantry), the same captain with only joiners changed. Source JSON corrected in-file the same day; this entry keeps the audit trail.",
+   "verified_by": "Martin 2026-09-30 (screenshot re-check)"
   }
  ],
  "suspect_flags": [],
