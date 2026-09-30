@@ -1035,3 +1035,277 @@ Reused:
 ---
 
 `FIX REVIEW: APPROVED WITH NOTES`
+
+---
+
+## Round 5 — Ahmose cadence + shared-status review (2026-09-30)
+
+Reviewer: the same independent QA gate (Claude, sub-agent; did not write the change). Rounds 1–4 above are left unchanged.
+Scope: working tree vs `HEAD ed92484`, fingerprint **`7c045a70956f0c2d`** (`git diff HEAD` without this file, plus hashes of untracked files) at the start (01:11) and at the end (01:37) of this round.
+- Code: `wos_sim/loader.py` (Ahmose S1 frequency 4 → 5), `wos_sim/pvp_turn_engine.py` (`_hero_skill_start_turn` 4 → 5; new `_status_key`; `_add_active_effect` merges by it).
+- Tests: `test_pvp_turn_engine.py` (cadence table, pause test, new `TestAhmoseLadder20260929`).
+- Docs and data: `PATCH_NOTES.md`, `GAME_RULES.md` §3, `docs/PROC_CATALOG.md`, `docs/HERO_KITS.md`, `docs/GEN16_TACTICS.md`, the new `wos_sim/data/experiments/Norah_Ahmose_2026-09-29/`, and the rebuilt `_corpus/`.
+
+PRE comparisons use a `git archive HEAD` snapshot in the scratchpad, or in-process patches. Scripts and logs are in `…\scratchpad\qa_r5\`; `run_all_r5.sh` re-runs everything. This round's tooling wrote to the repo twice by accident; both writes were reverted within minutes (R5-N13).
+
+### R5.0 Verdict
+
+**`FIX REVIEW: APPROVED WITH NOTES`**: 0 BLOCKER, 0 MAJOR, 4 MINOR, 13 NOTEs.
+
+- **The ladder measurements reproduce from the JSONs, and they force the new cadence.**
+  - In all 10 reports, turns = Gatot S2 triggers.
+  - Ahmose S1 aggregates are 134 / 268 / 402 for 1 / 2 / 3 copies (A01–A03), 423 = 3 × 141 (A05) and 141 (A06).
+  - A brute force over every period 1–12 and first-fire turn 1–24 leaves exactly two fits for "134 in 673 and 141 in 705": **period 5, first fire on turn 4 or on turn 5**.
+  - First fire on turn 1 (or 2 or 3) gives **135** in 673. HEAD's encoding (every 4 from turn 4) gives 168 / 176.
+- **Copies add nothing; Norah copies stack.**
+  - Stage-6 correction: the Defense×Health ratio vs the A04 control is 1.41782. The law-corrected factor is 1.0364 for 1, 2 and 3 Lv1 copies alike, and 1.0857 for A06 and A05 alike.
+  - Stacking would have predicted 696–698 turns for 2 copies and 719–726 for 3, not 673.
+  - Norah: 281 / 289 / 297 / 306 turns. That is ≈2.75 % damage-taken reduction per copy, with identical Infantry panels.
+- **The A05 correction is consistent everywhere in the repo** (in-file, `corrections.json`, corpus row, REPORT_INDEX, validator PASS). But the only archived source image still shows the old panel (R5-MINOR-3).
+- **The three code changes are correct for every case the engine can produce.**
+  - Timed Skill-1 copies (Ahmose, Gordon, Logan): 3 copies give identical modifiers to 1 copy on every one of 120 turns (3 seeds), with 3× the triggers.
+  - Chance Skill-1 copies (8 heroes): never over-applied, and applied exactly on the union of all copies' windows.
+  - The 43 passive Skill-1s stack exactly (3 compositions). Damage-only Skill-1s are untouched.
+  - Mirror heroes on opposite sides stay separate. Renee companions, troop skills, T12 and Lynn S3 are unchanged vs HEAD.
+  - Per-copy triggers survive `api.predict` → `serialize`. A kill-ended 705-turn battle logs 141 per copy, with the last pause on turn 705.
+  - Round 4's delayed-start hazard (R4-N1) is still unreachable: 0 hazards in 4,244 delayed-start merges.
+- **Every claimed gate reproduces:**
+  - `pytest wos_sim` 318 passed / 2 xfailed (HEAD 315 / 2; +3 = the new class; no test removed);
+  - `backtest` 7/13, VERDICT PASS, output identical to HEAD;
+  - regression: only the existing A1–A4 FAIL;
+  - every displayed p_win is identical on all 13 anchors and all 7 `Scenarios/*.json`.
+- **Mutation:** each of the three code changes, reverted alone, is killed by at least one new or updated test.
+- **The notes are about reach and documentation.** None of them is a defect in the engine change.
+  - The display layer's joiner fold still stacks the copies the engine now shares (R5-MINOR-1).
+  - The change reaches 11 heroes, 8 of them chance skills that nobody has measured. The docs describe it as Ahmose / timed only (R5-MINOR-2).
+  - A05's provenance (R5-MINOR-3).
+  - The new test class sits after the `__main__` guard (R5-MINOR-4).
+
+### R5.1 Plan
+
+| ID | Check | Command / method | Pass criterion |
+|---|---|---|---|
+| **R5-A data** | | | |
+| R5-A1 | Rebuild turns, triggers and panels from the 10 JSONs | `a_analysis.py` | Gatot clock = turns; aggregates = copies × per-copy count |
+| R5-A2 | Cadence identifiability | `a_analysis.py`: every (period 1–12, first fire 1–24) against 134 @ 673 and 141 @ 705 | Period 5 with first fire on turn 5 is a fit; first fire on turn 1 gives 135 |
+| R5-A3 | Stage-6 correction; copies; Norah | Turns ÷ [(1+D)(1+H)]\_test / [(1+D)(1+H)]\_A04 (Norah: panels equal, so the ratio is 1) | Lv1 / Lv2 factors as documented; copies add nothing; Norah copies stack |
+| R5-A4 | A05 correction | In-file values, `corrections.json`, `TYPE1_CORPUS.json` row, REPORT_INDEX, README/OCR_AUDIT, `validate_report.py`, and the archived PDF images (PyMuPDF `extract_image`) | All equal A06's panel; evidence archived |
+| **R5-B code** | | | |
+| R5-B1 | Read `_status_key :621-635`, `_add_active_effect :638-669`, `_hero_skill_start_turn :602-610`, `loader.py:672-678`, `_build_mods`, `_apply_row_to_mods`, `_row_active_for_effect`, `simulate_turns :1524-1700`, `skill_telemetry`; `grep source_id` repo-wide | Reasoning | Which per-copy fields survive a merge; no other consumer of source-id equality |
+| R5-B2 | Skill-1 classification and suppress-flag scan | `b_classify.py` | Every hero's Skill-1 classed; count the tracked rows that the captain's `suppress_own_stat_passives` could touch |
+| R5-B3 | Keys on real construct SkillDefs; end-to-end | `b_endtoend.py`, `b_endtoend2.py` (kill-ended battles of exactly 673 / 705 turns; `api.predict` + `serialize`) | Same side merges, other side and other slots do not; per-copy triggers 134 / 141 |
+| R5-B4 | Renee mark companions | `b_renee.py`, CUR vs HEAD snapshot | Unchanged |
+| R5-B5 | Merge shapes under the new key | `b_reachability.py`: 11 affected heroes × captain + 3 joiner copies × (rally T6, rally T10, garrison T10) × `panel_is_final` on/off × 2 seeds, plus 13 anchors and 7 scenarios | 0 out-of-order, 0 shrinking, 0 delayed-start hazards |
+| R5-B6 | Earlier batteries | `qa/qa_engine_semantics.py`; `qa/r4/qa_r4_merge_edgecases.py` | 32/32; the R4 profile is unchanged |
+| **R5-C all heroes** | | | |
+| R5-C1 | In-repo probe | `py scripts/refresh_window_sweep.py "E:/WOS/Battle Simulator"` | 0 DARK, 0 OVER |
+| R5-C2 | Duplicate-copy sweep, all 57 heroes with a Skill 1 | `c_copies_sweep.py <root>`: own-class captain vs captain + 2 joiner copies; rate 0 (no casualties); 120 turns; seeds 3/17/29; Skill-1-only `_build_mods` recorded per turn, plus per-row application counts, firing turns and telemetry. Run on CUR and on the HEAD snapshot | Timed: 3 copies = 1 copy on every turn, triggers 3×. Chance: ≤ 1 application per row per turn, and exactly the union oracle. Passive: 3 compositions. Damage-only: untracked |
+| **R5-D gates** | | | |
+| R5-D1 | Suites and gates | `run_suites_r5.sh`; backtest and regression also in the HEAD snapshot, then diffed | Claimed counts; the only FAIL is the existing one |
+| R5-D2 | Per-battle movement | `d_golden.py` (n = 40, seed 4471) on CUR and HEAD for 13 anchors + 7 scenarios + calibration; `d_attribution.py` (REV_CADENCE / REV_KEY / NOSIDE / FOLD_DEDUP) | Displayed p_win unchanged; every sim move attributed |
+| R5-D3 | Mutation, whole `wos_sim` suite (style guard excluded) | `d_mutation.py` via `run_mutation_r5.sh`: M_FREQ, M_START, M_KEY, M_ALL, M_START4, M_KEY_NOSIDE, M_KEY_NOSLOT, M_TRIG_ONCE, control; plus `d_mutation_extra.py` (M_NODELAY) | Each of the three changes is killed by a new or updated test |
+| **R5-E docs** | Every number in PATCH_NOTES 2026-09-30, GAME_RULES §3, the PROC_CATALOG row, the HERO_KITS entry, the GEN16_TACTICS banner and the experiment README | Compared with R5-A…D | Each matches, or is listed with the correct value |
+
+### R5.2 Results
+
+| ID | Result | Evidence |
+|---|---|---|
+| R5-A1 | **PASS** | Gatot S2 = turns in all 10 (281/289/297/306; 673×3; 458; 705×2). Ahmose S1 aggregates 134/268/402 = 1/2/3 × 134; A05 423 = 3 × 141; A06 141. All ten are attacker wins, with the defender's 3 units injured. |
+| R5-A2 | **PASS** + R5-N1 | Fits: **(5, 4) and (5, 5) only.** First fire on turn 1/2/3 → 135 @ 673 (141 @ 705); turn 6 → 140 @ 705; HEAD (every 4 from 4) → 168 / 176. With first fire on turn 5, the 141st fire lands on turn 705, the final turn. The engine counts final-turn fires (R5-B3). |
+| R5-A3 | **PASS** | Defense×Health ratio 3.994·2.087 / 2.817·2.087 = **1.41782**. Corrected turns: A01–A03 474.67 → factor **1.0364**; A05/A06 497.24 → **1.0857**. The 2-of-5 model gives 1.0417 / 1.1111 (HEAD's 2-of-4: 1.0526 / 1.1429). Implied reduction: **87.8 % / 78.9 %** of face value. If copies stacked, 2 Lv1 copies → 696–698 turns and 3 → 719–726 (additive / multiplicative); observed 673 / 673. With the pre-correction panel, A05's factor would be 1.539. Norah: M = 1.0285 / 1.0569 / 1.0890; per-copy reduction additive 2.77 / 2.69 / 2.72 %, multiplicative 2.77 / 2.73 / 2.80 %; at 2.75 %, additive vs multiplicative predict 297.35 / 297.12 and 306.27 / 305.52. Captain card: Atk +117.6, **Def +117.7**, Leth 0, HP 0. |
+| R5-A4 | **PASS** + R5-MINOR-3 | A05 in-file = A06 = the `corrections.json` `set` = corpus `panel_pct` (Inf 306.7/299.4/112/108.7; Lan 189.1/171.2/105.3/102.6; MM 189.1/177.2/121.2/118.6). The corpus row lists the correction; REPORT_INDEX and README are updated; `validate_report.py` PASSes. But the PDF's A05 Stat Bonuses image (page 3, xref 45) and `sources/p3_r2` OCR read **189.1 / 181.7**. |
+| R5-B1 | **PASS** + R5-N2, R5-N3 | Key: (side, hero, slot) for captain/joiner; `(source_id,)` otherwise. Troop skills and Lynn S3 append before the key is read. T12 and widgets never create active effects. `source_id` is otherwise used only to build SkillDefs, in the catalog report, for packet kill attribution (`:1486`) and in the per-turn proc display (`:1668`). Triggers are counted per SkillDef in `_trigger_count_for_skill`, which never reads active effects. Kills come from each copy's own packets. The merged status carries the newest firing's SkillDef. The only per-copy field `_apply_row_to_mods` reads is `suppress_own_stat_passives`. |
+| R5-B2 | **PASS** | Skill 1: **43 passive** (stack; untouched); **3 tracked timed**: Ahmose (every 5 from 5, 2 turns), Gordon (every 2 strikes), Logan (every turn); **8 tracked chance**: Alonso 0.4, Flora 0.5, Greg 0.2 (3 turns), Hector 0.4, Lynn 0.4, Mia 0.5, Molly 0.4, Natalia 0.4; **3 damage-only**: Flint, Renee, Wayne (per-copy packets; untouched). Only Skill 1 can have same-side copies. Suppress scan: **0 rows** in any slot of any tracked skill can be suppressed by the captain's `panel_is_final` flag. |
+| R5-B3 | **PASS** | Construct keys: rally captain + 2 joiner Ahmose → one key, 3 source ids. Captain + joiner Flora → one key; Flora S2/S3 separate; the defender's Ahmose and Flora separate; troop keys = source id. Kill-ended battles of **673 turns → [134, 134, 134]**, **705 → [141, 141, 141]**, last pause on turn 705. `api.predict` + `serialize.forecast_to_dict` (Gen15_Rally, own captain Ahmose + 2 Ahmose joiners, n = 8): three Ahmose rows, each with S1 mean 1.875 triggers. |
+| R5-B4 | **PASS** | Renee captain alone vs + 2 Renee joiners: companion applications identical (turns 2, 4, 6, …), 30/30 triggers. A mirror Renee on the other side has its own companions. CUR = HEAD. |
+| R5-B5 | **PASS** + R5-N3 | 237 battles: 161,743 merges, **135,426 of them cross-copy**; **0 out-of-order, 0 shrinking**; 4,244 delayed-start merges (same-turn Ahmose copies), **0 R4-N1 hazards**. 25,106 "carrier flips" (a merged status switching between a `panel_is_final` captain and a joiner). All are inert per R5-B2. |
+| R5-B6 | **PASS** | `qa_engine_semantics.py` 32/32. `qa_r4_merge_edgecases.py`: same profile as Round 4. Every reachable case passes: Lynn S3 still keeps 3 live instances; troop skills are still appended; single-copy consecutive procs of Gisela S2/S3, Flora/Mia/Molly S1 and Reina S2 are exact. The 3 synthetic R4-N1 cases FAIL as before. |
+| R5-C1 | **PASS** | 133 timed rows across 33 heroes: **0 DARK, 0 OVER**. Ahmose S1: 31 activations at T = 156 (turns 5 … 155), declared 61 = applied 61. |
+| R5-C2 | **PASS** | CUR: **0 failures** in 57 heroes × 3 seeds. Timed 3/3: identical on all 120 turns, triggers [24,24,24] / [60,60,60] / [120,120,120]. Chance 8/8: 0 over-applications, 0 oracle mismatches; uptime 1 → 3 copies e.g. Mia 107 → 120 and Alonso 47 → 94 turns of 120; every live turn's magnitude is one a single copy produces. Passive 43/43: exactly 3 compositions. Damage-only 3/3: untracked. HEAD for contrast: timed 9/9 FAIL (copies stacked) and chance 24/24 FAIL (Greg 153–189 row-turns applied 2–3×, …). Per-copy trigger telemetry (seed 3) is identical HEAD vs CUR for all 10 other affected heroes; Ahmose goes 30 → 24 per 120 turns (cadence only). |
+| R5-D1 | **PASS** | `pytest wos_sim` **318 passed / 2 xfailed** (the two `TestT12AnchorGates`). Repo root 856 / 2. Style guard 7. `test_golden_anchors.py -v` 5/5. `backtest` **7/13, VERDICT PASS**, identical to the HEAD snapshot line for line. `regression`: only #15 FAIL (A1:A/8t A2:A/11t A3:A/11t A4:D/27t A5:A/9t), identical to HEAD; #8 PASS with moved numbers (R5-N5). |
+| R5-D2 | **PASS** + R5-N4 | **Displayed p_win identical on all 13 anchors and 7 scenarios**; calibration output identical; G12 new silent = [] in both. The simulation moved only where Ahmose is present, all from the cadence change. On RAW_04 / RAW_05, REV_CADENCE restores HEAD and REV_KEY = CUR. The scenarios contain no duplicate of an affected Skill 1, so the key change is a no-op there. RAW_04 sim hold **0.425 → 0.125**, own losses 91.2 → 97.2 %, enemy 84.0 → 69.5 %, rounds 27.1 → 25.2. RAW_05 **0.225 → 0.175**, 93.1 → 96.5 %, 76.9 → 66.5 %, 20.0 → 19.9. Gen15 scenarios: enemy losses 18.6 → 18.7 / 30.1 → 27.1 / 26.9 → 25.0 %, rounds 10.8 → 10.5 / 17.1 → 15.6 / 12.6 → 11.7. Both anchors are real own losses, so the sim moved toward reality; the display (`decisive_disagree`) ignores it. |
+| R5-D3 | **PASS** | Details below. |
+| R5-E | **Findings** | R5-MINOR-1/2/4 and NOTEs below. Every other number checked matches (table below). |
+
+**R5-D3 in detail** (whole `wos_sim` suite, style guard deselected; the control is green at 311 + 7 deselected + 2 xfailed).
+
+| Mutant | Result | Killed by |
+|---|---|---|
+| **M_FREQ** (loader frequency back to 4) | **KILLED** | `TestAhmoseLadder20260929::test_fires_every_five_turns_from_turn_five`, the pause test, the cadence table |
+| **M_START** (first fire back on turn 4) | **KILLED** | the same 3 |
+| **M_KEY** (merge by source id = HEAD) | **KILLED** | exactly `test_duplicate_copies_share_one_status_window` |
+| M_ALL (all three reverted) | KILLED | 5 tests |
+| M_START4 (start 4, frequency 5 — the other data fit) | KILLED | the same 3 as M_FREQ. The tests pin turn 5 by reading, not by data (R5-N1) |
+| M_KEY_NOSIDE | KILLED | the new test + `test_legacy_is_byte_identical` + `test_no_joiners_vs_four_is_an_underdog_not_a_coinflip`. On the real anchors it would flip RAW_05 to 0.75 displayed / 1.0 sim hold, because Gisela and Flora captain both sides |
+| M_KEY_NOSLOT | KILLED | `test_legacy_is_byte_identical` + both Ursar S2 tests |
+| M_TRIG_ONCE (only the first copy fires) | KILLED | `test_every_copy_still_logs_its_own_triggers` + `test_all_troop_attack_chance_rolls_independently_per_attack` |
+| M_NODELAY (DT window starts on the pause turn, not +1) | **survives** | nothing (R5-N7) |
+
+`test_refresh_window_sweep.py` runs the probe in a subprocess, so in-process mutants cannot reach it. It is not counted as a killer.
+
+**R5-E in detail** (✓ = matches my reproduction).
+- PATCH_NOTES.md:
+  - `:7` 10 Type-1 reports registered ✓ (253 corpus rows, +10).
+  - `:11` every 5 from turn 5 (was every 4 from 4) ✓; 673 → 134, 705 → 141 ✓ (phase: R5-N1); 50 % → 40 % ✓ ("measured": R5-N8).
+  - `:12` 673/673/673 ✓; Lv2 + 2×Lv1 = Lv2 = 705 ✓; "134 per copy" is inferred (R5-N8); key = (side, hero, slot) ✓; telemetry unchanged ✓ (R5-C2); passives stack ✓; troop/T12/Lynn S3 unchanged ✓.
+  - `:13` Lv1 1.036 / 1.042, Lv2 1.086 / 1.111, 88 % / 79 % ✓; level-5 gap ✓.
+  - `:14` tests as described ✓.
+  - `:16` 318 / 2 ✓, 7/13 ✓, PASS ✓, displayed p_win identical ✓, composition identical ✓, regression line ✓. The simulation moves and the #8 move are unmentioned (R5-N4, R5-N5).
+  - `:20` 281/289/297/306 ✓; no-stack 289 ✓; ≈2.75 % ✓; not separable ✓; "panels identical" (R5-N10).
+  - `:24` A05 values ✓; factor equal to A06's ✓.
+  - `:28` +117.6 Atk ✓, Def is +117.7 (R5-N9); "Flora ×2 … timed buff, untested" (R5-MINOR-2).
+- GAME_RULES.md `:86-90`: all numbers ✓; "timed/proc … MEASURED" overclaims for proc skills (R5-MINOR-2).
+- PROC_CATALOG.md `:141` ✓ (phase: R5-N1).
+- HERO_KITS.md `:131-137`: tooltips ✓ (= SKILLS.csv); Gen-4 Infantry ✓; factors ✓; Def +117.7 (R5-N9).
+- GEN16_TACTICS.md `:3`: see R5-MINOR-1 and R5-MINOR-2.
+
+### R5.3 Findings
+
+#### R5-MINOR-1 — the displayed win % still stacks duplicate timed and chance joiners; the engine no longer does
+
+- **Where:** `wos_sim/predictor/winprob.py:107-163` (`_joiner_mults`, which loops over every joiner SkillDef at `:113`). It feeds `effective_ratio` (`:177-180`, the hybrid rule's strength index) and the call-stability sweep (`api.py:105`).
+- **What:** the fold multiplies every joiner copy's rows into the side's "tough" / "off" multipliers. So 2–4 copies of Ahmose, Gordon, Logan, Alonso, Flora, Greg, Hector, Lynn, Mia, Molly or Natalia still count 2–4 times in the displayed number. The engine now gives them one status.
+- **Measured** (Gen15_Rally, own garrison joiners varied, n = 40, seed 4471; CUR vs CUR with the fold counting each tracked non-passive hero skill once per side):
+
+  | Own garrison joiners | Displayed now | Fold matched to engine | Engine enemy losses (now / old per-copy key) |
+  |---|---|---|---|
+  | 4×Ahmose | 0.500 (r_own 1.139) | 0.250 (0.957) | 19.6 % / 21.1 % |
+  | 4×Flora | 0.4265 | 0.250 | 22.2 % / 65.2 % |
+  | 4×Molly, 4×Hector | 0.4265 | 0.250 | 25.8 % / 35.2 % |
+  | 2×Flora + 2×Nora | 0.397 | 0.309 | 32.8 % / 44.9 % |
+  | 2×Ahmose + 2×Nora | 0.4265 | 0.338 | 26.0 % / 28.1 % |
+
+- **Why it matters:**
+  - The fold exists because "the sim is proven blind to joiners for the winner", and its own comments say it mirrors the engine. For these lineups the joiner-driven part of the displayed number is now the only part still assuming stacking.
+  - Before this change both layers stacked. The change created the divergence, although no displayed number moved (no anchor or scenario has such duplicates).
+  - The tactics banner's "Ahmose ×N is worth Ahmose ×1 (the engine now models this)" is true for the engine only. The app still shows 4×Ahmose 25 points above 1×Ahmose here.
+  - Precedent: R4-MINOR-2 (display text vs the simulation) was graded MINOR.
+- **Reproduce:** `py d_attribution.py CUR|FOLD_DEDUP|REV_KEY <out>`; `py d_attribution_mixed.py …`.
+- **Correct:** in `_joiner_mults`, count a tracked, non-passive hero skill once per (side, hero, slot). For chance skills, the closer fold is union coverage. Ship it in its own commit with G12. Alternatively, state the gap in PATCH_NOTES and in the tactics banner.
+
+#### R5-MINOR-2 — the change reaches 11 heroes, 8 of them chance skills that were never measured; the docs describe an Ahmose / timed-skill rule
+
+- **Where:**
+  - `PATCH_NOTES.md:12` ("Duplicate copies of a timed skill share ONE status");
+  - `GAME_RULES.md:86-89` ("**Timed same-skill copies do NOT stack (MEASURED …)**: duplicate copies of a timed/proc skill put ONE status on the troops");
+  - `docs/GEN16_TACTICS.md:3` ("Flora ×2 is suspect for the same reason (untested)");
+  - `PATCH_NOTES.md:28` ("Flora ×2 … (timed buff), untested").
+- **What:**
+  - `_status_key` applies to every tracked captain/joiner hero skill. Only Skill 1 can repeat on a side, so the behaviour changes for exactly these Skill-1s (R5-B2, R5-C2):
+    - timed: Ahmose, Gordon, Logan;
+    - chance: Alonso, Flora, Greg, Hector, Lynn, Mia, Molly, Natalia.
+  - For the chance skills the new semantics are "union of the copies' windows, one magnitude". That is an extrapolation: the ladder measured one fixed-cadence skill, whose copies all fire on the same turns.
+  - GAME_RULES, the rules source of truth, now records "timed/proc" as MEASURED.
+  - Flora S1 is a 50 % chance proc, not a timed buff. The engine already de-stacks Flora ×2, so the question is no longer untested for the engine; it is unverified against the game.
+  - The engine effect is large, e.g. 4×Flora enemy losses 65.2 % → 22.2 % (R5-MINOR-1 table). The tactics tables built with Flora ×2 / ×4, Molly or Ahmose duplicates were computed with stacking. That is not only §9: see `:20`, `:23`, `:203`, `:276`, `:312-342`, `:376`, `:419`, `:757`, `:777`.
+- **Correct:**
+  - List the 11 heroes in PATCH_NOTES.
+  - In GAME_RULES, split the rule: MEASURED for a fixed-cadence timed skill (Ahmose S1); EXTRAPOLATED / UNMEASURED for chance skills.
+  - Widen the tactics banner to every table that uses duplicate joiners of those heroes.
+  - A Gatot-clock ladder with 1/2/3 Flora or Molly joiners on the loser side would settle the chance case: shared status gives union uptime, stacking gives additive magnitude.
+
+#### R5-MINOR-3 — A05's correction rests on a screenshot that is not archived; the archived source still shows the old panel
+
+- **Where:** the `Norah_Ahmose_2026-09-29/` README (`Review notes`), `OCR_AUDIT.txt`, and the `_corpus/corrections.json` A05 entry.
+- **What:**
+  - `sources/Norah_AhmoseTests.pdf`, page 3 report 2 (A05: 22:46:39, "3x Ahmose, of which 1 Lvl 2"), embeds a Stat Bonuses image (xref 45) reading Infantry **+189.1 % / +181.7 %** and the rest of A04's panel. `sources/p3_r2.txt` OCR reads the same.
+  - It is a different JPEG from A04's own panel (the A05 slot's xref 45 is 370×569; A04's xref 42 is 327×525), so the PDF does not simply re-use A04's image. It carries a separate capture with the control's numbers.
+  - The corrected values (= A06's) come only from Martin's re-check of a screenshot that is not in `sources/`.
+  - The README line "All five panels were visually checked; no values were copied over to erase a difference" is now contradicted: A05's panel was replaced with A06's values.
+- **Physics supports the correction:**
+  - A05 = A06 = 705 turns with the same captain.
+  - With the old panel, A05's factor would be 1.539, which A02 and A03 (copies add nothing) rule out.
+  - The OCR-anomaly rule was followed.
+  - This is a provenance gap in a canonical Type-1 corpus row, not a data error.
+- **Correct:**
+  - Archive the re-checked screenshot (e.g. `sources/p3_r2_stat_bonuses_recheck.png`) and cite it in `verified_by`.
+  - State in OCR_AUDIT and README that the PDF's A05 stat-panel image is a mis-pasted capture.
+  - Fix the README sentence.
+
+#### R5-MINOR-4 — the new test class sits after the `__main__` guard (a repeat of Round 3b-4)
+
+- **Where:** `test_pvp_turn_engine.py:1885-1886` (`if __name__ == "__main__": unittest.main()`) and `:1889` (`class TestAhmoseLadder20260929`). At HEAD the guard was the last statement.
+- **Reproduce:**
+  - `PYTHONPATH=<repo> py wos_sim/predictor/tests/test_pvp_turn_engine.py -k Ladder` → "Ran 0 tests".
+  - `py -m unittest wos_sim.predictor.tests.test_pvp_turn_engine -k Ahmose` → 3 tests.
+  - pytest is unaffected, so the gate still runs them.
+- **Correct:** move the class above the guard.
+
+#### Round 5 NOTEs
+
+- **R5-N1 — The first-fire turn is inferred from the tooltip, not measured.**
+  - The counts fix the period (5) but fit a first fire on turn 4 or on turn 5 equally.
+  - Turn 5 ("four attacks then a pause") is the natural reading, and the tests pin it (M_START4 killed).
+  - It requires the 141st fire, on turn 705, to count on the final turn. The engine does count it (R5-B3).
+  - PATCH_NOTES and PROC_CATALOG present "turns 5, 10, 15" as MEASURED. Suggested wording: "period measured; phase from the tooltip".
+- **R5-N2 — Stale comment:** `pvp_turn_engine.py:660-661` says Ahmose S1 "fires every 4 turns for 2" (now every 5). It also calls Ahmose S1 "the only delayed-start skill", but Renee's companions are delayed-start too (R4-N1).
+- **R5-N3 — Latent: the merged status carries the newest-firing copy's SkillDef.**
+  - Inert today:
+    - every copy carries the same level-5 rows (no skill levels exist);
+    - the one per-copy field that `_apply_row_to_mods` reads (`suppress_own_stat_passives`) touches 0 tracked rows;
+    - 25,106 carrier flips were observed in R5-B5, all without effect.
+  - If per-copy skill levels arrive, "last fire wins" would give Lv1 joiner rows for A05's Lv2 captain. The ladder says Lv2 captain + Lv1 joiners = Lv2 alone. The merge would then need the strongest copy, or captain priority.
+- **R5-N4 — Simulation moves are unrecorded.** RAW_04 sim hold 0.425 → 0.125 and RAW_05 0.225 → 0.175, with the loss and round shifts in R5-D2, all from the cadence. `golden_baseline.json`'s RAW_05 note still quotes "0.85 -> 0.23". Its conclusion (the sim-level call is correct) holds more strongly now. Worth one line in PATCH_NOTES.
+- **R5-N5 — Regression #8's numbers moved +49 %, still PASS.**
+  - Legacy `pvp_engine` on report_004: det 121,102 → 180,175, mc 123,120 → 183,450.
+  - The cause is the loader normalization flowing into `assemble.expected_amount`: Ahmose S1 EV −0.35 → −0.28 Infantry and −0.15 → −0.12 Lancer/Marksman; defender board DT −0.856 → −0.786.
+  - This is supporting evidence. The workbook's own EV column already says −0.28 / −0.12 = per-proc × 2/5, so the workbook's amount encoded a 5-turn cycle all along and only its frequency column said 4.
+  - Neither the move nor this evidence is in PATCH_NOTES.
+- **R5-N6 — Other stale "every 4" encodings, none of them wired to the app:**
+  - `wos_sim/formula_research/hero_roster.py:32-34`: `attacks(4)`, research kit. The Type-1 router accepts only Seo-yoon / Vulcanus / Gatot and no joiners.
+  - `ENGINE_REBUILD/QA_REPORT.md:283`: historical.
+  - `ENGINE_REBUILD/SKILL_SOURCE_AUDIT.md:97`: generated. Regenerating gives "every 5 turns, for 2 turns", still a token mismatch vs the wiki's "once every four times", as at HEAD.
+- **R5-N7 — Test coverage is thin beyond Ahmose.**
+  - M_KEY is killed by one direct-call unit test only.
+  - Nothing pins the chance-copy union semantics (8 heroes) or an end-to-end "1 copy = 3 copies" simulation.
+  - The delayed DT window (turns 6–7) is unpinned: M_NODELAY survives the suite, although the test is named `…_delays_defense_window`. This gap existed at HEAD.
+  - Suggest a pytest wrapper of `c_copies_sweep.py` restricted to the 11 heroes, plus an assertion on the Ahmose window turns.
+- **R5-N8 — Wording:**
+  - "each copy still logged its own triggers (134 per copy)": the reports show aggregates only (268 = 2×134, 402 = 3×134, 423 = 3×141), and the README says per-copy counters are unknown.
+  - "Uptime … the measured 40 %": the cadence is measured; the 2-turn duration comes from the tooltip.
+  - "2-turn shield": the skill is a damage-taken reduction, not a shield.
+- **R5-N9 — Small number:**
+  - Defense +117.7 (299.4 − 181.7), not +117.6, in PATCH_NOTES `:28` and HERO_KITS `:137`.
+  - "no exclusive gear" (HERO_KITS) is inferred from Leth/HP = 0; the source record does not state it.
+- **R5-N10 — "panels identical" (Norah) holds for the Infantry rows that fight.** The Lancer rows differ between N01 (12.2 / 2.2) and N02–N04 (68.2 / 58.2, Norah's captain card). This does not matter, because only Infantry fights.
+- **R5-N11 — The corpus rebuild also dropped `legacy_class_inferred` on `exp3a_lancer`.** This correctly catches up with `102ae8c` (2026-07-28), which cleaned the source file's class field. It is unrelated to this change; mention it in the commit message.
+- **R5-N12 — Commit hygiene:**
+  - The untracked `prototype/formula_reference.html` (2026-09-05) is unrelated; keep it out of this commit.
+  - Commit the engine and its tests separately from the data, corpus and docs.
+  - The public testing instance runs its own clone, so pull after committing.
+- **R5-N13 — QA incident and a tooling trap.**
+  - `py -m wos_sim.skill_source_audit` without `--output` rewrites the tracked `ENGINE_REBUILD/SKILL_SOURCE_AUDIT.md` (`DEFAULT_REPORT`, `skill_source_audit.py:24/273`). My run did that at 01:28. I restored the file at once with `git checkout HEAD --`: its content equals HEAD and git shows it unmodified. Its line endings were re-written as CRLF by `core.autocrlf`.
+  - A relative output path also put three `attrmix_*.json` files in the repo root for under a minute; they were moved to the scratchpad.
+  - The fingerprint is unchanged start to end. Future rounds should always pass `--output` to the audit.
+
+### R5.4 Status of earlier findings touched by this change
+
+| Finding | Status | Evidence |
+|---|---|---|
+| R4-N1 (delayed-start `max(start)`) | **Still latent, still unreachable** | 0 hazards in 4,244 delayed-start merges, including the new cross-copy ones (R5-B5). A 5-turn cadence with a 2-turn window keeps a larger gap than 4/2 did. The comment is stale (R5-N2). |
+| R4-MINOR-2 (display says "the simulation's own margin") | Open, unchanged | RAW_04 / RAW_05 are still `decisive_disagree` at 0.976 / 0.991, now with sim hold 0.125 / 0.175. |
+| R4-N5 (sweep as a test) | Resolved at HEAD | `test_refresh_window_sweep.py`. It is captain-only, so it does not cover copies (R5-N7). |
+
+### R5.5 Kit
+
+`bash qa_r5/run_all_r5.sh` re-runs every check above. It writes only under `qa_r5/`. PRE is a `git archive HEAD` snapshot (`qa_r5/head/`) or an in-process patch.
+
+Scripts:
+- `a_analysis.py`
+- `b_classify.py`, `b_endtoend.py`, `b_endtoend2.py`, `b_renee.py`, `b_reachability.py`, `b_affected_rows.py`
+- `c_copies_sweep.py`
+- `run_suites_r5.sh`
+- `d_golden.py` + `d_cmp_golden.py`
+- `d_attribution.py`, `d_attribution_mixed.py`
+- `d_r004_legacy.py`
+- `d_mutation.py` (driven by `run_mutation_r5.sh`), `d_mutation_extra.py`
+- `fingerprint.sh`
+
+Reused:
+- `qa/qa_engine_semantics.py`
+- `qa/r4/qa_r4_merge_edgecases.py`
+- the in-repo `scripts/refresh_window_sweep.py`
+
+---
+
+`FIX REVIEW: APPROVED WITH NOTES`

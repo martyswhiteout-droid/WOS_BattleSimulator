@@ -604,7 +604,9 @@ def _hero_skill_start_turn(hero: str, slot: str) -> int:
     if key == ("cara", "skill_3"):
         return 2
     if key == ("ahmose", "skill_1"):
-        return 4
+        # first pause after four attacks: fires on turn 5, then every 5
+        # (measured 2026-09-29: 673 turns -> 134 fires, 705 -> 141).
+        return 5
     return 1
 
 
@@ -616,12 +618,30 @@ def _skill_allows_self_stacking(skill: SkillDef) -> bool:
     return skill.owner.casefold() == "lynn" and skill.slot == "skill_3"
 
 
+def _status_key(skill: SkillDef) -> tuple:
+    """Identity of the STATUS a timed/chance hero skill puts on its side.
+
+    Copies of the same hero skill (captain + duplicate joiner flags) share ONE
+    status: MEASURED 2026-09-29 (Norah_Ahmose ladder) - 1, 2 and 3 Ahmose S1
+    copies all give 673 turns, and a Lv2 captain + two Lv1 joiners equals the
+    Lv2 captain alone (705), while every copy still logs its own triggers
+    (134 each). So the key drops the per-copy ordinal that source_id carries.
+    Passive rows are unaffected (they go through _passive_mods per SkillDef
+    and DO stack - Nora ladder 281/289/297/306, Wu Ming ladder). Troop and
+    T12 skills keep their own source ids.
+    """
+    if skill.role in ("captain", "joiner"):
+        return (skill.side, skill.owner.casefold(), skill.slot)
+    return (skill.source_id,)
+
+
 def _add_active_effect(active_effects: list[_ActiveEffect], effect: _ActiveEffect):
     if effect.skill.troop_skill or _skill_allows_self_stacking(effect.skill):
         active_effects.append(effect)
         return
+    key = _status_key(effect.skill)
     for idx, existing in enumerate(active_effects):
-        if existing.skill.source_id != effect.skill.source_id:
+        if _status_key(existing.skill) != key:
             continue
         if existing.expires_after < effect.starts_at - 1:
             continue
@@ -638,7 +658,7 @@ def _add_active_effect(active_effects: list[_ActiveEffect], effect: _ActiveEffec
         # ASSUMPTION (QA Round 4, N1): a re-fire's window never starts before the
         # live window's start, so max() == the newest window. True for every
         # catalog skill today (the only delayed-start skill, Ahmose S1, fires
-        # every 4 turns for 2, so it never re-fires into a live window); a
+        # every 5 turns for 2, so it never re-fires into a live window); a
         # delayed-start skill with cadence <= duration would need effect.starts_at.
         active_effects[idx] = _ActiveEffect(
             effect.skill,

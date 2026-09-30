@@ -127,3 +127,22 @@ Encoding: `wos_sim/loader.py` `_SUPPLEMENTAL_SKILL_ROWS` (Ursar block).
 **Maintenance rule:** any new tooltip screenshot or Martin statement about a
 hero skill/aura gets added HERE (with date + provenance) in the same session.
 The ingestion skill's troop-passives.md points here for hero kits.
+
+## Ahmose (Infantry hero, Gen-4) — Viper Formation ladder 2026-09-29
+
+Source: `wos_sim/data/experiments/Norah_Ahmose_2026-09-29` (A01–A06, Type-1 Gatot-clock, attacker 1× T6 Infantry vs 3× T1 Infantry garrison). Tooltips at the tested levels (from the reports): S1 Viper Formation Lv1 = Infantry pause the attack once every four times, −10 % damage taken for Infantry (−10 % Lancers/Marksmen) for 2 turns; Lv2 = −25 % Infantry / −15 % Lancers+Marksmen. S2 Prayer of Flame Lv1 = Infantry damage +20 %. S3 Blade of Light Lv1 = Infantry damage per attack +12 %, target damage taken +5 % for 1 turn.
+
+| Copy | Captain card (Inf Atk/Def/Leth/HP pp) | Measured | Provenance |
+|---|---|---|---|
+| Colonel Müller / nanomart Ahmose, hero Lv.51, no exclusive gear | **+117.6 / +117.7 / 0 / 0** (Atk 189.1 → 306.7, Def 181.7 → 299.4; Leth/HP unchanged) | S1 fires on turns 5, 10, 15 … (673 → 134, 705 → 141); law-corrected skill factor Lv1 **1.036**, Lv2 **1.086** (2-of-5 model 1.042 / 1.111); duplicate copies add nothing (673/673/673; Lv2+2×Lv1 = Lv2 = 705) while the aggregate trigger counter scales with the copies (134 → 268 → 402) | Martin 2026-09-29; A05 panel corrected 2026-09-30 |
+
+## Flora (Lancer hero, Gen-13) — Enmiring Vines ladder 2026-09-30
+
+Source: `wos_sim/data/experiments/Flora_2026-09-30` (F01–F04, Type-2, attacker [Lab]minimart 1× T1 Infantry + Gatot vs a 3× T1 Infantry garrison; Flora copies on the GARRISON as captain/joiner flags; skill level not shown — record it next time).
+
+| What was measured | Result | Reading |
+|---|---|---|
+| S1 trigger counter with 1 / 2 / 3 / 1 copies over 307 / 383 / 383 / 383 turns | 156 / 381 / 575 / 180 | the report's counter is the SUM over copies; each copy rolls independently at ≈0.50 per turn (0.508 / 0.497 / 0.500 / 0.470). Only Infantry were alive on Flora's side, so "once per turn" and "once per alive class" coincide here |
+| Turn count vs copies (same garrison panel, F02–F04) | 383 / 383 / 383 | NOT evidence about stacking: the skill raises the ENEMY's damage taken, and the Gatot-clock attacker took 0 losses in all four battles, so the effect had nothing to act on. F01 → F02 turns (307 → 383) match the Defense×Health ratio of the two garrison panels exactly (1.2476 vs 1.2476), i.e. no Flora contribution to the clock either way |
+| Damage-effect stacking, killer-side ladder G01–G04 (same evening): garrison 30 T6 Infantry + Gatot + 0/1/2/3 Flora Lv1 flags vs minimart's 1 T1 Infantry + Gatot (victim) | 52 / 44 / 41 / 39 turns, procs 0 / 22 / 46 / 59 | ONE status per side: extra damage tracks turns-with-≥1-proc (1.48× / 1.83× rung 1; one-status 1.6× / 1.8×, additive 2.2× / 3.0×, multiplicative 2.3× / 3.2×). Victim's Gatot shield absorbs ≈72 % of gross damage (fitted from rung 1), which is why +10 % on half the turns moved the clock 18 %. Engine's shared-status rule (2026-09-30) reproduces it: 40.2 / 39.4 predicted vs 41 / 39 |
+

@@ -1,5 +1,7 @@
 # Gen-16 heroes (Seigel, Ursar, Aisling): tactical assessment
 
+> **Update 2026-09-30:** the Norah/Ahmose ladders (`PATCH_NOTES.md`) showed that duplicate copies of a TIMED skill share one status: Ahmose ×N is worth Ahmose ×1 (the engine now models this), and the engine now applies the same one-status rule to chance-based copies such as Flora ×2 (by extension, unmeasured — a Flora ×2 ladder would settle it), so this report's Flora/Molly/Ahmose duplicate-joiner numbers are stale. Passive joiners (Norah, Wu Ming, Reina S1) stack as this report assumed. Re-read §9's Ahmose and Flora ×2 lines with that in mind.
+>
 > **Update 2026-09-28 (later the same day):** Martin decided the repeating interpretation is correct and the refresh-window
 > fix is now APPLIED to the repo engine (`PATCH_NOTES.md`). In this report every table labelled **FIXED** describes the
 > engine as it now ships; **SHIPPED** describes the pre-fix engine and is kept only for comparison.

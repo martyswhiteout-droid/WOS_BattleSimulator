@@ -669,6 +669,14 @@ def _normalize_skill_effect(effect: SkillEffect) -> SkillEffect:
     if e.hero == "Wayne" and e.source == SkillSource.SKILL_2:
         e = replace(e, trigger_unit=TriggerUnit.STRIKES)
 
+    if e.hero == "Ahmose" and e.source == SkillSource.SKILL_1 and e.frequency == 4.0:
+        # MEASURED 2026-09-29 (Norah_Ahmose ladder, Type-1 Gatot-clock battles):
+        # "pauses the attack once every four times" = 4 attacks then a pause,
+        # the skill fires on the pause -> a 5-turn cycle. 673 turns / 134
+        # triggers and 705 / 141 (first fire on turn 5, then every 5). The
+        # workbook row says 4. See PATCH_NOTES.md 2026-09-30.
+        e = replace(e, frequency=5.0)
+
     return e
 
 

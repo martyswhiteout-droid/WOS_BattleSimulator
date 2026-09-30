@@ -138,6 +138,7 @@ Martin-confirmed in report_001 notes and triangulated for Vulcanus S3 2026-07-18
 | Gwen | S2 | every 5 | Attacks | note: ATTACKS unit exists in-catalog |
 | Gordon | S1/S2/S3 | every 2 Strikes / 3 Turns / 4 Turns | — | HERO_KITS measured; class-locked aura |
 | Gatot | S2 | once per attack | — | `triggers == rounds` exactly — the premier 1v1 clock |
+| Ahmose | S1 | every 5 | Turns | Viper Formation — 4 attacks then a pause, fires ON the pause (turns 5, 10, 15 …); 2-turn window → 40 % uptime. MEASURED 2026-09-29 (673 turns → 134, 705 → 141). Duplicate copies share one status (1/2/3 copies = 673); was encoded every 4 from turn 4 until 2026-09-30 (`PATCH_NOTES.md`) |
 | Ursar (Gen-16) | S2 | every 2 | Turns | Horn of the Ancients — encoded from wiki text 2026-09-28 (the wiki does not state a cadence; house convention = longest stated duration, per Vulcanus S3). CORROBORATED: Lab Rat report `FarSeer_1v1_T1InfvT1Inf_Ursarlvl2_..._013710.json` shows 139 observed S2 triggers vs 138 predicted by every-2-turns (`docs/GEN16_QA_GATE.md` B16); every-1 (260) and every-3 (94) are rejected (Engine: the refresh-window defect that silenced this after turn 2 was FIXED 2026-09-28 - `PATCH_NOTES.md`.) |
 | Ursar (Gen-16) | S3 | every 2 | Strikes (Lan) | Poison Tips — encoded from wiki text 2026-09-28, cadence unvalidated |
 | Aisling (Gen-16) | S2 | every 3 | Turns, Marksman-gated | Rock Storm — encoded from wiki text 2026-09-28, cadence unvalidated |

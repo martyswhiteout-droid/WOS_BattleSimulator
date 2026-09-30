@@ -2,6 +2,35 @@
 
 Newest first. Engine changes carry their gate results (`py -m wos_sim.backtest` = G12, `py -m pytest wos_sim`, `py -m wos_sim.regression`).
 
+## 2026-09-30 — Ahmose Viper Formation: 5-turn cycle, duplicate copies share one status; Norah ladder; A05 record corrected
+
+Source: Martin's 2026-09-29 Gatot-clock ladders (`wos_sim/data/experiments/Norah_Ahmose_2026-09-29`, 10 Type-1 reports ingested by Codex, registered in the corpus).
+
+### Engine: Ahmose S1 (owner-approved 2026-09-30)
+
+- **Cadence every 5 turns, first fire on turn 5** (was every 4 from turn 4). "Pauses the attack once every four times" = four attacks then a pause, and the skill fires on the pause: 673 turns → 134 triggers, 705 → 141. `loader._normalize_skill_effect` sets the row's frequency to 5 (the workbook says 4); `_hero_skill_start_turn` returns 5. Uptime of the 2-turn shield drops from 50 % to the measured 40 %.
+- **Duplicate copies of a timed skill share ONE status.** 1, 2 and 3 Ahmose copies all gave 673 turns; a Lv2 captain plus two Lv1 joiners gave the same 705 as the Lv2 captain alone; the report's aggregate counter scaled with the copies (134 → 268 → 402, i.e. 134 per copy). `_add_active_effect` now merges active windows by `_status_key` = (side, hero, slot) for captain/joiner hero skills instead of the per-copy source id, so the second and third copies refresh the same status instead of multiplying with it. Per-copy trigger telemetry is unchanged. Scope: the rule reaches every hero whose Skill 1 is timed or chance-based — measured on Ahmose; Gordon and Logan (timed) follow the same logic, and Alonso, Flora, Greg, Hector, Lynn, Mia, Molly and Natalia (chance-based) are covered by extension, unmeasured (a Flora ×2 ladder would settle them). Passive rows are untouched and still stack (Norah, Wu Ming, Reina S1). Troop, T12 and Lynn S3 (self-stacking whitelist) unchanged. Simulation-level side effect on the golden anchors: RAW_04 and RAW_05 own win rates move 0.425 → 0.125 and 0.225 → 0.175, toward the real results; no displayed number moved. Follow-up: the win-% display (`winprob._joiner_mults`) still folds every duplicate joiner copy, so display and engine now disagree for duplicate timed/chance joiners (QA Round 5 R5-MINOR-1) — owner decision pending.
+- Measured skill factors after the stage-6 Defense×Health correction: Lv1 1.036 (2-of-5 cycle model 1.042), Lv2 1.086 (model 1.111) — the reduction lands at roughly 88 % / 79 % of face value; the engine still applies the level-5 value (no skill-level concept; known gap).
+- Tests: `TestAhmoseLadder20260929` (fires on 5/10/15…, 134 in 673 and 141 in 705; three copies = one status; three copies = three trigger counters), `test_ahmose_skill_1_pauses_infantry_and_delays_defense_window` and the cadence table updated to the 5-turn cycle.
+
+**Gates.** `py -m pytest wos_sim` 318 passed / 2 xfailed; G12 winner lock 7/13 (baseline 7), VERDICT PASS, every displayed p_win identical to the previous run; composition anchors identical; regression only the pre-existing A1–A4 line.
+
+### Norah ladder (no code change)
+
+281 / 289 / 297 / 306 turns for 0 / 1 / 2 / 3 Lv1 copies, panels identical. Copies STACK (no-stack would read 289 for all three); each copy delivers ≈2.75 % against a nominal 3 %. Additive vs multiplicative is not separable at this level (predictions within one turn); the engine's multiplicative rule (Wu Ming ladder, 2026-09-11) stands.
+
+### Data: A05 record corrected
+
+A05's defender Stat Bonuses panel had been ingested with the A04 control's values (Infantry 189.1/181.7). Martin re-checked the source screenshot: the A05 panel is identical to A06's (306.7/299.4/112/108.7), as expected for the same captain with only joiners changed. Corrected in-file and registered in `_corpus/corrections.json`; corpus rebuilt. With the right panel A05's skill factor is exactly A06's.
+
+### Flora ladder, killer side (G01–G04, 2026-09-30 evening) — chance-based copies confirmed one-status
+
+Garrison of 30 T6 Infantry with Gatot + 0/1/2/3 Flora Lv1 flags versus minimart's single T1 Infantry with Gatot (the victim): 52 / 44 / 41 / 39 turns, Flora procs 0 / 22 / 46 / 59. Each copy rolls independently at ≈0.50 per turn and the report counter is the sum over copies. The extra damage per turn grows with the number of turns that have at least one proc, not with the number of procs: relative to one copy it is 1.48× (two copies) and 1.83× (three), where one shared status predicts 1.6× / 1.8×, additive stacking 2.2× / 3.0× and multiplicative 2.3× / 3.2×. Fitting the victim's Gatot shield from rung 1 (it absorbs ≈72 % of each turn's gross damage, which is why a 10 % proc moves the clock by 18 %), the one-status rule predicts 40.2 and 39.4 turns for rungs 2 and 3 against 41 and 39 observed; the stacking rules predict 33–37. This measures what the 2026-09-30 engine change had only extended by analogy: duplicate chance-based copies share one status. No further code change; `GAME_RULES.md` §3 upgraded from "by extension" to measured. Earlier that day the F01–F04 ladder had Flora on the garrison while the attacker took zero losses, so its unchanged turn counts were by construction and carried no stacking information (documented in `docs/HERO_KITS.md`).
+
+### Also learned
+
+Ahmose's hero card as captain added +117.6 Attack / +117.7 Defense and nothing to Lethality/Health — consistent with the GEN_STAT Lethality/Health column being the exclusive gear's stat (absent without the gear). Tactics report consequences: Ahmose ×N is worth Ahmose ×1; Flora ×2 is suspect for the same reason (timed buff), untested.
+
 ## 2026-09-28 — Gen-16 heroes + engine refresh-window fix
 
 ### Engine: skills that repeat now repeat (refresh-window fix)

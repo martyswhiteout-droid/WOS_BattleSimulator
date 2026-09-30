@@ -83,6 +83,20 @@ Final stat = TroopBase × (1 + Σ standard bonuses) × (1 + Σ special bonuses, 
   Wu Ming ladder, see §6 note); Damage-Dealt increases are multiplicative by
   symmetry only (UNMEASURED — Nora/Reina/Jessie ladders pending). The
   earlier "additively" wording here pre-dated the measurement (fixed 2026-09-28).
+  **Timed same-skill copies do NOT stack (MEASURED 2026-09-29 on Ahmose S1,
+  a timed buff):** duplicate copies put ONE status on the troops (1/2/3
+  Ahmose copies = 673 turns; Lv2 captain + 2×Lv1 joiners = Lv2 alone = 705)
+  although every copy logs its own triggers. **Chance-based copies behave the
+  same (MEASURED 2026-09-30, Flora S1 Lv1 on the killer side, victim = 1 T1
+  Infantry behind a Gatot shield): 0/1/2/3 copies → 52/44/41/39 turns with
+  22/46/59 procs; each copy rolls independently (~0.50 per turn) and the
+  report counter is the SUM, but the extra damage scales with the number of
+  turns having AT LEAST ONE proc (1.48× and 1.83× rung 1; one-status
+  predicts 1.6×/1.8×, additive 2.2×/3.0×, multiplicative 2.3×/3.2×).** The
+  engine applies the one-status rule to all timed and chance-based Skill-1s
+  (Gordon, Logan; Alonso, Flora, Greg, Hector, Lynn, Mia, Molly, Natalia).
+  PASSIVE copies (Norah S1: 281/289/297/306 for 0-3 Lv1 copies; Wu Ming S1)
+  DO stack.
 - Hero generation ≈ server age: gen 1 at day 0, +1 per 100 days; competitive
   captains field gen / gen−1. SR & legacy heroes are joiner-flags only —
   hence the workbook records only their Skill 1.

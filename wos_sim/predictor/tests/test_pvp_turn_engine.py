@@ -406,7 +406,8 @@ class TestCatalogCoverage(unittest.TestCase):
         self.assertEqual(trigger_turns(vulcanus_3), [1, 4, 7, 10, 13, 16, 19, 22, 25])
         self.assertEqual(trigger_turns(cara_3, 8), [2, 4, 6, 8])
         self.assertEqual(trigger_turns(ligeia_2, 8), [2, 4, 6, 8])
-        self.assertEqual(trigger_turns(ahmose_1, 12), [4, 8, 12])
+        # Ahmose S1: 4 attacks then a pause -> fires on turns 5, 10, ... (measured 2026-09-29)
+        self.assertEqual(trigger_turns(ahmose_1, 12), [5, 10])
 
     def test_ahmose_skill_1_pauses_infantry_and_delays_defense_window(self):
         book = load_skill_book()
@@ -426,11 +427,14 @@ class TestCatalogCoverage(unittest.TestCase):
         )
         events = {record.turn: record.attack_events["attacker"]
                   for record in result.turn_log}
-        self.assertEqual(events[4][TroopType.INFANTRY], 0)
-        self.assertEqual(events[8][TroopType.INFANTRY], 0)
-        self.assertEqual(events[5][TroopType.INFANTRY], 1)
-        self.assertEqual(events[4][TroopType.LANCER], 1)
-        self.assertEqual(events[4][TroopType.MARKSMAN], 1)
+        # pauses on turns 5 and 10 (fires every 5 turns, first on turn 5 -
+        # Norah_Ahmose ladder 2026-09-29: 673 turns -> 134, 705 -> 141)
+        self.assertEqual(events[5][TroopType.INFANTRY], 0)
+        self.assertEqual(events[10][TroopType.INFANTRY], 0)
+        self.assertEqual(events[6][TroopType.INFANTRY], 1)
+        self.assertEqual(events[4][TroopType.INFANTRY], 1)
+        self.assertEqual(events[5][TroopType.LANCER], 1)
+        self.assertEqual(events[5][TroopType.MARKSMAN], 1)
         self.assertEqual(skill.triggers, 2)
 
     def test_all_class_direct_skills_fire_per_receiver_class(self):
@@ -1877,6 +1881,74 @@ class TestGen16EngineSemantics(unittest.TestCase):
         self.assertAlmostEqual(mods.stat.get(("defender", TroopType.LANCER, A)), -0.25, places=9)
         self.assertAlmostEqual(mods.normal_dd_mult.get(("attacker", TroopType.MARKSMAN)), 1.20, places=9)
 
+
+
+
+class TestAhmoseLadder20260929(unittest.TestCase):
+    """Pins the two Ahmose S1 facts measured on 2026-09-29 (Norah_Ahmose ladder,
+    Type-1 Gatot-clock battles, wos_sim/data/experiments/Norah_Ahmose_2026-09-29):
+    the skill fires every 5 turns starting on turn 5 (673 turns -> 134 fires,
+    705 -> 141), and duplicate copies of the skill share ONE status - 1, 2 and
+    3 copies all gave 673 turns, a Lv2 captain + 2 Lv1 joiners equalled the Lv2
+    captain alone (705) - while every copy still logs its own triggers."""
+
+    def _ahmose_def(self, role, ordinal):
+        book = load_skill_book()
+        rows = tuple(row for row in book.for_hero("Ahmose")
+                     if row.source == SkillSource.SKILL_1)
+        return _make_hero_skill("Ahmose", SkillSource.SKILL_1, rows,
+                                "defender", role, TroopType.INFANTRY, ordinal)
+
+    def _stacks(self):
+        return {troop: TypeStack(troop, 12, 100_000, 100_000, {}, 100)
+                for troop in TroopType}
+
+    def test_fires_every_five_turns_from_turn_five(self):
+        skill = self._ahmose_def("captain", 0)
+        self.assertEqual(_skill_frequency(skill), 5.0)
+        self.assertEqual(skill.start_turn, 5)
+        stacks = self._stacks()
+        rng = random.Random(0)
+        for turns, expected in ((673, 134), (705, 141)):
+            fired = [t for t in range(1, turns + 1)
+                     if _trigger_count_for_skill(skill, t, stacks, 0, rng, {})]
+            self.assertEqual(fired[:3], [5, 10, 15])
+            self.assertEqual(len(fired), expected, turns)
+
+    def test_duplicate_copies_share_one_status_window(self):
+        captain = self._ahmose_def("captain", 0)
+        joiner_1 = self._ahmose_def("joiner", 1)
+        joiner_2 = self._ahmose_def("joiner", 2)
+        stacks = self._stacks()
+
+        def dt_after(copies):
+            active = []
+            for skill in copies:
+                pvp_turn_engine._add_active_effect(
+                    active, pvp_turn_engine._ActiveEffect(skill, 6, 7))
+            mods = pvp_turn_engine._build_mods(
+                pvp_turn_engine._Mods(), active, 6, stacks, stacks)
+            return len(active), mods.normal_dt.get(("defender", TroopType.INFANTRY), 0.0)
+
+        n1, dt1 = dt_after([captain])
+        n3, dt3 = dt_after([captain, joiner_1, joiner_2])
+        self.assertEqual(n1, 1)
+        self.assertEqual(n3, 1)                       # one status, not three
+        self.assertAlmostEqual(dt3, dt1)              # 1 copy == 3 copies
+        self.assertLess(dt1, 0.0)                     # and it is applied
+        # a copy from the OTHER side is a different status
+        other = _make_hero_skill("Ahmose", SkillSource.SKILL_1, captain.rows,
+                                 "attacker", "captain", TroopType.INFANTRY, 0)
+        self.assertNotEqual(pvp_turn_engine._status_key(other),
+                            pvp_turn_engine._status_key(captain))
+
+    def test_every_copy_still_logs_its_own_triggers(self):
+        copies = [self._ahmose_def("captain", 0), self._ahmose_def("joiner", 1),
+                  self._ahmose_def("joiner", 2)]
+        simulate_turns(
+            [_unit(TroopType.INFANTRY)], [_unit(TroopType.INFANTRY)], copies,
+            params={"rate": 0.0}, rng=random.Random(0), max_turns=20)
+        self.assertEqual([c.triggers for c in copies], [4, 4, 4])   # turns 5,10,15,20 each
 
 if __name__ == "__main__":
     unittest.main()
