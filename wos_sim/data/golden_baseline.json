@@ -26,16 +26,14 @@
     "T12_05": "near-mirror rally, real defender win (coin-flip, flagged)",
     "RAW_01": "attacker lost a rally (coin-flip, flagged)",
     "RAW_03": "defender won a foundry battle - wrong winner; flagged near-even since 41a17ea (displayed 0.37 coin-flip)",
-    "RAW_04": "defender lost despite better stats - SILENT wrong winner (not flagged near-even)",
-    "RAW_05": "defender lost despite better stats. SIM-LEVEL CALL CORRECT since the 2026-09-28 refresh-window fix (garrison hold 0.85 -> 0.23); the DISPLAY's winprob decisive_disagree branch overrides the sim with the strength sigmoid (0.675 flagged -> 0.991 unflagged) - a display-layer SILENT wrong winner accepted into the baseline on 2026-09-28 (owner decision to fix the engine; PATCH_NOTES.md). Pending: rework of the display branch (ENGINE_HANDOFF_refresh_window.md option b); remove this entry when the display is fixed.",
+    "RAW_04": "defender lost despite better stats - the sim calls it (0.20) but the joiner-folded strength index disagrees; displayed 0.53 FLAGGED coin flip since 2026-10-01 (decisive-disagree rework), was a 0.976 silent miss",
+    "RAW_05": "real loss the sim calls (0.25) but the strength index disagrees (r_own 1.33); displayed 0.51 FLAGGED coin flip since 2026-10-01 (decisive-disagree rework), was a 0.991 silent miss from 2026-09-28",
     "RAW_07": "defender won a 40-turn wall grind (flagged near-even)"
   },
   "silent_miss_baseline": [
-    "RAW_03",
-    "RAW_04",
-    "RAW_05"
+    "RAW_03"
   ],
   "rule": "A change may FIX a known_miss (moves it into locked_pass - update this file). A change may NOT drop any locked_pass id, and may NOT increase silent_miss beyond baseline. If it does, the regression FAILS.",
   "silent_miss_note_2026-09-28": "RAW_05 added with the refresh-window engine fix (Martin's decision 2026-09-28): the simulation now calls RAW_04/RAW_05 correctly but winprob's decisive_disagree override turns RAW_05 into 0.991 unflagged. RAW_03 stays listed although it is now flagged near-even (0.37). Detector honesty fix (eval_reports reads Forecast.near_even/confidence) landed the same day.",
-  "silent_miss_note_2026-10-01": "RAW_03 is back to a confident-wrong 0.000 (from a flagged 0.37) once the display credits the attacker's three Jessie S1 copies (Damage Dealt +25% each, x1.95 offence): the simulation is unanimous (call-stability 0.0) that the defender loses and the strength index now agrees; the defender really won (garrison structural gap). RAW_04 / RAW_05 stay listed: 0.546 / 0.742 after the fold (were 0.976 / 0.991), still on the wrong side of 0.5."
+  "silent_miss_note_2026-10-01": "RAW_03 is back to a confident-wrong 0.000 (from a flagged 0.37) once the display credits the attacker's three Jessie S1 copies (Damage Dealt +25% each, x1.95 offence): the simulation is unanimous (call-stability 0.0) that the defender loses and the strength index now agrees; the defender really won (garrison structural gap). RAW_04 / RAW_05 stay listed: 0.546 / 0.742 after the fold (were 0.976 / 0.991), still on the wrong side of 0.5. LATER THE SAME DAY (decisive-disagree rework, winprob.hybrid_win_prob_ex): the disagree blend weight is the joiner share alone and the branch's badge follows the number, so RAW_04 (0.532) and RAW_05 (0.511) are flagged coin flips and leave this list; silent_miss_baseline shrinks to [RAW_03] - the ratchet now forbids un-flagging either."
 }

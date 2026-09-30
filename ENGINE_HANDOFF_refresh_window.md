@@ -1,6 +1,6 @@
 # Engine handoff — refresh-window bug in `_add_active_effect` (found 2026-09-28) — **FIXED 2026-09-28 (owner decision)**
 
-**Status:** APPLIED. Martin decided on 2026-09-28 that the repeating interpretation is the correct one ("the pattern should
+**Status:** APPLIED. Martin decided on 2026-09-28 that the repeating interpretation is the correct one ("the pattern should **Option (b) DONE 2026-10-01:** the decisive-disagree branch blends by the joiner share alone and its badge follows the number; RAW_04 0.532 / RAW_05 0.511 are flagged coin flips and `silent_miss_baseline` is back to `[RAW_03]` (PATCH_NOTES.md 2026-10-01 (later); `test_winprob_disagree.py`).
 always repeat itself rather than stop") and the one-line fix in §2 is in `wos_sim/pvp_turn_engine.py`. Catalog-wide probe
 after the fix: 133 timed rows across all 57 heroes, 0 dark, 0 applied outside a window (`scripts/refresh_window_sweep.py`).
 Gates: G12 7/13 PASS (no locked battle regressed); regression only the pre-existing A1–A4 line; suite green.

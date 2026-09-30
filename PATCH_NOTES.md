@@ -2,6 +2,22 @@
 
 Newest first. Engine changes carry their gate results (`py -m wos_sim.backtest` = G12, `py -m pytest wos_sim`, `py -m wos_sim.regression`).
 
+## 2026-10-01 (later) — Displayed win%: a decisive disagreement between the strength index and the simulation is no longer a confident call
+
+**Display layer only (`winprob.hybrid_win_prob_ex`, decisive-disagree branch); the engine is unchanged.** This is option (b) from `ENGINE_HANDOFF_refresh_window.md`, the follow-up Martin asked for when the 2026-09-28 refresh-window fix turned RAW_05 into a 0.991 unflagged miss.
+
+**What was wrong.** When the joiner-folded strength index and the turn engine disagree decisively, the display blended from the near-even value toward the strength sigmoid with weight max(edge distance, joiner share). Two defects: (1) the near-even value's sign guard pins it at exactly 0.5 whenever the kernel sweep (which uses the same multipliers as the index) sides with the index against the engine, so ANY weight crossed to the index's side; (2) the edge-distance term let a TROOP-driven disagreement drift all the way to the sigmoid, trusting a static index over the simulation that had actually seen the troops. The only two real decisive disagreements on record are RAW_04 (engine 0.20, index says own wins, real loss) and RAW_05 (engine 0.25, index 1.33×, real loss): the engine was right in both, the display read 0.976 and 0.991.
+
+**What changed.** The blend weight is the joiner share alone (the part of the gap the engine is blind to; still measured on the 0-vs-4 fixture, where the engine calls own the winner at 1.00). A troop-driven disagreement stays at the near-even value. The branch's coin-flip badge now follows the number: a value inside the near-even display range (0.5 ± DAMP/2 = 0.25–0.75, the only values the near-even branch can produce) is flagged; a value beyond it (the 0-vs-4 override) stays directional. Monotone in own strength (flat until the engine's own flip lifts it, so the previously tolerated 0.05 dip at that boundary is gone), continuous at the band edge, no new constant. The two agreeing branches are untouched; RAW_03 stays 0.000.
+
+| Battle | Real (own) | Before | After |
+|---|---|---|---|
+| RAW_04 | loss | 0.546 unflagged (0.976 before the fold) | 0.532 flagged coin flip |
+| RAW_05 | loss | 0.742 unflagged (0.991 before the fold) | 0.511 flagged coin flip |
+| Scenario_1, 0 vs 4 joiners | — | 0.162 directional | 0.162 directional (unchanged) |
+
+**Gates.** `py -m pytest wos_sim` 318 passed / 2 xfailed before the new test file; `test_winprob_disagree.py` adds 4 (RAW_04/RAW_05 hedged and flagged; the 0-vs-4 override kept; badge rule exact on every disagree anchor). G12 winner lock 7/13 (baseline 7), VERDICT PASS; `golden_baseline.json::silent_miss_baseline` shrinks to `[RAW_03]` (RAW_04 and RAW_05 are flagged now, and the ratchet forbids un-flagging them). Regression only the pre-existing A1–A4 line. 22-battle calibration: calls 16/22 unchanged, raw Brier 0.2002 → 0.1863, LOO 0.2177 unchanged, the only move above 0.05 is RAW_05.
+
 ## 2026-10-01 — Displayed win%: duplicate timed/chance joiner copies count once; Damage-Dealt joiners now move the number
 
 **Display layer only (`wos_sim/predictor/winprob.py`); the engine is unchanged.** Two fixes to the joiner fold behind the displayed win% (the effective-strength index that feeds the near-even / decisive branches and the call-stability sweep):

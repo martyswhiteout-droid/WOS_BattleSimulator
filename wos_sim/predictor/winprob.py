@@ -76,6 +76,18 @@ gap (j near 0) is unchanged from the plain edge-distance blend. Both changes
 are additive and fall back to the pre-Change behaviour when the new kwargs are
 omitted (`side_mults=None`, `r_blind_own=None`); neither retunes BAND, DAMP,
 K_SLOPE, or NEAR_EVEN_HIT_RATE, and neither introduces a new numeric constant.
+
+2026-10-01 (decisive-disagree rework; Martin's follow-up to the 2026-09-28
+RAW_05 silent miss). The two real decisive disagreements on record (RAW_04,
+RAW_05: the joiner-folded strength index says own wins, the turn engine says
+own loses at 0.20 / 0.25, both were real losses) showed the edge-distance blend
+trusting the static index over the simulation for TROOP-driven gaps, and the
+sign guard's 0.5 anchor let any weight cross to the wrong side (0.976, 0.991,
+unflagged). The disagree blend weight is now the joiner share alone (the part
+of the gap the sim is blind to); a troop-driven disagreement stays at the
+near-even value, and the branch's badge follows the number (inside the near-
+even display range 0.5 +- DAMP/2 -> coin flip). Joiner-driven overrides (the
+0-vs-4 fixture, 0.162) are unchanged. The two agreeing branches are untouched.
 """
 from __future__ import annotations
 
@@ -280,27 +292,45 @@ def hybrid_win_prob_ex(con, p_turn_own: float, blind_near_even: bool = False,
         return {**base, "p": near_val, "near_even": True, "branch": "near_even",
                 "joiner_share": 0.0, "blend_weight": 0.0}
 
-    # --- decisive: blend continuously over ONE band-width past the edge. The
-    # transition width is BAND itself, so no new constant is introduced. w=0 at
-    # the band edge (continuous with near_val: no cliff), w=1 at r=(1+BAND)^2.
-    edge = math.log(1.0 + BAND)
-    w = min(1.0, max(0.0, (abs(math.log(ratio)) - edge) / edge))
-
-    # Joiner share of the decisive gap. The sim is PROVEN blind to joiners for the
-    # winner (module docstring), so a joiner-driven disagreement gets the full
-    # strength override; a troop-driven one (which the sim saw) keeps the blend.
+    # Joiner share of the decisive gap: the fraction of the log strength-gap that
+    # disappears once joiners are removed. The sim is blind to joiners for the
+    # winner (module docstring; still measured on the 0-vs-4 fixture, where it
+    # calls own the winner at p_turn 1.0), so a joiner-driven disagreement gets
+    # the strength override in proportion to j.
     lr = math.log(r_own) if r_own > 0 else 0.0
     if r_blind_own is not None and r_blind_own > 0 and abs(lr) > 1e-9:
         j = min(1.0, max(0.0, abs(lr - math.log(r_blind_own)) / abs(lr)))
     else:
         j = 0.0
-    w_eff = max(w, j)
+    # 2026-10-01 (decisive-disagree rework, the follow-up Martin asked for after
+    # the 2026-09-28 RAW_05 miss). Until now the blend weight was max(w, j) with
+    # w the edge distance (0 at the band edge, 1 one band-width further out), so
+    # a TROOP-driven disagreement (j ~ 0) still drifted all the way to the
+    # strength sigmoid as the ratio grew -- and it started from near_val, which
+    # the sign guard pins at exactly 0.5 whenever the joiner-folded kernel sweep
+    # sides with the index against the turn engine, so ANY weight crossed to the
+    # index's side: RAW_04 (real loss, sim 0.20) read 0.976 and RAW_05 (real
+    # loss, sim 0.25) read 0.991, unflagged. Those are the two real decisive
+    # disagreements on record and the turn engine was right in both. The edge
+    # distance is dropped: the weight is the joiner share alone. A troop-driven
+    # disagreement now stays at the near-even value (the sim saw the troops; its
+    # contrary call is informative) and the joiner-driven 0-vs-4 override is
+    # unchanged (w_eff was already j there). Monotone in own strength (flat, then
+    # the sim's flip lifts it: no dip at the branch boundary) and continuous at
+    # the band edge for j = 0. No new constant.
+    w_eff = j
     disagree_val = near_val + (p_sig_own - near_val) * w_eff
 
     if turn_owner_own != strength_owner_own:
-        # strength decisively contradicts the sim (the joiner-gap case): move
-        # toward the strength sigmoid, continuously from the near-even value.
-        return {**base, "p": disagree_val, "near_even": False,
+        # strength decisively contradicts the sim: move from the near-even value
+        # toward the strength sigmoid by the joiner share. The badge follows the
+        # number: a value inside the near-even display range (0.5 +- DAMP/2, the
+        # only values the near-even branch can show) carries the coin-flip badge
+        # -- a hedged compromise is never labelled "directional" (RAW_04 0.531,
+        # RAW_05 0.509: flagged, no longer silent misses) -- while a value beyond
+        # it (the 0-vs-4 override, 0.162) stays directional.
+        hedged = abs(disagree_val - 0.5) < DAMP / 2.0
+        return {**base, "p": disagree_val, "near_even": hedged,
                 "branch": "decisive_disagree",
                 "joiner_share": j, "blend_weight": w_eff}
     if blind_near_even:
