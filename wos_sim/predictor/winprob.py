@@ -85,7 +85,11 @@ from wos_sim.pvp_engine import StatType as S
 
 # offense = Attack x Lethality ; toughness = Defense x Health ; damage-taken folds
 # into toughness (a -25% damage-taken ~ x1.333 effective toughness).
-_ATTR = {"Attack": "off", "Lethality": "off",
+# 2026-09-30: Damage Dealt folds into offence the way Damage Taken folds into
+# toughness (a +20% damage-dealt row ~ x1.20 effective offence); before this the
+# fold ignored every damage-dealt joiner Skill 1 (Jessie, Reina, Aisling, half of
+# Nora) - Gen-16 QA gate Round 3 NOTE / Round 5 R5-MINOR-1.
+_ATTR = {"Attack": "off", "Lethality": "off", "Damage Dealt": "off",
          "Defense": "tough", "Health": "tough", "Damage Taken": "tough"}
 _CLS = ("Infantry", "Lancer", "Marksman")
 
@@ -104,30 +108,63 @@ DAMP = 2.0 * (NEAR_EVEN_HIT_RATE - 0.5)
 PARITY = 0.5       # attacker win-prob at equal EFFECTIVE strength (Martin: 50%)
 
 
+def _fold_amount(row, copies: int) -> float:
+    """Combined fractional effect of `copies` joiner copies of one row.
+
+    Passive (stats-based, no runtime fields) rows stack per copy - MEASURED
+    (Wu Ming ladder 2026-09-11, Norah ladder 2026-09-29): (1+x)^k - 1.
+    Timed / chance rows put ONE status on the troops however many copies fire
+    - MEASURED (Ahmose 2026-09-29: 1/2/3 copies = 673 turns; Flora 2026-09-30:
+    extra damage tracks turns-with-at-least-one-proc). Their expected value is
+    per-proc amount x duty cycle x union uptime, where k independent copies of
+    a chance-p skill are up on 1-(1-p)^k of the turns and copies of a fixed-
+    cadence skill share the same windows (uptime unchanged by copies)."""
+    amt = row.amount or 0.0
+    runtime = any(v is not None for v in (row.probability, row.amount_per_proc,
+                                          row.frequency, row.duration))
+    if row.mechanic.value == "Stats-based" and not runtime:
+        return (1.0 + amt) ** copies - 1.0
+    per = row.amount_per_proc if row.amount_per_proc is not None else amt
+    if amt < 0 < per or amt > 0 > per:          # keep the row's sign (loader convention)
+        per = -per
+    p = row.probability if row.probability is not None else 1.0
+    duty = 1.0
+    if row.duration and row.frequency:
+        duty = min(float(row.duration) / float(row.frequency), 1.0)
+    uptime = 1.0 - (1.0 - p) ** copies if p < 1.0 else 1.0
+    return per * duty * uptime
+
+
 def _joiner_mults(skill_defs):
     """Per-side per-class {'off','tough'} multipliers from JOINER packets only.
     Joiner stat rows are never in the (captain) panel, so this is the whole of
-    the joiner contribution the strength index is currently missing."""
+    the joiner contribution the strength index is currently missing.
+
+    2026-09-30: copies of the SAME joiner skill are folded together through
+    _fold_amount (passives per copy, timed/chance as one shared status) so the
+    display matches the engine's _status_key rule; Damage-Dealt rows fold into
+    offence (see _ATTR)."""
     mult = {sd: {c: {"off": 1.0, "tough": 1.0} for c in _CLS}
             for sd in ("attacker", "defender")}
+    groups: dict[tuple, list] = {}
     for s in skill_defs:
         if getattr(s, "role", None) != "joiner":
             continue
-        owner = s.side                                   # 'attacker' / 'defender'
-        # Damage-Taken rows are per DAMAGE CHANNEL (Normal vs Skills). A normal
-        # attack -- every troop's default damage every turn -- is affected by
-        # any row whose category is Normal OR Both (Both applies to every hit,
-        # so within ONE skill it DOES compound with a Normal row -- this also
-        # covers the latent Both+Normal case); a Skills row only matters as a
-        # FALLBACK, when the skill has no Normal/Both row for that (target,
-        # class) at all, since skill damage is a minority channel. This mirrors
-        # the engine's own channel split (_stack_view/TURN_PARAMS) and the DT
-        # experiment's measurement (EXPERIMENT_DT_STACKING.md s.8): the
-        # display's scalar strength proxy follows the Normal channel.
+        groups.setdefault((s.side, str(s.owner).casefold(), s.slot), []).append(s)
+    for (owner, _hero, _slot), copies in groups.items():
+        s = copies[0]
+        k = len(copies)
+        # Damage rows are per DAMAGE CHANNEL (Normal vs Skills). A normal attack
+        # -- every troop's default damage every turn -- is affected by any row
+        # whose category is Normal OR Both (Both applies to every hit, so within
+        # ONE skill it DOES compound with a Normal row); a Skills row only
+        # matters as a FALLBACK, when the skill has no Normal/Both row for that
+        # (target, class) at all, since skill damage is a minority channel. This
+        # mirrors the engine's own channel split (_stack_view/TURN_PARAMS) and
+        # the DT experiment's measurement (EXPERIMENT_DT_STACKING.md s.8).
         # 2026-09-16: the previous "keep the strongest |amount| row" rule chose
         # Wu Ming S1's Skills -30% over its Normal -25% (bigger magnitude) even
-        # though Wu Ming deals Normal damage every turn, overstating toughness
-        # (+23% at 3 copies vs the engine's Normal-channel product).
+        # though Wu Ming deals Normal damage every turn, overstating toughness.
         normal_rows: dict[tuple, list] = {}
         skills_rows: dict[tuple, list] = {}
         for r in s.rows:
@@ -138,13 +175,13 @@ def _joiner_mults(skill_defs):
             target = owner if r.side.value == "Friend" else (
                 "defender" if owner == "attacker" else "attacker")
             classes = _CLS if r.receiver.value == "All" else (r.receiver.value,)
-            amt = r.amount or 0.0
-            if r.attribute.value == "Damage Taken":
+            amt = _fold_amount(r, k)
+            if r.attribute.value in ("Damage Taken", "Damage Dealt"):
                 cat = r.damage_category.value
                 for c in classes:
                     if c not in mult[target]:
                         continue
-                    key = (target, c)
+                    key = (target, c, r.attribute.value)
                     if cat in ("Normal", "Both"):
                         normal_rows.setdefault(key, []).append(amt)
                     else:
@@ -155,11 +192,12 @@ def _joiner_mults(skill_defs):
                     mult[target][c][bucket] *= (1.0 + amt)
         for key in set(normal_rows) | set(skills_rows):
             amounts = normal_rows.get(key) or skills_rows.get(key, [])
-            factor = 1.0
+            target, c, attr = key
             for amt in amounts:
-                factor *= 1.0 / (1.0 + amt)
-            target, c = key
-            mult[target][c]["tough"] *= factor
+                if attr == "Damage Taken":
+                    mult[target][c]["tough"] *= 1.0 / (1.0 + amt)   # -25% taken ~ x1.333 tough
+                else:
+                    mult[target][c]["off"] *= (1.0 + amt)           # +20% dealt ~ x1.20 offence
     return mult
 
 

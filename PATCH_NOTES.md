@@ -2,6 +2,29 @@
 
 Newest first. Engine changes carry their gate results (`py -m wos_sim.backtest` = G12, `py -m pytest wos_sim`, `py -m wos_sim.regression`).
 
+## 2026-10-01 — Displayed win%: duplicate timed/chance joiner copies count once; Damage-Dealt joiners now move the number
+
+**Display layer only (`wos_sim/predictor/winprob.py`); the engine is unchanged.** Two fixes to the joiner fold behind the displayed win% (the effective-strength index that feeds the near-even / decisive branches and the call-stability sweep):
+
+- **Duplicate copies of one joiner skill are folded by the measured rule.** Copies are grouped by (side, hero, skill slot). Passive stat rows stack per copy, (1+x)^k − 1 (Wu Ming 2026-09-11, Norah 2026-09-29). Timed and chance rows put ONE status on the troops however many copies fire (Ahmose 2026-09-29: 1/2/3 copies = 673 turns; Flora 2026-09-30), so they fold as per-proc amount × duty cycle × union uptime 1 − (1−p)^k. Before, every copy multiplied separately (two Renee copies read as ×4 Lancer damage; now ×2).
+- **Damage Dealt rows fold into offence** the way Damage Taken folds into toughness (+25% dealt ≈ ×1.25 offence). Before, the fold ignored every Damage-Dealt joiner Skill 1 (Jessie, Reina, Aisling, half of Nora; Gen-16 QA gate Round 3 note / Round 5 R5-MINOR-1), so those joiners never moved the displayed number. Timed rows are credited at the loader's expected value (Renee S1: +200% for 1 turn every 2 turns = +100%).
+
+**What moved (22-battle calibration, `calibrate_winprob.py`, run to scratch):** calls unchanged 16/22; raw displayed-win% Brier 0.2179 → 0.2002 (better); calibrated leave-one-out 0.2177 unchanged. `winprob_calibration.json` was NOT regenerated: its `brier_old_heuristic` is the 2026-07-28 snapshot and a fresh fit would leave the calibrated LOO worse than the raw heuristic. Seven displayed numbers changed:
+
+| Battle | Real outcome (own) | Before | After | Branch after |
+|---|---|---|---|---|
+| T12_01 | win | 0.750 | 0.691 | near-even (flagged) |
+| RAW_02 | win | 0.691 | 0.750 | near-even (flagged) |
+| RAW_03 | win (defender) | 0.368 flagged | **0.000** | decisive-agree |
+| RAW_04 | loss | 0.976 | 0.546 | decisive-disagree |
+| RAW_05 | loss | 0.991 | 0.742 | decisive-disagree |
+| RAW_07 | win | 0.500 | 0.368 | near-even (flagged) |
+| RAW_08 | win | 0.632 | 0.721 | decisive-agree |
+
+**RAW_03, stated plainly.** The attacker brought three Jessie copies (Damage Dealt +25% each → ×1.95 offence). With those credited, the strength index puts the attacker decisively ahead, and the simulation is unanimous that the defender loses (call-stability 0.0), so the display no longer hedges: 0.000 for a battle the defender really won. The old 0.368 was an accident of ignoring Jessie, not a judgement. This is the known garrison structural gap (large defenders under-credited); RAW_03 was already listed in `golden_baseline.json::silent_miss_baseline` (note updated). RAW_04 and RAW_05 (real losses the simulation calls correctly) are much less confidently wrong but still on the wrong side; the decisive-disagree rework below addresses them.
+
+**Gates.** `py -m pytest wos_sim` 318 passed / 2 xfailed; G12 winner lock 7/13 (baseline 7), VERDICT PASS, no new silent miss; regression only the pre-existing A1–A4 line.
+
 ## 2026-09-30 (evening) — every-N-turn skills fire first at turn N
 
 **Engine.** A hero skill described as "every N turns" now fires first at the END of its first cycle (turn N) and then every N turns. Before, 15 such skills fired on turn 1 (Vulcanus S3, Bradley S3, Hank S3, Flora S3, Hendrik S2/S3, Aisling S2/S3, Ursar S2, Gordon S2/S3, Lloyd S2, Jeronimo S3, Sonya S3, Wayne S1, Renee S1); only Ahmose S1 (turn 5) and Cara S3 (turn 2) had explicit starts. Evidence: Vulcanus S3 fires on turns 3, 6, 9 (the Type-1 law's clock, `troop-passives.md`), and Ahmose S1 on 5, 10 (673 turns → 134 fires; a turn-1 start would give 135). Uptime is unchanged; the first window moves later and trigger counts drop by one per battle. Implemented in `_make_hero_skill` (`start_turn = max(explicit, N)` for turn-cadence skills); per-strike, per-attack and chance skills are untouched. Tests: cadence table (Vulcanus S3 → 3, 6, 9 …), Ursar S2 window tests (nothing on turn 1; Lethality 2–3 and 4–5, Defense on 2 and 4), the no-Marksmen captain-trigger test moved to turn 3.

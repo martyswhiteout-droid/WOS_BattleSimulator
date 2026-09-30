@@ -36,5 +36,6 @@
     "RAW_05"
   ],
   "rule": "A change may FIX a known_miss (moves it into locked_pass - update this file). A change may NOT drop any locked_pass id, and may NOT increase silent_miss beyond baseline. If it does, the regression FAILS.",
-  "silent_miss_note_2026-09-28": "RAW_05 added with the refresh-window engine fix (Martin's decision 2026-09-28): the simulation now calls RAW_04/RAW_05 correctly but winprob's decisive_disagree override turns RAW_05 into 0.991 unflagged. RAW_03 stays listed although it is now flagged near-even (0.37). Detector honesty fix (eval_reports reads Forecast.near_even/confidence) landed the same day."
+  "silent_miss_note_2026-09-28": "RAW_05 added with the refresh-window engine fix (Martin's decision 2026-09-28): the simulation now calls RAW_04/RAW_05 correctly but winprob's decisive_disagree override turns RAW_05 into 0.991 unflagged. RAW_03 stays listed although it is now flagged near-even (0.37). Detector honesty fix (eval_reports reads Forecast.near_even/confidence) landed the same day.",
+  "silent_miss_note_2026-10-01": "RAW_03 is back to a confident-wrong 0.000 (from a flagged 0.37) once the display credits the attacker's three Jessie S1 copies (Damage Dealt +25% each, x1.95 offence): the simulation is unanimous (call-stability 0.0) that the defender loses and the strength index now agrees; the defender really won (garrison structural gap). RAW_04 / RAW_05 stay listed: 0.546 / 0.742 after the fold (were 0.976 / 0.991), still on the wrong side of 0.5."
 }
