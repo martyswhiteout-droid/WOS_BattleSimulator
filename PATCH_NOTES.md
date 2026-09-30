@@ -16,6 +16,8 @@ Newest first. Engine changes carry their gate results (`py -m wos_sim.backtest` 
 | RAW_05 | loss | 0.742 unflagged (0.991 before the fold) | 0.511 flagged coin flip |
 | Scenario_1, 0 vs 4 joiners | — | 0.162 directional | 0.162 directional (unchanged) |
 
+**Also designed (no code):** `wos_sim/formula_research/EXPERIMENT_GATOT_SHIELD.md`, the pre-registered Gatot shield ladder (item 3): vary the number of T6 Infantry killers against minimart's Gatot-led T1 Infantry to decide whether the shield is a subtractive per-turn budget or a multiplier and whether dealers pool linearly or as √N; frozen prediction table and decision rule; the engine's +30 % Defense proxy for Gatot S2 is unchanged until the ladder is fought.
+
 **Gates.** `py -m pytest wos_sim` 318 passed / 2 xfailed before the new test file; `test_winprob_disagree.py` adds 4 (RAW_04/RAW_05 hedged and flagged; the 0-vs-4 override kept; badge rule exact on every disagree anchor). G12 winner lock 7/13 (baseline 7), VERDICT PASS; `golden_baseline.json::silent_miss_baseline` shrinks to `[RAW_03]` (RAW_04 and RAW_05 are flagged now, and the ratchet forbids un-flagging them). Regression only the pre-existing A1–A4 line. 22-battle calibration: calls 16/22 unchanged, raw Brier 0.2002 → 0.1863, LOO 0.2177 unchanged, the only move above 0.05 is RAW_05.
 
 ## 2026-10-01 — Displayed win%: duplicate timed/chance joiner copies count once; Damage-Dealt joiners now move the number

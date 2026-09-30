@@ -68,6 +68,17 @@ buff — the aura itself carries NO L/H (matches Mueller's same-day 0/0).
   historical instrument configuration (mechanism unknown, Stage-7 curiosity,
   no longer a production blocker).
 
+- **Shield vs INFANTRY dealers — UNMEASURED; ladder DESIGNED 2026-10-01**
+  (`wos_sim/formula_research/EXPERIMENT_GATOT_SHIELD.md`): the kit-state law
+  above covers Lancer/Marksman mobs only; the G01 rung (30 T6 Infantry kill
+  minimart's Gatot-led T1 Infantry in 52 turns) fixes a 72 % per-turn absorb
+  from ONE rung, and the engine still encodes S2 as +30 % Infantry Defense.
+  An N-ladder (30 → 20 → 25 → 10 → 15, then the knife edge) separates a
+  subtractive budget from a multiplier (budget models CAP below N* 21.6 or
+  15.6) and linear from √N pooling; the per-unit law + √N + 72 % budget
+  reproduces G01 (50.7 vs 52) with nothing fitted. No engine change until it
+  is fought.
+
 ## Vulcanus (Marksman hero)
 
 | Copy | Skills | Aura on Marksman (A/D/L/H pp) | Skill effects | Provenance |
