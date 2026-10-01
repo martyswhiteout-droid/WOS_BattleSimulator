@@ -216,6 +216,50 @@ _G_L_RATIO = {}
 for _cls, _cells in _G_L_MEASURED.items():
     G_L[_cls], _G_L_RATIO[_cls] = _geo_fill(_cells)
 
+#: STAGE 6.9 (2026-10-02) -- PAIR CELLS: a dealer-tier factor that was measured for ONE configuration
+#: only.  Deliberately NOT in `_G_W_MEASURED`: a row there would also feed `_geo_fill` and re-shape
+#: the T8 / T9 dealer cells (and every caller that uses them); this cell speaks for exactly the key
+#: below and for nothing else.
+#:   key = (dealer cls, dealer tier, dealer FC, target cls, target tier)
+#: It applies only when the dealer's kit declares Gatot at levels 3/2/2 (`gatot_levels`), the dealer
+#: is ONE unit and the target is ONE ordinary (FC1-table) unit.  Anything else keeps `g_w` (T10
+#: Infantry: the T6-anchored cube-root extrapolation, 20.69).
+#: TIER, FC2 and the G_w x G_l factorisation are NOT separable here: the eleven Health-ladder battles
+#: are the only ones in the repo with a T8+ dealer, and they all pair T10 FC2 with T9.
+PAIR_CELLS = {
+    ("Infantry", 10, 2, "Infantry", 9): {
+        "value": 16.658, "status": "measured_pair",
+        "band": [16.587, 16.730],
+        "gatot_levels": (3, 2, 2),
+        "sources": [
+            "H11 (no skill on either side, 117 turns): G_w in (16.5867, 16.7297], value = band midpoint "
+            "(the convention of the T7 cell)",
+            "H01-H10 are OUT-OF-SAMPLE checks of the Health-pile and damage-taken composition readings, "
+            "not inputs: the joint band over all eleven is EMPTY by 0.0024 (H03 needs > 16.6411, H10 needs "
+            "<= 16.6387; inside the panels' 0.1-pp print rounding), so the cell is taken from H11 alone",
+            "wos_sim/formula_research/stage6_lab_kits.py derive_pair_cell()"],
+        "note": "MEASURED for T10 FC2 Infantry with Gatot 3/2/2 against ONE ordinary T9 Infantry only. The "
+                "production extrapolation 20.69 overshoots every H battle by ~25 %."},
+}
+
+
+def g_w_pair(dealer_stack, target_stack, dealer_kit):
+    """(value, status) of a measured PAIR cell, or None.  `dealer_stack` / `target_stack` are
+    stage5_composition `_norm_army` stacks (cls, tier, fc, count, eff); `dealer_kit` the dealer
+    side's kit.  None -- the caller keeps `g_w` -- unless every part of the key matches."""
+    if not dealer_kit or not dealer_kit.get("gatot"):
+        return None
+    fc = dealer_stack.get("fc")
+    cell = PAIR_CELLS.get((dealer_stack["cls"], dealer_stack["tier"], fc if fc else 1,
+                           target_stack["cls"], target_stack["tier"]))
+    if cell is None or dealer_stack.get("count", 1) != 1 or target_stack.get("count", 1) != 1:
+        return None
+    if tuple(dealer_kit.get("gatot_levels") or ()) != cell["gatot_levels"]:
+        return None
+    if (target_stack.get("fc") or 1) != 1:
+        return None
+    return cell["value"], cell["status"]
+
 
 # --------------------------------------------------------------------------- #
 #  lookups (value + provenance status; never silent)
@@ -310,7 +354,9 @@ def law_funcs():
     adapts the class-keyed stage6 lookups to the stage5 call signatures."""
     return {"K": K,
             "g_w": lambda tier, cls: g_w(cls, tier)[0],
-            "g_l": lambda tier, cls: g_l(cls, tier)}
+            "g_l": lambda tier, cls: g_l(cls, tier),
+            # STAGE 6.9: inert unless the dealer's kit declares Gatot 3/2/2 (see PAIR_CELLS)
+            "g_w_pair": g_w_pair}
 
 
 # --------------------------------------------------------------------------- #
@@ -455,10 +501,22 @@ def build_tables_dict():
                 for cls, tbl in G_L.items()},
         "G_l_fallback": "unmeasured class cells fall back to the Infantry "
                         "column, status=fallback_infantry",
+        # STAGE 6.9 (2026-10-02): measured-for-one-configuration cells (NOT in G_w, no geo-fill)
+        "pair_cells": {
+            f"{k[0]}:T{k[1]}FC{k[2]}->{k[3]}:T{k[4]}": {
+                **{kk: vv for kk, vv in c.items() if kk != "gatot_levels"},
+                "gatot_levels": list(c["gatot_levels"])}
+            for k, c in PAIR_CELLS.items()},
         "count_law": {
             "default": "sqrt(N) (Stage-3; reconfirmed by ENIF1b R03 1v2 at -1.6%)",
             "gatot_shield_regime": "LINEAR volley pooling vs the Gatot budget "
-                                   "absorb -- see gatot_kit"},
+                                   "absorb -- see gatot_kit",
+            # STAGE 6.9 (2026-10-02), opt-in via predict_battle(count_law="linear_unless_gatot")
+            "targets_not_gatot_led": "N units of one non-Gatot-led target take ceil(N x t_unit) turns "
+                                     "(linear, no sequential-tanking factors): MEASURED on 5 hero-less corpus rows "
+                                     "(FarSeer 1v18 x3, A04, N01: obs/linear 0.999-1.001); AV01-AV03 "
+                                     "(Ahmose) agree once the Ahmose cut is applied; "
+                                     "the tanking factors stay for Gatot-led targets (their only source)"},
         "alliance_policy": "panels are PER-BATTLE inputs from the report "
                            "(RFJ instance +23pp A/D, +10pp L/H is documentary, "
                            "never a constant)",

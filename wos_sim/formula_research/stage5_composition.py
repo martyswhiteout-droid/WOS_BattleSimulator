@@ -85,6 +85,7 @@ import math
 from wos_sim.formula_research.stage5_law import (
     CAP_TURNS, eff_stats, g_l, g_w, K,
 )
+from wos_sim.formula_research import stage6_lab_kits as lab
 
 ABSORB_ORDER = ("Infantry", "Lancer", "Marksman")
 
@@ -397,7 +398,9 @@ def _norm_army(army):
                              f"{eff!r} -- every A/D/L/H must be > 0 (QA v3 guard)")
         out.append({"cls": u["cls"], "tier": u["tier"], "count": count,
                     "eff": eff,
-                    "panel_pct": u.get("panel_pct") or u.get("panel")})
+                    "panel_pct": u.get("panel_pct") or u.get("panel"),
+                    # STAGE 6.9: carried for the measured PAIR cells (stage6_tables.g_w_pair)
+                    "fc": u.get("fc")})
     return sorted(out, key=lambda u: ABSORB_ORDER.index(u["cls"]))
 
 
@@ -465,6 +468,15 @@ def _dealer_rate(dealers, target, offense_mult=1.0, law=None,
         if s["cls"] != "Infantry":
             flags.add("non-Inf dealer: G_w hypothesis + proc-gating risk")
         gw = gw_fn(s["tier"], s["cls"])
+        pair_fn = law.get("g_w_pair") if law else None
+        if pair_fn is not None:
+            # STAGE 6.9: a cell measured for ONE configuration (T10 FC2 Infantry, Gatot 3/2/2,
+            # vs one ordinary T9 Infantry) replaces the dealer-tier factor for that pair only
+            gp = pair_fn(s, target, dealer_kit)
+            if gp is not None:
+                gw = gp[0]
+                flags.add(f"G_w pair cell ({s['cls'][:3]} T{s['tier']}FC{s.get('fc') or 1} -> "
+                          f"{target['cls'][:3]} T{target['tier']}) {gp[1]}")
         gl, gl_measured = gl_fn(target["tier"], target["cls"])
         if gl_measured not in (True, "measured"):
             flags.add(f"G_l({target['cls'][:3]} T{target['tier']}) "
@@ -504,7 +516,8 @@ def _dealer_rate(dealers, target, offense_mult=1.0, law=None,
 
 
 def army_kill_timeline(dealers, targets, *, offense_mult=1.0, t_solo=None,
-                       law=None, target_kit=None, dealer_kit=None, note_sink=None):
+                       law=None, target_kit=None, dealer_kit=None, note_sink=None,
+                       count_law="legacy"):
     """Turn numbers at which each target unit dies (dealers kill targets).
 
     dealers/targets: normalized stacks (absorption order). t_solo overrides the
@@ -522,6 +535,16 @@ def army_kill_timeline(dealers, targets, *, offense_mult=1.0, t_solo=None,
     OR (None, flags) if the Gatot-kit model's constants are not measured for
     this front matchup (t_solo is not None bypasses the gate entirely --
     anchor mode is a measured/known time, not a law computation).
+
+    STAGE 6.9 (2026-10-02, additive; the defaults reproduce the pre-6.9 result):
+    count_law="linear_unless_gatot" -- a single-class front of N > 1 units whose
+    kit is NOT Gatot-led takes N x t_unit (units die at ceil(k x t_unit)): MEASURED
+    on the five hero-less 1-vs-N corpus rows (FarSeer 1v18 x3, A04, N01: obs /
+    linear 0.999-1.001) and the AV ladder.  The sequential-tanking factors below
+    were measured against Gatot-led defenders only and are kept for them (and for
+    every caller that leaves count_law at "legacy": the validators).
+    target_kit["dt_cuts"] -- damage-taken cuts of the TARGET side (stage6_lab_kits):
+    the law's clock is in undefended turns, the schedule turns it into turns.
     """
     flags = set()
     front_cls = targets[0]["cls"]
@@ -548,8 +571,24 @@ def army_kill_timeline(dealers, targets, *, offense_mult=1.0, t_solo=None,
     # (integer) death turn -- next death = ceil(prev + duration). Reproduces
     # the buffed ladder (33/90/144/...) AND the naked pair (3 -> ceil(3+4.38)=8).
     deaths, t = [], 0
+    sched = lab.schedule_from_kit(target_kit) if t_solo is None else None
+    if sched is not None:
+        flags.add("dt_cuts_per_turn_schedule (divide rule, one divisor per turn)")
     if n_total == 1:
-        deaths.append((math.ceil(t_pu * TANK_SOLO), front_cls))
+        if sched is None:
+            deaths.append((math.ceil(t_pu * TANK_SOLO), front_cls))
+        else:
+            deaths.append((sched.advance(0, t_pu * TANK_SOLO), front_cls))
+        return deaths, flags
+    if (count_law == "linear_unless_gatot" and t_solo is None and n_back == 0
+            and not (target_kit and target_kit.get("gatot"))):
+        # N units of a target that is not Gatot-led: the pool is N x t_unit (see docstring)
+        flags.add("linear_count_law (non-Gatot-led target: N x t_unit, no tanking factors)")
+        for k in range(1, n_front + 1):
+            if sched is None:
+                deaths.append((lab.ceil_turns(k * t_pu), front_cls))
+            else:
+                deaths.append((sched.advance(0, k * t_pu), front_cls))
         return deaths, flags
     # sequential tanks: first / middles / last (last front near-solo only if
     # nothing stands behind it; with a backline every front is "covered")
@@ -562,7 +601,10 @@ def army_kill_timeline(dealers, targets, *, offense_mult=1.0, t_solo=None,
         else:
             factors.append(TANK_MIDDLE)
     for fac in factors:
-        t = math.ceil(t + t_pu * fac)
+        if sched is None:
+            t = math.ceil(t + t_pu * fac)
+        else:
+            t = sched.advance(t, t_pu * fac)
         deaths.append((t, front_cls))
     # backline mop-up: cadence-limited (NOT HP-limited -- Lancer ladder), death
     # j at t_front + max(ceil(4j/3), single-unit latency). Cadence is a
@@ -679,7 +721,8 @@ def _uncertain_result(a_deaths, d_deaths, flags, gatot_abstain):
 def predict_battle(att_army, def_army, *, att_offense_mult=1.0,
                    def_offense_mult=1.0, att_t_solo=None, def_t_solo=None,
                    law=None, att_kit=None, def_kit=None,
-                   apply_hero_folds=True, apply_royal_legion=False):
+                   apply_hero_folds=True, apply_royal_legion=False,
+                   count_law="legacy"):
     """Assemble the per-unit law + composition algorithm into a battle outcome.
 
     att_t_solo / def_t_solo: optional measured solo-kill anchors (turns for the
@@ -712,6 +755,14 @@ def predict_battle(att_army, def_army, *, att_offense_mult=1.0,
     """
     A = _norm_army(att_army)
     D = _norm_army(def_army)
+    # STAGE 6.9 (2026-10-02, additive -- kits without these keys are untouched): a side's
+    # Health pile (Eleonora S1 + Patrick S1 ... GAME_RULES s.6t) multiplies the Health of
+    # its own stacks; its damage-taken cuts ("dt_cuts") are read by army_kill_timeline
+    # through target_kit; count_law="linear_unless_gatot" is documented there.
+    for _stack in A:
+        _stack["eff"] = lab.apply_health_pile(_stack["eff"], att_kit)
+    for _stack in D:
+        _stack["eff"] = lab.apply_health_pile(_stack["eff"], def_kit)
     # STAGE 6.7: the seam OWNS the deterministic hero folds (Codex QA v3 #1).
     # Folds enter exactly once, here, per race direction; any caller-supplied
     # *_offense_mult multiplies ON TOP (anchors/extras, not the standard folds).
@@ -732,11 +783,11 @@ def predict_battle(att_army, def_army, *, att_offense_mult=1.0,
     a_deaths, fl1 = army_kill_timeline(D, A, offense_mult=def_offense_mult,
                                        t_solo=att_t_solo, law=law,
                                        target_kit=att_kit, dealer_kit=def_kit,
-                                       note_sink=note1)
+                                       note_sink=note1, count_law=count_law)
     d_deaths, fl2 = army_kill_timeline(A, D, offense_mult=att_offense_mult,
                                        t_solo=def_t_solo, law=law,
                                        target_kit=def_kit, dealer_kit=att_kit,
-                                       note_sink=note2)
+                                       note_sink=note2, count_law=count_law)
     flags = sorted(fl1 | fl2 | _fold_warn)
 
     # part (ii): the Gatot-kit model's own constants are unmeasured for this

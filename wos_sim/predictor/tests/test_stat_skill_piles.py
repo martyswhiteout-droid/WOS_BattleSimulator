@@ -312,16 +312,23 @@ class TestEndToEndReplayOfTheHealthLadder:
     path (construct.build -> skill_defs_from_matchup -> simulate_turns) gives battles of
     9-96 turns against 117-1035 observed, and the defender wins H04-H09 where the
     attacker won all eleven (QA, 2026-10-02). Kept as a strict expected failure so the
-    day it passes somebody removes the marker on purpose."""
+    day it passes somebody removes the marker on purpose.
+
+    SINCE 2026-10-02 the lab domain is answered by the Type-1 ROUTER, not by this engine:
+    `test_lab_law.py` replays H10 / H11 (winner and turns within 1) and AV01-AV03 through
+    `api.predict`, and gives H01-H09's loser clock within 2 turns (their winner is a strict xfail there:
+    the Gatot shield ladder is not fought). This class tests the ARMY engine, which still does not
+    replay them and still ignores `SideProfile.hero_levels`."""
 
     @pytest.mark.xfail(strict=True, reason=(
-        "NOT YET: the engine does not replay H01-H11 end to end (9-96 turns vs 117-1035 observed; "
-        "defender wins H04-H09, attacker won all). What mirroring the lab battles still needs: "
-        "(a) skill levels - SideProfile / SkillDef carry none and the catalog rows are level 5 "
-        "(+25 % where the lab has +5..+20 %); (b) Gatot S2, the clock instrument, is a shield coded "
-        "as Infantry Defense +30 %, no absorb mechanic; (c) Patrick S2 is missing from the catalog; "
-        "(d) the turn engine's single-troop clock is about 9-13x too fast, and the Type-1 router "
-        "declines these battles (T10 FC2, Eleonora / Patrick outside its hero set)."))
+        "ARMY ENGINE, NOT YET: pvp_turn_engine does not replay H01-H11 end to end (9-96 turns vs 117-1035 observed; "
+        "defender wins H04-H09, attacker won all). The lab domain is now ANSWERED BY THE TYPE-1 ROUTER "
+        "(type1_router + stage6_lab_kits; test_lab_law.py replays H10 / H11 / AV01-AV03 through api.predict) - "
+        "this test replays through the army engine, which still needs: (a) skill levels - the engine ignores "
+        "SideProfile.hero_levels and its catalog rows are level 5 (+25 % where the lab has +5..+20 %); "
+        "(b) Gatot S2, the clock instrument, is a shield coded as Infantry Defense +30 %, no absorb mechanic; "
+        "(c) Patrick S2 is missing from the catalog; (d) the turn engine's single-troop clock is about 9-13x "
+        "too fast."))
     def test_the_engine_replays_h01_to_h11(self):
         paths = sorted(EXPERIMENT.glob("H[0-9][0-9]_*.json"))
         assert len(paths) == 11

@@ -321,3 +321,21 @@ in the NEW `type1_router.py`, not in the frozen law files.
 5. Verdict: **ACCEPT.** The deterministic law is adopted in the app's
    localhost path for its validated domain; everything else is provably
    unchanged.
+
+## Update 2026-10-02 — lab extension (the router's domain after `PATCH_NOTES.md` "Lab law")
+
+Law layer only; the army engine is untouched. Replaces the corresponding rows of the classifier truth table above; the
+frozen K / G_w / G_l tables and the Gatot kit are unchanged (`stage6_tables.json` gains a `pair_cells` block and a count-law
+note; `py -m wos_sim.formula_research.stage6_tables --emit` regenerates it).
+
+| Check | Before | Now |
+|---|---|---|
+| tier / FC | Infantry whole tier <= 7, Lancer / Marksman <= 6, FC < 3 | the same, EXCEPT the one measured pairing: a T10 FC2 Infantry dealer with Gatot recorded as 3/2/2 (`hero_levels`) against ONE ordinary FC1-table T9 Infantry (`stage6_tables.PAIR_CELLS`, G_w = 16.658 measured for it only); T8 / T9 dealers and every other T10 pairing stay `tier/fc` |
+| count | exactly 1 on both sides | exactly 1, or a non-Gatot-led single-class Infantry side of 2-18 units facing ONE enemy unit (linear count law `ceil(k x t_unit)`, `predict_battle(count_law="linear_unless_gatot")`) FOR ITS DEATH CLOCK ONLY: no winner is validated for it (`count_dealer_clock_unvalidated` if that side would win, `loser_clock_unsupported` if it would lose: the call rests on its sqrt(N) reverse clock, measured on winners only, linear in the Gatot-shield regime) |
+| hero | {Seo-yoon, Vulcanus, Gatot, none}; Seo-yoon always L3 | plus Eleonora, Patrick, Ahmose, only when `SideProfile.hero_levels` records the levels a recorded battle exercised (Eleonora 4/4/4, Patrick S1 1 or 2, Ahmose S1 1/2/3), Infantry deployments only, not beside Gatot / Vulcanus / Seo-yoon; Seo-yoon reads its recorded level (1-3), default 3 as before |
+| kit | `{"seoyoon": 3}` / `{"vulcanus": True}` / `{"gatot": True}` | the same, plus `gatot_levels` when recorded and, for the lab heroes, `health_pile` / `dt_cuts` (`stage6_lab_kits.py`) |
+| abstain note | `(deterministic law abstained: <flag>)` | the same; for lab-extension inputs it also carries the law's two clocks (the target's death clock of H01-H09 and AV01-AV03 is read from it); new flags `loser_clock_unsupported`, `count_dealer_clock_unvalidated`, `winner_offense_not_in_clock` (the winning side carries a lab hero: its offense is not in the answered turn count), `loser_offense_unrecorded` (the loser's lab-hero offense levels are not recorded), `loser_offense_could_close_gap` (recorded, but the law's clock margin does not exceed the largest offense multiplier at those levels) |
+
+Answers of a lab-extension input end with ` Lab extension 2026-10-02: ...` naming what contributed; inputs without levels and
+without the new shapes get byte-identical answers (99 corpus rows pinned by `tests/router_head_snapshot.json`).
+What the router does with the 14 lab battles, through `api.predict` (`wos_sim/predictor/tests/test_lab_law.py`): it DECIDES H10 and H11 (winner and turns within 1); for H01-H09 (within 2 turns) and AV01-AV03 (within 1) it gives the target's death clock in an abstain note and calls no winner (strict xfails naming the Gatot shield and the unmodelled reverse clock). On an abstain the facade shows the army engine's forecast.

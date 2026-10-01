@@ -101,7 +101,15 @@ above is exactly what the PANEL shows; the engine adds the third factor in battl
   the 4 highest-leveled first-skills among all joiners. Duplicates STACK
   (dedup removed 2026-07-09) — but NOT additively: same-skill Damage-Taken
   reductions compose multiplicatively, `Π(1 − x_i)` (MEASURED 2026-09-11,
-  Wu Ming ladder, see §6 note); Damage-Dealt increases are multiplicative by
+  Wu Ming ladder, see §6 note) **[SUPERSEDED 2026-10-02 — kept as history: a
+  cut is a DIVIDER, 1/(1+x), MEASURED to x = 0.40 by the Ahmose ladder
+  AV01-AV03 (the literal 1−x is rejected by 11 turns), and cuts active on the
+  same turn add inside ONE divisor, 1/(1+Σx) — SUPPORTED by Eleonora's pair and
+  by the Wu Ming rungs re-read this way (worst error 0.7 % against 4.8 % for
+  `Π(1 − x_i)`; `formula_research/dt_pooled_divisor_wuming_20261002.py`). The
+  09-11 acceptance of `Π(1 − x_i)` came from a ±5 % rule that could not tell
+  the forms apart. See §6u. The ARMY engine's `modifier_stacking` still
+  implements the product: an OPEN OWNER DECISION, §6u.]**; Damage-Dealt increases are multiplicative by
   symmetry only (UNMEASURED — Nora/Reina/Jessie ladders pending). The
   earlier "additively" wording here pre-dated the measurement (fixed 2026-09-28).
   **Timed same-skill copies do NOT stack (MEASURED 2026-09-29 on Ahmose S1,
@@ -1129,6 +1137,12 @@ MEASURED LAW (one fitted constant, all nine counts within 0.7 turns):
   level 5); (b) Gatot S2, the clock instrument, is a shield coded as Infantry Defense +30% (no absorb mechanic);
   (c) Patrick S2 is missing from the catalog; (d) the single-troop clock is about 9-13x too fast and the Type-1
   router declines these battles.
+  UPDATE 2026-10-02 (later, `PATCH_NOTES.md`): the deterministic Type-1 ROUTER (law layer, not the army engine) now
+  carries `SideProfile.hero_levels`, the Eleonora / Patrick / Ahmose kits and one measured cell. Through `api.predict`
+  it DECIDES H10 and H11 (winner and turns within 1); for H01-H09 (within 2 turns) and AV01-AV03 (within 1) it gives the
+  target's death clock inside an abstain note and calls no winner (s.6u). The ARMY engine is unchanged: it still
+  ignores levels and still does not replay these battles (items (a)-(d) above stand for it); on an abstain the facade
+  shows the army engine's forecast.
   Open owner decisions: whether known proxy rows (Gatot S2 and Elif S3 shields coded as +30% Defense, Lloyd S2 Attack
   +150%, Sonya S2 +100%, Rufus S2 / Cara S2 damage bonuses coded as Attack) belong in a face-value pile (a Gatot
   captain on a final panel went from x1.00 to x1.60 Infantry Defense); and the BUFF / CUT ASYMMETRY - a +25% buff is
@@ -1136,6 +1150,83 @@ MEASURED LAW (one fitted constant, all nine counts within 0.7 turns):
   (a buff against a cut) decides it.
   Gate: G12 7 -> 8 of 13 at the gate's n = 25 (RAW_05 reads right there but is a sampling outcome, not locked),
   regression ALL GREEN (the A1-A4 ranking line is now a PASS).
+
+## 6u. Lab-battle law extension: the divide rule, Ahmose's trigger, the linear count rule, the T10 cell (2026-10-02)
+
+Data: `wos_sim/data/experiments/Ahmose_ViperFormation_2026-10-02` (AV01-AV03, Type-1), the Health ladder (s.6t), and the
+hero-less 1-vs-N rows of the corpus, and the Wu Ming ladder of 2026-09-11 (`wos_sim/data/experiments/Wu Ming Experiments`).
+Scripts: `py -m wos_sim.formula_research.ahmose_viper_20261002`, `...health_pools_20261001`,
+`...dt_pooled_divisor_wuming_20261002`, `...stage6_lab_kits` (derives the cell). Replay:
+`wos_sim/predictor/tests/test_lab_law.py` (every claim of a replay goes through `api.predict`).
+
+- **A damage-taken cut x passes 1/(1+x) - MEASURED up to x = 0.40.** Ahmose Viper Formation level 1 / 2 / 3 (Infantry
+  cut 10 / 25 / 40 %, 2 turns in 5) against 4 x T1 Infantry: 264 / 277 / 287 turns. ONE pool of 254.00-254.43
+  undefended turns reproduces all three counts under the divide rule; the literal (1 - x) form has no common pool
+  (the three levels need 252.6-253.6, 248.5-249.5 and 240.4-241.4: a gap of 11.2 turns) - REJECTED. Eleonora S2 L4 (-8 %,
+  always on) is consistent with the same form (H01-H09). Levels 4 and 5 (-55 %, -70 %) were not fought: PRESUMED.
+- **Ahmose's counter is floor((turns + 1) / 5), so the first trigger is on turn 4 - MEASURED** (53 / 55 / 57 here; 134 at
+  673 turns and 141 at 705 in the 2026-09-29 ladder; the engine's turn-engine cadence of 5 is not changed here). The
+  cut lasts 2 turns. Which two (the trigger turn and the next, or the two after) is PRESUMED: the counts cannot tell
+  (identical pool intervals); it moves a prediction by at most 1 turn. Eleonora S3 (-20 % for 2 turns every 5 Infantry
+  attacks): counter floor(turns / 5) - MEASURED (H01-H09).
+- **Cuts active on the SAME turn add inside ONE divisor, 1/(1 + SUM x) - SUPPORTED by two independent ladders, but the
+  reading was CHOSEN after seeing H01-H10.** (1) Eleonora's pair (8 % always + 20 % on 2 turns in 5): with G_w taken from
+  H11 (the one battle with no cut) the pooled reading puts H01-H10 within 0 to +2 turns, one divisor per cut +3 to +6,
+  the literal form up to +28. (2) The Wu Ming ladder of 2026-09-11 (captain + joiner Wu Ming at -10 / -15 %, five rungs,
+  PERMANENT cuts only; `py -m wos_sim.formula_research.dt_pooled_divisor_wuming_20261002`, which re-reads that folder
+  and does not edit the 09-11 script): observed multiples of the kill clock 1.143 / 1.085 / 1.123 / 1.044 / 1.036;
+  pooled 1/(1 + SUM x) worst error 0.7 %, one divisor per cut 2.4 %, the product of 1/(1 - x) 4.8 %. So the 09-11 verdict
+  (PROD(1 - x) accepted under a +-5 % rule, with every rung 2.8-4.5 % below that curve) is superseded: the "mild
+  compression" it hinted at is the divider. A timed cut overlapping a permanent one is measured by Eleonora's pair alone.
+- **OPEN OWNER DECISION - the army engine's damage-taken stacking.** `pvp_turn_engine` `TURN_PARAMS["modifier_stacking"] =
+  "multiplicative"` still implements the product of (1 - x_i) (the 2026-09-16 change on the Wu Ming rungs). The Ahmose
+  ladder, Eleonora's pair and the Wu Ming recheck all point at the pooled divisor. NOT changed here (the army engine is out
+  of scope for the lab-law commit; a change needs gate G12 and `ENGINE_REBUILD/ENGINE_CHANGE_CHECKLIST.md`).
+- **N units of one target that is not Gatot-led take N x t_unit - MEASURED** on the five hero-less corpus rows with
+  several targets (FarSeer 1v18 beasts at T1 / T2 / T6 as ceil of the linear sum: obs / linear 0.999-1.001; A04 458 vs
+  458.0; N01 281 vs 280.9) and, with the Ahmose cut applied, AV01-AV03 (pool 4 x 63.676 = 254.70, +0.1 to +0.3 % over the
+  fitted interval). The sequential-tanking factors (0.423 / 0.692 / 0.731 x t_solo) were measured against GATOT-led
+  defenders (the N-Infantry ladder 78 / 90 / 144 / 198 / 252) and predict 0.62-0.68 of the observed turns on the
+  hero-less rows: they are the Gatot-led regime, not a general count law. The law applies the linear rule only through
+  `predict_battle(count_law="linear_unless_gatot")` (the router); the validators keep the old behaviour byte for byte.
+  The largest measured N is 18.
+- **G_w for a T10 FC2 Infantry dealer (Gatot 3/2/2) against ONE ordinary T9 Infantry = 16.658, band [16.587, 16.730],
+  MEASURED for that configuration only** (`stage6_tables.PAIR_CELLS`, status `measured_pair`; NOT a row of `G_W`, so T8 /
+  T9 dealers and every other pairing keep the T6-anchored extrapolation, which gives 20.69 for T10 and overshoots all
+  eleven H battles by ~25 %). Derivation: for each H battle the observed count n fixes G_w in (S(n-1)/u, S(n)/u] (u = the
+  law's undefended turns per unit G_w, S = cumulative pass); the JOINT band over all eleven under the pooled-divisor
+  reading is EMPTY by 0.0024 (H03 needs > 16.6411, H10 needs <= 16.6387 - inside the panels' 0.1-pp print rounding),
+  so the cell is taken from H11's band (no skill on either side) at its midpoint, the convention of the T7 cell
+  (14.285 = the midpoint of [14.097, 14.473]). Tier, FC2 and the G_w x G_l factorisation are NOT separable: these are the
+  only battles in the repo with a T8+ dealer, and all pair T10 FC2 with T9. Whether the dealer's Gatot levels matter is
+  PRESUMED not to (the cell is gated on 3/2/2 anyway).
+- **Winners.** Of the 14 battles the router DECIDES two (H10, H11: one unit per side, reverse clock 9.4x / 10.4x the
+  winner's, every offense level of the loser recorded or no hero) and gives the TARGET's death clock in an abstain note
+  for the other twelve: H01-H09 (within 2 turns) and AV01-AV03 (within 1). Where an Infantry dealer with a hero faces a
+  Gatot-shielded unit (H01-H09) the law's naive clocks name the defender (281 -> 223 turns against 605-1035 observed):
+  the Gatot S2 shield is worth at least 2.2x (H01) to 4.6x (H09) and grows with the defender's Lethality (MEASURED bound,
+  not a model); no shield model exists (the Gatot shield ladder, `EXPERIMENT_GATOT_SHIELD.md`, is not fought).
+  Where the LOSING side has several units (AV01-AV03, N01, FarSeer 1v18) the winner call would rest on its reverse clock
+  - sqrt(N) pooling, measured on winners only, LINEAR in the Gatot-shield regime (`stage6_tables`), under which the AV
+  margins fall to 1.15 / 1.10 / 1.06x and N01 / FarSeer flip - and, in AV, on Ahmose S2 / S3 levels that are not
+  recorded (up to x4.0 offense at the catalog maximum): the attacker's wins there are right because of the Gatot shield,
+  which the law does not model. The router abstains (`loser_clock_unsupported`, `count_dealer_clock_unvalidated`,
+  `winner_offense_not_in_clock`, `loser_offense_unrecorded`, `loser_offense_could_close_gap`) with both clocks in the note;
+  it does not use the `coin_flip` tier, whose p = 0.5 and "near-even clock gap <= 10 %" wording would assert a closeness
+  the law did not compute. The lab heroes' OFFENSE skills are not in the law; they shorten their own side's clock, which is
+  the REVERSE clock when the hero loses and the ANSWERED turn count when it wins. A winner is therefore not validated when
+  the winning side carries a lab hero, and a losing hero's call is validated only if its offense levels are recorded and
+  the law's clock margin exceeds the largest multiplier those skills could give at them (Patrick S2 x(1 + 0.05 L),
+  Eleonora S3 <= x(1 + 0.05 L), Ahmose x(1 + 0.20 L2)(1 + 0.12 L3)(1 + 0.05 L3); ladders from the hero catalog rows): a
+  validity guard, not a model, that never changes a clock. H10: Patrick S2 level 1 = x1.05 against 9.4.
+- **What the router accepts** (`type1_router.py`): the measured pairing above; a non-Gatot-led Infantry side of 2-18 units
+  facing ONE enemy unit, for its death clock only (no winner is validated for it); Eleonora, Patrick, Ahmose at levels a
+  recorded battle exercised (Eleonora 4/4/4, Patrick S1 1 or 2, Ahmose S1 1 / 2 / 3) with `hero_levels` recorded;
+  Infantry deployments only. Everything else - T8 / T9 dealers, other T10 pairings, FC3+, other levels, joiners, copies,
+  a lab hero beside Gatot / Vulcanus / Seo-yoon - is declined and runs as before. On an abstain the facade shows the
+  ARMY engine's forecast (H01-H09: a flagged coin flip, p(win) 0.50-0.72, 65-96 turns against 605-1035 observed; AV01-AV03:
+  0.75, 12 turns against 264-287; n = 200, seed 0). The browser does not send `hero_levels`, so the lab domain is
+  reachable only through the API.
 
 ## 7. Open items
 

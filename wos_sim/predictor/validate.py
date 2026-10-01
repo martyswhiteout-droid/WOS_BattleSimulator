@@ -73,6 +73,22 @@ def profile_problems(side: SideProfile, who: str) -> list:
         if h and h not in known:
             p.append(f"{who}: unknown joiner hero '{h}'")
 
+    # optional hero skill levels ({hero: [l1, l2, l3]}); absent/empty = nothing to check
+    levels = getattr(side, "hero_levels", None) or {}
+    if not isinstance(levels, dict):
+        p.append(f"{who}: hero_levels must be an object {{hero: [skill 1, 2, 3 levels]}}")
+    else:
+        in_march = {h for h in (side.lead_heroes or {}).values() if h} | {h for h in side.joiners if h}
+        for hero, lv in levels.items():
+            if hero not in known:
+                p.append(f"{who}: hero_levels names unknown hero '{hero}'")
+            elif hero not in in_march:
+                p.append(f"{who}: hero_levels gives levels for '{hero}', who is not a lead hero or joiner")
+            if (not isinstance(lv, (list, tuple)) or not 1 <= len(lv) <= 3
+                    or any(v is not None and (isinstance(v, bool) or not isinstance(v, int) or not 1 <= v <= 5)
+                           for v in lv)):
+                p.append(f"{who}: hero_levels['{hero}'] must be a list of 1-3 skill levels, each 1-5 or null")
+
     for k in side.panel:
         cls, stat = (k if isinstance(k, tuple) else (None, None))
         if cls not in CLASSES or stat not in STATS:

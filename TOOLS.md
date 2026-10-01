@@ -31,6 +31,7 @@ VS Code launch configs (`.claude/launch.json`): `prototype` (port 8137) and `pro
 | `py -m wos_sim.normalize_reports` | Convert raw ingested reports → normalized scenario format |
 | `py -m wos_sim.skill_source_audit --live` | Audit modeled hero skills vs the wiki (regenerates `ENGINE_REBUILD/SKILL_SOURCE_AUDIT.md`; currently 18/145 mismatches) |
 | `py -m wos_sim.reconcile_troop_skills` | Reconcile troop skill data |
+| `py -m wos_sim.formula_research.stage6_lab_kits` | Lab-law cell (2026-10-02): re-derives the one measured pair cell (G_w for T10 FC2 Infantry with Gatot 3/2/2 against T9: per-battle bands, the joint band, the frozen value and its drift). What the router answers for H01-H11 / AV01-AV03 through `api.predict` (two decided, twelve clocks in abstain notes) is `py -m pytest wos_sim/predictor/tests/test_lab_law.py -q`; the law validator `py -m wos_sim.formula_research.stage6_validate` (11 PASS + the two standing FAILs D6 / W6) must print the same output before and after any router or table change. `py -m wos_sim.formula_research.dt_pooled_divisor_wuming_20261002` re-reads the 2026-09-11 Wu Ming ladder against the divide-rule readings of damage taken (pooled 0.7 %, one divisor per cut 2.4 %, product of (1 - x) 4.8 %) |
 
 ## Data ingestion
 

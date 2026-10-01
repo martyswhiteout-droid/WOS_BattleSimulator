@@ -1,0 +1,5029 @@
+{
+"head_commit": "5a0a671",
+"new_count_domain": [
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 1.886,
+"Defense": 1.866,
+"Health": 0.0,
+"Lethality": 0.1
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 18,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.0,
+"Defense": 0.0,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"id": "FarSeer_Beast_1v18_T1InfvT1Inf_Att+10L_Gatotlvl1_NoDefenderHero_20260712_021010",
+"obs_turns": 1500,
+"obs_winner": "defender"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 0.0,
+"Defense": 0.0,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 18,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.0,
+"Defense": 0.0,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"id": "FarSeer_Beast_1v18_T1InfvT1Inf_Att+21.6L+53.2H_Gatotlvl1_NoDefenderHero_UserSummary",
+"obs_turns": 1500,
+"obs_winner": "defender"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 1.886,
+"Defense": 1.866,
+"Health": 0.0,
+"Lethality": 0.216
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 18,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.0,
+"Defense": 0.0,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"id": "FarSeer_Beast_1v18_T1InfvT1Inf_Att+21.6L_Gatotlvl1_NoDefenderHero_20260712_021112",
+"obs_turns": 1500,
+"obs_winner": "defender"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 1.886,
+"Defense": 1.866,
+"Health": 0.532,
+"Lethality": 0.327
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 18,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.0,
+"Defense": 0.0,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"id": "FarSeer_Beast_1v18_T1InfvT1Inf_Att+32.7L+53.2H_Gatotlvl1_NoDefenderHero_20260712_021542",
+"obs_turns": 1411,
+"obs_winner": "attacker"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 1.886,
+"Defense": 1.866,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 18,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.0,
+"Defense": 0.0,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"id": "FarSeer_Beast_1v18_T1InfvT1Inf_Gatotlvl1_NoDefenderHero_20260712_020035",
+"obs_turns": 1500,
+"obs_winner": "defender"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 1.886,
+"Defense": 1.866,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 2.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 18,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.0,
+"Defense": 0.0,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"id": "FarSeer_Beast_1v18_T2InfvT1Inf_Gatotlvl1_NoDefenderHero_20260712_020124",
+"obs_turns": 1255,
+"obs_winner": "attacker"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 1.886,
+"Defense": 1.866,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 6.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 18,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.0,
+"Defense": 0.0,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"id": "FarSeer_Beast_1v18_T6InfvT1Inf_Gatotlvl1_NoDefenderHero_20260712_015509",
+"obs_turns": 486,
+"obs_winner": "attacker"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 1.728,
+"Defense": 1.708,
+"Health": 0.02,
+"Lethality": 0.1
+},
+"tier": 6.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 3,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 1.891,
+"Defense": 1.817,
+"Health": 1.087,
+"Lethality": 1.12
+},
+"tier": 1.0
+},
+"id": "A04_minimart_v_ColonelMueller_1v3_T6InfvT1Inf_Gatot_NoDefenderHero_20260929_224433",
+"obs_turns": 458,
+"obs_winner": "attacker"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 1.983,
+"Defense": 1.963,
+"Health": 0.02,
+"Lethality": 0.1
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 3,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.122,
+"Defense": 0.022,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"id": "N01_MartysOtherFarm_v_MartysAssistant_1v3_T1InfvT1Inf_Gatot_NoDefenderHero_20260929_222742",
+"obs_turns": 281,
+"obs_winner": "attacker"
+}
+],
+"rejected_at_head": [
+{
+"attacker": {
+"cls": "Marksman",
+"count": 21,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 1.762,
+"Defense": 1.66,
+"Health": 1.29,
+"Lethality": 1.291
+},
+"tier": 6.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 4.81,
+"Defense": 4.792,
+"Health": 1.087,
+"Lethality": 1.12
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": false,
+"reason_tag": "count"
+},
+"id": "AlpacaMueller_21v1_FC1T6MMvT1Inf_NoAttackerHero_Gatotlvl1_20260712_194705"
+},
+{
+"attacker": {
+"cls": "Marksman",
+"count": 22,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 1.762,
+"Defense": 1.66,
+"Health": 1.29,
+"Lethality": 1.291
+},
+"tier": 6.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 4.81,
+"Defense": 4.792,
+"Health": 1.087,
+"Lethality": 1.12
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": false,
+"reason_tag": "count"
+},
+"id": "AlpacaMueller_22v1_FC1T6MMvT1Inf_NoAttackerHero_Gatotlvl1_20260712_194558"
+},
+{
+"attacker": {
+"cls": "Lancer",
+"count": 40,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 1.827,
+"Defense": 1.63,
+"Health": 1.341,
+"Lethality": 1.355
+},
+"tier": 6.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 4.81,
+"Defense": 4.792,
+"Health": 1.087,
+"Lethality": 1.12
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": false,
+"reason_tag": "count"
+},
+"id": "AlpacaMueller_40v1_FC1T6LanvT1Inf_NoAttackerHero_Gatotlvl1_20260712_unknown"
+},
+{
+"attacker": {
+"cls": "Lancer",
+"count": 41,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 1.827,
+"Defense": 1.63,
+"Health": 1.341,
+"Lethality": 1.355
+},
+"tier": 6.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 4.81,
+"Defense": 4.792,
+"Health": 1.087,
+"Lethality": 1.12
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": false,
+"reason_tag": "count"
+},
+"id": "AlpacaMueller_41v1_FC1T6LanvT1Inf_NoAttackerHero_Gatotlvl1_20260712_200204"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gordon"
+},
+"panel": {
+"Attack": 2.021,
+"Defense": 2.027,
+"Health": 1.187,
+"Lethality": 1.22
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Marksman",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 1.762,
+"Defense": 1.66,
+"Health": 1.29,
+"Lethality": 1.291
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": false,
+"reason_tag": "hero"
+},
+"id": "ENIF1b_R01_MuellerGordon_T1Inf_v_AlpacaFC1T1MM_20260717_004328"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gordon"
+},
+"panel": {
+"Attack": 1.791,
+"Defense": 1.797,
+"Health": 1.087,
+"Lethality": 1.12
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Marksman",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 1.762,
+"Defense": 1.66,
+"Health": 1.29,
+"Lethality": 1.291
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": false,
+"reason_tag": "hero"
+},
+"id": "ENIF1b_R02_MuellerGordon_T1Inf_v_AlpacaFC1T1MM_20260717_004437"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gordon"
+},
+"panel": {
+"Attack": 2.021,
+"Defense": 2.027,
+"Health": 1.187,
+"Lethality": 1.22
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Marksman",
+"count": 2,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 1.762,
+"Defense": 1.66,
+"Health": 1.29,
+"Lethality": 1.291
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": false,
+"reason_tag": "hero"
+},
+"id": "ENIF1b_R03_MuellerGordon_T1Inf_v_AlpacaFC1T1MM_20260717_004607"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gordon"
+},
+"panel": {
+"Attack": 2.021,
+"Defense": 2.027,
+"Health": 1.187,
+"Lethality": 1.22
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Marksman",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 1.762,
+"Defense": 1.66,
+"Health": 1.29,
+"Lethality": 1.291
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": false,
+"reason_tag": "hero"
+},
+"id": "ENIF1b_R04_MuellerGordon_T1Inf_v_AlpacaFC1T1MM_20260717_004622"
+},
+{
+"attacker": {
+"cls": "Lancer",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 1.827,
+"Defense": 1.63,
+"Health": 1.341,
+"Lethality": 1.355
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Marksman",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Marksman": "Gordon"
+},
+"panel": {
+"Attack": 1.791,
+"Defense": 1.742,
+"Health": 1.186,
+"Lethality": 1.212
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": false,
+"reason_tag": "hero"
+},
+"id": "ENIF3_R08_AlpacaFC1T1Lan_v_MuellerT1MMGordon_20260717_005355"
+},
+{
+"attacker": {
+"cls": "Lancer",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 1.827,
+"Defense": 1.63,
+"Health": 1.341,
+"Lethality": 1.355
+},
+"tier": 3.0
+},
+"defender": {
+"cls": "Marksman",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Marksman": "Gordon"
+},
+"panel": {
+"Attack": 1.791,
+"Defense": 1.742,
+"Health": 1.186,
+"Lethality": 1.212
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": false,
+"reason_tag": "hero"
+},
+"id": "ENIF3_R09_AlpacaFC1T3Lan_v_MuellerT1MMGordon_20260717_005448"
+},
+{
+"attacker": {
+"cls": "Lancer",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 1.827,
+"Defense": 1.63,
+"Health": 1.341,
+"Lethality": 1.355
+},
+"tier": 6.0
+},
+"defender": {
+"cls": "Marksman",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Marksman": "Gordon"
+},
+"panel": {
+"Attack": 1.791,
+"Defense": 1.742,
+"Health": 1.186,
+"Lethality": 1.212
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": false,
+"reason_tag": "hero"
+},
+"id": "ENIF3_R10_AlpacaFC1T6Lan_v_MuellerT1MMGordon_20260717_005543"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Ursar"
+},
+"panel": {
+"Attack": 0.021,
+"Defense": 0.001,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.0,
+"Defense": 0.0,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": false,
+"reason_tag": "hero"
+},
+"id": "FarSeer_1v1_T1InfvT1Inf_Ursarlvl2_NoDefenderHero_20260712_013710"
+},
+{
+"attacker": {
+"cls": "Marksman",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Marksman": "Gordon"
+},
+"panel": {
+"Attack": 0.021,
+"Defense": 0.001,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Marksman",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.0,
+"Defense": 0.0,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": false,
+"reason_tag": "hero"
+},
+"id": "FarSeer_1v1_T1MMvT1MM_Gordonlvl1_NoDefenderHero_20260711_213829"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 1.886,
+"Defense": 1.866,
+"Health": 0.0,
+"Lethality": 0.1
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 18,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.0,
+"Defense": 0.0,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": false,
+"reason_tag": "count"
+},
+"id": "FarSeer_Beast_1v18_T1InfvT1Inf_Att+10L_Gatotlvl1_NoDefenderHero_20260712_021010"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 0.0,
+"Defense": 0.0,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 18,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.0,
+"Defense": 0.0,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": false,
+"reason_tag": "count"
+},
+"id": "FarSeer_Beast_1v18_T1InfvT1Inf_Att+21.6L+53.2H_Gatotlvl1_NoDefenderHero_UserSummary"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 1.886,
+"Defense": 1.866,
+"Health": 0.0,
+"Lethality": 0.216
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 18,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.0,
+"Defense": 0.0,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": false,
+"reason_tag": "count"
+},
+"id": "FarSeer_Beast_1v18_T1InfvT1Inf_Att+21.6L_Gatotlvl1_NoDefenderHero_20260712_021112"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 1.886,
+"Defense": 1.866,
+"Health": 0.532,
+"Lethality": 0.327
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 18,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.0,
+"Defense": 0.0,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": false,
+"reason_tag": "count"
+},
+"id": "FarSeer_Beast_1v18_T1InfvT1Inf_Att+32.7L+53.2H_Gatotlvl1_NoDefenderHero_20260712_021542"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 1.886,
+"Defense": 1.866,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 18,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.0,
+"Defense": 0.0,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": false,
+"reason_tag": "count"
+},
+"id": "FarSeer_Beast_1v18_T1InfvT1Inf_Gatotlvl1_NoDefenderHero_20260712_020035"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 1.886,
+"Defense": 1.866,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 2.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 18,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.0,
+"Defense": 0.0,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": false,
+"reason_tag": "count"
+},
+"id": "FarSeer_Beast_1v18_T2InfvT1Inf_Gatotlvl1_NoDefenderHero_20260712_020124"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 1.886,
+"Defense": 1.866,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 6.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 18,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.0,
+"Defense": 0.0,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": false,
+"reason_tag": "count"
+},
+"id": "FarSeer_Beast_1v18_T6InfvT1Inf_Gatotlvl1_NoDefenderHero_20260712_015509"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.0,
+"Defense": 0.0,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Elif"
+},
+"panel": {
+"Attack": 5.713,
+"Defense": 5.693,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": false,
+"reason_tag": "hero"
+},
+"id": "LabRat_1v1_T1InfvT1Inf_NoAttackerHero_Eliflvl1_20260712_013954"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.0,
+"Defense": 0.0,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gordon"
+},
+"panel": {
+"Attack": 0.021,
+"Defense": 0.001,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": false,
+"reason_tag": "hero"
+},
+"id": "LabRat_1v1_T1InfvT1Inf_NoAttackerHero_Gordonlvl1_20260711_214025"
+},
+{
+"attacker": {
+"cls": "Lancer",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.0,
+"Defense": 0.0,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gordon"
+},
+"panel": {
+"Attack": 0.021,
+"Defense": 0.001,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": false,
+"reason_tag": "hero"
+},
+"id": "LabRat_1v1_T1LanvT1Inf_NoAttackerHero_Gordonlvl1_20260711_214053"
+},
+{
+"attacker": {
+"cls": "Marksman",
+"count": 3,
+"fc": 1,
+"lead_heroes": {
+"Marksman": "Vulcanus"
+},
+"panel": {
+"Attack": 10.495,
+"Defense": 10.393,
+"Health": 1.506,
+"Lethality": 2.472
+},
+"tier": 6.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 4.81,
+"Defense": 4.817,
+"Health": 1.087,
+"Lethality": 1.12
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": false,
+"reason_tag": "count"
+},
+"id": "Alpaca_3v1_FC1T6MMvT1Inf_Vulcanus_GatotAurad_20260719_120930"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 1.791,
+"Defense": 1.797,
+"Health": 1.087,
+"Lethality": 1.12
+},
+"tier": 8.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 5.371,
+"Defense": 5.299,
+"Health": 1.193,
+"Lethality": 1.197
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": false,
+"reason_tag": "tier/fc"
+},
+"id": "MuellerAlpaca_v5_R07_1v1_T8InfvFC1T1Inf_AttInfA+179.1D+179.7L+112.0H+108.7_DefInfA+537.1D+529.9L+119.7H+119.3_NoAttackerHero_Gatotlvl1_20260713_012721"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 1.791,
+"Defense": 1.797,
+"Health": 1.087,
+"Lethality": 1.12
+},
+"tier": 9.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 5.371,
+"Defense": 5.299,
+"Health": 1.193,
+"Lethality": 1.197
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": false,
+"reason_tag": "tier/fc"
+},
+"id": "MuellerAlpaca_v5_R08_1v1_T9InfvFC1T1Inf_AttInfA+179.1D+179.7L+112.0H+108.7_DefInfA+537.1D+529.9L+119.7H+119.3_NoAttackerHero_Gatotlvl1_20260713_012734"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 1.791,
+"Defense": 1.797,
+"Health": 1.087,
+"Lethality": 1.12
+},
+"tier": 10.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 5.371,
+"Defense": 5.299,
+"Health": 1.193,
+"Lethality": 1.197
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": false,
+"reason_tag": "tier/fc"
+},
+"id": "MuellerAlpaca_v5_R09_1v1_T10InfvFC1T1Inf_AttInfA+179.1D+179.7L+112.0H+108.7_DefInfA+537.1D+529.9L+119.7H+119.3_NoAttackerHero_Gatotlvl1_20260713_012738"
+}
+],
+"rows": [
+{
+"attacker": {
+"cls": "Marksman",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 1.762,
+"Defense": 1.66,
+"Health": 1.29,
+"Lethality": 1.291
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 4.81,
+"Defense": 4.817,
+"Health": 1.087,
+"Lethality": 1.12
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": null,
+"note": "(deterministic law abstained: gatot_gate_unmodeled)",
+"result": "abstain",
+"winner_p": null
+},
+"id": "ENIF2_R05_AlpacaFC1T1MM_v_MuellerT1InfGatot_20260717_004906"
+},
+{
+"attacker": {
+"cls": "Marksman",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 1.762,
+"Defense": 1.66,
+"Health": 1.29,
+"Lethality": 1.291
+},
+"tier": 3.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 4.81,
+"Defense": 4.817,
+"Health": 1.087,
+"Lethality": 1.12
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": null,
+"note": "(deterministic law abstained: gatot_gate_unmodeled)",
+"result": "abstain",
+"winner_p": null
+},
+"id": "ENIF2_R06_AlpacaFC1T3MM_v_MuellerT1InfGatot_20260717_004958"
+},
+{
+"attacker": {
+"cls": "Marksman",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 1.762,
+"Defense": 1.66,
+"Health": 1.29,
+"Lethality": 1.291
+},
+"tier": 6.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 4.81,
+"Defense": 4.817,
+"Health": 1.087,
+"Lethality": 1.12
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": null,
+"note": "(deterministic law abstained: gatot_gate_unmodeled)",
+"result": "abstain",
+"winner_p": null
+},
+"id": "ENIF2_R07_AlpacaFC1T6MM_v_MuellerT1InfGatot_20260717_005034"
+},
+{
+"attacker": {
+"cls": "Marksman",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Marksman": "Vulcanus"
+},
+"panel": {
+"Attack": 10.495,
+"Defense": 10.393,
+"Health": 1.506,
+"Lethality": 2.472
+},
+"tier": 3.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 4.81,
+"Defense": 4.817,
+"Health": 1.087,
+"Lethality": 1.12
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": null,
+"note": "(deterministic law abstained: gatot_gate_unmodeled)",
+"result": "abstain",
+"winner_p": null
+},
+"id": "ENIF2_R11_AlpacaFC1T3MMVulcanus_v_MuellerT1InfGatot_NoAlliance_20260717_191558"
+},
+{
+"attacker": {
+"cls": "Marksman",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Marksman": "Vulcanus"
+},
+"panel": {
+"Attack": 10.495,
+"Defense": 10.393,
+"Health": 1.506,
+"Lethality": 2.472
+},
+"tier": 6.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 4.81,
+"Defense": 4.817,
+"Health": 1.087,
+"Lethality": 1.12
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": null,
+"note": "(deterministic law abstained: gatot_gate_unmodeled)",
+"result": "abstain",
+"winner_p": null
+},
+"id": "ENIF2_R12_AlpacaFC1T6MMVulcanus_v_MuellerT1InfGatot_NoAlliance_20260717_191649"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.04,
+"Defense": 0.05,
+"Health": 0.055,
+"Lethality": 0.018
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 2.601,
+"Defense": 1.921,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 2.0
+},
+"head": {
+"classifiable": true,
+"confidence": "validated",
+"note": "Deterministic Type-1 law (stage6.7): exact result -- defender wins at turn 62.",
+"result": "forecast",
+"winner_p": 0.0
+},
+"id": "LabRat_1v1_T1InfvT2Inf_NoAttackerHero_Gatotlvl1_20260712_180229"
+},
+{
+"attacker": {
+"cls": "Lancer",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.028,
+"Defense": 0.023,
+"Health": 0.015,
+"Lethality": 0.005
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 2.721,
+"Defense": 2.021,
+"Health": 0.1,
+"Lethality": 0.1
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": null,
+"note": "(deterministic law abstained: gatot_gate_unmodeled)",
+"result": "abstain",
+"winner_p": null
+},
+"id": "LabRat_1v1_T1LanvT1Inf_NoAttackerHero_Gatotlvl1_20260712_175807"
+},
+{
+"attacker": {
+"cls": "Lancer",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.028,
+"Defense": 0.023,
+"Health": 0.015,
+"Lethality": 0.005
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 2.601,
+"Defense": 1.921,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": null,
+"note": "(deterministic law abstained: gatot_gate_unmodeled)",
+"result": "abstain",
+"winner_p": null
+},
+"id": "LabRat_1v1_T1LanvT1Inf_NoAttackerHero_Gatotlvl1_20260712_175937"
+},
+{
+"attacker": {
+"cls": "Lancer",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.028,
+"Defense": 0.023,
+"Health": 0.015,
+"Lethality": 0.005
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 2.601,
+"Defense": 1.921,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 2.0
+},
+"head": {
+"classifiable": true,
+"confidence": null,
+"note": "(deterministic law abstained: gatot_gate_unmodeled)",
+"result": "abstain",
+"winner_p": null
+},
+"id": "LabRat_1v1_T1LanvT2Inf_NoAttackerHero_Gatotlvl1_20260712_180101"
+},
+{
+"attacker": {
+"cls": "Lancer",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.028,
+"Defense": 0.023,
+"Health": 0.015,
+"Lethality": 0.005
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 2.601,
+"Defense": 1.921,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 2.0
+},
+"head": {
+"classifiable": true,
+"confidence": null,
+"note": "(deterministic law abstained: gatot_gate_unmodeled)",
+"result": "abstain",
+"winner_p": null
+},
+"id": "LabRat_1v1_T1LanvT2Inf_NoAttackerHero_Gatotlvl1_20260712_180341"
+},
+{
+"attacker": {
+"cls": "Lancer",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.028,
+"Defense": 0.023,
+"Health": 0.015,
+"Lethality": 0.005
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 2.601,
+"Defense": 1.921,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 3.0
+},
+"head": {
+"classifiable": true,
+"confidence": null,
+"note": "(deterministic law abstained: gatot_gate_unmodeled)",
+"result": "abstain",
+"winner_p": null
+},
+"id": "LabRat_1v1_T1LanvT3Inf_NoAttackerHero_Gatotlvl1_20260712_180446"
+},
+{
+"attacker": {
+"cls": "Lancer",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.028,
+"Defense": 0.023,
+"Health": 0.015,
+"Lethality": 0.005
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 2.601,
+"Defense": 1.921,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 4.0
+},
+"head": {
+"classifiable": true,
+"confidence": null,
+"note": "(deterministic law abstained: gatot_gate_unmodeled)",
+"result": "abstain",
+"winner_p": null
+},
+"id": "LabRat_1v1_T1LanvT4Inf_NoAttackerHero_Gatotlvl1_20260712_180608"
+},
+{
+"attacker": {
+"cls": "Lancer",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.028,
+"Defense": 0.023,
+"Health": 0.015,
+"Lethality": 0.005
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 2.601,
+"Defense": 1.921,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 5.0
+},
+"head": {
+"classifiable": true,
+"confidence": null,
+"note": "(deterministic law abstained: gatot_gate_unmodeled)",
+"result": "abstain",
+"winner_p": null
+},
+"id": "LabRat_1v1_T1LanvT5Inf_NoAttackerHero_Gatotlvl1_20260712_180803"
+},
+{
+"attacker": {
+"cls": "Lancer",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.028,
+"Defense": 0.023,
+"Health": 0.015,
+"Lethality": 0.005
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 2.601,
+"Defense": 1.921,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 6.0
+},
+"head": {
+"classifiable": true,
+"confidence": null,
+"note": "(deterministic law abstained: gatot_gate_unmodeled)",
+"result": "abstain",
+"winner_p": null
+},
+"id": "LabRat_1v1_T1LanvT6Inf_NoAttackerHero_Gatotlvl1_20260712_180932"
+},
+{
+"attacker": {
+"cls": "Marksman",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.028,
+"Defense": 0.023,
+"Health": 0.015,
+"Lethality": 0.005
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 2.721,
+"Defense": 2.021,
+"Health": 0.1,
+"Lethality": 0.1
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": null,
+"note": "(deterministic law abstained: gatot_gate_unmodeled)",
+"result": "abstain",
+"winner_p": null
+},
+"id": "LabRat_1v1_T1MMvT1Inf_NoAttackerHero_Gatotlvl1_20260712_175821"
+},
+{
+"attacker": {
+"cls": "Marksman",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.028,
+"Defense": 0.023,
+"Health": 0.015,
+"Lethality": 0.005
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 2.601,
+"Defense": 1.921,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": null,
+"note": "(deterministic law abstained: gatot_gate_unmodeled)",
+"result": "abstain",
+"winner_p": null
+},
+"id": "LabRat_1v1_T1MMvT1Inf_NoAttackerHero_Gatotlvl1_20260712_180006"
+},
+{
+"attacker": {
+"cls": "Marksman",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.028,
+"Defense": 0.023,
+"Health": 0.015,
+"Lethality": 0.005
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 2.601,
+"Defense": 1.921,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 2.0
+},
+"head": {
+"classifiable": true,
+"confidence": null,
+"note": "(deterministic law abstained: gatot_gate_unmodeled)",
+"result": "abstain",
+"winner_p": null
+},
+"id": "LabRat_1v1_T1MMvT2Inf_NoAttackerHero_Gatotlvl1_20260712_180149"
+},
+{
+"attacker": {
+"cls": "Marksman",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.028,
+"Defense": 0.023,
+"Health": 0.015,
+"Lethality": 0.005
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 2.601,
+"Defense": 1.921,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 2.0
+},
+"head": {
+"classifiable": true,
+"confidence": null,
+"note": "(deterministic law abstained: gatot_gate_unmodeled)",
+"result": "abstain",
+"winner_p": null
+},
+"id": "LabRat_1v1_T1MMvT2Inf_NoAttackerHero_Gatotlvl1_20260712_180406"
+},
+{
+"attacker": {
+"cls": "Marksman",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.028,
+"Defense": 0.023,
+"Health": 0.015,
+"Lethality": 0.005
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 2.601,
+"Defense": 1.921,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 3.0
+},
+"head": {
+"classifiable": true,
+"confidence": null,
+"note": "(deterministic law abstained: gatot_gate_unmodeled)",
+"result": "abstain",
+"winner_p": null
+},
+"id": "LabRat_1v1_T1MMvT3Inf_NoAttackerHero_Gatotlvl1_20260712_180531"
+},
+{
+"attacker": {
+"cls": "Marksman",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.028,
+"Defense": 0.023,
+"Health": 0.015,
+"Lethality": 0.005
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 2.601,
+"Defense": 1.921,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 4.0
+},
+"head": {
+"classifiable": true,
+"confidence": null,
+"note": "(deterministic law abstained: gatot_gate_unmodeled)",
+"result": "abstain",
+"winner_p": null
+},
+"id": "LabRat_1v1_T1MMvT4Inf_NoAttackerHero_Gatotlvl1_20260712_180622"
+},
+{
+"attacker": {
+"cls": "Marksman",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.028,
+"Defense": 0.023,
+"Health": 0.015,
+"Lethality": 0.005
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 2.601,
+"Defense": 1.921,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 5.0
+},
+"head": {
+"classifiable": true,
+"confidence": null,
+"note": "(deterministic law abstained: gatot_gate_unmodeled)",
+"result": "abstain",
+"winner_p": null
+},
+"id": "LabRat_1v1_T1MMvT5Inf_NoAttackerHero_Gatotlvl1_20260712_180821"
+},
+{
+"attacker": {
+"cls": "Marksman",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.028,
+"Defense": 0.023,
+"Health": 0.015,
+"Lethality": 0.005
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 2.601,
+"Defense": 1.921,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 6.0
+},
+"head": {
+"classifiable": true,
+"confidence": null,
+"note": "(deterministic law abstained: gatot_gate_unmodeled)",
+"result": "abstain",
+"winner_p": null
+},
+"id": "LabRat_1v1_T1MMvT6Inf_NoAttackerHero_Gatotlvl1_20260712_180945"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 1.886,
+"Defense": 1.866,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.0,
+"Defense": 0.0,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": "validated",
+"note": "Deterministic Type-1 law (stage6.7): exact result -- attacker wins at turn 105.",
+"result": "forecast",
+"winner_p": 1.0
+},
+"id": "FarSeer_1v1_T1InfvT1Inf_AttInfA+188.6_Gatotlvl1_NoDefenderHero_20260712_083001"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 2.174,
+"Defense": 1.866,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.0,
+"Defense": 0.0,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": "validated",
+"note": "Deterministic Type-1 law (stage6.7): exact result -- attacker wins at turn 95.",
+"result": "forecast",
+"winner_p": 1.0
+},
+"id": "FarSeer_1v1_T1InfvT1Inf_AttInfA+217.4_Gatotlvl1_NoDefenderHero_20260712_083146"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 2.196,
+"Defense": 1.866,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.0,
+"Defense": 0.0,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": "validated",
+"note": "Deterministic Type-1 law (stage6.7): exact result -- attacker wins at turn 95.",
+"result": "forecast",
+"winner_p": 1.0
+},
+"id": "FarSeer_1v1_T1InfvT1Inf_AttInfA+219.6_Gatotlvl1_NoDefenderHero_20260712_084011"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 2.487,
+"Defense": 1.866,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.0,
+"Defense": 0.0,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": "validated",
+"note": "Deterministic Type-1 law (stage6.7): exact result -- attacker wins at turn 87.",
+"result": "forecast",
+"winner_p": 1.0
+},
+"id": "FarSeer_1v1_T1InfvT1Inf_AttInfA+248.7_Gatotlvl1_NoDefenderHero_20260712_085141"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 2.511,
+"Defense": 1.866,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.0,
+"Defense": 0.0,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": "validated",
+"note": "Deterministic Type-1 law (stage6.7): exact result -- attacker wins at turn 86.",
+"result": "forecast",
+"winner_p": 1.0
+},
+"id": "FarSeer_1v1_T1InfvT1Inf_AttInfA+251.1_Gatotlvl1_NoDefenderHero_20260712_085329"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 2.577,
+"Defense": 1.866,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.14,
+"Defense": 0.15,
+"Health": 0.128,
+"Lethality": 0.118
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": "validated",
+"note": "Deterministic Type-1 law (stage6.7): exact result -- attacker wins at turn 110.",
+"result": "forecast",
+"winner_p": 1.0
+},
+"id": "FarSeer_1v1_T1InfvT1Inf_AttInfA+257.7D+186.6L+0.0H+0.0_DefInfA+14.0D+15.0L+11.8H+12.8_Gatotlvl1_NoDefenderHero_20260712_125440"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 2.577,
+"Defense": 1.866,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.196,
+"Defense": 0.206,
+"Health": 0.028,
+"Lethality": 0.018
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": "validated",
+"note": "Deterministic Type-1 law (stage6.7): exact result -- attacker wins at turn 105.",
+"result": "forecast",
+"winner_p": 1.0
+},
+"id": "FarSeer_1v1_T1InfvT1Inf_AttInfA+257.7D+186.6L+0.0H+0.0_DefInfA+19.6D+20.6L+1.8H+2.8_Gatotlvl1_NoDefenderHero_20260712_125607"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 2.577,
+"Defense": 1.866,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.04,
+"Defense": 0.05,
+"Health": 0.144,
+"Lethality": 0.018
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": "validated",
+"note": "Deterministic Type-1 law (stage6.7): exact result -- attacker wins at turn 101.",
+"result": "forecast",
+"winner_p": 1.0
+},
+"id": "FarSeer_1v1_T1InfvT1Inf_AttInfA+257.7D+186.6L+0.0H+0.0_DefInfA+4.0D+5.0L+1.8H+14.4_Gatotlvl1_NoDefenderHero_20260712_130906"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 2.577,
+"Defense": 1.866,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.04,
+"Defense": 0.05,
+"Health": 0.04,
+"Lethality": 0.018
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": "validated",
+"note": "Deterministic Type-1 law (stage6.7): exact result -- attacker wins at turn 92.",
+"result": "forecast",
+"winner_p": 1.0
+},
+"id": "FarSeer_1v1_T1InfvT1Inf_AttInfA+257.7D+186.6L+0.0H+0.0_DefInfA+4.0D+5.0L+1.8H+4.0_Gatotlvl1_NoDefenderHero_20260712_130534"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 2.577,
+"Defense": 1.866,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.04,
+"Defense": 0.05,
+"Health": 0.04,
+"Lethality": 0.018
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": "validated",
+"note": "Deterministic Type-1 law (stage6.7): exact result -- attacker wins at turn 92.",
+"result": "forecast",
+"winner_p": 1.0
+},
+"id": "FarSeer_1v1_T1InfvT1Inf_AttInfA+257.7D+186.6L+0.0H+0.0_DefInfA+4.0D+5.0L+1.8H+4.0_Gatotlvl1_NoDefenderHero_20260712_130627"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 2.577,
+"Defense": 1.921,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.14,
+"Defense": 0.15,
+"Health": 0.271,
+"Lethality": 0.118
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": "validated",
+"note": "Deterministic Type-1 law (stage6.7): exact result -- attacker wins at turn 123.",
+"result": "forecast",
+"winner_p": 1.0
+},
+"id": "FarSeer_1v1_T1InfvT1Inf_AttInfA+257.7D+192.1L+0.0H+0.0_DefInfA+14.0D+15.0L+11.8H+27.1_Gatotlvl1_NoDefenderHero_20260712_135033"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 2.577,
+"Defense": 1.921,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.04,
+"Defense": 0.05,
+"Health": 0.161,
+"Lethality": 0.018
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": "validated",
+"note": "Deterministic Type-1 law (stage6.7): exact result -- attacker wins at turn 103.",
+"result": "forecast",
+"winner_p": 1.0
+},
+"id": "FarSeer_1v1_T1InfvT1Inf_AttInfA+257.7D+192.1L+0.0H+0.0_DefInfA+4.0D+5.0L+1.8H+16.1_Gatotlvl1_NoDefenderHero_20260712_135000"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 2.577,
+"Defense": 1.866,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.196,
+"Defense": 0.326,
+"Health": 0.1,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": "validated",
+"note": "Deterministic Type-1 law (stage6.7): exact result -- attacker wins at turn 123.",
+"result": "forecast",
+"winner_p": 1.0
+},
+"id": "FarSeer_1v1_T1InfvT1Inf_AttInfA+257.7_DefInfA+19.6D+32.6H+10.0_Gatotlvl1_NoDefenderHero_20260712_093521"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 2.577,
+"Defense": 1.866,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.196,
+"Defense": 0.326,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": "validated",
+"note": "Deterministic Type-1 law (stage6.7): exact result -- attacker wins at turn 112.",
+"result": "forecast",
+"winner_p": 1.0
+},
+"id": "FarSeer_1v1_T1InfvT1Inf_AttInfA+257.7_DefInfA+19.6D+32.6_Gatotlvl1_NoDefenderHero_20260712_092727"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 2.577,
+"Defense": 1.866,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.196,
+"Defense": 0.326,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": "validated",
+"note": "Deterministic Type-1 law (stage6.7): exact result -- attacker wins at turn 112.",
+"result": "forecast",
+"winner_p": 1.0
+},
+"id": "FarSeer_1v1_T1InfvT1Inf_AttInfA+257.7_DefInfA+19.6D+32.6_Gatotlvl1_NoDefenderHero_20260712_093016"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 2.577,
+"Defense": 1.866,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.04,
+"Defense": 0.0,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": "validated",
+"note": "Deterministic Type-1 law (stage6.7): exact result -- attacker wins at turn 85.",
+"result": "forecast",
+"winner_p": 1.0
+},
+"id": "FarSeer_1v1_T1InfvT1Inf_AttInfA+257.7_DefInfA+4.0D+0.0_Gatotlvl1_NoDefenderHero_20260712_092047"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 2.577,
+"Defense": 1.866,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.04,
+"Defense": 0.1,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": "validated",
+"note": "Deterministic Type-1 law (stage6.7): exact result -- attacker wins at turn 93.",
+"result": "forecast",
+"winner_p": 1.0
+},
+"id": "FarSeer_1v1_T1InfvT1Inf_AttInfA+257.7_DefInfA+4.0D+10.0_Gatotlvl1_NoDefenderHero_20260712_092223"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 2.577,
+"Defense": 1.866,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.04,
+"Defense": 0.155,
+"Health": 0.1,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": "validated",
+"note": "Deterministic Type-1 law (stage6.7): exact result -- attacker wins at turn 107.",
+"result": "forecast",
+"winner_p": 1.0
+},
+"id": "FarSeer_1v1_T1InfvT1Inf_AttInfA+257.7_DefInfA+4.0D+15.5H+10.0_Gatotlvl1_NoDefenderHero_20260712_093608"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 2.577,
+"Defense": 1.866,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.04,
+"Defense": 0.155,
+"Health": 0.111,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": "validated",
+"note": "Deterministic Type-1 law (stage6.7): exact result -- attacker wins at turn 108.",
+"result": "forecast",
+"winner_p": 1.0
+},
+"id": "FarSeer_1v1_T1InfvT1Inf_AttInfA+257.7_DefInfA+4.0D+15.5H+11.1_Gatotlvl1_NoDefenderHero_20260712_095059"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 2.577,
+"Defense": 1.866,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.04,
+"Defense": 0.155,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": "validated",
+"note": "Deterministic Type-1 law (stage6.7): exact result -- attacker wins at turn 98.",
+"result": "forecast",
+"winner_p": 1.0
+},
+"id": "FarSeer_1v1_T1InfvT1Inf_AttInfA+257.7_DefInfA+4.0D+15.5_Gatotlvl1_NoDefenderHero_20260712_092648"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 2.577,
+"Defense": 1.866,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.04,
+"Defense": 0.05,
+"Health": 0.01,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": "validated",
+"note": "Deterministic Type-1 law (stage6.7): exact result -- attacker wins at turn 90.",
+"result": "forecast",
+"winner_p": 1.0
+},
+"id": "FarSeer_1v1_T1InfvT1Inf_AttInfA+257.7_DefInfA+4.0D+5.0H+1.0_Gatotlvl1_NoDefenderHero_20260712_123341"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 2.577,
+"Defense": 1.866,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.04,
+"Defense": 0.05,
+"Health": 0.015,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": "validated",
+"note": "Deterministic Type-1 law (stage6.7): exact result -- attacker wins at turn 90.",
+"result": "forecast",
+"winner_p": 1.0
+},
+"id": "FarSeer_1v1_T1InfvT1Inf_AttInfA+257.7_DefInfA+4.0D+5.0H+1.5_Gatotlvl1_NoDefenderHero_20260712_123621"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 2.577,
+"Defense": 1.866,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.0,
+"Defense": 0.0,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": "validated",
+"note": "Deterministic Type-1 law (stage6.7): exact result -- attacker wins at turn 85.",
+"result": "forecast",
+"winner_p": 1.0
+},
+"id": "FarSeer_1v1_T1InfvT1Inf_AttInfA+257.7_Gatotlvl1_NoDefenderHero_20260712_090948"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 2.697,
+"Defense": 1.966,
+"Health": 0.1,
+"Lethality": 0.1
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.04,
+"Defense": 0.05,
+"Health": 0.144,
+"Lethality": 0.018
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": "validated",
+"note": "Deterministic Type-1 law (stage6.7): exact result -- attacker wins at turn 89.",
+"result": "forecast",
+"winner_p": 1.0
+},
+"id": "FarSeer_1v1_T1InfvT1Inf_AttInfA+269.7D+196.6L+10.0H+10.0_DefInfA+4.0D+5.0L+1.8H+14.4_Gatotlvl1_NoDefenderHero_20260712_131030"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 2.697,
+"Defense": 2.021,
+"Health": 0.1,
+"Lethality": 0.1
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.04,
+"Defense": 0.05,
+"Health": 0.161,
+"Lethality": 0.018
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": "validated",
+"note": "Deterministic Type-1 law (stage6.7): exact result -- attacker wins at turn 91.",
+"result": "forecast",
+"winner_p": 1.0
+},
+"id": "FarSeer_1v1_T1InfvT1Inf_AttInfA+269.7D+202.1L+10.0H+10.0_DefInfA+4.0D+5.0L+1.8H+16.1_Gatotlvl1_NoDefenderHero_20260712_134827"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 2.697,
+"Defense": 2.021,
+"Health": 0.1,
+"Lethality": 0.1
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.04,
+"Defense": 0.05,
+"Health": 0.161,
+"Lethality": 0.018
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": "validated",
+"note": "Deterministic Type-1 law (stage6.7): exact result -- attacker wins at turn 91.",
+"result": "forecast",
+"winner_p": 1.0
+},
+"id": "FarSeer_1v1_T1InfvT1Inf_AttInfA+269.7D+202.1L+10.0H+10.0_DefInfA+4.0D+5.0L+1.8H+16.1_Gatotlvl1_NoDefenderHero_20260712_135653"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 2.577,
+"Defense": 1.866,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 3.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.04,
+"Defense": 0.05,
+"Health": 0.144,
+"Lethality": 0.018
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": "validated",
+"note": "Deterministic Type-1 law (stage6.7): exact result -- attacker wins at turn 49.",
+"result": "forecast",
+"winner_p": 1.0
+},
+"id": "FarSeer_1v1_T3InfvT1Inf_AttInfA+257.7D+186.6L+0.0H+0.0_DefInfA+4.0D+5.0L+1.8H+14.4_Gatotlvl1_NoDefenderHero_20260712_130941"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 2.577,
+"Defense": 1.866,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 3.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.04,
+"Defense": 0.05,
+"Health": 0.04,
+"Lethality": 0.018
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": "validated",
+"note": "Deterministic Type-1 law (stage6.7): exact result -- attacker wins at turn 45.",
+"result": "forecast",
+"winner_p": 1.0
+},
+"id": "FarSeer_1v1_T3InfvT1Inf_AttInfA+257.7D+186.6L+0.0H+0.0_DefInfA+4.0D+5.0L+1.8H+4.0_Gatotlvl1_NoDefenderHero_20260712_130801"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 2.577,
+"Defense": 1.921,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 3.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.14,
+"Defense": 0.15,
+"Health": 0.271,
+"Lethality": 0.118
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": "validated",
+"note": "Deterministic Type-1 law (stage6.7): exact result -- attacker wins at turn 59.",
+"result": "forecast",
+"winner_p": 1.0
+},
+"id": "FarSeer_1v1_T3InfvT1Inf_AttInfA+257.7D+192.1L+0.0H+0.0_DefInfA+14.0D+15.0L+11.8H+27.1_Gatotlvl1_NoDefenderHero_20260712_135113"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 2.577,
+"Defense": 1.921,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 3.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.04,
+"Defense": 0.05,
+"Health": 0.161,
+"Lethality": 0.018
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": "validated",
+"note": "Deterministic Type-1 law (stage6.7): exact result -- attacker wins at turn 50.",
+"result": "forecast",
+"winner_p": 1.0
+},
+"id": "FarSeer_1v1_T3InfvT1Inf_AttInfA+257.7D+192.1L+0.0H+0.0_DefInfA+4.0D+5.0L+1.8H+16.1_Gatotlvl1_NoDefenderHero_20260712_135603"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 2.577,
+"Defense": 1.866,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 3.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.04,
+"Defense": 0.05,
+"Health": 0.01,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": "validated",
+"note": "Deterministic Type-1 law (stage6.7): exact result -- attacker wins at turn 43.",
+"result": "forecast",
+"winner_p": 1.0
+},
+"id": "FarSeer_1v1_T3InfvT1Inf_AttInfA+257.7_DefInfA+4.0D+5.0H+1.0_Gatotlvl1_NoDefenderHero_20260712_123127"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 2.697,
+"Defense": 1.966,
+"Health": 0.1,
+"Lethality": 0.1
+},
+"tier": 3.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.04,
+"Defense": 0.05,
+"Health": 0.144,
+"Lethality": 0.018
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": "validated",
+"note": "Deterministic Type-1 law (stage6.7): exact result -- attacker wins at turn 43.",
+"result": "forecast",
+"winner_p": 1.0
+},
+"id": "FarSeer_1v1_T3InfvT1Inf_AttInfA+269.7D+196.6L+10.0H+10.0_DefInfA+4.0D+5.0L+1.8H+14.4_Gatotlvl1_NoDefenderHero_20260712_131118"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 2.697,
+"Defense": 2.021,
+"Health": 0.1,
+"Lethality": 0.1
+},
+"tier": 3.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.04,
+"Defense": 0.05,
+"Health": 0.161,
+"Lethality": 0.018
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": "validated",
+"note": "Deterministic Type-1 law (stage6.7): exact result -- attacker wins at turn 44.",
+"result": "forecast",
+"winner_p": 1.0
+},
+"id": "FarSeer_1v1_T3InfvT1Inf_AttInfA+269.7D+202.1L+10.0H+10.0_DefInfA+4.0D+5.0L+1.8H+16.1_Gatotlvl1_NoDefenderHero_20260712_134910"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 2.721,
+"Defense": 2.021,
+"Health": 0.1,
+"Lethality": 0.1
+},
+"tier": 3.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.04,
+"Defense": 0.05,
+"Health": 0.161,
+"Lethality": 0.018
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": "validated",
+"note": "Deterministic Type-1 law (stage6.7): exact result -- attacker wins at turn 43.",
+"result": "forecast",
+"winner_p": 1.0
+},
+"id": "FarSeer_1v1_T3InfvT1Inf_AttInfA+272.1D+202.1L+10.0H+10.0_DefInfA+4.0D+5.0L+1.8H+16.1_Gatotlvl1_NoDefenderHero_20260712_135804"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 0.0,
+"Defense": 0.0,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 1.886,
+"Defense": 1.866,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": "validated",
+"note": "Deterministic Type-1 law (stage6.7): exact result -- defender wins at turn 105.",
+"result": "forecast",
+"winner_p": 0.0
+},
+"id": "LabRat_1v1_T1InfvT1Inf_NoAttackerHero_Gatotlvl1_20260712_014520"
+},
+{
+"attacker": {
+"cls": "Marksman",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Marksman": "Vulcanus"
+},
+"panel": {
+"Attack": 10.725,
+"Defense": 10.623,
+"Health": 1.606,
+"Lethality": 2.572
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 4.81,
+"Defense": 4.817,
+"Health": 1.087,
+"Lethality": 1.12
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": null,
+"note": "(deterministic law abstained: gatot_gate_unmodeled)",
+"result": "abstain",
+"winner_p": null
+},
+"id": "Alpaca_1v1_T1MMFC1vT1InfFC1_Vulcanus_Gatot_20260713_105103"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 1.941,
+"Defense": 1.722,
+"Health": 1.187,
+"Lethality": 1.22
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 5.141,
+"Defense": 5.069,
+"Health": 1.141,
+"Lethality": 1.15
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": null,
+"note": "(deterministic law abstained: gatot_kit_unmeasured_inf_dealer)",
+"result": "abstain",
+"winner_p": null
+},
+"id": "MuellerAlpaca_1v1_T1InfvFC1T1Inf_AttInfA+194.1D+172.2L+122.0H+118.7_DefInfA+514.1D+506.9L+115.0H+114.1_Gatotlvl1_AlpacaFC1T1_NoDefenderHero_20260712_150803"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 2.513,
+"Defense": 2.294,
+"Health": 1.566,
+"Lethality": 1.22
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 5.141,
+"Defense": 5.069,
+"Health": 1.141,
+"Lethality": 1.15
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": null,
+"note": "(deterministic law abstained: gatot_kit_unmeasured_inf_dealer)",
+"result": "abstain",
+"winner_p": null
+},
+"id": "MuellerAlpaca_1v1_T1InfvFC1T1Inf_AttInfA+251.3D+229.4L+122.0H+156.6_DefInfA+514.1D+506.9L+115.0H+114.1_Gatotlvl1_AlpacaFC1T1_NoDefenderHero_20260712_151512"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 2.513,
+"Defense": 2.294,
+"Health": 1.236,
+"Lethality": 1.264
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 5.141,
+"Defense": 5.069,
+"Health": 1.141,
+"Lethality": 1.15
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": null,
+"note": "(deterministic law abstained: gatot_kit_unmeasured_inf_dealer)",
+"result": "abstain",
+"winner_p": null
+},
+"id": "MuellerAlpaca_1v1_T1InfvFC1T1Inf_AttInfA+251.3D+229.4L+126.4H+123.6_DefInfA+514.1D+506.9L+115.0H+114.1_Gatotlvl1_AlpacaFC1T1_NoDefenderHero_20260712_151159"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 2.513,
+"Defense": 2.684,
+"Health": 1.187,
+"Lethality": 1.22
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 5.141,
+"Defense": 5.069,
+"Health": 1.141,
+"Lethality": 1.15
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": null,
+"note": "(deterministic law abstained: gatot_kit_unmeasured_inf_dealer)",
+"result": "abstain",
+"winner_p": null
+},
+"id": "MuellerAlpaca_1v1_T1InfvFC1T1Inf_AttInfA+251.3D+268.4L+122.0H+118.7_DefInfA+514.1D+506.9L+115.0H+114.1_Gatotlvl1_AlpacaFC1T1_NoDefenderHero_20260712_151839"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 2.513,
+"Defense": 2.684,
+"Health": 1.187,
+"Lethality": 1.22
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 5.141,
+"Defense": 5.069,
+"Health": 1.141,
+"Lethality": 1.723
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": null,
+"note": "(deterministic law abstained: gatot_kit_unmeasured_inf_dealer)",
+"result": "abstain",
+"winner_p": null
+},
+"id": "MuellerAlpaca_1v1_T1InfvFC1T1Inf_AttInfA+251.3D+268.4L+122.0H+118.7_DefInfA+514.1D+506.9L+172.3H+114.1_Gatotlvl1_AlpacaFC1T1_NoDefenderHero_20260712_152106"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 2.513,
+"Defense": 2.827,
+"Health": 1.187,
+"Lethality": 1.22
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 5.141,
+"Defense": 5.069,
+"Health": 1.141,
+"Lethality": 1.723
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": null,
+"note": "(deterministic law abstained: gatot_kit_unmeasured_inf_dealer)",
+"result": "abstain",
+"winner_p": null
+},
+"id": "MuellerAlpaca_1v1_T1InfvFC1T1Inf_AttInfA+251.3D+282.7L+122.0H+118.7_DefInfA+514.1D+506.9L+172.3H+114.1_Gatotlvl1_AlpacaFC1T1_NoDefenderHero_20260712_152248"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 2.513,
+"Defense": 2.844,
+"Health": 1.187,
+"Lethality": 1.22
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 5.141,
+"Defense": 5.069,
+"Health": 1.141,
+"Lethality": 1.723
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": null,
+"note": "(deterministic law abstained: gatot_kit_unmeasured_inf_dealer)",
+"result": "abstain",
+"winner_p": null
+},
+"id": "MuellerAlpaca_1v1_T1InfvFC1T1Inf_AttInfA+251.3D+284.4L+122.0H+118.7_DefInfA+514.1D+506.9L+172.3H+114.1_Gatotlvl1_AlpacaFC1T1_NoDefenderHero_20260712_152350"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 2.513,
+"Defense": 2.844,
+"Health": 1.566,
+"Lethality": 1.22
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 5.141,
+"Defense": 5.069,
+"Health": 1.093,
+"Lethality": 1.097
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": null,
+"note": "(deterministic law abstained: gatot_kit_unmeasured_inf_dealer)",
+"result": "abstain",
+"winner_p": null
+},
+"id": "MuellerAlpaca_1v1_T1InfvFC1T1Inf_AttInfA+251.3D+284.4L+122.0H+156.6_DefInfA+514.1D+506.9L+109.7H+109.3_Gatotlvl1_AlpacaFC1T1_NoDefenderHero_20260712_152607"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 2.513,
+"Defense": 2.844,
+"Health": 1.566,
+"Lethality": 1.22
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 5.141,
+"Defense": 5.069,
+"Health": 1.141,
+"Lethality": 1.723
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": null,
+"note": "(deterministic law abstained: gatot_kit_unmeasured_inf_dealer)",
+"result": "abstain",
+"winner_p": null
+},
+"id": "MuellerAlpaca_1v1_T1InfvFC1T1Inf_AttInfA+251.3D+284.4L+122.0H+156.6_DefInfA+514.1D+506.9L+172.3H+114.1_Gatotlvl1_AlpacaFC1T1_NoDefenderHero_20260712_152449"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 4.81,
+"Defense": 4.817,
+"Health": 1.087,
+"Lethality": 1.12
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Marksman",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Marksman": "Vulcanus"
+},
+"panel": {
+"Attack": 10.495,
+"Defense": 10.393,
+"Health": 1.506,
+"Lethality": 2.472
+},
+"tier": 6.0
+},
+"head": {
+"classifiable": true,
+"confidence": null,
+"note": "(deterministic law abstained: gatot_gate_unmodeled)",
+"result": "abstain",
+"winner_p": null
+},
+"id": "MuellerAlpaca_1v1_T1InfvFC1T6MM_AttInfA+481.0D+481.7L+112.0H+108.7_DefMMA+1049.5D+1039.3L+247.2H+150.6_Gatot_Vulcanus_20260718_164811"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 4.81,
+"Defense": 4.817,
+"Health": 1.087,
+"Lethality": 1.12
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Marksman",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 1.762,
+"Defense": 1.66,
+"Health": 1.29,
+"Lethality": 1.291
+},
+"tier": 6.0
+},
+"head": {
+"classifiable": true,
+"confidence": null,
+"note": "(deterministic law abstained: gatot_gate_unmodeled)",
+"result": "abstain",
+"winner_p": null
+},
+"id": "MuellerAlpaca_1v1_T1InfvFC1T6MM_AttInfA+481.0D+481.7L+112.0H+108.7_DefMMA+176.2D+166.0L+129.1H+129.0_Gatot_NoDefenderHero_20260718_162413"
+},
+{
+"attacker": {
+"cls": "Lancer",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Lancer": "Gatot"
+},
+"panel": {
+"Attack": 1.941,
+"Defense": 2.027,
+"Health": 1.126,
+"Lethality": 1.153
+},
+"tier": 2.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 5.141,
+"Defense": 5.069,
+"Health": 1.093,
+"Lethality": 1.097
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": "validated",
+"note": "Deterministic Type-1 law (stage6.7): exact result -- defender wins at turn 66.",
+"result": "forecast",
+"winner_p": 0.0
+},
+"id": "MuellerAlpaca_1v1_T2InfvFC1T1Inf_AttInfA+194.1D+221.4L+122.0H+118.7_DefInfA+514.1D+506.9L+109.7H+109.3_Gatotlvl1_AlpacaFC1T1_NoDefenderHero_20260712_154739"
+},
+{
+"attacker": {
+"cls": "Lancer",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Lancer": "Gatot"
+},
+"panel": {
+"Attack": 2.486,
+"Defense": 2.625,
+"Health": 1.126,
+"Lethality": 1.153
+},
+"tier": 2.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 5.141,
+"Defense": 5.069,
+"Health": 1.093,
+"Lethality": 1.097
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": "validated",
+"note": "Deterministic Type-1 law (stage6.7): exact result -- defender wins at turn 80.",
+"result": "forecast",
+"winner_p": 0.0
+},
+"id": "MuellerAlpaca_1v1_T2InfvFC1T1Inf_AttInfA+194.1D+221.4L+122.0H+118.7_DefInfA+514.1D+506.9L+109.7H+109.3_Gatotlvl1_AlpacaFC1T1_NoDefenderHero_20260712_154928"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 1.791,
+"Defense": 1.797,
+"Health": 1.087,
+"Lethality": 1.12
+},
+"tier": 6.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Vulcanus"
+},
+"panel": {
+"Attack": 1.762,
+"Defense": 1.69,
+"Health": 1.093,
+"Lethality": 1.097
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": "validated",
+"note": "Deterministic Type-1 law (stage6.7): exact result -- attacker wins at turn 78.",
+"result": "forecast",
+"winner_p": 1.0
+},
+"id": "MuellerAlpaca_1v1_T6InfvFC1T1Inf_AttInfA+179.1D+179.7L+112.0H+108.7_DefInfA+176.2D+169.0L+109.7H+109.3_NoAttackerHero_AlpacaFC1T1VulcanusNoGatot_20260718_161706"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 1.791,
+"Defense": 1.797,
+"Health": 1.087,
+"Lethality": 1.12
+},
+"tier": 7.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Vulcanus"
+},
+"panel": {
+"Attack": 1.762,
+"Defense": 1.69,
+"Health": 1.093,
+"Lethality": 1.097
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": "validated",
+"note": "Deterministic Type-1 law (stage6.7): exact result -- attacker wins at turn 76.",
+"result": "forecast",
+"winner_p": 1.0
+},
+"id": "MuellerAlpaca_1v1_T7InfvFC1T1Inf_AttInfA+179.1D+179.7L+112.0H+108.7_DefInfA+176.2D+169.0L+109.7H+109.3_NoAttackerHero_AlpacaFC1T1Vulcanus_20260718_235302"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 1.941,
+"Defense": 1.722,
+"Health": 1.187,
+"Lethality": 1.22
+},
+"tier": 7.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 5.141,
+"Defense": 5.069,
+"Health": 1.141,
+"Lethality": 1.15
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": "validated",
+"note": "Deterministic Type-1 law (stage6.7): exact result -- attacker wins at turn 153.",
+"result": "forecast",
+"winner_p": 1.0
+},
+"id": "MuellerAlpaca_1v1_T7InfvFC1T1Inf_AttInfA+194.1D+172.2L+122.0H+118.7_DefInfA+514.1D+506.9L+115.0H+114.1_Gatotlvl1_AlpacaFC1T1_NoDefenderHero_20260712_151127"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 4.81,
+"Defense": 4.817,
+"Health": 1.087,
+"Lethality": 1.12
+},
+"tier": 7.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Vulcanus"
+},
+"panel": {
+"Attack": 1.762,
+"Defense": 1.69,
+"Health": 1.093,
+"Lethality": 1.097
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": "validated",
+"note": "Deterministic Type-1 law (stage6.7): exact result -- attacker wins at turn 37.",
+"result": "forecast",
+"winner_p": 1.0
+},
+"id": "MuellerAlpaca_1v1_T7InfvFC1T1Inf_GatotAurad_AlpacaFC1T1Vulcanus_20260719_121104"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 1.791,
+"Defense": 1.797,
+"Health": 1.087,
+"Lethality": 1.12
+},
+"tier": 6.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Vulcanus"
+},
+"panel": {
+"Attack": 0.02,
+"Defense": 0.0,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": "validated",
+"note": "Deterministic Type-1 law (stage6.7): exact result -- attacker wins at turn 14.",
+"result": "forecast",
+"winner_p": 1.0
+},
+"id": "MuellerMiniMart_1v1_T6InfvT1Inf_NoAttackerHero_Vulcanus_20260719_121806"
+},
+{
+"attacker": {
+"cls": "Marksman",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Marksman": "Vulcanus"
+},
+"panel": {
+"Attack": 10.725,
+"Defense": 10.623,
+"Health": 1.606,
+"Lethality": 2.572
+},
+"tier": 6.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 4.81,
+"Defense": 4.817,
+"Health": 1.087,
+"Lethality": 1.12
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": null,
+"note": "(deterministic law abstained: gatot_gate_unmodeled)",
+"result": "abstain",
+"winner_p": null
+},
+"id": "RFJPlayer_1v1_T6MMvT1Inf_Vulcanus_Gatot_20260713_002605"
+},
+{
+"attacker": {
+"cls": "Lancer",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 1.791,
+"Defense": 1.602,
+"Health": 1.026,
+"Lethality": 1.053
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 5.141,
+"Defense": 5.069,
+"Health": 1.093,
+"Lethality": 1.097
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": null,
+"note": "(deterministic law abstained: gatot_gate_unmodeled)",
+"result": "abstain",
+"winner_p": null
+},
+"id": "MuellerAlpaca_v4_R01_1v1_T1LanvFC1T1Inf_AttLanA+179.1D+160.2L+105.3H+102.6_DefInfA+514.1D+506.9L+109.7H+109.3_NoAttackerHero_Gatotlvl1_20260712_233158"
+},
+{
+"attacker": {
+"cls": "Lancer",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 2.334,
+"Defense": 2.145,
+"Health": 1.026,
+"Lethality": 1.053
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 5.141,
+"Defense": 5.069,
+"Health": 1.093,
+"Lethality": 1.097
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": null,
+"note": "(deterministic law abstained: gatot_gate_unmodeled)",
+"result": "abstain",
+"winner_p": null
+},
+"id": "MuellerAlpaca_v4_R02_1v1_T1LanvFC1T1Inf_AttLanA+233.4D+214.5L+105.3H+102.6_DefInfA+514.1D+506.9L+109.7H+109.3_NoAttackerHero_Gatotlvl1_20260712_233303"
+},
+{
+"attacker": {
+"cls": "Lancer",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 2.334,
+"Defense": 2.145,
+"Health": 1.258,
+"Lethality": 1.053
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 5.141,
+"Defense": 5.069,
+"Health": 1.093,
+"Lethality": 1.097
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": null,
+"note": "(deterministic law abstained: gatot_gate_unmodeled)",
+"result": "abstain",
+"winner_p": null
+},
+"id": "MuellerAlpaca_v4_R03_1v1_T1LanvFC1T1Inf_AttLanA+233.4D+214.5L+105.3H+125.8_DefInfA+514.1D+506.9L+109.7H+109.3_NoAttackerHero_Gatotlvl1_20260712_233326"
+},
+{
+"attacker": {
+"cls": "Lancer",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 2.334,
+"Defense": 2.145,
+"Health": 1.51,
+"Lethality": 1.053
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 5.141,
+"Defense": 5.069,
+"Health": 1.093,
+"Lethality": 1.097
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": null,
+"note": "(deterministic law abstained: gatot_gate_unmodeled)",
+"result": "abstain",
+"winner_p": null
+},
+"id": "MuellerAlpaca_v4_R04_1v1_T1LanvFC1T1Inf_AttLanA+233.4D+214.5L+105.3H+151.0_DefInfA+514.1D+506.9L+109.7H+109.3_NoAttackerHero_Gatotlvl1_20260712_233403"
+},
+{
+"attacker": {
+"cls": "Marksman",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 2.363,
+"Defense": 2.224,
+"Health": 1.186,
+"Lethality": 1.212
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 5.141,
+"Defense": 5.069,
+"Health": 1.093,
+"Lethality": 1.097
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": null,
+"note": "(deterministic law abstained: gatot_gate_unmodeled)",
+"result": "abstain",
+"winner_p": null
+},
+"id": "MuellerAlpaca_v4_R05_1v1_T1MMvFC1T1Inf_AttMMA+236.3D+222.4L+121.2H+118.6_DefInfA+514.1D+506.9L+109.7H+109.3_NoAttackerHero_Gatotlvl1_20260712_233503"
+},
+{
+"attacker": {
+"cls": "Marksman",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 1.791,
+"Defense": 1.652,
+"Health": 1.186,
+"Lethality": 1.212
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 5.141,
+"Defense": 5.069,
+"Health": 1.093,
+"Lethality": 1.097
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": null,
+"note": "(deterministic law abstained: gatot_gate_unmodeled)",
+"result": "abstain",
+"winner_p": null
+},
+"id": "MuellerAlpaca_v4_R06_1v1_T1MMvFC1T1Inf_AttMMA+179.1D+165.2L+121.2H+118.6_DefInfA+514.1D+506.9L+109.7H+109.3_NoAttackerHero_Gatotlvl1_20260712_233441"
+},
+{
+"attacker": {
+"cls": "Marksman",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 2.363,
+"Defense": 2.224,
+"Health": 1.186,
+"Lethality": 1.212
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 5.141,
+"Defense": 5.069,
+"Health": 1.093,
+"Lethality": 1.097
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": null,
+"note": "(deterministic law abstained: gatot_gate_unmodeled)",
+"result": "abstain",
+"winner_p": null
+},
+"id": "MuellerAlpaca_v4_R07_1v1_T1MMvFC1T1Inf_AttMMA+236.3D+222.4L+121.2H+118.6_DefInfA+514.1D+506.9L+109.7H+109.3_NoAttackerHero_Gatotlvl1_20260712_233503"
+},
+{
+"attacker": {
+"cls": "Marksman",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 2.363,
+"Defense": 2.224,
+"Health": 1.229,
+"Lethality": 1.212
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 5.141,
+"Defense": 5.069,
+"Health": 1.093,
+"Lethality": 1.097
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": null,
+"note": "(deterministic law abstained: gatot_gate_unmodeled)",
+"result": "abstain",
+"winner_p": null
+},
+"id": "MuellerAlpaca_v4_R08_1v1_T1MMvFC1T1Inf_AttMMA+236.3D+222.4L+121.2H+122.9_DefInfA+514.1D+506.9L+109.7H+109.3_NoAttackerHero_Gatotlvl1_20260712_233900"
+},
+{
+"attacker": {
+"cls": "Marksman",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 2.363,
+"Defense": 2.224,
+"Health": 1.836,
+"Lethality": 1.212
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 5.141,
+"Defense": 5.069,
+"Health": 1.093,
+"Lethality": 1.097
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": null,
+"note": "(deterministic law abstained: gatot_gate_unmodeled)",
+"result": "abstain",
+"winner_p": null
+},
+"id": "MuellerAlpaca_v4_R09_1v1_T1MMvFC1T1Inf_AttMMA+236.3D+222.4L+121.2H+183.6_DefInfA+514.1D+506.9L+109.7H+109.3_NoAttackerHero_Gatotlvl1_20260712_234044"
+},
+{
+"attacker": {
+"cls": "Marksman",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 1.791,
+"Defense": 1.677,
+"Health": 1.186,
+"Lethality": 1.212
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 5.141,
+"Defense": 5.069,
+"Health": 1.093,
+"Lethality": 1.097
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": null,
+"note": "(deterministic law abstained: gatot_gate_unmodeled)",
+"result": "abstain",
+"winner_p": null
+},
+"id": "MuellerAlpaca_v4_R10_1v1_T1MMvFC1T1Inf_AttMMA+179.1D+167.7L+121.2H+118.6_DefInfA+514.1D+506.9L+109.7H+109.3_NoAttackerHero_Gatotlvl1_20260712_234345"
+},
+{
+"attacker": {
+"cls": "Lancer",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 1.791,
+"Defense": 1.627,
+"Health": 1.026,
+"Lethality": 1.053
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 5.141,
+"Defense": 5.069,
+"Health": 1.093,
+"Lethality": 1.097
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": null,
+"note": "(deterministic law abstained: gatot_gate_unmodeled)",
+"result": "abstain",
+"winner_p": null
+},
+"id": "MuellerAlpaca_v4_R11_1v1_T1LanvFC1T1Inf_AttLanA+179.1D+162.7L+105.3H+102.6_DefInfA+514.1D+506.9L+109.7H+109.3_NoAttackerHero_Gatotlvl1_20260712_234350"
+},
+{
+"attacker": {
+"cls": "Lancer",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 1.791,
+"Defense": 1.692,
+"Health": 1.026,
+"Lethality": 1.053
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 5.141,
+"Defense": 5.069,
+"Health": 1.093,
+"Lethality": 1.097
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": null,
+"note": "(deterministic law abstained: gatot_gate_unmodeled)",
+"result": "abstain",
+"winner_p": null
+},
+"id": "MuellerAlpaca_v4_R12_1v1_T1LanvFC1T1Inf_AttLanA+179.1D+169.2L+105.3H+102.6_DefInfA+514.1D+506.9L+109.7H+109.3_NoAttackerHero_Gatotlvl1_20260712_234423"
+},
+{
+"attacker": {
+"cls": "Marksman",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 1.791,
+"Defense": 1.742,
+"Health": 1.186,
+"Lethality": 1.212
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 5.141,
+"Defense": 5.069,
+"Health": 1.093,
+"Lethality": 1.097
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": null,
+"note": "(deterministic law abstained: gatot_gate_unmodeled)",
+"result": "abstain",
+"winner_p": null
+},
+"id": "MuellerAlpaca_v4_R13_1v1_T1MMvFC1T1Inf_AttMMA+179.1D+174.2L+121.2H+118.6_DefInfA+514.1D+506.9L+109.7H+109.3_NoAttackerHero_Gatotlvl1_20260712_234429"
+},
+{
+"attacker": {
+"cls": "Lancer",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 2.334,
+"Defense": 2.235,
+"Health": 1.51,
+"Lethality": 1.053
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 5.141,
+"Defense": 5.069,
+"Health": 1.093,
+"Lethality": 1.097
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": null,
+"note": "(deterministic law abstained: gatot_gate_unmodeled)",
+"result": "abstain",
+"winner_p": null
+},
+"id": "MuellerAlpaca_v4_R14_1v1_T1LanvFC1T1Inf_AttLanA+233.4D+223.5L+105.3H+151.0_DefInfA+514.1D+506.9L+109.7H+109.3_NoAttackerHero_Gatotlvl1_20260712_234459"
+},
+{
+"attacker": {
+"cls": "Marksman",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 2.363,
+"Defense": 2.314,
+"Health": 1.186,
+"Lethality": 1.212
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 5.141,
+"Defense": 5.069,
+"Health": 1.093,
+"Lethality": 1.097
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": null,
+"note": "(deterministic law abstained: gatot_gate_unmodeled)",
+"result": "abstain",
+"winner_p": null
+},
+"id": "MuellerAlpaca_v4_R15_1v1_T1MMvFC1T1Inf_AttMMA+236.3D+231.4L+121.2H+118.6_DefInfA+514.1D+506.9L+109.7H+109.3_NoAttackerHero_Gatotlvl1_20260712_234502"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 1.791,
+"Defense": 1.797,
+"Health": 1.087,
+"Lethality": 1.12
+},
+"tier": 2.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 5.371,
+"Defense": 5.299,
+"Health": 1.193,
+"Lethality": 1.197
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": "validated",
+"note": "Deterministic Type-1 law (stage6.7): exact result -- defender wins at turn 183.",
+"result": "forecast",
+"winner_p": 0.0
+},
+"id": "MuellerAlpaca_v5_R01_1v1_T2InfvFC1T1Inf_AttInfA+179.1D+179.7L+112.0H+108.7_DefInfA+537.1D+529.9L+119.7H+119.3_NoAttackerHero_Gatotlvl1_20260713_012528"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 1.791,
+"Defense": 1.797,
+"Health": 1.087,
+"Lethality": 1.12
+},
+"tier": 4.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 5.371,
+"Defense": 5.299,
+"Health": 1.193,
+"Lethality": 1.197
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": null,
+"note": "(deterministic law abstained: gatot_kit_unmeasured_inf_dealer)",
+"result": "abstain",
+"winner_p": null
+},
+"id": "MuellerAlpaca_v5_R02_1v1_T4InfvFC1T1Inf_AttInfA+179.1D+179.7L+112.0H+108.7_DefInfA+537.1D+529.9L+119.7H+119.3_NoAttackerHero_Gatotlvl1_20260713_012619"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 1.791,
+"Defense": 1.797,
+"Health": 1.087,
+"Lethality": 1.12
+},
+"tier": 5.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 5.371,
+"Defense": 5.299,
+"Health": 1.193,
+"Lethality": 1.197
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": null,
+"note": "(deterministic law abstained: gatot_kit_unmeasured_inf_dealer)",
+"result": "abstain",
+"winner_p": null
+},
+"id": "MuellerAlpaca_v5_R03_1v1_T5InfvFC1T1Inf_AttInfA+179.1D+179.7L+112.0H+108.7_DefInfA+537.1D+529.9L+119.7H+119.3_NoAttackerHero_Gatotlvl1_20260713_012641"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 1.791,
+"Defense": 1.797,
+"Health": 1.087,
+"Lethality": 1.12
+},
+"tier": 6.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 5.371,
+"Defense": 5.299,
+"Health": 1.193,
+"Lethality": 1.197
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": null,
+"note": "(deterministic law abstained: gatot_kit_unmeasured_inf_dealer)",
+"result": "abstain",
+"winner_p": null
+},
+"id": "MuellerAlpaca_v5_R04_1v1_T6InfvFC1T1Inf_AttInfA+179.1D+179.7L+112.0H+108.7_DefInfA+537.1D+529.9L+119.7H+119.3_NoAttackerHero_Gatotlvl1_20260713_012651"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 1.791,
+"Defense": 1.797,
+"Health": 1.087,
+"Lethality": 1.12
+},
+"tier": 3.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 5.371,
+"Defense": 5.299,
+"Health": 1.193,
+"Lethality": 1.197
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": "validated",
+"note": "Deterministic Type-1 law (stage6.7): exact result -- defender wins at turn 255.",
+"result": "forecast",
+"winner_p": 0.0
+},
+"id": "MuellerAlpaca_v5_R05_1v1_T3InfvFC1T1Inf_AttInfA+179.1D+179.7L+112.0H+108.7_DefInfA+537.1D+529.9L+119.7H+119.3_NoAttackerHero_Gatotlvl1_20260713_012912"
+},
+{
+"attacker": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {},
+"panel": {
+"Attack": 1.791,
+"Defense": 1.797,
+"Health": 1.087,
+"Lethality": 1.12
+},
+"tier": 7.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Gatot"
+},
+"panel": {
+"Attack": 5.371,
+"Defense": 5.299,
+"Health": 1.193,
+"Lethality": 1.197
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": null,
+"note": "(deterministic law abstained: gatot_kit_unmeasured_inf_dealer)",
+"result": "abstain",
+"winner_p": null
+},
+"id": "MuellerAlpaca_v5_R06_1v1_T7InfvFC1T1Inf_AttInfA+179.1D+179.7L+112.0H+108.7_DefInfA+537.1D+529.9L+119.7H+119.3_NoAttackerHero_Gatotlvl1_20260713_012716"
+},
+{
+"attacker": {
+"cls": "Lancer",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Lancer": "Seo-yoon"
+},
+"panel": {
+"Attack": 0.022,
+"Defense": 0.002,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"defender": {
+"cls": "Infantry",
+"count": 1,
+"fc": 1,
+"lead_heroes": {
+"Infantry": "Vulcanus"
+},
+"panel": {
+"Attack": 0.02,
+"Defense": 0.0,
+"Health": 0.0,
+"Lethality": 0.0
+},
+"tier": 1.0
+},
+"head": {
+"classifiable": true,
+"confidence": "validated",
+"note": "Deterministic Type-1 law (stage6.7): exact result -- defender wins at turn 76.",
+"result": "forecast",
+"winner_p": 0.0
+},
+"id": "NanoMart_1v1_T1LanvT1MM_SeoYoonlvl3_Vulcanus"
+}
+]
+}

@@ -55,6 +55,13 @@ class SideProfile:
     widgets_in_panel: bool | None = None
     lead_heroes: dict = field(default_factory=dict)   # {class: hero_name}
     joiners: list = field(default_factory=list)        # [hero_name, ...] (top 4)
+    # OPTIONAL hero skill LEVELS (2026-10-02): {hero_name: [level of skill 1, 2, 3]},
+    # each entry an int 1..5 or None (= not recorded). Absent / empty = no level
+    # information, and every code path behaves exactly as before the field existed.
+    # READ ONLY by the deterministic Type-1 router (type1_router.py, the lab-battle
+    # law). The army turn engine (pvp_turn_engine / construct / winprob) IGNORES it:
+    # its skill catalog rows are level 5 whatever is entered here.
+    hero_levels: dict = field(default_factory=dict)
 
 
 @dataclass

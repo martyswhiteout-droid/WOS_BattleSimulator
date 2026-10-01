@@ -356,9 +356,31 @@
   }
  },
  "G_l_fallback": "unmeasured class cells fall back to the Infantry column, status=fallback_infantry",
+ "pair_cells": {
+  "Infantry:T10FC2->Infantry:T9": {
+   "value": 16.658,
+   "status": "measured_pair",
+   "band": [
+    16.587,
+    16.73
+   ],
+   "sources": [
+    "H11 (no skill on either side, 117 turns): G_w in (16.5867, 16.7297], value = band midpoint (the convention of the T7 cell)",
+    "H01-H10 are OUT-OF-SAMPLE checks of the Health-pile and damage-taken composition readings, not inputs: the joint band over all eleven is EMPTY by 0.0024 (H03 needs > 16.6411, H10 needs <= 16.6387; inside the panels' 0.1-pp print rounding), so the cell is taken from H11 alone",
+    "wos_sim/formula_research/stage6_lab_kits.py derive_pair_cell()"
+   ],
+   "note": "MEASURED for T10 FC2 Infantry with Gatot 3/2/2 against ONE ordinary T9 Infantry only. The production extrapolation 20.69 overshoots every H battle by ~25 %.",
+   "gatot_levels": [
+    3,
+    2,
+    2
+   ]
+  }
+ },
  "count_law": {
   "default": "sqrt(N) (Stage-3; reconfirmed by ENIF1b R03 1v2 at -1.6%)",
-  "gatot_shield_regime": "LINEAR volley pooling vs the Gatot budget absorb -- see gatot_kit"
+  "gatot_shield_regime": "LINEAR volley pooling vs the Gatot budget absorb -- see gatot_kit",
+  "targets_not_gatot_led": "N units of one non-Gatot-led target take ceil(N x t_unit) turns (linear, no sequential-tanking factors): MEASURED on 5 hero-less corpus rows (FarSeer 1v18 x3, A04, N01: obs/linear 0.999-1.001); AV01-AV03 (Ahmose) agree once the Ahmose cut is applied; the tanking factors stay for Gatot-led targets (their only source)"
  },
  "alliance_policy": "panels are PER-BATTLE inputs from the report (RFJ instance +23pp A/D, +10pp L/H is documentary, never a constant)",
  "base_stat_policy": "corpus eff stats only (docs/TroopStats table); troop_catalog.py is the LEGACY engine's snapshot and DIVERGES -- never use or silently edit it",

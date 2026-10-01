@@ -1,0 +1,248 @@
+{
+  "schema_version": 2,
+  "_type": "experiment_count",
+  "type": 1,
+  "battle_date": "2026-10-02 00:41:03",
+  "recommended_filename": "AV03_minimart_v_MartysOtherFarm_1v4_T6InfvT1Inf_Gatot_Ahmose_ViperL3_20261002_004103.json",
+  "setup": "1 ordinary T6 Infantry attacker with Gatot vs 4 ordinary T1 Infantry defender with Ahmose; Viper Formation (Skill 1) level 3.",
+  "outcome": {
+    "winner": "attacker",
+    "attacker_result": "victory",
+    "defender_result": "defeat"
+  },
+  "turn_inference": {
+    "turns": 287,
+    "turns_range": [
+      287,
+      287
+    ],
+    "method": "gatot_kings_bestowal_trigger_count",
+    "clock_hero": "Gatot",
+    "cadence": "King's Bestowal triggers on each attack by Gatot's Infantry; one attacker Infantry unit.",
+    "trigger_count": 287,
+    "assumptions": [
+      "Turn count is inferred using the established local Gatot clock convention; not an explicit printed battle-duration field.",
+      "Ahmose Viper Formation counter 57 equals floor((287 + 1) / 5): a trigger on turns 4, 9, 14, ... It is a cross-check, not the clock."
+    ]
+  },
+  "attacker": {
+    "name": "[Lab]minimart",
+    "state": null,
+    "alliance": "Lab",
+    "coords": "X:767 Y:492",
+    "role": "attacker",
+    "power_loss": 0,
+    "troops": 1,
+    "losses": 0,
+    "injured": 0,
+    "lightly_injured": 0,
+    "survivors": 1,
+    "kills": null,
+    "deployed_class": "Infantry",
+    "tier_display": "Lv. 6.0",
+    "t12_skill_levels": null,
+    "stats_pct": {
+      "Infantry": {
+        "Attack": 172.8,
+        "Defense": 170.8,
+        "Lethality": 10.0,
+        "Health": 2.0
+      },
+      "Lancer": {
+        "Attack": 12.0,
+        "Defense": 10.0,
+        "Lethality": 10.0,
+        "Health": 2.0
+      },
+      "Marksman": {
+        "Attack": 12.0,
+        "Defense": 10.0,
+        "Lethality": 10.0,
+        "Health": 4.0
+      }
+    },
+    "stats_capture": {
+      "attack_defense": "visible",
+      "lethality_health": "visible",
+      "notes": "All 12 stat rows read from this screenshot; percentages retain the displayed values."
+    },
+    "lead_heroes": {
+      "Infantry": {
+        "name": "Gatot",
+        "level": null,
+        "stars": null
+      }
+    },
+    "hero_skills": [
+      {
+        "hero": "Gatot",
+        "slot": "Skill 1",
+        "name": "Golden Guard",
+        "level": null,
+        "effect": "Increases own Infantry Defense; level ladder is 6%/12%/18%/24%/30%. Applied level is not shown in this screenshot.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "uncertain"
+      },
+      {
+        "hero": "Gatot",
+        "slot": "Skill 2",
+        "name": "King's Bestowal",
+        "level": null,
+        "effect": "Grants Infantry a shield each time they attack, lasting 1 turn; protection is Attack multiplied by 6%/12%/18%/24%/30% according to skill level. Applied level is not shown in this screenshot.",
+        "triggers": 287,
+        "kills": 0,
+        "status": "uncertain"
+      }
+    ],
+    "troop_passives_active": [
+      {
+        "class": "Infantry",
+        "skill": "Master Brawler",
+        "unlock": "T1",
+        "effect": "+10% attack damage to Lancers",
+        "applies_in_this_battle": false,
+        "reason": "Opponent fields only Infantry."
+      }
+    ],
+    "specials": []
+  },
+  "defender": {
+    "name": "[RTS]MartysOtherFarm",
+    "state": null,
+    "alliance": "RTS",
+    "coords": "X:765 Y:487",
+    "role": "garrison",
+    "power_loss": -6,
+    "troops": 4,
+    "losses": 0,
+    "injured": 2,
+    "lightly_injured": 2,
+    "survivors": 0,
+    "kills": null,
+    "deployed_class": "Infantry",
+    "tier_display": "Lv. 1.0",
+    "t12_skill_levels": null,
+    "stats_pct": {
+      "Infantry": {
+        "Attack": 155.2,
+        "Defense": 145.2,
+        "Lethality": 0.0,
+        "Health": 0.0
+      },
+      "Lancer": {
+        "Attack": 24.8,
+        "Defense": 14.8,
+        "Lethality": 0.0,
+        "Health": 0.0
+      },
+      "Marksman": {
+        "Attack": 12.0,
+        "Defense": 3.0,
+        "Lethality": 0.0,
+        "Health": 0.0
+      }
+    },
+    "stats_capture": {
+      "attack_defense": "visible",
+      "lethality_health": "visible",
+      "notes": "All 12 stat rows read from this screenshot; percentages retain the displayed values."
+    },
+    "lead_heroes": {
+      "Infantry": {
+        "name": "Ahmose",
+        "level": null,
+        "stars": null
+      }
+    },
+    "hero_skills": [
+      {
+        "hero": "Ahmose",
+        "slot": "Skill 1",
+        "name": "Viper Formation",
+        "level": 3,
+        "effect": "Ahmose revives the lost art of ancient guardians. His Infantry pauses the attack once every four times, reducing damage taken by Lancers and Marksmen by 20% and Infantry by 40% for 2 turns.",
+        "triggers": 57,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Ahmose",
+        "slot": "Skill 2",
+        "name": "Prayer of Flame",
+        "level": null,
+        "effect": "Increases friendly Infantry damage; level ladder is 20%/40%/60%/80%/100%. Applied level is not shown in this screenshot.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "uncertain"
+      },
+      {
+        "hero": "Ahmose",
+        "slot": "Skill 3",
+        "name": "Blade of Light",
+        "level": null,
+        "effect": "Increases his Infantry's damage per attack (12%/24%/36%/48%/60%) and the target's damage taken (5%/10%/15%/20%/25%) for 1 turn. Applied level is not shown in this screenshot.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "uncertain"
+      }
+    ],
+    "troop_passives_active": [
+      {
+        "class": "Infantry",
+        "skill": "Master Brawler",
+        "unlock": "T1",
+        "effect": "+10% attack damage to Lancers",
+        "applies_in_this_battle": false,
+        "reason": "Opponent fields only Infantry."
+      }
+    ],
+    "specials": []
+  },
+  "notes": [
+    "Ahmose Viper Formation level ladder, supplied by Martin on 2026-10-02 as three screenshots: 1 v 4, Gatot against Ahmose only. Martin: 'I had to upgrade Ahmose to allow level 3 Viper Formation from Level 1 - so the three battles shows 3 levels of Viper Formation.' Purpose: does a damage-taken cut divide (1/(1+x)) or act literally (1-x) at larger sizes.",
+    "Source: sources/report_av03.png (screenshot supplied in chat). Battle tile X:767 Y:489. Displayed timestamp 2026-10-02 00:41:03 is local time without a printed timezone.",
+    "The viewer is the defender: LEFT/BLUE [RTS]MartysOtherFarm with a shield icon and the DEFEAT banner; RIGHT/RED [Lab]minimart with a sword icon is the attacker and wins with its single troop intact.",
+    "Defender: 4 troops, 0 losses, 2 injured, 2 lightly injured, 0 survivors, power -6. Attacker: 1 troop, no casualties.",
+    "Troop icons: defender Lv 1.0 x4, attacker Lv 6.0 x1, both Infantry, no Fire Crystal badge visible. Deterministic Type 1: Viper Formation is a fixed-cadence skill, the other displayed skills are passives, and T1/T6 troops carry no chance skill.",
+    "Skill Details shows one hero per side: Ahmose rows Triggered 57 / 1 / 1; Gatot rows Triggered 1 / 287 and an empty third row. The Viper Formation tooltip at level 3 is captured below the panel: Lancers and Marksmen 20%, Infantry 40%.",
+    "Both stat panels are identical in AV01, AV02 and AV03 (defender Infantry 155.2% / 145.2% / 0.0% / 0.0%; attacker Infantry 172.8% / 170.8% / 10.0% / 2.0%), so only the Viper Formation level differs between the three.",
+    "Prayer of Flame and Blade of Light act on the defender's own damage and on the attacker's damage taken; the attacker is never hurt, so they do not move the defender's death turn. Their levels are not shown.",
+    "Skill kill dashes are normalized to zero under the existing ingestion convention. Side total kills are not printed and remain null."
+  ],
+  "source_images": [
+    "sources/report_av03.png",
+    "battle_overview",
+    "troop_power_comparison",
+    "stat_bonuses",
+    "skill_details",
+    "viper_formation_tooltip"
+  ],
+  "_extraction": {
+    "extracted_by": "Claude Code session: values read from the owner's screenshot and checked against the image; no OCR engine",
+    "timestamp": "2026-10-02",
+    "ocr_confidence": "medium",
+    "manual_overrides": [
+      "Martin 2026-10-02: 1 v 4, Gatot vs Ahmose only; three levels of Viper Formation.",
+      "The screenshot is 218 pixels wide; every digit used (turn counter, Ahmose counter, panels, casualties) was read from the enlarged image and is consistent across the three reports."
+    ]
+  },
+  "_validation": {
+    "arithmetic_checks": "pass",
+    "missing": [
+      "attacker.state",
+      "defender.state",
+      "attacker.kills",
+      "defender.kills",
+      "attacker.lead_heroes.Infantry.level",
+      "attacker.lead_heroes.Infantry.stars",
+      "defender.lead_heroes.Infantry.level",
+      "defender.lead_heroes.Infantry.stars",
+      "attacker.hero_skills[*].level (Gatot levels not shown)",
+      "defender.hero_skills[1..2].level (Prayer of Flame, Blade of Light levels not shown)",
+      "special-bonus popup (not captured; the panels show no special rows)",
+      "participant cards (not captured; 4 defender troops, composition by account unknown)"
+    ],
+    "suspicions": []
+  }
+}

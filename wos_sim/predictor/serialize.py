@@ -43,11 +43,12 @@ def profile_from_dict(d: dict) -> SideProfile:
         debuffs_on_enemy=d.get("debuffs_on_enemy") or {},
         widgets_in_panel=d.get("widgets_in_panel"),
         lead_heroes=d.get("lead_heroes") or {},
-        joiners=d.get("joiners") or [])
+        joiners=d.get("joiners") or [],
+        hero_levels=d.get("hero_levels") or {})
 
 
 def profile_to_dict(p: SideProfile) -> dict:
-    return {
+    out = {
         "label": p.label, "role": p.role, "troops_total": p.troops_total,
         "stats_mode": p.stats_mode, "formation": p.formation,
         "formation_counts": p.formation_counts,
@@ -59,6 +60,12 @@ def profile_to_dict(p: SideProfile) -> dict:
         "widgets_in_panel": p.widgets_in_panel,
         "lead_heroes": p.lead_heroes, "joiners": p.joiners,
     }
+    if p.hero_levels:
+        # emitted ONLY when levels were given, so every pre-existing profile
+        # serializes to exactly the same dict as before the field existed
+        out["hero_levels"] = {h: (list(lv) if isinstance(lv, (list, tuple)) else lv)
+                              for h, lv in p.hero_levels.items()}
+    return out
 
 
 def _prop(p: Proportion) -> dict:

@@ -276,3 +276,51 @@ Patrick S2 is absent from the catalog; (d) the turn engine's single-troop clock 
 router declines these battles (`test_the_engine_replays_h01_to_h11`, strict xfail). Cuts of an enemy stat (Tests B, E)
 and a hero's own penalties keep their old product form until those tests are fought; Test E (a buff against a cut) also
 decides the buff / cut asymmetry the change introduces (a +25 % buff is now ×1.25, an enemy −25 % cut is still ×0.917).
+
+## 9b. Results — Test B (a bigger cut, Ahmose), fought 2026-10-02 as AV01–AV03
+
+Fought with a different line-up from §3 (`wos_sim/data/experiments/Ahmose_ViperFormation_2026-10-02`, Type-1): attacker
+[Lab]minimart 1 × T6 Infantry with Gatot (constant), defender [RTS]MartysOtherFarm **4** × T1 Infantry (not 3) with Ahmose
+as the only hero, Viper Formation at **level 1 / 2 / 3** (Infantry cut 10 / 25 / 40 % for 2 turns, tooltip). Both stat
+panels are identical in the three reports (defender Infantry Attack 155.2 %, Defense 145.2 %). Clock = Gatot S2 count =
+**264 / 277 / 287**; Ahmose's counter reads 53 / 55 / 57 = floor((turns + 1) / 5), as 134 at 673 and 141 at 705 did on
+2026-09-29: the skill triggers on turn 4, 9, 14 … Not captured: Gatot's levels, Ahmose S2 / S3 levels, the special-bonus
+popup. The pre-registered 3 × T1 battle at level 3 (733 vs 773) was not fought as such; this ladder answers the same
+question with three rungs. Analysis: `py -m wos_sim.formula_research.ahmose_viper_20261002`.
+
+| Ahmose S1 level | Cut x | Observed | Divide rule (÷(1+x)) with the law's T_c = 254.70 | Literal (1 − x) with the same T_c |
+|---|---|---|---|---|
+| 1 | 10 % | 264 | 264.3 | 265.3 |
+| 2 | 25 % | 277 | 276.9 | 283.0 |
+| 3 | 40 % | 287 | 287.6 | 303.2 |
+
+T_c (the length with no cut) is not measured in this ladder (no battle without Ahmose). The §6 rule needs it, so it is taken
+from the law, not fitted: 4 × t_unit = 4 × 63.676 = 254.70 (K × D·H / (A·L) × G_w(6) × G_l(1), all frozen cells;
+`GAME_RULES.md` s.6u). Under the §6 rule (the prediction within 1 % of the observed count): level 2 and level 3 are
+assigned to DIVIDE; level 1 is inconclusive (both within 1 %: the two readings are 1 turn apart there).
+
+**Verdict.**
+- **MEASURED:** a cut x of damage taken passes 1/(1 + x) up to x = 0.40. ONE pool of 254.00–254.43 undefended turns fits
+  all three counts under the divide rule; the literal form has NO common pool (the levels need 252.6–253.6, 248.5–249.5
+  and 240.4–241.4: a gap of 11.2 turns). The literal form is rejected by 11 turns.
+- **MEASURED:** the first trigger is on turn 4 (counter floor((turns + 1) / 5)).
+- **MEASURED:** four units of a target that is not Gatot-led take 4 × t_unit (the sequential-tanking factors do not apply).
+- **PRESUMED (not fought):** levels 4 and 5 (−55 %, −70 %): the divide rule predicts about 297 and 305; the placement of
+  the 2 shielded turns (the trigger turn and the next, vs the two after) — the counts cannot tell, ≤ 1 turn.
+- Test B's second purpose (does the engine's multiplicative composition hold?) is not answered by AV: nothing here combines
+  two cuts. It is bearing evidence from two OTHER ladders that cuts active together add inside ONE divisor, 1/(1 + SUM x):
+  **SUPPORTED, not fought for it, and the reading was chosen after seeing H01–H10.** Eleonora's pair (8 % always + 20 % on
+  2 turns in 5) fits H01–H10 within 2 turns pooled, up to 6 turns one divisor per cut; and the Wu Ming ladder of
+  2026-09-11 (captain + joiner, five rungs, permanent cuts only) re-read with cuts as dividers
+  (`py -m wos_sim.formula_research.dt_pooled_divisor_wuming_20261002`; observed multiples 1.143 / 1.085 / 1.123 / 1.044 /
+  1.036): pooled worst error 0.7 %, one divisor per cut 2.4 %, the product of 1/(1 − x) 4.8 %. This supersedes the 09-11
+  verdict that PROD(1 − x) was accepted (`GAME_RULES.md` s.3 note, s.6u). The ARMY engine's `modifier_stacking` still
+  implements the product: an open owner decision.
+
+**Law status.** The deterministic router gives the TARGET's death clock of these three through `api.predict` (265 / 277 /
+288 in the abstain note, +1 / 0 / +1, `test_lab_law.py`) and calls NO winner: the losing side has four units (its reverse
+clock is sqrt(N) pooling measured on winners only, linear in the Gatot-shield regime, under which the margins fall to
+1.15 / 1.10 / 1.06x), and Ahmose S2 / S3 levels are not recorded here (up to x4.0 offense at the catalog maximum), so the
+winner call is a strict xfail (`loser_clock_unsupported`). The ARMY engine still treats Ahmose S1 as a catalog row at
+level 5, does not use the divide rule, and is what the facade shows on that abstain (p(win) 0.75, a flagged coin flip,
+12 turns against 264–287).

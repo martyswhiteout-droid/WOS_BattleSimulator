@@ -412,3 +412,52 @@ attribute kills → it returns **`result.skill_telemetry = None`**. Emitting rea
 telemetry requires the **turn-by-turn skill-firing engine** (the same rework needed to
 reproduce the non-linear, proc-driven attrition seen in report_001/report_002).
 Until that ships, treat `skill_telemetry` as **nullable** and hide the panel when null.
+
+
+---
+
+## 10. Optional hero skill levels — `SideProfile.hero_levels` (lab law, 2026-10-02)
+
+```python
+profile["hero_levels"] = {"Eleonora": [4, 4, 4], "Patrick": [2, 1, None], "Gatot": [3, 2, 2]}
+# {hero name: [level of skill 1, skill 2, skill 3]}, each an int 1-5 or null (= not recorded)
+```
+
+- **Additive and optional.** Absent or empty means "no level information": every code path behaves exactly as before
+  the field existed (`serialize.profile_to_dict` omits the key; 99 pre-existing router inputs are pinned unchanged by
+  `tests/router_head_snapshot.json`). `validate.py` checks it only when present: hero names must be known and be a lead
+  hero or joiner of that side, each list 1-3 entries, each entry 1-5 or null (`InvalidInput` -> the server's clean 400).
+- **Read ONLY by the deterministic Type-1 router** (`type1_router.py`, the lab-battle law): Eleonora S1/S2/S3,
+  Patrick S1, Ahmose S1 (`stage6_lab_kits.py`), Gatot's levels (only to gate the measured T10-FC2 cell, which needs
+  3/2/2), Seo-yoon S1 (levels 1-3; absent = 3 as before). A level the profile does not give, or that no recorded
+  battle exercised, DECLINES the input - the router never fills one in, and the matchup falls through to the army
+  engine exactly as before.
+- **The army turn engine IGNORES it** (`construct.build`, `pvp_turn_engine`, `winprob`): its skill catalog rows are
+  level 5 whatever is entered. A profile with `hero_levels` runs through the engine identically to one without
+  (`test_lab_law.py::TestProfileField::test_the_field_is_inert_for_the_army_engine`).
+- **The browser (`prototype/index.html`) does not send the field today.** Consequence: until the UI sends levels, the
+  lab domain is reachable ONLY through the API (`POST /api/predict` with `hero_levels` in the profile; tested over HTTP in
+  `test_lab_law.py::TestOverTheWire`). A browser profile carries no levels, so the router declines every lab-hero input
+  from it and nothing changes for the UI.
+- **What the router does with the lab battles** (`PATCH_NOTES.md` 2026-10-02, `GAME_RULES.md` s.6u). It DECIDES two of the
+  14 (H10, H11: winner and turns within 1, `engine.path = "deterministic_law"`, confidence `validated`). For the other
+  twelve it ABSTAINS and puts the target's death clock in `engine.note` (`... defender army dead at turn N ...`; H01-H09
+  within 2 turns, AV01-AV03 within 1). The router returns `deterministic_law` / `validated` ONLY if none of these abstain
+  conditions holds (`type1_router._unsupported_winner`, a validity guard that only ever turns an answer into an abstain and
+  never changes a clock; the tag is in the note): `gatot_kit_unmeasured_inf_dealer` (an Infantry dealer into a Gatot-led unit
+  whose naive clock is the shorter one: H01-H09), `count_dealer_clock_unvalidated` (the WINNING side has several units),
+  `loser_clock_unsupported` (the LOSING side has several units: AV01-AV03, N01, FarSeer 1v18),
+  `winner_offense_not_in_clock` (the WINNING side carries a lab hero: its offense skills are not in the law and the answered
+  turn count is its own clock), `loser_offense_unrecorded` (the LOSING side's lab-hero offense levels are not recorded:
+  Ahmose S2 / S3 in AV), `loser_offense_could_close_gap` (the offense levels are recorded but the law's clock margin does
+  not exceed the largest multiplier those skills could give at those levels: Patrick S2 = x(1 + 0.05 L), Eleonora S3
+  <= x(1 + 0.05 L), Ahmose x(1 + 0.20 L2)(1 + 0.12 L3)(1 + 0.05 L3), catalog rows `skill_display/hero_skills.json`; H10:
+  x1.05 against 9.4). It does not use the `coin_flip` tier for any of them.
+- **What the user sees on an abstain.** The facade falls through to the ARMY turn engine, exactly as for any matchup outside
+  the router's domain; `engine.path` is `pvp_turn_engine` and the law's clock is only text in `engine.note`. For H01-H09
+  that forecast is a flagged coin flip with p(win) 0.50-0.72 and a median battle length of 65-96 turns against 605-1035
+  observed (n = 200, seed 0); for AV01-AV03 it is a flagged coin flip at 0.75 with 12 turns against 264-287. The
+  army engine does not read `hero_levels`.
+- The router's other new input shapes (a non-Gatot-led Infantry side of 2-18 units facing ONE enemy unit, for its death
+  clock only; the one measured T10-FC2 / T9 pairing) and what stays declined: `PATCH_NOTES.md` 2026-10-02 (lab law),
+  `GAME_RULES.md` s.6u.
