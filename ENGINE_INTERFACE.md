@@ -301,6 +301,31 @@ relayer for legacy callers only; it is bypassed when `panel_is_final=True`.
 `widgets_in_panel`, because the browser's Final Stats panel has already made
 the widget decision.
 
+**Hero stat skills are NOT in the Final Stats panel (corrected 2026-10-02).**
+The formula above folds generation stats, Max Gears, items, pets, widgets and
+enemy penalties - no expedition skill of any hero. Hero skills are in no panel
+the game shows either (`GAME_RULES.md` s.6g, s.6t; `docs/STAT_PANELS_FORMULA.md`
+s.2), so the turn engine applies EVERY hero stat skill in battle, captains' and
+joiners' alike: all heroes' positive increases on one stat ADD into one skill
+pile that multiplies the panel (`pvp_turn_engine._stat_multiplier`; widget rows
+of a raw profile form a second pile, `PATCH_NOTES.md` 2026-10-02). Only Health
+with two different captains' skills is MEASURED (the Health ladder, `GAME_RULES.md`
+s.6t); joiners, copies of one skill, timed rows and Attack / Defense / Lethality
+follow the same rule on adoption, unmeasured. At the recorded skill levels the
+multiplier returns the law's effective-Health factor; the engine does not yet
+replay the lab battles (`PATCH_NOTES.md` 2026-10-02).
+Until 2026-10-02 `panel_is_final=True` also suppressed the CAPTAINS' Friend stat
+rows ("already in the panel"); that assumption was wrong, so a captain's
+Seigel S1 / Hank S1 / Gatot S1 ... now moves the battle exactly as a joiner's
+does. A caller that really did fold captain skills into its panel would have to
+say so through its own explicit profile field - none does today (the browser,
+`normalize_reports.golden_anchors`, `anchor_eval` and the saved `Scenarios/`
+all send report- or UI-derived panels). The legacy `ModifierBoard` path
+(`predictor/skills.py`, `construct.build(apply_legacy_skills=True)`) still
+carries the old captain suppression: it is not reachable from `server.py`
+(`DEFAULT_ENGINE_PARAMS = {"engine": "turn"}`, no `params` field on the request)
+and was left unchanged.
+
 For `/api/predict`, the server selects the catalog-driven turn engine. That
 path builds units from the Final Stats panel directly and does **not** use the
 legacy pre-battle hero-skill `ModifierBoard`. Captain, joiner, troop, and T12

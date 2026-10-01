@@ -71,6 +71,16 @@ def _side_effects(side, book, context):
 
 
 def _final_panel_contains_own_stat_skill(side, effect) -> bool:
+    # LEGACY PATH ONLY (2026-10-02 note). This hook encodes the 2026-07-07
+    # assumption that a final / scouted panel already contains the side's own
+    # permanent hero stat skills. That assumption is WRONG - hero skills are in no
+    # panel, captains' included (GAME_RULES.md s.6g, s.6t; the Health ladder
+    # H01-H11) - and the TURN engine no longer suppresses them. This module is
+    # only reached through construct.build(apply_legacy_skills=True), i.e. when
+    # api.predict runs a non-turn engine; server.py always passes
+    # {"engine": "turn"} (and its request models carry no `params`), so the path
+    # is not reachable from the product. Left unchanged on purpose (do not
+    # half-change a dead path); test_construct.py pins its old behaviour.
     return (
         getattr(side, "panel_is_final", False)
         and effect.side.value == "Friend"

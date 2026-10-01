@@ -1,0 +1,9 @@
+H01: PASS - schema, casualties, tiers, skill levels, health source values and fixed-cadence cross-check
+H02: PASS - schema, casualties, tiers, skill levels, health source values and fixed-cadence cross-check
+H03: PASS - schema, casualties, tiers, skill levels, health source values and fixed-cadence cross-check
+H04: PASS - schema, casualties, tiers, skill levels, health source values and fixed-cadence cross-check
+H05: PASS - schema, casualties, tiers, skill levels, health source values and fixed-cadence cross-check
+H06: PASS - schema, casualties, tiers, skill levels, health source values and fixed-cadence cross-check
+H07: PASS - schema, casualties, tiers, skill levels, health source values and fixed-cadence cross-check
+H08: PASS - schema, casualties, tiers, skill levels, health source values and fixed-cadence cross-check
+H09: PASS - schema, casualties, tiers, skill levels, health source values and fixed-cadence cross-check

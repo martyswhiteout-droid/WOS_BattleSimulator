@@ -91,11 +91,17 @@ def test_legacy_is_byte_identical(monkeypatch):
     # 0.97 on the _cliff_scenario fixture since the refresh-window fix. Legacy must still do it.
     # 2026-09-28: scenario via _cliff_scenario() (rally Lancer lead -> Estrella,
     # see its docstring); the frozen legacy signature re-measured at 0.97.
+    # 2026-10-02: re-measured at 1.00 (n=100, seed=4471). The captains' stat skills
+    # of this fixture's Gen-15 trios are no longer hidden by the final panel and the
+    # hero skill pile acts at face value (GAME_RULES.md s.6t; PATCH_NOTES.md), which
+    # moved the legacy hold from 0.97 to 1.00; the cliff itself is intact (the two
+    # multiplicative modes still read 0.00, test_default_does_not_reproduce_the_
+    # immunity_cliff below).
     if os.path.exists(_GEN15_RALLY_WM):
         o, e = _cliff_scenario()
         fc = api.predict(o, e, n=100, seed=4471,
                          params={"engine": "turn", "modifier_stacking": "legacy"})
-        assert fc.sim_hold_rate.p == pytest.approx(0.97, abs=1e-12), fc.sim_hold_rate.p
+        assert fc.sim_hold_rate.p == pytest.approx(1.0, abs=1e-12), fc.sim_hold_rate.p
 
 
 def test_dt_composes_multiplicatively():

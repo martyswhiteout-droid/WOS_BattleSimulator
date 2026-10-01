@@ -102,19 +102,23 @@ def predict(own: SideProfile, enemy: SideProfile, *, n: int = 10_000, seed: int 
         # call_stability's hero-skill-free sim was otherwise blind to joiners,
         # so S was bit-identical across own-joiner variants whenever the ratio
         # stayed inside the near-even band (test_winprob_stability.py Defect 1).
-        mults = winprob._joiner_mults(skill_defs_from_matchup(con))
+        defs = skill_defs_from_matchup(con)
+        mults = winprob._joiner_mults(defs)
         S, _ = kernel.call_stability(con.attacker_units, con.defender_units,
                                      dict(eng_params), con.own_is_attacker,
                                      side_mults=mults)
 
-        # Change C (2026-09-10): troop-only (joiner-blind) own-side strength
-        # ratio, so hybrid_win_prob_ex can tell a joiner-driven decisive
+        # Change C (2026-09-10): joiner-blind own-side strength ratio, so
+        # hybrid_win_prob_ex can tell a joiner-driven decisive
         # disagreement (sim is proven blind to joiners for the winner -> full
         # strength override) from a troop-driven one (sim saw it -> keep the
         # edge-distance blend) (test_winprob_joiners.py Defect 2).
-        a_idx = kernel._strength_index(con.attacker_units)
-        d_idx = kernel._strength_index(con.defender_units)
-        r_blind = a_idx / d_idx if d_idx > 0 else 1.0
+        # 2026-10-02: "joiner-blind" still means JOINERS removed. The troops
+        # keep the CAPTAINS' own stat skills (winprob.joiner_blind_ratio): the
+        # sim applies those, so they are not part of what it is blind to. Before
+        # the captains entered the display fold this was the plain troop-only
+        # ratio (identical when no captain has a stat skill).
+        r_blind = winprob.joiner_blind_ratio(con, defs)
         r_blind_own = r_blind if con.own_is_attacker else (
             1.0 / r_blind if r_blind > 0 else 1.0)
 

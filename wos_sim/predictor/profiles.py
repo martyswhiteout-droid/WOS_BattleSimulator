@@ -41,7 +41,10 @@ class SideProfile:
     panel: dict = field(default_factory=dict)
     # True when the app has already folded base assumptions + lead generation +
     # item/pet buffs + widgets into `panel`. This bypasses the legacy
-    # symmetric-scouted relayer and suppresses widget stat rows.
+    # symmetric-scouted relayer and suppresses widget stat rows. It does NOT hide
+    # hero stat skills: those are in no panel (GAME_RULES.md s.6g / s.6t), so the
+    # turn engine applies every captain's and joiner's stat skill in battle
+    # whatever this flag says (until 2026-10-02 it wrongly dropped the captains').
     panel_is_final: bool = False
     # additive own buff pool per stat (item + pet on own troops): +20% -> 0.20
     own_buffs: dict = field(default_factory=dict)

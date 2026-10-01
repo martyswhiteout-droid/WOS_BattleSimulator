@@ -180,9 +180,15 @@ Martin-confirmed in report_001 notes and triangulated for Vulcanus S3 2026-07-18
   merged (`_add_active_effect`; `PATCH_NOTES.md`).
 - Composed DD/DT multipliers **floored at −100%** (`_stack_view`, `pvp_turn_engine.py`).
 - Temporary (chance/turn) stat buffs enter an **additive EV pool**; permanent stat skills compose
-  multiplicatively with `mod_gamma` DR + `stat_floor` (assemble.py:87–116).
-- **Duplicate joiner flags STACK additively** (dedup removed 2026-07-09 — guardrail comments in
-  both paths; do not re-add).
+  multiplicatively with `mod_gamma` DR + `stat_floor` (assemble.py:87–116). **That is the legacy
+  `assemble` / `skills.py` path only.** Since 2026-10-02 the turn engine adds every hero's positive
+  stat increase on a stat into ONE skill pile (timed rows while up, copies included) that multiplies
+  the panel at face value (measured only for Health with two captains' skills; the rest is adopted); enemy cuts, self-penalties and troop-skill rows keep their product /
+  additive form with `mod_gamma` + `stat_floor` (`_Mods` / `_stat_multiplier`; `GAME_RULES.md` §6t;
+  `PATCH_NOTES.md` 2026-10-02).
+- **Duplicate joiner flags STACK** (dedup removed 2026-07-09 — guardrail comments in both paths; do
+  not re-add): passive Damage-Dealt / Damage-Taken copies multiply, passive STAT copies add into the
+  skill pile (since 2026-10-02), timed / chance copies share one status.
 - Captain: all 9 skills + 3 widgets; joiners: flag hero's S1 only, top-4 (mechanics.py:1–25).
 
 ## 6. Interaction map with the deterministic law (Phase-B hooks)

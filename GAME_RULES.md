@@ -41,18 +41,39 @@ Code: `wos_sim/` package loads the workbook into typed models.
 ## 2. Stat-bonus aggregation (CONFIRMED, verified to 5 decimals)
 
 ```
-Final stat = TroopBase × (1 + Σ standard bonuses) × (1 + Σ special bonuses, net)
+Displayed stat (scout / battle-report panel) = TroopBase × (1 + Σ standard bonuses) × (1 + Σ special bonuses, net)
+Effective stat IN BATTLE = Displayed stat × (1 + Σ hero skill increases on that stat)     [three piles, s.6t]
 ```
 
+**[Corrected 2026-10-02.]** Until this date the standard-pool bullet below also
+listed "hero expedition-skill stat buffs". That was wrong: hero expedition skills
+are NEVER inside any displayed panel (captains' included - s.6g "Hero SKILLS never
+appear in the panel", re-measured by the Health ladder H01-H11, s.6t) and they are
+not in the standard pool. They form a THIRD pile that is applied at battle time:
+the heroes' increases on the same stat ADD to each other inside it (MEASURED for
+two different captains' Health skills; the engine adopts the same rule for joiner
+first-skills such as Bradley +25% Attack, copies, timed rows and the other stats,
+unmeasured), and the pile multiplies the displayed stat. The two-factor formula
+above is exactly what the PANEL shows; the engine adds the third factor in battle
+(`pvp_turn_engine`, 2026-10-02).
+
 - **Standard pool (additive)**: research, chief gear, chief charms, hero gear,
-  hero base-stat contributions ("Heroes Effect"), **and hero expedition-skill
-  stat buffs** (captain skills and joiner first-skills, e.g. Bradley +25%
-  Attack). Everything sums.
+  hero base-stat contributions ("Heroes Effect"; the exclusive gear's own stat
+  too). Everything sums. Hero expedition SKILLS are not part of it (see above).
 - **Special pool (multiplicative layer)**: ONLY two source types —
   **exclusive widget skills** ("Rally/Defender Troops X +15%") and **buff
   items** ("Troops Attack Bonus +20%"). These pool additively *with each
   other*, then apply as one factor. Verified from wiki worked examples:
   541.6 + (20+5) + 541.6×0.25 = 702 (single pooled factor, NOT compounding).
+- **Hero skill pile (third factor, battle time, in NO panel)**: the SUM of the
+  heroes' positive stat increases on that stat, applied as ONE factor on the
+  displayed stat, at face value (a +20% Health skill is x1.20 of Health).
+  MEASURED (s.6t, Health ladder): two different CAPTAINS' passive Health skills
+  add (Eleonora S1 + Patrick S1), beside one widget and one buff item, and the
+  pile is not in the panel. ADOPTED by the engine on the same rule, NOT
+  measured: joiners' skills, copies of one skill, timed rows, and Attack /
+  Defense / Lethality. Cuts of an ENEMY stat and self-penalties are not
+  measured by that experiment and keep composing as a product (s.6l).
 - **Enemy debuff items net against the special pool before applying**:
   +20% buff vs −20% enemy debuff → net 0.
 - Verified against Martin's own calculator (Current Stats - Self):
@@ -797,6 +818,7 @@ STAT SKILLS ARE MULTIPLICATIVE (question closed): Marlinman (+849.8%
   Effective stat = Base x (1+panel) x (1+Sum buffs)/(1+Sum penalties)
                    x Prod(1 + skill_i).
   (Supersedes the old "skills join the additive pool" assumption in s.2.)
+  [2026-10-01: several skills on ONE stat ADD inside one skill pile, then that pile multiplies - s.6t.]
 
 FC PROC SKILLS ARE ACCOUNT-GATED (Martin): once an account has FC,
   Crystal Shield etc. proc for ALL troop tiers, even T1. FC accounts are
@@ -1043,6 +1065,77 @@ Gen-13 trio, non-maxed experts, NO pets: law holds with zero adjustments, worst
 residual 0.064 pp; experts-inside-Bonus-Overview upgraded inferred→MEASURED via
 the two-account symmetry discriminator; own-city +5 exclusion re-confirmed
 independently). Details: docs/STAT_PANELS_FORMULA.md §9.
+
+## 6t. Health ladder - three piles: standard, special (widget + item), hero skills (2026-10-01, CONFIRMED)
+
+Data: `wos_sim/data/experiments/Health_Eleanora_Patrick_2026-10-01` (H01-H09 the ladder; H10-H11 the
+2026-10-02 follow-up below; all Type-1). Script: `py -m wos_sim.formula_research.health_pools_20261001`.
+Test plan: `wos_sim/formula_research/EXPERIMENT_SKILL_POOLS.md` (Test A; its section 9 holds the results).
+Setup: attacker MatiSparks 1 x FC2 T10 Infantry + Gatot 3/2/2 (panel identical in all nine); defender MatiLife
+1 x T9 Infantry + Eleonora 4/4/4 (Scorching Sun L4 = Health +20%), Patrick in the Lancer slot in H04/H06/H08 (Super
+Nutrients L1 = +5%) and H09 (L2 = +10%). Clock = Gatot S2 count: 605 / 719 / 788 / 820 / 879 / 916 / 956 / 995 / 1035.
+
+MEASURED LAW (one fitted constant, all nine counts within 0.7 turns):
+
+    effective Health = Base x (1 + standard pile) x (1 + widget + items) x (1 + SUM of hero Health skills)
+    turns = 207.83 x (1 + standard) x (1 + widget + item) x (1 + Eleonora + Patrick)
+
+- STANDARD pile (additive): research, gear, charms, hero card, and the EXCLUSIVE GEAR'S OWN STAT. Upgrading
+  Eleonora's exclusive gear added exactly +32.0 points to Infantry Health AND Infantry Lethality, twice (H02, H05);
+  Lancer / Marksman rows did not move. 1 + standard = 2.426 -> 2.746 -> 3.066.
+- SPECIAL pile: the widget (+5% Health, all three classes) and the buff item (+10%, then +20%) ADD to each other:
+  1.05 / 1.15 / 1.25. Panel-exact on all three classes (215.7 displayed; 1.05 x 1.10 would show 217.1).
+- SKILL pile: two different heroes' Health skills ADD to each other: 1.20 (Eleonora alone), 1.25 (+ Patrick L1),
+  1.30 (+ Patrick L2). Patrick's +5% moved the clock x1.0406 / x1.0421 / x1.0408 (predicted 1.25/1.20 = 1.0417), his
+  +10% x1.0826 (predicted 1.0833). "Each skill its own multiplier" (x1.05, x1.10) misses by 7 to 17 turns.
+- FOLLOW-UP 2026-10-02 - Patrick with NO Eleonora in the march (H10, H11; same attacker, MatiLife's T9 Infantry,
+  the +20% Health item on, no widget row because her gear is not deployed). Gatot S2 count 117 (H11, no hero)
+  -> 128 (H10, Patrick S1 level 2 = +10%) = x1.094. A count is a whole number of turns, so the true ratio lies
+  between 127/117 = 1.0855 and 128/116 = 1.1034. The three-pile law predicts exactly x1.10 (Patrick alone in the
+  skill pile, 128.7 turns): INSIDE. Patrick inside the widget + item pile would be (1.20 + 0.10)/1.20 =
+  x1.0833 (126.8 turns): OUTSIDE. Level 1 (+5%) would be x1.05 (122.9 turns): OUTSIDE. This is the one
+  prediction the ladder had left weakest (Patrick's step was measured only beside Eleonora's skill); it now
+  holds alone. Without Eleonora the Infantry rows lose her hero card (Attack and Defense -772.5 points) and her
+  exclusive gear (Lethality and Health -32.0 points against H01): the standard pile is 2.106, one more
+  32.0-point step below the ladder's three values. Patrick as a captain moves NO row of the panel (Health
+  215.7 / 134.1 / 174.9 identical in H03 and H04; only his card's Lancer Attack / Defense +89.0) while moving the
+  clock: the skills are not in the panel.
+- The three piles MULTIPLY. Rejected on the same data: skills inside the special pile (worst miss 18.6 turns; Patrick
+  alone inside it 2.5 turns, and the pile he adds into measures 1 + 0.21 +/- 0.02 = Eleonora's 0.20, not the
+  widget + item 0.15 or 0.25); skills inside the standard pile (36.3 turns).
+- Supersedes, for several skills on ONE stat, the `Prod(1 + skill_i)` of s.6l: same-stat skills add inside one
+  pile; the pile is still its own factor on the panel, as s.6l measured for a single skill.
+- Consequences: a widget never dilutes a hero skill of the same stat (different piles); it is diluted only by items
+  and pets of that stat (same pile). MEASURED between two CAPTAINS' Health skills. PRESUMED for a joiner (not
+  measured): a joiner's stat skill would be diluted by a captain's skill on the same stat - beside a +25% Health
+  captain skill, a +25% Health joiner worth x1.20, a +25% skill on a stat no captain skill touches worth x1.25.
+- NOT measured here: Attack / Defense / Lethality skills (same panel algebra, presumed alike), damage dealt and
+  damage taken skills across heroes, copies of one skill, and cuts of an enemy stat
+  (`wos_sim/formula_research/EXPERIMENT_SKILL_POOLS.md`, tests B to E).
+- ENGINE STATUS (2026-10-02, `PATCH_NOTES.md`): IMPLEMENTED through the gate - the engine's STAT MULTIPLIER now follows
+  the law; the engine does NOT yet replay the lab battles. `pvp_turn_engine._Mods` keeps the hero SKILL pile (the sum
+  of every captain's and joiner's positive Friend stat row, copies included) and the SPECIAL pile (widget rows of a
+  raw profile) apart from the old accumulator, and `_stat_multiplier` applies the skill pile at FACE VALUE; at the
+  recorded skill levels it returns the law's effective-Health factor, which fits the eleven clocks. A final panel no
+  longer hides a captain's stat skill (hero skills are in no panel, which is why). Enemy stat cuts and troop-skill rows
+  keep their old product / additive arithmetic AND the `mod_gamma` compression, bit for bit (unmeasured here;
+  dropping `mod_gamma` for them too passed G12 but fails the headline-monotone guard and changes arithmetic no
+  experiment has measured, so it was NOT landed). A captain's own penalty (Seigel S2) now applies on a final panel
+  (the suppression used to drop it). Only Health is measured; the rest of the pile is adopted (above). The
+  displayed-win% fold counts the same pile and the captains.
+  NOT mirrored yet: replaying H01-H11 through construct.build -> skill_defs_from_matchup -> simulate_turns gives
+  9-96 turns against 117-1035 observed, and the defender wins H04-H09 (strict xfail
+  `test_the_engine_replays_h01_to_h11`). Needs: (a) skill levels (SideProfile / SkillDef carry none; catalog rows are
+  level 5); (b) Gatot S2, the clock instrument, is a shield coded as Infantry Defense +30% (no absorb mechanic);
+  (c) Patrick S2 is missing from the catalog; (d) the single-troop clock is about 9-13x too fast and the Type-1
+  router declines these battles.
+  Open owner decisions: whether known proxy rows (Gatot S2 and Elif S3 shields coded as +30% Defense, Lloyd S2 Attack
+  +150%, Sonya S2 +100%, Rufus S2 / Cara S2 damage bonuses coded as Attack) belong in a face-value pile (a Gatot
+  captain on a final panel went from x1.00 to x1.60 Infantry Defense); and the BUFF / CUT ASYMMETRY - a +25% buff is
+  now x1.25 while an enemy -25% cut is still compressed to x0.917 (at HEAD x1.069 vs x0.917), unmeasured; Test E
+  (a buff against a cut) decides it.
+  Gate: G12 7 -> 8 of 13 at the gate's n = 25 (RAW_05 reads right there but is a sampling outcome, not locked),
+  regression ALL GREEN (the A1-A4 ranking line is now a PASS).
 
 ## 7. Open items
 

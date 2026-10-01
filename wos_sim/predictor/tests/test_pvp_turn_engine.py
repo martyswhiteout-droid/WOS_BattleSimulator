@@ -586,10 +586,12 @@ class TestCatalogCoverage(unittest.TestCase):
                                   "attacker", "captain", TroopType.MARKSMAN, 0)
         pvp_turn_engine._init_passive_triggers([widget])
         widget_mods = pvp_turn_engine._passive_mods([widget], {}, {})
+        # widget rows form the SPECIAL pile (GAME_RULES s.6t), not the skill pile
         self.assertGreater(
-            widget_mods.stat.get(("attacker", TroopType.MARKSMAN, StatType.ATTACK), 0.0),
+            widget_mods.special_stat.get(("attacker", TroopType.MARKSMAN, StatType.ATTACK), 0.0),
             0.0,
         )
+        self.assertEqual(widget_mods.skill_stat, {})
 
         con = construct.build(Matchup(
             _side("rally", widgets_in_panel=False),
@@ -599,7 +601,7 @@ class TestCatalogCoverage(unittest.TestCase):
         pvp_turn_engine._init_passive_triggers(skills)
         mods = pvp_turn_engine._passive_mods(skills, {}, {})
         self.assertGreater(
-            mods.stat.get(("attacker", TroopType.MARKSMAN, StatType.ATTACK), 0.0),
+            mods.stat_increment("attacker", TroopType.MARKSMAN, StatType.ATTACK),
             0.0,
         )
         row = next(row for row in pvp_turn_engine.skill_telemetry(skills)["attacker"]["heroes"]
@@ -651,16 +653,21 @@ class TestCatalogCoverage(unittest.TestCase):
                                                 dict(u.astat), u.base_atk)
              for u in base_con.defender_units},
         )
+        # (the stat now lives in three piles; stat_increment is their composed value)
         self.assertAlmostEqual(
-            mods.stat[("attacker", TroopType.INFANTRY, StatType.DEFENSE)],
-            (1.0 + base_mods.stat[("attacker", TroopType.INFANTRY, StatType.DEFENSE)])
+            mods.stat_increment("attacker", TroopType.INFANTRY, StatType.DEFENSE),
+            (1.0 + base_mods.stat_increment("attacker", TroopType.INFANTRY, StatType.DEFENSE))
             * 1.30 - 1.0,
         )
 
-    def test_final_panel_turn_engine_suppresses_own_static_stat_rows_only(self):
+    def test_final_panel_turn_engine_applies_captain_stat_rows_and_enemy_cuts(self):
+        # REWRITTEN 2026-10-02 (was: ..._suppresses_own_static_stat_rows_only).
+        # A final panel carries no hero skill (GAME_RULES s.6g / s.6t), so a
+        # captain's Friend stat row (Karol S3: own Lancer Attack +15 %) is applied
+        # like a joiner's, in the SKILL pile; enemy cuts (Vulcanus S1, -20 % Attack
+        # on the other side) keep their product slot.
         # joiners=[""] -> genuinely NO joiners: the helper's `joiners or [...]`
-        # default silently adds four, and the old (buggy) joiner suppression
-        # used to hide their stat rows, masking that this test wasn't
+        # default silently adds four, which would mask that this test is
         # captain-only.
         own = _side(
             "rally",
@@ -685,6 +692,8 @@ class TestCatalogCoverage(unittest.TestCase):
         }
         mods = pvp_turn_engine._passive_mods(skills, stacks, stacks)
 
+        self.assertAlmostEqual(
+            mods.skill_stat[("defender", TroopType.LANCER, StatType.ATTACK)], 0.15)
         self.assertNotIn(("defender", TroopType.LANCER, StatType.ATTACK), mods.stat)
         self.assertAlmostEqual(
             mods.stat[("attacker", TroopType.INFANTRY, StatType.ATTACK)],
@@ -713,7 +722,6 @@ class TestCatalogCoverage(unittest.TestCase):
         skills = skill_defs_from_matchup(con, {"engine": "turn"})
         joiner_defs = [s for s in skills if s.role == "joiner"]
         self.assertEqual([s.owner for s in joiner_defs], ["Gatot"])
-        self.assertFalse(joiner_defs[0].suppress_own_stat_passives)
         stacks = {
             troop: TypeStack(troop, 12, 100_000, 100_000,
                              {A: 100.0, D: 100.0, L: 100.0, H: 100.0}, 100.0)
@@ -721,7 +729,7 @@ class TestCatalogCoverage(unittest.TestCase):
         }
         mods = pvp_turn_engine._passive_mods(skills, stacks, stacks)
         self.assertGreater(
-            mods.stat.get(("attacker", TroopType.INFANTRY, StatType.DEFENSE), 0.0),
+            mods.skill_stat.get(("attacker", TroopType.INFANTRY, StatType.DEFENSE), 0.0),
             0.0)
 
     def test_duplicate_joiners_stack(self):
@@ -787,9 +795,14 @@ class TestCatalogCoverage(unittest.TestCase):
                 skill = _make_hero_skill(hero, source, rows, "attacker",
                                          "captain", troop, 0)
                 mods = pvp_turn_engine._passive_mods([skill], stacks, stacks)
-                self.assertAlmostEqual(mods.stat[(side, troop, stat)], expected)
+                # one row: its composed increment is its amount (a positive Friend row
+                # sits in the skill pile, an enemy cut in the product accumulator)
+                self.assertAlmostEqual(mods.stat_increment(side, troop, stat), expected)
 
-    def test_static_hero_stat_skills_stack_multiplicatively(self):
+    def test_static_hero_stat_skills_add_in_one_pile(self):
+        # REWRITTEN 2026-10-02 (was: ..._stack_multiplicatively, 1.25 x 1.15 x 1.25).
+        # Several heroes' increases on ONE stat ADD inside one skill pile that then
+        # multiplies the panel (Health ladder H01-H11, GAME_RULES.md s.6t).
         book = load_skill_book()
         stacks = {
             troop: TypeStack(troop, 12, 100_000, 100_000,
@@ -806,8 +819,10 @@ class TestCatalogCoverage(unittest.TestCase):
             skills.append(_make_hero_skill(hero, source, rows, "attacker",
                                            "captain", TroopType.INFANTRY, len(skills)))
         mods = pvp_turn_engine._passive_mods(skills, stacks, stacks)
-        factor = 1.0 + mods.stat[("attacker", TroopType.INFANTRY, StatType.ATTACK)]
-        self.assertAlmostEqual(factor, 1.25 * 1.15 * 1.25)
+        factor = 1.0 + mods.stat_increment("attacker", TroopType.INFANTRY, StatType.ATTACK)
+        self.assertAlmostEqual(factor, 1.0 + 0.25 + 0.15 + 0.25)       # not 1.25 * 1.15 * 1.25
+        self.assertAlmostEqual(
+            mods.skill_stat[("attacker", TroopType.INFANTRY, StatType.ATTACK)], 0.65)
 
     def test_all_troop_attack_chance_modifiers_roll_per_attack(self):
         class SeqRng:
@@ -1687,14 +1702,14 @@ class TestGen16EngineSemantics(unittest.TestCase):
         want_leth = 0.30 if turn >= 2 else 0.0
         for troop in (TroopType.LANCER, TroopType.MARKSMAN):
             self.assertAlmostEqual(
-                mods.stat.get(("attacker", troop, L), 0.0), want_leth, places=9,
+                mods.stat_increment("attacker", troop, L), want_leth, places=9,
                 msg=f"turn {turn} {troop} Lethality")
         self.assertAlmostEqual(
-            mods.stat.get(("attacker", TroopType.INFANTRY, L), 0.0), 0.0, places=9)
+            mods.stat_increment("attacker", TroopType.INFANTRY, L), 0.0, places=9)
         want_def = -0.30 if (turn >= 2 and turn % 2 == 0) else 0.0
         for troop in (TroopType.INFANTRY, TroopType.LANCER, TroopType.MARKSMAN):
             self.assertAlmostEqual(
-                mods.stat.get(("defender", troop, D), 0.0), want_def, places=9,
+                mods.stat_increment("defender", troop, D), want_def, places=9,
                 msg=f"turn {turn} {troop} Defense")
 
     def test_ursar_skill2_first_window_applies_lethality_and_defense(self):
@@ -1806,8 +1821,9 @@ class TestGen16EngineSemantics(unittest.TestCase):
         defs, _merged = _g16_defs(con)
         mods = _g16_passive(con, defs)
         for troop in (TroopType.INFANTRY, TroopType.LANCER, TroopType.MARKSMAN):
-            self.assertAlmostEqual(mods.stat.get(("attacker", troop, H)), 0.25, places=9)
-            self.assertNotIn(("defender", troop, H), mods.stat)
+            # a Friend stat increase: the SKILL pile (a captain's skill is in no panel)
+            self.assertAlmostEqual(mods.skill_stat.get(("attacker", troop, H)), 0.25, places=9)
+            self.assertAlmostEqual(mods.stat_increment("defender", troop, H), 0.0, places=12)
 
     def test_seigel_skill2_debuffs_own_infantry_and_enemy_lancer_marksman_only(self):
         own = _g16_side("rally", {"Infantry": "Seigel"})
@@ -1854,8 +1870,9 @@ class TestGen16EngineSemantics(unittest.TestCase):
                 own_side = "attacker" if own_role == "rally" else "defender"
                 mods = _g16_passive(con, defs)
                 for troop in (TroopType.INFANTRY, TroopType.LANCER, TroopType.MARKSMAN):
+                    # widget rows form the SPECIAL pile (raw profiles only)
                     self.assertAlmostEqual(
-                        mods.stat.get((own_side, troop, stat_enum)), 0.15, places=9)
+                        mods.special_stat.get((own_side, troop, stat_enum)), 0.15, places=9)
 
                 # never appears on the opposite role
                 own_wrong = _g16_side(other_role, {cls: hero}, widgets_in_panel=False)
@@ -1882,7 +1899,7 @@ class TestGen16EngineSemantics(unittest.TestCase):
         self.assertEqual(sorted(joiner_defs),
                         [("Aisling", "skill_1"), ("Seigel", "skill_1"), ("Ursar", "skill_1")])
         mods = _g16_passive(con, defs)
-        self.assertAlmostEqual(mods.stat.get(("attacker", TroopType.INFANTRY, H)), 0.25, places=9)
+        self.assertAlmostEqual(mods.skill_stat.get(("attacker", TroopType.INFANTRY, H)), 0.25, places=9)
         self.assertAlmostEqual(mods.stat.get(("defender", TroopType.LANCER, A)), -0.25, places=9)
         self.assertAlmostEqual(mods.normal_dd_mult.get(("attacker", TroopType.MARKSMAN)), 1.20, places=9)
 

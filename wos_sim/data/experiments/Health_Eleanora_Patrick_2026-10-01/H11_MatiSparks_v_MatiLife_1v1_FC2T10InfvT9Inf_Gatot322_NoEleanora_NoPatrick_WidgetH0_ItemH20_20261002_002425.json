@@ -1,0 +1,244 @@
+{
+  "schema_version": 2,
+  "_type": "experiment_1v1",
+  "type": 1,
+  "battle_date": "2026-10-02 00:24:25",
+  "recommended_filename": "H11_MatiSparks_v_MatiLife_1v1_FC2T10InfvT9Inf_Gatot322_NoEleanora_NoPatrick_WidgetH0_ItemH20_20261002_002425.json",
+  "setup": "1 FC2 T10 Infantry attacker with Gatot 3/2/2 vs 1 ordinary T9 Infantry defender with NO Infantry hero (Eleonora not deployed); no defender hero; no widget; item Health 20%.",
+  "outcome": {
+    "winner": "attacker",
+    "attacker_result": "victory",
+    "defender_result": "defeat"
+  },
+  "turn_inference": {
+    "turns": 117,
+    "turns_range": [
+      117,
+      117
+    ],
+    "method": "gatot_kings_bestowal_trigger_count",
+    "clock_hero": "Gatot",
+    "cadence": "King's Bestowal triggers once per attack by the single attacker Infantry unit.",
+    "trigger_count": 117,
+    "assumptions": [
+      "Martin requests Gatot S2 as the turn gauge; established local convention is one trigger per turn. This is inferred duration, not a printed duration field.",
+      "No second cadence counter exists in this report (Eleonora is not deployed), so the Gatot count has no cross-check."
+    ]
+  },
+  "attacker": {
+    "name": "[M00]MatiSparks",
+    "state": null,
+    "alliance": "M00",
+    "coords": "X:388 Y:431",
+    "role": "attacker",
+    "power_loss": 0,
+    "troops": 1,
+    "losses": 0,
+    "injured": 0,
+    "lightly_injured": 0,
+    "survivors": 1,
+    "kills": null,
+    "deployed_class": "Infantry",
+    "tier_display": "FC2 Lv. 10.0",
+    "t12_skill_levels": null,
+    "stats_pct": {
+      "Infantry": {
+        "Attack": 549.5,
+        "Defense": 545.5,
+        "Lethality": 106.4,
+        "Health": 111.6
+      },
+      "Lancer": {
+        "Attack": 188.1,
+        "Defense": 186.9,
+        "Lethality": 115.9,
+        "Health": 121.2
+      },
+      "Marksman": {
+        "Attack": 197.1,
+        "Defense": 193.7,
+        "Lethality": 143.9,
+        "Health": 146.2
+      }
+    },
+    "stats_capture": {
+      "attack_defense": "visible",
+      "lethality_health": "visible",
+      "notes": "All 12 percentages read from this screenshot. Displayed panel values are retained without adding skill or item bonuses a second time. The special-bonus popup says its bonus is included in the displayed stats."
+    },
+    "lead_heroes": {
+      "Infantry": {
+        "name": "Gatot",
+        "level": 71,
+        "stars": null
+      }
+    },
+    "hero_skills": [
+      {
+        "hero": "Gatot",
+        "slot": "Skill 1",
+        "name": "Golden Guard",
+        "level": 3,
+        "effect": "Increases Gatot's Infantry Defense by 18%.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Gatot",
+        "slot": "Skill 2",
+        "name": "King's Bestowal",
+        "level": 2,
+        "effect": "Grants Gatot's Infantry a shield with protection equal to Attack x 12% each time they attack, for 1 turn.",
+        "triggers": 117,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Gatot",
+        "slot": "Skill 3",
+        "name": "Royal Legion",
+        "level": 2,
+        "effect": "Reduces enemy Attack by 10%.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "identified"
+      }
+    ],
+    "troop_passives_active": [
+      {
+        "class": "Infantry",
+        "skill": "Master Brawler",
+        "unlock": "T1",
+        "effect": "+10% attack damage to Lancers",
+        "applies_in_this_battle": false,
+        "reason": "Opposing army contains Infantry only; this passive targets Lancers."
+      },
+      {
+        "class": "Infantry",
+        "skill": "Bands of Steel",
+        "unlock": "T7",
+        "effect": "+10% Defense against Lancers",
+        "applies_in_this_battle": false,
+        "reason": "Opposing army contains Infantry only; this passive targets Lancers."
+      }
+    ],
+    "specials": []
+  },
+  "defender": {
+    "name": "[BOB]MatiLife",
+    "state": null,
+    "alliance": "BOB",
+    "coords": "X:390 Y:435",
+    "role": "defender",
+    "power_loss": -50,
+    "troops": 1,
+    "losses": 0,
+    "injured": 1,
+    "lightly_injured": 0,
+    "survivors": 0,
+    "kills": null,
+    "deployed_class": "Infantry",
+    "tier_display": "Lv. 9.0",
+    "t12_skill_levels": null,
+    "stats_pct": {
+      "Infantry": {
+        "Attack": 179.5,
+        "Defense": 164.9,
+        "Lethality": 114.4,
+        "Health": 152.7
+      },
+      "Lancer": {
+        "Attack": 187.0,
+        "Defense": 169.2,
+        "Lethality": 108.8,
+        "Health": 144.2
+      },
+      "Marksman": {
+        "Attack": 204.3,
+        "Defense": 188.0,
+        "Lethality": 147.1,
+        "Health": 186.9
+      }
+    },
+    "stats_capture": {
+      "attack_defense": "visible",
+      "lethality_health": "visible",
+      "notes": "All 12 percentages read from this screenshot. Displayed panel values are retained without adding skill or item bonuses a second time. The special-bonus popup says its bonus is included in the displayed stats."
+    },
+    "lead_heroes": {},
+    "hero_skills": [],
+    "troop_passives_active": [
+      {
+        "class": "Infantry",
+        "skill": "Master Brawler",
+        "unlock": "T1",
+        "effect": "+10% attack damage to Lancers",
+        "applies_in_this_battle": false,
+        "reason": "Opposing army contains Infantry only; this passive targets Lancers."
+      },
+      {
+        "class": "Infantry",
+        "skill": "Bands of Steel",
+        "unlock": "T7",
+        "effect": "+10% Defense against Lancers",
+        "applies_in_this_battle": false,
+        "reason": "Opposing army contains Infantry only; this passive targets Lancers."
+      }
+    ],
+    "specials": [
+      {
+        "label": "Troops' Health Bonus (item)",
+        "value": 20,
+        "source": "item",
+        "stat": "Health",
+        "applies_to": "own"
+      }
+    ]
+  },
+  "notes": [
+    "Follow-up to the Health ladder H01-H09, supplied by Martin on 2026-10-02 as two screenshots: the same attacker (MatiSparks, 1 FC2 T10 Infantry, Gatot) against MatiLife's 1 ordinary T9 Infantry with NO Eleonora in the march, once with Patrick and once with no hero. Martin: both have the +20% Health item buff on (it cannot be switched off for another 10 hours). Purpose: Patrick's Health skill with no other Health skill beside it.",
+    "Source: screenshot supplied in chat on 2026-10-02 (sources/report_11.png). Battle tile X:385 Y:433. Displayed timestamp 2026-10-02 00:24:25 is local time without a printed timezone.",
+    "This report: defender has no hero at all (Infantry Hero: Vacant); no Health skill, no widget; item Health +20%.",
+    "Attacker is LEFT/RED with sword icon; defender RIGHT/BLUE with shield icon. Attacker victory: one survivor, no casualties; defender one injured, no survivors, power loss -50.",
+    "Attacker troop icon reads Lv.10.0 with a red Fire Crystal badge 2. Defender icon reads Lv.9.0 with no Fire Crystal badge. Both sides field Infantry only.",
+    "Deterministic Type 1: every displayed hero skill is fixed-effect. Infantry Master Brawler and Bands of Steel are unlocked but inert against Infantry. FC2 is below the FC3 Crystal Shield chance-proc gate; ordinary T9 has no Crystal proc.",
+    "Gatot S1/S2/S3 Triggered = 1/117/1. Gatot S2 is the user-requested turn gauge.",
+    "Defender Infantry panel without Eleonora: Attack 179.5%, Defense 164.9%, Lethality 114.4%, Health 152.7% (H01-H09 with Eleonora: Attack 952%, Defense 937.4%). The displayed Health includes the +20% item per the popup.",
+    "The special-bonus popup shows one row only: Troops' Health Bonus, attacker +0.00%, defender +20.00%. No 'Defender Troops' Health' (widget) row is shown, consistent with Eleonora not being deployed.",
+    "Skill kill dashes are normalized to zero under the existing ingestion convention. Side total kills are not printed and remain null.",
+    "Gatot's skill levels 3/2/2 are carried from Martin's statement for H01-H09 ('they have never changed'); they were not restated for this report. The attacker's twelve panel values are identical to H01-H09.",
+    "The screenshot ends after the Infantry hero block of Skill Details (Gatot; 'Infantry Hero: Vacant' for the defender). The Lancer and Marksman hero blocks are not shown; 'no heroes' is Martin's statement, and the defender Lancer Attack/Defense panel (187.0% / 169.2%) equals the no-Patrick value of H01-H07."
+  ],
+  "source_images": [
+    "sources/report_11.png",
+    "battle_overview",
+    "troop_power_comparison",
+    "stat_bonuses",
+    "special_bonus_popup",
+    "skill_details"
+  ],
+  "_extraction": {
+    "extracted_by": "Claude Code session: values read from the owner's screenshot and checked against the image; no OCR engine",
+    "timestamp": "2026-10-02",
+    "ocr_confidence": "high",
+    "manual_overrides": [
+      "Martin 2026-10-02: one report with Patrick and one with no heroes; both have the +20% Health item buff on.",
+      "Gatot skill levels carried from H01-H09 (3/2/2, never changed)."
+    ]
+  },
+  "_validation": {
+    "arithmetic_checks": "pass",
+    "missing": [
+      "attacker.state",
+      "defender.state",
+      "attacker.kills",
+      "defender.kills",
+      "attacker.lead_heroes.Infantry.stars",
+      "attacker.alliance O/0 spelling (transcribed M00; glyph ambiguous)",
+      "attacker.hero_skills[*].level (carried from H01-H09, not restated)",
+      "defender Lancer / Marksman hero blocks of Skill Details (cropped; 'no heroes' per Martin)"
+    ],
+    "suspicions": []
+  }
+}

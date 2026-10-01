@@ -1,0 +1,322 @@
+{
+  "schema_version": 2,
+  "_type": "experiment_1v1",
+  "type": 1,
+  "battle_date": "2026-10-01 23:12:15",
+  "recommended_filename": "H04_MatiSparks_v_MatiLife_1v1_FC2T10InfvT9Inf_Gatot322_Eleanora444_PatrickS1L1S2L1_WidgetH5_ItemH10_20261001_231215.json",
+  "setup": "1 FC2 T10 Infantry attacker with Gatot 3/2/2 vs 1 ordinary T9 Infantry defender with Eleonora 4/4/4; Patrick 1/1; defender widget Health 5%, item Health 10%.",
+  "outcome": {
+    "winner": "attacker",
+    "attacker_result": "victory",
+    "defender_result": "defeat"
+  },
+  "turn_inference": {
+    "turns": 820,
+    "turns_range": [
+      820,
+      820
+    ],
+    "method": "gatot_kings_bestowal_trigger_count",
+    "clock_hero": "Gatot",
+    "cadence": "King's Bestowal triggers once per attack by the single attacker Infantry unit.",
+    "trigger_count": 820,
+    "assumptions": [
+      "Martin requests Gatot S2 as the turn gauge; established local convention is one trigger per turn. This is inferred duration, not a printed duration field.",
+      "Eleonora S3=164 is consistent with every fifth Infantry attack: floor(820/5)=164."
+    ]
+  },
+  "attacker": {
+    "name": "[M00]MatiSparks",
+    "state": null,
+    "alliance": "M00",
+    "coords": "X:388 Y:431",
+    "role": "attacker",
+    "power_loss": 0,
+    "troops": 1,
+    "losses": 0,
+    "injured": 0,
+    "lightly_injured": 0,
+    "survivors": 1,
+    "kills": null,
+    "deployed_class": "Infantry",
+    "tier_display": "FC2 Lv. 10.0",
+    "t12_skill_levels": null,
+    "stats_pct": {
+      "Infantry": {
+        "Attack": 549.5,
+        "Defense": 545.5,
+        "Lethality": 106.4,
+        "Health": 111.6
+      },
+      "Lancer": {
+        "Attack": 188.1,
+        "Defense": 186.9,
+        "Lethality": 115.9,
+        "Health": 121.2
+      },
+      "Marksman": {
+        "Attack": 197.1,
+        "Defense": 193.7,
+        "Lethality": 143.9,
+        "Health": 146.2
+      }
+    },
+    "stats_capture": {
+      "attack_defense": "visible",
+      "lethality_health": "visible",
+      "notes": "All 12 percentages independently read from this report. Displayed panel values are retained without adding skill/widget/item bonuses a second time. The special-bonus popup says its bonuses are included in the displayed stats; health-skill stacking is the subject of this experiment."
+    },
+    "lead_heroes": {
+      "Infantry": {
+        "name": "Gatot",
+        "level": 71,
+        "stars": null
+      }
+    },
+    "hero_skills": [
+      {
+        "hero": "Gatot",
+        "slot": "Skill 1",
+        "name": "Golden Guard",
+        "level": 3,
+        "effect": "Increases Gatot's Infantry Defense by 18%.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Gatot",
+        "slot": "Skill 2",
+        "name": "King's Bestowal",
+        "level": 2,
+        "effect": "Grants Gatot's Infantry a shield with protection equal to Attack x 12% each time they attack, for 1 turn.",
+        "triggers": 820,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Gatot",
+        "slot": "Skill 3",
+        "name": "Royal Legion",
+        "level": 2,
+        "effect": "Reduces enemy Attack by 10%.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "identified"
+      }
+    ],
+    "troop_passives_active": [
+      {
+        "class": "Infantry",
+        "skill": "Master Brawler",
+        "unlock": "T1",
+        "effect": "+10% attack damage to Lancers",
+        "applies_in_this_battle": false,
+        "reason": "Opposing army contains Infantry only; this passive targets Lancers."
+      },
+      {
+        "class": "Infantry",
+        "skill": "Bands of Steel",
+        "unlock": "T7",
+        "effect": "+10% Defense against Lancers",
+        "applies_in_this_battle": false,
+        "reason": "Opposing army contains Infantry only; this passive targets Lancers."
+      }
+    ],
+    "specials": []
+  },
+  "defender": {
+    "name": "[BOB]MatiLife",
+    "state": null,
+    "alliance": "BOB",
+    "coords": "X:390 Y:435",
+    "role": "defender",
+    "power_loss": -50,
+    "troops": 1,
+    "losses": 0,
+    "injured": 1,
+    "lightly_injured": 0,
+    "survivors": 0,
+    "kills": null,
+    "deployed_class": "Infantry",
+    "tier_display": "Lv. 9.0",
+    "t12_skill_levels": null,
+    "stats_pct": {
+      "Infantry": {
+        "Attack": 952,
+        "Defense": 937.4,
+        "Lethality": 178.4,
+        "Health": 215.7
+      },
+      "Lancer": {
+        "Attack": 276,
+        "Defense": 258.2,
+        "Lethality": 108.8,
+        "Health": 134.1
+      },
+      "Marksman": {
+        "Attack": 204.3,
+        "Defense": 188,
+        "Lethality": 147.1,
+        "Health": 174.9
+      }
+    },
+    "stats_capture": {
+      "attack_defense": "visible",
+      "lethality_health": "visible",
+      "notes": "All 12 percentages independently read from this report. Displayed panel values are retained without adding skill/widget/item bonuses a second time. The special-bonus popup says its bonuses are included in the displayed stats; health-skill stacking is the subject of this experiment."
+    },
+    "lead_heroes": {
+      "Infantry": {
+        "name": "Eleonora",
+        "level": 61,
+        "stars": null
+      },
+      "Lancer": {
+        "name": "Patrick",
+        "level": 52,
+        "stars": null
+      }
+    },
+    "hero_skills": [
+      {
+        "hero": "Eleonora",
+        "slot": "Skill 1",
+        "name": "Scorching Sun",
+        "level": 4,
+        "effect": "Increases Health by 20% for all troops.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Eleonora",
+        "slot": "Skill 2",
+        "name": "Solaris Nexus",
+        "level": 4,
+        "effect": "Reduces damage taken by 8% for her Infantry and increases damage dealt by 8% for her Marksmen.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Eleonora",
+        "slot": "Skill 3",
+        "name": "Soaring Flame",
+        "level": 4,
+        "effect": "Every 5 attacks made by Infantry, increases all troops' damage dealt by 20% and reduces their damage taken by 20% for 2 turns.",
+        "triggers": 164,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Patrick",
+        "slot": "Skill 1",
+        "name": "Super Nutrients",
+        "level": 1,
+        "effect": "Increases Health by 5% for all troops.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Patrick",
+        "slot": "Skill 2",
+        "name": "Caloric Booster",
+        "level": 1,
+        "effect": "Increases Attack by 5% for all troops.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "identified"
+      }
+    ],
+    "troop_passives_active": [
+      {
+        "class": "Infantry",
+        "skill": "Master Brawler",
+        "unlock": "T1",
+        "effect": "+10% attack damage to Lancers",
+        "applies_in_this_battle": false,
+        "reason": "Opposing army contains Infantry only; this passive targets Lancers."
+      },
+      {
+        "class": "Infantry",
+        "skill": "Bands of Steel",
+        "unlock": "T7",
+        "effect": "+10% Defense against Lancers",
+        "applies_in_this_battle": false,
+        "reason": "Opposing army contains Infantry only; this passive targets Lancers."
+      }
+    ],
+    "specials": [
+      {
+        "label": "Defender Troops' Health (Eleonora widget)",
+        "value": 5,
+        "source": "widget",
+        "stat": "Health",
+        "applies_to": "own"
+      },
+      {
+        "label": "Troops' Health Bonus (item)",
+        "value": 10,
+        "source": "item",
+        "stat": "Health",
+        "applies_to": "own"
+      }
+    ]
+  },
+  "notes": [
+    "Experiment objective supplied by Martin: ascertain the mathematical relationship between Health Skill, Health Widget and Health Item Buff, using Gatot Skill 2 as the turn counter. Eleanora/Eleonora S1/S2/S3 are fixed at 4/4/4 throughout; Gatot S1/S2/S3 are fixed at 3/2/2 throughout. Patrick S1/S2 are 1/1 until report 9; Martin clarified that ONLY Skill 1 changes in report 9, so the final levels are 2/1. Patrick is deployed only in reports 4, 6, 8 and 9. The defender's Eleanora widget Health bonus is 0% in report 1 and 5% in reports 2-9. The item Health ladder is 0% in reports 1-2, 10% in reports 3-6 and 20% in reports 7-9. Every battle uses exactly 1 FC2 T10 Infantry attacker and 1 ordinary T9 Infantry defender. These are intended deterministic tests with no chance-based skill; no stacking formula is assumed during extraction.",
+    "Source: HealthEleanoraPatrickTest.pdf, page 1, column 4 left-to-right; report H04. Battle tile X:385 Y:433. Displayed timestamp is local time without a printed timezone. PDF SHA256 5a9b16c0de59436d03e312e3b64502a297ce08744d11989fa33e4f06673b7bcf.",
+    "This report: defender Eleonora skill Health +20%; Patrick S1 Health +5%, S2 Attack +5%; widget Health +5%; item Health +10%. These are separate source values, not a computed combined Health multiplier.",
+    "The report spells the hero Eleonora; Martin refers to the same hero as Eleanora. Hero skill names/effects at the user-confirmed levels are resolved from local wos_sim/data/skill_display/hero_skills.json. The final Patrick S1 tooltip directly confirms level 2 = +10% Health.",
+    "Attacker is LEFT/RED with sword icon; defender RIGHT/BLUE with shield icon. Attacker victory: one survivor, no casualties; defender one injured, no survivors, power loss -50.",
+    "Attacker troop icon reads Lv.10.0 and has a red Fire Crystal badge 2. Defender icon reads Lv.9.0 with no Fire Crystal badge. FC2 T10 and ordinary T9 are separately retained; both are Infantry, even when the defender also uses the Lancer hero Patrick.",
+    "Deterministic Type 1: the displayed hero skills are fixed-effect or fixed-cadence. Infantry Master Brawler and Bands of Steel are unlocked but inert against Infantry. FC2 is below the FC3 Crystal Shield chance-proc gate; ordinary T9 has no Crystal proc.",
+    "Gatot S1/S2/S3 Triggered = 1/820/1; Eleonora S1/S2/S3 Triggered = 1/1/164. Gatot S2 is used as the user-requested turn gauge. Eleonora S3 count equals floor(820/5)=164, consistent with the reference fixed cadence.",
+    "Health skill, widget and item effects remain separately recorded. The screenshot popup explicitly says Special Bonuses are included in Stat Bonuses; do not add them again to stats_pct when loading these observations. No additive or multiplicative skill-stacking formula was fitted or asserted.",
+    "Defender Infantry Lethality changes across the experiment: H01=146.4%, H02-H04=178.4%, H05-H09=210.4%. These observed panel changes are retained even though the user confirms unchanged Eleonora skill levels. Their cause is not identified from these screenshots.",
+    "Skill kill dashes are normalized to zero under the existing ingestion convention. Side total kills are not explicitly printed and remain null. No missing hero skills or troop classes are invented.",
+    "Star rows and attacker alliance letter-O/digit-0 distinction are not sufficiently sharp for independent verification. The visible attacker tag is transcribed as M00; original crops are retained.",
+    "Patrick S1 and S2 each show Triggered=1. His presence changes the defender Lancer Attack/Defense panel from 187.0%/169.2% to 276.0%/258.2%; retain these values although no Lancer troops are deployed.",
+    "Special-bonus popup directly shows defender Troops' Health Bonus +10.00% and Defender Troops' Health +5.00%; both corresponding attacker entries are +0.00%. User identifies these respectively as item and widget effects."
+  ],
+  "source_images": [
+    "E:\\WOS\\Screeenshots\\HealthEleanoraPatrickTest.pdf",
+    "pdf_page_1_column_4",
+    "sources/report_04.png",
+    "battle_overview",
+    "troop_power_comparison",
+    "stat_bonuses",
+    "skill_details",
+    "special_bonus_popup"
+  ],
+  "_extraction": {
+    "extracted_by": "Codex: local RapidOCR ONNX plus per-report visual verification",
+    "timestamp": "2026-10-01",
+    "ocr_confidence": "high",
+    "manual_overrides": [
+      "Experiment objective supplied by Martin: ascertain the mathematical relationship between Health Skill, Health Widget and Health Item Buff, using Gatot Skill 2 as the turn counter. Eleanora/Eleonora S1/S2/S3 are fixed at 4/4/4 throughout; Gatot S1/S2/S3 are fixed at 3/2/2 throughout. Patrick S1/S2 are 1/1 until report 9; Martin clarified that ONLY Skill 1 changes in report 9, so the final levels are 2/1. Patrick is deployed only in reports 4, 6, 8 and 9. The defender's Eleanora widget Health bonus is 0% in report 1 and 5% in reports 2-9. The item Health ladder is 0% in reports 1-2, 10% in reports 3-6 and 20% in reports 7-9. Every battle uses exactly 1 FC2 T10 Infantry attacker and 1 ordinary T9 Infantry defender. These are intended deterministic tests with no chance-based skill; no stacking formula is assumed during extraction.",
+      "User clarification: only Patrick Skill 1 increased to level 2 in the last report; final levels 2/1.",
+      "Hero experience levels read from cards: Gatot 71, Eleonora 61, Patrick 52. These are distinct from the user-provided skill levels.",
+      "OCR omits some single-digit counts and splits the final Gatot counter; all visible counters and troop icons were checked against crops.",
+      "Skill effects resolved at the confirmed levels from the existing local catalog. No skill levels copied from previous experimental batches."
+    ]
+  },
+  "_validation": {
+    "arithmetic_checks": "pass",
+    "missing": [
+      "attacker.state",
+      "defender.state",
+      "attacker.kills",
+      "defender.kills",
+      "attacker.lead_heroes.Infantry.stars",
+      "defender.lead_heroes.Infantry.stars",
+      "attacker.alliance O/0 spelling (transcribed M00; glyph ambiguous)",
+      "defender.lead_heroes.Lancer.stars"
+    ],
+    "suspicions": [
+      "Defender Infantry panel matches the preceding report despite a Patrick presence/skill change. The skill metadata and unchanged panel are independently retained; no Health increase is inserted into stats_pct."
+    ]
+  }
+}

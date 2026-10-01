@@ -1,0 +1,71 @@
+﻿Report,Side,Hero,Slot,Skill,Level,Effect,Triggered,Kills
+H01,attacker,Gatot,Skill 1,Golden Guard,3,Increases Gatot's Infantry Defense by 18%.,1,0
+H01,attacker,Gatot,Skill 2,King's Bestowal,2,"Grants Gatot's Infantry a shield with protection equal to Attack x 12% each time they attack, for 1 turn.",605,0
+H01,attacker,Gatot,Skill 3,Royal Legion,2,Reduces enemy Attack by 10%.,1,0
+H01,defender,Eleonora,Skill 1,Scorching Sun,4,Increases Health by 20% for all troops.,1,0
+H01,defender,Eleonora,Skill 2,Solaris Nexus,4,Reduces damage taken by 8% for her Infantry and increases damage dealt by 8% for her Marksmen.,1,0
+H01,defender,Eleonora,Skill 3,Soaring Flame,4,"Every 5 attacks made by Infantry, increases all troops' damage dealt by 20% and reduces their damage taken by 20% for 2 turns.",121,0
+H02,attacker,Gatot,Skill 1,Golden Guard,3,Increases Gatot's Infantry Defense by 18%.,1,0
+H02,attacker,Gatot,Skill 2,King's Bestowal,2,"Grants Gatot's Infantry a shield with protection equal to Attack x 12% each time they attack, for 1 turn.",719,0
+H02,attacker,Gatot,Skill 3,Royal Legion,2,Reduces enemy Attack by 10%.,1,0
+H02,defender,Eleonora,Skill 1,Scorching Sun,4,Increases Health by 20% for all troops.,1,0
+H02,defender,Eleonora,Skill 2,Solaris Nexus,4,Reduces damage taken by 8% for her Infantry and increases damage dealt by 8% for her Marksmen.,1,0
+H02,defender,Eleonora,Skill 3,Soaring Flame,4,"Every 5 attacks made by Infantry, increases all troops' damage dealt by 20% and reduces their damage taken by 20% for 2 turns.",143,0
+H03,attacker,Gatot,Skill 1,Golden Guard,3,Increases Gatot's Infantry Defense by 18%.,1,0
+H03,attacker,Gatot,Skill 2,King's Bestowal,2,"Grants Gatot's Infantry a shield with protection equal to Attack x 12% each time they attack, for 1 turn.",788,0
+H03,attacker,Gatot,Skill 3,Royal Legion,2,Reduces enemy Attack by 10%.,1,0
+H03,defender,Eleonora,Skill 1,Scorching Sun,4,Increases Health by 20% for all troops.,1,0
+H03,defender,Eleonora,Skill 2,Solaris Nexus,4,Reduces damage taken by 8% for her Infantry and increases damage dealt by 8% for her Marksmen.,1,0
+H03,defender,Eleonora,Skill 3,Soaring Flame,4,"Every 5 attacks made by Infantry, increases all troops' damage dealt by 20% and reduces their damage taken by 20% for 2 turns.",157,0
+H04,attacker,Gatot,Skill 1,Golden Guard,3,Increases Gatot's Infantry Defense by 18%.,1,0
+H04,attacker,Gatot,Skill 2,King's Bestowal,2,"Grants Gatot's Infantry a shield with protection equal to Attack x 12% each time they attack, for 1 turn.",820,0
+H04,attacker,Gatot,Skill 3,Royal Legion,2,Reduces enemy Attack by 10%.,1,0
+H04,defender,Eleonora,Skill 1,Scorching Sun,4,Increases Health by 20% for all troops.,1,0
+H04,defender,Eleonora,Skill 2,Solaris Nexus,4,Reduces damage taken by 8% for her Infantry and increases damage dealt by 8% for her Marksmen.,1,0
+H04,defender,Eleonora,Skill 3,Soaring Flame,4,"Every 5 attacks made by Infantry, increases all troops' damage dealt by 20% and reduces their damage taken by 20% for 2 turns.",164,0
+H04,defender,Patrick,Skill 1,Super Nutrients,1,Increases Health by 5% for all troops.,1,0
+H04,defender,Patrick,Skill 2,Caloric Booster,1,Increases Attack by 5% for all troops.,1,0
+H05,attacker,Gatot,Skill 1,Golden Guard,3,Increases Gatot's Infantry Defense by 18%.,1,0
+H05,attacker,Gatot,Skill 2,King's Bestowal,2,"Grants Gatot's Infantry a shield with protection equal to Attack x 12% each time they attack, for 1 turn.",879,0
+H05,attacker,Gatot,Skill 3,Royal Legion,2,Reduces enemy Attack by 10%.,1,0
+H05,defender,Eleonora,Skill 1,Scorching Sun,4,Increases Health by 20% for all troops.,1,0
+H05,defender,Eleonora,Skill 2,Solaris Nexus,4,Reduces damage taken by 8% for her Infantry and increases damage dealt by 8% for her Marksmen.,1,0
+H05,defender,Eleonora,Skill 3,Soaring Flame,4,"Every 5 attacks made by Infantry, increases all troops' damage dealt by 20% and reduces their damage taken by 20% for 2 turns.",175,0
+H06,attacker,Gatot,Skill 1,Golden Guard,3,Increases Gatot's Infantry Defense by 18%.,1,0
+H06,attacker,Gatot,Skill 2,King's Bestowal,2,"Grants Gatot's Infantry a shield with protection equal to Attack x 12% each time they attack, for 1 turn.",916,0
+H06,attacker,Gatot,Skill 3,Royal Legion,2,Reduces enemy Attack by 10%.,1,0
+H06,defender,Eleonora,Skill 1,Scorching Sun,4,Increases Health by 20% for all troops.,1,0
+H06,defender,Eleonora,Skill 2,Solaris Nexus,4,Reduces damage taken by 8% for her Infantry and increases damage dealt by 8% for her Marksmen.,1,0
+H06,defender,Eleonora,Skill 3,Soaring Flame,4,"Every 5 attacks made by Infantry, increases all troops' damage dealt by 20% and reduces their damage taken by 20% for 2 turns.",183,0
+H06,defender,Patrick,Skill 1,Super Nutrients,1,Increases Health by 5% for all troops.,1,0
+H06,defender,Patrick,Skill 2,Caloric Booster,1,Increases Attack by 5% for all troops.,1,0
+H07,attacker,Gatot,Skill 1,Golden Guard,3,Increases Gatot's Infantry Defense by 18%.,1,0
+H07,attacker,Gatot,Skill 2,King's Bestowal,2,"Grants Gatot's Infantry a shield with protection equal to Attack x 12% each time they attack, for 1 turn.",956,0
+H07,attacker,Gatot,Skill 3,Royal Legion,2,Reduces enemy Attack by 10%.,1,0
+H07,defender,Eleonora,Skill 1,Scorching Sun,4,Increases Health by 20% for all troops.,1,0
+H07,defender,Eleonora,Skill 2,Solaris Nexus,4,Reduces damage taken by 8% for her Infantry and increases damage dealt by 8% for her Marksmen.,1,0
+H07,defender,Eleonora,Skill 3,Soaring Flame,4,"Every 5 attacks made by Infantry, increases all troops' damage dealt by 20% and reduces their damage taken by 20% for 2 turns.",191,0
+H08,attacker,Gatot,Skill 1,Golden Guard,3,Increases Gatot's Infantry Defense by 18%.,1,0
+H08,attacker,Gatot,Skill 2,King's Bestowal,2,"Grants Gatot's Infantry a shield with protection equal to Attack x 12% each time they attack, for 1 turn.",995,0
+H08,attacker,Gatot,Skill 3,Royal Legion,2,Reduces enemy Attack by 10%.,1,0
+H08,defender,Eleonora,Skill 1,Scorching Sun,4,Increases Health by 20% for all troops.,1,0
+H08,defender,Eleonora,Skill 2,Solaris Nexus,4,Reduces damage taken by 8% for her Infantry and increases damage dealt by 8% for her Marksmen.,1,0
+H08,defender,Eleonora,Skill 3,Soaring Flame,4,"Every 5 attacks made by Infantry, increases all troops' damage dealt by 20% and reduces their damage taken by 20% for 2 turns.",199,0
+H08,defender,Patrick,Skill 1,Super Nutrients,1,Increases Health by 5% for all troops.,1,0
+H08,defender,Patrick,Skill 2,Caloric Booster,1,Increases Attack by 5% for all troops.,1,0
+H09,attacker,Gatot,Skill 1,Golden Guard,3,Increases Gatot's Infantry Defense by 18%.,1,0
+H09,attacker,Gatot,Skill 2,King's Bestowal,2,"Grants Gatot's Infantry a shield with protection equal to Attack x 12% each time they attack, for 1 turn.",1035,0
+H09,attacker,Gatot,Skill 3,Royal Legion,2,Reduces enemy Attack by 10%.,1,0
+H09,defender,Eleonora,Skill 1,Scorching Sun,4,Increases Health by 20% for all troops.,1,0
+H09,defender,Eleonora,Skill 2,Solaris Nexus,4,Reduces damage taken by 8% for her Infantry and increases damage dealt by 8% for her Marksmen.,1,0
+H09,defender,Eleonora,Skill 3,Soaring Flame,4,"Every 5 attacks made by Infantry, increases all troops' damage dealt by 20% and reduces their damage taken by 20% for 2 turns.",207,0
+H09,defender,Patrick,Skill 1,Super Nutrients,2,Increases Health by 10% for all troops.,1,0
+H09,defender,Patrick,Skill 2,Caloric Booster,1,Increases Attack by 5% for all troops.,1,0
+H10,attacker,Gatot,Skill 1,Golden Guard,3,Increases Gatot's Infantry Defense by 18%.,1,0
+H10,attacker,Gatot,Skill 2,King's Bestowal,2,"Grants Gatot's Infantry a shield with protection equal to Attack x 12% each time they attack, for 1 turn.",128,0
+H10,attacker,Gatot,Skill 3,Royal Legion,2,Reduces enemy Attack by 10%.,1,0
+H10,defender,Patrick,Skill 1,Super Nutrients,2,Increases Health by 10% for all troops.,1,0
+H10,defender,Patrick,Skill 2,Caloric Booster,1,Increases Attack by 5% for all troops.,1,0
+H11,attacker,Gatot,Skill 1,Golden Guard,3,Increases Gatot's Infantry Defense by 18%.,1,0
+H11,attacker,Gatot,Skill 2,King's Bestowal,2,"Grants Gatot's Infantry a shield with protection equal to Attack x 12% each time they attack, for 1 turn.",117,0
+H11,attacker,Gatot,Skill 3,Royal Legion,2,Reduces enemy Attack by 10%.,1,0

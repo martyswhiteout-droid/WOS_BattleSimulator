@@ -1,0 +1,85 @@
+X:385Y:433
+2026-10-0123:15:42
+Battle Overview
+VICTORY!
+[Moo]MatiSparks
+[BOB|MatiLife
+X:388Y:431
+X:390Y:435
+-0
+-50
+Troops
+0
+Losses
+0
+0
+Injured
+0
+Lightly Injured
+0
+1
+Survivors
+0
+Troop Power Comparison
+Infantry
+Lv.10.0
+Lv.9.0
+Stat Bonuses
++549.5%
+Infantry Attack
++952.0%
++545.5%
+Infantry Defense
++937.4%
++106.4%
+Infantry Lethality
++210.4%
++111.6%
+Infantry Health
++283.2%
++188.1%
+Lancer Attack
++276.0%
++186.9%
+Lancer Defense
++258.2%
++115.9%
+Lancer Lethality
++108.8%
++121.2%
+Lancer Health
++154.4%
++197.1%
+Marksman Attack
++204.3%
++193.7%
+MarksmanDefense
++188.0%
++143.9%
+MarksmanLethality
++147.1%
++146.2%
+Marksman Health
++198.9%
+Stats Bonuses include the following Special Bonuses:
++0.00%
+Troops'Health Bonus
++20.00%
++0.00%
+DefenderTroops'Health
++5.00%
+Skill Details
+Gatot
+Eleonora
+Triggered
+Kills
+Kills
+Triggered
+566
+199
+LancerHero:Vacant
+Patrick
+Triggered
+Kills
+Kills
+Triggered

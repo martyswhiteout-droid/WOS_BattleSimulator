@@ -88,6 +88,19 @@ of the gap the sim is blind to); a troop-driven disagreement stays at the
 near-even value, and the branch's badge follows the number (inside the near-
 even display range 0.5 +- DAMP/2 -> coin flip). Joiner-driven overrides (the
 0-vs-4 fixture, 0.162) are unchanged. The two agreeing branches are untouched.
+
+2026-10-02 (Health ladder H01-H11, GAME_RULES.md s.6t; PATCH_NOTES.md). The fold
+follows the engine's stat law: hero stat increases ADD per (side, class, stat)
+across heroes and across copies (one skill pile; widget rows of a raw profile
+another), and the CAPTAINS' stat skills are folded too - hero skills are in no
+panel, so the strength index was missing them (joiner_blind_ratio keeps them out
+of the "joiner share": the simulation applies captains' skills). hybrid_win_prob_ex,
+its constants, the branch rules and the badges are NOT touched. Consequence worth
+knowing: with hero stat skills at face value the simulation itself now sees
+joiner stat deficits (it used to be blind to them only because mod_gamma shrank a
++25 % skill to +7 %), so the 0-vs-4 fixture falls on the knife-edge branch (0.275,
+flagged) instead of the joiner-override branch (0.162, directional) -
+PATCH_NOTES.md lists it as an owner decision.
 """
 from __future__ import annotations
 
@@ -147,25 +160,57 @@ def _fold_amount(row, copies: int) -> float:
     return per * duty * uptime
 
 
+_STAT_ATTRS = ("Attack", "Defense", "Lethality", "Health")
+
+
+def _stat_pile_amount(row, copies: int) -> float:
+    """What `copies` copies of one POSITIVE Friend hero stat row add to that
+    (side, class, stat) SKILL PILE. Passive rows ADD per copy (k x amount: the
+    pile is a sum, GAME_RULES.md s.6t - two different heroes' +25% make +50%, four
+    copies of one +25% joiner +100%); timed / chance rows put ONE status on the
+    troops however many copies fire, so they contribute their expected value
+    exactly as _fold_amount computes it."""
+    runtime = any(v is not None for v in (row.probability, row.amount_per_proc,
+                                          row.frequency, row.duration))
+    if row.mechanic.value == "Stats-based" and not runtime:
+        return copies * (row.amount or 0.0)
+    return _fold_amount(row, copies)
+
+
 def _joiner_mults(skill_defs):
-    """Per-side per-class {'off','tough'} multipliers from JOINER packets only.
-    Joiner stat rows are never in the (captain) panel, so this is the whole of
-    the joiner contribution the strength index is currently missing.
+    """Per-side per-class {'off','tough'} multipliers from the hero skills that
+    sit OUTSIDE the displayed panel: every JOINER skill, and (2026-10-02) the
+    CAPTAINS' stat skills. Hero expedition skills are never inside any panel
+    (GAME_RULES.md s.6g / s.6t), so this is the whole of the hero contribution the
+    strength index (which reads only troop stats) is missing.
 
     2026-09-30: copies of the SAME joiner skill are folded together through
     _fold_amount (passives per copy, timed/chance as one shared status) so the
     display matches the engine's _status_key rule; Damage-Dealt rows fold into
-    offence (see _ATTR)."""
+    offence (see _ATTR).
+
+    2026-10-02 (Health ladder H01-H11, GAME_RULES.md s.6t): STAT increases are a
+    SUM per (side, class, stat), across heroes and across copies, the way the
+    engine's skill pile composes them: every positive Friend stat row (captain or
+    joiner, any copy) adds into one pile and the pile multiplies the strength index
+    once; widget rows (raw profiles only) form the special pile the same way.
+    Negative stat rows (enemy cuts, self-penalties) keep composing as a product,
+    and the damage-dealt / damage-taken folding below is untouched. Captains
+    contribute their STAT rows only (their damage-dealt / damage-taken skills were
+    never folded and still are not)."""
+    from wos_sim.pvp_turn_engine import _row_amount
     mult = {sd: {c: {"off": 1.0, "tough": 1.0} for c in _CLS}
             for sd in ("attacker", "defender")}
     groups: dict[tuple, list] = {}
     for s in skill_defs:
-        if getattr(s, "role", None) != "joiner":
-            continue
-        groups.setdefault((s.side, str(s.owner).casefold(), s.slot), []).append(s)
-    for (owner, _hero, _slot), copies in groups.items():
+        if getattr(s, "role", None) in ("joiner", "captain"):
+            groups.setdefault((s.side, str(s.owner).casefold(), s.slot), []).append(s)
+    skill_pile: dict[tuple, float] = {}      # (side, class, stat) -> summed increase
+    special_pile: dict[tuple, float] = {}    # widget rows, same keys
+    for (owner, _hero, slot), copies in groups.items():
         s = copies[0]
-        k = len(copies)
+        k_stat = len(copies)                 # captain + joiner copies share the pile
+        k = sum(1 for c in copies if c.role == "joiner")   # damage rows: joiners only, as before
         # Damage rows are per DAMAGE CHANNEL (Normal vs Skills). A normal attack
         # -- every troop's default damage every turn -- is affected by any row
         # whose category is Normal OR Both (Both applies to every hit, so within
@@ -187,6 +232,21 @@ def _joiner_mults(skill_defs):
             target = owner if r.side.value == "Friend" else (
                 "defender" if owner == "attacker" else "attacker")
             classes = _CLS if r.receiver.value == "All" else (r.receiver.value,)
+            if r.attribute.value in _STAT_ATTRS:
+                for c in classes:
+                    if c not in mult[target]:
+                        continue
+                    if r.side.value == "Friend" and _row_amount(r) > 0:
+                        # SKILL / SPECIAL PILE: a sum, multiplied in once below
+                        pile = special_pile if slot == "widget" else skill_pile
+                        key = (target, c, r.attribute.value)
+                        pile[key] = pile.get(key, 0.0) + _stat_pile_amount(r, k_stat)
+                    else:
+                        # enemy cuts / self-penalties: unchanged product
+                        mult[target][c][bucket] *= (1.0 + _fold_amount(r, k_stat))
+                continue
+            if not k:
+                continue          # a captain-only group folds its stat rows, nothing else
             amt = _fold_amount(r, k)
             if r.attribute.value in ("Damage Taken", "Damage Dealt"):
                 cat = r.damage_category.value
@@ -199,9 +259,6 @@ def _joiner_mults(skill_defs):
                     else:
                         skills_rows.setdefault(key, []).append(amt)
                 continue
-            for c in classes:
-                if c in mult[target]:
-                    mult[target][c][bucket] *= (1.0 + amt)
         for key in set(normal_rows) | set(skills_rows):
             amounts = normal_rows.get(key) or skills_rows.get(key, [])
             target, c, attr = key
@@ -210,6 +267,9 @@ def _joiner_mults(skill_defs):
                     mult[target][c]["tough"] *= 1.0 / (1.0 + amt)   # -25% taken ~ x1.333 tough
                 else:
                     mult[target][c]["off"] *= (1.0 + amt)           # +20% dealt ~ x1.20 offence
+    for pile in (skill_pile, special_pile):
+        for (target, c, attr), total in pile.items():
+            mult[target][c][_ATTR[attr]] *= (1.0 + total)
     return mult
 
 
@@ -222,6 +282,20 @@ def _eff_index(units, side_mult) -> float:
         if off > 0 and tough > 0:
             total += u.n * (off * tough) ** 0.25
     return total
+
+
+def joiner_blind_ratio(con, skill_defs) -> float:
+    """attacker / defender strength with every JOINER removed: the troops plus
+    the CAPTAINS' own stat skills (the same fold _joiner_mults applies to
+    captains, nothing else). This is the "joiner-blind" ratio the decisive-
+    disagree branch measures the joiner share against: the simulation applies
+    the captains' skills, so only the joiners count as what it is blind to.
+    With no captain stat skill (or before captains were folded, 2026-10-02) it is
+    the plain troop-only ratio kernel._strength_index gives."""
+    mult = _joiner_mults([s for s in skill_defs if getattr(s, "role", None) == "captain"])
+    a = _eff_index(con.attacker_units, mult["attacker"])
+    d = _eff_index(con.defender_units, mult["defender"])
+    return (a / d) if d > 0 else 1.0
 
 
 def effective_ratio(con) -> float:

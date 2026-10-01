@@ -89,9 +89,20 @@ TURN_PARAMS = {
     "fire_mode": "start",
     # Diminishing returns on stacked skill modifiers: raw multiplicative kits
     # predict a 3-4x exchange edge; the anchors show ~0.9-1.1x real.
+    # SINCE 2026-10-02 (Health ladder H01-H11, GAME_RULES.md s.6t) this no longer
+    # touches the hero SKILL pile of a stat: hero stat skills act at face value
+    # (+20 % Health = x1.20): the law's effective-Health factor, which the lab
+    # clocks fit to within one turn with one constant (the engine does not yet
+    # REPLAY those battles - PATCH_NOTES.md 2026-10-02, "what mirroring ... needs").
+    # It still compresses everything else on a stat (enemy cuts, self-penalties,
+    # troop-skill rows, widget rows of a raw profile) and the legacy DD/DT
+    # modes - none of which that experiment measured. It is an army-scale FIT,
+    # not a measurement: dropping it for those rows too (variant "C2") was measured
+    # on the gate and NOT landed - see PATCH_NOTES.md 2026-10-02.
     "mod_gamma": 0.30,
     # Floor on the composed per-stat modifier (additive stacking used to reach
-    # -97.8% defense and blow up damage through def^qd).
+    # -97.8% defense and blow up damage through def^qd). Applies to the
+    # compressed non-skill-pile part of the multiplier (_stat_multiplier).
     "stat_floor": 0.4,
     # How DD/DT modifiers from multiple sources compose in a channel.
     #   legacy            additive sum, then (1+sum)**mod_gamma - 1   (the fitted 2026-07 form)
@@ -174,7 +185,6 @@ class SkillDef:
     is_bypass: bool = False
     bypass_targets: tuple[TroopType, ...] = ()
     special: str | None = None
-    suppress_own_stat_passives: bool = False
     start_turn: int = 1
     triggers: int = 0
     kills: float = 0.0
@@ -218,7 +228,34 @@ class TurnEngineResult:
 
 @dataclass
 class _Mods:
+    # STAT ROWS are held as THREE running numbers per (side, troop, stat) - MEASURED
+    # 2026-10-01 (Health ladder H01-H11, GAME_RULES.md s.6t):
+    #     effective stat = TierBase x (1 + standard pile) x (1 + widget + items)
+    #                               x (1 + SUM of hero skill increases on that stat)
+    # The displayed panel already carries the first two factors (and the browser's
+    # panel folds widget + items additively); hero expedition skills are NEVER in any
+    # panel, captains' included. This object carries what the panel does not:
+    #   skill_stat    SKILL PILE   - the SUM of every positive Friend hero stat row
+    #                 (captain + joiner, every copy: two heroes' +25% make +50%, not
+    #                 +56%). MEASURED: Health, two different CAPTAINS' passive
+    #                 skills. ADOPTED, not measured: joiners, copies of one skill
+    #                 (four copies of a +25% joiner make +100%), timed rows, and
+    #                 Attack / Defense / Lethality.
+    #   special_stat  SPECIAL PILE - the SUM of widget stat rows (only present when
+    #                 the widget is not already in the panel, i.e. raw profiles)
+    #   stat          everything that experiment did NOT measure, with its
+    #                 arithmetic AND call order exactly as before: hero rows with a
+    #                 negative amount (enemy stat cuts, self-penalties such as
+    #                 Seigel S2) compose as a PRODUCT of (1 + amount); troop-skill
+    #                 rows ADD.
+    # The three factors multiply (_stat_multiplier). The two PILES are sums, so they
+    # do not depend on the order in which rows arrive. The old accumulator `stat`
+    # is unchanged and keeps its old order dependence wherever it mixes a running
+    # product (cuts) with a running sum (troop-skill rows): that is arithmetic
+    # nobody has measured, so it was left alone.
     stat: dict[tuple[str, TroopType, StatType], float] = field(default_factory=dict)
+    skill_stat: dict[tuple[str, TroopType, StatType], float] = field(default_factory=dict)
+    special_stat: dict[tuple[str, TroopType, StatType], float] = field(default_factory=dict)
     normal_dd: dict[tuple[str, TroopType], float] = field(default_factory=dict)
     normal_dt: dict[tuple[str, TroopType], float] = field(default_factory=dict)
     skill_dd: dict[tuple[str, TroopType], float] = field(default_factory=dict)
@@ -244,6 +281,22 @@ class _Mods:
     def mul_stat(self, side: str, troop: TroopType, stat: StatType, value: float):
         key = (side, troop, stat)
         self.stat[key] = (1.0 + self.stat.get(key, 0.0)) * (1.0 + value) - 1.0
+
+    def add_skill_stat(self, side: str, troop: TroopType, stat: StatType, value: float):
+        key = (side, troop, stat)
+        self.skill_stat[key] = self.skill_stat.get(key, 0.0) + value
+
+    def add_special_stat(self, side: str, troop: TroopType, stat: StatType, value: float):
+        key = (side, troop, stat)
+        self.special_stat[key] = self.special_stat.get(key, 0.0) + value
+
+    def stat_increment(self, side: str, troop: TroopType, stat: StatType) -> float:
+        """The composed RAW increment x of one stat, before mod_gamma / floor:
+        (1 + skill pile)(1 + special pile)(1 + other rows) - 1."""
+        key = (side, troop, stat)
+        return ((1.0 + self.skill_stat.get(key, 0.0))
+                * (1.0 + self.special_stat.get(key, 0.0))
+                * (1.0 + self.stat.get(key, 0.0)) - 1.0)
 
     def add_dd(self, side: str, troop: TroopType, value: float,
                category: DamageCategory = DamageCategory.BOTH,
@@ -785,8 +838,7 @@ def _effect_start_turn(skill: SkillDef, fired_turn: int) -> int:
 
 def _make_hero_skill(hero: str, source: SkillSource, rows: tuple[SkillEffect, ...],
                      side: str, role: str, troop: TroopType | None,
-                     ordinal: int,
-                     suppress_own_stat_passives: bool = False) -> SkillDef:
+                     ordinal: int) -> SkillDef:
     slot = _slot_from_source(source)
     targets = _backline_targets(hero, slot)
     is_widget = source == SkillSource.WIDGET
@@ -805,7 +857,6 @@ def _make_hero_skill(hero: str, source: SkillSource, rows: tuple[SkillEffect, ..
         deals_damage=_is_damage_bearing_rows(rows),
         is_bypass=bool(targets),
         bypass_targets=targets,
-        suppress_own_stat_passives=suppress_own_stat_passives,
         start_turn=_hero_skill_start_turn(hero, slot),
     )
     # An "every N turns" skill fires first at the END of its first cycle (turn
@@ -907,9 +958,15 @@ def skill_defs_from_matchup(construct, params: dict | None = None) -> list[Skill
             for source in sources:
                 rows = _hero_rows(book, hero, source, battle)
                 if rows:
+                    # A captain's stat skills are NEVER dropped for a final panel:
+                    # hero expedition skills are in no panel (GAME_RULES.md s.6g /
+                    # s.6t; 2026-10-02 - until then a `panel_is_final` profile
+                    # suppressed them on the assumption that the panel already
+                    # contained them, which the Health ladder disproved). The
+                    # browser's Final Stats panel carries generation stats, gear,
+                    # items, pets and widgets, no skill (ENGINE_INTERFACE.md s.7).
                     defs.append(_make_hero_skill(hero, source, rows, side, "captain",
-                                                 troop, hero_ordinal,
-                                                 getattr(profile, "panel_is_final", False)))
+                                                 troop, hero_ordinal))
             ordinal += 1
         for hero in (profile.joiners or [])[:4]:
             if not hero:
@@ -929,11 +986,8 @@ def skill_defs_from_matchup(construct, params: dict | None = None) -> list[Skill
             # =====================================================================
             rows = _hero_rows(book, hero, SkillSource.SKILL_1, battle)
             if rows:
-                # JOINER stat rows are NEVER panel-suppressed: a joiner is
-                # another player's hero, so its stat skills cannot be inside
-                # this side's scouted/final panel (unlike the captains').
                 defs.append(_make_hero_skill(hero, SkillSource.SKILL_1, rows, side,
-                                             "joiner", None, ordinal, False))
+                                             "joiner", None, ordinal))
                 ordinal += 1
         quality = profile.quality or {}
         for u in units:
@@ -987,6 +1041,30 @@ def _enemy_stacks(side: str, a, d):
     return d if side == "attacker" else a
 
 
+def _stat_multiplier(mods: _Mods, side: str, troop: TroopType, stat: StatType,
+                     mod_gamma: float = 1.0, stat_floor: float = 0.0) -> float:
+    """The factor one stat is multiplied by on top of the panel: the three piles
+    of _Mods composed (see the _Mods comment).
+
+    The hero SKILL pile acts at FACE VALUE: a +20 % Health skill is x1.20 of Health
+    (Health ladder H01-H11, GAME_RULES.md s.6t - the lab law: the effective-Health
+    factor fits every H01-H09 clock to within one turn, with one constant, only at
+    face value; the engine does not yet replay those battles). Everything else - widget
+    rows of a raw profile, enemy cuts, self-penalties, troop-skill rows, none of
+    which that experiment measured - is composed as before and then compressed by
+    ``mod_gamma`` and floored at ``stat_floor``, exactly as the single accumulator
+    always was; with an empty skill pile the result is bit-for-bit the old
+    max(stat_floor, (1 + x) ** mod_gamma). (mod_gamma itself is an army-scale fit,
+    not a measurement; removing it from the other rows is a separate decision -
+    PATCH_NOTES.md 2026-10-02 reports why it was not made here.)"""
+    key = (side, troop, stat)
+    skill = 1.0 + mods.skill_stat.get(key, 0.0)
+    rest = (1.0 + mods.special_stat.get(key, 0.0)) * (1.0 + mods.stat.get(key, 0.0))
+    if mod_gamma != 1.0:
+        rest = rest ** mod_gamma if rest > 0.0 else 0.0
+    return skill * max(stat_floor, rest)
+
+
 def _stack_view(stack: TypeStack, side: str, mods: _Mods,
                 channel: DamageCategory = DamageCategory.NORMAL,
                 stat_floor: float = 0.25, mod_gamma: float = 1.0,
@@ -998,7 +1076,8 @@ def _stack_view(stack: TypeStack, side: str, mods: _Mods,
     (diminishing returns on stacked bonuses): all three T12 anchors show that
     nominally huge kits (+45% DD, -60% debuffs) net out to a ~0.9-1.1x real
     exchange ratio, while raw multiplicative stacking predicts 3-4x. Stat rows
-    (above) always use this additive-sum-then-gamma form.
+    go through ``_stat_multiplier`` (three piles; the hero skill pile at face
+    value, everything else gamma-compressed and floored as before).
 
     ``modifier_stacking`` (TURN_PARAMS, see its comment) instead governs how
     the DD/DT channels compose: "legacy" keeps additive-sum-then-gamma;
@@ -1008,10 +1087,8 @@ def _stack_view(stack: TypeStack, side: str, mods: _Mods,
     """
     astat = dict(stack.astat)
     for stat in (A, D, L, H):
-        mult = 1.0 + mods.stat.get((side, stack.troop, stat), 0.0)
-        if mod_gamma != 1.0:
-            mult = mult ** mod_gamma if mult > 0.0 else 0.0
-        astat[stat] *= max(stat_floor, mult)
+        astat[stat] *= _stat_multiplier(mods, side, stack.troop, stat,
+                                        mod_gamma=mod_gamma, stat_floor=stat_floor)
     if channel == DamageCategory.SKILLS:
         dd = mods.skill_dd.get((side, stack.troop), 0.0)
         dt = mods.skill_dt.get((side, stack.troop), 0.0)
@@ -1060,19 +1137,8 @@ def _target_side_for(row: SkillEffect, skill: SkillDef) -> str:
     return "defender" if skill.side == "attacker" else "attacker"
 
 
-def _should_suppress_own_stat_passive(skill: SkillDef, row: SkillEffect) -> bool:
-    return (
-        skill.suppress_own_stat_passives
-        and row.side == AffectingSide.FRIEND
-        and row.mechanic == SkillMechanic.STATS_BASED
-        and row.attribute in STAT_ATTRS
-    )
-
-
 def _apply_row_to_mods(mods: _Mods, row: SkillEffect, skill: SkillDef,
                        a, d, scale: float = 1.0):
-    if _should_suppress_own_stat_passive(skill, row):
-        return
     target_side = _target_side_for(row, skill)
     front = _front(_side_stacks(target_side, a, d))
     front_troop = front.troop if front else None
@@ -1081,14 +1147,27 @@ def _apply_row_to_mods(mods: _Mods, row: SkillEffect, skill: SkillDef,
         if troop is None:
             continue
         if row.attribute in STAT_ATTRS:
-            if not skill.is_widget and skill.role in ("captain", "joiner"):
-                # hero stat rows compose MULTIPLICATIVELY (GAME_RULES 6l), for
-                # timed rows too: additive stacking let -25%/-25%/-60% kits
-                # reach -97.8% and blow up damage through def^qd (A1 2-turn
-                # blowout). _stack_view floors the composed multiplier.
-                mods.mul_stat(target_side, troop, STAT_ATTRS[row.attribute], amount)
+            stat = STAT_ATTRS[row.attribute]
+            if skill.is_widget:
+                # SPECIAL PILE (GAME_RULES s.6t): widget rows ADD to each other
+                # (and to buff items, which a panel already carries).
+                mods.add_special_stat(target_side, troop, stat, amount)
+            elif skill.role in ("captain", "joiner"):
+                if row.side == AffectingSide.FRIEND and amount > 0:
+                    # SKILL PILE (GAME_RULES s.6t): every hero's positive stat
+                    # increase on a stat ADDS into one pile, timed rows too
+                    # (while they are up); the pile multiplies the panel.
+                    mods.add_skill_stat(target_side, troop, stat, amount)
+                else:
+                    # NOT measured by the Health ladder: enemy stat CUTS and
+                    # self-penalties (Seigel S2) keep composing as a product of
+                    # (1 + amount) (GAME_RULES 6l), for timed rows too: additive
+                    # stacking let -25%/-25%/-60% kits reach -97.8% and blow up
+                    # damage through def^qd (A1 2-turn blowout). _stat_multiplier
+                    # floors the composed multiplier.
+                    mods.mul_stat(target_side, troop, stat, amount)
             else:
-                mods.add_stat(target_side, troop, STAT_ATTRS[row.attribute], amount)
+                mods.add_stat(target_side, troop, stat, amount)
         elif row.attribute == SkillAttribute.DAMAGE_DEALT:
             mods.add_dd(target_side, troop, amount, row.damage_category)
         elif row.attribute == SkillAttribute.DAMAGE_TAKEN:
@@ -1375,6 +1454,8 @@ def _build_mods(base: _Mods, active: list[_ActiveEffect], turn: int, a, d,
                 dependents: dict[tuple[str, TroopType], list[SkillDef]] | None = None) -> _Mods:
     mods = _Mods(
         stat=dict(base.stat),
+        skill_stat=dict(base.skill_stat),
+        special_stat=dict(base.special_stat),
         normal_dd=dict(base.normal_dd),
         normal_dt=dict(base.normal_dt),
         skill_dd=dict(base.skill_dd),

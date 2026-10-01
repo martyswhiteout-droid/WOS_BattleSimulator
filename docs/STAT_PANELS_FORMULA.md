@@ -53,6 +53,15 @@ Numerically pinned, not assumed: attack admits ONLY {widget 15 + pet 10} scout /
 
 `U_Atk = U_Def` and `U_Leth = U_HP` to 0.05 — precisely the paired structure of hero generation injections (`HERO_GEN_STAT`, prototype/index.html:2326: gen 13 → [16.2129, 4.05]). See §6 for decomposition.
 
+**The battle-time layer (added 2026-10-02): hero expedition skills are in NONE of the panels.** The law above maps the *displayed* panels. What a troop actually fights with is one more factor on top of the battle panel:
+
+```
+Effective(c,s) = TierBase(c,s) × (1 + std(c,s)) × (1 + S_special(s))     ← the displayed panel (+1), enemy penalties divided in
+                 × (1 + Σ_hero skill_h(c,s))                              ← the SKILL PILE, in no panel
+```
+
+`skill_h(c,s)` is every hero's positive increase on that stat; they **add** inside the pile, the pile multiplies the panel, and a skill acts at face value (+20 % Health = ×1.20 of Health). **Measured versus adopted:** the ladder measured Health only, with two CAPTAINS' passive skills (Eleonora S1, Patrick S1), one widget and one buff item: that two different captains' Health skills add, that the pile multiplies the panel at face value and that it is in no panel are measured. The engine ADOPTS the same rule, unmeasured, for joiners' first skills, copies of one skill, timed rows and Attack / Defense / Lethality. Measured on Health by the Eleonora / Patrick ladder (H01–H11, `wos_sim/data/experiments/Health_Eleanora_Patrick_2026-10-01`; `py -m wos_sim.formula_research.health_pools_20261001`; `GAME_RULES.md` §6t): with one fitted constant the nine ladder clocks come out within 0.7 turns of `207.83 × (1 + std) × (1 + widget + item) × (1 + Eleonora + Patrick)`, and Patrick alone moves the clock ×1.094 (117 → 128 turns, true ratio between 1.0855 and 1.1034) against the predicted ×1.10. Why the skills are not in the panel (four independent observations): (a) Patrick as a captain moved the clock but not one Health row of the panel; (b) Eleonora's panel equals the no-hero panel plus her hero card and gear only (H01–H09 against H10/H11); (c) `GAME_RULES.md` §6g (Sonya / Rufus, 2026-07-03): "Hero SKILLS never appear in the panel"; (d) §6 below: the U block of the 2026-08-05 captures is exactly the hero card plus gear (≤ 0.06 pp, no skill term) although that trio's captains (Hank, Estrella, Viveca) carry stat skills. Cuts of an ENEMY stat and a hero's own penalties are not measured by that ladder (`EXPERIMENT_SKILL_POOLS.md` tests B–E) and keep the product form of `GAME_RULES.md` §6l. The engine applies this layer in `pvp_turn_engine._stat_multiplier` (`PATCH_NOTES.md` 2026-10-02): at the recorded skill levels its multiplier reproduces the law's effective-Health factor; the engine does not yet replay the lab battles themselves (`PATCH_NOTES.md`, "What mirroring the lab battles still needs"). The browser's Final Stats panel (`ENGINE_INTERFACE.md` §7) therefore carries no skills and the engine adds them in battle.
+
 ## 3. Raw data (percent points, as displayed)
 
 **Bonus Overview** — `Troops'`: Atk 748.49, Def 775.42, Leth 238.84, HP 219.86. Per class:

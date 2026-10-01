@@ -25,9 +25,9 @@
   "known_miss": {
     "T12_05": "near-mirror rally, real defender win (coin-flip, flagged)",
     "RAW_01": "attacker lost a rally (coin-flip, flagged)",
-    "RAW_03": "defender won a foundry battle - wrong winner; flagged near-even since 41a17ea (displayed 0.37 coin-flip)",
-    "RAW_04": "defender lost despite better stats - the sim calls it (0.20) but the joiner-folded strength index disagrees; displayed 0.53 FLAGGED coin flip since 2026-10-01 (decisive-disagree rework), was a 0.976 silent miss",
-    "RAW_05": "real loss the sim calls (0.25) but the strength index disagrees (r_own 1.33); displayed 0.51 FLAGGED coin flip since 2026-10-01 (decisive-disagree rework), was a 0.991 silent miss from 2026-09-28",
+    "RAW_03": "defender won a foundry battle - wrong winner; displayed 0.250 FLAGGED coin flip since 2026-10-02 (hero stat-skill pile; it was an UNFLAGGED 0.000 silent miss on 2026-10-01 and a flagged 0.37 before that); still listed in silent_miss_baseline",
+    "RAW_04": "defender lost despite better stats - simulated own-win rate 0.39 (was 0.20): the strength index and the simulation now agree it is a loss and the display reads 0.250 FLAGGED, but at the gate's own n = 20 / 25 seed 4471 it reads 0.500 FLAGGED (own call, wrong side). A sampling outcome, so NOT locked",
+    "RAW_05": "real loss; simulated own-win rate about 0.375 (was 0.135): displayed 0.279 FLAGGED at n = 20 / 25 / 40 / 100 seed 4471 and at other n = 25 seeds, but 0.500 FLAGGED (own call, wrong side; the simulated hold is exactly 0.50 and the p >= 0.5 tie-break calls own) at n = 20 with seeds 3 and 7 (found by QA 2026-10-02). A sampling outcome, so NOT locked",
     "RAW_07": "defender won a 40-turn wall grind (flagged near-even)"
   },
   "silent_miss_baseline": [

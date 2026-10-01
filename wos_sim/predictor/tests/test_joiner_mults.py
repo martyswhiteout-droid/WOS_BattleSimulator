@@ -84,6 +84,12 @@ def test_three_wu_ming_tough_multiplier_follows_normal_channel():
     d = _load(_GEN15_RALLY_WM)
     own = profile_from_dict(d["own"])
     own.joiners = ["Wu Ming"] * 3
+    # 2026-10-02: the garrison's own CAPTAINS are cleared too. The fold now counts
+    # captains' stat skills (hero skills are in no panel, GAME_RULES.md s.6t), and the
+    # fixture's Gen-15 captains carry stat rows that fold into this very
+    # [defender][Infantry][tough] bucket, which would confound the isolation of the
+    # Damage-Taken composition this test is about.
+    own.lead_heroes = {}
     enemy = profile_from_dict(d["enemy"])
     enemy.joiners = []
     con = construct.build(Matchup(own, enemy), apply_legacy_skills=False)

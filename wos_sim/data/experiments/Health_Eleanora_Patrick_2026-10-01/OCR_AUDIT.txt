@@ -1,0 +1,9 @@
+H01: exact OCR-to-verified stat-grid match = True
+H02: exact OCR-to-verified stat-grid match = True
+H03: exact OCR-to-verified stat-grid match = True
+H04: exact OCR-to-verified stat-grid match = True
+H05: exact OCR-to-verified stat-grid match = True
+H06: exact OCR-to-verified stat-grid match = True
+H07: exact OCR-to-verified stat-grid match = True
+H08: exact OCR-to-verified stat-grid match = True
+H09: exact OCR-to-verified stat-grid match = True
