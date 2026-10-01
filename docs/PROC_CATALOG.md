@@ -28,8 +28,11 @@ alone. This is exactly the boundary the Stage-6.8 router enforces (tier ≤ 6, f
 
 Modeling classes: `damage-mult` (× on a packet) · `extra-attack` (a literal second attack event)
 · `absorb` (flat damage offset per hit) · `defense-mult` (damage-taken ×) · `bypass-redirect`
-(attack strikes the backline directly) · `crit` (chance of +100% DD on that attack) ·
-`stat-proc` (temporary stat buff/debuff) · `next-attack` (packet on the next strike).
+(an EXTRA whole-stack attack that strikes the backline directly — the class's normal attack still
+happens; owner-confirmed 2026-10-01) · `crit` (chance of +100% DD on that attack) ·
+`stat-proc` (temporary stat buff/debuff) · `next-attack` (packet on the next strike) ·
+`per-attack` (a chance skill rolled per attacking class whose effect lasts THAT ATTACK ONLY — Mia
+S1, Flora S1, Reina S2; scope note in §3).
 
 **Opportunity streams (Stage-7A measured concept):** a proc's count is Binomial(N, p) where N is
 its stream size — `turns` (one roll per battle turn), `own_attack_events` (one roll per own
@@ -46,7 +49,7 @@ Gregory's crit and Rufus S3 roll **per attack event**; troop procs roll **per ow
 |---|---|---|---|---|---|---|---|---|
 | Crystal Shield I | Inf | FC3 | 0.25 | offset 36 flat damage | absorb | received (assumed) | subtractive per-hit — same math family as the Gatot budget B | unmeasured (see fiery-gate hypothesis, report §4.6) |
 | Crystal Shield II | Inf | FC5 | 0.375 | offset 36 flat damage | absorb | received (assumed) | as above | fiery-gate rows plausibly = its proc counter; identity OPEN |
-| Ambusher | Lan | T7 | 0.20 | attack strikes Marksmen directly (whole-stack redirect, GAME_RULES §6c) | bypass-redirect | **own_class_strikes (MEASURED)** | composition-layer absorption EXCEPTION: damage skips the Inf wall (T12_03 ground truth: wall stood, MM still lost 66%) | **CONFIRMED: pooled 76 triggers / 14 sides, consistent with p=0.20 (max_p=1.0)** |
+| Ambusher | Lan | T7 | 0.20 | an EXTRA attack by the whole Lancer stack strikes the Marksmen directly; the Lancers ALSO make their normal attack on the front that turn (GAME_RULES §6c item 3 — owner-confirmed 2026-10-01: extra attack, not a redirect that replaces the normal one) | bypass-redirect | **own_class_strikes (MEASURED)** | composition-layer absorption EXCEPTION: damage skips the Inf wall (T12_03 ground truth: wall stood, MM still lost 66%) | **CONFIRMED: pooled 76 triggers / 14 sides, consistent with p=0.20 (max_p=1.0)** |
 | Crystal Lance I | Lan | FC3 | 0.10 | double damage (+100%) | damage-mult | own_class_strikes (assumed) | ×2 on the A·L/(K·G) packet that turn | unmeasured-from-file |
 | Crystal Lance II | Lan | FC5 | 0.15 | double damage (+100%) | damage-mult | own_class_strikes (assumed) | as above | "blue blade" rows rates 0.14–0.32/turn — candidate, identity OPEN |
 | Incandescent Field I | Lan | FC8 | 0.10 | takes half damage | defense-mult | received (assumed) | ×0.5 on incoming packet | unmeasured-from-file |
@@ -82,6 +85,26 @@ Gregory's crit and Rufus S3 roll **per attack event**; troop procs roll **per ow
 Pure chance rows (probability p, no cadence). Effects are per-proc (`amount_per_proc`); the
 `amount` column is the workbook's EV fold. All from `load_skill_book()` 2026-07-21.
 
+> **Effect scope — per-attack skills affect THAT ATTACK ONLY (owner rule, Martin 2026-10-01).** A
+> skill worded "all troops' attack has an X% chance of …" / "grants all troops an X% chance of …" is
+> rolled per attacking class (the stream column below) and its effect belongs to the attack that
+> rolled it. Engine (`pvp_turn_engine._is_per_attack_effect`, `PATCH_NOTES.md` 2026-10-01): **Mia
+> S1, Flora S1 and Reina S2** — the only catalog skills that are per-attack with a modifier effect
+> and no multi-turn duration, pinned by `test_per_attack_effects.py` — scope their effect to the
+> classes that rolled: a Friend row reaches only those classes (Reina S2: the class that rolled the
+> dodge takes no NORMAL damage, skill damage still lands); a Foe Damage-Taken curse (Mia S1 "the
+> target", Flora S1) becomes extra damage DEALT by those classes in the NORMAL channel against the
+> row's receiver, never a status on the enemy. Copies of one skill share one status per turn (the
+> classes that rolled are unioned: a class's attack is affected once, chance 1-(1-p)^k). **Mia S2** is
+> stored as Damage Dealt (a direct-damage proc, field-for-field like Molly S2) — the T12_05 report's
+> `skill_kill_oracle` credits it 23 triggers / 32,814 direct kills. Per-attack skills whose text gives
+> a duration (Greg S2, Alonso S2, Rufus S3: "for 2 turns") are multi-turn statuses and unchanged;
+> the skills stored as direct-damage rows (Molly S2, Alonso S3, Philly S2, Gregory S2; the engine
+> rolls Freya S2, Nora S2, Reina S3, Viveca S2, Wayne S3 and Hector S3 per class the same way) were
+> already per attack. Before 2026-10-01 any one class's proc of Mia S1/S2, Flora S1 or Reina S2 was a
+> side-wide whole-turn status (live on 83–84 % / 79 % of turns; Reina's 20 % dodge made her whole
+> side immune to all damage on 46 %).
+
 | Hero | Slot | p | Per-proc effect | Modeling class | Stream | Status (RAW telemetry) |
 |---|---|---|---|---|---|---|
 | Lloyd | S3 | 0.4 | Friend ALL +50% Lethality | stat-proc | **turns (MEASURED — attack-event streams REJECTED p≤3e-5)** | **CONFIRMED @ per-turn: 72/[190,205] rate 0.35–0.38, p=0.60** |
@@ -90,14 +113,14 @@ Pure chance rows (probability p, no cadence). Effects are per-proc (`amount_per_
 | Gregory | S2 | 0.25 | crit: +100% DD on that attack | crit | **own/enemy attack events (per-TURN REJECTED p≈0)** | **CONFIRMED @ per-attack-event: 50/[120,215]; per-turn rate 0.58–0.63 impossible for p=0.25** |
 | Rufus | S3 | 0.2 | Foe ALL −50% Lethality, 2 turns | stat-proc (debuff) | **own attack events (per-turn & own-strikes REJECTED p≈0)** — workbook says `every=1 Strikes`; telemetry says ATTACKS (any own class), matching Martin's report_001 note "per own-side attack" → **workbook trigger_unit encoding correction candidate** | **CONFIRMED @ per-attack-event: 57/[220,327]** |
 | Freya | S2 | 0.5 | Friend Lancer +100% DD | damage-mult | turns/own-Lancer-strikes (own_attack_events rejected) | consistent: 20/[40,43] (1 report) |
-| Flora | S1 | 0.5 | Foe ALL +50% Damage Taken | stat-proc (debuff) | see report §4.6 — its counter EXCEEDS 1/turn (46–65 over 42–47 turns) ⇒ multi-roll stream proven, but "Flora proc skill" row identity is ingestion-labeled, not slot-certain | rate evidence only; slot mapping OPEN |
+| Flora | S1 | 0.5 | Foe ALL +50% Damage Taken | **per-attack** (a curse on the target: since 2026-10-01 extra damage dealt by the class that rolled it, NORMAL channel; no enemy status) | see report §4.6 — its counter EXCEEDS 1/turn (46–65 over 42–47 turns) ⇒ multi-roll stream proven, but "Flora proc skill" row identity is ingestion-labeled, not slot-certain | rate evidence only; slot mapping OPEN. Copies share one status per turn (Flora ladder 2026-09-30) |
 | Gisela | S2/S3 pair | — | — | — | — | ratio test is the internal validation row above |
 | Hector | S1 | 0.4 | −50% Damage Taken | defense-mult | unmeasured | not in RAW set |
 | Hector | S3 | 0.25 | +200% DD (discrete proc post-audit) | damage-mult | unmeasured | not in RAW set |
-| Mia | S1 | 0.5 | Target +50% Damage Taken (Target-receiver) | next-attack | unmeasured | RAW_02 Mia rows exist but icon-keyed, slot-uncertain — unmapped (honest) |
-| Mia | S2 | 0.5 | Friend ALL +50% Attack | stat-proc | unmeasured | — |
+| Mia | S1 | 0.5 | Target +50% Damage Taken (Target-receiver) | **per-attack** (a curse on the target: since 2026-10-01 +50% damage dealt by the class that rolled it against the enemy FRONT class, NORMAL channel) | per attacking class (owner rule 2026-10-01) | RAW_02 Mia rows exist but icon-keyed, slot-uncertain — unmapped (honest) |
+| Mia | S2 | 0.5 | +50% damage on that attack ("Lucky Charm"; stored as Friend Damage Dealt since 2026-10-01, was Attack stat rows) | damage-mult (direct-damage proc, field-for-field like Molly S2) | per attacking class (owner rule 2026-10-01) | T12_05 `skill_kill_oracle`: 23 triggers / 32,814 direct kills ⇒ a direct-damage proc; the engine's Mia S2 packets credit ≈30,200 kills per T12_05 battle (n=100, 9.7 triggers; it was 0 as a stat buff) |
 | Mia | S3 | 0.4 | Friend ALL −50% Damage Taken | stat-proc | unmeasured | — |
-| Reina | S2 | 0.2 | −100% Damage Taken | defense-mult | unmeasured | — |
+| Reina | S2 | 0.2 | −100% Damage Taken on NORMAL attacks ("dodging normal attacks"; category Normal since 2026-10-01, was Both) | **per-attack** (the class that rolled the dodge takes no normal damage that turn; skill damage still lands) | per attacking class (owner rule 2026-10-01) | — |
 | Reina | S3 | 0.25 | Friend Lancer +200% DD | damage-mult | unmeasured | — |
 | Philly | S2 | 0.25 | +200% DD | damage-mult | unmeasured | — |
 | Philly | S3 | 0.4 | −50% Damage Taken | defense-mult | unmeasured | — |
@@ -151,6 +174,10 @@ Martin-confirmed in report_001 notes and triangulated for Vulcanus S3 2026-07-18
 
 - Same-source reproc **refreshes** (merged window re-anchored on the NEWEST firing: max-start/max-expiry, so the pattern repeats all battle - fixed 2026-09-28, the pre-fix min-start merge silenced cadence==duration skills after their first window; `PATCH_NOTES.md`), never stacks — sole exception
   **Lynn S3** (`pvp_turn_engine.py` `_add_active_effect` / `_skill_allows_self_stacking`).
+- **Per-attack chance effects (Mia S1, Flora S1, Reina S2) are not windows** (2026-10-01): a
+  one-turn status scoped to the classes that rolled; copies firing on the same turn UNION their
+  classes (a class's attack is affected once), and an entry from an earlier turn is replaced, never
+  merged (`_add_active_effect`; `PATCH_NOTES.md`).
 - Composed DD/DT multipliers **floored at −100%** (`_stack_view`, `pvp_turn_engine.py`).
 - Temporary (chance/turn) stat buffs enter an **additive EV pool**; permanent stat skills compose
   multiplicatively with `mod_gamma` DR + `stat_floor` (assemble.py:87–116).
@@ -166,7 +193,8 @@ Martin-confirmed in report_001 notes and triangulated for Vulcanus S3 2026-07-18
 | stat-proc (A/L up, D/H down…) | same, via the stat monomial | temporary exponent-1 fold for the proc duration |
 | defense-mult / absorb | incoming packet / HP budget `D_l·H_l` | ×(1−r) per hit, or subtract flat offset per hit — the absorb family is mathematically the Gatot-budget shape (net = max(0, dmg − B)) |
 | extra-attack (Volley) | adds a second packet that turn | re-rolls downstream procs; advances attack counters (cadence interaction!) |
-| bypass-redirect (Ambusher, Cara-S3-like bursts) | the COMPOSITION layer | packet skips the Inf wall → backline pre-mortality while the wall stands (T12_03/T12_04 structural ground truth) |
+| bypass-redirect (Ambusher, Cara-S3-like bursts) | the COMPOSITION layer | an EXTRA packet skips the Inf wall (the class's normal packet on the front still happens) → backline pre-mortality while the wall stands (T12_03/T12_04 structural ground truth) |
+| per-attack (Mia S1, Flora S1, Reina S2) | the same packet / incoming packet of THAT class's normal attack only | ×(1+x) on the rolling class's normal packet (curse) or ×0 on the dodging class's incoming normal packet; never a whole-side whole-turn status (owner rule 2026-10-01) |
 | next-attack (Target rows) | one packet | routed to packets post-audit |
 
 Stream semantics measured so far: per-turn (buff-type chance procs) · per-attack-event (crit,

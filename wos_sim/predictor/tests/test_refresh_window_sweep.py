@@ -7,6 +7,12 @@ asserts that no timed modifier row is DARK (applied on fewer turns than its
 declared windows) or OVER (applied outside them). Reverting the
 _add_active_effect fix (min instead of max on starts_at) turns Ursar S2,
 Vulcanus S3, Dominic S2, Rufus S2/S3, Elif S3, Ahmose S3 and Logan S1 DARK.
+
+2026-10-01: the PER-ATTACK chance effects (Flora S1, Reina S2 here; Mia S1 is not
+in HEROES) have no window - each class's proc affects THAT ATTACK ONLY (owner
+rule, PATCH_NOTES.md) - so the sweep prints them as SKIP lines instead of
+auditing them as windows; test_per_attack_effects.py pins their scope. Before
+this change the two heroes were audited here as side-wide windows.
 """
 import subprocess
 import sys
@@ -37,6 +43,10 @@ class TestRefreshWindowSweep(unittest.TestCase):
         self.assertEqual(over, [], "\n".join(over))
         self.assertIn("(DARK) = 0", out)
         self.assertIn("(OVER) = 0", out)
+        # the skipped (per-attack) effects are exactly the two in HEROES - the skip
+        # must not quietly swallow ordinary timed skills
+        skipped = {tuple(l.split()[1:3]) for l in lines if l.startswith("SKIP")}
+        self.assertEqual(skipped, {("Flora", "skill_1"), ("Reina", "skill_2")})
 
 
 if __name__ == "__main__":

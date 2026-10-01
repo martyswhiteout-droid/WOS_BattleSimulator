@@ -10,6 +10,10 @@ fired turn for every skill, which is why Ahmose S1 printed an end-of-battle
 off-by-one; this version uses the engine's declared start.)
 DARK = applied on fewer turns than declared; OVER = applied on turns outside every
 declared window.
+PER-ATTACK chance effects (Mia S1, Flora S1, Reina S2 - owner rule 2026-10-01, PATCH_NOTES.md,
+pvp_turn_engine._is_per_attack_effect) have no window: each class's proc affects THAT ATTACK ONLY,
+so "applied on the union of the declared windows" is not their contract. They are printed as SKIP
+lines and pinned by predictor/tests/test_per_attack_effects.py instead.
 Run:  py scripts/refresh_window_sweep.py <repo_root> [Hero ...]   (e.g. "E:/WOS/Battle Simulator" Ursar Vulcanus)
 """
 import random
@@ -26,6 +30,7 @@ from wos_sim.predictor.profiles import ClassQuality, Matchup, SideProfile  # noq
 
 CL = ("Infantry", "Lancer", "Marksman")
 ST = ("Attack", "Defense", "Lethality", "Health")
+skipped = []   # (hero, slot) of per-attack chance effects, printed as SKIP lines
 
 
 def side(role, leads, pv):
@@ -74,6 +79,10 @@ def audit(hero, cls):
     for sk in defs:
         if sk.owner != hero or sk.role != "captain" or sk.is_passive:
             continue
+        if te._is_per_attack_effect(sk):
+            # no window to audit: the effect is scoped to the classes that rolled it
+            skipped.append((hero, sk.slot))
+            continue
         if te._is_mark_companion_skill(sk):
             starts = [f + 1 for f in fired.get("skill_1", [])]
         else:
@@ -119,4 +128,8 @@ for hero in heroes:
             over += 1
         print(f"{tag} {hero:12} {slot:8} {desc:34} activations={nf:4d} dur={dur} "
               f"declared={want:4d} applied={got:4d} missing={missing} extra={extra} T={T}")
+    while skipped:
+        s_hero, s_slot = skipped.pop(0)
+        print(f"SKIP {s_hero:12} {s_slot:8} per-attack chance effect: scoped to the classes that rolled it "
+              f"(predictor/tests/test_per_attack_effects.py)")
 print(f"\nSUMMARY: rows with missing turns (DARK) = {dark}; rows applied outside a declared window (OVER) = {over}")

@@ -286,6 +286,11 @@ class _ActiveEffect:
     skill: SkillDef
     starts_at: int
     expires_after: int
+    # PER-ATTACK chance effects only (see _is_per_attack_effect; owner rule
+    # 2026-10-01): the attacker classes whose attack rolled the proc this turn.
+    # Empty - the default, and ALWAYS the case for every other skill - means a
+    # side-wide status, exactly as before.
+    procced_classes: frozenset = frozenset()
 
 
 def _clone_units(units: Iterable[Unit]) -> dict[TroopType, TypeStack]:
@@ -638,11 +643,96 @@ def _status_key(skill: SkillDef) -> tuple:
     return (skill.source_id,)
 
 
+# =============================================================================
+# GUARDRAIL - PER-ATTACK CHANCE SKILLS AFFECT THAT ATTACK ONLY.
+# Owner rule (Martin, 2026-10-01): a hero skill worded "all troops' attack has
+# an X% chance of ..." (or "grants all troops an X% chance of ...") is ATTACK
+# based, not turn based: when it procs it affects THAT ATTACK ONLY. This engine
+# already ROLLS such skills per attacking class (_uses_per_attack_probability;
+# matches the measured trigger counts), but until 2026-10-01 it turned ANY
+# class's proc of a modifier-row skill with no multi-turn duration into ONE
+# side-wide status for the whole turn (_add_active_effect -> _build_mods applied
+# every row to every receiver): with three classes alive Mia S1 and S2 were live
+# on 83-84 % of turns, Flora S1 on 79 %, and Reina S2 (20 % chance to dodge
+# NORMAL attacks, stored as Friend Damage Taken -100 % on all three classes, both
+# damage channels) made her WHOLE side immune to ALL damage on 46 % of turns.
+# Now (PATCH_NOTES.md 2026-10-01):
+#   * _is_per_attack_effect(skill) picks these skills out; the catalog sweep in
+#     predictor/tests/test_per_attack_effects.py pins the set: Mia S1, Flora S1,
+#     Reina S2 (Mia S2 is now stored as direct damage, like Molly S2);
+#   * the _ActiveEffect carries the classes that rolled the proc;
+#   * _build_mods applies a Friend row only to those classes and turns a Foe
+#     Damage-Taken curse into extra damage DEALT by those classes (normal channel
+#     only, same size, against the row's receiver) instead of a status on the
+#     enemy (_apply_per_attack_row_to_mods);
+#   * duplicate copies (several joiners of one hero) still share ONE status per
+#     turn - the classes that rolled are UNIONED, so a class's attack is affected
+#     once however many copies procced for it (measured rule: copies of a chance
+#     skill share one status, Flora ladder 2026-09-30).
+# Per-attack skills that STATE a duration (Greg S2, Alonso S2, Rufus S3: "for 2
+# turns") are genuine multi-turn statuses and are NOT touched; same-wording
+# skills stored as direct-damage rows (Molly S2, Alonso S3, Philly S2, Gregory
+# S2) already behave per attack. The dice are unchanged (same rolls, same
+# trigger counters, same proc display) - only the SCOPE of the effect moved.
+# DO NOT "simplify" this back to a side-wide status.
+# =============================================================================
+def _is_per_attack_effect(skill: SkillDef) -> bool:
+    """True for a hero skill that is rolled PER ATTACKING CLASS and whose effect
+    is a modifier with no multi-turn duration: such a proc belongs to THAT
+    ATTACK ONLY (see the guardrail above). Troop and T12 skills, passives,
+    guaranteed (p = 1) skills, single-roll chance skills ("a 40 % chance of ...
+    for all troops"), direct-damage-only skills and any skill whose rows last
+    more than one turn are not per-attack effects."""
+    if skill.troop_skill is not None or skill.role not in ("captain", "joiner"):
+        return False
+    if skill.is_passive:
+        return False
+    prob = _skill_probability(skill)
+    if prob >= 1.0:
+        return False
+    if not _uses_per_attack_probability(skill, prob):
+        return False
+    if not _skill_has_modifier_rows(skill):
+        return False
+    return _skill_duration(skill) <= 1
+
+
+def _effect_procced_classes(skill: SkillDef,
+                            trigger_troops: Iterable[TroopType | None]) -> frozenset:
+    """The classes a firing carries into its _ActiveEffect: the classes that
+    rolled the proc for a per-attack effect, else empty (a side-wide status)."""
+    if not _is_per_attack_effect(skill):
+        return frozenset()
+    return frozenset(t for t in trigger_troops if t is not None)
+
+
 def _add_active_effect(active_effects: list[_ActiveEffect], effect: _ActiveEffect):
     if effect.skill.troop_skill or _skill_allows_self_stacking(effect.skill):
         active_effects.append(effect)
         return
     key = _status_key(effect.skill)
+    if effect.procced_classes:
+        # PER-ATTACK effect (guardrail above): a one-turn status scoped to the
+        # classes that rolled the proc. Copies of the same hero skill that fire
+        # on the SAME turn share the status and UNION their classes; an entry
+        # left over from an EARLIER turn is stale (it must never leak its
+        # classes into this turn - the generic merge below would, because it
+        # treats an abutting window as a refresh) and is replaced.
+        for idx, existing in enumerate(active_effects):
+            if _status_key(existing.skill) != key:
+                continue
+            if existing.procced_classes and existing.starts_at == effect.starts_at:
+                active_effects[idx] = _ActiveEffect(
+                    existing.skill,
+                    existing.starts_at,
+                    max(existing.expires_after, effect.expires_after),
+                    existing.procced_classes | effect.procced_classes,
+                )
+            else:
+                active_effects[idx] = effect
+            return
+        active_effects.append(effect)
+        return
     for idx, existing in enumerate(active_effects):
         if _status_key(existing.skill) != key:
             continue
@@ -1007,6 +1097,45 @@ def _apply_row_to_mods(mods: _Mods, row: SkillEffect, skill: SkillDef,
             mods.add_dd(target_side, troop, amount, row.damage_category)
 
 
+def _apply_per_attack_row_to_mods(mods: _Mods, row: SkillEffect,
+                                  effect: _ActiveEffect, a, d):
+    """Apply one row of a PER-ATTACK chance effect (see the guardrail above
+    _is_per_attack_effect): the proc belongs to the attacking classes that
+    rolled it, not to the whole side.
+
+    * FRIEND rows reach only the receivers that rolled (Reina S2: a class that
+      rolled the dodge takes no NORMAL damage this turn, the others do).
+    * FOE Damage-Taken rows are a curse on the attack's target (Mia S1 with the
+      TARGET receiver, Flora S1 with class receivers). They are NOT put on the
+      enemy as a status; each class that rolled instead deals the same extra
+      damage against the row's receiver(s) - the attacker-specific
+      damage-dealt-versus-target modifier troop skills already use
+      (_apply_troop_skill_to_mods), NORMAL channel only because the proc belongs
+      to that class's normal attack. A TARGET receiver resolves to the enemy
+      front class exactly as _receivers_for does for a status row.
+    * Any other FOE row keeps the side-wide behaviour of a status row. NONE
+      exists in the catalog today; test_per_attack_effects.py's catalog sweep
+      fails loudly if a new one appears so it gets a deliberate scope decision.
+    """
+    skill = effect.skill
+    procced = effect.procced_classes
+    if row.side == AffectingSide.FRIEND:
+        if row.receiver == EffectReceiver.TARGET or TroopType(row.receiver.value) in procced:
+            _apply_row_to_mods(mods, row, skill, a, d)
+        return
+    if row.attribute == SkillAttribute.DAMAGE_TAKEN:
+        target_side = _target_side_for(row, skill)
+        front = _front(_side_stacks(target_side, a, d))
+        amount = _row_amount(row)
+        for target_troop in _receivers_for(row, front.troop if front else None):
+            for src_troop in ORDER:
+                if src_troop in procced:
+                    mods.add_dd(skill.side, src_troop, amount, DamageCategory.NORMAL,
+                                target_troop=target_troop)
+        return
+    _apply_row_to_mods(mods, row, skill, a, d)
+
+
 def _apply_troop_skill_to_mods(mods: _Mods, skill: SkillDef, active: list[TroopSkill]):
     ts = skill.troop_skill
     if ts is None or ts.special is not None:
@@ -1276,6 +1405,11 @@ def _build_mods(base: _Mods, active: list[_ActiveEffect], turn: int, a, d,
             if not _row_active_for_effect(effect, row, turn):
                 continue
             if _row_is_direct_damage_for_skill(row, rows):
+                continue
+            if effect.procced_classes:
+                # per-attack chance effect: scoped to the classes that rolled
+                # the proc (guardrail above _is_per_attack_effect)
+                _apply_per_attack_row_to_mods(mods, row, effect, a, d)
                 continue
             _apply_row_to_mods(mods, row, effect.skill, a, d)
     return mods
@@ -1575,7 +1709,8 @@ def simulate_turns(a_units, d_units, skills: list[SkillDef], params=None,
                 if _should_track_active_effect(skill, dependent_mods):
                     starts_at = _effect_start_turn(skill, t)
                     _add_active_effect(active_effects, _ActiveEffect(
-                        skill, starts_at, starts_at + _skill_duration(skill) - 1))
+                        skill, starts_at, starts_at + _skill_duration(skill) - 1,
+                        _effect_procced_classes(skill, trigger_troops)))
                 for companion in _mark_companion_skills(skills, skill):
                     companion.triggers += len(trigger_troops)
                     starts_at = t + 1

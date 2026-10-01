@@ -666,6 +666,29 @@ def _normalize_skill_effect(effect: SkillEffect) -> SkillEffect:
         if e.receiver == EffectReceiver.INFANTRY:
             e = replace(e, receiver=EffectReceiver.TARGET, specific_target="Target")
 
+    if (e.hero == "Mia" and e.source == SkillSource.SKILL_2
+            and e.attribute == SkillAttribute.ATTACK):
+        # 2026-10-01 (owner decision, Martin; PATCH_NOTES.md): Mia S2 "Lucky Charm" reads
+        # "granting all troops' attack a 50% chance of dealing 10%/20%/30%/40%/50% more
+        # damage" - the SAME wording as Molly S2 and Alonso S3, which the workbook stores
+        # as Friend Damage Dealt rows (a direct-damage proc). The workbook stores Mia's
+        # three rows as Friend Attack STAT rows (category Offensive) instead, which the
+        # engine ran as a side-wide Attack buff on ~83% of turns. Real-report evidence:
+        # wos_sim/data/pvp_t12_report_005.json `skill_kill_oracle` lists Mia's second skill
+        # with 23 triggers and 32,814 direct kills, i.e. a direct-damage proc. Rewritten
+        # to Damage Dealt (category Damage Dealt) so the rows are field-for-field
+        # identical to Molly S2 (only hero and skill name differ).
+        e = replace(e, attribute=SkillAttribute.DAMAGE_DEALT,
+                    category=SkillCategory.DAMAGE_DEALT)
+
+    if e.hero == "Reina" and e.source == SkillSource.SKILL_2:
+        # 2026-10-01 (owner decision, Martin; PATCH_NOTES.md): Reina S2 "Swift Jive" =
+        # "grants all troops a 4%/8%/12%/16%/20% chance of dodging NORMAL attacks". The
+        # workbook stores Friend Damage Taken -100% per proc on all three classes with
+        # damage category Both, so a dodge also nullified skill-channel damage. The text
+        # says normal attacks only -> category Normal.
+        e = replace(e, damage_category=DamageCategory.NORMAL)
+
     if e.hero == "Wayne" and e.source == SkillSource.SKILL_2:
         e = replace(e, trigger_unit=TriggerUnit.STRIKES)
 

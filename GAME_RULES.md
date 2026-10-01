@@ -94,7 +94,8 @@ Final stat = TroopBase × (1 + Σ standard bonuses) × (1 + Σ special bonuses, 
   turns having AT LEAST ONE proc (1.48× and 1.83× rung 1; one-status
   predicts 1.6×/1.8×, additive 2.2×/3.0×, multiplicative 2.3×/3.2×).** The
   engine applies the one-status rule to all timed and chance-based Skill-1s
-  (Gordon, Logan; Alonso, Flora, Greg, Hector, Lynn, Mia, Molly, Natalia).
+  (Gordon, Logan; Alonso, Flora, Greg, Hector, Lynn, Mia, Molly, Natalia) -
+  scoped per attacking class for the per-attack skills (next bullet group).
   PASSIVE copies (Norah S1: 281/289/297/306 for 0-3 Lv1 copies; Wu Ming S1)
   DO stack.
 - Hero generation ≈ server age: gen 1 at day 0, +1 per 100 days; competitive
@@ -112,6 +113,29 @@ Final stat = TroopBase × (1 + Σ standard bonuses) × (1 + Σ special bonuses, 
   - **Received**: recipient-gated — as a trigger it counts hits received;
     as a duration/effect scope the effect only applies to units that were
     actually hit by the skill (a Lancer never touched is never affected).
+- **Per-attack chance skills affect THAT ATTACK ONLY (owner rule, Martin
+  2026-10-01).** A hero skill worded "all troops' attack has an X% chance of
+  …" (or "grants all troops an X% chance of …") is ATTACK based, not turn
+  based: each attacking class rolls it per attack (about 1.5 rolls a turn at
+  p = 0.5 with three classes alive - the report counters agree), and when it
+  procs it affects THAT ATTACK ONLY, never the whole side for the turn.
+  Corollaries: (a) a curse on the target (Mia S1 "cursing the target", Flora
+  S1 "increasing enemies' Damage Taken") is extra damage on the attack of the
+  class that rolled it, not a Damage-Taken status on the enemy; (b) a dodge
+  (Reina S2, "dodging normal attacks") protects only the class that rolled it,
+  from NORMAL attacks only - skill damage still lands; (c) several copies of
+  one skill still share ONE status per turn - the classes that rolled are
+  unioned, so a class's attack is affected once, with chance 1-(1-p)^k for k
+  copies (what the Flora ladder above measured). Per-attack skills whose text
+  GIVES a duration (Greg S2, Alonso S2, Rufus S3: "for 2 turns") are genuine
+  multi-turn statuses and last as written. Skills worded the same way that deal
+  damage directly (Molly S2, Alonso S3, Philly S2, Gregory S2, and Mia S2 "Lucky
+  Charm" - the T12_05 report credits it 23 triggers / 32,814 direct kills) are
+  direct-damage procs. Engine since 2026-10-01
+  (`pvp_turn_engine._is_per_attack_effect`; `PATCH_NOTES.md`); before that the
+  engine turned any one class's proc of Mia S1/S2, Flora S1 and Reina S2 into a
+  side-wide status for the whole turn (83-84 % / 79 % of turns; Reina's 20 %
+  dodge made her whole side immune to all damage on 46 % of turns).
 
 ## 4. Battle mechanics (CONFIRMED)
 
@@ -135,7 +159,11 @@ Final stat = TroopBase × (1 + Σ standard bonuses) × (1 + Σ special bonuses, 
 - **Damage absorption order: Infantry → Lancer → Marksman.** All attacks hit
   Infantry while any Infantry lives; then Lancers; then Marksmen.
 - **Exception — Ambusher (LANCERS ONLY)**: Lancer attacks have a 20% chance
-  to strike Marksmen directly from turn 1, bypassing the front line.
+  to strike Marksmen directly from turn 1, bypassing the front line. The
+  ambush is an EXTRA attack by the whole Lancer stack on the Marksmen - the
+  Lancers ALSO make their normal attack on the front that turn (owner-confirmed
+  2026-10-01; this is what the engine does: a second whole-stack packet aimed at
+  the backline on top of the Lancers' normal packet).
 - **Damage-scope convention**: any effect described as plain "damage"
   applies to BOTH normal and skill damage. Only effects explicitly scoped
   ("normal attack", "skill damage") are category-restricted. (E.g. Crystal
@@ -458,6 +486,10 @@ Rule answers (Martin, 2026-07-02) — ALL CONFIRMED:
    are rare.
 3. Ambusher proc = the WHOLE lancer stack's damage strikes the marksmen
    that attack event; the 20% is the chance per event, not a damage slice.
+   **Clarified 2026-10-01 (owner):** it is an EXTRA attack - the Lancers also
+   make their normal attack on the front line that turn; the ambush is not a
+   redirect that replaces it (the engine models it as an additional
+   whole-stack packet).
 4. Mid-turn retargeting is immediate when a class falls; Ambusher still
    procs when marksmen are already the front (no practical difference).
 5. r8 specials panel was erroneous - corrected to mirror r6 (data fixed).
