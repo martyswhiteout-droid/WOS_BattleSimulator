@@ -3,7 +3,8 @@
     py -m wos_sim.formula_research.stage8r_scoreboard            # everything
     py -m wos_sim.formula_research.stage8r_scoreboard --rows     # + one line per corpus row
 
-Every Type-1 corpus row is replayed two ways and scored with the blocking gate's REPRODUCED definition
+Every Type-1 corpus row (except the RELATIVE ONLY rows, listed separately as in the lab gate) is replayed two ways
+and scored with the blocking gate's REPRODUCED definition
 (`wos_sim/data/lab_baseline.json`, first key; `wos_sim.lab_gate.score_row`):
 
   GATE path       the gate's own profile converter (lab_gate.row_matchup) -> the inputs the app would see
@@ -376,12 +377,15 @@ def main(argv=None):
     baseline = lab_gate.load_baseline() or {}
     baseline_ids = set(baseline.get("reproduced", []))
     registry = {"cells": sources.build(rows), "construction": sources.construction(rows)}
-    results = [replay_row(r, registry, baseline_ids) for r in rows]
+    # Stage 8R R4b: relative-only rows (no Stat Bonuses panel ever captured) are never replayed or scored here,
+    # as in the lab gate; they are listed under their own status in [2]
+    rel_rows = [r for r in rows if lab_gate.is_relative_only(r)]
+    results = [replay_row(r, registry, baseline_ids) for r in rows if not lab_gate.is_relative_only(r)]
     by_id = {r["id"]: r for r in results}
 
     print("=" * 110)
-    print("STAGE 8R / R0 -- lab_engine offline scoreboard (corpus rows: %d, generated %s)"
-          % (len(rows), corpus.get("generated_at")))
+    print("STAGE 8R / R0 -- lab_engine offline scoreboard (corpus rows: %d, of which %d RELATIVE ONLY; generated %s)"
+          % (len(rows), len(rel_rows), corpus.get("generated_at")))
     print("REPRODUCED = the lab gate's definition (wos_sim/data/lab_baseline.json `_definition`)")
     print("=" * 110)
 
@@ -405,6 +409,12 @@ def main(argv=None):
     print("\n[2] SCOREBOARD per corpus family")
     gate_tot = print_family_table(results, "gate")
     print_family_table(results, "validator")
+    if rel_rows:
+        print(f"\n  {lab_gate.RELATIVE_ONLY_LABEL}: {len(rel_rows)} rows, not replayed on either path "
+              "(not in the tables above):")
+        for r in rel_rows:
+            print(f"    {r['folder'][:30]:30} {r['id'][:66]:66} "
+                  f"{(r.get('relative_only') or {}).get('evidence_role', '')[:48]}")
 
     # ------------------------------------------------------------------ acceptance
     print("\n[3] R0 ACCEPTANCE (2026-10-02 review), GATE path")
@@ -577,7 +587,8 @@ def main(argv=None):
             print(f"    {r['id'][:70]:70} obs {r['obs']:16} | {one(g)} | {one(p)}")
     if args.json:
         with open(args.json, "w", encoding="utf-8") as fh:
-            json.dump({"results": results, "sections": {k: [list(x) for x in v] for k, v in sec.items()}},
+            json.dump({"results": results, "relative_only": [r["id"] for r in rel_rows],
+                       "sections": {k: [list(x) for x in v] for k, v in sec.items()}},
                       fh, indent=1, default=str)
     return 0
 

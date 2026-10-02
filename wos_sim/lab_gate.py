@@ -35,6 +35,12 @@ without the row -- no longer reproduces it; EVIDENCE otherwise, whatever the siz
 stores the cell's value.  A dropped EVIDENCE row fails the verdict; a dropped SOURCE row fails too unless
 `source_drops_accepted` retires it with a dated reason AND one of its SOURCE cells has a new value.
 `--tag-sources` refreshes the tags of the listed rows (adds no id); `--accept-improved` tags the rows it adds.
+
+RELATIVE ONLY (Stage 8R R4b, 2026-10-02).  A corpus row with ``row_kind == "relative_only"`` (the v9 / v9b / v9c
+ladders: no Stat Bonuses panel was ever captured) can never be scored absolutely.  It is listed in its own status,
+RELATIVE ONLY (scored by the R5 acceptance script, not by the absolute definition), before any conversion: it is never
+NOT EXPRESSIBLE, never NOT REPRODUCED, never in the ratchet, and the facade is not called for it.  The REPRODUCED
+definition above is unchanged.
 """
 from __future__ import annotations
 
@@ -62,7 +68,15 @@ REAL_N = 200
 REPRODUCED = "REPRODUCED"
 NOT_REPRODUCED = "NOT REPRODUCED"
 NOT_EXPRESSIBLE = "NOT EXPRESSIBLE"
-STATUSES = (REPRODUCED, NOT_REPRODUCED, NOT_EXPRESSIBLE)
+RELATIVE_ONLY = "RELATIVE ONLY"
+RELATIVE_ONLY_LABEL = "RELATIVE ONLY (scored by the R5 acceptance script, not by the absolute definition)"
+STATUSES = (REPRODUCED, NOT_REPRODUCED, NOT_EXPRESSIBLE, RELATIVE_ONLY)
+#: the corpus row kind that is never scored absolutely (build_corpus.RELATIVE_ONLY_FOLDERS)
+RELATIVE_ROW_KIND = "relative_only"
+
+
+def is_relative_only(row: dict) -> bool:
+    return row.get("row_kind") == RELATIVE_ROW_KIND
 
 #: corpus spelling -> the catalog's spelling (the same hero)
 HERO_ALIASES = {"norah": "Nora"}
@@ -566,6 +580,10 @@ class RowResult:
 
 def replay_row(row: dict, n: int = N_RUNS, seed: int = SEED) -> RowResult:
     base = dict(id=row["id"], folder=row.get("folder", "?"))
+    if is_relative_only(row):
+        # never converted, never sent to the facade, never a miss: its own status (module docstring)
+        role = (row.get("relative_only") or {}).get("evidence_role", "")
+        return RowResult(status=RELATIVE_ONLY, detail=RELATIVE_ONLY_LABEL + (f"; {role}" if role else ""), **base)
     try:
         matchup, notes = row_matchup(row)
     except NotExpressible as e:
@@ -743,13 +761,15 @@ def is_confident_wrong(real_winner: str, p_win: float, flagged: bool) -> bool:
 def print_lab_report(results, corpus: dict, baseline: dict | None, out=print) -> None:
     status = Counter(r.status for r in results)
     out(f"    corpus rows: {len(results)}   {REPRODUCED}: {status[REPRODUCED]}   {NOT_REPRODUCED}: "
-        f"{status[NOT_REPRODUCED]}   {NOT_EXPRESSIBLE}: {status[NOT_EXPRESSIBLE]}")
+        f"{status[NOT_REPRODUCED]}   {NOT_EXPRESSIBLE}: {status[NOT_EXPRESSIBLE]}   {RELATIVE_ONLY}: "
+        f"{status[RELATIVE_ONLY]}")
     scored = status[REPRODUCED] + status[NOT_REPRODUCED]
     if scored:
         out(f"    scored rows reproduced: {status[REPRODUCED]}/{scored} ({100.0 * status[REPRODUCED] / scored:.1f} %)")
-    out(f"\n    {'corpus family (folder)':32} {'rows':>5} {'REPRO':>6} {'NOT REPRO':>10} {'NOT EXPR':>9}")
+    out(f"\n    {'corpus family (folder)':32} {'rows':>5} {'REPRO':>6} {'NOT REPRO':>10} {'NOT EXPR':>9} {'REL ONLY':>9}")
     for folder, c in counts_by_folder(results).items():
-        out(f"    {folder[:32]:32} {sum(c.values()):5d} {c[REPRODUCED]:6d} {c[NOT_REPRODUCED]:10d} {c[NOT_EXPRESSIBLE]:9d}")
+        out(f"    {folder[:32]:32} {sum(c.values()):5d} {c[REPRODUCED]:6d} {c[NOT_REPRODUCED]:10d} {c[NOT_EXPRESSIBLE]:9d}"
+            f" {c[RELATIVE_ONLY]:9d}")
     by_path: dict = {}
     for r in results:
         if r.answer is not None:
@@ -773,6 +793,12 @@ def print_lab_report(results, corpus: dict, baseline: dict | None, out=print) ->
         out("\n    NOT EXPRESSIBLE (not scored):")
         for f, k in why.most_common():
             out(f"      {k:4d}  {f}")
+    rel = [r for r in results if r.status == RELATIVE_ONLY]
+    if rel:
+        out(f"\n    {RELATIVE_ONLY_LABEL}: {len(rel)} rows (never a miss, never NOT EXPRESSIBLE, never in the ratchet)")
+        for r in sorted(rel, key=lambda x: x.id):
+            role = r.detail[len(RELATIVE_ONLY_LABEL):].lstrip("; ") or "-"
+            out(f"      {r.id[:64]:64} {role[:60]}")
     assumed = Counter(n for r in results if r.status != NOT_EXPRESSIBLE for n in r.notes)
     if assumed:
         out("\n    scored rows that carry a corpus-level reading (kept, counted above):")

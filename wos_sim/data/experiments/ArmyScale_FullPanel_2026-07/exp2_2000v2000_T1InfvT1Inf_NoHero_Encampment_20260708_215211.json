@@ -1,0 +1,161 @@
+{
+  "schema_version": 2,
+  "_type": "mirror_encampment",
+  "type": 1,
+  "battle_date": "2026-07-08 21:52:11",
+  "recommended_filename": "exp2_2000v2000_T1InfvT1Inf_NoHero_Encampment_20260708_215211.json",
+  "setup": "2,000 Lv 1.0 Infantry (沃草泥的馬) attacking 2,000 Lv 1.0 Infantry (Colonel Müller) in an alliance-free open-field encampment, no heroes on either side; deterministic.",
+  "outcome": {
+    "winner": "attacker",
+    "attacker_result": "victory",
+    "defender_result": "defeat"
+  },
+  "turn_inference": null,
+  "attacker": {
+    "name": "沃草泥的馬",
+    "state": null,
+    "alliance": null,
+    "coords": "X:766 Y:484",
+    "role": "attacker",
+    "power_loss": -1593,
+    "troops": 2000,
+    "losses": 0,
+    "injured": 531,
+    "lightly_injured": 985,
+    "survivors": 484,
+    "kills": null,
+    "deployed_class": "Infantry",
+    "tier_display": "Lv 1.0",
+    "t12_skill_levels": null,
+    "stats_pct": {
+      "Infantry": {
+        "Attack": 176.2,
+        "Defense": 169.0,
+        "Lethality": 109.7,
+        "Health": 109.3
+      },
+      "Lancer": {
+        "Attack": 182.7,
+        "Defense": 163.0,
+        "Lethality": 135.5,
+        "Health": 134.1
+      },
+      "Marksman": {
+        "Attack": 176.2,
+        "Defense": 166.0,
+        "Lethality": 129.1,
+        "Health": 129.0
+      }
+    },
+    "stats_capture": {
+      "attack_defense": "visible",
+      "lethality_health": "visible",
+      "notes": "Full 3x4 Stat Bonuses panel captured 2026-07-09 (missing before); re-verified against Martin's screenshot 2026-07-25."
+    },
+    "lead_heroes": null,
+    "hero_skills": [],
+    "troop_passives_active": [
+      {
+        "class": "Infantry",
+        "skill": "Master Brawler",
+        "unlock": "T1",
+        "effect": "+10% attack damage to Lancers",
+        "applies_in_this_battle": false,
+        "reason": "opponent fields no Lancers"
+      }
+    ],
+    "specials": []
+  },
+  "defender": {
+    "name": "Colonel Müller",
+    "state": null,
+    "alliance": null,
+    "coords": "X:767 Y:486",
+    "role": "defender",
+    "power_loss": -2100,
+    "troops": 2000,
+    "losses": 0,
+    "injured": 700,
+    "lightly_injured": 1300,
+    "survivors": 0,
+    "kills": null,
+    "deployed_class": "Infantry",
+    "tier_display": "Lv 1.0",
+    "t12_skill_levels": null,
+    "stats_pct": {
+      "Infantry": {
+        "Attack": 174.3,
+        "Defense": 153.0,
+        "Lethality": 112.0,
+        "Health": 108.7
+      },
+      "Lancer": {
+        "Attack": 178.6,
+        "Defense": 150.7,
+        "Lethality": 105.3,
+        "Health": 102.6
+      },
+      "Marksman": {
+        "Attack": 178.6,
+        "Defense": 155.7,
+        "Lethality": 121.2,
+        "Health": 118.6
+      }
+    },
+    "stats_capture": {
+      "attack_defense": "visible",
+      "lethality_health": "visible",
+      "notes": "Full 3x4 Stat Bonuses panel captured 2026-07-09 (missing before); re-verified against Martin's screenshot 2026-07-25."
+    },
+    "lead_heroes": null,
+    "hero_skills": [],
+    "troop_passives_active": [
+      {
+        "class": "Infantry",
+        "skill": "Master Brawler",
+        "unlock": "T1",
+        "effect": "+10% attack damage to Lancers",
+        "applies_in_this_battle": false,
+        "reason": "opponent fields no Lancers"
+      }
+    ],
+    "specials": []
+  },
+  "notes": [
+    "PROVENANCE: transcribed 2026-10-02 (Stage 8R R4b) from wos_sim/data/experiments/exp2_mirror_2k.json, a pre-v2 summary file that the corpus tagged legacy_unverified (a FORMAT tag, not a verdict). Captured: winner and casualties confirmed by Martin 2026-07-08; the full Stat Bonuses panel captured 2026-07-09 (only Infantry Attack was captured before). Re-verified 2026-07-25 against Martin's screenshot: timestamp, both players and coordinates, troops, losses / injured / lightly injured / survivors, the full Stat Bonuses panel and the formation icon row (one Infantry stack per side, 'Lv 1.0'); no heroes (Martin-confirmed; no Skill Details panel). No screenshot of this battle is stored in the repo.",
+    "Report coordinates X:766 Y:486 (source field report_coords).",
+    "Open-field encampment: no alliance on either side (source: 'no alliance = no garrison research bonus').",
+    "Not a stat mirror: attacker minus defender, Infantry row: Attack +1.9, Defense +16.0, Lethality -2.3, Health +0.6 (source KEY_FINDING).",
+    "Same-class battle: every T1 counter passive targets a class that is not present.",
+    "Same two accounts and panels as exp1 at one tenth of the count (source setup)."
+  ],
+  "source_images": [
+    "battle_overview",
+    "stat_bonuses_attacker",
+    "stat_bonuses_defender",
+    "formation_icon_row",
+    "transcribed_from:wos_sim/data/experiments/exp2_mirror_2k.json"
+  ],
+  "_extraction": {
+    "extracted_by": "claude-opus-5.5 (Stage 8R R4b: transcription of the legacy summary file; no new OCR)",
+    "timestamp": "2026-10-02",
+    "ocr_confidence": "high",
+    "manual_overrides": [
+      "Transcribed field-for-field from exp2_mirror_2k.json; no value was added that the file does not record (derived values are named as such).",
+      "Source 'class' -> deployed_class; formation[0].tier_display -> tier_display; outcome text 'ATTACKER VICTORY' -> winner attacker.",
+      "ocr_confidence reflects the source file's own verification statement: 'high' where Martin confirmed or screenshot-re-verified the record, 'medium' where the file says only captured/OCR'd"
+    ]
+  },
+  "_validation": {
+    "arithmetic_checks": "pass",
+    "missing": [
+      "attacker.state",
+      "defender.state",
+      "attacker.kills",
+      "defender.kills"
+    ],
+    "suspicions": [
+      "The source's _corrections_2026_07_25 note says 'Power-loss values already on file (-15,924 attacker / -21,000 defender) MATCH the screenshot'. Those are exp1's values; this file records -1,593 / -2,100. The note reads as copied from exp1, so it does not verify exp2's power loss. The recorded -1,593 / -2,100 were kept as recorded."
+    ]
+  }
+}

@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-10-02T11:35:58",
+  "generated_at": "2026-10-02T13:43:35",
   "generator": "build_corpus.py",
-  "row_count": 267,
+  "row_count": 279,
   "rows": [
     {
       "id": "AV01_minimart_v_MartysOtherFarm_1v4_T6InfvT1Inf_Gatot_Ahmose_ViperL1_20261002_003701",
@@ -955,6 +955,1084 @@
       "flags": [],
       "corrections_applied": [],
       "notes_excerpt": "41 FC1 Lv.6.0 Lancer attacker Alpaca versus 1 ordinary Lv.1.0 Infantry defender Colonel Mueller with Gatot."
+    },
+    {
+      "id": "exp1_20000v20000_T1InfvT1Inf_NoHero_Encampment_20260708_214341",
+      "source_kind": "json",
+      "source_path": "wos_sim/data/experiments/ArmyScale_FullPanel_2026-07/exp1_20000v20000_T1InfvT1Inf_NoHero_Encampment_20260708_214341.json",
+      "source_refs": [],
+      "folder": "ArmyScale_FullPanel_2026-07",
+      "battle_ts": "2026-07-08 21:43:41",
+      "attacker": {
+        "name": "沃草泥的馬",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 1,
+            "fc": null,
+            "count": 20000,
+            "base": {
+              "A": 1,
+              "D": 4,
+              "L": 1,
+              "H": 6
+            },
+            "panel_pct": {
+              "Attack": 176.2,
+              "Defense": 169.0,
+              "Lethality": 109.7,
+              "Health": 109.3
+            },
+            "eff": {
+              "A": 2.762,
+              "D": 10.76,
+              "L": 2.097,
+              "H": 12.558
+            }
+          }
+        ],
+        "heroes": [],
+        "casualties": {
+          "troops": 20000,
+          "losses": 0,
+          "injured": 5308,
+          "lightly_injured": 9855,
+          "survivors": 4837,
+          "kills": null
+        }
+      },
+      "defender": {
+        "name": "Colonel Müller",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 1,
+            "fc": null,
+            "count": 20000,
+            "base": {
+              "A": 1,
+              "D": 4,
+              "L": 1,
+              "H": 6
+            },
+            "panel_pct": {
+              "Attack": 174.3,
+              "Defense": 153.0,
+              "Lethality": 112.0,
+              "Health": 108.7
+            },
+            "eff": {
+              "A": 2.743,
+              "D": 10.12,
+              "L": 2.12,
+              "H": 12.522
+            }
+          }
+        ],
+        "heroes": [],
+        "casualties": {
+          "troops": 20000,
+          "losses": 0,
+          "injured": 7000,
+          "lightly_injured": 13000,
+          "survivors": 0,
+          "kills": null
+        }
+      },
+      "outcome": {
+        "winner": "attacker",
+        "turns": null,
+        "turns_range": null,
+        "turn_method": null,
+        "clock": {
+          "side": null,
+          "hero": null,
+          "skill": null,
+          "triggers": null
+        }
+      },
+      "determinism": "clean",
+      "flags": [
+        "no_turn_clock"
+      ],
+      "corrections_applied": [],
+      "notes_excerpt": "20,000 Lv 1.0 Infantry (沃草泥的馬) attacking 20,000 Lv 1.0 Infantry (Colonel Müller) in an alliance-free open-field encampment, no heroes on either side; deterministic.",
+      "provenance": "transcribed 2026-10-02 (Stage 8R R4b) from wos_sim/data/experiments/exp1_mirror_20k.json, a pre-v2 summary file that the corpus tagged legacy_unverified (a FORMAT tag, not a verdict). Captured: winner and casualties confirmed by Martin 2026-07-08; the full Stat Bonuses panel captured 2026-07-09 (missing before). Re-verified 2026-07-25 against Martin's screenshot: timestamp, both players and coordinates, troops, losses / injured / lightly injured / survivors, the full Stat Bonuses panel and the formation icon row (one Infantry stack per side, 'Lv 1.0'); no heroes (Martin-confirmed; no Skill Details panel). No screenshot of this battle is stored in the repo.",
+      "supersedes": "exp1_mirror_20k"
+    },
+    {
+      "id": "exp2_2000v2000_T1InfvT1Inf_NoHero_Encampment_20260708_215211",
+      "source_kind": "json",
+      "source_path": "wos_sim/data/experiments/ArmyScale_FullPanel_2026-07/exp2_2000v2000_T1InfvT1Inf_NoHero_Encampment_20260708_215211.json",
+      "source_refs": [],
+      "folder": "ArmyScale_FullPanel_2026-07",
+      "battle_ts": "2026-07-08 21:52:11",
+      "attacker": {
+        "name": "沃草泥的馬",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 1,
+            "fc": null,
+            "count": 2000,
+            "base": {
+              "A": 1,
+              "D": 4,
+              "L": 1,
+              "H": 6
+            },
+            "panel_pct": {
+              "Attack": 176.2,
+              "Defense": 169.0,
+              "Lethality": 109.7,
+              "Health": 109.3
+            },
+            "eff": {
+              "A": 2.762,
+              "D": 10.76,
+              "L": 2.097,
+              "H": 12.558
+            }
+          }
+        ],
+        "heroes": [],
+        "casualties": {
+          "troops": 2000,
+          "losses": 0,
+          "injured": 531,
+          "lightly_injured": 985,
+          "survivors": 484,
+          "kills": null
+        }
+      },
+      "defender": {
+        "name": "Colonel Müller",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 1,
+            "fc": null,
+            "count": 2000,
+            "base": {
+              "A": 1,
+              "D": 4,
+              "L": 1,
+              "H": 6
+            },
+            "panel_pct": {
+              "Attack": 174.3,
+              "Defense": 153.0,
+              "Lethality": 112.0,
+              "Health": 108.7
+            },
+            "eff": {
+              "A": 2.743,
+              "D": 10.12,
+              "L": 2.12,
+              "H": 12.522
+            }
+          }
+        ],
+        "heroes": [],
+        "casualties": {
+          "troops": 2000,
+          "losses": 0,
+          "injured": 700,
+          "lightly_injured": 1300,
+          "survivors": 0,
+          "kills": null
+        }
+      },
+      "outcome": {
+        "winner": "attacker",
+        "turns": null,
+        "turns_range": null,
+        "turn_method": null,
+        "clock": {
+          "side": null,
+          "hero": null,
+          "skill": null,
+          "triggers": null
+        }
+      },
+      "determinism": "clean",
+      "flags": [
+        "no_turn_clock"
+      ],
+      "corrections_applied": [],
+      "notes_excerpt": "2,000 Lv 1.0 Infantry (沃草泥的馬) attacking 2,000 Lv 1.0 Infantry (Colonel Müller) in an alliance-free open-field encampment, no heroes on either side; deterministic.",
+      "provenance": "transcribed 2026-10-02 (Stage 8R R4b) from wos_sim/data/experiments/exp2_mirror_2k.json, a pre-v2 summary file that the corpus tagged legacy_unverified (a FORMAT tag, not a verdict). Captured: winner and casualties confirmed by Martin 2026-07-08; the full Stat Bonuses panel captured 2026-07-09 (only Infantry Attack was captured before). Re-verified 2026-07-25 against Martin's screenshot: timestamp, both players and coordinates, troops, losses / injured / lightly injured / survivors, the full Stat Bonuses panel and the formation icon row (one Infantry stack per side, 'Lv 1.0'); no heroes (Martin-confirmed; no Skill Details panel). No screenshot of this battle is stored in the repo.",
+      "supersedes": "exp2_mirror_2k"
+    },
+    {
+      "id": "exp3a_10000v10000_T6LanvT6MM_NoSkills",
+      "source_kind": "json",
+      "source_path": "wos_sim/data/experiments/ArmyScale_FullPanel_2026-07/exp3a_10000v10000_T6LanvT6MM_NoSkills.json",
+      "source_refs": [],
+      "folder": "ArmyScale_FullPanel_2026-07",
+      "battle_ts": null,
+      "attacker": {
+        "name": null,
+        "classes": [
+          {
+            "cls": "Lancer",
+            "tier": 6,
+            "fc": null,
+            "count": 10000,
+            "base": {
+              "A": 10,
+              "D": 8,
+              "L": 11,
+              "H": 7
+            },
+            "panel_pct": {
+              "Attack": 182.7,
+              "Defense": 163.0,
+              "Lethality": 135.5,
+              "Health": 134.1
+            },
+            "eff": {
+              "A": 28.27,
+              "D": 21.04,
+              "L": 25.905,
+              "H": 16.387
+            }
+          }
+        ],
+        "heroes": [],
+        "casualties": {
+          "troops": 10000,
+          "losses": null,
+          "injured": null,
+          "lightly_injured": null,
+          "survivors": 4205,
+          "kills": null
+        }
+      },
+      "defender": {
+        "name": null,
+        "classes": [
+          {
+            "cls": "Marksman",
+            "tier": 6,
+            "fc": null,
+            "count": 10000,
+            "base": {
+              "A": 11,
+              "D": 7,
+              "L": 12,
+              "H": 7
+            },
+            "panel_pct": {
+              "Attack": 179.1,
+              "Defense": 155.7,
+              "Lethality": 121.2,
+              "Health": 118.6
+            },
+            "eff": {
+              "A": 30.701,
+              "D": 17.899,
+              "L": 26.544,
+              "H": 15.302
+            }
+          }
+        ],
+        "heroes": [],
+        "casualties": {
+          "troops": 10000,
+          "losses": null,
+          "injured": null,
+          "lightly_injured": null,
+          "survivors": 0,
+          "kills": null
+        }
+      },
+      "outcome": {
+        "winner": "attacker",
+        "turns": null,
+        "turns_range": null,
+        "turn_method": null,
+        "clock": {
+          "side": null,
+          "hero": null,
+          "skill": null,
+          "triggers": null
+        }
+      },
+      "determinism": "clean",
+      "flags": [
+        "no_turn_clock",
+        "survivors_marked_approximate"
+      ],
+      "corrections_applied": [
+        {
+          "flag": "survivors_marked_approximate",
+          "reason": "Stage 8R R4b (2026-10-02): exp3a_lancer.json's outcome text reads 'LANCER (attacker) WON, ~4205 survivors (42%)' while its survivors field records 4205; whether 4205 is exact is not stated, and the lab gate scores survivors exactly. Confirm against the screenshot."
+        }
+      ],
+      "notes_excerpt": "10,000 Lv 6.0 Lancer attacking 10,000 Lv 6.0 Marksman, no skills or procs; deterministic.",
+      "provenance": "transcribed 2026-10-02 (Stage 8R R4b) from wos_sim/data/experiments/exp3a_lancer.json, a pre-v2 summary file that the corpus tagged legacy_unverified (a FORMAT tag). Captured: panels 2026-07-09 from attachment 2; winner and attacker survivors per Martin; class per side confirmed by Martin 2026-07-25 (Lancer = winning attacker, Marksman = losing defender). Not re-verified: casualty split, names, coordinates, timestamp (none recorded). No screenshot of this battle is stored in the repo.",
+      "supersedes": "exp3a_lancer"
+    },
+    {
+      "id": "exp4_10000v10000_T6InfvT6Lan_HeroesNoSkill",
+      "source_kind": "json",
+      "source_path": "wos_sim/data/experiments/ArmyScale_FullPanel_2026-07/exp4_10000v10000_T6InfvT6Lan_HeroesNoSkill.json",
+      "source_refs": [],
+      "folder": "ArmyScale_FullPanel_2026-07",
+      "battle_ts": null,
+      "attacker": {
+        "name": null,
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 6,
+            "fc": null,
+            "count": 10000,
+            "base": {
+              "A": 7,
+              "D": 10,
+              "L": 6,
+              "H": 12
+            },
+            "panel_pct": {
+              "Attack": 199.2,
+              "Defense": 192.0,
+              "Lethality": 119.7,
+              "Health": 119.3
+            },
+            "eff": {
+              "A": 20.944,
+              "D": 29.2,
+              "L": 13.182,
+              "H": 26.316
+            }
+          }
+        ],
+        "heroes": [],
+        "casualties": {
+          "troops": 10000,
+          "losses": 0,
+          "injured": 1913,
+          "lightly_injured": 3551,
+          "survivors": 4536,
+          "kills": null
+        }
+      },
+      "defender": {
+        "name": null,
+        "classes": [
+          {
+            "cls": "Lancer",
+            "tier": 6,
+            "fc": null,
+            "count": 10000,
+            "base": {
+              "A": 10,
+              "D": 8,
+              "L": 11,
+              "H": 7
+            },
+            "panel_pct": {
+              "Attack": 189.1,
+              "Defense": 160.7,
+              "Lethality": 115.3,
+              "Health": 112.6
+            },
+            "eff": {
+              "A": 28.91,
+              "D": 20.856,
+              "L": 23.683,
+              "H": 14.882
+            }
+          }
+        ],
+        "heroes": [],
+        "casualties": {
+          "troops": 10000,
+          "losses": null,
+          "injured": null,
+          "lightly_injured": null,
+          "survivors": 0,
+          "kills": null
+        }
+      },
+      "outcome": {
+        "winner": "attacker",
+        "turns": null,
+        "turns_range": null,
+        "turn_method": null,
+        "clock": {
+          "side": null,
+          "hero": null,
+          "skill": null,
+          "triggers": null
+        }
+      },
+      "determinism": "clean",
+      "flags": [
+        "no_turn_clock"
+      ],
+      "corrections_applied": [],
+      "notes_excerpt": "10,000 Lv 6.0 Infantry attacking 10,000 Lv 6.0 Lancer in an encampment, heroes without skills; deterministic.",
+      "provenance": "transcribed 2026-10-02 (Stage 8R R4b) from wos_sim/data/experiments/exp4_inf_vs_lancer.json, a pre-v2 summary file that the corpus tagged legacy_unverified (a FORMAT tag). Captured: winner and attacker casualties confirmed by Martin 2026-07-09; full Stat Bonuses panel captured 2026-07-09 (only Infantry Attack was noted before). Not re-verified since; names, coordinates, timestamp and the defender's casualty split were never recorded. No screenshot of this battle is stored in the repo.",
+      "supersedes": "exp4_inf_vs_lancer"
+    },
+    {
+      "id": "exp4b_10000v10000_T6InfvT6Lan_NoHeroSkillProcs",
+      "source_kind": "json",
+      "source_path": "wos_sim/data/experiments/ArmyScale_FullPanel_2026-07/exp4b_10000v10000_T6InfvT6Lan_NoHeroSkillProcs.json",
+      "source_refs": [],
+      "folder": "ArmyScale_FullPanel_2026-07",
+      "battle_ts": null,
+      "attacker": {
+        "name": null,
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 6,
+            "fc": null,
+            "count": 10000,
+            "base": {
+              "A": 7,
+              "D": 10,
+              "L": 6,
+              "H": 12
+            },
+            "panel_pct": {
+              "Attack": 199.2,
+              "Defense": 192.0,
+              "Lethality": 119.7,
+              "Health": 119.3
+            },
+            "eff": {
+              "A": 20.944,
+              "D": 29.2,
+              "L": 13.182,
+              "H": 26.316
+            }
+          }
+        ],
+        "heroes": [],
+        "casualties": {
+          "troops": 10000,
+          "losses": 0,
+          "injured": 2002,
+          "lightly_injured": 3716,
+          "survivors": 4282,
+          "kills": null
+        }
+      },
+      "defender": {
+        "name": "[Rfj] Colonel Muller",
+        "classes": [
+          {
+            "cls": "Lancer",
+            "tier": 6,
+            "fc": null,
+            "count": 10000,
+            "base": {
+              "A": 10,
+              "D": 8,
+              "L": 11,
+              "H": 7
+            },
+            "panel_pct": {
+              "Attack": 194.1,
+              "Defense": 165.7,
+              "Lethality": 115.3,
+              "Health": 112.6
+            },
+            "eff": {
+              "A": 29.41,
+              "D": 21.256,
+              "L": 23.683,
+              "H": 14.882
+            }
+          }
+        ],
+        "heroes": [],
+        "casualties": {
+          "troops": 10000,
+          "losses": 0,
+          "injured": 3500,
+          "lightly_injured": 6500,
+          "survivors": 0,
+          "kills": null
+        }
+      },
+      "outcome": {
+        "winner": "attacker",
+        "turns": null,
+        "turns_range": null,
+        "turn_method": null,
+        "clock": {
+          "side": null,
+          "hero": null,
+          "skill": null,
+          "triggers": null
+        }
+      },
+      "determinism": "clean",
+      "flags": [
+        "no_turn_clock"
+      ],
+      "corrections_applied": [],
+      "notes_excerpt": "10,000 Lv 6.0 Infantry attacking 10,000 Lv 6.0 Lancer (Colonel Muller), no hero skill procs; same setup as exp4 after the defender's stats rose; deterministic.",
+      "provenance": "transcribed 2026-10-02 (Stage 8R R4b) from wos_sim/data/experiments/exp4b_inf_vs_lancer_mueller_updated.json, a pre-v2 summary file that the corpus tagged legacy_unverified (a FORMAT tag). Captured from Martin's screenshot 2026-07-09 (attachment 1, exp4b): casualties both sides and the full Stat Bonuses panel. Not re-verified since. No screenshot of this battle is stored in the repo.",
+      "supersedes": "exp4b_inf_vs_lancer_mueller_updated"
+    },
+    {
+      "id": "exp4c_10000v10000_T6InfvT6Lan_GordonS2L2",
+      "source_kind": "json",
+      "source_path": "wos_sim/data/experiments/ArmyScale_FullPanel_2026-07/exp4c_10000v10000_T6InfvT6Lan_GordonS2L2.json",
+      "source_refs": [],
+      "folder": "ArmyScale_FullPanel_2026-07",
+      "battle_ts": null,
+      "attacker": {
+        "name": null,
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 6,
+            "fc": null,
+            "count": 10000,
+            "base": {
+              "A": 7,
+              "D": 10,
+              "L": 6,
+              "H": 12
+            },
+            "panel_pct": {
+              "Attack": 199.2,
+              "Defense": 192.0,
+              "Lethality": 119.7,
+              "Health": 119.3
+            },
+            "eff": {
+              "A": 20.944,
+              "D": 29.2,
+              "L": 13.182,
+              "H": 26.316
+            }
+          }
+        ],
+        "heroes": [
+          {
+            "hero": "Gordon",
+            "slot": "Skill 1",
+            "name": "Venom Infusion",
+            "level": null,
+            "triggers": null,
+            "kills": null
+          },
+          {
+            "hero": "Gordon",
+            "slot": "Skill 2",
+            "name": "Chemical Terror",
+            "level": 2,
+            "triggers": 31,
+            "kills": null
+          },
+          {
+            "hero": "Gordon",
+            "slot": "Skill 3",
+            "name": "Toxic Release",
+            "level": null,
+            "triggers": 23,
+            "kills": null
+          }
+        ],
+        "casualties": {
+          "troops": 10000,
+          "losses": 0,
+          "injured": 1914,
+          "lightly_injured": 3553,
+          "survivors": 4533,
+          "kills": null
+        }
+      },
+      "defender": {
+        "name": "[Rfj] Colonel Muller",
+        "classes": [
+          {
+            "cls": "Lancer",
+            "tier": 6,
+            "fc": null,
+            "count": 10000,
+            "base": {
+              "A": 10,
+              "D": 8,
+              "L": 11,
+              "H": 7
+            },
+            "panel_pct": {
+              "Attack": 194.1,
+              "Defense": 165.7,
+              "Lethality": 115.3,
+              "Health": 112.6
+            },
+            "eff": {
+              "A": 29.41,
+              "D": 21.256,
+              "L": 23.683,
+              "H": 14.882
+            }
+          }
+        ],
+        "heroes": [],
+        "casualties": {
+          "troops": 10000,
+          "losses": 0,
+          "injured": 3500,
+          "lightly_injured": 6500,
+          "survivors": 0,
+          "kills": null
+        }
+      },
+      "outcome": {
+        "winner": "attacker",
+        "turns": null,
+        "turns_range": [
+          93,
+          95
+        ],
+        "turn_method": "gordon_cadence_intersection",
+        "clock": {
+          "side": "attacker",
+          "hero": "Gordon",
+          "skill": "Chemical Terror",
+          "triggers": {
+            "skill_2": 31,
+            "skill_3": 23
+          }
+        }
+      },
+      "determinism": "gordon_deterministic",
+      "flags": [],
+      "corrections_applied": [],
+      "notes_excerpt": "10,000 Lv 6.0 Infantry led by Gordon (Skill 2 level 2) attacking 10,000 Lv 6.0 Lancer (Colonel Muller); deterministic, clocked by Gordon's cadence skills.",
+      "provenance": "transcribed 2026-10-02 (Stage 8R R4b) from wos_sim/data/experiments/exp4c_inf_vs_lancer_gordon.json, a pre-v2 summary file that the corpus tagged legacy_unverified (a FORMAT tag). Captured from Martin's screenshot 2026-07-09 (attachment 2, exp4c): casualties both sides, the full Stat Bonuses panel, Gordon Skill 2 level 2 and the Skill 2 / Skill 3 trigger counters (31 / 23). Not re-verified since. No screenshot of this battle is stored in the repo.",
+      "supersedes": "exp4c_inf_vs_lancer_gordon"
+    },
+    {
+      "id": "exp5_10000v10000_T6InfvT6MM_NoSkills",
+      "source_kind": "json",
+      "source_path": "wos_sim/data/experiments/ArmyScale_FullPanel_2026-07/exp5_10000v10000_T6InfvT6MM_NoSkills.json",
+      "source_refs": [],
+      "folder": "ArmyScale_FullPanel_2026-07",
+      "battle_ts": null,
+      "attacker": {
+        "name": null,
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 6,
+            "fc": null,
+            "count": 10000,
+            "base": {
+              "A": 7,
+              "D": 10,
+              "L": 6,
+              "H": 12
+            },
+            "panel_pct": {
+              "Attack": 199.2,
+              "Defense": 192.0,
+              "Lethality": 119.7,
+              "Health": 119.3
+            },
+            "eff": {
+              "A": 20.944,
+              "D": 29.2,
+              "L": 13.182,
+              "H": 26.316
+            }
+          }
+        ],
+        "heroes": [],
+        "casualties": {
+          "troops": 10000,
+          "losses": 0,
+          "injured": 3330,
+          "lightly_injured": 6182,
+          "survivors": 488,
+          "kills": null
+        }
+      },
+      "defender": {
+        "name": null,
+        "classes": [
+          {
+            "cls": "Marksman",
+            "tier": 6,
+            "fc": null,
+            "count": 10000,
+            "base": {
+              "A": 11,
+              "D": 7,
+              "L": 12,
+              "H": 7
+            },
+            "panel_pct": {
+              "Attack": 189.1,
+              "Defense": 165.7,
+              "Lethality": 131.2,
+              "Health": 128.6
+            },
+            "eff": {
+              "A": 31.801,
+              "D": 18.599,
+              "L": 27.744,
+              "H": 16.002
+            }
+          }
+        ],
+        "heroes": [],
+        "casualties": {
+          "troops": 10000,
+          "losses": null,
+          "injured": null,
+          "lightly_injured": null,
+          "survivors": 0,
+          "kills": null
+        }
+      },
+      "outcome": {
+        "winner": "attacker",
+        "turns": null,
+        "turns_range": null,
+        "turn_method": null,
+        "clock": {
+          "side": null,
+          "hero": null,
+          "skill": null,
+          "triggers": null
+        }
+      },
+      "determinism": "clean",
+      "flags": [
+        "no_turn_clock"
+      ],
+      "corrections_applied": [],
+      "notes_excerpt": "10,000 Lv 6.0 Infantry attacking 10,000 Lv 6.0 Marksman, no skills or procs; deterministic. Same players and panels as exp4.",
+      "provenance": "transcribed 2026-10-02 (Stage 8R R4b) from wos_sim/data/experiments/exp5_inf_vs_marksman.json, a pre-v2 summary file that the corpus tagged legacy_unverified (a FORMAT tag). Captured: winner and attacker casualties confirmed by Martin 2026-07-09; full Stat Bonuses panel captured 2026-07-09. Not re-verified since; names, coordinates, timestamp and the defender's casualty split were never recorded. No screenshot of this battle is stored in the repo.",
+      "supersedes": "exp5_inf_vs_marksman"
+    },
+    {
+      "id": "exp7_20000v20000_T1InfvT1Inf_NoHero_AllianceGarrison_20260708_232715",
+      "source_kind": "json",
+      "source_path": "wos_sim/data/experiments/ArmyScale_FullPanel_2026-07/exp7_20000v20000_T1InfvT1Inf_NoHero_AllianceGarrison_20260708_232715.json",
+      "source_refs": [],
+      "folder": "ArmyScale_FullPanel_2026-07",
+      "battle_ts": "2026-07-08 23:27:15",
+      "attacker": {
+        "name": "[RFJ]沃草泥的馬",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 1,
+            "fc": null,
+            "count": 20000,
+            "base": {
+              "A": 1,
+              "D": 4,
+              "L": 1,
+              "H": 6
+            },
+            "panel_pct": {
+              "Attack": 199.2,
+              "Defense": 192.0,
+              "Lethality": 119.7,
+              "Health": 119.3
+            },
+            "eff": {
+              "A": 2.992,
+              "D": 11.68,
+              "L": 2.197,
+              "H": 13.158
+            }
+          }
+        ],
+        "heroes": [],
+        "casualties": {
+          "troops": 20000,
+          "losses": 0,
+          "injured": 4885,
+          "lightly_injured": 9072,
+          "survivors": 6043,
+          "kills": 7000
+        }
+      },
+      "defender": {
+        "name": "[Rfj]Colonel Müller",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 1,
+            "fc": null,
+            "count": 20000,
+            "base": {
+              "A": 1,
+              "D": 4,
+              "L": 1,
+              "H": 6
+            },
+            "panel_pct": {
+              "Attack": 189.1,
+              "Defense": 167.2,
+              "Lethality": 122.0,
+              "Health": 118.7
+            },
+            "eff": {
+              "A": 2.891,
+              "D": 10.688,
+              "L": 2.22,
+              "H": 13.122
+            }
+          }
+        ],
+        "heroes": [],
+        "casualties": {
+          "troops": 20000,
+          "losses": 0,
+          "injured": 7000,
+          "lightly_injured": 13000,
+          "survivors": 0,
+          "kills": 4885
+        }
+      },
+      "outcome": {
+        "winner": "attacker",
+        "turns": null,
+        "turns_range": null,
+        "turn_method": null,
+        "clock": {
+          "side": null,
+          "hero": null,
+          "skill": null,
+          "triggers": null
+        }
+      },
+      "determinism": "clean",
+      "flags": [
+        "no_turn_clock",
+        "class_inferred"
+      ],
+      "corrections_applied": [
+        {
+          "flag": "class_inferred",
+          "reason": "Stage 8R R4b (2026-10-02): the deployed class (Infantry, both sides) is INFERRED, not read -- the formation icon's class glyph was not textually legible (exp7_alliance_garrison_mirror_20k.json _extraction); it rests on the ENGINE_REBUILD/07 label 'infantry mirror'. Open until one screenshot check (STAGE8R design T0)."
+        }
+      ],
+      "notes_excerpt": "20,000 Lv 1.0 Infantry ([RFJ]沃草泥的馬) attacking 20,000 Lv 1.0 Infantry ([Rfj]Colonel Müller) inside an alliance garrison, no heroes on either side; deterministic. The class is inferred (formation glyph ",
+      "provenance": "transcribed 2026-10-02 (Stage 8R R4b) from wos_sim/data/experiments/exp7_alliance_garrison_mirror_20k.json, a pre-v2 summary file (not a corpus row before). Captured: OCR'd from Martin's screenshot 2026-07-25 (labelled A2): timestamp, both players and coordinates, troops, casualties, kills, the full Stat Bonuses panel and the formation icon row (Lv 1.0, one stack per side); no heroes (Martin-confirmed 2026-07-25). The deployed CLASS is inferred (see suspicions). No screenshot of this battle is stored in the repo."
+    },
+    {
+      "id": "expX1_10000v10000_T6LanvT6MM_NoHero_20260728_123922",
+      "source_kind": "json",
+      "source_path": "wos_sim/data/experiments/ArmyScale_FullPanel_2026-07/expX1_10000v10000_T6LanvT6MM_NoHero_20260728_123922.json",
+      "source_refs": [],
+      "folder": "ArmyScale_FullPanel_2026-07",
+      "battle_ts": "2026-07-28 12:39:22",
+      "attacker": {
+        "name": "沃草泥的馬",
+        "classes": [
+          {
+            "cls": "Lancer",
+            "tier": 6,
+            "fc": null,
+            "count": 10000,
+            "base": {
+              "A": 10,
+              "D": 8,
+              "L": 11,
+              "H": 7
+            },
+            "panel_pct": {
+              "Attack": 182.7,
+              "Defense": 163.0,
+              "Lethality": 135.5,
+              "Health": 134.1
+            },
+            "eff": {
+              "A": 28.27,
+              "D": 21.04,
+              "L": 25.905,
+              "H": 16.387
+            }
+          }
+        ],
+        "heroes": [],
+        "casualties": {
+          "troops": 10000,
+          "losses": 0,
+          "injured": 2446,
+          "lightly_injured": 4541,
+          "survivors": 3013,
+          "kills": null
+        }
+      },
+      "defender": {
+        "name": "Colonel Müller",
+        "classes": [
+          {
+            "cls": "Marksman",
+            "tier": 6,
+            "fc": null,
+            "count": 10000,
+            "base": {
+              "A": 11,
+              "D": 7,
+              "L": 12,
+              "H": 7
+            },
+            "panel_pct": {
+              "Attack": 179.1,
+              "Defense": 174.2,
+              "Lethality": 121.2,
+              "Health": 118.6
+            },
+            "eff": {
+              "A": 30.701,
+              "D": 19.194,
+              "L": 26.544,
+              "H": 15.302
+            }
+          }
+        ],
+        "heroes": [],
+        "casualties": {
+          "troops": 10000,
+          "losses": 0,
+          "injured": 3500,
+          "lightly_injured": 6500,
+          "survivors": 0,
+          "kills": null
+        }
+      },
+      "outcome": {
+        "winner": "attacker",
+        "turns": null,
+        "turns_range": null,
+        "turn_method": null,
+        "clock": {
+          "side": null,
+          "hero": null,
+          "skill": null,
+          "triggers": null
+        }
+      },
+      "determinism": "clean",
+      "flags": [
+        "no_turn_clock"
+      ],
+      "corrections_applied": [],
+      "notes_excerpt": "10,000 Lv 6.0 Lancer (沃草泥的馬) attacking 10,000 Lv 6.0 Marksman (Colonel Müller), no heroes; deterministic.",
+      "provenance": "transcribed 2026-10-02 (Stage 8R R4b) from wos_sim/data/experiments/expX1_lan_vs_mm_10k.json, a pre-v2 summary file (not a corpus row before). Captured: OCR'd from Martin's screenshots 2026-07-28 (experiment X1, taken at his request): timestamp, both players and coordinates, power loss, troops, casualties, the full Stat Bonuses panel and the formation icons (Lv 6.0); no heroes. Not re-verified since. No screenshot of this battle is stored in the repo."
+    },
+    {
+      "id": "expX2_10000v10000_T6InfvT6MM_NoHero_20260728_124456",
+      "source_kind": "json",
+      "source_path": "wos_sim/data/experiments/ArmyScale_FullPanel_2026-07/expX2_10000v10000_T6InfvT6MM_NoHero_20260728_124456.json",
+      "source_refs": [],
+      "folder": "ArmyScale_FullPanel_2026-07",
+      "battle_ts": "2026-07-28 12:44:56",
+      "attacker": {
+        "name": "沃草泥的馬",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 6,
+            "fc": null,
+            "count": 10000,
+            "base": {
+              "A": 7,
+              "D": 10,
+              "L": 6,
+              "H": 12
+            },
+            "panel_pct": {
+              "Attack": 176.2,
+              "Defense": 169.0,
+              "Lethality": 109.7,
+              "Health": 109.3
+            },
+            "eff": {
+              "A": 19.334,
+              "D": 26.9,
+              "L": 12.582,
+              "H": 25.116
+            }
+          }
+        ],
+        "heroes": [],
+        "casualties": {
+          "troops": 10000,
+          "losses": 0,
+          "injured": 56,
+          "lightly_injured": 103,
+          "survivors": 9841,
+          "kills": null
+        }
+      },
+      "defender": {
+        "name": "minimart",
+        "classes": [
+          {
+            "cls": "Marksman",
+            "tier": 6,
+            "fc": null,
+            "count": 10000,
+            "base": {
+              "A": 11,
+              "D": 7,
+              "L": 12,
+              "H": 7
+            },
+            "panel_pct": {
+              "Attack": 2.0,
+              "Defense": 0.0,
+              "Lethality": 0.0,
+              "Health": 0.0
+            },
+            "eff": {
+              "A": 11.22,
+              "D": 7.0,
+              "L": 12.0,
+              "H": 7.0
+            }
+          }
+        ],
+        "heroes": [],
+        "casualties": {
+          "troops": 10000,
+          "losses": 1779,
+          "injured": 1721,
+          "lightly_injured": 6500,
+          "survivors": 0,
+          "kills": null
+        }
+      },
+      "outcome": {
+        "winner": "attacker",
+        "turns": null,
+        "turns_range": null,
+        "turn_method": null,
+        "clock": {
+          "side": null,
+          "hero": null,
+          "skill": null,
+          "triggers": null
+        }
+      },
+      "determinism": "clean",
+      "flags": [
+        "no_turn_clock"
+      ],
+      "corrections_applied": [],
+      "notes_excerpt": "10,000 Lv 6.0 Infantry (沃草泥的馬) attacking 10,000 Lv 6.0 Marksman (minimart), no heroes; deterministic.",
+      "provenance": "transcribed 2026-10-02 (Stage 8R R4b) from wos_sim/data/experiments/expX2_inf_vs_mm_10k.json, a pre-v2 summary file (not a corpus row before). Captured: OCR'd from Martin's screenshots 2026-07-28 (experiment X2, taken at his request): timestamp, both players and coordinates, power loss, troops, casualties, the full Stat Bonuses panel and the formation icons (Lv 6.0); no heroes. Not re-verified since. No screenshot of this battle is stored in the repo."
     },
     {
       "id": "ENIF1b_R01_MuellerGordon_T1Inf_v_AlpacaFC1T1MM_20260717_004328",
@@ -33746,6 +34824,1730 @@
       "notes_excerpt": "1 ordinary T1 Infantry attacker with Gatot vs 3 ordinary T1 Infantry defender; 3 Norah copies: captain S1 level 1, 2 joiners S1 level 1."
     },
     {
+      "id": "v9_10000v10000_T10Inf+T6MMvT7Inf+T6MM_Bradley_20260704_194827",
+      "source_kind": "json",
+      "source_path": "wos_sim/data/experiments/PvPLadder_v9_2026-07-04/v9_10000v10000_T10Inf+T6MMvT7Inf+T6MM_Bradley_20260704_194827.json",
+      "source_refs": [],
+      "folder": "PvPLadder_v9_2026-07-04",
+      "battle_ts": "2026-07-04 19:48:27",
+      "attacker": {
+        "name": "沃军",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 10,
+            "fc": null,
+            "count": 5000,
+            "base": {
+              "A": 11,
+              "D": 14,
+              "L": 10,
+              "H": 16
+            },
+            "panel_pct": null,
+            "eff": null
+          },
+          {
+            "cls": "Marksman",
+            "tier": 6,
+            "fc": null,
+            "count": 5000,
+            "base": {
+              "A": 11,
+              "D": 7,
+              "L": 12,
+              "H": 7
+            },
+            "panel_pct": null,
+            "eff": null
+          }
+        ],
+        "heroes": [
+          {
+            "hero": "Bradley",
+            "slot": "Skill 3",
+            "name": "Tactical Assistance",
+            "level": null,
+            "triggers": 4,
+            "kills": null
+          }
+        ],
+        "casualties": {
+          "troops": 10000,
+          "losses": null,
+          "injured": null,
+          "lightly_injured": null,
+          "survivors": 9034,
+          "kills": 3500
+        },
+        "casualties_by_class": {
+          "Infantry": {
+            "troops": 5000,
+            "losses": null,
+            "injured": null,
+            "lightly_injured": null,
+            "survivors": 4034,
+            "kills": 617
+          },
+          "Marksman": {
+            "troops": 5000,
+            "losses": 0,
+            "injured": 0,
+            "lightly_injured": 0,
+            "survivors": 5000,
+            "kills": 2883
+          }
+        }
+      },
+      "defender": {
+        "name": "[RTS]Colonel Muller",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 7,
+            "fc": null,
+            "count": 5000,
+            "base": {
+              "A": 8,
+              "D": 11,
+              "L": 7,
+              "H": 13
+            },
+            "panel_pct": null,
+            "eff": null
+          },
+          {
+            "cls": "Marksman",
+            "tier": 6,
+            "fc": null,
+            "count": 5000,
+            "base": {
+              "A": 11,
+              "D": 7,
+              "L": 12,
+              "H": 7
+            },
+            "panel_pct": null,
+            "eff": null
+          }
+        ],
+        "heroes": [],
+        "casualties": {
+          "troops": 10000,
+          "losses": 0,
+          "injured": 3500,
+          "lightly_injured": 6500,
+          "survivors": 0,
+          "kills": null
+        },
+        "casualties_by_class": {
+          "Infantry": {
+            "troops": 5000,
+            "losses": null,
+            "injured": null,
+            "lightly_injured": null,
+            "survivors": 0,
+            "kills": null
+          },
+          "Marksman": {
+            "troops": 5000,
+            "losses": null,
+            "injured": null,
+            "lightly_injured": null,
+            "survivors": 0,
+            "kills": null
+          }
+        }
+      },
+      "outcome": {
+        "winner": "attacker",
+        "turns": null,
+        "turns_range": [
+          16,
+          19
+        ],
+        "turn_method": "bradley_s3_proc_count",
+        "clock": {
+          "side": "attacker",
+          "hero": "Bradley",
+          "skill": "Tactical Assistance",
+          "triggers": 4
+        }
+      },
+      "determinism": "clean",
+      "flags": [
+        "other_hero_present",
+        "panel_not_captured"
+      ],
+      "corrections_applied": [],
+      "notes_excerpt": "10,000 v 10,000 PvP farm ladder rung: attacker 5,000 T10 Infantry + 5,000 T6 Marksmen (Bradley the only hero) against 5,000 T7 Infantry + 5,000 T6 Marksmen; attacker victory, defender wiped; no procs.",
+      "provenance": "transcribed 2026-10-02 (Stage 8R R4b) from wos_sim/data/pvp_ladder_v9.json, a ladder summary written 2026-07-04 from WOS_BattleReports_LadderCalibration_v9.pdf (not stored in the repo). Captured: troop counts and tiers per class, the attacker's Infantry casualties, the Bradley S3 counter, the defender's severe bucket and power loss as listed; never captured: any Stat Bonuses panel, hero levels, the defender's heroes, coordinates. Not re-verified against a screenshot since.",
+      "row_kind": "relative_only",
+      "relative_only": {
+        "status": "RELATIVE ONLY",
+        "scored_by": "the R5 acceptance script (STAGE8R_DESIGN.md v2.1 section 5, R5(a)), not the lab gate's absolute REPRODUCED definition",
+        "why": "the Stat Bonuses panels of these battles were never captured, so no row can be scored absolutely",
+        "rule": "ONE strength constant for the three ladders v9 / v9b / v9c together (they share accounts and rungs), solved from the 10k v 10k rung, which is tagged SOURCE (non-evidence). Every other 50/50 rung is evidence: its casualties per class and its Bradley S3 window [4p, 4p+3]. No fitted constant is stored in the corpus.",
+        "evidence_role": "SOURCE (non-evidence): the one strength constant is solved from this rung",
+        "ladders": [
+          "v9",
+          "v9b"
+        ]
+      }
+    },
+    {
+      "id": "v9_4000v3000_T10Inf+T6MMvT7Inf+T6MM_Bradley_20260704_194608",
+      "source_kind": "json",
+      "source_path": "wos_sim/data/experiments/PvPLadder_v9_2026-07-04/v9_4000v3000_T10Inf+T6MMvT7Inf+T6MM_Bradley_20260704_194608.json",
+      "source_refs": [],
+      "folder": "PvPLadder_v9_2026-07-04",
+      "battle_ts": "2026-07-04 19:46:08",
+      "attacker": {
+        "name": "沃军",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 10,
+            "fc": null,
+            "count": 2000,
+            "base": {
+              "A": 11,
+              "D": 14,
+              "L": 10,
+              "H": 16
+            },
+            "panel_pct": null,
+            "eff": null
+          },
+          {
+            "cls": "Marksman",
+            "tier": 6,
+            "fc": null,
+            "count": 2000,
+            "base": {
+              "A": 11,
+              "D": 7,
+              "L": 12,
+              "H": 7
+            },
+            "panel_pct": null,
+            "eff": null
+          }
+        ],
+        "heroes": [
+          {
+            "hero": "Bradley",
+            "slot": "Skill 3",
+            "name": "Tactical Assistance",
+            "level": null,
+            "triggers": 3,
+            "kills": null
+          }
+        ],
+        "casualties": {
+          "troops": 4000,
+          "losses": null,
+          "injured": null,
+          "lightly_injured": null,
+          "survivors": 3756,
+          "kills": 1050
+        },
+        "casualties_by_class": {
+          "Infantry": {
+            "troops": 2000,
+            "losses": null,
+            "injured": null,
+            "lightly_injured": null,
+            "survivors": 1756,
+            "kills": 176
+          },
+          "Marksman": {
+            "troops": 2000,
+            "losses": 0,
+            "injured": 0,
+            "lightly_injured": 0,
+            "survivors": 2000,
+            "kills": 874
+          }
+        }
+      },
+      "defender": {
+        "name": "[RTS]Colonel Muller",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 7,
+            "fc": null,
+            "count": 1500,
+            "base": {
+              "A": 8,
+              "D": 11,
+              "L": 7,
+              "H": 13
+            },
+            "panel_pct": null,
+            "eff": null
+          },
+          {
+            "cls": "Marksman",
+            "tier": 6,
+            "fc": null,
+            "count": 1500,
+            "base": {
+              "A": 11,
+              "D": 7,
+              "L": 12,
+              "H": 7
+            },
+            "panel_pct": null,
+            "eff": null
+          }
+        ],
+        "heroes": [],
+        "casualties": {
+          "troops": 3000,
+          "losses": 0,
+          "injured": 1050,
+          "lightly_injured": 1950,
+          "survivors": 0,
+          "kills": null
+        },
+        "casualties_by_class": {
+          "Infantry": {
+            "troops": 1500,
+            "losses": null,
+            "injured": null,
+            "lightly_injured": null,
+            "survivors": 0,
+            "kills": null
+          },
+          "Marksman": {
+            "troops": 1500,
+            "losses": null,
+            "injured": null,
+            "lightly_injured": null,
+            "survivors": 0,
+            "kills": null
+          }
+        }
+      },
+      "outcome": {
+        "winner": "attacker",
+        "turns": null,
+        "turns_range": [
+          12,
+          15
+        ],
+        "turn_method": "bradley_s3_proc_count",
+        "clock": {
+          "side": "attacker",
+          "hero": "Bradley",
+          "skill": "Tactical Assistance",
+          "triggers": 3
+        }
+      },
+      "determinism": "clean",
+      "flags": [
+        "other_hero_present",
+        "panel_not_captured"
+      ],
+      "corrections_applied": [],
+      "notes_excerpt": "4,000 v 3,000 PvP farm ladder rung: attacker 2,000 T10 Infantry + 2,000 T6 Marksmen (Bradley the only hero) against 1,500 T7 Infantry + 1,500 T6 Marksmen; attacker victory, defender wiped; no procs.",
+      "provenance": "transcribed 2026-10-02 (Stage 8R R4b) from wos_sim/data/pvp_ladder_v9.json, a ladder summary written 2026-07-04 from WOS_BattleReports_LadderCalibration_v9.pdf (not stored in the repo). Captured: troop counts and tiers per class, the attacker's Infantry casualties, the Bradley S3 counter, the defender's severe bucket and power loss as listed; never captured: any Stat Bonuses panel, hero levels, the defender's heroes, coordinates. Not re-verified against a screenshot since.",
+      "row_kind": "relative_only",
+      "relative_only": {
+        "status": "RELATIVE ONLY",
+        "scored_by": "the R5 acceptance script (STAGE8R_DESIGN.md v2.1 section 5, R5(a)), not the lab gate's absolute REPRODUCED definition",
+        "why": "the Stat Bonuses panels of these battles were never captured, so no row can be scored absolutely",
+        "rule": "ONE strength constant for the three ladders v9 / v9b / v9c together (they share accounts and rungs), solved from the 10k v 10k rung, which is tagged SOURCE (non-evidence). Every other 50/50 rung is evidence: its casualties per class and its Bradley S3 window [4p, 4p+3]. No fitted constant is stored in the corpus.",
+        "evidence_role": "evidence",
+        "ladders": [
+          "v9"
+        ]
+      }
+    },
+    {
+      "id": "v9_6000v6000_T10Inf+T6MMvT7Inf+T6MM_Bradley_20260704_194720",
+      "source_kind": "json",
+      "source_path": "wos_sim/data/experiments/PvPLadder_v9_2026-07-04/v9_6000v6000_T10Inf+T6MMvT7Inf+T6MM_Bradley_20260704_194720.json",
+      "source_refs": [],
+      "folder": "PvPLadder_v9_2026-07-04",
+      "battle_ts": "2026-07-04 19:47:20",
+      "attacker": {
+        "name": "沃军",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 10,
+            "fc": null,
+            "count": 3000,
+            "base": {
+              "A": 11,
+              "D": 14,
+              "L": 10,
+              "H": 16
+            },
+            "panel_pct": null,
+            "eff": null
+          },
+          {
+            "cls": "Marksman",
+            "tier": 6,
+            "fc": null,
+            "count": 3000,
+            "base": {
+              "A": 11,
+              "D": 7,
+              "L": 12,
+              "H": 7
+            },
+            "panel_pct": null,
+            "eff": null
+          }
+        ],
+        "heroes": [
+          {
+            "hero": "Bradley",
+            "slot": "Skill 3",
+            "name": "Tactical Assistance",
+            "level": null,
+            "triggers": 4,
+            "kills": null
+          }
+        ],
+        "casualties": {
+          "troops": 6000,
+          "losses": 0,
+          "injured": 203,
+          "lightly_injured": 376,
+          "survivors": 5421,
+          "kills": 2100
+        },
+        "casualties_by_class": {
+          "Infantry": {
+            "troops": 3000,
+            "losses": 0,
+            "injured": 203,
+            "lightly_injured": 376,
+            "survivors": 2421,
+            "kills": 371
+          },
+          "Marksman": {
+            "troops": 3000,
+            "losses": 0,
+            "injured": 0,
+            "lightly_injured": 0,
+            "survivors": 3000,
+            "kills": 1729
+          }
+        }
+      },
+      "defender": {
+        "name": "[RTS]Colonel Muller",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 7,
+            "fc": null,
+            "count": 3000,
+            "base": {
+              "A": 8,
+              "D": 11,
+              "L": 7,
+              "H": 13
+            },
+            "panel_pct": null,
+            "eff": null
+          },
+          {
+            "cls": "Marksman",
+            "tier": 6,
+            "fc": null,
+            "count": 3000,
+            "base": {
+              "A": 11,
+              "D": 7,
+              "L": 12,
+              "H": 7
+            },
+            "panel_pct": null,
+            "eff": null
+          }
+        ],
+        "heroes": [],
+        "casualties": {
+          "troops": 6000,
+          "losses": 0,
+          "injured": 2100,
+          "lightly_injured": 3900,
+          "survivors": 0,
+          "kills": null
+        },
+        "casualties_by_class": {
+          "Infantry": {
+            "troops": 3000,
+            "losses": null,
+            "injured": null,
+            "lightly_injured": null,
+            "survivors": 0,
+            "kills": null
+          },
+          "Marksman": {
+            "troops": 3000,
+            "losses": null,
+            "injured": null,
+            "lightly_injured": null,
+            "survivors": 0,
+            "kills": null
+          }
+        }
+      },
+      "outcome": {
+        "winner": "attacker",
+        "turns": null,
+        "turns_range": [
+          16,
+          19
+        ],
+        "turn_method": "bradley_s3_proc_count",
+        "clock": {
+          "side": "attacker",
+          "hero": "Bradley",
+          "skill": "Tactical Assistance",
+          "triggers": 4
+        }
+      },
+      "determinism": "clean",
+      "flags": [
+        "other_hero_present",
+        "panel_not_captured"
+      ],
+      "corrections_applied": [],
+      "notes_excerpt": "6,000 v 6,000 PvP farm ladder rung: attacker 3,000 T10 Infantry + 3,000 T6 Marksmen (Bradley the only hero) against 3,000 T7 Infantry + 3,000 T6 Marksmen; attacker victory, defender wiped; no procs. R",
+      "provenance": "transcribed 2026-10-02 (Stage 8R R4b) from wos_sim/data/pvp_ladder_v9.json, a ladder summary written 2026-07-04 from WOS_BattleReports_LadderCalibration_v9.pdf (not stored in the repo). Captured: troop counts and tiers per class, the attacker's Infantry casualties, the Bradley S3 counter, the defender's severe bucket and power loss as listed; never captured: any Stat Bonuses panel, hero levels, the defender's heroes, coordinates. Not re-verified against a screenshot since.",
+      "row_kind": "relative_only",
+      "relative_only": {
+        "status": "RELATIVE ONLY",
+        "scored_by": "the R5 acceptance script (STAGE8R_DESIGN.md v2.1 section 5, R5(a)), not the lab gate's absolute REPRODUCED definition",
+        "why": "the Stat Bonuses panels of these battles were never captured, so no row can be scored absolutely",
+        "rule": "ONE strength constant for the three ladders v9 / v9b / v9c together (they share accounts and rungs), solved from the 10k v 10k rung, which is tagged SOURCE (non-evidence). Every other 50/50 rung is evidence: its casualties per class and its Bradley S3 window [4p, 4p+3]. No fitted constant is stored in the corpus.",
+        "evidence_role": "evidence",
+        "ladders": [
+          "v9",
+          "v9c"
+        ],
+        "repeats": 3
+      }
+    },
+    {
+      "id": "v9b_10000v16000_T10Inf+T6MMvT7Inf+T6MM_Bradley",
+      "source_kind": "json",
+      "source_path": "wos_sim/data/experiments/PvPLadder_v9_2026-07-04/v9b_10000v16000_T10Inf+T6MMvT7Inf+T6MM_Bradley.json",
+      "source_refs": [],
+      "folder": "PvPLadder_v9_2026-07-04",
+      "battle_ts": null,
+      "attacker": {
+        "name": "沃军",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 10,
+            "fc": null,
+            "count": 5000,
+            "base": {
+              "A": 11,
+              "D": 14,
+              "L": 10,
+              "H": 16
+            },
+            "panel_pct": null,
+            "eff": null
+          },
+          {
+            "cls": "Marksman",
+            "tier": 6,
+            "fc": null,
+            "count": 5000,
+            "base": {
+              "A": 11,
+              "D": 7,
+              "L": 12,
+              "H": 7
+            },
+            "panel_pct": null,
+            "eff": null
+          }
+        ],
+        "heroes": [
+          {
+            "hero": "Bradley",
+            "slot": "Skill 3",
+            "name": "Tactical Assistance",
+            "level": null,
+            "triggers": 6,
+            "kills": null
+          }
+        ],
+        "casualties": {
+          "troops": 10000,
+          "losses": null,
+          "injured": null,
+          "lightly_injured": null,
+          "survivors": 8165,
+          "kills": null
+        },
+        "casualties_by_class": {
+          "Infantry": {
+            "troops": 5000,
+            "losses": null,
+            "injured": null,
+            "lightly_injured": null,
+            "survivors": 3165,
+            "kills": null
+          },
+          "Marksman": {
+            "troops": 5000,
+            "losses": 0,
+            "injured": 0,
+            "lightly_injured": 0,
+            "survivors": 5000,
+            "kills": null
+          }
+        }
+      },
+      "defender": {
+        "name": "[RTS]Colonel Muller",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 7,
+            "fc": null,
+            "count": 8000,
+            "base": {
+              "A": 8,
+              "D": 11,
+              "L": 7,
+              "H": 13
+            },
+            "panel_pct": null,
+            "eff": null
+          },
+          {
+            "cls": "Marksman",
+            "tier": 6,
+            "fc": null,
+            "count": 8000,
+            "base": {
+              "A": 11,
+              "D": 7,
+              "L": 12,
+              "H": 7
+            },
+            "panel_pct": null,
+            "eff": null
+          }
+        ],
+        "heroes": [],
+        "casualties": {
+          "troops": 16000,
+          "losses": null,
+          "injured": 5600,
+          "lightly_injured": null,
+          "survivors": 0,
+          "kills": null
+        },
+        "casualties_by_class": {
+          "Infantry": {
+            "troops": 8000,
+            "losses": null,
+            "injured": null,
+            "lightly_injured": null,
+            "survivors": 0,
+            "kills": null
+          },
+          "Marksman": {
+            "troops": 8000,
+            "losses": null,
+            "injured": null,
+            "lightly_injured": null,
+            "survivors": 0,
+            "kills": null
+          }
+        }
+      },
+      "outcome": {
+        "winner": "attacker",
+        "turns": null,
+        "turns_range": [
+          24,
+          27
+        ],
+        "turn_method": "bradley_s3_proc_count",
+        "clock": {
+          "side": "attacker",
+          "hero": "Bradley",
+          "skill": "Tactical Assistance",
+          "triggers": 6
+        }
+      },
+      "determinism": "clean",
+      "flags": [
+        "other_hero_present",
+        "panel_not_captured"
+      ],
+      "corrections_applied": [],
+      "notes_excerpt": "10,000 v 16,000 PvP farm ladder rung: attacker 5,000 T10 Infantry + 5,000 T6 Marksmen (Bradley the only hero) against 8,000 T7 Infantry + 8,000 T6 Marksmen; attacker victory, defender wiped; no procs.",
+      "provenance": "transcribed 2026-10-02 (Stage 8R R4b) from wos_sim/data/pvp_ladder_v9b.json, a ladder summary written 2026-07-04 from WOS_BattleReports_LadderCalibration_v9b.pdf (not stored in the repo). Captured: troop counts and tiers per class, the attacker's Infantry casualties, the Bradley S3 counter, the defender's severe bucket and power loss as listed; never captured: any Stat Bonuses panel, hero levels, the defender's heroes, coordinates. Not re-verified against a screenshot since.",
+      "row_kind": "relative_only",
+      "relative_only": {
+        "status": "RELATIVE ONLY",
+        "scored_by": "the R5 acceptance script (STAGE8R_DESIGN.md v2.1 section 5, R5(a)), not the lab gate's absolute REPRODUCED definition",
+        "why": "the Stat Bonuses panels of these battles were never captured, so no row can be scored absolutely",
+        "rule": "ONE strength constant for the three ladders v9 / v9b / v9c together (they share accounts and rungs), solved from the 10k v 10k rung, which is tagged SOURCE (non-evidence). Every other 50/50 rung is evidence: its casualties per class and its Bradley S3 window [4p, 4p+3]. No fitted constant is stored in the corpus.",
+        "evidence_role": "evidence",
+        "ladders": [
+          "v9b"
+        ]
+      }
+    },
+    {
+      "id": "v9b_10000v3000_T10Inf+T6MMvT7Inf+T6MM_Bradley",
+      "source_kind": "json",
+      "source_path": "wos_sim/data/experiments/PvPLadder_v9_2026-07-04/v9b_10000v3000_T10Inf+T6MMvT7Inf+T6MM_Bradley.json",
+      "source_refs": [],
+      "folder": "PvPLadder_v9_2026-07-04",
+      "battle_ts": null,
+      "attacker": {
+        "name": "沃军",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 10,
+            "fc": null,
+            "count": 5000,
+            "base": {
+              "A": 11,
+              "D": 14,
+              "L": 10,
+              "H": 16
+            },
+            "panel_pct": null,
+            "eff": null
+          },
+          {
+            "cls": "Marksman",
+            "tier": 6,
+            "fc": null,
+            "count": 5000,
+            "base": {
+              "A": 11,
+              "D": 7,
+              "L": 12,
+              "H": 7
+            },
+            "panel_pct": null,
+            "eff": null
+          }
+        ],
+        "heroes": [
+          {
+            "hero": "Bradley",
+            "slot": "Skill 3",
+            "name": "Tactical Assistance",
+            "level": null,
+            "triggers": 2,
+            "kills": null
+          }
+        ],
+        "casualties": {
+          "troops": 10000,
+          "losses": null,
+          "injured": null,
+          "lightly_injured": null,
+          "survivors": 9831,
+          "kills": null
+        },
+        "casualties_by_class": {
+          "Infantry": {
+            "troops": 5000,
+            "losses": null,
+            "injured": null,
+            "lightly_injured": null,
+            "survivors": 4831,
+            "kills": null
+          },
+          "Marksman": {
+            "troops": 5000,
+            "losses": 0,
+            "injured": 0,
+            "lightly_injured": 0,
+            "survivors": 5000,
+            "kills": null
+          }
+        }
+      },
+      "defender": {
+        "name": "[RTS]Colonel Muller",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 7,
+            "fc": null,
+            "count": 1500,
+            "base": {
+              "A": 8,
+              "D": 11,
+              "L": 7,
+              "H": 13
+            },
+            "panel_pct": null,
+            "eff": null
+          },
+          {
+            "cls": "Marksman",
+            "tier": 6,
+            "fc": null,
+            "count": 1500,
+            "base": {
+              "A": 11,
+              "D": 7,
+              "L": 12,
+              "H": 7
+            },
+            "panel_pct": null,
+            "eff": null
+          }
+        ],
+        "heroes": [],
+        "casualties": {
+          "troops": 3000,
+          "losses": null,
+          "injured": 1050,
+          "lightly_injured": null,
+          "survivors": 0,
+          "kills": null
+        },
+        "casualties_by_class": {
+          "Infantry": {
+            "troops": 1500,
+            "losses": null,
+            "injured": null,
+            "lightly_injured": null,
+            "survivors": 0,
+            "kills": null
+          },
+          "Marksman": {
+            "troops": 1500,
+            "losses": null,
+            "injured": null,
+            "lightly_injured": null,
+            "survivors": 0,
+            "kills": null
+          }
+        }
+      },
+      "outcome": {
+        "winner": "attacker",
+        "turns": null,
+        "turns_range": [
+          8,
+          11
+        ],
+        "turn_method": "bradley_s3_proc_count",
+        "clock": {
+          "side": "attacker",
+          "hero": "Bradley",
+          "skill": "Tactical Assistance",
+          "triggers": 2
+        }
+      },
+      "determinism": "clean",
+      "flags": [
+        "other_hero_present",
+        "panel_not_captured"
+      ],
+      "corrections_applied": [],
+      "notes_excerpt": "10,000 v 3,000 PvP farm ladder rung: attacker 5,000 T10 Infantry + 5,000 T6 Marksmen (Bradley the only hero) against 1,500 T7 Infantry + 1,500 T6 Marksmen; attacker victory, defender wiped; no procs.",
+      "provenance": "transcribed 2026-10-02 (Stage 8R R4b) from wos_sim/data/pvp_ladder_v9b.json, a ladder summary written 2026-07-04 from WOS_BattleReports_LadderCalibration_v9b.pdf (not stored in the repo). Captured: troop counts and tiers per class, the attacker's Infantry casualties, the Bradley S3 counter, the defender's severe bucket and power loss as listed; never captured: any Stat Bonuses panel, hero levels, the defender's heroes, coordinates. Not re-verified against a screenshot since.",
+      "row_kind": "relative_only",
+      "relative_only": {
+        "status": "RELATIVE ONLY",
+        "scored_by": "the R5 acceptance script (STAGE8R_DESIGN.md v2.1 section 5, R5(a)), not the lab gate's absolute REPRODUCED definition",
+        "why": "the Stat Bonuses panels of these battles were never captured, so no row can be scored absolutely",
+        "rule": "ONE strength constant for the three ladders v9 / v9b / v9c together (they share accounts and rungs), solved from the 10k v 10k rung, which is tagged SOURCE (non-evidence). Every other 50/50 rung is evidence: its casualties per class and its Bradley S3 window [4p, 4p+3]. No fitted constant is stored in the corpus.",
+        "evidence_role": "evidence",
+        "ladders": [
+          "v9b"
+        ]
+      }
+    },
+    {
+      "id": "v9b_10000v6000_T10Inf+T6MMvT7Inf+T6MM_Bradley",
+      "source_kind": "json",
+      "source_path": "wos_sim/data/experiments/PvPLadder_v9_2026-07-04/v9b_10000v6000_T10Inf+T6MMvT7Inf+T6MM_Bradley.json",
+      "source_refs": [],
+      "folder": "PvPLadder_v9_2026-07-04",
+      "battle_ts": null,
+      "attacker": {
+        "name": "沃军",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 10,
+            "fc": null,
+            "count": 5000,
+            "base": {
+              "A": 11,
+              "D": 14,
+              "L": 10,
+              "H": 16
+            },
+            "panel_pct": null,
+            "eff": null
+          },
+          {
+            "cls": "Marksman",
+            "tier": 6,
+            "fc": null,
+            "count": 5000,
+            "base": {
+              "A": 11,
+              "D": 7,
+              "L": 12,
+              "H": 7
+            },
+            "panel_pct": null,
+            "eff": null
+          }
+        ],
+        "heroes": [
+          {
+            "hero": "Bradley",
+            "slot": "Skill 3",
+            "name": "Tactical Assistance",
+            "level": null,
+            "triggers": 3,
+            "kills": null
+          }
+        ],
+        "casualties": {
+          "troops": 10000,
+          "losses": null,
+          "injured": null,
+          "lightly_injured": null,
+          "survivors": 9553,
+          "kills": null
+        },
+        "casualties_by_class": {
+          "Infantry": {
+            "troops": 5000,
+            "losses": null,
+            "injured": null,
+            "lightly_injured": null,
+            "survivors": 4553,
+            "kills": null
+          },
+          "Marksman": {
+            "troops": 5000,
+            "losses": 0,
+            "injured": 0,
+            "lightly_injured": 0,
+            "survivors": 5000,
+            "kills": null
+          }
+        }
+      },
+      "defender": {
+        "name": "[RTS]Colonel Muller",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 7,
+            "fc": null,
+            "count": 3000,
+            "base": {
+              "A": 8,
+              "D": 11,
+              "L": 7,
+              "H": 13
+            },
+            "panel_pct": null,
+            "eff": null
+          },
+          {
+            "cls": "Marksman",
+            "tier": 6,
+            "fc": null,
+            "count": 3000,
+            "base": {
+              "A": 11,
+              "D": 7,
+              "L": 12,
+              "H": 7
+            },
+            "panel_pct": null,
+            "eff": null
+          }
+        ],
+        "heroes": [],
+        "casualties": {
+          "troops": 6000,
+          "losses": null,
+          "injured": 2100,
+          "lightly_injured": null,
+          "survivors": 0,
+          "kills": null
+        },
+        "casualties_by_class": {
+          "Infantry": {
+            "troops": 3000,
+            "losses": null,
+            "injured": null,
+            "lightly_injured": null,
+            "survivors": 0,
+            "kills": null
+          },
+          "Marksman": {
+            "troops": 3000,
+            "losses": null,
+            "injured": null,
+            "lightly_injured": null,
+            "survivors": 0,
+            "kills": null
+          }
+        }
+      },
+      "outcome": {
+        "winner": "attacker",
+        "turns": null,
+        "turns_range": [
+          12,
+          15
+        ],
+        "turn_method": "bradley_s3_proc_count",
+        "clock": {
+          "side": "attacker",
+          "hero": "Bradley",
+          "skill": "Tactical Assistance",
+          "triggers": 3
+        }
+      },
+      "determinism": "clean",
+      "flags": [
+        "other_hero_present",
+        "panel_not_captured"
+      ],
+      "corrections_applied": [],
+      "notes_excerpt": "10,000 v 6,000 PvP farm ladder rung: attacker 5,000 T10 Infantry + 5,000 T6 Marksmen (Bradley the only hero) against 3,000 T7 Infantry + 3,000 T6 Marksmen; attacker victory, defender wiped; no procs.",
+      "provenance": "transcribed 2026-10-02 (Stage 8R R4b) from wos_sim/data/pvp_ladder_v9b.json, a ladder summary written 2026-07-04 from WOS_BattleReports_LadderCalibration_v9b.pdf (not stored in the repo). Captured: troop counts and tiers per class, the attacker's Infantry casualties, the Bradley S3 counter, the defender's severe bucket and power loss as listed; never captured: any Stat Bonuses panel, hero levels, the defender's heroes, coordinates. Not re-verified against a screenshot since.",
+      "row_kind": "relative_only",
+      "relative_only": {
+        "status": "RELATIVE ONLY",
+        "scored_by": "the R5 acceptance script (STAGE8R_DESIGN.md v2.1 section 5, R5(a)), not the lab gate's absolute REPRODUCED definition",
+        "why": "the Stat Bonuses panels of these battles were never captured, so no row can be scored absolutely",
+        "rule": "ONE strength constant for the three ladders v9 / v9b / v9c together (they share accounts and rungs), solved from the 10k v 10k rung, which is tagged SOURCE (non-evidence). Every other 50/50 rung is evidence: its casualties per class and its Bradley S3 window [4p, 4p+3]. No fitted constant is stored in the corpus.",
+        "evidence_role": "evidence",
+        "ladders": [
+          "v9b",
+          "v9c"
+        ]
+      }
+    },
+    {
+      "id": "v9c_16000v6000_T10Inf+T6MMvT7Inf+T6MM_Bradley",
+      "source_kind": "json",
+      "source_path": "wos_sim/data/experiments/PvPLadder_v9_2026-07-04/v9c_16000v6000_T10Inf+T6MMvT7Inf+T6MM_Bradley.json",
+      "source_refs": [],
+      "folder": "PvPLadder_v9_2026-07-04",
+      "battle_ts": null,
+      "attacker": {
+        "name": "沃草泥的马",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 10,
+            "fc": null,
+            "count": 8000,
+            "base": {
+              "A": 11,
+              "D": 14,
+              "L": 10,
+              "H": 16
+            },
+            "panel_pct": null,
+            "eff": null
+          },
+          {
+            "cls": "Marksman",
+            "tier": 6,
+            "fc": null,
+            "count": 8000,
+            "base": {
+              "A": 11,
+              "D": 7,
+              "L": 12,
+              "H": 7
+            },
+            "panel_pct": null,
+            "eff": null
+          }
+        ],
+        "heroes": [
+          {
+            "hero": "Bradley",
+            "slot": "Skill 3",
+            "name": "Tactical Assistance",
+            "level": null,
+            "triggers": 2,
+            "kills": null
+          }
+        ],
+        "casualties": {
+          "troops": 16000,
+          "losses": 0,
+          "injured": 121,
+          "lightly_injured": 222,
+          "survivors": 15657,
+          "kills": 2100
+        },
+        "casualties_by_class": {
+          "Infantry": {
+            "troops": 8000,
+            "losses": 0,
+            "injured": 121,
+            "lightly_injured": 222,
+            "survivors": 7657,
+            "kills": null
+          },
+          "Marksman": {
+            "troops": 8000,
+            "losses": 0,
+            "injured": 0,
+            "lightly_injured": 0,
+            "survivors": 8000,
+            "kills": null
+          }
+        }
+      },
+      "defender": {
+        "name": "[RTS]Colonel Muller",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 7,
+            "fc": null,
+            "count": 3000,
+            "base": {
+              "A": 8,
+              "D": 11,
+              "L": 7,
+              "H": 13
+            },
+            "panel_pct": null,
+            "eff": null
+          },
+          {
+            "cls": "Marksman",
+            "tier": 6,
+            "fc": null,
+            "count": 3000,
+            "base": {
+              "A": 11,
+              "D": 7,
+              "L": 12,
+              "H": 7
+            },
+            "panel_pct": null,
+            "eff": null
+          }
+        ],
+        "heroes": [],
+        "casualties": {
+          "troops": 6000,
+          "losses": 0,
+          "injured": 2100,
+          "lightly_injured": 3900,
+          "survivors": 0,
+          "kills": 121
+        },
+        "casualties_by_class": {
+          "Infantry": {
+            "troops": 3000,
+            "losses": null,
+            "injured": null,
+            "lightly_injured": null,
+            "survivors": 0,
+            "kills": null
+          },
+          "Marksman": {
+            "troops": 3000,
+            "losses": null,
+            "injured": null,
+            "lightly_injured": null,
+            "survivors": 0,
+            "kills": null
+          }
+        }
+      },
+      "outcome": {
+        "winner": "attacker",
+        "turns": null,
+        "turns_range": [
+          8,
+          11
+        ],
+        "turn_method": "bradley_s3_proc_count",
+        "clock": {
+          "side": "attacker",
+          "hero": "Bradley",
+          "skill": "Tactical Assistance",
+          "triggers": 2
+        }
+      },
+      "determinism": "clean",
+      "flags": [
+        "other_hero_present",
+        "panel_not_captured"
+      ],
+      "corrections_applied": [],
+      "notes_excerpt": "16,000 v 6,000 PvP farm ladder rung: attacker 8,000 T10 Infantry + 8,000 T6 Marksmen (Bradley the only hero) against 3,000 T7 Infantry + 3,000 T6 Marksmen; attacker victory, defender wiped; no procs.",
+      "provenance": "transcribed 2026-10-02 (Stage 8R R4b) from wos_sim/data/pvp_ladder_v9c.json, a ladder summary written 2026-07-04 from two screenshots + a 2026-07-04b report ('WOS_BattleReports') (not stored in the repo). Captured: troop counts and tiers per class, the attacker's Infantry casualties, the Bradley S3 counter, the defender's severe bucket and power loss as listed; never captured: any Stat Bonuses panel, hero levels, the defender's heroes, coordinates. Not re-verified against a screenshot since. Source rung tag: 'NEW screenshot A'.",
+      "row_kind": "relative_only",
+      "relative_only": {
+        "status": "RELATIVE ONLY",
+        "scored_by": "the R5 acceptance script (STAGE8R_DESIGN.md v2.1 section 5, R5(a)), not the lab gate's absolute REPRODUCED definition",
+        "why": "the Stat Bonuses panels of these battles were never captured, so no row can be scored absolutely",
+        "rule": "ONE strength constant for the three ladders v9 / v9b / v9c together (they share accounts and rungs), solved from the 10k v 10k rung, which is tagged SOURCE (non-evidence). Every other 50/50 rung is evidence: its casualties per class and its Bradley S3 window [4p, 4p+3]. No fitted constant is stored in the corpus.",
+        "evidence_role": "evidence",
+        "ladders": [
+          "v9c"
+        ]
+      }
+    },
+    {
+      "id": "v9c_20000v6000_T10Inf+T6MMvT7Inf+T6MM_Bradley",
+      "source_kind": "json",
+      "source_path": "wos_sim/data/experiments/PvPLadder_v9_2026-07-04/v9c_20000v6000_T10Inf+T6MMvT7Inf+T6MM_Bradley.json",
+      "source_refs": [],
+      "folder": "PvPLadder_v9_2026-07-04",
+      "battle_ts": null,
+      "attacker": {
+        "name": "沃草泥的马",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 10,
+            "fc": null,
+            "count": 10000,
+            "base": {
+              "A": 11,
+              "D": 14,
+              "L": 10,
+              "H": 16
+            },
+            "panel_pct": null,
+            "eff": null
+          },
+          {
+            "cls": "Marksman",
+            "tier": 6,
+            "fc": null,
+            "count": 10000,
+            "base": {
+              "A": 11,
+              "D": 7,
+              "L": 12,
+              "H": 7
+            },
+            "panel_pct": null,
+            "eff": null
+          }
+        ],
+        "heroes": [
+          {
+            "hero": "Bradley",
+            "slot": "Skill 3",
+            "name": "Tactical Assistance",
+            "level": null,
+            "triggers": 2,
+            "kills": null
+          }
+        ],
+        "casualties": {
+          "troops": 20000,
+          "losses": 0,
+          "injured": 119,
+          "lightly_injured": 219,
+          "survivors": 19662,
+          "kills": null
+        },
+        "casualties_by_class": {
+          "Infantry": {
+            "troops": 10000,
+            "losses": 0,
+            "injured": 119,
+            "lightly_injured": 219,
+            "survivors": 9662,
+            "kills": null
+          },
+          "Marksman": {
+            "troops": 10000,
+            "losses": 0,
+            "injured": 0,
+            "lightly_injured": 0,
+            "survivors": 10000,
+            "kills": null
+          }
+        }
+      },
+      "defender": {
+        "name": "[RTS]Colonel Muller",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 7,
+            "fc": null,
+            "count": 3000,
+            "base": {
+              "A": 8,
+              "D": 11,
+              "L": 7,
+              "H": 13
+            },
+            "panel_pct": null,
+            "eff": null
+          },
+          {
+            "cls": "Marksman",
+            "tier": 6,
+            "fc": null,
+            "count": 3000,
+            "base": {
+              "A": 11,
+              "D": 7,
+              "L": 12,
+              "H": 7
+            },
+            "panel_pct": null,
+            "eff": null
+          }
+        ],
+        "heroes": [],
+        "casualties": {
+          "troops": 6000,
+          "losses": null,
+          "injured": 2100,
+          "lightly_injured": null,
+          "survivors": 0,
+          "kills": null
+        },
+        "casualties_by_class": {
+          "Infantry": {
+            "troops": 3000,
+            "losses": null,
+            "injured": null,
+            "lightly_injured": null,
+            "survivors": 0,
+            "kills": null
+          },
+          "Marksman": {
+            "troops": 3000,
+            "losses": null,
+            "injured": null,
+            "lightly_injured": null,
+            "survivors": 0,
+            "kills": null
+          }
+        }
+      },
+      "outcome": {
+        "winner": "attacker",
+        "turns": null,
+        "turns_range": [
+          8,
+          11
+        ],
+        "turn_method": "bradley_s3_proc_count",
+        "clock": {
+          "side": "attacker",
+          "hero": "Bradley",
+          "skill": "Tactical Assistance",
+          "triggers": 2
+        }
+      },
+      "determinism": "clean",
+      "flags": [
+        "other_hero_present",
+        "panel_not_captured"
+      ],
+      "corrections_applied": [],
+      "notes_excerpt": "20,000 v 6,000 PvP farm ladder rung: attacker 10,000 T10 Infantry + 10,000 T6 Marksmen (Bradley the only hero) against 3,000 T7 Infantry + 3,000 T6 Marksmen; attacker victory, defender wiped; no procs",
+      "provenance": "transcribed 2026-10-02 (Stage 8R R4b) from wos_sim/data/pvp_ladder_v9c.json, a ladder summary written 2026-07-04 from two screenshots + a 2026-07-04b report ('WOS_BattleReports') (not stored in the repo). Captured: troop counts and tiers per class, the attacker's Infantry casualties, the Bradley S3 counter, the defender's severe bucket and power loss as listed; never captured: any Stat Bonuses panel, hero levels, the defender's heroes, coordinates. Not re-verified against a screenshot since. Source rung tag: 'NEW 2026-07-04b, attacker-heavy confirmation rung; kernel pred 329 (-2.7%)'.",
+      "row_kind": "relative_only",
+      "relative_only": {
+        "status": "RELATIVE ONLY",
+        "scored_by": "the R5 acceptance script (STAGE8R_DESIGN.md v2.1 section 5, R5(a)), not the lab gate's absolute REPRODUCED definition",
+        "why": "the Stat Bonuses panels of these battles were never captured, so no row can be scored absolutely",
+        "rule": "ONE strength constant for the three ladders v9 / v9b / v9c together (they share accounts and rungs), solved from the 10k v 10k rung, which is tagged SOURCE (non-evidence). Every other 50/50 rung is evidence: its casualties per class and its Bradley S3 window [4p, 4p+3]. No fitted constant is stored in the corpus.",
+        "evidence_role": "evidence",
+        "ladders": [
+          "v9c"
+        ]
+      }
+    },
+    {
+      "id": "v9c_3000v6000_T10Inf+T6MMvT7Inf+T6MM_Bradley",
+      "source_kind": "json",
+      "source_path": "wos_sim/data/experiments/PvPLadder_v9_2026-07-04/v9c_3000v6000_T10Inf+T6MMvT7Inf+T6MM_Bradley.json",
+      "source_refs": [],
+      "folder": "PvPLadder_v9_2026-07-04",
+      "battle_ts": null,
+      "attacker": {
+        "name": "沃草泥的马",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 10,
+            "fc": null,
+            "count": 1500,
+            "base": {
+              "A": 11,
+              "D": 14,
+              "L": 10,
+              "H": 16
+            },
+            "panel_pct": null,
+            "eff": null
+          },
+          {
+            "cls": "Marksman",
+            "tier": 6,
+            "fc": null,
+            "count": 1500,
+            "base": {
+              "A": 11,
+              "D": 7,
+              "L": 12,
+              "H": 7
+            },
+            "panel_pct": null,
+            "eff": null
+          }
+        ],
+        "heroes": [
+          {
+            "hero": "Bradley",
+            "slot": "Skill 3",
+            "name": "Tactical Assistance",
+            "level": null,
+            "triggers": 7,
+            "kills": null
+          }
+        ],
+        "casualties": {
+          "troops": 3000,
+          "losses": 0,
+          "injured": 272,
+          "lightly_injured": 503,
+          "survivors": 2225,
+          "kills": 2100
+        },
+        "casualties_by_class": {
+          "Infantry": {
+            "troops": 1500,
+            "losses": 0,
+            "injured": 272,
+            "lightly_injured": 503,
+            "survivors": 725,
+            "kills": null
+          },
+          "Marksman": {
+            "troops": 1500,
+            "losses": 0,
+            "injured": 0,
+            "lightly_injured": 0,
+            "survivors": 1500,
+            "kills": null
+          }
+        }
+      },
+      "defender": {
+        "name": "[RTS]Colonel Muller",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 7,
+            "fc": null,
+            "count": 3000,
+            "base": {
+              "A": 8,
+              "D": 11,
+              "L": 7,
+              "H": 13
+            },
+            "panel_pct": null,
+            "eff": null
+          },
+          {
+            "cls": "Marksman",
+            "tier": 6,
+            "fc": null,
+            "count": 3000,
+            "base": {
+              "A": 11,
+              "D": 7,
+              "L": 12,
+              "H": 7
+            },
+            "panel_pct": null,
+            "eff": null
+          }
+        ],
+        "heroes": [],
+        "casualties": {
+          "troops": 6000,
+          "losses": 0,
+          "injured": 2100,
+          "lightly_injured": 3900,
+          "survivors": 0,
+          "kills": 272
+        },
+        "casualties_by_class": {
+          "Infantry": {
+            "troops": 3000,
+            "losses": null,
+            "injured": null,
+            "lightly_injured": null,
+            "survivors": 0,
+            "kills": null
+          },
+          "Marksman": {
+            "troops": 3000,
+            "losses": null,
+            "injured": null,
+            "lightly_injured": null,
+            "survivors": 0,
+            "kills": null
+          }
+        }
+      },
+      "outcome": {
+        "winner": "attacker",
+        "turns": null,
+        "turns_range": [
+          28,
+          31
+        ],
+        "turn_method": "bradley_s3_proc_count",
+        "clock": {
+          "side": "attacker",
+          "hero": "Bradley",
+          "skill": "Tactical Assistance",
+          "triggers": 7
+        }
+      },
+      "determinism": "clean",
+      "flags": [
+        "other_hero_present",
+        "panel_not_captured"
+      ],
+      "corrections_applied": [],
+      "notes_excerpt": "3,000 v 6,000 PvP farm ladder rung: attacker 1,500 T10 Infantry + 1,500 T6 Marksmen (Bradley the only hero) against 3,000 T7 Infantry + 3,000 T6 Marksmen; attacker victory, defender wiped; no procs.",
+      "provenance": "transcribed 2026-10-02 (Stage 8R R4b) from wos_sim/data/pvp_ladder_v9c.json, a ladder summary written 2026-07-04 from two screenshots + a 2026-07-04b report ('WOS_BattleReports') (not stored in the repo). Captured: troop counts and tiers per class, the attacker's Infantry casualties, the Bradley S3 counter, the defender's severe bucket and power loss as listed; never captured: any Stat Bonuses panel, hero levels, the defender's heroes, coordinates. Not re-verified against a screenshot since. Source rung tag: 'NEW screenshot B'.",
+      "row_kind": "relative_only",
+      "relative_only": {
+        "status": "RELATIVE ONLY",
+        "scored_by": "the R5 acceptance script (STAGE8R_DESIGN.md v2.1 section 5, R5(a)), not the lab gate's absolute REPRODUCED definition",
+        "why": "the Stat Bonuses panels of these battles were never captured, so no row can be scored absolutely",
+        "rule": "ONE strength constant for the three ladders v9 / v9b / v9c together (they share accounts and rungs), solved from the 10k v 10k rung, which is tagged SOURCE (non-evidence). Every other 50/50 rung is evidence: its casualties per class and its Bradley S3 window [4p, 4p+3]. No fitted constant is stored in the corpus.",
+        "evidence_role": "evidence",
+        "ladders": [
+          "v9c"
+        ]
+      }
+    },
+    {
+      "id": "v9c_7500v6000_T10Inf+T6Lan+T6MMvT7Inf+T6MM_HeroNotRecorded",
+      "source_kind": "json",
+      "source_path": "wos_sim/data/experiments/PvPLadder_v9_2026-07-04/v9c_7500v6000_T10Inf+T6Lan+T6MMvT7Inf+T6MM_HeroNotRecorded.json",
+      "source_refs": [],
+      "folder": "PvPLadder_v9_2026-07-04",
+      "battle_ts": null,
+      "attacker": {
+        "name": "沃草泥的马",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 10,
+            "fc": null,
+            "count": 3000,
+            "base": {
+              "A": 11,
+              "D": 14,
+              "L": 10,
+              "H": 16
+            },
+            "panel_pct": null,
+            "eff": null
+          },
+          {
+            "cls": "Lancer",
+            "tier": 6,
+            "fc": null,
+            "count": 1500,
+            "base": {
+              "A": 10,
+              "D": 8,
+              "L": 11,
+              "H": 7
+            },
+            "panel_pct": null,
+            "eff": null
+          },
+          {
+            "cls": "Marksman",
+            "tier": 6,
+            "fc": null,
+            "count": 3000,
+            "base": {
+              "A": 11,
+              "D": 7,
+              "L": 12,
+              "H": 7
+            },
+            "panel_pct": null,
+            "eff": null
+          }
+        ],
+        "heroes": [],
+        "casualties": {
+          "troops": 7500,
+          "losses": null,
+          "injured": null,
+          "lightly_injured": null,
+          "survivors": 7015,
+          "kills": null
+        },
+        "casualties_by_class": {
+          "Infantry": {
+            "troops": 3000,
+            "losses": null,
+            "injured": null,
+            "lightly_injured": null,
+            "survivors": 2515,
+            "kills": null
+          },
+          "Lancer": {
+            "troops": 1500,
+            "losses": 0,
+            "injured": 0,
+            "lightly_injured": 0,
+            "survivors": 1500,
+            "kills": null
+          },
+          "Marksman": {
+            "troops": 3000,
+            "losses": 0,
+            "injured": 0,
+            "lightly_injured": 0,
+            "survivors": 3000,
+            "kills": null
+          }
+        }
+      },
+      "defender": {
+        "name": "[RTS]Colonel Muller",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 7,
+            "fc": null,
+            "count": 3000,
+            "base": {
+              "A": 8,
+              "D": 11,
+              "L": 7,
+              "H": 13
+            },
+            "panel_pct": null,
+            "eff": null
+          },
+          {
+            "cls": "Marksman",
+            "tier": 6,
+            "fc": null,
+            "count": 3000,
+            "base": {
+              "A": 11,
+              "D": 7,
+              "L": 12,
+              "H": 7
+            },
+            "panel_pct": null,
+            "eff": null
+          }
+        ],
+        "heroes": [],
+        "casualties": {
+          "troops": 6000,
+          "losses": null,
+          "injured": 2100,
+          "lightly_injured": null,
+          "survivors": 0,
+          "kills": null
+        },
+        "casualties_by_class": {
+          "Infantry": {
+            "troops": 3000,
+            "losses": null,
+            "injured": null,
+            "lightly_injured": null,
+            "survivors": 0,
+            "kills": null
+          },
+          "Marksman": {
+            "troops": 3000,
+            "losses": null,
+            "injured": null,
+            "lightly_injured": null,
+            "survivors": 0,
+            "kills": null
+          }
+        }
+      },
+      "outcome": {
+        "winner": "attacker",
+        "turns": null,
+        "turns_range": null,
+        "turn_method": null,
+        "clock": {
+          "side": null,
+          "hero": null,
+          "skill": null,
+          "triggers": null
+        }
+      },
+      "determinism": "clean",
+      "flags": [
+        "no_turn_clock",
+        "panel_not_captured"
+      ],
+      "corrections_applied": [],
+      "notes_excerpt": "7,500 v 6,000 PvP farm ladder point: attacker 3,000 T10 Infantry + 1,500 T6 Lancers + 3,000 T6 Marksmen (40/20/40) against 3,000 T7 Infantry + 3,000 T6 Marksmen; attacker victory, defender wiped; no p",
+      "provenance": "transcribed 2026-10-02 (Stage 8R R4b) from wos_sim/data/pvp_ladder_v9c.json, a ladder summary written 2026-07-04 from a 2026-07-04 report ('mixed_composition_point') (not stored in the repo). Captured: troop counts and tiers per class, the attacker's Infantry casualties, the Bradley S3 counter, the defender's severe bucket and power loss as listed; never captured: any Stat Bonuses panel, hero levels, the defender's heroes, coordinates. Not re-verified against a screenshot since.",
+      "row_kind": "relative_only",
+      "relative_only": {
+        "status": "RELATIVE ONLY",
+        "scored_by": "the R5 acceptance script (STAGE8R_DESIGN.md v2.1 section 5, R5(a)), not the lab gate's absolute REPRODUCED definition",
+        "why": "the Stat Bonuses panels of these battles were never captured, so no row can be scored absolutely",
+        "rule": "ONE strength constant for the three ladders v9 / v9b / v9c together (they share accounts and rungs), solved from the 10k v 10k rung, which is tagged SOURCE (non-evidence). Every other 50/50 rung is evidence: its casualties per class and its Bradley S3 window [4p, 4p+3]. No fitted constant is stored in the corpus.",
+        "evidence_role": "outside the rule: the attacker is 40/20/40 with 1,500 T6 Lancers, a stack whose strength the 10k v 10k source rung does not fix; whether R5 scores it is the owner's decision",
+        "ladders": [
+          "v9c"
+        ]
+      }
+    },
+    {
       "id": "exp0_beast",
       "source_kind": "legacy_summary",
       "source_path": "wos_sim/data/experiments/exp0_beast.json",
@@ -33809,546 +36611,32 @@
       "flags": [],
       "corrections_applied": [],
       "notes_excerpt": "20,000 Lv 1.0 Infantry (attacker [RTS]Colonel Müller) vs Lv.18 Titan Roc BEAST (defender), 8,645 beast troops in 3 Lv 6.0 units. DETERMINISTIC. Beast stats FLAT +57.0% on every stat."
-    },
-    {
-      "id": "exp1_mirror_20k",
-      "source_kind": "legacy_summary",
-      "source_path": "wos_sim/data/experiments/exp1_mirror_20k.json",
-      "source_refs": [],
-      "folder": "legacy",
-      "battle_ts": null,
-      "attacker": {
-        "name": "沃草泥的馬",
-        "classes": [],
-        "heroes": [],
-        "casualties": {
-          "troops": 20000,
-          "losses": 0,
-          "injured": 5308,
-          "lightly_injured": 9855,
-          "survivors": 4837,
-          "kills": null
-        }
-      },
-      "defender": {
-        "name": "Colonel Müller",
-        "classes": [],
-        "heroes": [],
-        "casualties": {
-          "troops": 20000,
-          "losses": 0,
-          "injured": 7000,
-          "lightly_injured": 13000,
-          "survivors": 0,
-          "kills": null
-        }
-      },
-      "outcome": {
-        "winner": "attacker",
-        "turns": null,
-        "turns_range": null,
-        "turn_method": null,
-        "clock": {
-          "side": null,
-          "hero": null,
-          "skill": null,
-          "triggers": null
-        }
-      },
-      "determinism": "legacy_unverified",
-      "flags": [],
-      "corrections_applied": [],
-      "notes_excerpt": "20,000 v 20,000 Infantry, NO heroes, OPEN-FIELD ENCAMPMENT (no alliance = no garrison research bonus), ran x3 IDENTICAL. DETERMINISTIC (no procs). Exact-fit Type-1 target."
-    },
-    {
-      "id": "exp2_mirror_2k",
-      "source_kind": "legacy_summary",
-      "source_path": "wos_sim/data/experiments/exp2_mirror_2k.json",
-      "source_refs": [],
-      "folder": "legacy",
-      "battle_ts": null,
-      "attacker": {
-        "name": "沃草泥的馬",
-        "classes": [],
-        "heroes": [],
-        "casualties": {
-          "troops": 2000,
-          "losses": 0,
-          "injured": 531,
-          "lightly_injured": 985,
-          "survivors": 484,
-          "kills": null
-        }
-      },
-      "defender": {
-        "name": "Colonel Müller",
-        "classes": [],
-        "heroes": [],
-        "casualties": {
-          "troops": 2000,
-          "losses": 0,
-          "injured": 700,
-          "lightly_injured": 1300,
-          "survivors": 0,
-          "kills": null
-        }
-      },
-      "outcome": {
-        "winner": "attacker",
-        "turns": null,
-        "turns_range": null,
-        "turn_method": null,
-        "clock": {
-          "side": null,
-          "hero": null,
-          "skill": null,
-          "triggers": null
-        }
-      },
-      "determinism": "legacy_unverified",
-      "flags": [],
-      "corrections_applied": [],
-      "notes_excerpt": "2,000 v 2,000 Infantry, NO heroes, OPEN-FIELD ENCAMPMENT. DETERMINISTIC (no procs). SAME players/stats as exp1 (20k), 1/10th the count - a scale check. Exact-fit Type-1 target."
-    },
-    {
-      "id": "exp3a_lancer",
-      "source_kind": "legacy_summary",
-      "source_path": "wos_sim/data/experiments/exp3a_lancer.json",
-      "source_refs": [],
-      "folder": "legacy",
-      "battle_ts": null,
-      "attacker": {
-        "name": null,
-        "classes": [
-          {
-            "cls": "Lancer",
-            "tier": null,
-            "fc": null,
-            "count": 10000,
-            "base": null,
-            "panel_pct": null,
-            "eff": null
-          }
-        ],
-        "heroes": [],
-        "casualties": {
-          "troops": 10000,
-          "losses": null,
-          "injured": null,
-          "lightly_injured": null,
-          "survivors": 4205,
-          "kills": null
-        }
-      },
-      "defender": {
-        "name": null,
-        "classes": [
-          {
-            "cls": "Marksman",
-            "tier": null,
-            "fc": null,
-            "count": 10000,
-            "base": null,
-            "panel_pct": null,
-            "eff": null
-          }
-        ],
-        "heroes": [],
-        "casualties": {
-          "troops": 10000,
-          "losses": null,
-          "injured": null,
-          "lightly_injured": null,
-          "survivors": 0,
-          "kills": null
-        }
-      },
-      "outcome": {
-        "winner": "attacker",
-        "turns": null,
-        "turns_range": null,
-        "turn_method": null,
-        "clock": {
-          "side": null,
-          "hero": null,
-          "skill": null,
-          "triggers": null
-        }
-      },
-      "determinism": "legacy_unverified",
-      "flags": [],
-      "corrections_applied": [],
-      "notes_excerpt": "ATTACHMENT-2 battle (23:23:25): 10k PURE LANCER vs 10k PURE MARKSMAN, Lv 6.0 (no skills/procs => DETERMINISTIC). Attacker (Lancer) WON with 4205 survivors (~42%) per Martin."
-    },
+    }
+  ],
+  "non_type1_records": [
     {
       "id": "exp3b_lancer",
-      "source_kind": "legacy_summary",
       "source_path": "wos_sim/data/experiments/exp3b_lancer.json",
-      "source_refs": [],
-      "folder": "legacy",
-      "battle_ts": null,
-      "attacker": {
-        "name": null,
-        "classes": [],
-        "heroes": [],
-        "casualties": {
-          "troops": 20000,
-          "losses": null,
-          "injured": null,
-          "lightly_injured": null,
-          "survivors": 0,
-          "kills": null
-        }
-      },
-      "defender": {
-        "name": null,
-        "classes": [],
-        "heroes": [],
-        "casualties": {
-          "troops": 20000,
-          "losses": null,
-          "injured": null,
-          "lightly_injured": null,
-          "survivors": 4963,
-          "kills": null
-        }
-      },
-      "outcome": {
-        "winner": "defender",
-        "turns": null,
-        "turns_range": null,
-        "turn_method": null,
-        "clock": {
-          "side": null,
-          "hero": null,
-          "skill": null,
-          "triggers": null
-        }
-      },
-      "determinism": "legacy_unverified",
-      "flags": [],
-      "corrections_applied": [],
-      "notes_excerpt": "same as 3a (repeat)"
+      "type": 2,
+      "classification": "Type-2 twin of exp6b: the SAME battle record (20k mixed composition, 2026-07-08 22:00:48, defender survivors 4,963), mislabelled as a Lancer-v-Marksman repeat of exp3a (Martin's screenshot 'B1', 2026-07-25; the file's _SUPERSEDED note)",
+      "why_not_type1": "Lv 10.0 Lancers (Ambusher, T7+) and Marksmen (Volley, T7+) carry chance procs",
+      "history": "a legacy row of this corpus (empty classes) until Stage 8R R4b, 2026-10-02"
     },
     {
-      "id": "exp4_inf_vs_lancer",
-      "source_kind": "legacy_summary",
-      "source_path": "wos_sim/data/experiments/exp4_inf_vs_lancer.json",
-      "source_refs": [],
-      "folder": "legacy",
-      "battle_ts": null,
-      "attacker": {
-        "name": null,
-        "classes": [
-          {
-            "cls": "Infantry",
-            "tier": null,
-            "fc": null,
-            "count": 10000,
-            "base": null,
-            "panel_pct": {
-              "Attack": 199.2,
-              "Defense": 192.0,
-              "Lethality": 119.7,
-              "Health": 119.3
-            },
-            "eff": null
-          }
-        ],
-        "heroes": [],
-        "casualties": {
-          "troops": 10000,
-          "losses": 0,
-          "injured": 1913,
-          "lightly_injured": 3551,
-          "survivors": 4536,
-          "kills": null
-        }
-      },
-      "defender": {
-        "name": null,
-        "classes": [
-          {
-            "cls": "Lancer",
-            "tier": null,
-            "fc": null,
-            "count": 10000,
-            "base": null,
-            "panel_pct": {
-              "Attack": 189.1,
-              "Defense": 160.7,
-              "Lethality": 115.3,
-              "Health": 112.6
-            },
-            "eff": null
-          }
-        ],
-        "heroes": [],
-        "casualties": {
-          "troops": 10000,
-          "losses": null,
-          "injured": null,
-          "lightly_injured": null,
-          "survivors": 0,
-          "kills": null
-        }
-      },
-      "outcome": {
-        "winner": "attacker",
-        "turns": null,
-        "turns_range": null,
-        "turn_method": null,
-        "clock": {
-          "side": null,
-          "hero": null,
-          "skill": null,
-          "triggers": null
-        }
-      },
-      "determinism": "legacy_unverified",
-      "flags": [],
-      "corrections_applied": [],
-      "notes_excerpt": "10k INFANTRY attacker vs 10k LANCER defender, Lv 6.0 (no skills/procs => DETERMINISTIC), heroes-no-skill, encampment. SAME two players/stats as exp5 (only the DEFENDER's deployed class differs). Exact"
+      "id": "exp6a_mixed_20k_run1",
+      "source_path": "wos_sim/data/experiments/exp6a_mixed_20k_run1.json",
+      "type": 2,
+      "classification": "Type-2 distribution pair with exp6b: identical setup (5,000 Inf + 15,000 Lancer v 5,000 Inf + 15,000 Marksman, Lv 10.0, skill-less heroes Charlie / Cloris), different outcomes (defender survivors 8,302 here, 4,963 in exp6b) from the troop-skill proc counts",
+      "why_not_type1": "Ambusher (attacker Lancers) and Volley (defender Marksmen) fired; distribution check only, never a regression-fit target",
+      "history": "never a corpus row"
     },
     {
-      "id": "exp4b_inf_vs_lancer_mueller_updated",
-      "source_kind": "legacy_summary",
-      "source_path": "wos_sim/data/experiments/exp4b_inf_vs_lancer_mueller_updated.json",
-      "source_refs": [],
-      "folder": "legacy",
-      "battle_ts": null,
-      "attacker": {
-        "name": "[Rfj] ...",
-        "classes": [
-          {
-            "cls": "Infantry",
-            "tier": null,
-            "fc": null,
-            "count": 10000,
-            "base": null,
-            "panel_pct": {
-              "Attack": 199.2,
-              "Defense": 192.0,
-              "Lethality": 119.7,
-              "Health": 119.3
-            },
-            "eff": null
-          }
-        ],
-        "heroes": [],
-        "casualties": {
-          "troops": 10000,
-          "losses": 0,
-          "injured": 2002,
-          "lightly_injured": 3716,
-          "survivors": 4282,
-          "kills": null
-        }
-      },
-      "defender": {
-        "name": "[Rfj] Colonel Muller",
-        "classes": [
-          {
-            "cls": "Lancer",
-            "tier": null,
-            "fc": null,
-            "count": 10000,
-            "base": null,
-            "panel_pct": {
-              "Attack": 194.1,
-              "Defense": 165.7,
-              "Lethality": 115.3,
-              "Health": 112.6
-            },
-            "eff": null
-          }
-        ],
-        "heroes": [],
-        "casualties": {
-          "troops": 10000,
-          "losses": 0,
-          "injured": 3500,
-          "lightly_injured": 6500,
-          "survivors": 0,
-          "kills": null
-        }
-      },
-      "outcome": {
-        "winner": "attacker",
-        "turns": null,
-        "turns_range": null,
-        "turn_method": null,
-        "clock": {
-          "side": null,
-          "hero": null,
-          "skill": null,
-          "triggers": null
-        }
-      },
-      "determinism": "legacy_unverified",
-      "flags": [],
-      "corrections_applied": [],
-      "notes_excerpt": "exp4b: 10k INFANTRY attacker vs 10k LANCER defender, Lv 6.0, no hero skill procs. Same controlled setup as exp4, but Colonel Mueller's infantry/global stats had increased and cannot be reversed. | Inf"
-    },
-    {
-      "id": "exp4c_inf_vs_lancer_gordon",
-      "source_kind": "legacy_summary",
-      "source_path": "wos_sim/data/experiments/exp4c_inf_vs_lancer_gordon.json",
-      "source_refs": [],
-      "folder": "legacy",
-      "battle_ts": null,
-      "attacker": {
-        "name": "[Rfj] ...",
-        "classes": [
-          {
-            "cls": "Infantry",
-            "tier": null,
-            "fc": null,
-            "count": 10000,
-            "base": null,
-            "panel_pct": {
-              "Attack": 199.2,
-              "Defense": 192.0,
-              "Lethality": 119.7,
-              "Health": 119.3
-            },
-            "eff": null
-          }
-        ],
-        "heroes": [],
-        "casualties": {
-          "troops": 10000,
-          "losses": 0,
-          "injured": 1914,
-          "lightly_injured": 3553,
-          "survivors": 4533,
-          "kills": null
-        }
-      },
-      "defender": {
-        "name": "[Rfj] Colonel Muller",
-        "classes": [
-          {
-            "cls": "Lancer",
-            "tier": null,
-            "fc": null,
-            "count": 10000,
-            "base": null,
-            "panel_pct": {
-              "Attack": 194.1,
-              "Defense": 165.7,
-              "Lethality": 115.3,
-              "Health": 112.6
-            },
-            "eff": null
-          }
-        ],
-        "heroes": [],
-        "casualties": {
-          "troops": 10000,
-          "losses": 0,
-          "injured": 3500,
-          "lightly_injured": 6500,
-          "survivors": 0,
-          "kills": null
-        }
-      },
-      "outcome": {
-        "winner": "attacker",
-        "turns": null,
-        "turns_range": null,
-        "turn_method": null,
-        "clock": {
-          "side": null,
-          "hero": null,
-          "skill": null,
-          "triggers": null
-        }
-      },
-      "determinism": "legacy_unverified",
-      "flags": [],
-      "corrections_applied": [],
-      "notes_excerpt": "exp4c: 10k INFANTRY attacker vs 10k LANCER defender, Lv 6.0. Attacker brings Gordon. Gordon S1/S3 have no practical effect on this pure Infantry-vs-Lancer matchup; Gordon S2 level 2 reduces enemy Dama"
-    },
-    {
-      "id": "exp5_inf_vs_marksman",
-      "source_kind": "legacy_summary",
-      "source_path": "wos_sim/data/experiments/exp5_inf_vs_marksman.json",
-      "source_refs": [],
-      "folder": "legacy",
-      "battle_ts": null,
-      "attacker": {
-        "name": null,
-        "classes": [
-          {
-            "cls": "Infantry",
-            "tier": null,
-            "fc": null,
-            "count": 10000,
-            "base": null,
-            "panel_pct": {
-              "Attack": 199.2,
-              "Defense": 192.0,
-              "Lethality": 119.7,
-              "Health": 119.3
-            },
-            "eff": null
-          }
-        ],
-        "heroes": [],
-        "casualties": {
-          "troops": 10000,
-          "losses": 0,
-          "injured": 3330,
-          "lightly_injured": 6182,
-          "survivors": 488,
-          "kills": null
-        }
-      },
-      "defender": {
-        "name": null,
-        "classes": [
-          {
-            "cls": "Marksman",
-            "tier": null,
-            "fc": null,
-            "count": 10000,
-            "base": null,
-            "panel_pct": {
-              "Attack": 189.1,
-              "Defense": 165.7,
-              "Lethality": 131.2,
-              "Health": 128.6
-            },
-            "eff": null
-          }
-        ],
-        "heroes": [],
-        "casualties": {
-          "troops": 10000,
-          "losses": null,
-          "injured": null,
-          "lightly_injured": null,
-          "survivors": 0,
-          "kills": null
-        }
-      },
-      "outcome": {
-        "winner": "attacker",
-        "turns": null,
-        "turns_range": null,
-        "turn_method": null,
-        "clock": {
-          "side": null,
-          "hero": null,
-          "skill": null,
-          "triggers": null
-        }
-      },
-      "determinism": "legacy_unverified",
-      "flags": [],
-      "corrections_applied": [],
-      "notes_excerpt": "10k INFANTRY attacker vs 10k MARKSMAN defender, Lv 6.0 (no skills/procs => DETERMINISTIC). SAME two players/stats as exp4 (only the DEFENDER's deployed class differs). Exact-fit Type-1 counter target."
+      "id": "exp6b_mixed_20k_run2",
+      "source_path": "wos_sim/data/experiments/exp6b_mixed_20k_run2.json",
+      "type": 2,
+      "classification": "Type-2 distribution pair with exp6a (run 2 of the identical setup; defender survivors 4,963)",
+      "why_not_type1": "Ambusher and Volley fired; distribution check only, never a regression-fit target",
+      "history": "never a corpus row; exp3b_lancer.json is a mislabelled copy of this battle's record"
     }
   ]
 }

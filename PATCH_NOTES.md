@@ -2,7 +2,51 @@
 
 Newest first. Engine changes carry their gate results (`py -m wos_sim.backtest` = G12, `py -m pytest wos_sim`, `py -m wos_sim.regression`).
 
-## 2026-10-02 (latest) — Lab battles are answered by the new turn-by-turn lab engine (Stage 8R step R1); the lab gate tags source rows by leave-one-out
+## 2026-10-02 (latest) — The army-scale lab battles enter the Type-1 corpus (Stage 8R step R4b); new lab-gate status RELATIVE ONLY
+
+**Data only: no engine, router, display or baseline change.** The owner's older army-scale deterministic lab battles are now
+corpus rows, transcribed field for field from their pre-v2 summary files (`wos_sim/data/experiments/exp*.json`,
+`wos_sim/data/pvp_ladder_v9*.json`, all unchanged) through the ingestion skill. Unknown values are null and listed in
+`_validation.missing`. Each file carries a `PROVENANCE:` note (what was captured, when, what was re-verified); the
+corpus row copies it into `provenance`.
+
+- **10 full-panel rows** (`ArmyScale_FullPanel_2026-07/`): exp1, exp2, exp3a, exp4, exp4b, exp4c (clocked by Gordon,
+  turns 93–95), exp5, exp7, X1, X2. All are Type 1, 2,000–20,000 troops per side, with both sides' full Stat Bonuses
+  panels. They are scored by the unchanged REPRODUCED definition. None reproduces today: the army engine names the
+  right winner in all 10 but misses the survivors (and exp4c's turns).
+- **10 relative-only rows** (`PvPLadder_v9_2026-07-04/`): the v9 / v9b / v9c battles (9 unique 50/50 rungs plus the
+  40/20/40 point; the 6K v 6K battle was run 3x with identical results). No panel was ever captured, so the corpus marks
+  them `row_kind: "relative_only"` and stores the R5(a) rule as metadata only. The rule: one strength constant for all
+  three ladders, solved from the 10k v 10k rung, which is tagged SOURCE (non-evidence); every other rung is evidence.
+  No fitted constant is stored.
+- **Lab gate:** new status **RELATIVE ONLY (scored by the R5 acceptance script, not by the absolute definition)**. It is
+  checked before any conversion: such a row is never NOT EXPRESSIBLE, never NOT REPRODUCED, never in the ratchet, and the
+  facade is not called for it. The Stage 8R scoreboard lists these rows the same way.
+- **Retired legacy rows:** `exp1_mirror_20k`, `exp2_mirror_2k`, `exp3a_lancer`, `exp4_inf_vs_lancer`,
+  `exp4b_inf_vs_lancer_mueller_updated`, `exp4c_inf_vs_lancer_gordon` and `exp5_inf_vs_marksman` are superseded by the
+  v2 rows. `legacy_unverified` was a format tag, never a verdict. `exp3b_lancer` (the Type-2 twin of exp6b) and
+  exp6a / exp6b (a Type-2 distribution pair) are listed under `non_type1_records`, not as rows. Corpus 267 → 279 rows;
+  the other 259 rows are byte-identical.
+- **Leave-one-out sources unchanged:** `stage5_law.derive_from_corpus` and the lab-engine source registries give
+  identical values on the new corpus; the new rows enter no cell's source set (every filter needs one unit per side or
+  a named lab folder). `--tag-sources` rewrites `lab_baseline.json` byte-identically.
+- **Flags for the owner:**
+  - exp2: the 2026-07-25 verification note quotes exp1's power loss (-15,924 / -21,000), not exp2's recorded -1,593 / -2,100.
+  - exp3a: the source writes "~4205 survivors", and the gate scores survivors exactly (`survivors_marked_approximate`).
+  - exp7: the class is inferred from an illegible glyph (`class_inferred`; screenshot check T0).
+  - v9: the attacker is written '沃军' in v9 / v9b and '沃草泥的马' in v9c for the same battles.
+  - v9: the T10 / T7 Infantry is classified Type 1 (no FC-gated proc; the 3 repeats were identical) pending
+    confirmation of its FC.
+- **Research validator:** `stage6_validate` now scores exp4c (Gordon kit, one class per side, clocked). B6 and W6 gain
+  one row each: the closed form gives 2.1 turns against 93–95 and names the defender (W6 WRONG 3 → 4; that
+  research gate already failed before). Its I6 accounting moves from 267 to 279 rows.
+
+Gates: `py -m wos_sim.backtest` PASS 39/39 (SOURCE 4/4, EVIDENCE 35/35; 0 improved, 0 dropped). Lab gate: 279 rows =
+REPRODUCED 39, NOT REPRODUCED 180, NOT EXPRESSIBLE 50, RELATIVE ONLY 10 (was 39 / 170 / 58 on 267 rows).
+`py -m wos_sim.regression` ALL GREEN; `py -m pytest wos_sim` 819 passed, 7 skipped, 21 xfailed;
+`stage5_law` drift print identical.
+
+## 2026-10-02 — Lab battles are answered by the new turn-by-turn lab engine (Stage 8R step R1); the lab gate tags source rows by leave-one-out
 
 **What the user sees: nothing changes.** Every input the deterministic router answers is now computed by
 `wos_sim/formula_research/lab_engine` (the measured lab law run turn by turn, Stage 8R step R0) through

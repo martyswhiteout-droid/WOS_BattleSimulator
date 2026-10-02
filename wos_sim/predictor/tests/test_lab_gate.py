@@ -776,3 +776,88 @@ class TestTheGateOnTheCorpus:
         results = lg.replay_corpus(list(CORPUS_ROWS.values())[:20])
         assert sum(sum(c.values()) for c in lg.counts_by_folder(results).values()) == 20
         assert {r.status for r in results} <= set(lg.STATUSES)
+
+
+# ----------------------------------------------------------------------------------------------- Stage 8R R4b rows
+ARMY_FOLDER = "ArmyScale_FullPanel_2026-07"
+LADDER_FOLDER = "PvPLadder_v9_2026-07-04"
+
+
+class TestRelativeOnlyRows:
+    """Stage 8R R4b: rows whose panels were never captured are listed in their own status and never scored
+    absolutely; the REPRODUCED definition is unchanged."""
+
+    def test_a_relative_only_row_has_its_own_status_and_never_reaches_the_facade(self, monkeypatch):
+        def boom(*a, **k):
+            raise AssertionError("the facade must not be called for a relative-only row")
+        monkeypatch.setattr(lg, "facade_answer", boom)
+        monkeypatch.setattr(lg, "row_matchup", boom)
+        row = dict(_row(sa=5, sd=0), row_kind="relative_only",
+                   relative_only={"evidence_role": "evidence"})
+        r = lg.replay_row(row)
+        assert r.status == lg.RELATIVE_ONLY and r.answer is None and r.fails == []
+        assert r.detail.startswith(lg.RELATIVE_ONLY_LABEL)
+        assert lg.RELATIVE_ONLY_LABEL == ("RELATIVE ONLY (scored by the R5 acceptance script, not by the absolute "
+                                          "definition)")
+
+    def test_relative_only_is_never_a_miss_never_not_expressible_and_never_ratcheted(self):
+        rows = [r for r in CORPUS_ROWS.values() if r.get("row_kind") == "relative_only"]
+        results = lg.replay_corpus(rows)
+        assert results and {r.status for r in results} == {lg.RELATIVE_ONLY}
+        c = lg.counts_by_folder(results)
+        assert all(cnt[lg.NOT_EXPRESSIBLE] == 0 and cnt[lg.NOT_REPRODUCED] == 0 and cnt[lg.REPRODUCED] == 0
+                   for cnt in c.values())
+        v = lg.ratchet_verdict([], [r.id for r in results if r.status == lg.REPRODUCED], CORPUS_ROWS)
+        assert v["improved"] == []
+        assert not set(BASELINE["reproduced"]) & {r["id"] for r in rows}
+        out = []
+        lg.print_lab_report(results, {"rows": rows, "generated_at": None}, None, out=out.append)
+        text = "\n".join(out)
+        assert f"{lg.RELATIVE_ONLY}: {len(rows)}" in text and lg.RELATIVE_ONLY_LABEL in text
+
+    def test_the_v9_ladders_are_relative_only_with_one_source_rung_and_no_stored_constant(self):
+        ladder = {i: r for i, r in CORPUS_ROWS.items() if r["folder"] == LADDER_FOLDER}
+        assert len(ladder) == 10 and all(r.get("row_kind") == "relative_only" for r in ladder.values())
+        roles = [r["relative_only"]["evidence_role"] for r in ladder.values()]
+        source = [i for i, r in ladder.items() if r["relative_only"]["evidence_role"].startswith("SOURCE")]
+        assert source == [i for i in ladder if i.startswith("v9_10000v10000_")] and len(source) == 1
+        assert roles.count("evidence") == 8                       # the other 50/50 rungs; the mixed point is outside
+        for r in ladder.values():
+            meta = r["relative_only"]
+            assert "ONE strength constant" in meta["rule"] and "10k v 10k" in meta["rule"]
+            assert not any(isinstance(v, (int, float)) and not isinstance(v, bool)
+                           for k, v in meta.items() if k != "repeats")          # rule as metadata, never a number
+            for side in ("attacker", "defender"):
+                assert all(c["panel_pct"] is None and c["eff"] is None for c in r[side]["classes"])
+                assert set(r[side]["casualties_by_class"]) == {c["cls"] for c in r[side]["classes"]}
+        clocked = [r for r in ladder.values() if r["outcome"]["turn_method"] == "bradley_s3_proc_count"]
+        assert len(clocked) == 9
+        for r in clocked:
+            p = r["outcome"]["clock"]["triggers"]
+            assert r["outcome"]["turns_range"] == [4 * p, 4 * p + 3]
+
+
+class TestArmyScaleFullPanelRows:
+    """Stage 8R R4b: the army-scale lab battles with captured panels go through the normal definition."""
+
+    def test_they_are_scored_rows_that_supersede_the_legacy_rows(self):
+        army = {i: r for i, r in CORPUS_ROWS.items() if r["folder"] == ARMY_FOLDER}
+        assert sorted(i.split("_")[0] for i in army) == sorted(
+            ["exp1", "exp2", "exp3a", "exp4", "exp4b", "exp4c", "exp5", "exp7", "expX1", "expX2"])
+        legacy = {"exp1_mirror_20k", "exp2_mirror_2k", "exp3a_lancer", "exp3b_lancer", "exp4_inf_vs_lancer",
+                  "exp4b_inf_vs_lancer_mueller_updated", "exp4c_inf_vs_lancer_gordon", "exp5_inf_vs_marksman"}
+        assert not legacy & set(CORPUS_ROWS)                     # retired: no battle is in the corpus twice
+        assert {r["supersedes"] for r in army.values() if r.get("supersedes")} == legacy - {"exp3b_lancer"}
+        assert all(r.get("provenance") and "legacy_unverified" != r["determinism"] for r in army.values())
+        assert "class_inferred" in army[next(i for i in army if i.startswith("exp7_"))]["flags"]
+        for r in army.values():
+            assert r.get("row_kind") is None
+            m, _ = lg.row_matchup(r)                             # expressible: class, tier, count, full panel
+        results = lg.replay_corpus(list(army.values()))
+        assert {r.status for r in results} <= {lg.REPRODUCED, lg.NOT_REPRODUCED}
+
+    def test_the_type2_records_are_listed_and_are_not_rows(self):
+        corpus = lg.load_corpus()
+        recs = {r["id"]: r for r in corpus["non_type1_records"]}
+        assert set(recs) == {"exp3b_lancer", "exp6a_mixed_20k_run1", "exp6b_mixed_20k_run2"}
+        assert all(r["type"] == 2 for r in recs.values()) and not set(recs) & set(CORPUS_ROWS)

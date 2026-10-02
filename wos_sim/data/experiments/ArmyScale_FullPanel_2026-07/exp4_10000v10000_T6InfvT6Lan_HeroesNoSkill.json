@@ -1,0 +1,167 @@
+{
+  "schema_version": 2,
+  "_type": "counter",
+  "type": 1,
+  "battle_date": null,
+  "recommended_filename": "exp4_10000v10000_T6InfvT6Lan_HeroesNoSkill.json",
+  "setup": "10,000 Lv 6.0 Infantry attacking 10,000 Lv 6.0 Lancer in an encampment, heroes without skills; deterministic.",
+  "outcome": {
+    "winner": "attacker",
+    "attacker_result": "victory",
+    "defender_result": "defeat"
+  },
+  "turn_inference": null,
+  "attacker": {
+    "name": null,
+    "state": null,
+    "alliance": null,
+    "coords": null,
+    "role": "attacker",
+    "power_loss": null,
+    "troops": 10000,
+    "losses": 0,
+    "injured": 1913,
+    "lightly_injured": 3551,
+    "survivors": 4536,
+    "kills": null,
+    "deployed_class": "Infantry",
+    "tier_display": "Lv 6.0",
+    "t12_skill_levels": null,
+    "stats_pct": {
+      "Infantry": {
+        "Attack": 199.2,
+        "Defense": 192.0,
+        "Lethality": 119.7,
+        "Health": 119.3
+      },
+      "Lancer": {
+        "Attack": 205.7,
+        "Defense": 186.0,
+        "Lethality": 145.5,
+        "Health": 144.1
+      },
+      "Marksman": {
+        "Attack": 199.2,
+        "Defense": 189.0,
+        "Lethality": 139.1,
+        "Health": 139.0
+      }
+    },
+    "stats_capture": {
+      "attack_defense": "visible",
+      "lethality_health": "visible",
+      "notes": "Full 3x4 Stat Bonuses panel, both sides (source stats_pct)."
+    },
+    "lead_heroes": null,
+    "hero_skills": [],
+    "troop_passives_active": [
+      {
+        "class": "Infantry",
+        "skill": "Master Brawler",
+        "unlock": "T1",
+        "effect": "+10% attack damage to Lancers",
+        "applies_in_this_battle": true,
+        "reason": "opponent fields Lancers"
+      }
+    ],
+    "specials": []
+  },
+  "defender": {
+    "name": null,
+    "state": null,
+    "alliance": null,
+    "coords": null,
+    "role": "defender",
+    "power_loss": null,
+    "troops": 10000,
+    "losses": null,
+    "injured": null,
+    "lightly_injured": null,
+    "survivors": 0,
+    "kills": null,
+    "deployed_class": "Lancer",
+    "tier_display": "Lv 6.0",
+    "t12_skill_levels": null,
+    "stats_pct": {
+      "Infantry": {
+        "Attack": 189.1,
+        "Defense": 167.2,
+        "Lethality": 122.0,
+        "Health": 118.7
+      },
+      "Lancer": {
+        "Attack": 189.1,
+        "Defense": 160.7,
+        "Lethality": 115.3,
+        "Health": 112.6
+      },
+      "Marksman": {
+        "Attack": 189.1,
+        "Defense": 165.7,
+        "Lethality": 131.2,
+        "Health": 128.6
+      }
+    },
+    "stats_capture": {
+      "attack_defense": "visible",
+      "lethality_health": "visible",
+      "notes": "Full 3x4 Stat Bonuses panel, both sides (source stats_pct)."
+    },
+    "lead_heroes": null,
+    "hero_skills": [],
+    "troop_passives_active": [
+      {
+        "class": "Lancer",
+        "skill": "Charge",
+        "unlock": "T1",
+        "effect": "+10% attack damage to Marksmen",
+        "applies_in_this_battle": false,
+        "reason": "opponent fields no Marksmen"
+      }
+    ],
+    "specials": []
+  },
+  "notes": [
+    "PROVENANCE: transcribed 2026-10-02 (Stage 8R R4b) from wos_sim/data/experiments/exp4_inf_vs_lancer.json, a pre-v2 summary file that the corpus tagged legacy_unverified (a FORMAT tag). Captured: winner and attacker casualties confirmed by Martin 2026-07-09; full Stat Bonuses panel captured 2026-07-09 (only Infantry Attack was noted before). Not re-verified since; names, coordinates, timestamp and the defender's casualty split were never recorded. No screenshot of this battle is stored in the repo.",
+    "The source states the SAME two players and panels as exp5 (only the defender's deployed class differs); exp4b calls exp4 'the same controlled setup' with Colonel Mueller defending. Names are not recorded in this file and stay null.",
+    "Both panels are identical to exp7's (attacker 199.2 / 192.0 / 119.7 / 119.3, defender 189.1 / 167.2 / 122.0 / 118.7 on the Infantry row)."
+  ],
+  "source_images": [
+    "battle_overview",
+    "stat_bonuses_attacker",
+    "stat_bonuses_defender",
+    "transcribed_from:wos_sim/data/experiments/exp4_inf_vs_lancer.json"
+  ],
+  "_extraction": {
+    "extracted_by": "claude-opus-5.5 (Stage 8R R4b: transcription of the legacy summary file; no new OCR)",
+    "timestamp": "2026-10-02",
+    "ocr_confidence": "high",
+    "manual_overrides": [
+      "Transcribed field-for-field from exp4_inf_vs_lancer.json; no value was added that the file does not record (derived values are named as such).",
+      "Tier 'Lv 6.0' is from the source setup text.",
+      "ocr_confidence reflects the source file's own verification statement: 'high' where Martin confirmed or screenshot-re-verified the record, 'medium' where the file says only captured/OCR'd"
+    ]
+  },
+  "_validation": {
+    "arithmetic_checks": "pass",
+    "missing": [
+      "battle_date",
+      "attacker.coords",
+      "defender.coords",
+      "attacker.power_loss",
+      "defender.power_loss",
+      "attacker.kills",
+      "defender.kills",
+      "attacker.state",
+      "defender.state",
+      "defender.losses",
+      "defender.injured",
+      "defender.lightly_injured",
+      "attacker.name",
+      "defender.name",
+      "attacker.lead_heroes (source: 'heroes-no-skill'; hero names not recorded)",
+      "defender.lead_heroes (source: 'heroes-no-skill'; hero names not recorded)"
+    ],
+    "suspicions": []
+  }
+}

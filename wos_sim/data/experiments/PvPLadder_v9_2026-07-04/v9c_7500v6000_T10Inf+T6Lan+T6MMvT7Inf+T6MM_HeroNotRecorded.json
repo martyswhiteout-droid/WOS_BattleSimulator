@@ -1,0 +1,281 @@
+{
+  "schema_version": 2,
+  "_type": "pvp_ladder",
+  "type": 1,
+  "battle_date": null,
+  "recommended_filename": "v9c_7500v6000_T10Inf+T6Lan+T6MMvT7Inf+T6MM_HeroNotRecorded.json",
+  "setup": "7,500 v 6,000 PvP farm ladder point: attacker 3,000 T10 Infantry + 1,500 T6 Lancers + 3,000 T6 Marksmen (40/20/40) against 3,000 T7 Infantry + 3,000 T6 Marksmen; attacker victory, defender wiped; no procs.",
+  "outcome": {
+    "winner": "attacker",
+    "attacker_result": "victory",
+    "defender_result": "defeat"
+  },
+  "turn_inference": null,
+  "attacker": {
+    "name": "沃草泥的马",
+    "state": null,
+    "alliance": null,
+    "coords": null,
+    "role": "attacker",
+    "power_loss": null,
+    "troops": 7500,
+    "losses": null,
+    "injured": null,
+    "lightly_injured": null,
+    "survivors": 7015,
+    "kills": null,
+    "deployed_class": "Mixed",
+    "tier_display": "3,000 x T10 Infantry + 1,500 x T6 Lancer + 3,000 x T6 Marksman (as recorded in the ladder file)",
+    "t12_skill_levels": null,
+    "stats_pct": null,
+    "stats_capture": {
+      "attack_defense": "missing",
+      "lethality_health": "missing",
+      "notes": "Stat Bonuses panels were never captured for the v9 / v9b / v9c ladders: these rows can only be scored RELATIVE to one another (one strength constant), never absolutely."
+    },
+    "lead_heroes": null,
+    "hero_skills": [],
+    "troop_passives_active": [
+      {
+        "class": "Infantry",
+        "skill": "Master Brawler",
+        "unlock": "T1",
+        "effect": "+10% attack damage to Lancers",
+        "applies_in_this_battle": false,
+        "reason": "opponent fields no Lancers"
+      },
+      {
+        "class": "Infantry",
+        "skill": "Bands of Steel",
+        "unlock": "T7",
+        "effect": "+10% Defense against Lancers",
+        "applies_in_this_battle": false,
+        "reason": "opponent fields no Lancers"
+      },
+      {
+        "class": "Lancer",
+        "skill": "Charge",
+        "unlock": "T1",
+        "effect": "+10% attack damage to Marksmen",
+        "applies_in_this_battle": true,
+        "reason": "opponent fields Marksmen"
+      },
+      {
+        "class": "Marksman",
+        "skill": "Ranged Strike",
+        "unlock": "T1",
+        "effect": "+10% attack damage to Infantry",
+        "applies_in_this_battle": true,
+        "reason": "opponent fields Infantry"
+      }
+    ],
+    "specials": [
+      {
+        "type": "troop_composition",
+        "units": [
+          {
+            "class": "Infantry",
+            "tier_display": "T10",
+            "count": 3000
+          },
+          {
+            "class": "Lancer",
+            "tier_display": "T6",
+            "count": 1500
+          },
+          {
+            "class": "Marksman",
+            "tier_display": "T6",
+            "count": 3000
+          }
+        ]
+      }
+    ],
+    "participants": [
+      {
+        "player": "沃草泥的马",
+        "is_captain": true,
+        "flag_hero": null,
+        "troops": 7500,
+        "kills": null,
+        "power_loss": null,
+        "rows": [
+          {
+            "troop_type": "Infantry",
+            "fc_badge": null,
+            "kills": null,
+            "losses": null,
+            "injured": null,
+            "lightly_injured": null,
+            "survivors": 2515
+          },
+          {
+            "troop_type": "Lancer",
+            "fc_badge": null,
+            "kills": null,
+            "losses": 0,
+            "injured": 0,
+            "lightly_injured": 0,
+            "survivors": 1500
+          },
+          {
+            "troop_type": "Marksman",
+            "fc_badge": null,
+            "kills": null,
+            "losses": 0,
+            "injured": 0,
+            "lightly_injured": 0,
+            "survivors": 3000
+          }
+        ]
+      }
+    ]
+  },
+  "defender": {
+    "name": "[RTS]Colonel Muller",
+    "state": null,
+    "alliance": "RTS",
+    "coords": null,
+    "role": "defender",
+    "power_loss": null,
+    "troops": 6000,
+    "losses": null,
+    "injured": 2100,
+    "lightly_injured": null,
+    "survivors": 0,
+    "kills": null,
+    "deployed_class": "Mixed",
+    "tier_display": "3,000 x T7 Infantry + 3,000 x T6 Marksman (as recorded in the ladder file)",
+    "t12_skill_levels": null,
+    "stats_pct": null,
+    "stats_capture": {
+      "attack_defense": "missing",
+      "lethality_health": "missing",
+      "notes": "Stat Bonuses panels were never captured for the v9 / v9b / v9c ladders: these rows can only be scored RELATIVE to one another (one strength constant), never absolutely."
+    },
+    "lead_heroes": null,
+    "hero_skills": [],
+    "troop_passives_active": [
+      {
+        "class": "Infantry",
+        "skill": "Master Brawler",
+        "unlock": "T1",
+        "effect": "+10% attack damage to Lancers",
+        "applies_in_this_battle": true,
+        "reason": "opponent fields Lancers"
+      },
+      {
+        "class": "Infantry",
+        "skill": "Bands of Steel",
+        "unlock": "T7",
+        "effect": "+10% Defense against Lancers",
+        "applies_in_this_battle": true,
+        "reason": "opponent fields Lancers"
+      },
+      {
+        "class": "Marksman",
+        "skill": "Ranged Strike",
+        "unlock": "T1",
+        "effect": "+10% attack damage to Infantry",
+        "applies_in_this_battle": true,
+        "reason": "opponent fields Infantry"
+      }
+    ],
+    "specials": [
+      {
+        "type": "troop_composition",
+        "units": [
+          {
+            "class": "Infantry",
+            "tier_display": "T7",
+            "count": 3000
+          },
+          {
+            "class": "Marksman",
+            "tier_display": "T6",
+            "count": 3000
+          }
+        ]
+      }
+    ],
+    "participants": [
+      {
+        "player": "[RTS]Colonel Muller",
+        "is_captain": true,
+        "flag_hero": null,
+        "troops": 6000,
+        "kills": null,
+        "power_loss": null,
+        "rows": [
+          {
+            "troop_type": "Infantry",
+            "fc_badge": null,
+            "kills": null,
+            "losses": null,
+            "injured": null,
+            "lightly_injured": null,
+            "survivors": 0
+          },
+          {
+            "troop_type": "Marksman",
+            "fc_badge": null,
+            "kills": null,
+            "losses": null,
+            "injured": null,
+            "lightly_injured": null,
+            "survivors": 0
+          }
+        ]
+      }
+    ]
+  },
+  "notes": [
+    "PROVENANCE: transcribed 2026-10-02 (Stage 8R R4b) from wos_sim/data/pvp_ladder_v9c.json, a ladder summary written 2026-07-04 from a 2026-07-04 report ('mixed_composition_point') (not stored in the repo). Captured: troop counts and tiers per class, the attacker's Infantry casualties, the Bradley S3 counter, the defender's severe bucket and power loss as listed; never captured: any Stat Bonuses panel, hero levels, the defender's heroes, coordinates. Not re-verified against a screenshot since.",
+    "RELATIVE ONLY: Stat Bonuses panels were never captured. This point is OUTSIDE the one-constant rule of the 50/50 ladders: its attacker is 40/20/40 with 1,500 T6 Lancers, whose strength the 10k v 10k source rung does not fix. Whether the R5 acceptance script scores it is the owner's decision.",
+    "Deterministic: the Lancers are T6 (no Ambusher, which unlocks at T7; no Crystal Lance) -- Martin's correction 2026-07-04 recorded in the source.",
+    "Attacker Infantry incapacitated 485 of 3,000; Lancers and Marksmen untouched ('lancer_marks_untouched'); survivors total 7015 = 2515 + 1,500 + 3,000 (DERIVED sum).",
+    "The ladder file does not record the hero, the Bradley counter or power loss for this point: no clock."
+  ],
+  "source_images": [
+    "ladder_summary:wos_sim/data/pvp_ladder_v9c.json (mixed_composition_point; the screenshot is not in the repo)"
+  ],
+  "_extraction": {
+    "extracted_by": "claude-opus-5.5 (Stage 8R R4b: transcription of the legacy summary file; no new OCR)",
+    "timestamp": "2026-10-02",
+    "ocr_confidence": "medium",
+    "manual_overrides": [
+      "Attacker Marksmen recorded as untouched ('att_marks_untouched' / 'attacker MARKS untouched'): their class row is 0 losses / 0 injured / 0 lightly injured / all survive (DERIVED from that statement).",
+      "type 1: the Infantry stacks are T10 / T7, above the T1-T6 letter of the skill's rule, but no chance proc is unlocked (Infantry procs are FC-gated: Crystal Shield FC3+, Body of Light FC8+; T6 Marksmen have no Volley) and the ladder file records the determinism test: 6K v 6K run 3x with identical results.",
+      "ocr_confidence 'medium': ladder summary without a per-battle confirmation note.",
+      "Attacker Lancers recorded as untouched ('lancer_marks_untouched'): their class row is 0 / 0 / 0 / all survive (DERIVED from that statement)."
+    ]
+  },
+  "_validation": {
+    "arithmetic_checks": "pass",
+    "missing": [
+      "battle_date (time not recorded; ladder dated 2026-07-04)",
+      "attacker.coords",
+      "defender.coords",
+      "attacker.state",
+      "defender.state",
+      "attacker.stats_pct (never captured)",
+      "defender.stats_pct (never captured)",
+      "attacker.lead_heroes (not recorded for this point)",
+      "attacker.hero_skills / clock (no Bradley count recorded)",
+      "defender.lead_heroes (not recorded)",
+      "attacker.power_loss",
+      "defender.power_loss",
+      "attacker.losses",
+      "attacker.injured",
+      "attacker.lightly_injured (only the incapacitated count is recorded)",
+      "attacker.kills",
+      "defender.losses",
+      "defender.lightly_injured",
+      "defender.kills",
+      "tier FC badges (not recorded)"
+    ],
+    "suspicions": [
+      "The defender 'kills' / light split and the attacker's hero are not recorded for this point; the source writes the attacker as '沃草泥的马' (v9c)."
+    ]
+  }
+}

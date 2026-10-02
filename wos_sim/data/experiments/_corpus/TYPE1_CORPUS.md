@@ -1,8 +1,8 @@
 # TYPE1_CORPUS — canonical Type-1 deterministic battle-report corpus
 
-Generated: 2026-10-02T11:35:58
+Generated: 2026-10-02T13:43:35
 
-**Total rows: 267**
+**Total rows: 279**
 
 ## Coverage
 
@@ -18,31 +18,33 @@ Generated: 2026-10-02T11:35:58
 | MuellerAlpaca_Gatot_v4 | 15 |
 | ENIF | 12 |
 | Health_Eleanora_Patrick_2026-10-01 | 11 |
+| ArmyScale_FullPanel_2026-07 | 10 |
 | Norah_Ahmose_2026-09-29 | 10 |
+| PvPLadder_v9_2026-07-04 | 10 |
 | MuellerAlpaca_Gatot_v5 | 9 |
-| legacy | 9 |
 | Meuller_Alpaca_v5_8_Battle | 8 |
 | AlpacaGatot_FC1_T6_LanMM | 4 |
 | Ahmose_ViperFormation_2026-10-02 | 3 |
+| legacy | 1 |
 
 ### By determinism class
 
 | determinism | rows |
 |---|---|
-| clean | 147 |
+| clean | 166 |
 | vulcanus_deterministic | 95 |
-| gordon_deterministic | 16 |
-| legacy_unverified | 9 |
+| gordon_deterministic | 17 |
+| legacy_unverified | 1 |
 
 ### Matchup coverage (winner class -> loser class)
 
 | winner class | loser class | rows |
 |---|---|---|
-| Infantry | Infantry | 170 |
+| Infantry | Infantry | 183 |
+| Infantry | Marksman | 29 |
 | Infantry | Lancer | 29 |
-| Infantry | Marksman | 28 |
 | Marksman | Infantry | 14 |
-| Lancer | Marksman | 6 |
+| Lancer | Marksman | 7 |
 | Lancer | Lancer | 6 |
 | Lancer | Infantry | 5 |
 | Marksman | Marksman | 4 |
@@ -52,7 +54,7 @@ Generated: 2026-10-02T11:35:58
 
 | winner T | loser T | rows |
 |---|---|---|
-| T1 | T1 | 93 |
+| T1 | T1 | 96 |
 | T1 | T10 | 1 |
 | T1 | T2 | 1 |
 | T1 | T3 | 1 |
@@ -62,6 +64,7 @@ Generated: 2026-10-02T11:35:58
 | T1 | T7 | 2 |
 | T1 | T8 | 1 |
 | T1 | T9 | 1 |
+| T10 | T7 | 10 |
 | T10 | T9 | 11 |
 | T2 | T1 | 3 |
 | T2 | T2 | 1 |
@@ -77,8 +80,81 @@ Generated: 2026-10-02T11:35:58
 | T6 | T6 | 17 |
 | T7 | T1 | 3 |
 
+### By row kind
+
+| row kind | rows | scored by |
+|---|---|---|
+| absolute (no `row_kind` key) | 269 | the lab gate's REPRODUCED definition (`wos_sim/lab_gate.py`) |
+| relative_only | 10 | the R5 acceptance script (STAGE8R_DESIGN.md v2.1 R5(a)); the lab gate lists them as RELATIVE ONLY |
+
+## Relative-only rows (Stage 8R R4b)
+
+Rule: ONE strength constant for the three ladders v9 / v9b / v9c together (they share accounts and rungs), solved from the 10k v 10k rung, which is tagged SOURCE (non-evidence). Every other 50/50 rung is evidence: its casualties per class and its Bradley S3 window [4p, 4p+3]. No fitted constant is stored in the corpus.
+
+| id | ladders | evidence role | Bradley S3 | turns window | attacker survivors |
+|---|---|---|---|---|---|
+| v9_10000v10000_T10Inf+T6MMvT7Inf+T6MM_Bradley_20260704_194827 | v9, v9b | SOURCE (non-evidence): the one strength constant is solved from this rung | 4 | [16, 19] | 9034 |
+| v9_4000v3000_T10Inf+T6MMvT7Inf+T6MM_Bradley_20260704_194608 | v9 | evidence | 3 | [12, 15] | 3756 |
+| v9_6000v6000_T10Inf+T6MMvT7Inf+T6MM_Bradley_20260704_194720 | v9, v9c | evidence (run 3x, identical) | 4 | [16, 19] | 5421 |
+| v9b_10000v16000_T10Inf+T6MMvT7Inf+T6MM_Bradley | v9b | evidence | 6 | [24, 27] | 8165 |
+| v9b_10000v3000_T10Inf+T6MMvT7Inf+T6MM_Bradley | v9b | evidence | 2 | [8, 11] | 9831 |
+| v9b_10000v6000_T10Inf+T6MMvT7Inf+T6MM_Bradley | v9b, v9c | evidence | 3 | [12, 15] | 9553 |
+| v9c_16000v6000_T10Inf+T6MMvT7Inf+T6MM_Bradley | v9c | evidence | 2 | [8, 11] | 15657 |
+| v9c_20000v6000_T10Inf+T6MMvT7Inf+T6MM_Bradley | v9c | evidence | 2 | [8, 11] | 19662 |
+| v9c_3000v6000_T10Inf+T6MMvT7Inf+T6MM_Bradley | v9c | evidence | 7 | [28, 31] | 2225 |
+| v9c_7500v6000_T10Inf+T6Lan+T6MMvT7Inf+T6MM_HeroNotRecorded | v9c | outside the rule: the attacker is 40/20/40 with 1,500 T6 Lancers, a stack whose strength the 10k v 10k source rung does not fix; whether R5 scores it is the owner's decision | None | None | 7015 |
+
+## Superseded legacy rows (Stage 8R R4b)
+
+`legacy_unverified` was a FORMAT tag (pre-v2 summary file), never a verdict. These legacy rows are no longer built; the v2 re-ingestion replaces each:
+
+| legacy row (retired) | v2 row |
+|---|---|
+| exp1_mirror_20k | exp1_20000v20000_T1InfvT1Inf_NoHero_Encampment_20260708_214341 |
+| exp2_mirror_2k | exp2_2000v2000_T1InfvT1Inf_NoHero_Encampment_20260708_215211 |
+| exp3a_lancer | exp3a_10000v10000_T6LanvT6MM_NoSkills |
+| exp4_inf_vs_lancer | exp4_10000v10000_T6InfvT6Lan_HeroesNoSkill |
+| exp4b_inf_vs_lancer_mueller_updated | exp4b_10000v10000_T6InfvT6Lan_NoHeroSkillProcs |
+| exp4c_inf_vs_lancer_gordon | exp4c_10000v10000_T6InfvT6Lan_GordonS2L2 |
+| exp5_inf_vs_marksman | exp5_10000v10000_T6InfvT6MM_NoSkills |
+
+## Provenance of re-ingested rows
+
+- **exp1_20000v20000_T1InfvT1Inf_NoHero_Encampment_20260708_214341**: transcribed 2026-10-02 (Stage 8R R4b) from wos_sim/data/experiments/exp1_mirror_20k.json, a pre-v2 summary file that the corpus tagged legacy_unverified (a FORMAT tag, not a verdict). Captured: winner and casualties confirmed by Martin 2026-07-08; the full Stat Bonuses panel captured 2026-07-09 (missing before). Re-verified 2026-07-25 against Martin's screenshot: timestamp, both players and coordinates, troops, losses / injured / lightly injured / survivors, the full Stat Bonuses panel and the formation icon row (one Infantry stack per side, 'Lv 1.0'); no heroes (Martin-confirmed; no Skill Details panel). No screenshot of this battle is stored in the repo.
+- **exp2_2000v2000_T1InfvT1Inf_NoHero_Encampment_20260708_215211**: transcribed 2026-10-02 (Stage 8R R4b) from wos_sim/data/experiments/exp2_mirror_2k.json, a pre-v2 summary file that the corpus tagged legacy_unverified (a FORMAT tag, not a verdict). Captured: winner and casualties confirmed by Martin 2026-07-08; the full Stat Bonuses panel captured 2026-07-09 (only Infantry Attack was captured before). Re-verified 2026-07-25 against Martin's screenshot: timestamp, both players and coordinates, troops, losses / injured / lightly injured / survivors, the full Stat Bonuses panel and the formation icon row (one Infantry stack per side, 'Lv 1.0'); no heroes (Martin-confirmed; no Skill Details panel). No screenshot of this battle is stored in the repo.
+- **exp3a_10000v10000_T6LanvT6MM_NoSkills**: transcribed 2026-10-02 (Stage 8R R4b) from wos_sim/data/experiments/exp3a_lancer.json, a pre-v2 summary file that the corpus tagged legacy_unverified (a FORMAT tag). Captured: panels 2026-07-09 from attachment 2; winner and attacker survivors per Martin; class per side confirmed by Martin 2026-07-25 (Lancer = winning attacker, Marksman = losing defender). Not re-verified: casualty split, names, coordinates, timestamp (none recorded). No screenshot of this battle is stored in the repo.
+- **exp4_10000v10000_T6InfvT6Lan_HeroesNoSkill**: transcribed 2026-10-02 (Stage 8R R4b) from wos_sim/data/experiments/exp4_inf_vs_lancer.json, a pre-v2 summary file that the corpus tagged legacy_unverified (a FORMAT tag). Captured: winner and attacker casualties confirmed by Martin 2026-07-09; full Stat Bonuses panel captured 2026-07-09 (only Infantry Attack was noted before). Not re-verified since; names, coordinates, timestamp and the defender's casualty split were never recorded. No screenshot of this battle is stored in the repo.
+- **exp4b_10000v10000_T6InfvT6Lan_NoHeroSkillProcs**: transcribed 2026-10-02 (Stage 8R R4b) from wos_sim/data/experiments/exp4b_inf_vs_lancer_mueller_updated.json, a pre-v2 summary file that the corpus tagged legacy_unverified (a FORMAT tag). Captured from Martin's screenshot 2026-07-09 (attachment 1, exp4b): casualties both sides and the full Stat Bonuses panel. Not re-verified since. No screenshot of this battle is stored in the repo.
+- **exp4c_10000v10000_T6InfvT6Lan_GordonS2L2**: transcribed 2026-10-02 (Stage 8R R4b) from wos_sim/data/experiments/exp4c_inf_vs_lancer_gordon.json, a pre-v2 summary file that the corpus tagged legacy_unverified (a FORMAT tag). Captured from Martin's screenshot 2026-07-09 (attachment 2, exp4c): casualties both sides, the full Stat Bonuses panel, Gordon Skill 2 level 2 and the Skill 2 / Skill 3 trigger counters (31 / 23). Not re-verified since. No screenshot of this battle is stored in the repo.
+- **exp5_10000v10000_T6InfvT6MM_NoSkills**: transcribed 2026-10-02 (Stage 8R R4b) from wos_sim/data/experiments/exp5_inf_vs_marksman.json, a pre-v2 summary file that the corpus tagged legacy_unverified (a FORMAT tag). Captured: winner and attacker casualties confirmed by Martin 2026-07-09; full Stat Bonuses panel captured 2026-07-09. Not re-verified since; names, coordinates, timestamp and the defender's casualty split were never recorded. No screenshot of this battle is stored in the repo.
+- **exp7_20000v20000_T1InfvT1Inf_NoHero_AllianceGarrison_20260708_232715**: transcribed 2026-10-02 (Stage 8R R4b) from wos_sim/data/experiments/exp7_alliance_garrison_mirror_20k.json, a pre-v2 summary file (not a corpus row before). Captured: OCR'd from Martin's screenshot 2026-07-25 (labelled A2): timestamp, both players and coordinates, troops, casualties, kills, the full Stat Bonuses panel and the formation icon row (Lv 1.0, one stack per side); no heroes (Martin-confirmed 2026-07-25). The deployed CLASS is inferred (see suspicions). No screenshot of this battle is stored in the repo.
+- **expX1_10000v10000_T6LanvT6MM_NoHero_20260728_123922**: transcribed 2026-10-02 (Stage 8R R4b) from wos_sim/data/experiments/expX1_lan_vs_mm_10k.json, a pre-v2 summary file (not a corpus row before). Captured: OCR'd from Martin's screenshots 2026-07-28 (experiment X1, taken at his request): timestamp, both players and coordinates, power loss, troops, casualties, the full Stat Bonuses panel and the formation icons (Lv 6.0); no heroes. Not re-verified since. No screenshot of this battle is stored in the repo.
+- **expX2_10000v10000_T6InfvT6MM_NoHero_20260728_124456**: transcribed 2026-10-02 (Stage 8R R4b) from wos_sim/data/experiments/expX2_inf_vs_mm_10k.json, a pre-v2 summary file (not a corpus row before). Captured: OCR'd from Martin's screenshots 2026-07-28 (experiment X2, taken at his request): timestamp, both players and coordinates, power loss, troops, casualties, the full Stat Bonuses panel and the formation icons (Lv 6.0); no heroes. Not re-verified since. No screenshot of this battle is stored in the repo.
+- **v9_10000v10000_T10Inf+T6MMvT7Inf+T6MM_Bradley_20260704_194827**: transcribed 2026-10-02 (Stage 8R R4b) from wos_sim/data/pvp_ladder_v9.json, a ladder summary written 2026-07-04 from WOS_BattleReports_LadderCalibration_v9.pdf (not stored in the repo). Captured: troop counts and tiers per class, the attacker's Infantry casualties, the Bradley S3 counter, the defender's severe bucket and power loss as listed; never captured: any Stat Bonuses panel, hero levels, the defender's heroes, coordinates. Not re-verified against a screenshot since.
+- **v9_4000v3000_T10Inf+T6MMvT7Inf+T6MM_Bradley_20260704_194608**: transcribed 2026-10-02 (Stage 8R R4b) from wos_sim/data/pvp_ladder_v9.json, a ladder summary written 2026-07-04 from WOS_BattleReports_LadderCalibration_v9.pdf (not stored in the repo). Captured: troop counts and tiers per class, the attacker's Infantry casualties, the Bradley S3 counter, the defender's severe bucket and power loss as listed; never captured: any Stat Bonuses panel, hero levels, the defender's heroes, coordinates. Not re-verified against a screenshot since.
+- **v9_6000v6000_T10Inf+T6MMvT7Inf+T6MM_Bradley_20260704_194720**: transcribed 2026-10-02 (Stage 8R R4b) from wos_sim/data/pvp_ladder_v9.json, a ladder summary written 2026-07-04 from WOS_BattleReports_LadderCalibration_v9.pdf (not stored in the repo). Captured: troop counts and tiers per class, the attacker's Infantry casualties, the Bradley S3 counter, the defender's severe bucket and power loss as listed; never captured: any Stat Bonuses panel, hero levels, the defender's heroes, coordinates. Not re-verified against a screenshot since.
+- **v9b_10000v16000_T10Inf+T6MMvT7Inf+T6MM_Bradley**: transcribed 2026-10-02 (Stage 8R R4b) from wos_sim/data/pvp_ladder_v9b.json, a ladder summary written 2026-07-04 from WOS_BattleReports_LadderCalibration_v9b.pdf (not stored in the repo). Captured: troop counts and tiers per class, the attacker's Infantry casualties, the Bradley S3 counter, the defender's severe bucket and power loss as listed; never captured: any Stat Bonuses panel, hero levels, the defender's heroes, coordinates. Not re-verified against a screenshot since.
+- **v9b_10000v3000_T10Inf+T6MMvT7Inf+T6MM_Bradley**: transcribed 2026-10-02 (Stage 8R R4b) from wos_sim/data/pvp_ladder_v9b.json, a ladder summary written 2026-07-04 from WOS_BattleReports_LadderCalibration_v9b.pdf (not stored in the repo). Captured: troop counts and tiers per class, the attacker's Infantry casualties, the Bradley S3 counter, the defender's severe bucket and power loss as listed; never captured: any Stat Bonuses panel, hero levels, the defender's heroes, coordinates. Not re-verified against a screenshot since.
+- **v9b_10000v6000_T10Inf+T6MMvT7Inf+T6MM_Bradley**: transcribed 2026-10-02 (Stage 8R R4b) from wos_sim/data/pvp_ladder_v9b.json, a ladder summary written 2026-07-04 from WOS_BattleReports_LadderCalibration_v9b.pdf (not stored in the repo). Captured: troop counts and tiers per class, the attacker's Infantry casualties, the Bradley S3 counter, the defender's severe bucket and power loss as listed; never captured: any Stat Bonuses panel, hero levels, the defender's heroes, coordinates. Not re-verified against a screenshot since.
+- **v9c_16000v6000_T10Inf+T6MMvT7Inf+T6MM_Bradley**: transcribed 2026-10-02 (Stage 8R R4b) from wos_sim/data/pvp_ladder_v9c.json, a ladder summary written 2026-07-04 from two screenshots + a 2026-07-04b report ('WOS_BattleReports') (not stored in the repo). Captured: troop counts and tiers per class, the attacker's Infantry casualties, the Bradley S3 counter, the defender's severe bucket and power loss as listed; never captured: any Stat Bonuses panel, hero levels, the defender's heroes, coordinates. Not re-verified against a screenshot since. Source rung tag: 'NEW screenshot A'.
+- **v9c_20000v6000_T10Inf+T6MMvT7Inf+T6MM_Bradley**: transcribed 2026-10-02 (Stage 8R R4b) from wos_sim/data/pvp_ladder_v9c.json, a ladder summary written 2026-07-04 from two screenshots + a 2026-07-04b report ('WOS_BattleReports') (not stored in the repo). Captured: troop counts and tiers per class, the attacker's Infantry casualties, the Bradley S3 counter, the defender's severe bucket and power loss as listed; never captured: any Stat Bonuses panel, hero levels, the defender's heroes, coordinates. Not re-verified against a screenshot since. Source rung tag: 'NEW 2026-07-04b, attacker-heavy confirmation rung; kernel pred 329 (-2.7%)'.
+- **v9c_3000v6000_T10Inf+T6MMvT7Inf+T6MM_Bradley**: transcribed 2026-10-02 (Stage 8R R4b) from wos_sim/data/pvp_ladder_v9c.json, a ladder summary written 2026-07-04 from two screenshots + a 2026-07-04b report ('WOS_BattleReports') (not stored in the repo). Captured: troop counts and tiers per class, the attacker's Infantry casualties, the Bradley S3 counter, the defender's severe bucket and power loss as listed; never captured: any Stat Bonuses panel, hero levels, the defender's heroes, coordinates. Not re-verified against a screenshot since. Source rung tag: 'NEW screenshot B'.
+- **v9c_7500v6000_T10Inf+T6Lan+T6MMvT7Inf+T6MM_HeroNotRecorded**: transcribed 2026-10-02 (Stage 8R R4b) from wos_sim/data/pvp_ladder_v9c.json, a ladder summary written 2026-07-04 from a 2026-07-04 report ('mixed_composition_point') (not stored in the repo). Captured: troop counts and tiers per class, the attacker's Infantry casualties, the Bradley S3 counter, the defender's severe bucket and power loss as listed; never captured: any Stat Bonuses panel, hero levels, the defender's heroes, coordinates. Not re-verified against a screenshot since.
+
+## Non-Type-1 records (NOT rows; `non_type1_records` in the JSON)
+
+| id | type | classification | why not Type 1 | history |
+|---|---|---|---|---|
+| exp3b_lancer | 2 | Type-2 twin of exp6b: the SAME battle record (20k mixed composition, 2026-07-08 22:00:48, defender survivors 4,963), mislabelled as a Lancer-v-Marksman repeat of exp3a (Martin's screenshot 'B1', 2026-07-25; the file's _SUPERSEDED note) | Lv 10.0 Lancers (Ambusher, T7+) and Marksmen (Volley, T7+) carry chance procs | a legacy row of this corpus (empty classes) until Stage 8R R4b, 2026-10-02 |
+| exp6a_mixed_20k_run1 | 2 | Type-2 distribution pair with exp6b: identical setup (5,000 Inf + 15,000 Lancer v 5,000 Inf + 15,000 Marksman, Lv 10.0, skill-less heroes Charlie / Cloris), different outcomes (defender survivors 8,302 here, 4,963 in exp6b) from the troop-skill proc counts | Ambusher (attacker Lancers) and Volley (defender Marksmen) fired; distribution check only, never a regression-fit target | never a corpus row |
+| exp6b_mixed_20k_run2 | 2 | Type-2 distribution pair with exp6a (run 2 of the identical setup; defender survivors 4,963) | Ambusher and Volley fired; distribution check only, never a regression-fit target | never a corpus row; exp3b_lancer.json is a mislabelled copy of this battle's record |
+
 ## Corrections & suspect flags applied
 
+- **exp3a_10000v10000_T6LanvT6MM_NoSkills** (`ArmyScale_FullPanel_2026-07`, json):
+  - flag `survivors_marked_approximate` — Stage 8R R4b (2026-10-02): exp3a_lancer.json's outcome text reads 'LANCER (attacker) WON, ~4205 survivors (42%)' while its survivors field records 4205; whether 4205 is exact is not stated, and the lab gate scores survivors exactly. Confirm against the screenshot.
+- **exp7_20000v20000_T1InfvT1Inf_NoHero_AllianceGarrison_20260708_232715** (`ArmyScale_FullPanel_2026-07`, json):
+  - flag `class_inferred` — Stage 8R R4b (2026-10-02): the deployed class (Infantry, both sides) is INFERRED, not read -- the formation icon's class glyph was not textually legible (exp7_alliance_garrison_mirror_20k.json _extraction); it rests on the ENGINE_REBUILD/07 label 'infantry mirror'. Open until one screenshot check (STAGE8R design T0).
 - **MuellerAlpaca_1v1_T2InfvFC1T1Inf_AttInfA+194.1D+221.4L+122.0H+118.7_DefInfA+514.1D+506.9L+109.7H+109.3_Gatotlvl1_AlpacaFC1T1_NoDefenderHero_20260712_154739** (`MuellerAlpaca`, json):
   - set `{'attacker_true_class': 'Lancer', 'attacker_true_tier': 2}` — OCR mislabel: attacker was a T2 LANCER not Infantry. Martin verified vs screenshot 2026-07-13. deployed_class already edited in-file; setup text and filename still say Inf; use stats_pct.Lancer. (verified_by: Martin 2026-07-13)
 - **MuellerAlpaca_1v1_T2InfvFC1T1Inf_AttInfA+194.1D+221.4L+122.0H+118.7_DefInfA+514.1D+506.9L+109.7H+109.3_Gatotlvl1_AlpacaFC1T1_NoDefenderHero_20260712_154928** (`MuellerAlpaca`, json):
@@ -108,6 +184,21 @@ Generated: 2026-10-02T11:35:58
 | AlpacaMueller_22v1_FC1T6MMvT1Inf_NoAttackerHero_Gatotlvl1_20260712_194558 | 22xFC1T6Marksman v 1xT1Infantry | attacker | 147 | clean |  |
 | AlpacaMueller_40v1_FC1T6LanvT1Inf_NoAttackerHero_Gatotlvl1_20260712_unknown | 40xFC1T6Lancer v 1xT1Infantry | defender | 1500 | clean |  |
 | AlpacaMueller_41v1_FC1T6LanvT1Inf_NoAttackerHero_Gatotlvl1_20260712_200204 | 41xFC1T6Lancer v 1xT1Infantry | attacker | 286 | clean |  |
+
+### ArmyScale_FullPanel_2026-07 (10 rows)
+
+| id | matchup | winner | turns | determinism | flags |
+|---|---|---|---|---|---|
+| exp1_20000v20000_T1InfvT1Inf_NoHero_Encampment_20260708_214341 | 20000xT1Infantry v 20000xT1Infantry | attacker | None | clean | no_turn_clock |
+| exp2_2000v2000_T1InfvT1Inf_NoHero_Encampment_20260708_215211 | 2000xT1Infantry v 2000xT1Infantry | attacker | None | clean | no_turn_clock |
+| exp3a_10000v10000_T6LanvT6MM_NoSkills | 10000xT6Lancer v 10000xT6Marksman | attacker | None | clean | no_turn_clock,survivors_marked_approximate |
+| exp4_10000v10000_T6InfvT6Lan_HeroesNoSkill | 10000xT6Infantry v 10000xT6Lancer | attacker | None | clean | no_turn_clock |
+| exp4b_10000v10000_T6InfvT6Lan_NoHeroSkillProcs | 10000xT6Infantry v 10000xT6Lancer | attacker | None | clean | no_turn_clock |
+| exp4c_10000v10000_T6InfvT6Lan_GordonS2L2 | 10000xT6Infantry v 10000xT6Lancer | attacker | None | gordon_deterministic |  |
+| exp5_10000v10000_T6InfvT6MM_NoSkills | 10000xT6Infantry v 10000xT6Marksman | attacker | None | clean | no_turn_clock |
+| exp7_20000v20000_T1InfvT1Inf_NoHero_AllianceGarrison_20260708_232715 | 20000xT1Infantry v 20000xT1Infantry | attacker | None | clean | no_turn_clock,class_inferred |
+| expX1_10000v10000_T6LanvT6MM_NoHero_20260728_123922 | 10000xT6Lancer v 10000xT6Marksman | attacker | None | clean | no_turn_clock |
+| expX2_10000v10000_T6InfvT6MM_NoHero_20260728_124456 | 10000xT6Infantry v 10000xT6Marksman | attacker | None | clean | no_turn_clock |
 
 ### ENIF (12 rows)
 
@@ -415,16 +506,23 @@ Generated: 2026-10-02T11:35:58
 | N03_MartysOtherFarm_v_MartysAssistant_1v3_T1InfvT1Inf_Gatot_2xNorah_CaptainS1L1_1JoinersS1L1_20260929_222947 | 1xT1Infantry v 3xT1Infantry | attacker | 297 | clean | other_hero_present |
 | N04_MartysOtherFarm_v_MartysAssistant_1v3_T1InfvT1Inf_Gatot_3xNorah_CaptainS1L1_2JoinersS1L1_20260929_223104 | 1xT1Infantry v 3xT1Infantry | attacker | 306 | clean | other_hero_present |
 
-### legacy (9 rows)
+### PvPLadder_v9_2026-07-04 (10 rows)
+
+| id | matchup | winner | turns | determinism | flags |
+|---|---|---|---|---|---|
+| v9_10000v10000_T10Inf+T6MMvT7Inf+T6MM_Bradley_20260704_194827 | 5000xT10Infantry+5000xT6Marksman v 5000xT7Infantry+5000xT6Marksman | attacker | None | clean | other_hero_present,panel_not_captured |
+| v9_4000v3000_T10Inf+T6MMvT7Inf+T6MM_Bradley_20260704_194608 | 2000xT10Infantry+2000xT6Marksman v 1500xT7Infantry+1500xT6Marksman | attacker | None | clean | other_hero_present,panel_not_captured |
+| v9_6000v6000_T10Inf+T6MMvT7Inf+T6MM_Bradley_20260704_194720 | 3000xT10Infantry+3000xT6Marksman v 3000xT7Infantry+3000xT6Marksman | attacker | None | clean | other_hero_present,panel_not_captured |
+| v9b_10000v16000_T10Inf+T6MMvT7Inf+T6MM_Bradley | 5000xT10Infantry+5000xT6Marksman v 8000xT7Infantry+8000xT6Marksman | attacker | None | clean | other_hero_present,panel_not_captured |
+| v9b_10000v3000_T10Inf+T6MMvT7Inf+T6MM_Bradley | 5000xT10Infantry+5000xT6Marksman v 1500xT7Infantry+1500xT6Marksman | attacker | None | clean | other_hero_present,panel_not_captured |
+| v9b_10000v6000_T10Inf+T6MMvT7Inf+T6MM_Bradley | 5000xT10Infantry+5000xT6Marksman v 3000xT7Infantry+3000xT6Marksman | attacker | None | clean | other_hero_present,panel_not_captured |
+| v9c_16000v6000_T10Inf+T6MMvT7Inf+T6MM_Bradley | 8000xT10Infantry+8000xT6Marksman v 3000xT7Infantry+3000xT6Marksman | attacker | None | clean | other_hero_present,panel_not_captured |
+| v9c_20000v6000_T10Inf+T6MMvT7Inf+T6MM_Bradley | 10000xT10Infantry+10000xT6Marksman v 3000xT7Infantry+3000xT6Marksman | attacker | None | clean | other_hero_present,panel_not_captured |
+| v9c_3000v6000_T10Inf+T6MMvT7Inf+T6MM_Bradley | 1500xT10Infantry+1500xT6Marksman v 3000xT7Infantry+3000xT6Marksman | attacker | None | clean | other_hero_present,panel_not_captured |
+| v9c_7500v6000_T10Inf+T6Lan+T6MMvT7Inf+T6MM_HeroNotRecorded | 3000xT10Infantry+1500xT6Lancer+3000xT6Marksman v 3000xT7Infantry+3000xT6Marksman | attacker | None | clean | no_turn_clock,panel_not_captured |
+
+### legacy (1 rows)
 
 | id | matchup | winner | turns | determinism | flags |
 |---|---|---|---|---|---|
 | exp0_beast | 20000xTNoneInfantry v ? | defender | None | legacy_unverified |  |
-| exp1_mirror_20k | ? v ? | attacker | None | legacy_unverified |  |
-| exp2_mirror_2k | ? v ? | attacker | None | legacy_unverified |  |
-| exp3a_lancer | 10000xTNoneLancer v 10000xTNoneMarksman | attacker | None | legacy_unverified |  |
-| exp3b_lancer | ? v ? | defender | None | legacy_unverified |  |
-| exp4_inf_vs_lancer | 10000xTNoneInfantry v 10000xTNoneLancer | attacker | None | legacy_unverified |  |
-| exp4b_inf_vs_lancer_mueller_updated | 10000xTNoneInfantry v 10000xTNoneLancer | attacker | None | legacy_unverified |  |
-| exp4c_inf_vs_lancer_gordon | 10000xTNoneInfantry v 10000xTNoneLancer | attacker | None | legacy_unverified |  |
-| exp5_inf_vs_marksman | 10000xTNoneInfantry v 10000xTNoneMarksman | attacker | None | legacy_unverified |  |

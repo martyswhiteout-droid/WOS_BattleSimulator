@@ -18,8 +18,9 @@ declaration"): the verdict depends ONLY on the deterministic lab corpus.
     with a line listing every CONFIDENT WRONG headline (displayed win % on the wrong side of 0.5, not flagged as a
     coin flip: display honesty stays visible). They never change the verdict. wos_sim/data/golden_baseline.json is a historical record, not a gate.
   * COMPOSITION MAGNITUDES (report only, printed as before) - the 4 hand-built Lv6 controlled matchups against their
-    real survivor %. They are the legacy exp*.json lab rows, whose corpus rows record no tier (NOT EXPRESSIBLE in the
-    lab gate), so they stay a printed table rather than a blocking one.
+    real survivor %. Their battles (exp7 / exp4 / exp5 / exp3a) entered the corpus as full-panel v2 rows in Stage 8R
+    R4b (2026-10-02) and are scored by the lab gate like every other row; this table stays a printed record.
+    Relative-only rows (the v9 ladders, no panel ever captured) print in their own status, RELATIVE ONLY.
 
 Exit code 0 = PASS (the lab ratchet holds), 1 = FAIL (a reproduced lab row regressed or there is no baseline file).
 

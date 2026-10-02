@@ -100,7 +100,18 @@
    "verified_by": "Martin 2026-09-30 (screenshot re-check)"
   }
  ],
- "suspect_flags": [],
+ "suspect_flags": [
+  {
+   "match_basename_prefix": "exp7_20000v20000_T1InfvT1Inf_NoHero_AllianceGarrison",
+   "flag": "class_inferred",
+   "reason": "Stage 8R R4b (2026-10-02): the deployed class (Infantry, both sides) is INFERRED, not read -- the formation icon's class glyph was not textually legible (exp7_alliance_garrison_mirror_20k.json _extraction); it rests on the ENGINE_REBUILD/07 label 'infantry mirror'. Open until one screenshot check (STAGE8R design T0)."
+  },
+  {
+   "match_basename_prefix": "exp3a_10000v10000_T6LanvT6MM",
+   "flag": "survivors_marked_approximate",
+   "reason": "Stage 8R R4b (2026-10-02): exp3a_lancer.json's outcome text reads 'LANCER (attacker) WON, ~4205 survivors (42%)' while its survivors field records 4205; whether 4205 is exact is not stated, and the lab gate scores survivors exactly. Confirm against the screenshot."
+  }
+ ],
  "resolved_history": [
   {
    "date": "2026-07-14",

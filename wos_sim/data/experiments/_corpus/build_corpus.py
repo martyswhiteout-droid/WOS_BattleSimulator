@@ -68,19 +68,91 @@ FOLDER_PREFIXES = {
     "Norah_Ahmose_2026-09-29": None,
     "Health_Eleanora_Patrick_2026-10-01": None,
     "Ahmose_ViperFormation_2026-10-02": None,  # Viper Formation level 1/2/3 ladder (AV01-AV03, Type-1)
+    "ArmyScale_FullPanel_2026-07": None,       # Stage 8R R4b: exp1/2/3a/4/4b/4c/5/7 + X1/X2, full panels (see below)
+    "PvPLadder_v9_2026-07-04": None,           # Stage 8R R4b: the v9/v9b/v9c ladders, RELATIVE-ONLY rows (see below)
 }
 
-# Section D: legacy free-text summaries at the experiments root.
+# Section D: legacy free-text summaries at the experiments root.  Since Stage 8R R4b (2026-10-02) only the beast
+# record is still read this way: the army-scale exp*.json summaries were re-ingested as canonical v2 files (below).
 LEGACY_FILES = [
     "exp0_beast.json",
-    "exp1_mirror_20k.json",
-    "exp2_mirror_2k.json",
-    "exp3a_lancer.json",
-    "exp3b_lancer.json",
-    "exp4_inf_vs_lancer.json",
-    "exp4b_inf_vs_lancer_mueller_updated.json",
-    "exp4c_inf_vs_lancer_gordon.json",
-    "exp5_inf_vs_marksman.json",
+]
+
+# --------------------------------------------------------------------------
+# Stage 8R R4b (2026-10-02): the owner's army-scale DETERMINISTIC lab battles
+# --------------------------------------------------------------------------
+# parse_legacy_row (Section D) knows only `deployed_class`, so the pre-v2 summaries exp1/exp2 (which store `class` +
+# `formation`) parsed to empty classes ("? v ?"), exp3a's LEFT/RIGHT panels and every tier were lost, and all of them
+# carried determinism "legacy_unverified" -- a FORMAT tag, never a verdict.  They now live as canonical v2 files
+# (transcribed field-for-field from the summaries; unknown = null + _validation.missing; each file's notes carry a
+# "PROVENANCE: " line: what was captured, when, what was re-verified) and go through the normal Section A path.
+ARMY_SCALE_FOLDER = "ArmyScale_FullPanel_2026-07"
+#: new v2 id prefix -> the legacy corpus row it supersedes (that row is no longer built)
+LEGACY_SUPERSEDED = {
+    "exp1_": "exp1_mirror_20k",
+    "exp2_": "exp2_mirror_2k",
+    "exp3a_": "exp3a_lancer",
+    "exp4_": "exp4_inf_vs_lancer",
+    "exp4b_": "exp4b_inf_vs_lancer_mueller_updated",
+    "exp4c_": "exp4c_inf_vs_lancer_gordon",
+    "exp5_": "exp5_inf_vs_marksman",
+}
+PROVENANCE_PREFIX = "PROVENANCE: "
+
+#: folders whose rows can only be scored RELATIVELY (no Stat Bonuses panel was ever captured).  A row here gets
+#: row_kind "relative_only"; the lab gate lists it in its own status and never scores it absolutely.
+RELATIVE_ONLY_FOLDERS = {
+    "PvPLadder_v9_2026-07-04": {
+        "status": "RELATIVE ONLY",
+        "scored_by": ("the R5 acceptance script (STAGE8R_DESIGN.md v2.1 section 5, R5(a)), not the lab gate's "
+                      "absolute REPRODUCED definition"),
+        "why": "the Stat Bonuses panels of these battles were never captured, so no row can be scored absolutely",
+        "rule": ("ONE strength constant for the three ladders v9 / v9b / v9c together (they share accounts and rungs), "
+                 "solved from the 10k v 10k rung, which is tagged SOURCE (non-evidence). Every other 50/50 rung is "
+                 "evidence: its casualties per class and its Bradley S3 window [4p, 4p+3]. No fitted constant is "
+                 "stored in the corpus."),
+        "source_rung": "v9_10000v10000_",
+        "outside_rule": {
+            "v9c_7500v6000_": ("outside the rule: the attacker is 40/20/40 with 1,500 T6 Lancers, a stack whose "
+                               "strength the 10k v 10k source rung does not fix; whether R5 scores it is the owner's "
+                               "decision"),
+        },
+        # rung -> the ladder files that record it (v9c's 6K and 10K rungs ARE the v9 6K v 6K and v9b 6K battles)
+        "ladders": {
+            "v9_4000v3000_": ["v9"],
+            "v9_6000v6000_": ["v9", "v9c"],
+            "v9_10000v10000_": ["v9", "v9b"],
+            "v9b_10000v3000_": ["v9b"],
+            "v9b_10000v6000_": ["v9b", "v9c"],
+            "v9b_10000v16000_": ["v9b"],
+            "v9c_3000v6000_": ["v9c"],
+            "v9c_16000v6000_": ["v9c"],
+            "v9c_20000v6000_": ["v9c"],
+            "v9c_7500v6000_": ["v9c"],
+        },
+        "repeats": {"v9_6000v6000_": 3},   # run 3x with identical results (pvp_ladder_v9.json "determinism")
+    },
+}
+
+#: battle records that are NOT Type-1 rows (procs), recorded here so their classification is explicit (R4b).
+NON_TYPE1_RECORDS = [
+    {"id": "exp3b_lancer", "source_path": "wos_sim/data/experiments/exp3b_lancer.json", "type": 2,
+     "classification": "Type-2 twin of exp6b: the SAME battle record (20k mixed composition, 2026-07-08 22:00:48, "
+                       "defender survivors 4,963), mislabelled as a Lancer-v-Marksman repeat of exp3a (Martin's "
+                       "screenshot 'B1', 2026-07-25; the file's _SUPERSEDED note)",
+     "why_not_type1": "Lv 10.0 Lancers (Ambusher, T7+) and Marksmen (Volley, T7+) carry chance procs",
+     "history": "a legacy row of this corpus (empty classes) until Stage 8R R4b, 2026-10-02"},
+    {"id": "exp6a_mixed_20k_run1", "source_path": "wos_sim/data/experiments/exp6a_mixed_20k_run1.json", "type": 2,
+     "classification": "Type-2 distribution pair with exp6b: identical setup (5,000 Inf + 15,000 Lancer v 5,000 Inf + "
+                       "15,000 Marksman, Lv 10.0, skill-less heroes Charlie / Cloris), different outcomes (defender "
+                       "survivors 8,302 here, 4,963 in exp6b) from the troop-skill proc counts",
+     "why_not_type1": "Ambusher (attacker Lancers) and Volley (defender Marksmen) fired; distribution check only, "
+                      "never a regression-fit target",
+     "history": "never a corpus row"},
+    {"id": "exp6b_mixed_20k_run2", "source_path": "wos_sim/data/experiments/exp6b_mixed_20k_run2.json", "type": 2,
+     "classification": "Type-2 distribution pair with exp6a (run 2 of the identical setup; defender survivors 4,963)",
+     "why_not_type1": "Ambusher and Volley fired; distribution check only, never a regression-fit target",
+     "history": "never a corpus row; exp3b_lancer.json is a mislabelled copy of this battle's record"},
 ]
 
 CLASS_NAMES = ("Infantry", "Lancer", "Marksman")
@@ -480,7 +552,62 @@ def parse_v2_file(path: Path, folder: str, base_table: dict) -> dict:
         "corrections_applied": [],
         "notes_excerpt": (data.get("setup") or "")[:200],
     }
+    # Stage 8R R4b keys: added ONLY to rows whose source carries them, so every other row is byte-identical.
+    prov = [n[len(PROVENANCE_PREFIX):] for n in (data.get("notes") or [])
+            if isinstance(n, str) and n.startswith(PROVENANCE_PREFIX)]
+    if prov:
+        row["provenance"] = " ".join(prov)
+    if folder == ARMY_SCALE_FOLDER:
+        for prefix, legacy_id in LEGACY_SUPERSEDED.items():
+            if path.stem.startswith(prefix):
+                row["supersedes"] = legacy_id
+    if folder in RELATIVE_ONLY_FOLDERS:
+        mark_relative_only(row, data, RELATIVE_ONLY_FOLDERS[folder])
     return row
+
+
+def mark_relative_only(row: dict, data: dict, spec: dict) -> None:
+    """A battle whose Stat Bonuses panels were never captured: row_kind "relative_only", the scoring rule as
+    metadata (never a fitted number), no panel and no effective stats (make_class_entry would otherwise put the
+    catalog base in `eff`, which reads as a 0 % panel), and the per-class casualties the report records."""
+    rid = row["id"]
+    role = "evidence"
+    if rid.startswith(spec["source_rung"]):
+        role = "SOURCE (non-evidence): the one strength constant is solved from this rung"
+    for prefix, why in spec["outside_rule"].items():
+        if rid.startswith(prefix):
+            role = why
+    ladders = next((v for k, v in spec["ladders"].items() if rid.startswith(k)), [])
+    meta = {
+        "status": spec["status"],
+        "scored_by": spec["scored_by"],
+        "why": spec["why"],
+        "rule": spec["rule"],
+        "evidence_role": role,
+        "ladders": ladders,
+    }
+    rep = next((v for k, v in spec.get("repeats", {}).items() if rid.startswith(k)), None)
+    if rep:
+        meta["repeats"] = rep
+    row["row_kind"] = "relative_only"
+    row["relative_only"] = meta
+    for side_key in ("attacker", "defender"):
+        side_row = row[side_key]
+        for c in side_row["classes"]:
+            c["panel_pct"] = None
+            c["eff"] = None
+        side_json = data.get(side_key) or {}
+        counts = {c["cls"]: c["count"] for c in side_row["classes"]}
+        by_class = {}
+        for p in side_json.get("participants") or []:
+            for r in p.get("rows") or []:
+                cls = r.get("troop_type")
+                by_class[cls] = {"troops": counts.get(cls), "losses": r.get("losses"), "injured": r.get("injured"),
+                                 "lightly_injured": r.get("lightly_injured"), "survivors": r.get("survivors"),
+                                 "kills": r.get("kills")}
+        side_row["casualties_by_class"] = by_class
+    row["flags"] = [f for f in row["flags"] if f != "lh_panel_uncaptured"]
+    add_flag(row, "panel_not_captured")
 
 
 def make_parse_failed_row(path: Path, folder: str, error: str, source_kind: str = "json") -> dict:
@@ -1099,7 +1226,7 @@ def format_matchup(row: dict) -> str:
     return f"{label('attacker')} v {label('defender')}"
 
 
-def write_markdown(rows: list, out_path: Path, coverage_data: dict) -> None:
+def write_markdown(rows: list, out_path: Path, coverage_data: dict, non_type1=None) -> None:
     lines = []
     lines.append("# TYPE1_CORPUS — canonical Type-1 deterministic battle-report corpus")
     lines.append("")
@@ -1141,6 +1268,67 @@ def write_markdown(rows: list, out_path: Path, coverage_data: dict) -> None:
     for (a, b), v in sorted(coverage_data["same_class_infantry_tier_pairs"].items(), key=lambda kv: str(kv[0])):
         lines.append(f"| T{a} | T{b} | {v} |")
     lines.append("")
+
+    lines.append("### By row kind")
+    lines.append("")
+    lines.append("| row kind | rows | scored by |")
+    lines.append("|---|---|---|")
+    n_rel = sum(1 for r in rows if r.get("row_kind") == "relative_only")
+    lines.append(f"| absolute (no `row_kind` key) | {len(rows) - n_rel} | the lab gate's REPRODUCED definition "
+                 "(`wos_sim/lab_gate.py`) |")
+    lines.append(f"| relative_only | {n_rel} | the R5 acceptance script (STAGE8R_DESIGN.md v2.1 R5(a)); the lab gate "
+                 "lists them as RELATIVE ONLY |")
+    lines.append("")
+
+    rel = sorted((r for r in rows if r.get("row_kind") == "relative_only"), key=lambda x: x["id"])
+    if rel:
+        lines.append("## Relative-only rows (Stage 8R R4b)")
+        lines.append("")
+        rules = sorted({r["relative_only"]["rule"] for r in rel})
+        for rule in rules:
+            lines.append(f"Rule: {rule}")
+            lines.append("")
+        lines.append("| id | ladders | evidence role | Bradley S3 | turns window | attacker survivors |")
+        lines.append("|---|---|---|---|---|---|")
+        for r in rel:
+            o = r["outcome"]
+            meta = r["relative_only"]
+            rep = f" (run {meta['repeats']}x, identical)" if meta.get("repeats") else ""
+            lines.append(f"| {r['id']} | {', '.join(meta['ladders'])} | {meta['evidence_role']}{rep} | "
+                         f"{(o.get('clock') or {}).get('triggers')} | {o.get('turns_range')} | "
+                         f"{r['attacker']['casualties'].get('survivors')} |")
+        lines.append("")
+
+    sup = sorted((r for r in rows if r.get("supersedes")), key=lambda x: x["id"])
+    if sup:
+        lines.append("## Superseded legacy rows (Stage 8R R4b)")
+        lines.append("")
+        lines.append("`legacy_unverified` was a FORMAT tag (pre-v2 summary file), never a verdict. These legacy rows are "
+                     "no longer built; the v2 re-ingestion replaces each:")
+        lines.append("")
+        lines.append("| legacy row (retired) | v2 row |")
+        lines.append("|---|---|")
+        for r in sup:
+            lines.append(f"| {r['supersedes']} | {r['id']} |")
+        lines.append("")
+
+    prov = sorted((r for r in rows if r.get("provenance")), key=lambda x: x["id"])
+    if prov:
+        lines.append("## Provenance of re-ingested rows")
+        lines.append("")
+        for r in prov:
+            lines.append(f"- **{r['id']}**: {r['provenance']}")
+        lines.append("")
+
+    if non_type1:
+        lines.append("## Non-Type-1 records (NOT rows; `non_type1_records` in the JSON)")
+        lines.append("")
+        lines.append("| id | type | classification | why not Type 1 | history |")
+        lines.append("|---|---|---|---|---|")
+        for rec in non_type1:
+            lines.append(f"| {rec['id']} | {rec['type']} | {rec['classification']} | {rec['why_not_type1']} | "
+                         f"{rec['history']} |")
+        lines.append("")
 
     lines.append("## Corrections & suspect flags applied")
     lines.append("")
@@ -1258,6 +1446,8 @@ def main():
         "generator": "build_corpus.py",
         "row_count": len(all_rows),
         "rows": all_rows,
+        # not rows: battle records classified Type 2 (procs), listed so the classification is explicit (R4b)
+        "non_type1_records": NON_TYPE1_RECORDS,
     }
     OUT_JSON_PATH.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
 
@@ -1265,7 +1455,7 @@ def main():
     import corpus as corpus_mod  # local module, see corpus.py
 
     cov = corpus_mod.coverage(all_rows)
-    write_markdown(all_rows, OUT_MD_PATH, cov)
+    write_markdown(all_rows, OUT_MD_PATH, cov, NON_TYPE1_RECORDS)
 
     print("=== TYPE1_CORPUS build summary ===")
     print(f"Total rows: {len(all_rows)}")

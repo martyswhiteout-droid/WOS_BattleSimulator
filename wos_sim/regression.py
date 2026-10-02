@@ -227,8 +227,12 @@ def main():
                          "no wos_sim/data/lab_baseline.json (py -m wos_sim.backtest --accept-improved)")
         else:
             n_repro = sum(1 for r in res["results"] if r.status == lab_gate.REPRODUCED)
-            n_scored = sum(1 for r in res["results"] if r.status != lab_gate.NOT_EXPRESSIBLE)
+            # scored = REPRODUCED + NOT REPRODUCED (NOT EXPRESSIBLE and RELATIVE ONLY rows are never scored)
+            n_scored = sum(1 for r in res["results"] if r.status in (lab_gate.REPRODUCED, lab_gate.NOT_REPRODUCED))
+            n_rel = sum(1 for r in res["results"] if r.status == lab_gate.RELATIVE_ONLY)
             detail = f"{n_repro}/{n_scored} scored corpus rows reproduced; baseline {len(res['baseline']['reproduced'])}"
+            if n_rel:
+                detail += f"; {n_rel} relative-only rows listed, not scored"
             if v["dropped"]:
                 detail += f"; DROPPED {v['dropped']}"
             if v["improved"]:

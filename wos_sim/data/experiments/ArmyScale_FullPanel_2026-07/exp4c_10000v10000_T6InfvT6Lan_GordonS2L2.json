@@ -1,0 +1,226 @@
+{
+  "schema_version": 2,
+  "_type": "counter",
+  "type": 1,
+  "battle_date": null,
+  "recommended_filename": "exp4c_10000v10000_T6InfvT6Lan_GordonS2L2.json",
+  "setup": "10,000 Lv 6.0 Infantry led by Gordon (Skill 2 level 2) attacking 10,000 Lv 6.0 Lancer (Colonel Muller); deterministic, clocked by Gordon's cadence skills.",
+  "outcome": {
+    "winner": "attacker",
+    "attacker_result": "victory",
+    "defender_result": "defeat"
+  },
+  "turn_inference": {
+    "turns": null,
+    "turns_range": [
+      93,
+      95
+    ],
+    "method": "gordon_cadence_intersection",
+    "clock_hero": "Gordon",
+    "cadence": "Skill 2 every 3 turns (turns 3, 6, 9, ...); Skill 3 every 4 turns",
+    "trigger_count": {
+      "skill_2": 31,
+      "skill_3": 23
+    },
+    "assumptions": [
+      "Skill 2 count 31 implies turns in [93, 95].",
+      "Skill 3 count 23 implies turns in [92, 95].",
+      "The intersection is [93, 95] (source clock.inferred_turn_window).",
+      "No exact turn within the intersection is identified."
+    ]
+  },
+  "attacker": {
+    "name": null,
+    "state": null,
+    "alliance": "Rfj",
+    "coords": null,
+    "role": "attacker",
+    "power_loss": null,
+    "troops": 10000,
+    "losses": 0,
+    "injured": 1914,
+    "lightly_injured": 3553,
+    "survivors": 4533,
+    "kills": null,
+    "deployed_class": "Infantry",
+    "tier_display": "Lv 6.0",
+    "t12_skill_levels": null,
+    "stats_pct": {
+      "Infantry": {
+        "Attack": 199.2,
+        "Defense": 192.0,
+        "Lethality": 119.7,
+        "Health": 119.3
+      },
+      "Lancer": {
+        "Attack": 457.3,
+        "Defense": 437.6,
+        "Lethality": 145.5,
+        "Health": 144.1
+      },
+      "Marksman": {
+        "Attack": 199.2,
+        "Defense": 189.0,
+        "Lethality": 139.1,
+        "Health": 139.0
+      }
+    },
+    "stats_capture": {
+      "attack_defense": "visible",
+      "lethality_health": "visible",
+      "notes": "Full 3x4 Stat Bonuses panel, both sides (source stats_pct)."
+    },
+    "lead_heroes": {
+      "Lancer": {
+        "name": "Gordon",
+        "level": null,
+        "stars": null
+      }
+    },
+    "hero_skills": [
+      {
+        "hero": "Gordon",
+        "slot": "Skill 1",
+        "name": "Venom Infusion",
+        "level": null,
+        "effect": "The source records only 'Gordon S1/S3 have no practical effect on this pure Infantry-vs-Lancer matchup'. Per the Gordon kit (Lab Rat Gordon reports) Skill 1 acts through Lancer attacks, and the attacker deploys no Lancers. Level and trigger count not recorded.",
+        "triggers": null,
+        "kills": null,
+        "status": "identified"
+      },
+      {
+        "hero": "Gordon",
+        "slot": "Skill 2",
+        "name": "Chemical Terror",
+        "level": 2,
+        "effect": "Enemy Damage Dealt -12% for 1 turn every 3 turns (all enemy troop classes) -- Martin's screenshot and interpretation 2026-07-09 (source gordon_runtime_override.skill_2).",
+        "triggers": 31,
+        "kills": null,
+        "status": "identified"
+      },
+      {
+        "hero": "Gordon",
+        "slot": "Skill 3",
+        "name": "Toxic Release",
+        "level": null,
+        "effect": "Observed trigger counter only; no practical effect in this pure Infantry-vs-Lancer matchup (source). Fires every 4 turns. Level not recorded.",
+        "triggers": 23,
+        "kills": null,
+        "status": "identified"
+      }
+    ],
+    "troop_passives_active": [
+      {
+        "class": "Infantry",
+        "skill": "Master Brawler",
+        "unlock": "T1",
+        "effect": "+10% attack damage to Lancers",
+        "applies_in_this_battle": true,
+        "reason": "opponent fields Lancers"
+      }
+    ],
+    "specials": []
+  },
+  "defender": {
+    "name": "[Rfj] Colonel Muller",
+    "state": null,
+    "alliance": "Rfj",
+    "coords": null,
+    "role": "defender",
+    "power_loss": null,
+    "troops": 10000,
+    "losses": 0,
+    "injured": 3500,
+    "lightly_injured": 6500,
+    "survivors": 0,
+    "kills": null,
+    "deployed_class": "Lancer",
+    "tier_display": "Lv 6.0",
+    "t12_skill_levels": null,
+    "stats_pct": {
+      "Infantry": {
+        "Attack": 194.1,
+        "Defense": 172.2,
+        "Lethality": 122.0,
+        "Health": 118.7
+      },
+      "Lancer": {
+        "Attack": 194.1,
+        "Defense": 165.7,
+        "Lethality": 115.3,
+        "Health": 112.6
+      },
+      "Marksman": {
+        "Attack": 194.1,
+        "Defense": 170.7,
+        "Lethality": 131.2,
+        "Health": 128.6
+      }
+    },
+    "stats_capture": {
+      "attack_defense": "visible",
+      "lethality_health": "visible",
+      "notes": "Full 3x4 Stat Bonuses panel, both sides (source stats_pct)."
+    },
+    "lead_heroes": null,
+    "hero_skills": [],
+    "troop_passives_active": [
+      {
+        "class": "Lancer",
+        "skill": "Charge",
+        "unlock": "T1",
+        "effect": "+10% attack damage to Marksmen",
+        "applies_in_this_battle": false,
+        "reason": "opponent fields no Marksmen"
+      }
+    ],
+    "specials": []
+  },
+  "notes": [
+    "PROVENANCE: transcribed 2026-10-02 (Stage 8R R4b) from wos_sim/data/experiments/exp4c_inf_vs_lancer_gordon.json, a pre-v2 summary file that the corpus tagged legacy_unverified (a FORMAT tag). Captured from Martin's screenshot 2026-07-09 (attachment 2, exp4c): casualties both sides, the full Stat Bonuses panel, Gordon Skill 2 level 2 and the Skill 2 / Skill 3 trigger counters (31 / 23). Not re-verified since. No screenshot of this battle is stored in the repo.",
+    "Gordon sits in the attacker's Lancer hero slot (Gordon is a Lancer hero): its stat block shows on the attacker's Lancer panel row (Attack 457.3 / Defense 437.6), which is irrelevant here because the attacker deploys no Lancers (source combat_stats).",
+    "Same accounts and defender panel as exp4b; the attacker's Infantry panel row is unchanged.",
+    "The attacker's name is recorded as '[Rfj] ...' (truncated) in the source: the name stays null.",
+    "Gordon skill names (Venom Infusion / Chemical Terror / Toxic Release) are the hero kit's names as recorded in the Lab Rat Gordon reports; the source records slot numbers only."
+  ],
+  "source_images": [
+    "battle_overview",
+    "stat_bonuses_attacker",
+    "stat_bonuses_defender",
+    "transcribed_from:wos_sim/data/experiments/exp4c_inf_vs_lancer_gordon.json"
+  ],
+  "_extraction": {
+    "extracted_by": "claude-opus-5.5 (Stage 8R R4b: transcription of the legacy summary file; no new OCR)",
+    "timestamp": "2026-10-02",
+    "ocr_confidence": "medium",
+    "manual_overrides": [
+      "Transcribed field-for-field from exp4c_inf_vs_lancer_gordon.json; no value was added that the file does not record (derived values are named as such).",
+      "Tier 'Lv 6.0' is from the source setup text.",
+      "ocr_confidence reflects the source file's own verification statement: 'high' where Martin confirmed or screenshot-re-verified the record, 'medium' where the file says only captured/OCR'd",
+      "Gordon skill names added from the hero kit (Lab Rat Gordon reports); the source names the slots only."
+    ]
+  },
+  "_validation": {
+    "arithmetic_checks": "pass",
+    "missing": [
+      "battle_date",
+      "attacker.coords",
+      "defender.coords",
+      "attacker.power_loss",
+      "defender.power_loss",
+      "attacker.kills",
+      "defender.kills",
+      "attacker.state",
+      "defender.state",
+      "attacker.name (source: '[Rfj] ...', truncated)",
+      "attacker.lead_heroes.Lancer.level",
+      "attacker.lead_heroes.Lancer.stars",
+      "attacker.hero_skills[Skill 1].level",
+      "attacker.hero_skills[Skill 1].triggers",
+      "attacker.hero_skills[Skill 3].level",
+      "defender.lead_heroes (not recorded)"
+    ],
+    "suspicions": []
+  }
+}
