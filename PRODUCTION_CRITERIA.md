@@ -25,7 +25,7 @@
 
 - [ ] **A1.** Full test suite passes: `py -m pytest` — zero failures/errors; skips require written justification.
 - [ ] **A2.** Regression gate passes: `py -m wos_sim.regression`.
-- [ ] **A3.** Golden-anchor backtest: `py -m wos_sim.backtest` — pass count ≥ recorded baseline (gate G12). Record the count in the gate report.
+- [ ] **A3.** Lab-gate backtest: `py -m wos_sim.backtest` — VERDICT PASS, i.e. every row in `wos_sim/data/lab_baseline.json` still reproduces (gate G12, redefined 2026-10-02; the 13 real battles are report-only). Record the reproduced count in the gate report.
 - [ ] **A4.** No-fudge compliance (`ENGINE_REBUILD/ENGINE_CHANGE_CHECKLIST.md`): Type-1 exact fit with zero fudge factors; Type-2 by distribution only.
 - [ ] **A5.** Honesty surfaces intact: `coin_flip` labels, `engine_meta` path + model_error, confidence badges truthful; no over-claiming out-of-regime matchups.
 
@@ -106,7 +106,7 @@ Scope shipped:   <one paragraph>
 Evidence:
   A1 pytest:            PASS/FAIL (<n> tests, output ref)
   A2 regression:        PASS/FAIL
-  A3 backtest count:    <n> vs baseline <m>
+  A3 lab-gate count:    <n> reproduced vs baseline <m>
   A4 no-fudge:          PASS/FAIL (params diff reviewed)
   A5 honesty:           PASS/FAIL
   B  data model:        PASS/FAIL (schema_version, validation evidence)

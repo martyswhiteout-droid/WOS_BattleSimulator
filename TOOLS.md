@@ -17,7 +17,7 @@ VS Code launch configs (`.claude/launch.json`): `prototype` (port 8137) and `pro
 |---|---|---|
 | `py -m pytest` | Full suite — 108 tests in `wos_sim/predictor/tests/` (no pytest config needed) | Any code change |
 | `py -m wos_sim.regression` | End-to-end "nothing broke" gate | Any code change |
-| `py -m wos_sim.backtest` | **Golden-anchor backtest. MANDATORY before any engine/TURN_PARAMS change lands. Pass count may only increase (gate G12).** | Any engine change |
+| `py -m wos_sim.backtest` | **Lab gate (G12, redefined 2026-10-02). MANDATORY before any engine/TURN_PARAMS change lands.** Replays every Type-1 corpus row through `api.predict`; the verdict FAILS if any row listed in `wos_sim/data/lab_baseline.json` stops reproducing (winner, turns ±1, survivors); IMPROVED rows are added deliberately with `--accept-improved`. The 13 real army battles and the composition magnitudes are printed report-only (flag `IMPOSSIBLE` = the real winner wins 0 of ≥200 runs); they never affect the verdict. About 70 s. | Any engine change |
 
 ## Calibration / analysis harnesses (`py -m wos_sim.X` — not part of the serving path)
 
@@ -53,7 +53,7 @@ VS Code launch configs (`.claude/launch.json`): `prototype` (port 8137) and `pro
      portrait + skill icons, updates `prototype/avatars/manifest.json`; add a `SLUG_OVERRIDES` entry if the wiki slug is not the name);
   4. `py scripts\build_widget_effects.py` (regenerates `prototype/assets/widget_effects.js` from the skill book's Widget rows) — then bump the `?v=` query on the two data `<script>` tags in `prototype/index.html` (`skill_display.js`, `widget_effects.js`) so returning browsers refetch the data files;
   5. `py shell\tools\phash_blocklist.py build --roots prototype/avatars prototype/assets wos_sim/data/avatars --out shell\tools\blocklist.json`;
-  6. gates: `py -m pytest`, `py -m wos_sim.backtest` (pass count may only increase), `py -m wos_sim.regression`
+  6. gates: `py -m pytest`, `py -m wos_sim.backtest` (lab gate: no listed row may stop reproducing), `py -m wos_sim.regression`
      (its "turn engine ranks anchors A1-A4" check already FAILS at HEAD — the engine is CONDITIONAL, see
      `ENGINE_REBUILD/QA_REPORT.md` — so the gate here is NO NEW failures, not zero), `py -m wos_sim.skill_source_audit --hero <Hero>`.
 

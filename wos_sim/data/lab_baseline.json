@@ -1,0 +1,66 @@
+{
+ "_definition": "REPRODUCED = every quantity the corpus row records AND the production facade can return matches within its recording precision. (1) WINNER: the facade names the recorded winner (displayed p_win > 0.5 = attacker, < 0.5 = defender; exactly 0.5 names nobody and is NOT reproduced). (2) TURNS: the facade's median turn count (of the runs that agree with the winner it names) lies in the row's recorded turns_range ([turns, turns] when only `turns` is recorded) widened by ONE whole turn on each side, since deaths land on whole turns; a row with no recorded turns is not scored on turns. (3) SURVIVORS, each side, where recorded: EXACTLY for whole-unit counts (the facade's count rounded to a whole unit equals the recorded integer); within half the displayed rounding step otherwise (casualties.survivors_resolution > 1; none in the current corpus). Not scored, because the facade has no field for them: kills, the injured / lightly-injured split, skill trigger counts. NOT EXPRESSIBLE = the row cannot be written as app inputs (reason printed); it is neither scored nor a miss, and a missing field is never invented: a Stat Bonuses stat the report did not capture is NOT taken as base (the row is NOT EXPRESSIBLE, 'panel stat not captured'). The one exception is the NanoMart ledger, which records effective stats: its panel is their exact inversion on the catalog base (round trip to the 3 printed decimals, panel on the 0.1 % grid), and its Lethality / Health rest on Martin's confirmation, recorded in NANOMART_EXPERIMENT_LEDGER.md, that chief-panel Lethality and Health are 0 % in that corpus. A skill level outside 1-5 is not a skill level and stays unrecorded; the corpus spelling Norah is the catalog's Nora. HERO SLOTS: a captain sits in the slot of its own troop class when that class is deployed; a captain whose own class is NOT deployed is moved into the deployed class's slot (one-class side; lab_gate._hero_slots), because the reports show its skills fired (Vulcanus in MuellerAlpaca, Seo-yoon in NanoMart, Patrick in H10); two captains never share a slot.",
+ "_purpose": "THE LAB GATE RATCHET (Martin, 2026-10-02: no fudge factors, and that includes anything that predates the 2026-07-09 declaration). `py -m wos_sim.backtest` replays every Type-1 corpus row through the production facade (wos_sim/lab_gate.py); the verdict FAILS if any id in `reproduced` stops reproducing. Rows that start reproducing print as IMPROVED and are added here deliberately (`py -m wos_sim.backtest --accept-improved`); an id is never removed to make a change pass.",
+ "established": "2026-10-02",
+ "corpus": {
+  "path": "wos_sim/data/experiments/_corpus/TYPE1_CORPUS.json",
+  "generated_at": "2026-10-02T11:35:58",
+  "row_count": 267
+ },
+ "run": {
+  "facade": "wos_sim.predictor.api.predict",
+  "params": {
+   "engine": "turn"
+  },
+  "n": 25,
+  "seed": 4471,
+  "deterministic_router": "on (the default, as the app runs)"
+ },
+ "counts_when_written": {
+  "REPRODUCED": 39,
+  "NOT REPRODUCED": 170,
+  "NOT EXPRESSIBLE": 58
+ },
+ "rule": "A change may ADD ids to `reproduced`. A change may NOT drop one: the verdict FAILS. Fix the mechanic, not the baseline. The 13 real army battles are report-only and are not listed here.",
+ "reproduced": [
+  "ColonelMuller_2v2_T1Inf+T1LanvT1Inf+T1MM_Gatot_Gatot+Vulcanus_20260714_004535",
+  "ColonelMuller_2v2_T1Inf+T1MMvT1Inf+T1MM_Gatot+NoMMHero_Gatot+Vulcanus_20260714_003822",
+  "FarSeer_1v1_T1InfvT1Inf_AttInfA+257.7D+186.6L+0.0H+0.0_DefInfA+14.0D+15.0L+11.8H+12.8_Gatotlvl1_NoDefenderHero_20260712_125440",
+  "FarSeer_1v1_T1InfvT1Inf_AttInfA+257.7D+186.6L+0.0H+0.0_DefInfA+19.6D+20.6L+1.8H+2.8_Gatotlvl1_NoDefenderHero_20260712_125607",
+  "FarSeer_1v1_T1InfvT1Inf_AttInfA+257.7D+186.6L+0.0H+0.0_DefInfA+4.0D+5.0L+1.8H+14.4_Gatotlvl1_NoDefenderHero_20260712_130906",
+  "FarSeer_1v1_T1InfvT1Inf_AttInfA+257.7D+186.6L+0.0H+0.0_DefInfA+4.0D+5.0L+1.8H+4.0_Gatotlvl1_NoDefenderHero_20260712_130534",
+  "FarSeer_1v1_T1InfvT1Inf_AttInfA+257.7D+186.6L+0.0H+0.0_DefInfA+4.0D+5.0L+1.8H+4.0_Gatotlvl1_NoDefenderHero_20260712_130627",
+  "FarSeer_1v1_T1InfvT1Inf_AttInfA+257.7D+192.1L+0.0H+0.0_DefInfA+14.0D+15.0L+11.8H+27.1_Gatotlvl1_NoDefenderHero_20260712_135033",
+  "FarSeer_1v1_T1InfvT1Inf_AttInfA+257.7D+192.1L+0.0H+0.0_DefInfA+4.0D+5.0L+1.8H+16.1_Gatotlvl1_NoDefenderHero_20260712_135000",
+  "FarSeer_1v1_T1InfvT1Inf_AttInfA+269.7D+196.6L+10.0H+10.0_DefInfA+4.0D+5.0L+1.8H+14.4_Gatotlvl1_NoDefenderHero_20260712_131030",
+  "FarSeer_1v1_T1InfvT1Inf_AttInfA+269.7D+202.1L+10.0H+10.0_DefInfA+4.0D+5.0L+1.8H+16.1_Gatotlvl1_NoDefenderHero_20260712_134827",
+  "FarSeer_1v1_T1InfvT1Inf_AttInfA+269.7D+202.1L+10.0H+10.0_DefInfA+4.0D+5.0L+1.8H+16.1_Gatotlvl1_NoDefenderHero_20260712_135653",
+  "FarSeer_1v1_T3InfvT1Inf_AttInfA+257.7D+186.6L+0.0H+0.0_DefInfA+4.0D+5.0L+1.8H+14.4_Gatotlvl1_NoDefenderHero_20260712_130941",
+  "FarSeer_1v1_T3InfvT1Inf_AttInfA+257.7D+186.6L+0.0H+0.0_DefInfA+4.0D+5.0L+1.8H+4.0_Gatotlvl1_NoDefenderHero_20260712_130801",
+  "FarSeer_1v1_T3InfvT1Inf_AttInfA+257.7D+192.1L+0.0H+0.0_DefInfA+14.0D+15.0L+11.8H+27.1_Gatotlvl1_NoDefenderHero_20260712_135113",
+  "FarSeer_1v1_T3InfvT1Inf_AttInfA+257.7D+192.1L+0.0H+0.0_DefInfA+4.0D+5.0L+1.8H+16.1_Gatotlvl1_NoDefenderHero_20260712_135603",
+  "FarSeer_1v1_T3InfvT1Inf_AttInfA+269.7D+196.6L+10.0H+10.0_DefInfA+4.0D+5.0L+1.8H+14.4_Gatotlvl1_NoDefenderHero_20260712_131118",
+  "FarSeer_1v1_T3InfvT1Inf_AttInfA+269.7D+202.1L+10.0H+10.0_DefInfA+4.0D+5.0L+1.8H+16.1_Gatotlvl1_NoDefenderHero_20260712_134910",
+  "FarSeer_1v1_T3InfvT1Inf_AttInfA+272.1D+202.1L+10.0H+10.0_DefInfA+4.0D+5.0L+1.8H+16.1_Gatotlvl1_NoDefenderHero_20260712_135804",
+  "H10_MatiSparks_v_MatiLife_1v1_FC2T10InfvT9Inf_Gatot322_NoEleanora_PatrickS1L2S2L1_WidgetH0_ItemH20_20261002_002108",
+  "H11_MatiSparks_v_MatiLife_1v1_FC2T10InfvT9Inf_Gatot322_NoEleanora_NoPatrick_WidgetH0_ItemH20_20261002_002425",
+  "LabRat_1v1_T1InfvT2Inf_NoAttackerHero_Gatotlvl1_20260712_180229",
+  "MuellerAlpaca_1v1_T2InfvFC1T1Inf_AttInfA+194.1D+221.4L+122.0H+118.7_DefInfA+514.1D+506.9L+109.7H+109.3_Gatotlvl1_AlpacaFC1T1_NoDefenderHero_20260712_154739",
+  "MuellerAlpaca_1v1_T2InfvFC1T1Inf_AttInfA+194.1D+221.4L+122.0H+118.7_DefInfA+514.1D+506.9L+109.7H+109.3_Gatotlvl1_AlpacaFC1T1_NoDefenderHero_20260712_154928",
+  "MuellerAlpaca_1v1_T7InfvFC1T1Inf_AttInfA+179.1D+179.7L+112.0H+108.7_DefInfA+176.2D+169.0L+109.7H+109.3_NoAttackerHero_AlpacaFC1T1Vulcanus_20260718_235302",
+  "MuellerAlpaca_1v1_T7InfvFC1T1Inf_GatotAurad_AlpacaFC1T1Vulcanus_20260719_121104",
+  "MuellerAlpaca_v5_R01_1v1_T2InfvFC1T1Inf_AttInfA+179.1D+179.7L+112.0H+108.7_DefInfA+537.1D+529.9L+119.7H+119.3_NoAttackerHero_Gatotlvl1_20260713_012528",
+  "MuellerAlpaca_v5_R05_1v1_T3InfvFC1T1Inf_AttInfA+179.1D+179.7L+112.0H+108.7_DefInfA+537.1D+529.9L+119.7H+119.3_NoAttackerHero_Gatotlvl1_20260713_012912",
+  "MuellerMiniMart_1v1_T6InfvT1Inf_NoAttackerHero_Vulcanus_20260719_121806",
+  "NanoMart_1v1_T1InfvT1Lan_SeoYoonlvl3_Vulcanus",
+  "NanoMart_1v1_T1InfvT1MM_SeoYoonlvl3_Vulcanus",
+  "NanoMart_1v1_T1MMvT1MM_VulcanusVsVulcanus",
+  "NanoMart_1v1_T2InfvT1Inf_SeoYoonlvl3_Vulcanus",
+  "NanoMart_1v1_T3InfvT1Inf_SeoYoonlvl3_Vulcanus",
+  "NanoMart_1v1_T4InfvT1Inf_SeoYoonlvl3_Vulcanus",
+  "NanoMart_1v1_T6InfvT1Inf_SeoYoonlvl3_Vulcanus",
+  "NanoMart_SetA_1v1_T4InfvT2Inf_SeoYoonlvl3_Vulcanus",
+  "NanoMart_SetA_1v1_T6InfvT2Inf_SeoYoonlvl3_Vulcanus",
+  "NanoMart_SetA_1v1_T6InfvT2Inf_SeoYoonlvl3_Vulcanus_Duplicate2"
+ ]
+}

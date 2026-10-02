@@ -109,7 +109,7 @@ One script, `shell/promote.py`, fully repeatable:
 ```
 1  INPUT: prototype git tag (e.g. release-2026-08-01)
 2  Pull tagged artifact (wos_sim + prototype/index.html + assets manifest)
-3  Prototype-side checks:  pytest ▸ regression ▸ backtest ≥ baseline (A1–A3)
+3  Prototype-side checks:  pytest ▸ regression ▸ backtest (lab gate: every baseline row still reproduces) (A1–A3)
 4  Assemble: shell + artifact + assets_prod + prod config
 5  Static gates: no blocklisted images ▸ no debug endpoints ▸ no secrets in bundle ▸ UTF-8 check
 6  Build Docker image, deploy → STAGING

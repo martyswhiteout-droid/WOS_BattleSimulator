@@ -212,25 +212,30 @@ def main():
         ok &= _check("turn engine ranks anchors A1-A4 (winner=A; A5 known miss)",
                      False, f"harness error: {exc}")
 
-    # 13. OVERFIT GUARDRAIL (2026-07-08): every real battle whose winner the
-    #     engine currently gets right (golden_baseline.json::locked_pass) must
-    #     STAY right, and silent wrong-winners must not grow. This is the lock
-    #     that stops a future param tweak from fitting one report and breaking
-    #     others. See ENGINE_REBUILD/03_QA_CALIBRATION.md gate G12.
+    # 13. LAB GATE (Martin, 2026-10-02; replaces the 2026-07-08 winner lock on the 13 real army
+    #     battles, which locked what an engine that already carried fitted factors happened to call
+    #     right). Every row of the Type-1 corpus the baseline lists (wos_sim/data/lab_baseline.json)
+    #     must still be REPRODUCED through the production facade (wos_sim/lab_gate.py). The 13 real
+    #     battles are report-only (py -m wos_sim.backtest prints them with the IMPOSSIBLE flag) and
+    #     never fail this check. See ENGINE_REBUILD/03_QA_CALIBRATION.md gate G12.
     try:
-        from .eval_reports import golden_regression
-        v = golden_regression(n=20)
-        detail = f"{v['match_count']}/13 winners; locked intact={not v['broken']}"
-        if v["broken"]:
-            detail += f"; BROKE {v['broken']}"
-        if v["new_silent"]:
-            detail += f"; NEW SILENT MISS {v['new_silent']}"
-        if v["improved"]:
-            detail += f"; improved {v['improved']} (update golden_baseline.json)"
-        ok &= _check("overfit guardrail (golden battles hold, no new silent miss)",
-                     v["ok"], detail)
+        from . import lab_gate
+        res = lab_gate.run()
+        v = res["verdict"]
+        if v is None:
+            ok &= _check("lab gate (reproduced Type-1 corpus rows still reproduce)", False,
+                         "no wos_sim/data/lab_baseline.json (py -m wos_sim.backtest --accept-improved)")
+        else:
+            n_repro = sum(1 for r in res["results"] if r.status == lab_gate.REPRODUCED)
+            n_scored = sum(1 for r in res["results"] if r.status != lab_gate.NOT_EXPRESSIBLE)
+            detail = f"{n_repro}/{n_scored} scored corpus rows reproduced; baseline {len(res['baseline']['reproduced'])}"
+            if v["dropped"]:
+                detail += f"; DROPPED {v['dropped']}"
+            if v["improved"]:
+                detail += f"; improved {len(v['improved'])} (py -m wos_sim.backtest --accept-improved)"
+            ok &= _check("lab gate (reproduced Type-1 corpus rows still reproduce)", v["ok"], detail)
     except Exception as exc:
-        ok &= _check("overfit guardrail (golden battles hold, no new silent miss)",
+        ok &= _check("lab gate (reproduced Type-1 corpus rows still reproduce)",
                      False, f"harness error: {exc}")
 
     print(f"\n{'ALL GREEN' if ok else 'REGRESSIONS PRESENT'}")

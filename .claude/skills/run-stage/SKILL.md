@@ -5,6 +5,11 @@ description: Formula-derivation stage runner for the WoS deterministic battle la
 
 # WoS deterministic-formula derivation — stage runner
 
+> **Gate note (2026-10-02, Martin):** wherever this file says "G12", "golden backtest" or "7/13 may only improve", read:
+> `py -m wos_sim.backtest` is now the LAB GATE (the Type-1 corpus replayed through `api.predict`; every row in
+> `wos_sim/data/lab_baseline.json` must still reproduce; the 13 real battles are report-only with an IMPOSSIBLE flag). See
+> `ENGINE_REBUILD/ENGINE_CHANGE_CHECKLIST.md`. The per-stage "7/13" figures below are history.
+
 You are one role in a two-role protocol: **builder** (stages 2/3) or **evaluator**
 (eval-2/eval-3). The argument tells you which. Read this whole file first.
 

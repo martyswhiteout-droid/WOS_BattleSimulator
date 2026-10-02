@@ -63,9 +63,9 @@ Good is defined by an **honesty ladder**, not a single accuracy number. A predic
 | 1 — Out of regime | "Outside what has been validated." | Matchup falls outside any calibrated band |
 | 0 — Silent miss | *Never acceptable.* | Confident, wrong, unflagged |
 
-**Where the engine actually sits today (2026-07-29, from `STATUS.md` §23 and `ENGINE_REBUILD/QA_REPORT.md`):**
+**Where the engine sat on 2026-07-29 (HISTORICAL SNAPSHOT, from `STATUS.md` §23 and `ENGINE_REBUILD/QA_REPORT.md`; the 7-of-13 real-battle count stopped being a gate on 2026-10-02 — the current gate is the lab gate, `py -m wos_sim.backtest`, see `ENGINE_REBUILD/ENGINE_CHANGE_CHECKLIST.md`):**
 
-- Golden anchor set: **7 of 13 real battles** called correctly. All 6 misses are upsets. **2 of them (RAW_03, RAW_04) are rung-0 silent misses** — the single most important defect in the product.
+- *(2026-07-29 snapshot, historical)* Golden anchor set: **7 of 13 real battles** called correctly. All 6 misses are upsets. **2 of them (RAW_03, RAW_04) were rung-0 silent misses** — the single most important defect in the product. (Display honesty is still reported: `py -m wos_sim.backtest` lists every confident-wrong headline on the 13 real battles, report only.)
 - A `def_k` sweep across the full set peaks at 8/13. The misses are therefore **structural, not tunable**. No amount of parameter fitting fixes this; a mechanic is missing.
 - QA certification is **CONDITIONAL** — winner/ranking only, on anchors A1–A4. Survivor magnitudes in near-even fights are *not* certified.
 - The narrow `pvp_kernel` regime (50/50 comp, T10-vs-T7, attacker wipe) is genuinely solved and does **not** unify with the general engine. Two uncoupled regimes.
@@ -82,7 +82,7 @@ These hold regardless of plan, phase or deadline. Each is stated as the plain-En
 
 1. **No fudge factors.** *Risk it prevents:* a number tuned to make yesterday's eight battles look right will confidently mislead on the ninth. Type-1 (deterministic) reports are the only legitimate exact-fit targets and must fit with zero fudge. Type-2 (procs) is validated by distribution only, never regression-fit.
 
-2. **The backtest ratchet only turns one way.** *Risk:* silently trading a fix for a break. `py -m wos_sim.backtest` before any engine/`TURN_PARAMS` change lands; pass count may only increase (gate G12).
+2. **The backtest ratchet only turns one way.** *Risk:* silently trading a fix for a break. `py -m wos_sim.backtest` before any engine/`TURN_PARAMS` change lands; since 2026-10-02 (gate G12, lab gate) the rows of the Type-1 corpus listed in `wos_sim/data/lab_baseline.json` may only be added to, never lost; the 13 real battles are report-only.
 
 3. **Hedging is a feature, not a bug.** *Risk:* someone "fixes" the coin-flip label and destroys the only thing that makes the product trustworthy. Near-even battles are genuinely chaotic. Never manufacture false precision — including never rendering a band off an uncalibrated `model_error`.
 
@@ -115,7 +115,7 @@ Explicitly not being built, so nobody has to re-litigate it:
 
 | Track | State | Next move |
 |---|---|---|
-| Engine | 7/13, structural misses, CONDITIONAL cert | First-principles formula derivation via controlled NanoMart/MiniMart experiments (`ENGINE_REBUILD/DEEPSEEK_FORMULA_DERIVATION_BRIEF.md`) |
+| Engine | *(2026-07-29 snapshot)* 7/13, structural misses, CONDITIONAL cert; gate since 2026-10-02 = the lab gate (`py -m wos_sim.backtest`) | First-principles formula derivation via controlled NanoMart/MiniMart experiments (`ENGINE_REBUILD/DEEPSEEK_FORMULA_DERIVATION_BRIEF.md`) |
 | Data | 13 anchors, **every one a wipe** | Get at least one **non-wipe / close fight** — wipes censor the loser's damage output, which is why the upsets are unexplainable |
 | App / UI | Built end-to-end, working | Hold. Do not add surface area while the engine is uncertified |
 | Skill data | 18/145 wiki mismatches, G10 FAIL | Reconcile — cheap, and it may be quietly causing some of the 6 misses |
@@ -129,7 +129,7 @@ Explicitly not being built, so nobody has to re-litigate it:
 
 | # | Decision | Recommendation | Pros | Cons / risk |
 |---|---|---|---|---|
-| D1 | **Run the controlled non-wipe experiment campaign?** (~15–25 rallies, incl. an N-ladder and one deliberately close fight) | **Yes — do this first** | The only known route past the 7/13 structural ceiling. Everything else is blocked on it. It is small, not the ~150-battle campaign once feared | Costs real in-game troops and calendar time. No guarantee the missing mechanic falls out of it |
+| D1 | **Run the controlled non-wipe experiment campaign?** (~15–25 rallies, incl. an N-ladder and one deliberately close fight) | **Yes — do this first** | The only known route past the 7/13 structural ceiling *(2026-07-29 snapshot; 7/13 is no longer a gate, see the lab gate)*. Everything else is blocked on it. It is small, not the ~150-battle campaign once feared | Costs real in-game troops and calendar time. No guarantee the missing mechanic falls out of it |
 | D2 | **Free vs paid quotas** — `PRODUCTION_CRITERIA.md` says ≤20/day free, ≤200/day paid; `PRODUCTION_PLAN.md` says 5/day free, ~100/day paid. Same date, different numbers | Reconcile to **one** number now and record it here. Suggest the *lower* pair (5 / 100) — anti-extraction is the binding constraint, not generosity | Removes a contradiction before it becomes code. Tighter default is easier to loosen later than to tighten | Too tight a free tier may kill trial conversion. Untested either way |
 | D3 | **Approach Century Games, or stay quiet?** | **Ship IP-clean first, decide after.** Replace scraped portraits/icons with original assets and add the disclaimer regardless — that is required either way. Hold the letter | Removes the actual liability without inviting a response you cannot control | Silence is not consent; they could still act. A letter could equally provoke a demand rather than permission |
 | D4 | **Certify narrow, or wait for general?** Ship paid coverage only for the validated band, or hold until the general engine works | **Certify narrow.** Sell what rung 3–4 covers, show rung 1 honestly elsewhere | Consistent with the honesty moat. Gets real user feedback years earlier | Small addressable slice at launch. Requires the UI to be very clear about regime, or trust is lost immediately |

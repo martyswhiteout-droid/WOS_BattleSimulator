@@ -1,27 +1,35 @@
-"""MANDATORY engine back-test. Run this BEFORE and AFTER any engine or
-TURN_PARAMS change:
+"""MANDATORY engine back-test. Run this BEFORE and AFTER any engine or TURN_PARAMS change:
 
     py -m wos_sim.backtest
 
-It replays EVERY calibrated real battle through the production engine and
-verdicts the change:
+Martin's decision of 2026-10-02 ("no fudge factors should exist and that includes anything that predates my
+declaration"): the verdict depends ONLY on the deterministic lab corpus.
 
-  * WINNER LOCK (blocking) - every battle whose winner the engine already gets
-    right (golden_baseline.json::locked_pass) must STAY right, and no new
-    "silent" wrong-winner (confident + not flagged coin-flip) may appear.
-  * COMPOSITION MAGNITUDES (report) - the deterministic controlled experiments
-    (mirror, counter matchups) printed against their real survivor%, so a
-    change that improves/worsens magnitude is visible.
+  * LAB GATE (blocking) - every row of the Type-1 corpus is turned into the profiles the app would receive and
+    answered by the production facade (wos_sim/predictor/api.py: the deterministic router first, the army turn engine
+    where it abstains). A row is REPRODUCED when the winner, the turn count (recorded interval +/- 1 turn) and the
+    recorded survivors all match (definition: wos_sim/lab_gate.py and wos_sim/data/lab_baseline.json). The ratchet in
+    wos_sim/data/lab_baseline.json lists the rows reproduced today: the verdict FAILS if any stops reproducing; newly
+    reproduced rows print as IMPROVED and are added deliberately (--accept-improved). Per-family and per-status counts
+    are printed.
+  * REAL BATTLES (report only) - the 13 real army battles (Type 2: procs, one sample each) are printed with the
+    simulated win fraction of the real winner (n >= 200), median turns, displayed win % and the coin-flip flag column,
+    flagged IMPOSSIBLE when the real winner wins 0 of the runs (the 2026-07-09 rule: outside the entire distribution),
+    with a line listing every CONFIDENT WRONG headline (displayed win % on the wrong side of 0.5, not flagged as a
+    coin flip: display honesty stays visible). They never change the verdict. wos_sim/data/golden_baseline.json is a historical record, not a gate.
+  * COMPOSITION MAGNITUDES (report only, printed as before) - the 4 hand-built Lv6 controlled matchups against their
+    real survivor %. They are the legacy exp*.json lab rows, whose corpus rows record no tier (NOT EXPRESSIBLE in the
+    lab gate), so they stay a printed table rather than a blocking one.
 
-Exit code 0 = PASS (safe to keep), 1 = FAIL (a previously-correct battle
-regressed - DO NOT SHIP). This is the guardrail that stops a fit-to-one-report
-change from blowing up the others (Martin's directive 2026-07-09).
+Exit code 0 = PASS (the lab ratchet holds), 1 = FAIL (a reproduced lab row regressed or there is no baseline file).
+
+    py -m wos_sim.backtest --accept-improved   # add the IMPROVED rows to lab_baseline.json (never removes one)
 """
 from __future__ import annotations
 
 import sys
 
-from wos_sim.eval_reports import evaluate, golden_regression
+from wos_sim import lab_gate
 
 # Deterministic controlled experiments (Martin's in-game tests): the real
 # attacker-survivor% for magnitude tracking. Winners are all correct already;
@@ -33,7 +41,7 @@ COMPOSITION_ANCHORS = {
     # observed attacker survival is 30.2%. The old 24.0% target came from a DIFFERENT
     # battle (exp1_mirror_20k, panels 176.2/169.0/109.7/109.3). Stats and target
     # belonged to two different mirrors, so this line was unmeetable by construction.
-    # (Report-only line: the PASS/FAIL gate is the winner lock above, not this table.)
+    # (Report-only line, as it has been since 2026-07-25; since 2026-10-02 the whole verdict is the lab gate.)
     "mirror (inf v inf)":        30.2,
     "inf > lancer":              45.4,
     "inf < marksman":             4.9,
@@ -73,41 +81,46 @@ def _composition_rows():
     return out
 
 
-def main():
-    print("=" * 64)
-    print(" MANDATORY ENGINE BACK-TEST (run before AND after any change)")
-    print("=" * 64)
+def main(argv=None):
+    argv = list(sys.argv[1:] if argv is None else argv)
+    print("=" * 72)
+    print(" MANDATORY ENGINE BACK-TEST - the lab gate (run before AND after any change)")
+    print("=" * 72)
 
-    # 1. WINNER LOCK ---------------------------------------------------------
-    v = golden_regression(n=25)
-    rows = evaluate(n=25)
-    print("\n[1] WINNER LOCK - 13 calibrated real battles (production path)")
-    print(f"    {'id':9} {'REAL':6} {'ENGINE':6} {'':4} p_win")
-    for r in rows:
-        mark = "ok" if r["match"] else "MISS"
-        print(f"    {r['id']:9} {r['real']:6} {r['eng']:6} {mark:4} {r['p_win']:.2f}")
-    print(f"    winners correct: {v['match_count']}/13   (baseline {v['baseline_count']})")
+    # 1. LAB GATE (blocking) ---------------------------------------------------------
+    res = lab_gate.run(update="--accept-improved" in argv)
+    print("\n[1] LAB GATE (BLOCKING) - every Type-1 corpus row through the production facade")
+    lab_gate.print_lab_report(res["results"], res["corpus"], res["baseline"])
+    print("\n[2] RATCHET - wos_sim/data/lab_baseline.json")
+    lab_gate.print_ratchet(res["verdict"], res["results"], res["corpus"], res["baseline"])
 
-    # 2. COMPOSITION MAGNITUDES --------------------------------------------
-    print("\n[2] COMPOSITION MAGNITUDES - controlled experiments (winner already OK)")
+    # 3. REAL BATTLES (report only) ----------------------------------------------------
+    print(f"\n[3] REAL ARMY BATTLES - REPORT ONLY (Type 2; n >= {lab_gate.REAL_N} runs each)")
+    lab_gate.print_real_report(lab_gate.real_battle_rows())
+
+    # 4. COMPOSITION MAGNITUDES (report only) --------------------------------------------
+    print("\n[4] COMPOSITION MAGNITUDES - controlled experiments (report only)")
     print(f"    {'matchup':22} {'engine surv%':>12} {'real surv%':>11}")
     for label, eng, real in _composition_rows():
         print(f"    {label:22} {eng:11.1f}% {real:10.1f}%")
 
-    # 3. VERDICT ------------------------------------------------------------
-    print("\n" + "=" * 64)
-    if v["ok"]:
-        print(" VERDICT: PASS - no locked battle regressed, no new silent miss.")
+    # 5. VERDICT ---------------------------------------------------------------------------
+    v = res["verdict"]
+    print("\n" + "=" * 72)
+    if res["ok"]:
+        print(" VERDICT: PASS - every lab row in the baseline still reproduces.")
         if v["improved"]:
-            print(f"   IMPROVED (update golden_baseline.json locked_pass): {v['improved']}")
-        print("=" * 64)
+            print(f"   IMPROVED ({len(v['improved'])} rows; add deliberately with --accept-improved): {v['improved']}")
+        print("=" * 72)
         return 0
     print(" VERDICT: FAIL - DO NOT SHIP THIS CHANGE.")
-    if v["broken"]:
-        print(f"   BROKE previously-correct winners: {v['broken']}")
-    if v["new_silent"]:
-        print(f"   NEW silent wrong-winner (confident, unflagged): {v['new_silent']}")
-    print("=" * 64)
+    if v is None:
+        print("   no wos_sim/data/lab_baseline.json (create it once with --accept-improved)")
+    else:
+        print(f"   DROPPED (reproduced in the baseline, not now): {v['dropped']}")
+        if v["missing_from_corpus"]:
+            print(f"   (no longer in the corpus: {v['missing_from_corpus']})")
+    print("=" * 72)
     return 1
 
 

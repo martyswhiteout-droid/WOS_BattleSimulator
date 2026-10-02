@@ -1,53 +1,18 @@
 """Run every normalized real battle through the PRODUCTION engine path
-(api.predict, engine=turn) and tabulate engine-vs-reality. This is the
-overfit detector: if a calibration change flips a battle the engine used to
-get right, it shows up here.
+(api.predict, engine=turn) and tabulate engine-vs-reality. REPORT ONLY since
+2026-10-02: these 13 real battles are Type 2 (procs, one sample each) and never
+decide a gate (`py -m wos_sim.backtest` prints them with the IMPOSSIBLE flag).
 
     py -m wos_sim.eval_reports            # full engine-vs-reality table
 """
 from __future__ import annotations
 
-import json
-from pathlib import Path
-
 from wos_sim.normalize_reports import golden_anchors
 from wos_sim.predictor import api, serialize
 
-_BASELINE = Path(__file__).resolve().parent / "data" / "golden_baseline.json"
-
-
-def golden_regression(n: int = 40, seed: int = 4471) -> dict:
-    """The OVERFIT GUARDRAIL check. Returns a verdict dict:
-      ok            - True iff no locked-pass battle regressed and silent
-                      misses did not grow.
-      broken        - locked-pass ids the engine now gets WRONG (must be empty).
-      improved      - known-miss ids the engine now gets RIGHT (bonus).
-      match_count   - winners correct across all golden battles.
-      silent_misses - wrong-winner battles NOT flagged near-even (dangerous).
-    Deterministic (fixed seed); the locked battles are decisive (p_win 0/1) so
-    the check is stable at low n.
-    """
-    base = json.loads(_BASELINE.read_text())
-    locked = set(base["locked_pass"])
-    silent_baseline = set(base.get("silent_miss_baseline", []))
-    rows = evaluate(n=n, seed=seed)
-    by = {r["id"]: r for r in rows}
-    match_ids = {r["id"] for r in rows if r["match"]}
-    broken = sorted(locked - match_ids)
-    improved = sorted((set(by) - locked) & match_ids
-                      & set(base.get("known_miss", {})))
-    silent = sorted(r["id"] for r in rows
-                    if not r["match"] and r["near_even"] != "Y")
-    new_silent = sorted(set(silent) - silent_baseline)
-    return {
-        "ok": not broken and not new_silent,
-        "broken": broken,
-        "improved": improved,
-        "match_count": len(match_ids),
-        "baseline_count": base["baseline_pass_count"],
-        "silent_misses": silent,
-        "new_silent": new_silent,
-    }
+# 2026-10-02 (Martin): the 13 real army battles are REPORT ONLY. The winner lock that lived here
+# (`golden_regression`, reading data/golden_baseline.json) is retired: the blocking gate is the Type-1 lab
+# corpus (wos_sim/lab_gate.py, `py -m wos_sim.backtest`); golden_baseline.json is a historical record.
 
 
 def evaluate(n: int = 200, seed: int = 4471):

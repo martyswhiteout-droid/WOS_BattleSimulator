@@ -1,8 +1,449 @@
 {
-  "generated_at": "2026-09-30T22:50:54",
+  "generated_at": "2026-10-02T11:35:58",
   "generator": "build_corpus.py",
-  "row_count": 253,
+  "row_count": 267,
   "rows": [
+    {
+      "id": "AV01_minimart_v_MartysOtherFarm_1v4_T6InfvT1Inf_Gatot_Ahmose_ViperL1_20261002_003701",
+      "source_kind": "json",
+      "source_path": "wos_sim/data/experiments/Ahmose_ViperFormation_2026-10-02/AV01_minimart_v_MartysOtherFarm_1v4_T6InfvT1Inf_Gatot_Ahmose_ViperL1_20261002_003701.json",
+      "source_refs": [],
+      "folder": "Ahmose_ViperFormation_2026-10-02",
+      "battle_ts": "2026-10-02 00:37:01",
+      "attacker": {
+        "name": "[Lab]minimart",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 6,
+            "fc": null,
+            "count": 1,
+            "base": {
+              "A": 7,
+              "D": 10,
+              "L": 6,
+              "H": 12
+            },
+            "panel_pct": {
+              "Attack": 172.8,
+              "Defense": 170.8,
+              "Lethality": 10.0,
+              "Health": 2.0
+            },
+            "eff": {
+              "A": 19.096,
+              "D": 27.08,
+              "L": 6.6,
+              "H": 12.24
+            }
+          }
+        ],
+        "heroes": [
+          {
+            "hero": "Gatot",
+            "slot": "Skill 1",
+            "name": "Golden Guard",
+            "level": null,
+            "triggers": 1,
+            "kills": 0
+          },
+          {
+            "hero": "Gatot",
+            "slot": "Skill 2",
+            "name": "King's Bestowal",
+            "level": null,
+            "triggers": 264,
+            "kills": 0
+          }
+        ],
+        "casualties": {
+          "troops": 1,
+          "losses": 0,
+          "injured": 0,
+          "lightly_injured": 0,
+          "survivors": 1,
+          "kills": null
+        }
+      },
+      "defender": {
+        "name": "[RTS]MartysOtherFarm",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 1,
+            "fc": null,
+            "count": 4,
+            "base": {
+              "A": 1,
+              "D": 4,
+              "L": 1,
+              "H": 6
+            },
+            "panel_pct": {
+              "Attack": 155.2,
+              "Defense": 145.2,
+              "Lethality": 0.0,
+              "Health": 0.0
+            },
+            "eff": {
+              "A": 2.552,
+              "D": 9.808,
+              "L": 1.0,
+              "H": 6.0
+            }
+          }
+        ],
+        "heroes": [
+          {
+            "hero": "Ahmose",
+            "slot": "Skill 1",
+            "name": "Viper Formation",
+            "level": 1,
+            "triggers": 53,
+            "kills": 0
+          },
+          {
+            "hero": "Ahmose",
+            "slot": "Skill 2",
+            "name": "Prayer of Flame",
+            "level": null,
+            "triggers": 1,
+            "kills": 0
+          },
+          {
+            "hero": "Ahmose",
+            "slot": "Skill 3",
+            "name": "Blade of Light",
+            "level": null,
+            "triggers": 1,
+            "kills": 0
+          }
+        ],
+        "casualties": {
+          "troops": 4,
+          "losses": 0,
+          "injured": 3,
+          "lightly_injured": 1,
+          "survivors": 0,
+          "kills": null
+        }
+      },
+      "outcome": {
+        "winner": "attacker",
+        "turns": 264,
+        "turns_range": [
+          264,
+          264
+        ],
+        "turn_method": "gatot_kings_bestowal_trigger_count",
+        "clock": {
+          "side": "attacker",
+          "hero": "Gatot",
+          "skill": "King's Bestowal",
+          "triggers": 264
+        }
+      },
+      "determinism": "clean",
+      "flags": [
+        "other_hero_present"
+      ],
+      "corrections_applied": [],
+      "notes_excerpt": "1 ordinary T6 Infantry attacker with Gatot vs 4 ordinary T1 Infantry defender with Ahmose; Viper Formation (Skill 1) level 1."
+    },
+    {
+      "id": "AV02_minimart_v_MartysOtherFarm_1v4_T6InfvT1Inf_Gatot_Ahmose_ViperL2_20261002_004013",
+      "source_kind": "json",
+      "source_path": "wos_sim/data/experiments/Ahmose_ViperFormation_2026-10-02/AV02_minimart_v_MartysOtherFarm_1v4_T6InfvT1Inf_Gatot_Ahmose_ViperL2_20261002_004013.json",
+      "source_refs": [],
+      "folder": "Ahmose_ViperFormation_2026-10-02",
+      "battle_ts": "2026-10-02 00:40:13",
+      "attacker": {
+        "name": "[Lab]minimart",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 6,
+            "fc": null,
+            "count": 1,
+            "base": {
+              "A": 7,
+              "D": 10,
+              "L": 6,
+              "H": 12
+            },
+            "panel_pct": {
+              "Attack": 172.8,
+              "Defense": 170.8,
+              "Lethality": 10.0,
+              "Health": 2.0
+            },
+            "eff": {
+              "A": 19.096,
+              "D": 27.08,
+              "L": 6.6,
+              "H": 12.24
+            }
+          }
+        ],
+        "heroes": [
+          {
+            "hero": "Gatot",
+            "slot": "Skill 1",
+            "name": "Golden Guard",
+            "level": null,
+            "triggers": 1,
+            "kills": 0
+          },
+          {
+            "hero": "Gatot",
+            "slot": "Skill 2",
+            "name": "King's Bestowal",
+            "level": null,
+            "triggers": 277,
+            "kills": 0
+          }
+        ],
+        "casualties": {
+          "troops": 1,
+          "losses": 0,
+          "injured": 0,
+          "lightly_injured": 0,
+          "survivors": 1,
+          "kills": null
+        }
+      },
+      "defender": {
+        "name": "[RTS]MartysOtherFarm",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 1,
+            "fc": null,
+            "count": 4,
+            "base": {
+              "A": 1,
+              "D": 4,
+              "L": 1,
+              "H": 6
+            },
+            "panel_pct": {
+              "Attack": 155.2,
+              "Defense": 145.2,
+              "Lethality": 0.0,
+              "Health": 0.0
+            },
+            "eff": {
+              "A": 2.552,
+              "D": 9.808,
+              "L": 1.0,
+              "H": 6.0
+            }
+          }
+        ],
+        "heroes": [
+          {
+            "hero": "Ahmose",
+            "slot": "Skill 1",
+            "name": "Viper Formation",
+            "level": 2,
+            "triggers": 55,
+            "kills": 0
+          },
+          {
+            "hero": "Ahmose",
+            "slot": "Skill 2",
+            "name": "Prayer of Flame",
+            "level": null,
+            "triggers": 1,
+            "kills": 0
+          },
+          {
+            "hero": "Ahmose",
+            "slot": "Skill 3",
+            "name": "Blade of Light",
+            "level": null,
+            "triggers": 1,
+            "kills": 0
+          }
+        ],
+        "casualties": {
+          "troops": 4,
+          "losses": 0,
+          "injured": 2,
+          "lightly_injured": 2,
+          "survivors": 0,
+          "kills": null
+        }
+      },
+      "outcome": {
+        "winner": "attacker",
+        "turns": 277,
+        "turns_range": [
+          277,
+          277
+        ],
+        "turn_method": "gatot_kings_bestowal_trigger_count",
+        "clock": {
+          "side": "attacker",
+          "hero": "Gatot",
+          "skill": "King's Bestowal",
+          "triggers": 277
+        }
+      },
+      "determinism": "clean",
+      "flags": [
+        "other_hero_present"
+      ],
+      "corrections_applied": [],
+      "notes_excerpt": "1 ordinary T6 Infantry attacker with Gatot vs 4 ordinary T1 Infantry defender with Ahmose; Viper Formation (Skill 1) level 2."
+    },
+    {
+      "id": "AV03_minimart_v_MartysOtherFarm_1v4_T6InfvT1Inf_Gatot_Ahmose_ViperL3_20261002_004103",
+      "source_kind": "json",
+      "source_path": "wos_sim/data/experiments/Ahmose_ViperFormation_2026-10-02/AV03_minimart_v_MartysOtherFarm_1v4_T6InfvT1Inf_Gatot_Ahmose_ViperL3_20261002_004103.json",
+      "source_refs": [],
+      "folder": "Ahmose_ViperFormation_2026-10-02",
+      "battle_ts": "2026-10-02 00:41:03",
+      "attacker": {
+        "name": "[Lab]minimart",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 6,
+            "fc": null,
+            "count": 1,
+            "base": {
+              "A": 7,
+              "D": 10,
+              "L": 6,
+              "H": 12
+            },
+            "panel_pct": {
+              "Attack": 172.8,
+              "Defense": 170.8,
+              "Lethality": 10.0,
+              "Health": 2.0
+            },
+            "eff": {
+              "A": 19.096,
+              "D": 27.08,
+              "L": 6.6,
+              "H": 12.24
+            }
+          }
+        ],
+        "heroes": [
+          {
+            "hero": "Gatot",
+            "slot": "Skill 1",
+            "name": "Golden Guard",
+            "level": null,
+            "triggers": 1,
+            "kills": 0
+          },
+          {
+            "hero": "Gatot",
+            "slot": "Skill 2",
+            "name": "King's Bestowal",
+            "level": null,
+            "triggers": 287,
+            "kills": 0
+          }
+        ],
+        "casualties": {
+          "troops": 1,
+          "losses": 0,
+          "injured": 0,
+          "lightly_injured": 0,
+          "survivors": 1,
+          "kills": null
+        }
+      },
+      "defender": {
+        "name": "[RTS]MartysOtherFarm",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 1,
+            "fc": null,
+            "count": 4,
+            "base": {
+              "A": 1,
+              "D": 4,
+              "L": 1,
+              "H": 6
+            },
+            "panel_pct": {
+              "Attack": 155.2,
+              "Defense": 145.2,
+              "Lethality": 0.0,
+              "Health": 0.0
+            },
+            "eff": {
+              "A": 2.552,
+              "D": 9.808,
+              "L": 1.0,
+              "H": 6.0
+            }
+          }
+        ],
+        "heroes": [
+          {
+            "hero": "Ahmose",
+            "slot": "Skill 1",
+            "name": "Viper Formation",
+            "level": 3,
+            "triggers": 57,
+            "kills": 0
+          },
+          {
+            "hero": "Ahmose",
+            "slot": "Skill 2",
+            "name": "Prayer of Flame",
+            "level": null,
+            "triggers": 1,
+            "kills": 0
+          },
+          {
+            "hero": "Ahmose",
+            "slot": "Skill 3",
+            "name": "Blade of Light",
+            "level": null,
+            "triggers": 1,
+            "kills": 0
+          }
+        ],
+        "casualties": {
+          "troops": 4,
+          "losses": 0,
+          "injured": 2,
+          "lightly_injured": 2,
+          "survivors": 0,
+          "kills": null
+        }
+      },
+      "outcome": {
+        "winner": "attacker",
+        "turns": 287,
+        "turns_range": [
+          287,
+          287
+        ],
+        "turn_method": "gatot_kings_bestowal_trigger_count",
+        "clock": {
+          "side": "attacker",
+          "hero": "Gatot",
+          "skill": "King's Bestowal",
+          "triggers": 287
+        }
+      },
+      "determinism": "clean",
+      "flags": [
+        "other_hero_present"
+      ],
+      "corrections_applied": [],
+      "notes_excerpt": "1 ordinary T6 Infantry attacker with Gatot vs 4 ordinary T1 Infantry defender with Ahmose; Viper Formation (Skill 1) level 3."
+    },
     {
       "id": "AlpacaMueller_21v1_FC1T6MMvT1Inf_NoAttackerHero_Gatotlvl1_20260712_194705",
       "source_kind": "json",
@@ -4316,6 +4757,1740 @@
       ],
       "corrections_applied": [],
       "notes_excerpt": "1 Lv 1.0 Lancer + 1 Lv 3.0 Marksman attacker Lab Rat versus 1 Lv 2.0 ordinary Infantry defender Far Seer with Gatot visible on the Infantry hero slot."
+    },
+    {
+      "id": "H01_MatiSparks_v_MatiLife_1v1_FC2T10InfvT9Inf_Gatot322_Eleanora444_NoPatrick_WidgetH0_ItemH0_20261001_230755",
+      "source_kind": "json",
+      "source_path": "wos_sim/data/experiments/Health_Eleanora_Patrick_2026-10-01/H01_MatiSparks_v_MatiLife_1v1_FC2T10InfvT9Inf_Gatot322_Eleanora444_NoPatrick_WidgetH0_ItemH0_20261001_230755.json",
+      "source_refs": [],
+      "folder": "Health_Eleanora_Patrick_2026-10-01",
+      "battle_ts": "2026-10-01 23:07:55",
+      "attacker": {
+        "name": "[M00]MatiSparks",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 10,
+            "fc": 2,
+            "count": 1,
+            "base": {
+              "A": 12,
+              "D": 16,
+              "L": 11,
+              "H": 17
+            },
+            "panel_pct": {
+              "Attack": 549.5,
+              "Defense": 545.5,
+              "Lethality": 106.4,
+              "Health": 111.6
+            },
+            "eff": {
+              "A": 77.94,
+              "D": 103.28,
+              "L": 22.704,
+              "H": 35.972
+            }
+          }
+        ],
+        "heroes": [
+          {
+            "hero": "Gatot",
+            "slot": "Skill 1",
+            "name": "Golden Guard",
+            "level": 3,
+            "triggers": 1,
+            "kills": 0
+          },
+          {
+            "hero": "Gatot",
+            "slot": "Skill 2",
+            "name": "King's Bestowal",
+            "level": 2,
+            "triggers": 605,
+            "kills": 0
+          },
+          {
+            "hero": "Gatot",
+            "slot": "Skill 3",
+            "name": "Royal Legion",
+            "level": 2,
+            "triggers": 1,
+            "kills": 0
+          }
+        ],
+        "casualties": {
+          "troops": 1,
+          "losses": 0,
+          "injured": 0,
+          "lightly_injured": 0,
+          "survivors": 1,
+          "kills": null
+        }
+      },
+      "defender": {
+        "name": "[BOB]MatiLife",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 9,
+            "fc": null,
+            "count": 1,
+            "base": {
+              "A": 10,
+              "D": 13,
+              "L": 9,
+              "H": 15
+            },
+            "panel_pct": {
+              "Attack": 952,
+              "Defense": 937.4,
+              "Lethality": 146.4,
+              "Health": 142.6
+            },
+            "eff": {
+              "A": 105.2,
+              "D": 134.862,
+              "L": 22.176,
+              "H": 36.39
+            }
+          }
+        ],
+        "heroes": [
+          {
+            "hero": "Eleonora",
+            "slot": "Skill 1",
+            "name": "Scorching Sun",
+            "level": 4,
+            "triggers": 1,
+            "kills": 0
+          },
+          {
+            "hero": "Eleonora",
+            "slot": "Skill 2",
+            "name": "Solaris Nexus",
+            "level": 4,
+            "triggers": 1,
+            "kills": 0
+          },
+          {
+            "hero": "Eleonora",
+            "slot": "Skill 3",
+            "name": "Soaring Flame",
+            "level": 4,
+            "triggers": 121,
+            "kills": 0
+          }
+        ],
+        "casualties": {
+          "troops": 1,
+          "losses": 0,
+          "injured": 1,
+          "lightly_injured": 0,
+          "survivors": 0,
+          "kills": null
+        }
+      },
+      "outcome": {
+        "winner": "attacker",
+        "turns": 605,
+        "turns_range": [
+          605,
+          605
+        ],
+        "turn_method": "gatot_kings_bestowal_trigger_count",
+        "clock": {
+          "side": "attacker",
+          "hero": "Gatot",
+          "skill": "King's Bestowal",
+          "triggers": 605
+        }
+      },
+      "determinism": "clean",
+      "flags": [
+        "other_hero_present"
+      ],
+      "corrections_applied": [],
+      "notes_excerpt": "1 FC2 T10 Infantry attacker with Gatot 3/2/2 vs 1 ordinary T9 Infantry defender with Eleonora 4/4/4; no Patrick; defender widget Health 0%, item Health 0%."
+    },
+    {
+      "id": "H02_MatiSparks_v_MatiLife_1v1_FC2T10InfvT9Inf_Gatot322_Eleanora444_NoPatrick_WidgetH5_ItemH0_20261001_230955",
+      "source_kind": "json",
+      "source_path": "wos_sim/data/experiments/Health_Eleanora_Patrick_2026-10-01/H02_MatiSparks_v_MatiLife_1v1_FC2T10InfvT9Inf_Gatot322_Eleanora444_NoPatrick_WidgetH5_ItemH0_20261001_230955.json",
+      "source_refs": [],
+      "folder": "Health_Eleanora_Patrick_2026-10-01",
+      "battle_ts": "2026-10-01 23:09:55",
+      "attacker": {
+        "name": "[M00]MatiSparks",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 10,
+            "fc": 2,
+            "count": 1,
+            "base": {
+              "A": 12,
+              "D": 16,
+              "L": 11,
+              "H": 17
+            },
+            "panel_pct": {
+              "Attack": 549.5,
+              "Defense": 545.5,
+              "Lethality": 106.4,
+              "Health": 111.6
+            },
+            "eff": {
+              "A": 77.94,
+              "D": 103.28,
+              "L": 22.704,
+              "H": 35.972
+            }
+          }
+        ],
+        "heroes": [
+          {
+            "hero": "Gatot",
+            "slot": "Skill 1",
+            "name": "Golden Guard",
+            "level": 3,
+            "triggers": 1,
+            "kills": 0
+          },
+          {
+            "hero": "Gatot",
+            "slot": "Skill 2",
+            "name": "King's Bestowal",
+            "level": 2,
+            "triggers": 719,
+            "kills": 0
+          },
+          {
+            "hero": "Gatot",
+            "slot": "Skill 3",
+            "name": "Royal Legion",
+            "level": 2,
+            "triggers": 1,
+            "kills": 0
+          }
+        ],
+        "casualties": {
+          "troops": 1,
+          "losses": 0,
+          "injured": 0,
+          "lightly_injured": 0,
+          "survivors": 1,
+          "kills": null
+        }
+      },
+      "defender": {
+        "name": "[BOB]MatiLife",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 9,
+            "fc": null,
+            "count": 1,
+            "base": {
+              "A": 10,
+              "D": 13,
+              "L": 9,
+              "H": 15
+            },
+            "panel_pct": {
+              "Attack": 952,
+              "Defense": 937.4,
+              "Lethality": 178.4,
+              "Health": 188.3
+            },
+            "eff": {
+              "A": 105.2,
+              "D": 134.862,
+              "L": 25.056,
+              "H": 43.245
+            }
+          }
+        ],
+        "heroes": [
+          {
+            "hero": "Eleonora",
+            "slot": "Skill 1",
+            "name": "Scorching Sun",
+            "level": 4,
+            "triggers": 1,
+            "kills": 0
+          },
+          {
+            "hero": "Eleonora",
+            "slot": "Skill 2",
+            "name": "Solaris Nexus",
+            "level": 4,
+            "triggers": 1,
+            "kills": 0
+          },
+          {
+            "hero": "Eleonora",
+            "slot": "Skill 3",
+            "name": "Soaring Flame",
+            "level": 4,
+            "triggers": 143,
+            "kills": 0
+          }
+        ],
+        "casualties": {
+          "troops": 1,
+          "losses": 0,
+          "injured": 1,
+          "lightly_injured": 0,
+          "survivors": 0,
+          "kills": null
+        }
+      },
+      "outcome": {
+        "winner": "attacker",
+        "turns": 719,
+        "turns_range": [
+          719,
+          719
+        ],
+        "turn_method": "gatot_kings_bestowal_trigger_count",
+        "clock": {
+          "side": "attacker",
+          "hero": "Gatot",
+          "skill": "King's Bestowal",
+          "triggers": 719
+        }
+      },
+      "determinism": "clean",
+      "flags": [
+        "other_hero_present"
+      ],
+      "corrections_applied": [],
+      "notes_excerpt": "1 FC2 T10 Infantry attacker with Gatot 3/2/2 vs 1 ordinary T9 Infantry defender with Eleonora 4/4/4; no Patrick; defender widget Health 5%, item Health 0%."
+    },
+    {
+      "id": "H03_MatiSparks_v_MatiLife_1v1_FC2T10InfvT9Inf_Gatot322_Eleanora444_NoPatrick_WidgetH5_ItemH10_20261001_231125",
+      "source_kind": "json",
+      "source_path": "wos_sim/data/experiments/Health_Eleanora_Patrick_2026-10-01/H03_MatiSparks_v_MatiLife_1v1_FC2T10InfvT9Inf_Gatot322_Eleanora444_NoPatrick_WidgetH5_ItemH10_20261001_231125.json",
+      "source_refs": [],
+      "folder": "Health_Eleanora_Patrick_2026-10-01",
+      "battle_ts": "2026-10-01 23:11:25",
+      "attacker": {
+        "name": "[M00]MatiSparks",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 10,
+            "fc": 2,
+            "count": 1,
+            "base": {
+              "A": 12,
+              "D": 16,
+              "L": 11,
+              "H": 17
+            },
+            "panel_pct": {
+              "Attack": 549.5,
+              "Defense": 545.5,
+              "Lethality": 106.4,
+              "Health": 111.6
+            },
+            "eff": {
+              "A": 77.94,
+              "D": 103.28,
+              "L": 22.704,
+              "H": 35.972
+            }
+          }
+        ],
+        "heroes": [
+          {
+            "hero": "Gatot",
+            "slot": "Skill 1",
+            "name": "Golden Guard",
+            "level": 3,
+            "triggers": 1,
+            "kills": 0
+          },
+          {
+            "hero": "Gatot",
+            "slot": "Skill 2",
+            "name": "King's Bestowal",
+            "level": 2,
+            "triggers": 788,
+            "kills": 0
+          },
+          {
+            "hero": "Gatot",
+            "slot": "Skill 3",
+            "name": "Royal Legion",
+            "level": 2,
+            "triggers": 1,
+            "kills": 0
+          }
+        ],
+        "casualties": {
+          "troops": 1,
+          "losses": 0,
+          "injured": 0,
+          "lightly_injured": 0,
+          "survivors": 1,
+          "kills": null
+        }
+      },
+      "defender": {
+        "name": "[BOB]MatiLife",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 9,
+            "fc": null,
+            "count": 1,
+            "base": {
+              "A": 10,
+              "D": 13,
+              "L": 9,
+              "H": 15
+            },
+            "panel_pct": {
+              "Attack": 952,
+              "Defense": 937.4,
+              "Lethality": 178.4,
+              "Health": 215.7
+            },
+            "eff": {
+              "A": 105.2,
+              "D": 134.862,
+              "L": 25.056,
+              "H": 47.355
+            }
+          }
+        ],
+        "heroes": [
+          {
+            "hero": "Eleonora",
+            "slot": "Skill 1",
+            "name": "Scorching Sun",
+            "level": 4,
+            "triggers": 1,
+            "kills": 0
+          },
+          {
+            "hero": "Eleonora",
+            "slot": "Skill 2",
+            "name": "Solaris Nexus",
+            "level": 4,
+            "triggers": 1,
+            "kills": 0
+          },
+          {
+            "hero": "Eleonora",
+            "slot": "Skill 3",
+            "name": "Soaring Flame",
+            "level": 4,
+            "triggers": 157,
+            "kills": 0
+          }
+        ],
+        "casualties": {
+          "troops": 1,
+          "losses": 0,
+          "injured": 1,
+          "lightly_injured": 0,
+          "survivors": 0,
+          "kills": null
+        }
+      },
+      "outcome": {
+        "winner": "attacker",
+        "turns": 788,
+        "turns_range": [
+          788,
+          788
+        ],
+        "turn_method": "gatot_kings_bestowal_trigger_count",
+        "clock": {
+          "side": "attacker",
+          "hero": "Gatot",
+          "skill": "King's Bestowal",
+          "triggers": 788
+        }
+      },
+      "determinism": "clean",
+      "flags": [
+        "other_hero_present"
+      ],
+      "corrections_applied": [],
+      "notes_excerpt": "1 FC2 T10 Infantry attacker with Gatot 3/2/2 vs 1 ordinary T9 Infantry defender with Eleonora 4/4/4; no Patrick; defender widget Health 5%, item Health 10%."
+    },
+    {
+      "id": "H04_MatiSparks_v_MatiLife_1v1_FC2T10InfvT9Inf_Gatot322_Eleanora444_PatrickS1L1S2L1_WidgetH5_ItemH10_20261001_231215",
+      "source_kind": "json",
+      "source_path": "wos_sim/data/experiments/Health_Eleanora_Patrick_2026-10-01/H04_MatiSparks_v_MatiLife_1v1_FC2T10InfvT9Inf_Gatot322_Eleanora444_PatrickS1L1S2L1_WidgetH5_ItemH10_20261001_231215.json",
+      "source_refs": [],
+      "folder": "Health_Eleanora_Patrick_2026-10-01",
+      "battle_ts": "2026-10-01 23:12:15",
+      "attacker": {
+        "name": "[M00]MatiSparks",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 10,
+            "fc": 2,
+            "count": 1,
+            "base": {
+              "A": 12,
+              "D": 16,
+              "L": 11,
+              "H": 17
+            },
+            "panel_pct": {
+              "Attack": 549.5,
+              "Defense": 545.5,
+              "Lethality": 106.4,
+              "Health": 111.6
+            },
+            "eff": {
+              "A": 77.94,
+              "D": 103.28,
+              "L": 22.704,
+              "H": 35.972
+            }
+          }
+        ],
+        "heroes": [
+          {
+            "hero": "Gatot",
+            "slot": "Skill 1",
+            "name": "Golden Guard",
+            "level": 3,
+            "triggers": 1,
+            "kills": 0
+          },
+          {
+            "hero": "Gatot",
+            "slot": "Skill 2",
+            "name": "King's Bestowal",
+            "level": 2,
+            "triggers": 820,
+            "kills": 0
+          },
+          {
+            "hero": "Gatot",
+            "slot": "Skill 3",
+            "name": "Royal Legion",
+            "level": 2,
+            "triggers": 1,
+            "kills": 0
+          }
+        ],
+        "casualties": {
+          "troops": 1,
+          "losses": 0,
+          "injured": 0,
+          "lightly_injured": 0,
+          "survivors": 1,
+          "kills": null
+        }
+      },
+      "defender": {
+        "name": "[BOB]MatiLife",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 9,
+            "fc": null,
+            "count": 1,
+            "base": {
+              "A": 10,
+              "D": 13,
+              "L": 9,
+              "H": 15
+            },
+            "panel_pct": {
+              "Attack": 952,
+              "Defense": 937.4,
+              "Lethality": 178.4,
+              "Health": 215.7
+            },
+            "eff": {
+              "A": 105.2,
+              "D": 134.862,
+              "L": 25.056,
+              "H": 47.355
+            }
+          }
+        ],
+        "heroes": [
+          {
+            "hero": "Eleonora",
+            "slot": "Skill 1",
+            "name": "Scorching Sun",
+            "level": 4,
+            "triggers": 1,
+            "kills": 0
+          },
+          {
+            "hero": "Eleonora",
+            "slot": "Skill 2",
+            "name": "Solaris Nexus",
+            "level": 4,
+            "triggers": 1,
+            "kills": 0
+          },
+          {
+            "hero": "Eleonora",
+            "slot": "Skill 3",
+            "name": "Soaring Flame",
+            "level": 4,
+            "triggers": 164,
+            "kills": 0
+          },
+          {
+            "hero": "Patrick",
+            "slot": "Skill 1",
+            "name": "Super Nutrients",
+            "level": 1,
+            "triggers": 1,
+            "kills": 0
+          },
+          {
+            "hero": "Patrick",
+            "slot": "Skill 2",
+            "name": "Caloric Booster",
+            "level": 1,
+            "triggers": 1,
+            "kills": 0
+          }
+        ],
+        "casualties": {
+          "troops": 1,
+          "losses": 0,
+          "injured": 1,
+          "lightly_injured": 0,
+          "survivors": 0,
+          "kills": null
+        }
+      },
+      "outcome": {
+        "winner": "attacker",
+        "turns": 820,
+        "turns_range": [
+          820,
+          820
+        ],
+        "turn_method": "gatot_kings_bestowal_trigger_count",
+        "clock": {
+          "side": "attacker",
+          "hero": "Gatot",
+          "skill": "King's Bestowal",
+          "triggers": 820
+        }
+      },
+      "determinism": "clean",
+      "flags": [
+        "other_hero_present"
+      ],
+      "corrections_applied": [],
+      "notes_excerpt": "1 FC2 T10 Infantry attacker with Gatot 3/2/2 vs 1 ordinary T9 Infantry defender with Eleonora 4/4/4; Patrick 1/1; defender widget Health 5%, item Health 10%."
+    },
+    {
+      "id": "H05_MatiSparks_v_MatiLife_1v1_FC2T10InfvT9Inf_Gatot322_Eleanora444_NoPatrick_WidgetH5_ItemH10_20261001_231335",
+      "source_kind": "json",
+      "source_path": "wos_sim/data/experiments/Health_Eleanora_Patrick_2026-10-01/H05_MatiSparks_v_MatiLife_1v1_FC2T10InfvT9Inf_Gatot322_Eleanora444_NoPatrick_WidgetH5_ItemH10_20261001_231335.json",
+      "source_refs": [],
+      "folder": "Health_Eleanora_Patrick_2026-10-01",
+      "battle_ts": "2026-10-01 23:13:35",
+      "attacker": {
+        "name": "[M00]MatiSparks",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 10,
+            "fc": 2,
+            "count": 1,
+            "base": {
+              "A": 12,
+              "D": 16,
+              "L": 11,
+              "H": 17
+            },
+            "panel_pct": {
+              "Attack": 549.5,
+              "Defense": 545.5,
+              "Lethality": 106.4,
+              "Health": 111.6
+            },
+            "eff": {
+              "A": 77.94,
+              "D": 103.28,
+              "L": 22.704,
+              "H": 35.972
+            }
+          }
+        ],
+        "heroes": [
+          {
+            "hero": "Gatot",
+            "slot": "Skill 1",
+            "name": "Golden Guard",
+            "level": 3,
+            "triggers": 1,
+            "kills": 0
+          },
+          {
+            "hero": "Gatot",
+            "slot": "Skill 2",
+            "name": "King's Bestowal",
+            "level": 2,
+            "triggers": 879,
+            "kills": 0
+          },
+          {
+            "hero": "Gatot",
+            "slot": "Skill 3",
+            "name": "Royal Legion",
+            "level": 2,
+            "triggers": 1,
+            "kills": 0
+          }
+        ],
+        "casualties": {
+          "troops": 1,
+          "losses": 0,
+          "injured": 0,
+          "lightly_injured": 0,
+          "survivors": 1,
+          "kills": null
+        }
+      },
+      "defender": {
+        "name": "[BOB]MatiLife",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 9,
+            "fc": null,
+            "count": 1,
+            "base": {
+              "A": 10,
+              "D": 13,
+              "L": 9,
+              "H": 15
+            },
+            "panel_pct": {
+              "Attack": 952,
+              "Defense": 937.4,
+              "Lethality": 210.4,
+              "Health": 252.5
+            },
+            "eff": {
+              "A": 105.2,
+              "D": 134.862,
+              "L": 27.936,
+              "H": 52.875
+            }
+          }
+        ],
+        "heroes": [
+          {
+            "hero": "Eleonora",
+            "slot": "Skill 1",
+            "name": "Scorching Sun",
+            "level": 4,
+            "triggers": 1,
+            "kills": 0
+          },
+          {
+            "hero": "Eleonora",
+            "slot": "Skill 2",
+            "name": "Solaris Nexus",
+            "level": 4,
+            "triggers": 1,
+            "kills": 0
+          },
+          {
+            "hero": "Eleonora",
+            "slot": "Skill 3",
+            "name": "Soaring Flame",
+            "level": 4,
+            "triggers": 175,
+            "kills": 0
+          }
+        ],
+        "casualties": {
+          "troops": 1,
+          "losses": 0,
+          "injured": 1,
+          "lightly_injured": 0,
+          "survivors": 0,
+          "kills": null
+        }
+      },
+      "outcome": {
+        "winner": "attacker",
+        "turns": 879,
+        "turns_range": [
+          879,
+          879
+        ],
+        "turn_method": "gatot_kings_bestowal_trigger_count",
+        "clock": {
+          "side": "attacker",
+          "hero": "Gatot",
+          "skill": "King's Bestowal",
+          "triggers": 879
+        }
+      },
+      "determinism": "clean",
+      "flags": [
+        "other_hero_present"
+      ],
+      "corrections_applied": [],
+      "notes_excerpt": "1 FC2 T10 Infantry attacker with Gatot 3/2/2 vs 1 ordinary T9 Infantry defender with Eleonora 4/4/4; no Patrick; defender widget Health 5%, item Health 10%."
+    },
+    {
+      "id": "H06_MatiSparks_v_MatiLife_1v1_FC2T10InfvT9Inf_Gatot322_Eleanora444_PatrickS1L1S2L1_WidgetH5_ItemH10_20261001_231416",
+      "source_kind": "json",
+      "source_path": "wos_sim/data/experiments/Health_Eleanora_Patrick_2026-10-01/H06_MatiSparks_v_MatiLife_1v1_FC2T10InfvT9Inf_Gatot322_Eleanora444_PatrickS1L1S2L1_WidgetH5_ItemH10_20261001_231416.json",
+      "source_refs": [],
+      "folder": "Health_Eleanora_Patrick_2026-10-01",
+      "battle_ts": "2026-10-01 23:14:16",
+      "attacker": {
+        "name": "[M00]MatiSparks",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 10,
+            "fc": 2,
+            "count": 1,
+            "base": {
+              "A": 12,
+              "D": 16,
+              "L": 11,
+              "H": 17
+            },
+            "panel_pct": {
+              "Attack": 549.5,
+              "Defense": 545.5,
+              "Lethality": 106.4,
+              "Health": 111.6
+            },
+            "eff": {
+              "A": 77.94,
+              "D": 103.28,
+              "L": 22.704,
+              "H": 35.972
+            }
+          }
+        ],
+        "heroes": [
+          {
+            "hero": "Gatot",
+            "slot": "Skill 1",
+            "name": "Golden Guard",
+            "level": 3,
+            "triggers": 1,
+            "kills": 0
+          },
+          {
+            "hero": "Gatot",
+            "slot": "Skill 2",
+            "name": "King's Bestowal",
+            "level": 2,
+            "triggers": 916,
+            "kills": 0
+          },
+          {
+            "hero": "Gatot",
+            "slot": "Skill 3",
+            "name": "Royal Legion",
+            "level": 2,
+            "triggers": 1,
+            "kills": 0
+          }
+        ],
+        "casualties": {
+          "troops": 1,
+          "losses": 0,
+          "injured": 0,
+          "lightly_injured": 0,
+          "survivors": 1,
+          "kills": null
+        }
+      },
+      "defender": {
+        "name": "[BOB]MatiLife",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 9,
+            "fc": null,
+            "count": 1,
+            "base": {
+              "A": 10,
+              "D": 13,
+              "L": 9,
+              "H": 15
+            },
+            "panel_pct": {
+              "Attack": 952,
+              "Defense": 937.4,
+              "Lethality": 210.4,
+              "Health": 252.5
+            },
+            "eff": {
+              "A": 105.2,
+              "D": 134.862,
+              "L": 27.936,
+              "H": 52.875
+            }
+          }
+        ],
+        "heroes": [
+          {
+            "hero": "Eleonora",
+            "slot": "Skill 1",
+            "name": "Scorching Sun",
+            "level": 4,
+            "triggers": 1,
+            "kills": 0
+          },
+          {
+            "hero": "Eleonora",
+            "slot": "Skill 2",
+            "name": "Solaris Nexus",
+            "level": 4,
+            "triggers": 1,
+            "kills": 0
+          },
+          {
+            "hero": "Eleonora",
+            "slot": "Skill 3",
+            "name": "Soaring Flame",
+            "level": 4,
+            "triggers": 183,
+            "kills": 0
+          },
+          {
+            "hero": "Patrick",
+            "slot": "Skill 1",
+            "name": "Super Nutrients",
+            "level": 1,
+            "triggers": 1,
+            "kills": 0
+          },
+          {
+            "hero": "Patrick",
+            "slot": "Skill 2",
+            "name": "Caloric Booster",
+            "level": 1,
+            "triggers": 1,
+            "kills": 0
+          }
+        ],
+        "casualties": {
+          "troops": 1,
+          "losses": 0,
+          "injured": 1,
+          "lightly_injured": 0,
+          "survivors": 0,
+          "kills": null
+        }
+      },
+      "outcome": {
+        "winner": "attacker",
+        "turns": 916,
+        "turns_range": [
+          916,
+          916
+        ],
+        "turn_method": "gatot_kings_bestowal_trigger_count",
+        "clock": {
+          "side": "attacker",
+          "hero": "Gatot",
+          "skill": "King's Bestowal",
+          "triggers": 916
+        }
+      },
+      "determinism": "clean",
+      "flags": [
+        "other_hero_present"
+      ],
+      "corrections_applied": [],
+      "notes_excerpt": "1 FC2 T10 Infantry attacker with Gatot 3/2/2 vs 1 ordinary T9 Infantry defender with Eleonora 4/4/4; Patrick 1/1; defender widget Health 5%, item Health 10%."
+    },
+    {
+      "id": "H07_MatiSparks_v_MatiLife_1v1_FC2T10InfvT9Inf_Gatot322_Eleanora444_NoPatrick_WidgetH5_ItemH20_20261001_231502",
+      "source_kind": "json",
+      "source_path": "wos_sim/data/experiments/Health_Eleanora_Patrick_2026-10-01/H07_MatiSparks_v_MatiLife_1v1_FC2T10InfvT9Inf_Gatot322_Eleanora444_NoPatrick_WidgetH5_ItemH20_20261001_231502.json",
+      "source_refs": [],
+      "folder": "Health_Eleanora_Patrick_2026-10-01",
+      "battle_ts": "2026-10-01 23:15:02",
+      "attacker": {
+        "name": "[M00]MatiSparks",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 10,
+            "fc": 2,
+            "count": 1,
+            "base": {
+              "A": 12,
+              "D": 16,
+              "L": 11,
+              "H": 17
+            },
+            "panel_pct": {
+              "Attack": 549.5,
+              "Defense": 545.5,
+              "Lethality": 106.4,
+              "Health": 111.6
+            },
+            "eff": {
+              "A": 77.94,
+              "D": 103.28,
+              "L": 22.704,
+              "H": 35.972
+            }
+          }
+        ],
+        "heroes": [
+          {
+            "hero": "Gatot",
+            "slot": "Skill 1",
+            "name": "Golden Guard",
+            "level": 3,
+            "triggers": 1,
+            "kills": 0
+          },
+          {
+            "hero": "Gatot",
+            "slot": "Skill 2",
+            "name": "King's Bestowal",
+            "level": 2,
+            "triggers": 956,
+            "kills": 0
+          },
+          {
+            "hero": "Gatot",
+            "slot": "Skill 3",
+            "name": "Royal Legion",
+            "level": 2,
+            "triggers": 1,
+            "kills": 0
+          }
+        ],
+        "casualties": {
+          "troops": 1,
+          "losses": 0,
+          "injured": 0,
+          "lightly_injured": 0,
+          "survivors": 1,
+          "kills": null
+        }
+      },
+      "defender": {
+        "name": "[BOB]MatiLife",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 9,
+            "fc": null,
+            "count": 1,
+            "base": {
+              "A": 10,
+              "D": 13,
+              "L": 9,
+              "H": 15
+            },
+            "panel_pct": {
+              "Attack": 952,
+              "Defense": 937.4,
+              "Lethality": 210.4,
+              "Health": 283.2
+            },
+            "eff": {
+              "A": 105.2,
+              "D": 134.862,
+              "L": 27.936,
+              "H": 57.48
+            }
+          }
+        ],
+        "heroes": [
+          {
+            "hero": "Eleonora",
+            "slot": "Skill 1",
+            "name": "Scorching Sun",
+            "level": 4,
+            "triggers": 1,
+            "kills": 0
+          },
+          {
+            "hero": "Eleonora",
+            "slot": "Skill 2",
+            "name": "Solaris Nexus",
+            "level": 4,
+            "triggers": 1,
+            "kills": 0
+          },
+          {
+            "hero": "Eleonora",
+            "slot": "Skill 3",
+            "name": "Soaring Flame",
+            "level": 4,
+            "triggers": 191,
+            "kills": 0
+          }
+        ],
+        "casualties": {
+          "troops": 1,
+          "losses": 0,
+          "injured": 1,
+          "lightly_injured": 0,
+          "survivors": 0,
+          "kills": null
+        }
+      },
+      "outcome": {
+        "winner": "attacker",
+        "turns": 956,
+        "turns_range": [
+          956,
+          956
+        ],
+        "turn_method": "gatot_kings_bestowal_trigger_count",
+        "clock": {
+          "side": "attacker",
+          "hero": "Gatot",
+          "skill": "King's Bestowal",
+          "triggers": 956
+        }
+      },
+      "determinism": "clean",
+      "flags": [
+        "other_hero_present"
+      ],
+      "corrections_applied": [],
+      "notes_excerpt": "1 FC2 T10 Infantry attacker with Gatot 3/2/2 vs 1 ordinary T9 Infantry defender with Eleonora 4/4/4; no Patrick; defender widget Health 5%, item Health 20%."
+    },
+    {
+      "id": "H08_MatiSparks_v_MatiLife_1v1_FC2T10InfvT9Inf_Gatot322_Eleanora444_PatrickS1L1S2L1_WidgetH5_ItemH20_20261001_231542",
+      "source_kind": "json",
+      "source_path": "wos_sim/data/experiments/Health_Eleanora_Patrick_2026-10-01/H08_MatiSparks_v_MatiLife_1v1_FC2T10InfvT9Inf_Gatot322_Eleanora444_PatrickS1L1S2L1_WidgetH5_ItemH20_20261001_231542.json",
+      "source_refs": [],
+      "folder": "Health_Eleanora_Patrick_2026-10-01",
+      "battle_ts": "2026-10-01 23:15:42",
+      "attacker": {
+        "name": "[M00]MatiSparks",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 10,
+            "fc": 2,
+            "count": 1,
+            "base": {
+              "A": 12,
+              "D": 16,
+              "L": 11,
+              "H": 17
+            },
+            "panel_pct": {
+              "Attack": 549.5,
+              "Defense": 545.5,
+              "Lethality": 106.4,
+              "Health": 111.6
+            },
+            "eff": {
+              "A": 77.94,
+              "D": 103.28,
+              "L": 22.704,
+              "H": 35.972
+            }
+          }
+        ],
+        "heroes": [
+          {
+            "hero": "Gatot",
+            "slot": "Skill 1",
+            "name": "Golden Guard",
+            "level": 3,
+            "triggers": 1,
+            "kills": 0
+          },
+          {
+            "hero": "Gatot",
+            "slot": "Skill 2",
+            "name": "King's Bestowal",
+            "level": 2,
+            "triggers": 995,
+            "kills": 0
+          },
+          {
+            "hero": "Gatot",
+            "slot": "Skill 3",
+            "name": "Royal Legion",
+            "level": 2,
+            "triggers": 1,
+            "kills": 0
+          }
+        ],
+        "casualties": {
+          "troops": 1,
+          "losses": 0,
+          "injured": 0,
+          "lightly_injured": 0,
+          "survivors": 1,
+          "kills": null
+        }
+      },
+      "defender": {
+        "name": "[BOB]MatiLife",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 9,
+            "fc": null,
+            "count": 1,
+            "base": {
+              "A": 10,
+              "D": 13,
+              "L": 9,
+              "H": 15
+            },
+            "panel_pct": {
+              "Attack": 952,
+              "Defense": 937.4,
+              "Lethality": 210.4,
+              "Health": 283.2
+            },
+            "eff": {
+              "A": 105.2,
+              "D": 134.862,
+              "L": 27.936,
+              "H": 57.48
+            }
+          }
+        ],
+        "heroes": [
+          {
+            "hero": "Eleonora",
+            "slot": "Skill 1",
+            "name": "Scorching Sun",
+            "level": 4,
+            "triggers": 1,
+            "kills": 0
+          },
+          {
+            "hero": "Eleonora",
+            "slot": "Skill 2",
+            "name": "Solaris Nexus",
+            "level": 4,
+            "triggers": 1,
+            "kills": 0
+          },
+          {
+            "hero": "Eleonora",
+            "slot": "Skill 3",
+            "name": "Soaring Flame",
+            "level": 4,
+            "triggers": 199,
+            "kills": 0
+          },
+          {
+            "hero": "Patrick",
+            "slot": "Skill 1",
+            "name": "Super Nutrients",
+            "level": 1,
+            "triggers": 1,
+            "kills": 0
+          },
+          {
+            "hero": "Patrick",
+            "slot": "Skill 2",
+            "name": "Caloric Booster",
+            "level": 1,
+            "triggers": 1,
+            "kills": 0
+          }
+        ],
+        "casualties": {
+          "troops": 1,
+          "losses": 0,
+          "injured": 1,
+          "lightly_injured": 0,
+          "survivors": 0,
+          "kills": null
+        }
+      },
+      "outcome": {
+        "winner": "attacker",
+        "turns": 995,
+        "turns_range": [
+          995,
+          995
+        ],
+        "turn_method": "gatot_kings_bestowal_trigger_count",
+        "clock": {
+          "side": "attacker",
+          "hero": "Gatot",
+          "skill": "King's Bestowal",
+          "triggers": 995
+        }
+      },
+      "determinism": "clean",
+      "flags": [
+        "other_hero_present"
+      ],
+      "corrections_applied": [],
+      "notes_excerpt": "1 FC2 T10 Infantry attacker with Gatot 3/2/2 vs 1 ordinary T9 Infantry defender with Eleonora 4/4/4; Patrick 1/1; defender widget Health 5%, item Health 20%."
+    },
+    {
+      "id": "H09_MatiSparks_v_MatiLife_1v1_FC2T10InfvT9Inf_Gatot322_Eleanora444_PatrickS1L2S2L1_WidgetH5_ItemH20_20261001_232401",
+      "source_kind": "json",
+      "source_path": "wos_sim/data/experiments/Health_Eleanora_Patrick_2026-10-01/H09_MatiSparks_v_MatiLife_1v1_FC2T10InfvT9Inf_Gatot322_Eleanora444_PatrickS1L2S2L1_WidgetH5_ItemH20_20261001_232401.json",
+      "source_refs": [],
+      "folder": "Health_Eleanora_Patrick_2026-10-01",
+      "battle_ts": "2026-10-01 23:24:01",
+      "attacker": {
+        "name": "[M00]MatiSparks",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 10,
+            "fc": 2,
+            "count": 1,
+            "base": {
+              "A": 12,
+              "D": 16,
+              "L": 11,
+              "H": 17
+            },
+            "panel_pct": {
+              "Attack": 549.5,
+              "Defense": 545.5,
+              "Lethality": 106.4,
+              "Health": 111.6
+            },
+            "eff": {
+              "A": 77.94,
+              "D": 103.28,
+              "L": 22.704,
+              "H": 35.972
+            }
+          }
+        ],
+        "heroes": [
+          {
+            "hero": "Gatot",
+            "slot": "Skill 1",
+            "name": "Golden Guard",
+            "level": 3,
+            "triggers": 1,
+            "kills": 0
+          },
+          {
+            "hero": "Gatot",
+            "slot": "Skill 2",
+            "name": "King's Bestowal",
+            "level": 2,
+            "triggers": 1035,
+            "kills": 0
+          },
+          {
+            "hero": "Gatot",
+            "slot": "Skill 3",
+            "name": "Royal Legion",
+            "level": 2,
+            "triggers": 1,
+            "kills": 0
+          }
+        ],
+        "casualties": {
+          "troops": 1,
+          "losses": 0,
+          "injured": 0,
+          "lightly_injured": 0,
+          "survivors": 1,
+          "kills": null
+        }
+      },
+      "defender": {
+        "name": "[BOB]MatiLife",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 9,
+            "fc": null,
+            "count": 1,
+            "base": {
+              "A": 10,
+              "D": 13,
+              "L": 9,
+              "H": 15
+            },
+            "panel_pct": {
+              "Attack": 952,
+              "Defense": 937.4,
+              "Lethality": 210.4,
+              "Health": 283.2
+            },
+            "eff": {
+              "A": 105.2,
+              "D": 134.862,
+              "L": 27.936,
+              "H": 57.48
+            }
+          }
+        ],
+        "heroes": [
+          {
+            "hero": "Eleonora",
+            "slot": "Skill 1",
+            "name": "Scorching Sun",
+            "level": 4,
+            "triggers": 1,
+            "kills": 0
+          },
+          {
+            "hero": "Eleonora",
+            "slot": "Skill 2",
+            "name": "Solaris Nexus",
+            "level": 4,
+            "triggers": 1,
+            "kills": 0
+          },
+          {
+            "hero": "Eleonora",
+            "slot": "Skill 3",
+            "name": "Soaring Flame",
+            "level": 4,
+            "triggers": 207,
+            "kills": 0
+          },
+          {
+            "hero": "Patrick",
+            "slot": "Skill 1",
+            "name": "Super Nutrients",
+            "level": 2,
+            "triggers": 1,
+            "kills": 0
+          },
+          {
+            "hero": "Patrick",
+            "slot": "Skill 2",
+            "name": "Caloric Booster",
+            "level": 1,
+            "triggers": 1,
+            "kills": 0
+          }
+        ],
+        "casualties": {
+          "troops": 1,
+          "losses": 0,
+          "injured": 1,
+          "lightly_injured": 0,
+          "survivors": 0,
+          "kills": null
+        }
+      },
+      "outcome": {
+        "winner": "attacker",
+        "turns": 1035,
+        "turns_range": [
+          1035,
+          1035
+        ],
+        "turn_method": "gatot_kings_bestowal_trigger_count",
+        "clock": {
+          "side": "attacker",
+          "hero": "Gatot",
+          "skill": "King's Bestowal",
+          "triggers": 1035
+        }
+      },
+      "determinism": "clean",
+      "flags": [
+        "other_hero_present"
+      ],
+      "corrections_applied": [],
+      "notes_excerpt": "1 FC2 T10 Infantry attacker with Gatot 3/2/2 vs 1 ordinary T9 Infantry defender with Eleonora 4/4/4; Patrick 2/1; defender widget Health 5%, item Health 20%."
+    },
+    {
+      "id": "H10_MatiSparks_v_MatiLife_1v1_FC2T10InfvT9Inf_Gatot322_NoEleanora_PatrickS1L2S2L1_WidgetH0_ItemH20_20261002_002108",
+      "source_kind": "json",
+      "source_path": "wos_sim/data/experiments/Health_Eleanora_Patrick_2026-10-01/H10_MatiSparks_v_MatiLife_1v1_FC2T10InfvT9Inf_Gatot322_NoEleanora_PatrickS1L2S2L1_WidgetH0_ItemH20_20261002_002108.json",
+      "source_refs": [],
+      "folder": "Health_Eleanora_Patrick_2026-10-01",
+      "battle_ts": "2026-10-02 00:21:08",
+      "attacker": {
+        "name": "[M00]MatiSparks",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 10,
+            "fc": 2,
+            "count": 1,
+            "base": {
+              "A": 12,
+              "D": 16,
+              "L": 11,
+              "H": 17
+            },
+            "panel_pct": {
+              "Attack": 549.5,
+              "Defense": 545.5,
+              "Lethality": 106.4,
+              "Health": 111.6
+            },
+            "eff": {
+              "A": 77.94,
+              "D": 103.28,
+              "L": 22.704,
+              "H": 35.972
+            }
+          }
+        ],
+        "heroes": [
+          {
+            "hero": "Gatot",
+            "slot": "Skill 1",
+            "name": "Golden Guard",
+            "level": 3,
+            "triggers": 1,
+            "kills": 0
+          },
+          {
+            "hero": "Gatot",
+            "slot": "Skill 2",
+            "name": "King's Bestowal",
+            "level": 2,
+            "triggers": 128,
+            "kills": 0
+          },
+          {
+            "hero": "Gatot",
+            "slot": "Skill 3",
+            "name": "Royal Legion",
+            "level": 2,
+            "triggers": 1,
+            "kills": 0
+          }
+        ],
+        "casualties": {
+          "troops": 1,
+          "losses": 0,
+          "injured": 0,
+          "lightly_injured": 0,
+          "survivors": 1,
+          "kills": null
+        }
+      },
+      "defender": {
+        "name": "[BOB]MatiLife",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 9,
+            "fc": null,
+            "count": 1,
+            "base": {
+              "A": 10,
+              "D": 13,
+              "L": 9,
+              "H": 15
+            },
+            "panel_pct": {
+              "Attack": 179.5,
+              "Defense": 164.9,
+              "Lethality": 114.4,
+              "Health": 152.7
+            },
+            "eff": {
+              "A": 27.95,
+              "D": 34.437,
+              "L": 19.296,
+              "H": 37.905
+            }
+          }
+        ],
+        "heroes": [
+          {
+            "hero": "Patrick",
+            "slot": "Skill 1",
+            "name": "Super Nutrients",
+            "level": 2,
+            "triggers": 1,
+            "kills": 0
+          },
+          {
+            "hero": "Patrick",
+            "slot": "Skill 2",
+            "name": "Caloric Booster",
+            "level": 1,
+            "triggers": 1,
+            "kills": 0
+          }
+        ],
+        "casualties": {
+          "troops": 1,
+          "losses": 0,
+          "injured": 1,
+          "lightly_injured": 0,
+          "survivors": 0,
+          "kills": null
+        }
+      },
+      "outcome": {
+        "winner": "attacker",
+        "turns": 128,
+        "turns_range": [
+          128,
+          128
+        ],
+        "turn_method": "gatot_kings_bestowal_trigger_count",
+        "clock": {
+          "side": "attacker",
+          "hero": "Gatot",
+          "skill": "King's Bestowal",
+          "triggers": 128
+        }
+      },
+      "determinism": "clean",
+      "flags": [
+        "other_hero_present"
+      ],
+      "corrections_applied": [],
+      "notes_excerpt": "1 FC2 T10 Infantry attacker with Gatot 3/2/2 vs 1 ordinary T9 Infantry defender with NO Infantry hero (Eleonora not deployed); Patrick 2/1 in the Lancer slot; no widget; item Health 20%."
+    },
+    {
+      "id": "H11_MatiSparks_v_MatiLife_1v1_FC2T10InfvT9Inf_Gatot322_NoEleanora_NoPatrick_WidgetH0_ItemH20_20261002_002425",
+      "source_kind": "json",
+      "source_path": "wos_sim/data/experiments/Health_Eleanora_Patrick_2026-10-01/H11_MatiSparks_v_MatiLife_1v1_FC2T10InfvT9Inf_Gatot322_NoEleanora_NoPatrick_WidgetH0_ItemH20_20261002_002425.json",
+      "source_refs": [],
+      "folder": "Health_Eleanora_Patrick_2026-10-01",
+      "battle_ts": "2026-10-02 00:24:25",
+      "attacker": {
+        "name": "[M00]MatiSparks",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 10,
+            "fc": 2,
+            "count": 1,
+            "base": {
+              "A": 12,
+              "D": 16,
+              "L": 11,
+              "H": 17
+            },
+            "panel_pct": {
+              "Attack": 549.5,
+              "Defense": 545.5,
+              "Lethality": 106.4,
+              "Health": 111.6
+            },
+            "eff": {
+              "A": 77.94,
+              "D": 103.28,
+              "L": 22.704,
+              "H": 35.972
+            }
+          }
+        ],
+        "heroes": [
+          {
+            "hero": "Gatot",
+            "slot": "Skill 1",
+            "name": "Golden Guard",
+            "level": 3,
+            "triggers": 1,
+            "kills": 0
+          },
+          {
+            "hero": "Gatot",
+            "slot": "Skill 2",
+            "name": "King's Bestowal",
+            "level": 2,
+            "triggers": 117,
+            "kills": 0
+          },
+          {
+            "hero": "Gatot",
+            "slot": "Skill 3",
+            "name": "Royal Legion",
+            "level": 2,
+            "triggers": 1,
+            "kills": 0
+          }
+        ],
+        "casualties": {
+          "troops": 1,
+          "losses": 0,
+          "injured": 0,
+          "lightly_injured": 0,
+          "survivors": 1,
+          "kills": null
+        }
+      },
+      "defender": {
+        "name": "[BOB]MatiLife",
+        "classes": [
+          {
+            "cls": "Infantry",
+            "tier": 9,
+            "fc": null,
+            "count": 1,
+            "base": {
+              "A": 10,
+              "D": 13,
+              "L": 9,
+              "H": 15
+            },
+            "panel_pct": {
+              "Attack": 179.5,
+              "Defense": 164.9,
+              "Lethality": 114.4,
+              "Health": 152.7
+            },
+            "eff": {
+              "A": 27.95,
+              "D": 34.437,
+              "L": 19.296,
+              "H": 37.905
+            }
+          }
+        ],
+        "heroes": [],
+        "casualties": {
+          "troops": 1,
+          "losses": 0,
+          "injured": 1,
+          "lightly_injured": 0,
+          "survivors": 0,
+          "kills": null
+        }
+      },
+      "outcome": {
+        "winner": "attacker",
+        "turns": 117,
+        "turns_range": [
+          117,
+          117
+        ],
+        "turn_method": "gatot_kings_bestowal_trigger_count",
+        "clock": {
+          "side": "attacker",
+          "hero": "Gatot",
+          "skill": "King's Bestowal",
+          "triggers": 117
+        }
+      },
+      "determinism": "clean",
+      "flags": [],
+      "corrections_applied": [],
+      "notes_excerpt": "1 FC2 T10 Infantry attacker with Gatot 3/2/2 vs 1 ordinary T9 Infantry defender with NO Infantry hero (Eleonora not deployed); no defender hero; no widget; item Health 20%."
     },
     {
       "id": "FarSeer_1v1_T1InfvT1Inf_AttInfA+188.6_Gatotlvl1_NoDefenderHero_20260712_083001",

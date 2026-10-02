@@ -1,8 +1,8 @@
 # TYPE1_CORPUS — canonical Type-1 deterministic battle-report corpus
 
-Generated: 2026-09-30T22:50:54
+Generated: 2026-10-02T11:35:58
 
-**Total rows: 253**
+**Total rows: 267**
 
 ## Coverage
 
@@ -17,17 +17,19 @@ Generated: 2026-09-30T22:50:54
 | MuellerAlpaca_Gatot_2v2 | 16 |
 | MuellerAlpaca_Gatot_v4 | 15 |
 | ENIF | 12 |
+| Health_Eleanora_Patrick_2026-10-01 | 11 |
 | Norah_Ahmose_2026-09-29 | 10 |
 | MuellerAlpaca_Gatot_v5 | 9 |
 | legacy | 9 |
 | Meuller_Alpaca_v5_8_Battle | 8 |
 | AlpacaGatot_FC1_T6_LanMM | 4 |
+| Ahmose_ViperFormation_2026-10-02 | 3 |
 
 ### By determinism class
 
 | determinism | rows |
 |---|---|
-| clean | 133 |
+| clean | 147 |
 | vulcanus_deterministic | 95 |
 | gordon_deterministic | 16 |
 | legacy_unverified | 9 |
@@ -36,7 +38,7 @@ Generated: 2026-09-30T22:50:54
 
 | winner class | loser class | rows |
 |---|---|---|
-| Infantry | Infantry | 156 |
+| Infantry | Infantry | 170 |
 | Infantry | Lancer | 29 |
 | Infantry | Marksman | 28 |
 | Marksman | Infantry | 14 |
@@ -60,6 +62,7 @@ Generated: 2026-09-30T22:50:54
 | T1 | T7 | 2 |
 | T1 | T8 | 1 |
 | T1 | T9 | 1 |
+| T10 | T9 | 11 |
 | T2 | T1 | 3 |
 | T2 | T2 | 1 |
 | T3 | T1 | 9 |
@@ -69,7 +72,7 @@ Generated: 2026-09-30T22:50:54
 | T4 | T2 | 1 |
 | T5 | T1 | 2 |
 | T5 | T2 | 1 |
-| T6 | T1 | 10 |
+| T6 | T1 | 13 |
 | T6 | T2 | 2 |
 | T6 | T6 | 17 |
 | T7 | T1 | 3 |
@@ -88,6 +91,14 @@ Generated: 2026-09-30T22:50:54
   - set `{'defender_stats_pct': {'Infantry': {'Attack': 306.7, 'Defense': 299.4, 'Lethality': 112, 'Health': 108.7}, 'Lancer': {'Attack': 189.1, 'Defense': 171.2, 'Lethality': 105.3, 'Health': 102.6}, 'Marksman': {'Attack': 189.1, 'Defense': 177.2, 'Lethality': 121.2, 'Health': 118.6}}}` — Ingestion error: the defender Stat Bonuses panel recorded for A05 was the A04 control's (Infantry 189.1/181.7). Martin re-checked the source screenshot 2026-09-30: A05's panel equals A06's (306.7/299.4/112/108.7 Infantry), the same captain with only joiners changed. Source JSON corrected in-file the same day; this entry keeps the audit trail. (verified_by: Martin 2026-09-30 (screenshot re-check))
 
 ## Battles by folder
+
+### Ahmose_ViperFormation_2026-10-02 (3 rows)
+
+| id | matchup | winner | turns | determinism | flags |
+|---|---|---|---|---|---|
+| AV01_minimart_v_MartysOtherFarm_1v4_T6InfvT1Inf_Gatot_Ahmose_ViperL1_20261002_003701 | 1xT6Infantry v 4xT1Infantry | attacker | 264 | clean | other_hero_present |
+| AV02_minimart_v_MartysOtherFarm_1v4_T6InfvT1Inf_Gatot_Ahmose_ViperL2_20261002_004013 | 1xT6Infantry v 4xT1Infantry | attacker | 277 | clean | other_hero_present |
+| AV03_minimart_v_MartysOtherFarm_1v4_T6InfvT1Inf_Gatot_Ahmose_ViperL3_20261002_004103 | 1xT6Infantry v 4xT1Infantry | attacker | 287 | clean | other_hero_present |
 
 ### AlpacaGatot_FC1_T6_LanMM (4 rows)
 
@@ -137,6 +148,22 @@ Generated: 2026-09-30T22:50:54
 | LabRat_1v1_T1MMvT5Inf_NoAttackerHero_Gatotlvl1_20260712_180821 | 1xT1Marksman v 1xT5Infantry | defender | 7 | clean | base_mismatch |
 | LabRat_1v1_T1MMvT6Inf_NoAttackerHero_Gatotlvl1_20260712_180945 | 1xT1Marksman v 1xT6Infantry | defender | 6 | clean | base_mismatch |
 | LabRat_2v1_T1LanT3MMvT2Inf_NoAttackerHero_Gatotlvl1_20260712_180321 | 1xT1Lancer+1xT3Marksman v 1xT2Infantry | defender | 49 | clean | base_mismatch |
+
+### Health_Eleanora_Patrick_2026-10-01 (11 rows)
+
+| id | matchup | winner | turns | determinism | flags |
+|---|---|---|---|---|---|
+| H01_MatiSparks_v_MatiLife_1v1_FC2T10InfvT9Inf_Gatot322_Eleanora444_NoPatrick_WidgetH0_ItemH0_20261001_230755 | 1xFC2T10Infantry v 1xT9Infantry | attacker | 605 | clean | other_hero_present |
+| H02_MatiSparks_v_MatiLife_1v1_FC2T10InfvT9Inf_Gatot322_Eleanora444_NoPatrick_WidgetH5_ItemH0_20261001_230955 | 1xFC2T10Infantry v 1xT9Infantry | attacker | 719 | clean | other_hero_present |
+| H03_MatiSparks_v_MatiLife_1v1_FC2T10InfvT9Inf_Gatot322_Eleanora444_NoPatrick_WidgetH5_ItemH10_20261001_231125 | 1xFC2T10Infantry v 1xT9Infantry | attacker | 788 | clean | other_hero_present |
+| H04_MatiSparks_v_MatiLife_1v1_FC2T10InfvT9Inf_Gatot322_Eleanora444_PatrickS1L1S2L1_WidgetH5_ItemH10_20261001_231215 | 1xFC2T10Infantry v 1xT9Infantry | attacker | 820 | clean | other_hero_present |
+| H05_MatiSparks_v_MatiLife_1v1_FC2T10InfvT9Inf_Gatot322_Eleanora444_NoPatrick_WidgetH5_ItemH10_20261001_231335 | 1xFC2T10Infantry v 1xT9Infantry | attacker | 879 | clean | other_hero_present |
+| H06_MatiSparks_v_MatiLife_1v1_FC2T10InfvT9Inf_Gatot322_Eleanora444_PatrickS1L1S2L1_WidgetH5_ItemH10_20261001_231416 | 1xFC2T10Infantry v 1xT9Infantry | attacker | 916 | clean | other_hero_present |
+| H07_MatiSparks_v_MatiLife_1v1_FC2T10InfvT9Inf_Gatot322_Eleanora444_NoPatrick_WidgetH5_ItemH20_20261001_231502 | 1xFC2T10Infantry v 1xT9Infantry | attacker | 956 | clean | other_hero_present |
+| H08_MatiSparks_v_MatiLife_1v1_FC2T10InfvT9Inf_Gatot322_Eleanora444_PatrickS1L1S2L1_WidgetH5_ItemH20_20261001_231542 | 1xFC2T10Infantry v 1xT9Infantry | attacker | 995 | clean | other_hero_present |
+| H09_MatiSparks_v_MatiLife_1v1_FC2T10InfvT9Inf_Gatot322_Eleanora444_PatrickS1L2S2L1_WidgetH5_ItemH20_20261001_232401 | 1xFC2T10Infantry v 1xT9Infantry | attacker | 1035 | clean | other_hero_present |
+| H10_MatiSparks_v_MatiLife_1v1_FC2T10InfvT9Inf_Gatot322_NoEleanora_PatrickS1L2S2L1_WidgetH0_ItemH20_20261002_002108 | 1xFC2T10Infantry v 1xT9Infantry | attacker | 128 | clean | other_hero_present |
+| H11_MatiSparks_v_MatiLife_1v1_FC2T10InfvT9Inf_Gatot322_NoEleanora_NoPatrick_WidgetH0_ItemH20_20261002_002425 | 1xFC2T10Infantry v 1xT9Infantry | attacker | 117 | clean |  |
 
 ### Lab Rat (50 rows)
 

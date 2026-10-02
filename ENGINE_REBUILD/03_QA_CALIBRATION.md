@@ -136,7 +136,47 @@ when it happens to be right.
 
 ---
 
-## 8. OVERFIT GUARDRAIL — gate G12 (added 2026-07-08, Martin's directive)
+## 8. LAB GATE — gate G12 (redefined 2026-10-02, Martin's decision; replaces the 2026-07-08 overfit guardrail)
+
+**Martin, 2026-10-02:** "Yes change the gate - no fudge factors should exist and that includes anything
+that predates my declaration of no fudge factors."
+
+**Why the 2026-07-08 gate was retired.** It locked which of the 13 real army battles (Type 2: procs, one
+sample each) the engine of 8 July 2026 happened to call right, and failed any change that lost one ("pass
+count may only go up"). That engine already carried fitted factors (`def_k`, `rate`, `mod_gamma`,
+`stat_floor`...), so the gate protected them. A September attempt to remove the `def_k` fudge failed it.
+It was the opposite of the 2026-07-09 rule (`ENGINE_CHANGE_CHECKLIST.md`): Type-2 reports must never steer
+the engine.
+
+**G12 (blocking), now.** `py -m wos_sim.backtest` (one command) replays EVERY row of the Type-1 corpus
+(`wos_sim/data/experiments/_corpus/TYPE1_CORPUS.json`) through the production facade
+(`wos_sim/predictor/api.py`: deterministic router first, army turn engine where the router abstains;
+`wos_sim/lab_gate.py`) and scores each row. A row is **REPRODUCED** when the winner, the turn count (the
+recorded interval widened by one whole turn on each side) and the recorded survivors (exactly, for whole-unit
+counts) all match (full definition: `ENGINE_CHANGE_CHECKLIST.md` and the top of `wos_sim/data/lab_baseline.json`).
+`wos_sim/data/lab_baseline.json` lists the rows reproduced today (the ratchet). **The verdict FAILS if any
+listed row stops reproducing.** A newly reproduced row prints as IMPROVED and is added deliberately
+(`py -m wos_sim.backtest --accept-improved`, which only ever adds). Rows that cannot be written as app inputs
+(beast battles, joiner skill levels, no tier recorded, a panel stat the report did not capture, ...) print as
+NOT EXPRESSIBLE with the reason and are not scored; a missing field is never invented. Counts are printed per corpus family and per status.
+
+**Report only (never affects the verdict).** The 13 real battles (simulated win fraction of the real winner at
+n >= 200, median turns, displayed win %), with the flag `IMPOSSIBLE` when the real winner wins 0 of the runs
+(the July rule: outside the entire distribution - the only Type-2 outcome that implicates the engine), and the
+four composition-magnitude matchups. `wos_sim/data/golden_baseline.json` is kept as a historical record and is
+no longer a gate. Enforced by `regression.py` check #13 and `predictor/tests/test_lab_gate.py`
+(`test_golden_anchors.py` was deleted: it asserted the retired gate).
+
+**Starting point (2026-10-02, honest):** the corpus holds 267 rows (253 + the Health ladder H01-H11 and the
+Ahmose ladder AV01-AV03). The facade reproduces 39 of the 209 scored rows (18.7 %; 58 not expressible, 27 of them
+because a panel stat was not captured and is not taken as base): 37 of 67 answered by the deterministic router
+(it decides H10 and H11), 2 of 142 answered by the army turn engine, which is known not to replay lab battles.
+That number, whatever it is, is where the ratchet starts.
+
+**Procedure for ANY engine / `TURN_PARAMS` change (mandatory):** run `py -m wos_sim.backtest` before and after.
+If a listed lab row dropped, the change is not shippable: fix the mechanic, never the baseline.
+
+### Superseded: the 2026-07-08 definition (history, not a gate)
 
 **The problem this prevents:** iteratively tuning `TURN_PARAMS` to match the
 latest battle report, and silently breaking battles that were already correct.

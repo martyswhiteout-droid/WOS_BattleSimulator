@@ -66,6 +66,8 @@ FOLDER_PREFIXES = {
     "FarSeerGatot_v3": None,
     "AlpacaGatot_FC1_T6_LanMM": None,
     "Norah_Ahmose_2026-09-29": None,
+    "Health_Eleanora_Patrick_2026-10-01": None,
+    "Ahmose_ViperFormation_2026-10-02": None,  # Viper Formation level 1/2/3 ladder (AV01-AV03, Type-1)
 }
 
 # Section D: legacy free-text summaries at the experiments root.
