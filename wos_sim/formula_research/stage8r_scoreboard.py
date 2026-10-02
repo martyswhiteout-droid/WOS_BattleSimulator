@@ -1,0 +1,586 @@
+"""Stage 8R / R0 -- the OFFLINE scoreboard of the lab engine (nothing here is wired into the app).
+
+    py -m wos_sim.formula_research.stage8r_scoreboard            # everything
+    py -m wos_sim.formula_research.stage8r_scoreboard --rows     # + one line per corpus row
+
+Every Type-1 corpus row is replayed two ways and scored with the blocking gate's REPRODUCED definition
+(`wos_sim/data/lab_baseline.json`, first key; `wos_sim.lab_gate.score_row`):
+
+  GATE path       the gate's own profile converter (lab_gate.row_matchup) -> the inputs the app would see
+                  -> lab_engine (default reading), and the closed-form law with the Type-1 router's call
+                  (stage5_composition.predict_battle via the stage-6 tables, count_law "linear_unless_gatot",
+                  router kits; raw, without the router's coin-flip relabel or validity guards).
+  VALIDATOR path  the corpus's own effective stats and stage6_validate's kits (Gatot copy from the report's
+                  name) -> lab_engine, and the closed form as the validator's W6 calls it (count_law
+                  "legacy") and as the router calls it ("linear_unless_gatot").
+
+For every row it prints the lab engine's answer, the closed-form answer and the observed outcome; per
+corpus family the counts; the rows where the two differ with the cause (each of the engine's departures
+from the closed form toggled one at a time); the REPLICATION check (the engine run with the closed form's
+two shortcuts -- dealers at their starting count, literal sqrt(N) -- must equal the closed form on every
+row); the R0 acceptance (2026-10-02 review): (a) every lab_baseline row the engine's domain covers, (b)
+every kit-free row the closed form reproduces; the NanoMart count rows; SOURCE rows (the answer uses a
+cell solved from that same row = non-evidence); and, for information, stage6_validate's per-row sections
+recomputed through the engine.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+from collections import Counter, OrderedDict
+from dataclasses import replace
+
+from wos_sim import lab_gate
+from wos_sim.formula_research import stage5_composition as comp
+from wos_sim.formula_research import stage6_gatot as gk
+from wos_sim.formula_research import stage6_lab_kits as lab
+from wos_sim.formula_research import stage6_tables as t6
+from wos_sim.formula_research import stage6_validate as v6
+from wos_sim.formula_research.lab_engine import Options, run_battle, simulate
+from wos_sim.formula_research.lab_engine import adapters, kits, sources
+
+LAW = t6.law_funcs()
+#: heroes whose effect is a FIXED schedule already frozen in the law (review 2026-10-02 acceptance (b))
+FIXED_SCHEDULE_HEROES = {"seoyoon", "vulcanus"} | {"eleonora", "patrick", "ahmose"}
+REPRO, NOT_REPRO, ABSTAIN, NOT_EXPR = "REPRODUCED", "NOT REPRODUCED", "ABSTAIN", "NOT EXPRESSIBLE"
+
+
+# =========================================================================== answers -> gate scoring
+def lab_answer(res, att_total, def_total):
+    if res.winner == "uncertain":
+        return None
+    return lab_gate.Answer(winner=res.scored_winner, turns=float(res.turns),
+                           survivors={"attacker": float(res.survivors["attacker"]),
+                                      "defender": float(res.survivors["defender"])},
+                           p_win_own=float("nan"), path="lab_engine")
+
+
+def cf_answer(cf, att_total, def_total):
+    if cf["winner"] == "uncertain":
+        return None
+    t = cf["turns"]
+    a_lost = sum(1 for tt, _ in cf["att_deaths"] if tt <= t)
+    d_lost = sum(1 for tt, _ in cf["def_deaths"] if tt <= t)
+    return lab_gate.Answer(winner=cf["winner"], turns=float(t),
+                           survivors={"attacker": float(att_total - a_lost), "defender": float(def_total - d_lost)},
+                           p_win_own=float("nan"), path="closed_form")
+
+
+def score(row, ans, abstain_flag=None):
+    if ans is None:
+        return ABSTAIN, [abstain_flag or "uncertain"]
+    ok, fails = lab_gate.score_row(row, ans)
+    return (REPRO if ok else NOT_REPRO), fails
+
+
+def fmt(ans):
+    if ans is None:
+        return "abstain"
+    s = ans.survivors
+    return f"{ans.winner[:3]} t{ans.turns:.0f} s{s['attacker']:.0f}/{s['defender']:.0f}"
+
+
+def fmt_obs(row):
+    o = row["outcome"]
+    tr = o.get("turns_range") or ([o["turns"], o["turns"]] if o.get("turns") is not None else None)
+    t = "-" if tr is None else (f"{tr[0]}" if tr[0] == tr[1] else f"{tr[0]}-{tr[1]}")
+    sa = (row["attacker"].get("casualties") or {}).get("survivors")
+    sd = (row["defender"].get("casualties") or {}).get("survivors")
+    return f"{str(o.get('winner'))[:3]} t{t} s{sa if sa is not None else '?'}/{sd if sd is not None else '?'}"
+
+
+def closed_form(b, count_law):
+    try:
+        return comp.predict_battle(b["att_army"], b["def_army"], law=LAW, att_kit=b["att_kit"],
+                                   def_kit=b["def_kit"], count_law=count_law)
+    except Exception as e:                                             # noqa: BLE001
+        return {"winner": "uncertain", "gatot_abstain": {"flag": f"error {type(e).__name__}: {e}"}}
+
+
+def same_as_cf(res, cf, att_total, def_total, strict_flag=True):
+    """Is the engine's result EXACTLY the closed form's (winner, end turn, both sides' losses)?  Two abstains
+    are the same answer; `strict_flag` (the replication check) also requires the same abstain flag."""
+    if cf["winner"] == "uncertain" or res.winner == "uncertain":
+        return cf["winner"] == "uncertain" and res.winner == "uncertain" and (not strict_flag or (
+            (cf.get("gatot_abstain") or {}).get("flag") == (res.abstain or {}).get("flag")))
+    a, c = lab_answer(res, att_total, def_total), cf_answer(cf, att_total, def_total)
+    return (a.winner == c.winner and a.turns == c.turns and a.survivors == c.survivors)
+
+
+def r_obs_winner(result_row) -> str:
+    return result_row["obs"].split()[0]
+
+
+def kit_free(row) -> bool:
+    for side in ("attacker", "defender"):
+        for h in row[side].get("heroes") or []:
+            if kits.norm(h.get("hero")) not in FIXED_SCHEDULE_HEROES:
+                return False
+    return True
+
+
+def attribute(b, base: Options, cf_opts: Options, res, cf, att_total, def_total):
+    """Which of the engine's departures from the closed form changes the closed form's answer."""
+    causes = []
+    for name, opt in (("HP mode (dealers lose output as they lose troops)", replace(cf_opts, dealer_output="live")),
+                      ("pooling beyond the measured range (C, not literal sqrt)",
+                       replace(cf_opts, pooling_branch=base.pooling_branch)),
+                      ("FITTED S-curve off (needs a fitted piece)", replace(cf_opts, gatot_s_curve=False)),
+                      ("Gatot budget off (shield mechanism unknown)", replace(cf_opts, gatot_budget="off")),
+                      ("capped-gate marker not counted as damage", replace(cf_opts, cap_sentinel_as_damage=False))):
+        alt = simulate(b["att_army"], b["def_army"], b["att_kit"], b["def_kit"], opt)
+        if not same_as_cf(alt, cf, att_total, def_total, strict_flag=False):
+            causes.append(name)
+    if res.winner == "mutual":
+        causes.append("mutual wipe (scored for the attacker)")
+    return causes or ["combination of the above (no single toggle reproduces the change)"]
+
+
+# =========================================================================== one row, both paths
+def replay_row(row, registry, baseline_ids):
+    rid = row["id"]
+    out = {"id": rid, "folder": row.get("folder", "?"), "obs": fmt_obs(row), "kit_free": kit_free(row),
+           "baseline": rid in baseline_ids}
+    # ---------------- GATE path
+    try:
+        matchup, _notes = lab_gate.row_matchup(row)
+        b = adapters.battle_from_matchup(matchup)
+    except lab_gate.NotExpressible as e:
+        out["gate"] = {"status": NOT_EXPR, "detail": str(e)}
+        b = None
+    except Exception as e:                                             # noqa: BLE001
+        out["gate"] = {"status": NOT_EXPR, "detail": f"conversion failed: {type(e).__name__}: {e}"}
+        b = None
+    if b is not None:
+        out["gate"] = _path(row, b, "linear_unless_gatot", registry)
+    # ---------------- VALIDATOR path
+    try:
+        bv = adapters.battle_from_corpus(row)
+    except adapters.CorpusInputMissing as e:
+        out["validator"] = {"status": NOT_EXPR, "detail": str(e)}
+    else:
+        out["validator"] = _path(row, bv, "linear_unless_gatot", registry, extra_cf="legacy")
+    return out
+
+
+def _path(row, b, count_law, registry, extra_cf=None):
+    att_total = sum(u["count"] for u in b["att_army"])
+    def_total = sum(u["count"] for u in b["def_army"])
+    base = Options(count_law=count_law)
+    ans = run_battle(b["att_army"], b["def_army"], b["att_kit"], b["def_kit"], options=base,
+                     unmodelled=b["unmodelled"])
+    res, prov = ans["result"], ans["provenance"]
+    la = lab_answer(res, att_total, def_total)
+    status, fails = score(row, la, (res.abstain or {}).get("flag"))
+    cf = closed_form(b, count_law)
+    ca = cf_answer(cf, att_total, def_total)
+    cf_status, cf_fails = score(row, ca, (cf.get("gatot_abstain") or {}).get("flag"))
+    rep = ans["branches"]["closed_form"]
+    p = {"status": status, "fails": fails, "answer": fmt(la), "abstain": (res.abstain or {}).get("flag"),
+         "cf_status": cf_status, "cf_fails": cf_fails, "cf_answer": fmt(ca),
+         "replication_identical": same_as_cf(rep, cf, att_total, def_total),
+         "engine_equals_cf": same_as_cf(res, cf, att_total, def_total, strict_flag=False),
+         "rollup": prov.rollup(), "all_cells_measured": prov.all_cells_measured,
+         "headline_allowed": prov.confident_headline_allowed,
+         "unmodelled": prov.unmodelled(), "fitted": prov.fitted(),
+         "in_domain": not prov.unmodelled() and res.winner != "uncertain",
+         "source_hits": sources.sources_hit(prov, row["id"], registry["cells"], registry["construction"]),
+         "beyond_measured_pooling": res.beyond_measured_pooling,
+         "branches": {}}
+    for name, br in ans["branches"].items():
+        if name == "closed_form":
+            continue
+        bans = lab_answer(br, att_total, def_total)
+        bst, _ = score(row, bans, (br.abstain or {}).get("flag"))
+        p["branches"][name] = {"answer": fmt(bans), "status": bst, "winner": br.scored_winner,
+                               "turns": br.turns, "capped": br.capped}
+    p["winner"] = res.scored_winner
+    if not p["engine_equals_cf"]:
+        p["causes"] = attribute(b, base, replace(base, dealer_output="start", pooling_branch="sqrt",
+                                                  gatot_s_curve=True, gatot_budget="start",
+                                                  cap_sentinel_as_damage=True), res, cf, att_total, def_total)
+    if extra_cf:
+        cf2 = closed_form(b, extra_cf)
+        ca2 = cf_answer(cf2, att_total, def_total)
+        p["cf_" + extra_cf] = {"answer": fmt(ca2),
+                               "status": score(row, ca2, (cf2.get("gatot_abstain") or {}).get("flag"))[0]}
+        rep2 = simulate(b["att_army"], b["def_army"], b["att_kit"], b["def_kit"], Options.closed_form(extra_cf))
+        p["replication_identical_" + extra_cf] = same_as_cf(rep2, cf2, att_total, def_total)
+    return p
+
+
+# =========================================================================== stage6_validate sections
+def _unit(u):
+    return {"cls": u["cls"], "tier": u["tier"], "count": u["count"], "eff": dict(u["eff"]),
+            "panel_pct": u.get("panel_pct")}
+
+
+def _one_direction(dealer, target, opt):
+    res = simulate([dealer], [target], None, None, opt)
+    return res.wipe_turn.get("def"), res.t_cross.get("def"), res
+
+
+def section_rows(rows):
+    """stage6_validate's per-row verdicts (its own helper functions) next to the engine's, same criterion."""
+    out = {"A6": [], "B6": [], "C6": [], "H6": [], "E6": []}
+    kitfree = Options(apply_kits=False, directions=("att",))
+    for r in rows:                                      # A6 (validator section_a filter, verbatim)
+        if r["determinism"] != "clean" or r["outcome"]["turns"] is None:
+            continue
+        w, l = v6.wl(r)
+        if not w:
+            continue
+        uw, ul = v6.single(w), v6.single(l)
+        if not (uw and ul and uw["count"] == 1 and ul["count"] == 1) or r["outcome"]["turns"] >= v6.CAP:
+            continue
+        _, t6_, _, _ = v6.predict_both(r)
+        val_pass, _ = v6._passes(t6_, r)
+        wt, tc, _ = _one_direction(_unit(uw), _unit(ul), kitfree)
+        lo, hi = v6.band(r)
+        lab_pass = (wt == r["outcome"]["turns"]) or (tc is not None and abs(v6.pct(tc, lo, hi)) <= 0.03)
+        out["A6"].append((r["id"], val_pass, lab_pass, f"law {t6_:.2f} ceil {math.ceil(t6_)} | engine turn {wt} "
+                                                       f"cross {tc:.2f} | obs {r['outcome']['turns']}"))
+    for r in rows:                                      # B6
+        if r["determinism"] != "gordon_deterministic":
+            continue
+        w, l = v6.wl(r)
+        uw, ul = v6.single(w), v6.single(l)
+        if not (uw and ul):
+            continue
+        lo, hi = v6.band(r)
+        if lo is None:
+            continue
+        _, t6_, _, _ = v6.predict_both(r, n=uw["count"])
+        val_pass = lo <= round(t6_) <= hi
+        wt, tc, _ = _one_direction(_unit(uw), _unit(ul), kitfree)
+        lab_pass = tc is not None and lo <= round(tc) <= hi
+        out["B6"].append((r["id"], val_pass, lab_pass, f"law {t6_:.2f} | engine turn {wt} cross {tc:.2f} | "
+                                                       f"band [{lo},{hi}]"))
+    for r in rows:                                      # C6
+        if r["folder"] != "Lab Rat" or "Beast" not in r["id"]:
+            continue
+        w, l = v6.wl(r)
+        uw = v6.single(w)
+        t_obs = r["outcome"]["turns"]
+        if not (uw and t_obs) or t_obs >= v6.CAP:
+            continue
+        n = sum(c["count"] for c in l["classes"])
+        if w["casualties"]["kills"] != n:
+            continue
+        ul = l["classes"][0]
+        t6_, _ = t6.predict_turns_1v1(v6.unit_arg(uw), v6.unit_arg(ul))
+        wt, tc, _ = _one_direction(_unit(uw), {**_unit(ul), "count": n}, kitfree)
+        out["C6"].append((r["id"], True, wt == lab.ceil_turns(t6_ * n),
+                          f"law n*t {t6_ * n:.1f} | engine turn {wt} (ceil {math.ceil(t6_ * n)}) | obs {t_obs} "
+                          f"(engine {wt - t_obs:+d})"))
+    budget = gk.solve_budget(rows)                      # H6 thresholds (validator logic) vs the engine
+    B, Bf = budget["B_mueller"]["value"], budget["B_farseer"]["value"]
+    for key in ("M_MM_21", "M_MM_22", "M_Lan_40", "M_Lan_41", "F_MM_32", "F_MM_33", "F_Lan_66", "F_Lan_67"):
+        r = gk._get(rows, gk.MOB_IDS[key])
+        b = gk._battle(r)
+        Bd = B if key.startswith("M") else Bf
+        if b["cls"] == "Marksman":
+            r1, _ = gk.clean_rate(b)
+        else:
+            src = budget["K_LanInf_G6" if key.startswith("M") else "K_LanInf_G3"]
+            r1 = b["AL"] / src["value"]
+        net = b["N"] * r1 - Bd
+        pred_capped = net * v6.CAP < b["pool"]
+        pred_t = v6.CAP if pred_capped else b["pool"] / net
+        val_pass = pred_capped == b["capped"] and (b["capped"] or abs(math.ceil(pred_t) - b["turns"]) <= 1)
+        bv = adapters.battle_from_corpus(r)
+        # the H6 model IS the budget model: its branch, at the starting volley (one direction, no deaths)
+        res = simulate(bv["att_army"], bv["def_army"], bv["att_kit"], bv["def_kit"],
+                       Options(directions=("att",), gatot_budget="start"))
+        lab_capped = res.capped
+        lab_pass = lab_capped == b["capped"] and (b["capped"] or abs(res.turns - b["turns"]) <= 1)
+        out["H6"].append((r["id"], val_pass, lab_pass, f"{key}: validator {'CAP' if pred_capped else f'{pred_t:.1f}'}"
+                                                       f" | engine {'CAP' if lab_capped else res.turns} | obs "
+                                                       f"{'CAP' if b['capped'] else b['turns']}"))
+    for key, rid in gk.SINGLE_IDS.items():              # H6 hero-led singles: need the FITTED S-curve
+        r = gk._get(rows, rid)
+        bv = adapters.battle_from_corpus(r)
+        res = simulate(bv["att_army"], bv["def_army"], bv["att_kit"], bv["def_kit"], Options(directions=("att",)))
+        fit = simulate(bv["att_army"], bv["def_army"], bv["att_kit"], bv["def_kit"],
+                       Options(directions=("att",), gatot_s_curve=True, fold_mode="h6_model"))
+        obs = r["outcome"]["turns"]
+        out["H6"].append((r["id"], True, fit.turns == obs and not fit.capped,
+                          f"{key}: default (naive lower bound, one direction) {res.turns} | with the FITTED S-curve "
+                          f"(h6_model folds) turn {fit.turns} | obs {obs}"))
+    ladder = {}                                          # E6 anchor-mode exactness
+    for r in rows:
+        if r["id"].startswith("manual_ladder_n"):
+            ladder[sum(c["count"] for c in r["attacker"]["classes"])] = (r["id"], r["outcome"]["turns"])
+    one = {"A": 1, "D": 1, "L": 1, "H": 1}
+    for n, (rid, obs) in sorted(ladder.items()):
+        res = simulate([{"cls": "Infantry", "tier": 1, "count": n, "eff": one}],
+                       [{"cls": "Marksman", "tier": 1, "count": 1, "eff": one}], None, None,
+                       Options(apply_kits=False, directions=("def",), anchor_t_solo=(78.0, None)))
+        out["E6"].append((rid, True, res.wipe_turn.get("att") == obs,
+                          f"N={n} anchor 78: engine {res.wipe_turn.get('att')} | obs {obs}"))
+    res = simulate([{"cls": "Infantry", "tier": 1, "count": 2, "eff": one}],
+                   [{"cls": "Marksman", "tier": 1, "count": 1, "eff": one}], None, None,
+                   Options(apply_kits=False, directions=("def",), anchor_t_solo=(6.0, None)))
+    out["E6"].append(("naked pair (anchor 6)", True, res.wipe_turn.get("att") == 8,
+                      f"engine {res.wipe_turn.get('att')} | obs 8"))
+    return out
+
+
+# =========================================================================== printing
+COUNT_ROW_PREFIXES = ("NanoMart_2v1", "NanoMart_SetC_3v1", "NanoMart_1v2", "NanoMart_SetC_1v3", "NanoMart_SetC_1v5",
+                      "NanoMart_SetC_2v2", "NanoMart_10v10", "NanoMart_100_", "NanoMart_200_", "NanoMart_250_",
+                      "NanoMart_300_")
+
+
+def print_family_table(results, path):
+    print(f"\n  {path.upper()} path, per corpus family (lab_engine | closed form):")
+    print(f"    {'family':34} {'rows':>4} {'expr':>4} | {'REPRO':>5} {'NOT':>4} {'ABST':>4} {'outdom':>6} "
+          f"{'src':>4} | {'cf REPRO':>8} | {'eng=cf':>6} {'repl=cf':>7}")
+    fam = OrderedDict()
+    for r in results:
+        fam.setdefault(r["folder"], []).append(r[path])
+    tot = Counter()
+    for folder, ps in sorted(fam.items(), key=lambda kv: (-len(kv[1]), kv[0])):
+        c = Counter()
+        for p in ps:
+            c["rows"] += 1
+            if p["status"] == NOT_EXPR:
+                continue
+            c["expr"] += 1
+            c[p["status"]] += 1
+            c["outdom"] += not p["in_domain"]
+            c["src"] += any(h[2] == "SOURCE" for h in p["source_hits"]) and p["status"] == REPRO
+            c["cf"] += p["cf_status"] == REPRO
+            c["eq"] += p["engine_equals_cf"]
+            c["repl"] += p["replication_identical"]
+        tot.update(c)
+        print(f"    {folder[:34]:34} {c['rows']:4d} {c['expr']:4d} | {c[REPRO]:5d} {c[NOT_REPRO]:4d} {c[ABSTAIN]:4d} "
+              f"{c['outdom']:6d} {c['src']:4d} | {c['cf']:8d} | {c['eq']:6d} {c['repl']:7d}")
+    print(f"    {'TOTAL':34} {tot['rows']:4d} {tot['expr']:4d} | {tot[REPRO]:5d} {tot[NOT_REPRO]:4d} "
+          f"{tot[ABSTAIN]:4d} {tot['outdom']:6d} {tot['src']:4d} | {tot['cf']:8d} | {tot['eq']:6d} {tot['repl']:7d}")
+    print("    (REPRO/NOT/ABST = lab_engine under the gate's REPRODUCED definition; outdom = an unmodelled hero / "
+          "joiner / buff present or abstain; src = REPRODUCED but the answer uses a cell solved from that row; "
+          "eng=cf = engine answer identical to the closed form; repl=cf = engine in closed-form replication mode "
+          "identical to the closed form)")
+    return tot
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--rows", action="store_true", help="one line per corpus row")
+    ap.add_argument("--json", help="write the per-row results to this JSON file")
+    args = ap.parse_args(argv)
+    corpus = lab_gate.load_corpus()
+    rows = corpus["rows"]
+    baseline = lab_gate.load_baseline() or {}
+    baseline_ids = set(baseline.get("reproduced", []))
+    registry = {"cells": sources.build(rows), "construction": sources.construction(rows)}
+    results = [replay_row(r, registry, baseline_ids) for r in rows]
+    by_id = {r["id"]: r for r in results}
+
+    print("=" * 110)
+    print("STAGE 8R / R0 -- lab_engine offline scoreboard (corpus rows: %d, generated %s)"
+          % (len(rows), corpus.get("generated_at")))
+    print("REPRODUCED = the lab gate's definition (wos_sim/data/lab_baseline.json `_definition`)")
+    print("=" * 110)
+
+    # ------------------------------------------------------------------ replication
+    print("\n[1] REPLICATION -- the turn loop with the closed form's shortcuts (dealers at starting count, literal sqrt(N),")
+    print("    the budget at the starting volley, the S-curve on, the capped-gate marker 1/(CAP+1) counted as damage)")
+    print("    against stage5_composition.predict_battle, winner + end turn + both sides' losses:")
+    for path, keys in (("gate", ("replication_identical",)),
+                       ("validator", ("replication_identical", "replication_identical_legacy"))):
+        for key in keys:
+            ps = [r[path] for r in results if r[path]["status"] != NOT_EXPR]
+            n_ok = sum(1 for p in ps if p[key])
+            label = {"replication_identical": "count_law linear_unless_gatot",
+                     "replication_identical_legacy": "count_law legacy (W6)"}[key]
+            print(f"    {path:9} {label:32} identical {n_ok}/{len(ps)}")
+            for r in results:
+                if r[path]["status"] != NOT_EXPR and not r[path][key]:
+                    print(f"      DIFFERS {r['id']}")
+
+    # ------------------------------------------------------------------ family tables
+    print("\n[2] SCOREBOARD per corpus family")
+    gate_tot = print_family_table(results, "gate")
+    print_family_table(results, "validator")
+
+    # ------------------------------------------------------------------ acceptance
+    print("\n[3] R0 ACCEPTANCE (2026-10-02 review), GATE path")
+    a_rows = [r for r in results if r["baseline"]]
+    a_dom = [r for r in a_rows if r["gate"]["status"] != NOT_EXPR and r["gate"]["in_domain"]]
+    a_ok = [r for r in a_dom if r["gate"]["status"] == REPRO]
+    print(f"    (a) lab_baseline rows: {len(a_rows)}; inside the engine's domain: {len(a_dom)}; reproduced: {len(a_ok)}")
+    for r in a_rows:
+        g = r["gate"]
+        tag = "OK " if g.get("status") == REPRO else "MISS"
+        if g["status"] == NOT_EXPR or not g["in_domain"]:
+            tag = "out"
+        src = (" [" + ", ".join(f"{kind} {k}: 1 of {n}" for k, n, kind in g["source_hits"]) + "]") if g.get("source_hits") else ""
+        print(f"      {tag:4} {r['id'][:84]:84} engine {g.get('answer', '-'):18} cf {g.get('cf_answer', '-'):18} "
+              f"obs {r['obs']}{src}" + (f"  [{'; '.join(g['unmodelled'])}{g.get('abstain') or ''}]"
+                                        if tag == "out" else "") + (f"  fails {g['fails']}" if tag == "MISS" else ""))
+    b_rows = [r for r in results if r["kit_free"] and r["gate"]["status"] != NOT_EXPR and r["gate"]["cf_status"] == REPRO]
+    b_ok = [r for r in b_rows if r["gate"]["status"] == REPRO]
+    print(f"    (b) kit-free rows (no hero, or only Seo-yoon / Vulcanus / lab kits) the closed form reproduces: "
+          f"{len(b_rows)}; the engine reproduces: {len(b_ok)}")
+    for r in b_rows:
+        if r["gate"]["status"] != REPRO:
+            print(f"      MISS {r['id']}  engine {r['gate']['answer']}  cf {r['gate']['cf_answer']}  obs {r['obs']}  "
+                  f"fails {r['gate']['fails']}  causes {r['gate'].get('causes')}")
+    gained = [r for r in results if r["gate"]["status"] == REPRO and r["gate"]["cf_status"] != REPRO]
+    lost = [r for r in results if r["gate"]["status"] != NOT_EXPR and r["gate"]["status"] != REPRO
+            and r["gate"]["cf_status"] == REPRO]
+    print(f"    rows the engine reproduces and the closed form does not (GAINED): {len(gained)}")
+    for r in gained:
+        print(f"      GAINED {r['id'][:90]:90} engine {r['gate']['answer']:18} cf {r['gate']['cf_answer']:18} "
+              f"obs {r['obs']}  causes {r['gate'].get('causes')}")
+    print(f"    rows the closed form reproduces and the engine does not (LOST): {len(lost)}")
+    for r in lost:
+        print(f"      LOST   {r['id'][:90]:90} engine {r['gate']['answer']:18} cf {r['gate']['cf_answer']:18} "
+              f"obs {r['obs']}  kit_free {r['kit_free']}  causes {r['gate'].get('causes')}"
+              f"  {r['gate'].get('abstain') or ''}")
+    print("    VALIDATOR path, for information (corpus kits; closed form with the router's count law):")
+    for tag, cond in (("GAINED", lambda p: p["status"] == REPRO and p["cf_status"] != REPRO),
+                      ("LOST", lambda p: p["status"] != REPRO and p["cf_status"] == REPRO)):
+        sel = [r for r in results if r["validator"]["status"] != NOT_EXPR and cond(r["validator"])]
+        print(f"      {tag}: {len(sel)}")
+        for r in sel:
+            p = r["validator"]
+            print(f"        {tag:6} {r['id'][:84]:84} engine {p['answer']:18} cf {p['cf_answer']:18} obs {r['obs']}  "
+                  f"{p.get('abstain') or ''} {p.get('causes') or ''}")
+
+    # ------------------------------------------------------------------ headline flag
+    print("\n[3c] HEADLINE FLAG (design 4.9: True only when EVERY cell and EVERY rule used is MEASURED)")
+    for path in ("gate", "validator"):
+        ps = [(r, r[path]) for r in results if r[path]["status"] not in (NOT_EXPR, ABSTAIN)]
+        on = [(r, p) for r, p in ps if p["headline_allowed"]]
+        repro = sum(1 for _, p in on if p["status"] == REPRO)
+        wrong = [r for r, p in on if (p["winner"] or "")[:3] != r_obs_winner(r)]
+        print(f"    {path:9} answered rows {len(ps)}; headline allowed on {len(on)} ({repro} of them reproduced, "
+              f"{len(on) - repro} not, {len(wrong)} with the wrong winner)")
+        for r, p in on:
+            if p["status"] != REPRO:
+                print(f"      NOT REPRODUCED with the flag on: {r['id'][:80]:80} engine {p['answer']:18} obs {r['obs']} "
+                      f"fails {p['fails']}")
+
+    # ------------------------------------------------------------------ Gatot budget branches
+    print("\n[3d] GATOT BUDGET (VALIDATOR path, where the Gatot copy is known): the default treats the shield as UNKNOWN")
+    print("     (naive lower-bound clock + monotonicity guard); the budget model survives only as two branches")
+    print(f"     {'row':58} {'obs':16} | {'default':22} | {'budget at start volley':22} | {'budget at live volley':22}")
+    for r in results:
+        p = r["validator"]
+        if p["status"] == NOT_EXPR or "gatot_budget_start" not in p["branches"]:
+            continue
+        bs, bl = p["branches"]["gatot_budget_start"], p["branches"]["gatot_budget_live"]
+        d = p["answer"] if p["status"] != ABSTAIN else f"abstain {p.get('abstain')}"[:22]
+        print(f"     {r['id'][:58]:58} {r['obs']:16} | {d:22} | {bs['answer']:18} {bs['status'][:3]} | "
+              f"{bl['answer']:18} {bl['status'][:3]}")
+
+    # ------------------------------------------------------------------ count rows
+    print("\n[4] NanoMart COUNT rows (GATE path; engine = C beyond the measured range; L = diagnostic; fold cadence =")
+    print("    the Vulcanus folds turn by turn; cf = closed form).  S = SOURCE of rule C (its exponent was chosen by best")
+    print("    fit on these rows, probe03); c = a CONSTRUCTION row of rule C (rv04); unmarked = out of sample for C's exponent")
+    print(f"    {'row':56} {'obs':18} | {'engine':18} {'st':3} | {'L diag':18} {'st':3} | {'fold cadence':18} {'st':3} | "
+          f"{'closed form':18} {'st':3}")
+
+    def st(x):
+        return {REPRO: "Y", NOT_REPRO: "n", ABSTAIN: "abs"}.get(x, "-")
+    for r in results:
+        if not r["id"].startswith(COUNT_ROW_PREFIXES):
+            continue
+        g = r["gate"]
+        if g["status"] == NOT_EXPR:
+            print(f"    {r['id'][:56]:56} NOT EXPRESSIBLE: {g['detail']}")
+            continue
+        kinds = {kind for k, _, kind in g["source_hits"] if k == "rule pooling C"}
+        ld = g["branches"].get("pool_L_diagnostic", {"answer": "(same)", "status": g["status"]})
+        fcad = g["branches"].get("fold_cadence", {"answer": "(no Vulcanus)", "status": g["status"]})
+        star = "S" if "SOURCE" in kinds else ("c" if "CONSTRUCTION" in kinds else " ")
+        print(f"   {star}{r['id'][:56]:56} {r['obs']:18} | {g['answer']:18} {st(g['status']):3} | {ld['answer']:18} "
+              f"{st(ld['status']):3} | {fcad['answer']:18} {st(fcad['status']):3} | {g['cf_answer']:18} "
+              f"{st(g['cf_status']):3}")
+
+    print("\n[4b] BRANCHES that change a row's REPRODUCED status (either path; the default never takes their number)")
+    for path in ("gate", "validator"):
+        for r in results:
+            p = r[path]
+            if p["status"] == NOT_EXPR:
+                continue
+            moved = {k: v for k, v in p["branches"].items() if v["status"] != p["status"]}
+            if moved:
+                print(f"    {path:9} {r['id'][:66]:66} default {p['status'][:9]:9} | " + "; ".join(
+                    f"{k}: {v['answer']} {v['status'][:9]}" for k, v in moved.items()))
+
+    # ------------------------------------------------------------------ differences
+    print("\n[5] rows where the engine's answer differs from the closed form's (GATE path), with the cause")
+    for r in results:
+        g = r["gate"]
+        if g["status"] == NOT_EXPR or g["engine_equals_cf"]:
+            continue
+        print(f"    {r['id'][:84]:84} engine {g['answer']:18} cf {g['cf_answer']:18} obs {r['obs']:16} "
+              f"-> {'; '.join(g.get('causes') or [])}")
+    print("\n    ... and on the VALIDATOR path (corpus kits; the Gatot gate engages here):")
+    for r in results:
+        p = r["validator"]
+        if p["status"] == NOT_EXPR or p["engine_equals_cf"]:
+            continue
+        print(f"    {r['id'][:84]:84} engine {p['answer']:18} cf {p['cf_answer']:18} obs {r['obs']:16} "
+              f"-> {'; '.join(p.get('causes') or [])}")
+
+    # ------------------------------------------------------------------ SOURCE rows / fitted
+    print("\n[6] SOURCE / CONSTRUCTION rows (REPRODUCED by the engine, but the answer uses a cell or rule solved from,")
+    print("    ('1 of n' = the row is one of the n rows the cell was solved from: n = 1 is fully circular, a median "
+          "of many is barely moved by one row -- every hit is listed, the reader judges)")
+    for path in ("gate", "validator"):
+        src = [r for r in results if r[path]["status"] == REPRO and r[path]["source_hits"]]
+        print(f"    {path}: {len(src)} reproduced rows are SOURCE / CONSTRUCTION rows")
+        for r in sorted(src, key=lambda x: min(n for _, n, _ in x[path]["source_hits"])):
+            hits = ", ".join(f"{kind} {k} (1 of {n})" for k, n, kind in sorted(r[path]["source_hits"],
+                                                                              key=lambda h: h[1]))
+            print(f"      {r['id'][:84]:84} {hits}")
+    print("    rows that need a FITTED piece (the hero-led Gatot S-curve, off by default):")
+    for path in ("gate", "validator"):
+        for r in results:
+            p = r[path]
+            if p["status"] == ABSTAIN and p.get("abstain") == "needs_fitted_piece":
+                fb = p["branches"].get("gatot_s_curve_fitted", {})
+                print(f"      {path:9} {r['id'][:80]:80} with the fitted S-curve: {fb.get('answer')} "
+                      f"[{fb.get('status')}]  obs {r['obs']}")
+
+    # ------------------------------------------------------------------ validator sections (information)
+    print("\n[7] stage6_validate sections recomputed through the engine (FOR INFORMATION; same criterion per section)")
+    sec = section_rows(rows)
+    for name, items in sec.items():
+        val = sum(1 for _, v, _, _ in items if v)
+        both = sum(1 for _, v, lp, _ in items if v and lp)
+        print(f"    {name}: rows {len(items)}; validator passes {val}; engine passes {both} of those")
+        for rid, v, lp, detail in items:
+            if v and not lp:
+                print(f"      ENGINE MISSES {rid[:70]:70} {detail}")
+        if name in ("C6", "H6", "E6"):
+            for rid, v, lp, detail in items:
+                print(f"      {'ok ' if lp else 'MISS'} {rid[:62]:62} {detail}")
+
+    # ------------------------------------------------------------------ per row
+    if args.rows:
+        print("\n[8] every row (GATE path | VALIDATOR path)")
+        for r in results:
+            g, p = r["gate"], r["validator"]
+
+            def one(x):
+                if x["status"] == NOT_EXPR:
+                    return f"NOT EXPR ({x['detail'][:40]})"
+                return (f"{x['status'][:9]:9} {x['answer']:18} cf {x['cf_status'][:9]:9} {x['cf_answer']:18} "
+                        f"{x['rollup'][:12]:12}")
+            print(f"    {r['id'][:70]:70} obs {r['obs']:16} | {one(g)} | {one(p)}")
+    if args.json:
+        with open(args.json, "w", encoding="utf-8") as fh:
+            json.dump({"results": results, "sections": {k: [list(x) for x in v] for k, v in sec.items()}},
+                      fh, indent=1, default=str)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

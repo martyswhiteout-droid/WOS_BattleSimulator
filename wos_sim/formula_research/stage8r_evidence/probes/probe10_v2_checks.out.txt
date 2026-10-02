@@ -1,0 +1,74 @@
+﻿A  clocked N-v-N mirrors (turns); t1 swept over the 1v1 band, A's edge 1.00 and 1.02
+   2v2 T1 Inf (SetC)  obs (318, 320)   L: 384-399   S: 440-454   C: 311-322
+   2v2 T1 Lan (SetC)  obs (36, 38)   L: 44-48   S: 50-55   C: 36-39
+   10v10 T6 Inf       obs (402, 404)   L: 593-778   S: 1249-1335   C: 395-422
+
+B  v9 / v9b / v9c deterministic ladders: 8 unique (N_att, N_def) points
+   survivor law E = 2.000: K = 0.1986, casualty log-RMSE 0.452
+   survivor law E = 1.500: K = 0.1402, casualty log-RMSE 0.062
+   survivor law E = 1.420: K = 0.1300, casualty log-RMSE 0.028
+   durations (continuum, K from the matching E, normalised at 10k v 10k = 16 t) vs Bradley window [4p, 4p+3]:
+       3000 v   6000: window [28,31]   L  47.7 --   C  34.2 --
+       4000 v   3000: window [12,15]   L  11.6 ok   C  13.7 ok
+       6000 v   6000: window [16,19]   L  16.0 ok   C  16.0 ok
+      10000 v   3000: window [ 8,11]   L   4.5 --   C   8.6 ok
+      10000 v   6000: window [12,15]   L   9.1 --   C  12.2 ok
+      10000 v  10000: window [16,19]   L  16.0 ok   C  16.0 ok
+      10000 v  16000: window [24,27]   L  29.8 --   C  26.5 ok
+      16000 v   6000: window [ 8,11]   L   5.6 --   C   9.6 ok
+      20000 v   6000: window [ 8,11]   L   4.5 --   C   8.6 ok
+   inside the window: L 3/9, C 8/9
+
+C  sequential-tanking ladder vs the duo (t_solo 78): C predicts the per-death interval 78/sqrt(min(N,2))
+   N >= 2: 78/sqrt(2) = 55.2 turns per death;  measured middle 54, last 57, first 33
+
+D  T1' (exp1 accounts and panels, S = 0.9416), winner and winner's survivor fraction
+   2000 v 2000: L att 0.242 (483) | C x0.936 att 0.242 (484) | C no factor att 0.151 (301)
+   3000 v 2000: L att 0.763 (2288) | C x0.936 att 0.647 (1941) | C no factor att 0.619 (1858)
+   2000 v 3000: L def 0.727 (2180) | C x0.936 def 0.527 (1580) | C no factor def 0.563 (1688)
+   roles swapped (T7), 2000 v 2000, Mueller attacking: role term -> Mueller's side gets x(1/0.936); account term -> Alpaca keeps it; none -> L/C-no-factor values
+     account term (Alpaca keeps x0.936)    : winner def (attacker = Mueller), survivor fraction 0.242
+     role term (attacker gets it)          : winner att (attacker = Mueller), survivor fraction 0.034
+     no term, C                            : winner def (attacker = Mueller), survivor fraction 0.151
+
+E  T2: N Gatot-led T6 Inf vs ONE T1 Inf (t_unit 63.68): Gatot S2 trigger count the report shows
+     N  sqrt/per-turn  sqrt/per-troop  linear/per-turn  linear/per-troop
+     1             64              64               64                64
+     2             46              92               32                64
+     4             32             128               16                64
+     8             23             184                8                64
+    16             16             256                4                64
+
+F  T3: two Gatot-led T1 Inf targets vs N T6 FC1 Marksmen; 1-target edge is 21 (capped) / 22 (kill)
+   sqrt pooling:  per-troop shields -> edge stays 21/22;  pooled shields (2B) -> N* in (84, 88]
+   linear pooling: per-troop shields -> 21/22;           pooled shields (2B) -> N* in (42, 44]
+
+F2 the 21/22 Marksman knife-edge against Mueller's Gatot under sqrt(N) pooling with a flat budget
+   law clock of one Marksman t1 = 31.3 turns; the knife-edge needs t1 <= 17.6 (a Marksman 1.78x stronger than the law)
+
+T4 (N > 1 rung) and T6b predictions under C
+   T4: packet pooling like the attack -> the skill share of damage is the same at N = 1 and N = 4; a per-hero packet (not pooled) -> its share falls by 1/sqrt(4) = 0.5 at N = 4
+   T6b (N hero-less T1 Inf vs a hero-less Inf + MM duo, t_solo measured in the same session):
+     N=1: C predicts deaths at [78] (t_solo=78 scale); measured vs the Gatot/Vulcanus duo: [78]
+     N=2: C predicts deaths at [56, 111] (t_solo=78 scale); measured vs the Gatot/Vulcanus duo: [33, 90]
+     N=3: C predicts deaths at [56, 111, 166] (t_solo=78 scale); measured vs the Gatot/Vulcanus duo: [33, 87, 144]
+     N=4: C predicts deaths at [56, 111, 166, 221] (t_solo=78 scale); measured vs the Gatot/Vulcanus duo: [33, 87, 141, 198]
+     N=5: C predicts deaths at [56, 111, 166, 221, 276] (t_solo=78 scale); measured vs the Gatot/Vulcanus duo: [33, 87, 141, 195, 252]
+
+G  factorisation spread with the passive, per choice of the uncertain cells
+   Lan->MM  488.7 MM->Inf  90.11 Lan->Inf  90.38: Lancer check   8.0% ->   1.8%   Marksman check  7.7% ->  2.2%
+   Lan->MM  488.7 MM->Inf  90.11 Lan->Inf 111.29: Lancer check  33.0% ->  20.9%   Marksman check  7.7% ->  2.2%
+   Lan->MM  488.7 MM->Inf  91.16 Lan->Inf  90.38: Lancer check   8.0% ->   1.8%   Marksman check  6.4% ->  3.4%
+   Lan->MM  488.7 MM->Inf  91.16 Lan->Inf 111.29: Lancer check  33.0% ->  20.9%   Marksman check  6.4% ->  3.4%
+   Lan->MM  516.3 MM->Inf  90.11 Lan->Inf  90.38: Lancer check   2.3% ->   7.6%   Marksman check  7.7% ->  2.2%
+   Lan->MM  516.3 MM->Inf  90.11 Lan->Inf 111.29: Lancer check  25.9% ->  14.5%   Marksman check  7.7% ->  2.2%
+   Lan->MM  516.3 MM->Inf  91.16 Lan->Inf  90.38: Lancer check   2.3% ->   7.6%   Marksman check  6.4% ->  3.4%
+   Lan->MM  516.3 MM->Inf  91.16 Lan->Inf 111.29: Lancer check  25.9% ->  14.5%   Marksman check  6.4% ->  3.4%
+
+T5a (iii) candidate K(Lan->Inf) values a clean inert-Gatot cell would discriminate
+   factorised from Lan->MM 488.71: no passive  83.66   with passive  92.03
+   factorised from Lan->MM 516.32: no passive  88.39   with passive  97.23
+   budget-gate cell 90.38 (linear pooling vs Gatot); T3 ordinary edge 111.29
+
+H  stage6_validate W6 coin-flip rows whose law winner differs from the observed winner
+   coin-flip rows 16, law winner wrong 11

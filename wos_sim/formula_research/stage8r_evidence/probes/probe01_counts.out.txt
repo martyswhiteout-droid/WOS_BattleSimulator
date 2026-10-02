@@ -1,0 +1,160 @@
+﻿rows: 273
+largest side count: 20000 exp0_beast
+(attN, defN) -> rows:
+   (0, 0) 3
+   (1, 1) 169
+   (1, 2) 10
+   (1, 3) 11
+   (1, 4) 3
+   (1, 5) 1
+   (1, 18) 7
+   (2, 1) 7
+   (2, 2) 14
+   (3, 1) 2
+   (3, 2) 4
+   (4, 2) 3
+   (5, 2) 3
+   (6, 2) 2
+   (10, 10) 1
+   (11, 2) 2
+   (21, 1) 1
+   (22, 1) 1
+   (32, 1) 1
+   (33, 1) 1
+   (40, 1) 1
+   (41, 1) 1
+   (66, 1) 1
+   (67, 1) 1
+   (100, 200) 6
+   (200, 200) 3
+   (204, 1) 1
+   (205, 1) 1
+   (250, 200) 3
+   (300, 200) 3
+   (10000, 10000) 5
+   (20000, 0) 1
+
+== Ahmose_ViperFormation_2026-10-02 (3 multi-unit rows)
+                 1xInfT6 [Gatot                 ] vs                4xInfT1 [Ahmose                ] win=att t=264 rng=[264, 264] det=clean id=AV01_minimart_v_MartysOtherFarm_1v4_T6InfvT1Inf_Gatot_Ahmose
+                 1xInfT6 [Gatot                 ] vs                4xInfT1 [Ahmose                ] win=att t=277 rng=[277, 277] det=clean id=AV02_minimart_v_MartysOtherFarm_1v4_T6InfvT1Inf_Gatot_Ahmose
+                 1xInfT6 [Gatot                 ] vs                4xInfT1 [Ahmose                ] win=att t=287 rng=[287, 287] det=clean id=AV03_minimart_v_MartysOtherFarm_1v4_T6InfvT1Inf_Gatot_Ahmose
+
+== AlpacaGatot_FC1_T6_LanMM (4 multi-unit rows)
+             21xMarT6FC1 [-                     ] vs                1xInfT1 [Gatot                 ] win=def t=1500 rng=[1500, 1500] det=clean id=AlpacaMueller_21v1_FC1T6MMvT1Inf_NoAttackerHero_Gatotlvl1_20
+             22xMarT6FC1 [-                     ] vs                1xInfT1 [Gatot                 ] win=att t=147 rng=[147, 147] det=clean id=AlpacaMueller_22v1_FC1T6MMvT1Inf_NoAttackerHero_Gatotlvl1_20
+             40xLanT6FC1 [-                     ] vs                1xInfT1 [Gatot                 ] win=def t=1500 rng=[1500, 1500] det=clean id=AlpacaMueller_40v1_FC1T6LanvT1Inf_NoAttackerHero_Gatotlvl1_2
+             41xLanT6FC1 [-                     ] vs                1xInfT1 [Gatot                 ] win=att t=286 rng=[286, 286] det=clean id=AlpacaMueller_41v1_FC1T6LanvT1Inf_NoAttackerHero_Gatotlvl1_2
+
+== ENIF (1 multi-unit rows)
+                 1xInfT1 [Gordon                ] vs             2xMarT1FC1 [-                     ] win=def t=None rng=[52, 53] det=gordon id=ENIF1b_R03_MuellerGordon_T1Inf_v_AlpacaFC1T1MM_20260717_0046
+
+== FarSeerGatot_v3 (1 multi-unit rows)
+         1xLanT1+1xMarT3 [-                     ] vs                1xInfT2 [Gatot                 ] win=def t=49 rng=[49, 49] det=clean id=LabRat_2v1_T1LanT3MMvT2Inf_NoAttackerHero_Gatotlvl1_20260712
+
+== Lab Rat (7 multi-unit rows)
+                 1xInfT1 [Gatot                 ] vs               18xInfT1 [-                     ] win=def t=1500 rng=[1500, 1500] det=clean id=FarSeer_Beast_1v18_T1InfvT1Inf_Att+10L_Gatotlvl1_NoDefenderH
+                 1xInfT1 [Gatot                 ] vs               18xInfT1 [-                     ] win=def t=1500 rng=[1500, 1500] det=clean id=FarSeer_Beast_1v18_T1InfvT1Inf_Att+21.6L+53.2H_Gatotlvl1_NoD
+                 1xInfT1 [Gatot                 ] vs               18xInfT1 [-                     ] win=def t=1500 rng=[1500, 1500] det=clean id=FarSeer_Beast_1v18_T1InfvT1Inf_Att+21.6L_Gatotlvl1_NoDefende
+                 1xInfT1 [Gatot                 ] vs               18xInfT1 [-                     ] win=att t=1411 rng=[1411, 1411] det=clean id=FarSeer_Beast_1v18_T1InfvT1Inf_Att+32.7L+53.2H_Gatotlvl1_NoD
+                 1xInfT1 [Gatot                 ] vs               18xInfT1 [-                     ] win=def t=1500 rng=[1500, 1500] det=clean id=FarSeer_Beast_1v18_T1InfvT1Inf_Gatotlvl1_NoDefenderHero_2026
+                 1xInfT2 [Gatot                 ] vs               18xInfT1 [-                     ] win=att t=1255 rng=[1255, 1255] det=clean id=FarSeer_Beast_1v18_T2InfvT1Inf_Gatotlvl1_NoDefenderHero_2026
+                 1xInfT6 [Gatot                 ] vs               18xInfT1 [-                     ] win=att t=486 rng=[486, 486] det=clean id=FarSeer_Beast_1v18_T6InfvT1Inf_Gatotlvl1_NoDefenderHero_2026
+
+== Meuller_Alpaca_v5_8_Battle (8 multi-unit rows)
+        1xInfT1+10xMarT1 [Gatot                 ] vs        1xInfT1+1xMarT1 [Gatot,Vulcanus        ] win=def t=None rng=None det=vulcan id=ColonelMuller_11v2_T1Inf+10T1MMvT1Inf+T1MM_Gatot+NoMMHero_Ga
+                 1xInfT1 [Gatot                 ] vs        1xInfT1+1xMarT1 [Gatot,Vulcanus        ] win=def t=78 rng=[78, 78] det=vulcan id=ColonelMuller_1v2_T1InfvT1Inf+T1MM_Gatot_Gatot+Vulcanus_2026
+         1xInfT1+1xLanT1 [Gatot                 ] vs        1xInfT1+1xMarT1 [Gatot,Vulcanus        ] win=def t=None rng=None det=vulcan id=ColonelMuller_2v2_T1Inf+T1LanvT1Inf+T1MM_Gatot_Gatot+Vulcanu
+         1xInfT1+1xMarT1 [Gatot                 ] vs        1xInfT1+1xMarT1 [Gatot,Vulcanus        ] win=def t=None rng=None det=vulcan id=ColonelMuller_2v2_T1Inf+T1MMvT1Inf+T1MM_Gatot+NoMMHero_Gatot
+         1xInfT1+2xMarT1 [Gatot                 ] vs        1xInfT1+1xMarT1 [Gatot,Vulcanus        ] win=def t=None rng=None det=vulcan id=ColonelMuller_3v2_T1Inf+2T1MMvT1Inf+T1MM_Gatot+NoMMHero_Gato
+         1xInfT1+3xMarT1 [Gatot                 ] vs        1xInfT1+1xMarT1 [Gatot,Vulcanus        ] win=def t=None rng=None det=vulcan id=ColonelMuller_4v2_T1Inf+3T1MMvT1Inf+T1MM_Gatot+NoMMHero_Gato
+         1xInfT1+4xMarT1 [Gatot                 ] vs        1xInfT1+1xMarT1 [Gatot,Vulcanus        ] win=def t=None rng=None det=vulcan id=ColonelMuller_5v2_T1Inf+4T1MMvT1Inf+T1MM_Gatot+NoMMHero_Gato
+         1xInfT1+5xMarT1 [Gatot                 ] vs        1xInfT1+1xMarT1 [Gatot,Vulcanus        ] win=def t=None rng=None det=vulcan id=ColonelMuller_6v2_T1Inf+5T1MMvT1Inf+T1MM_Gatot+NoMMHero_Gato
+
+== MuellerAlpaca (7 multi-unit rows)
+                 3xMarT6 [Vulcanus              ] vs                1xInfT1 [Gatot                 ] win=att t=4 rng=[4, 4] det=vulcan id=Alpaca_3v1_FC1T6MMvT1Inf_Vulcanus_GatotAurad_20260719_120930
+                32xMarT3 [-                     ] vs                1xInfT1 [Gatot                 ] win=def t=1500 rng=[1500, 1500] det=clean id=LabRat_32v1_T3MMvT1Inf_NoAttackerHero_Gatotlvl1_20260712_213
+                33xMarT3 [-                     ] vs                1xInfT1 [Gatot                 ] win=att t=186 rng=[186, 186] det=clean id=LabRat_33v1_T3MMvT1Inf_NoAttackerHero_Gatotlvl1_20260712_213
+                66xLanT3 [-                     ] vs                1xInfT1 [Gatot                 ] win=def t=1500 rng=[1500, 1500] det=clean id=LabRat_66v1_T3LanvT1Inf_NoAttackerHero_Gatotlvl1_20260712_21
+                67xLanT3 [-                     ] vs                1xInfT1 [Gatot                 ] win=att t=334 rng=[334, 334] det=clean id=LabRat_67v1_T3LanvT1Inf_NoAttackerHero_Gatotlvl1_20260712_21
+               204xLanT6 [-                     ] vs                1xInfT1 [Gatot                 ] win=def t=1500 rng=[1500, 1500] det=clean id=MuellerAlpaca_204v1_T6LanvFC1T1Inf_AttLanA+179.1D+169.2L+105
+               205xLanT6 [-                     ] vs                1xInfT1 [Gatot                 ] win=att t=575 rng=[575, 575] det=clean id=MuellerAlpaca_205v1_T6LanvFC1T1Inf_AttLanA+179.1D+169.2L+105
+
+== MuellerAlpaca_Gatot_2v2 (16 multi-unit rows)
+                 1xInfT1 [Gatot                 ] vs        1xInfT1+1xMarT1 [Gatot,Vulcanus        ] win=def t=78 rng=[78, 78] det=vulcan id=ColonelMuller_1v2_T1InfvT1Inf+T1MM_Gatot_Gatot+Vulcanus_2026
+                 1xMarT1 [-                     ] vs  1xInfT1FC1+1xMarT1FC1 [Gatot,Vulcanus        ] win=def t=3 rng=[3, 3] det=vulcan id=ColonelMuller_1v2_T1MMvFC1T1Inf+FC1T1MM_NoHeroes_Gatot+Vulca
+                 1xInfT1 [-                     ] vs        1xInfT1+1xMarT1 [Gatot,Vulcanus        ] win=def t=6 rng=[6, 6] det=vulcan id=ColonelMuller_1v2_T1MMvT1Inf+T1MM_NoHeroes_Gatot+Vulcanus_20
+                 2xMarT1 [-                     ] vs  1xInfT1FC1+1xMarT1FC1 [Gatot,Vulcanus        ] win=def t=3 rng=[3, 3] det=vulcan id=ColonelMuller_2v2_2T1MMvFC1T1Inf+FC1T1MM_NoHeroes_Gatot+Vulc
+         1xInfT1+1xMarT1 [Gatot                 ] vs        1xInfT1+1xMarT1 [Gatot,Vulcanus        ] win=def t=None rng=[31, 33] det=vulcan id=ColonelMuller_2v2_T1Inf+T1MMvT1Inf+T1MM_Gatot+NoMMHero_Gatot
+                 2xInfT1 [Gatot                 ] vs  1xInfT1FC1+1xMarT1FC1 [Gatot,Vulcanus        ] win=def t=90 rng=[90, 90] det=vulcan id=MuellerAlpaca_2v2_2T1InfvFC1T1Inf_FC1T1MM_GatotvGatot_Vulcan
+                 3xInfT1 [-                     ] vs  1xInfT1FC1+1xMarT1FC1 [Gatot,Vulcanus        ] win=def t=144 rng=None det=vulcan id=manual_ladder_n3_inf
+                 4xInfT1 [-                     ] vs  1xInfT1FC1+1xMarT1FC1 [Gatot,Vulcanus        ] win=def t=198 rng=None det=vulcan id=manual_ladder_n4_inf
+                 5xInfT1 [-                     ] vs  1xInfT1FC1+1xMarT1FC1 [Gatot,Vulcanus        ] win=def t=252 rng=None det=vulcan id=manual_ladder_n5_inf
+        1xInfT1+10xLanT1 [-                     ] vs  1xInfT1FC1+1xMarT1FC1 [Gatot,Vulcanus        ] win=def t=47 rng=None det=vulcan id=manual_mixed_1_infantry_10_lancer
+         1xInfT1+2xLanT1 [-                     ] vs  1xInfT1FC1+1xMarT1FC1 [Gatot,Vulcanus        ] win=def t=36 rng=None det=vulcan id=manual_mixed_1_infantry_2_lancer
+         1xInfT1+3xLanT1 [-                     ] vs  1xInfT1FC1+1xMarT1FC1 [Gatot,Vulcanus        ] win=def t=37 rng=None det=vulcan id=manual_mixed_1_infantry_3_lancer
+         1xInfT1+4xLanT1 [-                     ] vs  1xInfT1FC1+1xMarT1FC1 [Gatot,Vulcanus        ] win=def t=39 rng=None det=vulcan id=manual_mixed_1_infantry_4_lancer
+         1xInfT1+5xLanT1 [-                     ] vs  1xInfT1FC1+1xMarT1FC1 [Gatot,Vulcanus        ] win=def t=40 rng=None det=vulcan id=manual_mixed_1_infantry_5_lancer
+                 2xInfT1 [-                     ] vs  1xInfT1FC1+1xMarT1FC1 [Gatot,Vulcanus        ] win=def t=8 rng=None det=vulcan id=manual_mixed_2_naked_infantry
+                 3xMarT1 [-                     ] vs  1xInfT1FC1+1xMarT1FC1 [Gatot,Vulcanus        ] win=def t=5 rng=None det=vulcan id=manual_mixed_3_naked_marksman
+
+== NanoMart (32 multi-unit rows)
+               100xInfT6 [-                     ] vs              200xInfT6 [-                     ] win=def t=None rng=None det=clean id=NanoMart_100_NoHero
+               100xInfT6 [SeoYoon               ] vs              200xInfT6 [-                     ] win=def t=None rng=None det=clean id=NanoMart_100_SeoYoonlvl1
+               100xInfT6 [SeoYoon               ] vs              200xInfT6 [-                     ] win=def t=None rng=None det=clean id=NanoMart_100_SeoYoonlvl2
+               100xInfT6 [SeoYoon               ] vs              200xInfT6 [-                     ] win=def t=None rng=None det=clean id=NanoMart_100_SeoYoonlvl3
+               100xInfT6 [SeoYoon               ] vs              200xInfT6 [Vulcanus              ] win=def t=None rng=[210, 212] det=vulcan id=NanoMart_100_SeoYoonlvl3_Vulcanus
+               100xInfT6 [-                     ] vs              200xInfT6 [Vulcanus              ] win=def t=None rng=[207, 209] det=vulcan id=NanoMart_100_Vulcanus
+                10xInfT6 [SeoYoon               ] vs               10xInfT6 [Vulcanus              ] win=att t=None rng=[402, 404] det=vulcan id=NanoMart_10v10_SeoYoonlvl3_Vulcanus
+                 1xInfT1 [SeoYoon               ] vs                2xInfT1 [Vulcanus              ] win=def t=None rng=[192, 194] det=vulcan id=NanoMart_1v2_T1InfvT1Inf_SeoYoonlvl3_Vulcanus
+                 1xInfT1 [SeoYoon               ] vs                2xLanT1 [Vulcanus              ] win=def t=None rng=[63, 65] det=vulcan id=NanoMart_1v2_T1InfvT1Lan_SeoYoonlvl3_Vulcanus
+                 1xLanT1 [SeoYoon               ] vs                2xInfT1 [Vulcanus              ] win=def t=None rng=[57, 59] det=vulcan id=NanoMart_1v2_T1LanvT1Inf_SeoYoonlvl3_Vulcanus
+                 1xLanT1 [SeoYoon               ] vs                2xLanT1 [Vulcanus              ] win=def t=None rng=[21, 23] det=vulcan id=NanoMart_1v2_T1LanvT1Lan_SeoYoonlvl3_Vulcanus
+                 1xMarT1 [Vulcanus              ] vs                2xMarT1 [Vulcanus              ] win=def t=None rng=[9, 11] det=vulcan id=NanoMart_1v2_T1MMvT1MM_VulcanusVsVulcanus
+               200xInfT6 [-                     ] vs              200xInfT6 [-                     ] win=att t=None rng=None det=clean id=NanoMart_200_NoHero
+               200xInfT6 [SeoYoon               ] vs              200xInfT6 [-                     ] win=att t=None rng=None det=clean id=NanoMart_200_SeoYoonlvl3
+               200xInfT6 [-                     ] vs              200xInfT6 [Vulcanus              ] win=def t=None rng=[381, 383] det=vulcan id=NanoMart_200_Vulcanus
+               250xInfT6 [-                     ] vs              200xInfT6 [-                     ] win=att t=None rng=None det=clean id=NanoMart_250_NoHero
+               250xInfT6 [SeoYoon               ] vs              200xInfT6 [-                     ] win=att t=None rng=None det=clean id=NanoMart_250_SeoYoonlvl3
+               250xInfT6 [-                     ] vs              200xInfT6 [Vulcanus              ] win=att t=None rng=[357, 359] det=vulcan id=NanoMart_250_Vulcanus
+                 2xInfT1 [SeoYoon               ] vs                1xInfT1 [Vulcanus              ] win=att t=None rng=[186, 188] det=vulcan id=NanoMart_2v1_T1InfvT1Inf_SeoYoonlvl3_Vulcanus
+                 2xInfT1 [SeoYoon               ] vs                1xLanT1 [Vulcanus              ] win=att t=None rng=[57, 59] det=vulcan id=NanoMart_2v1_T1InfvT1Lan_SeoYoonlvl3_Vulcanus
+                 2xLanT1 [SeoYoon               ] vs                1xInfT1 [Vulcanus              ] win=att t=None rng=[63, 65] det=vulcan id=NanoMart_2v1_T1LanvT1Inf_SeoYoonlvl3_Vulcanus
+                 2xLanT1 [SeoYoon               ] vs                1xLanT1 [Vulcanus              ] win=att t=None rng=[21, 23] det=vulcan id=NanoMart_2v1_T1LanvT1Lan_SeoYoonlvl3_Vulcanus
+                 2xLanT1 [SeoYoon               ] vs                1xMarT1 [Vulcanus              ] win=def t=None rng=[6, 8] det=vulcan id=NanoMart_2v1_T1LanvT1MM_SeoYoonlvl3_Vulcanus
+                 2xMarT1 [SeoYoon               ] vs                1xMarT1 [Vulcanus              ] win=def t=None rng=[9, 11] det=vulcan id=NanoMart_2v1_T1MMvT1MM_SeoYoonlvl3_Vulcanus
+               300xInfT6 [-                     ] vs              200xInfT6 [-                     ] win=att t=None rng=None det=clean id=NanoMart_300_NoHero
+               300xInfT6 [SeoYoon               ] vs              200xInfT6 [-                     ] win=att t=None rng=None det=clean id=NanoMart_300_SeoYoonlvl3
+               300xInfT6 [-                     ] vs              200xInfT6 [Vulcanus              ] win=att t=None rng=[297, 299] det=vulcan id=NanoMart_300_Vulcanus
+                 1xInfT1 [SeoYoon               ] vs                3xInfT1 [Vulcanus              ] win=def t=None rng=[156, 158] det=vulcan id=NanoMart_SetC_1v3_T1InfvT1Inf_SeoYoonlvl3_Vulcanus
+                 1xInfT1 [SeoYoon               ] vs                5xInfT1 [Vulcanus              ] win=def t=None rng=[120, 122] det=vulcan id=NanoMart_SetC_1v5_T1InfvT1Inf_SeoYoonlvl3_Vulcanus
+                 2xInfT1 [SeoYoon               ] vs                2xInfT1 [Vulcanus              ] win=att t=None rng=[318, 320] det=vulcan id=NanoMart_SetC_2v2_T1InfvT1Inf_SeoYoonlvl3_Vulcanus
+                 2xLanT1 [SeoYoon               ] vs                2xLanT1 [Vulcanus              ] win=att t=None rng=[36, 38] det=vulcan id=NanoMart_SetC_2v2_T1LanvT1Lan_SeoYoonlvl3_Vulcanus
+                 3xInfT1 [SeoYoon               ] vs                1xInfT1 [Vulcanus              ] win=att t=None rng=[153, 155] det=vulcan id=NanoMart_SetC_3v1_T1InfvT1Inf_SeoYoonlvl3_Vulcanus
+
+== Norah_Ahmose_2026-09-29 (10 multi-unit rows)
+                 1xInfT6 [Gatot                 ] vs                3xInfT1 [Ahmose                ] win=att t=673 rng=[673, 673] det=clean id=A01_minimart_v_ColonelMueller_1v3_T6InfvT1Inf_Gatot_1xAhmose
+                 1xInfT6 [Gatot                 ] vs                3xInfT1 [Ahmose                ] win=att t=673 rng=[673, 673] det=clean id=A02_minimart_v_ColonelMueller_1v3_T6InfvT1Inf_Gatot_2xAhmose
+                 1xInfT6 [Gatot                 ] vs                3xInfT1 [Ahmose                ] win=att t=673 rng=[673, 673] det=clean id=A03_minimart_v_nanomart_1v3_T6InfvT1Inf_Gatot_3xAhmose_Capta
+                 1xInfT6 [Gatot                 ] vs                3xInfT1 [-                     ] win=att t=458 rng=[458, 458] det=clean id=A04_minimart_v_ColonelMueller_1v3_T6InfvT1Inf_Gatot_NoDefend
+                 1xInfT6 [Gatot                 ] vs                3xInfT1 [Ahmose                ] win=att t=705 rng=[705, 705] det=clean id=A05_minimart_v_ColonelMueller_1v3_T6InfvT1Inf_Gatot_3xAhmose
+                 1xInfT6 [Gatot                 ] vs                3xInfT1 [Ahmose                ] win=att t=705 rng=[705, 705] det=clean id=A06_minimart_v_nanomart_1v3_T6InfvT1Inf_Gatot_1xAhmose_Capta
+                 1xInfT1 [Gatot                 ] vs                3xInfT1 [-                     ] win=att t=281 rng=[281, 281] det=clean id=N01_MartysOtherFarm_v_MartysAssistant_1v3_T1InfvT1Inf_Gatot_
+                 1xInfT1 [Gatot                 ] vs                3xInfT1 [Norah                 ] win=att t=289 rng=[289, 289] det=clean id=N02_MartysOtherFarm_v_MartysAssistant_1v3_T1InfvT1Inf_Gatot_
+                 1xInfT1 [Gatot                 ] vs                3xInfT1 [Norah                 ] win=att t=297 rng=[297, 297] det=clean id=N03_MartysOtherFarm_v_MartysAssistant_1v3_T1InfvT1Inf_Gatot_
+                 1xInfT1 [Gatot                 ] vs                3xInfT1 [Norah                 ] win=att t=306 rng=[306, 306] det=clean id=N04_MartysOtherFarm_v_MartysAssistant_1v3_T1InfvT1Inf_Gatot_
+
+== Vulcanus_TrueStrike_2026-10-01 (6 multi-unit rows)
+         1xInfT6+1xMarT1 [Gatot,Vulcanus        ] vs                2xInfT1 [Gatot                 ] win=att t=833 rng=[833, 833] det=vulcan id=V01_minimart_v_MartysOtherFarm_2v2_T6Inf+T1MMvT1Inf_Gatot+Vu
+         1xInfT6+1xMarT1 [Gatot,Vulcanus        ] vs                2xInfT1 [Gatot                 ] win=att t=510 rng=[510, 510] det=vulcan id=V02_minimart_v_MartysOtherFarm_2v2_T6Inf+T1MMvT1Inf_Gatot+Vu
+         1xInfT6+1xMarT1 [Gatot,Vulcanus        ] vs                2xInfT1 [-                     ] win=att t=12 rng=[12, 12] det=vulcan id=V03_minimart_v_MartysOtherFarm_2v2_T6Inf+T1MMvT1Inf_Gatot+Vu
+         1xInfT6+1xMarT1 [Gatot,Vulcanus        ] vs                2xInfT1 [Gatot                 ] win=att t=22 rng=[22, 22] det=vulcan id=V04_minimart_v_nanomart_2v2_T6Inf+T1MMvT1Inf_Gatot+VulcanusS
+         1xInfT6+1xMarT1 [Gatot,Vulcanus        ] vs                2xInfT1 [Gatot                 ] win=att t=255 rng=[255, 255] det=vulcan id=V05_minimart_v_MartysOtherFarm_2v2_T6Inf+T1MMvT1Inf_Gatot+Vu
+         1xInfT6+1xMarT1 [Gatot,Vulcanus        ] vs                2xInfT1 [Gatot                 ] win=att t=138 rng=[138, 138] det=vulcan id=V06_minimart_v_MartysOtherFarm_2v2_T6Inf+T1MMvT1Inf_Gatot+Vu
+
+== legacy (6 multi-unit rows)
+          20000xInfTNone [-                     ] vs                        [-                     ] win=def t=None rng=None det=legacy id=exp0_beast
+          10000xLanTNone [-                     ] vs         10000xMarTNone [-                     ] win=att t=None rng=None det=legacy id=exp3a_lancer
+          10000xInfTNone [-                     ] vs         10000xLanTNone [-                     ] win=att t=None rng=None det=legacy id=exp4_inf_vs_lancer
+          10000xInfTNone [-                     ] vs         10000xLanTNone [-                     ] win=att t=None rng=None det=legacy id=exp4b_inf_vs_lancer_mueller_updated
+          10000xInfTNone [-                     ] vs         10000xLanTNone [-                     ] win=att t=None rng=None det=legacy id=exp4c_inf_vs_lancer_gordon
+          10000xInfTNone [-                     ] vs         10000xMarTNone [-                     ] win=att t=None rng=None det=legacy id=exp5_inf_vs_marksman

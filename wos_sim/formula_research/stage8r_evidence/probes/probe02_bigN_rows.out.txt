@@ -1,0 +1,481 @@
+﻿====================================================================================================
+AlpacaMueller_21v1_FC1T6MMvT1Inf_NoAttackerHero_Gatotlvl1_20260712_194705 | AlpacaGatot_FC1_T6_LanMM | clean | []
+  source: wos_sim/data/experiments/AlpacaGatot_FC1_T6_LanMM/AlpacaMueller_21v1_FC1T6MMvT1Inf_NoAttackerHero_Gatotlvl1_20260712_194705.json
+  attacker: Alpaca heroes=[]
+     21 x Marksman T6 fc=1 base={'A': 11, 'D': 7, 'L': 12, 'H': 7} panel={'Attack': 176.2, 'Defense': 166.0, 'Lethality': 129.1, 'Health': 129.0} eff={'A': 30.382, 'D': 18.62, 'L': 27.492, 'H': 16.03}
+     casualties={'troops': 21, 'losses': 0, 'injured': 4, 'lightly_injured': 6, 'survivors': 11, 'kills': 0}
+  defender: Colonel Mueller heroes=[('Gatot', '1', 1, 1), ('Gatot', '2', 1, 1500), ('Gatot', '3', 1, 1)]
+     1 x Infantry T1 fc=None base={'A': 1, 'D': 4, 'L': 1, 'H': 6} panel={'Attack': 481.0, 'Defense': 479.2, 'Lethality': 112.0, 'Health': 108.7} eff={'A': 5.81, 'D': 23.168, 'L': 2.12, 'H': 12.522}
+     casualties={'troops': 1, 'losses': 0, 'injured': 0, 'lightly_injured': 0, 'survivors': 1, 'kills': 4}
+  outcome: {'winner': 'defender', 'turns': 1500, 'turns_range': [1500, 1500], 'turn_method': 'gatot_kings_bestowal_trigger_count', 'clock': {'side': 'defender', 'hero': 'Gatot', 'skill': "King's Bestowal", 'triggers': 1500}}
+  notes: 21 FC1 Lv.6.0 Marksman attacker Alpaca versus 1 ordinary Lv.1.0 Infantry defender Colonel Mueller with Gatot.
+====================================================================================================
+AlpacaMueller_22v1_FC1T6MMvT1Inf_NoAttackerHero_Gatotlvl1_20260712_194558 | AlpacaGatot_FC1_T6_LanMM | clean | []
+  source: wos_sim/data/experiments/AlpacaGatot_FC1_T6_LanMM/AlpacaMueller_22v1_FC1T6MMvT1Inf_NoAttackerHero_Gatotlvl1_20260712_194558.json
+  attacker: Alpaca heroes=[]
+     22 x Marksman T6 fc=1 base={'A': 11, 'D': 7, 'L': 12, 'H': 7} panel={'Attack': 176.2, 'Defense': 166.0, 'Lethality': 129.1, 'Health': 129.0} eff={'A': 30.382, 'D': 18.62, 'L': 27.492, 'H': 16.03}
+     casualties={'troops': 22, 'losses': 0, 'injured': 0, 'lightly_injured': 0, 'survivors': 22, 'kills': 1}
+  defender: Colonel Mueller heroes=[('Gatot', '1', 1, 1), ('Gatot', '2', 1, 147), ('Gatot', '3', 1, 1)]
+     1 x Infantry T1 fc=None base={'A': 1, 'D': 4, 'L': 1, 'H': 6} panel={'Attack': 481.0, 'Defense': 479.2, 'Lethality': 112.0, 'Health': 108.7} eff={'A': 5.81, 'D': 23.168, 'L': 2.12, 'H': 12.522}
+     casualties={'troops': 1, 'losses': 0, 'injured': 1, 'lightly_injured': 0, 'survivors': 0, 'kills': 0}
+  outcome: {'winner': 'attacker', 'turns': 147, 'turns_range': [147, 147], 'turn_method': 'gatot_kings_bestowal_trigger_count', 'clock': {'side': 'defender', 'hero': 'Gatot', 'skill': "King's Bestowal", 'triggers': 147}}
+  notes: 22 FC1 Lv.6.0 Marksman attacker Alpaca versus 1 ordinary Lv.1.0 Infantry defender Colonel Mueller with Gatot.
+====================================================================================================
+AlpacaMueller_40v1_FC1T6LanvT1Inf_NoAttackerHero_Gatotlvl1_20260712_unknown | AlpacaGatot_FC1_T6_LanMM | clean | []
+  source: wos_sim/data/experiments/AlpacaGatot_FC1_T6_LanMM/AlpacaMueller_40v1_FC1T6LanvT1Inf_NoAttackerHero_Gatotlvl1_20260712_unknown.json
+  attacker: Alpaca heroes=[]
+     40 x Lancer T6 fc=1 base={'A': 10, 'D': 8, 'L': 11, 'H': 7} panel={'Attack': 182.7, 'Defense': 163.0, 'Lethality': 135.5, 'Health': 134.1} eff={'A': 28.27, 'D': 21.04, 'L': 25.905, 'H': 16.387}
+     casualties={'troops': 40, 'losses': 0, 'injured': 3, 'lightly_injured': None, 'survivors': None, 'kills': 0}
+  defender: Colonel Mueller heroes=[('Gatot', '1', 1, 1), ('Gatot', '2', 1, 1500), ('Gatot', '3', 1, 1)]
+     1 x Infantry T1 fc=None base={'A': 1, 'D': 4, 'L': 1, 'H': 6} panel={'Attack': 481.0, 'Defense': 479.2, 'Lethality': 112.0, 'Health': 108.7} eff={'A': 5.81, 'D': 23.168, 'L': 2.12, 'H': 12.522}
+     casualties={'troops': 1, 'losses': 0, 'injured': 0, 'lightly_injured': None, 'survivors': 1, 'kills': 3}
+  outcome: {'winner': 'defender', 'turns': 1500, 'turns_range': [1500, 1500], 'turn_method': 'gatot_kings_bestowal_trigger_count', 'clock': {'side': 'defender', 'hero': 'Gatot', 'skill': "King's Bestowal", 'triggers': 1500}}
+  notes: 40 FC1 Lv.6.0 Lancer attacker Alpaca versus 1 ordinary Lv.1.0 Infantry defender Colonel Mueller with Gatot.
+====================================================================================================
+AlpacaMueller_41v1_FC1T6LanvT1Inf_NoAttackerHero_Gatotlvl1_20260712_200204 | AlpacaGatot_FC1_T6_LanMM | clean | []
+  source: wos_sim/data/experiments/AlpacaGatot_FC1_T6_LanMM/AlpacaMueller_41v1_FC1T6LanvT1Inf_NoAttackerHero_Gatotlvl1_20260712_200204.json
+  attacker: Alpaca heroes=[]
+     41 x Lancer T6 fc=1 base={'A': 10, 'D': 8, 'L': 11, 'H': 7} panel={'Attack': 182.7, 'Defense': 163.0, 'Lethality': 135.5, 'Health': 134.1} eff={'A': 28.27, 'D': 21.04, 'L': 25.905, 'H': 16.387}
+     casualties={'troops': 41, 'losses': 0, 'injured': 1, 'lightly_injured': 0, 'survivors': 40, 'kills': 1}
+  defender: Colonel Mueller heroes=[('Gatot', '1', 1, 1), ('Gatot', '2', 1, 286), ('Gatot', '3', 1, 1)]
+     1 x Infantry T1 fc=None base={'A': 1, 'D': 4, 'L': 1, 'H': 6} panel={'Attack': 481.0, 'Defense': 479.2, 'Lethality': 112.0, 'Health': 108.7} eff={'A': 5.81, 'D': 23.168, 'L': 2.12, 'H': 12.522}
+     casualties={'troops': 1, 'losses': 0, 'injured': 1, 'lightly_injured': 0, 'survivors': 0, 'kills': 1}
+  outcome: {'winner': 'attacker', 'turns': 286, 'turns_range': [286, 286], 'turn_method': 'gatot_kings_bestowal_trigger_count', 'clock': {'side': 'defender', 'hero': 'Gatot', 'skill': "King's Bestowal", 'triggers': 286}}
+  notes: 41 FC1 Lv.6.0 Lancer attacker Alpaca versus 1 ordinary Lv.1.0 Infantry defender Colonel Mueller with Gatot.
+====================================================================================================
+FarSeer_Beast_1v18_T1InfvT1Inf_Att+10L_Gatotlvl1_NoDefenderHero_20260712_021010 | Lab Rat | clean | ['lh_panel_uncaptured', 'beast_mapping_assumed']
+  source: wos_sim/data/experiments/Lab Rat/FarSeer_Beast_1v18_T1InfvT1Inf_Att+10L_Gatotlvl1_NoDefenderHero_20260712_021010.json
+  attacker: Far Seer heroes=[('Gatot', '1', 1, 1), ('Gatot', '2', 1, 1500)]
+     1 x Infantry T1 fc=None base={'A': 1, 'D': 4, 'L': 1, 'H': 6} panel={'Attack': 188.6, 'Defense': 186.6, 'Lethality': 10.0} eff={'A': 2.886, 'D': 11.464, 'L': 1.1, 'H': 6}
+     casualties={'troops': 1, 'losses': 0, 'injured': 0, 'lightly_injured': 0, 'survivors': 1, 'kills': 15}
+  defender: Lv. 1 Cave Hyena heroes=[]
+     18 x Infantry T1 fc=None base={'A': 1, 'D': 4, 'L': 1, 'H': 6} panel={'Attack': 0.0, 'Defense': 0.0, 'Lethality': 0.0} eff={'A': 1.0, 'D': 4.0, 'L': 1.0, 'H': 6}
+     casualties={'troops': 18, 'losses': 15, 'injured': 0, 'lightly_injured': 0, 'survivors': 3, 'kills': 0}
+  outcome: {'winner': 'defender', 'turns': 1500, 'turns_range': [1500, 1500], 'turn_method': 'gatot_kings_bestowal_trigger_count', 'clock': {'side': 'attacker', 'hero': 'Gatot', 'skill': "King's Bestowal", 'triggers': 1500}}
+  notes: 1 Lv 1.0 Infantry attacker with Gatot level 1 versus 18 Lv 1.0 Cave Hyenas, treated as 18 T1 Infantry. Modifier label: Att+10L.
+====================================================================================================
+FarSeer_Beast_1v18_T1InfvT1Inf_Att+21.6L+53.2H_Gatotlvl1_NoDefenderHero_UserSummary | Lab Rat | clean | ['lh_panel_uncaptured', 'beast_mapping_assumed']
+  source: wos_sim/data/experiments/Lab Rat/FarSeer_Beast_1v18_T1InfvT1Inf_Att+21.6L+53.2H_Gatotlvl1_NoDefenderHero_UserSummary.json
+  attacker: Far Seer heroes=[('Gatot', '1', 1, 1), ('Gatot', '2', 1, 1500)]
+     1 x Infantry T1 fc=None base={'A': 1, 'D': 4, 'L': 1, 'H': 6} panel=None eff={'A': 1, 'D': 4, 'L': 1, 'H': 6}
+     casualties={'troops': 1, 'losses': 0, 'injured': 0, 'lightly_injured': 0, 'survivors': 1, 'kills': 17}
+  defender: Lv. 1 Cave Hyena heroes=[]
+     18 x Infantry T1 fc=None base={'A': 1, 'D': 4, 'L': 1, 'H': 6} panel={'Attack': 0.0, 'Defense': 0.0} eff={'A': 1.0, 'D': 4.0, 'L': 1, 'H': 6}
+     casualties={'troops': 18, 'losses': 17, 'injured': 0, 'lightly_injured': 0, 'survivors': 1, 'kills': 0}
+  outcome: {'winner': 'defender', 'turns': 1500, 'turns_range': [1500, 1500], 'turn_method': 'gatot_kings_bestowal_trigger_count', 'clock': {'side': 'attacker', 'hero': 'Gatot', 'skill': "King's Bestowal", 'triggers': 1500}}
+  notes: 1 Lv 1.0 Infantry attacker with Gatot level 1 versus 18 Lv 1.0 Cave Hyenas, treated as 18 T1 Infantry. Modifier label: Att+21.6L+53.2H.
+====================================================================================================
+FarSeer_Beast_1v18_T1InfvT1Inf_Att+21.6L_Gatotlvl1_NoDefenderHero_20260712_021112 | Lab Rat | clean | ['lh_panel_uncaptured', 'beast_mapping_assumed']
+  source: wos_sim/data/experiments/Lab Rat/FarSeer_Beast_1v18_T1InfvT1Inf_Att+21.6L_Gatotlvl1_NoDefenderHero_20260712_021112.json
+  attacker: Far Seer heroes=[('Gatot', '1', 1, 1), ('Gatot', '2', 1, 1500)]
+     1 x Infantry T1 fc=None base={'A': 1, 'D': 4, 'L': 1, 'H': 6} panel={'Attack': 188.6, 'Defense': 186.6, 'Lethality': 21.6} eff={'A': 2.886, 'D': 11.464, 'L': 1.216, 'H': 6}
+     casualties={'troops': 1, 'losses': 0, 'injured': 0, 'lightly_injured': 0, 'survivors': 1, 'kills': 17}
+  defender: Lv. 1 Cave Hyena heroes=[]
+     18 x Infantry T1 fc=None base={'A': 1, 'D': 4, 'L': 1, 'H': 6} panel={'Attack': 0.0, 'Defense': 0.0, 'Lethality': 0.0} eff={'A': 1.0, 'D': 4.0, 'L': 1.0, 'H': 6}
+     casualties={'troops': 18, 'losses': 17, 'injured': 0, 'lightly_injured': 0, 'survivors': 1, 'kills': 0}
+  outcome: {'winner': 'defender', 'turns': 1500, 'turns_range': [1500, 1500], 'turn_method': 'gatot_kings_bestowal_trigger_count', 'clock': {'side': 'attacker', 'hero': 'Gatot', 'skill': "King's Bestowal", 'triggers': 1500}}
+  notes: 1 Lv 1.0 Infantry attacker with Gatot level 1 versus 18 Lv 1.0 Cave Hyenas, treated as 18 T1 Infantry. Modifier label: Att+21.6L.
+====================================================================================================
+FarSeer_Beast_1v18_T1InfvT1Inf_Att+32.7L+53.2H_Gatotlvl1_NoDefenderHero_20260712_021542 | Lab Rat | clean | ['beast_mapping_assumed']
+  source: wos_sim/data/experiments/Lab Rat/FarSeer_Beast_1v18_T1InfvT1Inf_Att+32.7L+53.2H_Gatotlvl1_NoDefenderHero_20260712_021542.json
+  attacker: Far Seer heroes=[('Gatot', '1', 1, 1), ('Gatot', '2', 1, 1411)]
+     1 x Infantry T1 fc=None base={'A': 1, 'D': 4, 'L': 1, 'H': 6} panel={'Attack': 188.6, 'Defense': 186.6, 'Lethality': 32.7, 'Health': 53.2} eff={'A': 2.886, 'D': 11.464, 'L': 1.327, 'H': 9.192}
+     casualties={'troops': 1, 'losses': 0, 'injured': 0, 'lightly_injured': 0, 'survivors': 1, 'kills': 18}
+  defender: Lv. 1 Cave Hyena heroes=[]
+     18 x Infantry T1 fc=None base={'A': 1, 'D': 4, 'L': 1, 'H': 6} panel={'Attack': 0.0, 'Defense': 0.0, 'Lethality': 0.0, 'Health': 0.0} eff={'A': 1.0, 'D': 4.0, 'L': 1.0, 'H': 6.0}
+     casualties={'troops': 18, 'losses': 18, 'injured': 0, 'lightly_injured': 0, 'survivors': 0, 'kills': 0}
+  outcome: {'winner': 'attacker', 'turns': 1411, 'turns_range': [1411, 1411], 'turn_method': 'gatot_kings_bestowal_trigger_count', 'clock': {'side': 'attacker', 'hero': 'Gatot', 'skill': "King's Bestowal", 'triggers': 1411}}
+  notes: 1 Lv 1.0 Infantry attacker with Gatot level 1 versus 18 Lv 1.0 Cave Hyenas, treated as 18 T1 Infantry. Modifier label: Att+32.7L+53.2H.
+====================================================================================================
+FarSeer_Beast_1v18_T1InfvT1Inf_Gatotlvl1_NoDefenderHero_20260712_020035 | Lab Rat | clean | ['lh_panel_uncaptured', 'beast_mapping_assumed']
+  source: wos_sim/data/experiments/Lab Rat/FarSeer_Beast_1v18_T1InfvT1Inf_Gatotlvl1_NoDefenderHero_20260712_020035.json
+  attacker: Far Seer heroes=[('Gatot', '1', 1, 1), ('Gatot', '2', 1, 1500)]
+     1 x Infantry T1 fc=None base={'A': 1, 'D': 4, 'L': 1, 'H': 6} panel={'Attack': 188.6, 'Defense': 186.6} eff={'A': 2.886, 'D': 11.464, 'L': 1, 'H': 6}
+     casualties={'troops': 1, 'losses': 0, 'injured': 0, 'lightly_injured': 0, 'survivors': 1, 'kills': 14}
+  defender: Lv. 1 Cave Hyena heroes=[]
+     18 x Infantry T1 fc=None base={'A': 1, 'D': 4, 'L': 1, 'H': 6} panel={'Attack': 0.0, 'Defense': 0.0} eff={'A': 1.0, 'D': 4.0, 'L': 1, 'H': 6}
+     casualties={'troops': 18, 'losses': 14, 'injured': 0, 'lightly_injured': 0, 'survivors': 4, 'kills': 0}
+  outcome: {'winner': 'defender', 'turns': 1500, 'turns_range': [1500, 1500], 'turn_method': 'gatot_kings_bestowal_trigger_count', 'clock': {'side': 'attacker', 'hero': 'Gatot', 'skill': "King's Bestowal", 'triggers': 1500}}
+  notes: 1 Lv 1.0 Infantry attacker with Gatot level 1 versus 18 Lv 1.0 Cave Hyenas, treated as 18 T1 Infantry.
+====================================================================================================
+FarSeer_Beast_1v18_T2InfvT1Inf_Gatotlvl1_NoDefenderHero_20260712_020124 | Lab Rat | clean | ['lh_panel_uncaptured', 'beast_mapping_assumed']
+  source: wos_sim/data/experiments/Lab Rat/FarSeer_Beast_1v18_T2InfvT1Inf_Gatotlvl1_NoDefenderHero_20260712_020124.json
+  attacker: Far Seer heroes=[('Gatot', '1', 1, 1), ('Gatot', '2', 1, 1255)]
+     1 x Infantry T2 fc=None base={'A': 2, 'D': 5, 'L': 2, 'H': 7} panel={'Attack': 188.6, 'Defense': 186.6} eff={'A': 5.772, 'D': 14.33, 'L': 2, 'H': 7}
+     casualties={'troops': 1, 'losses': 0, 'injured': 0, 'lightly_injured': 0, 'survivors': 1, 'kills': 18}
+  defender: Lv. 1 Cave Hyena heroes=[]
+     18 x Infantry T1 fc=None base={'A': 1, 'D': 4, 'L': 1, 'H': 6} panel={'Attack': 0.0, 'Defense': 0.0} eff={'A': 1.0, 'D': 4.0, 'L': 1, 'H': 6}
+     casualties={'troops': 18, 'losses': 18, 'injured': 0, 'lightly_injured': 0, 'survivors': 0, 'kills': 0}
+  outcome: {'winner': 'attacker', 'turns': 1255, 'turns_range': [1255, 1255], 'turn_method': 'gatot_kings_bestowal_trigger_count', 'clock': {'side': 'attacker', 'hero': 'Gatot', 'skill': "King's Bestowal", 'triggers': 1255}}
+  notes: 1 Lv 2.0 Infantry attacker with Gatot level 1 versus 18 Lv 1.0 Cave Hyenas, treated as 18 T1 Infantry.
+====================================================================================================
+FarSeer_Beast_1v18_T6InfvT1Inf_Gatotlvl1_NoDefenderHero_20260712_015509 | Lab Rat | clean | ['lh_panel_uncaptured', 'beast_mapping_assumed']
+  source: wos_sim/data/experiments/Lab Rat/FarSeer_Beast_1v18_T6InfvT1Inf_Gatotlvl1_NoDefenderHero_20260712_015509.json
+  attacker: Far Seer heroes=[('Gatot', '1', 1, 1), ('Gatot', '2', 1, 486)]
+     1 x Infantry T6 fc=None base={'A': 7, 'D': 10, 'L': 6, 'H': 12} panel={'Attack': 188.6, 'Defense': 186.6} eff={'A': 20.202, 'D': 28.66, 'L': 6, 'H': 12}
+     casualties={'troops': 1, 'losses': 0, 'injured': 0, 'lightly_injured': 0, 'survivors': 1, 'kills': 18}
+  defender: Lv. 1 Cave Hyena heroes=[]
+     18 x Infantry T1 fc=None base={'A': 1, 'D': 4, 'L': 1, 'H': 6} panel={'Attack': 0.0, 'Defense': 0.0} eff={'A': 1.0, 'D': 4.0, 'L': 1, 'H': 6}
+     casualties={'troops': 18, 'losses': 18, 'injured': 0, 'lightly_injured': 0, 'survivors': 0, 'kills': 0}
+  outcome: {'winner': 'attacker', 'turns': 486, 'turns_range': [486, 486], 'turn_method': 'gatot_kings_bestowal_trigger_count', 'clock': {'side': 'attacker', 'hero': 'Gatot', 'skill': "King's Bestowal", 'triggers': 486}}
+  notes: 1 Lv 6.0 Infantry attacker with Gatot level 1 versus 18 Lv 1.0 Cave Hyenas, treated as 18 T1 Infantry.
+====================================================================================================
+ColonelMuller_11v2_T1Inf+10T1MMvT1Inf+T1MM_Gatot+NoMMHero_Gatot+Vulcanus_20260714_004004 | Meuller_Alpaca_v5_8_Battle | vulcanus_deterministic | ['no_turn_clock']
+  source: wos_sim/data/experiments/Meuller_Alpaca_v5_8_Battle/ColonelMuller_11v2_T1Inf+10T1MMvT1Inf+T1MM_Gatot+NoMMHero_Gatot+Vulcanus_20260714_004004.json
+  attacker: Colonel Müller heroes=[('Gatot', '1', None, 1), ('Gatot', '2', None, 33), ('Gatot', '3', None, 1)]
+     1 x Infantry T1 fc=None base={'A': 1, 'D': 4, 'L': 1, 'H': 6} panel={'Attack': 481.0, 'Defense': 481.7, 'Lethality': 112.0, 'Health': 108.7} eff={'A': 5.81, 'D': 23.268, 'L': 2.12, 'H': 12.522}
+     10 x Marksman T1 fc=None base={'A': 5, 'D': 1, 'L': 6, 'H': 1} panel={'Attack': 179.1, 'Defense': 174.2, 'Lethality': 121.2, 'Health': 118.6} eff={'A': 13.955, 'D': 2.742, 'L': 13.272, 'H': 2.186}
+     casualties={'troops': 11, 'losses': 0, 'injured': 5, 'lightly_injured': 6, 'survivors': 0, 'kills': 0}
+  defender: Alpaca heroes=[('Gatot', '1', None, 1), ('Gatot', '2', None, 47), ('Gatot', '3', None, 1), ('Vulcanus', '1', None, 1)]
+     1 x Infantry T1 fc=None base={'A': 1, 'D': 4, 'L': 1, 'H': 6} panel={'Attack': 537.1, 'Defense': 529.9, 'Lethality': 119.7, 'Health': 119.3} eff={'A': 6.371, 'D': 25.196, 'L': 2.197, 'H': 13.158}
+     1 x Marksman T1 fc=None base={'A': 5, 'D': 1, 'L': 6, 'H': 1} panel={'Attack': 1072.5, 'Defense': 1062.3, 'Lethality': 257.2, 'Health': 160.6} eff={'A': 58.625, 'D': 11.623, 'L': 21.432, 'H': 2.606}
+     casualties={'troops': 2, 'losses': 0, 'injured': 0, 'lightly_injured': 0, 'survivors': 2, 'kills': 5}
+  outcome: {'winner': 'defender', 'turns': None, 'turns_range': None, 'turn_method': None, 'clock': {'side': None, 'hero': None, 'skill': None, 'triggers': None}}
+  notes: Colonel Müller attacks with 1 T1 Infantry + 10 T1 Marksman against Alpaca's 1 T1 Infantry + 1 T1 Marksman.
+====================================================================================================
+LabRat_32v1_T3MMvT1Inf_NoAttackerHero_Gatotlvl1_20260712_213727 | MuellerAlpaca | clean | []
+  source: wos_sim/data/experiments/MuellerAlpaca/LabRat_32v1_T3MMvT1Inf_NoAttackerHero_Gatotlvl1_20260712_213727.json
+  attacker: Lab Rat heroes=[]
+     32 x Marksman T3 fc=None base={'A': 8, 'D': 3, 'L': 9, 'H': 3} panel={'Attack': 15.2, 'Defense': 14.7, 'Lethality': 0.5, 'Health': 1.5} eff={'A': 9.216, 'D': 3.441, 'L': 9.045, 'H': 3.045}
+     casualties={'troops': 32, 'losses': 0, 'injured': 9, 'lightly_injured': 15, 'survivors': 8, 'kills': 0}
+  defender: Far Seer heroes=[('Gatot', '1', 1, 1), ('Gatot', '2', 1, 1500)]
+     1 x Infantry T1 fc=None base={'A': 1, 'D': 4, 'L': 1, 'H': 6} panel={'Attack': 200.1, 'Defense': 192.1, 'Lethality': 0.0, 'Health': 0.0} eff={'A': 3.001, 'D': 11.684, 'L': 1.0, 'H': 6.0}
+     casualties={'troops': 1, 'losses': 0, 'injured': 0, 'lightly_injured': 0, 'survivors': 1, 'kills': 9}
+  outcome: {'winner': 'defender', 'turns': 1500, 'turns_range': [1500, 1500], 'turn_method': 'gatot_kings_bestowal_trigger_count', 'clock': {'side': 'defender', 'hero': 'Gatot', 'skill': "King's Bestowal", 'triggers': 1500}}
+  notes: 32 Lv 3.0 Marksman attackers with the matching hero slot vacant versus 1 Lv 1.0 Infantry defender with Gatot. Gatot Skills 1 and 2 are level 1.
+====================================================================================================
+LabRat_33v1_T3MMvT1Inf_NoAttackerHero_Gatotlvl1_20260712_213849 | MuellerAlpaca | clean | []
+  source: wos_sim/data/experiments/MuellerAlpaca/LabRat_33v1_T3MMvT1Inf_NoAttackerHero_Gatotlvl1_20260712_213849.json
+  attacker: Lab Rat heroes=[]
+     33 x Marksman T3 fc=None base={'A': 8, 'D': 3, 'L': 9, 'H': 3} panel={'Attack': 15.2, 'Defense': 14.7, 'Lethality': 0.5, 'Health': 1.5} eff={'A': 9.216, 'D': 3.441, 'L': 9.045, 'H': 3.045}
+     casualties={'troops': 33, 'losses': 0, 'injured': 2, 'lightly_injured': 1, 'survivors': 30, 'kills': 1}
+  defender: Far Seer heroes=[('Gatot', '1', 1, 1), ('Gatot', '2', 1, 186)]
+     1 x Infantry T1 fc=None base={'A': 1, 'D': 4, 'L': 1, 'H': 6} panel={'Attack': 200.1, 'Defense': 192.1, 'Lethality': 0.0, 'Health': 0.0} eff={'A': 3.001, 'D': 11.684, 'L': 1.0, 'H': 6.0}
+     casualties={'troops': 1, 'losses': 0, 'injured': 1, 'lightly_injured': 0, 'survivors': 0, 'kills': 2}
+  outcome: {'winner': 'attacker', 'turns': 186, 'turns_range': [186, 186], 'turn_method': 'gatot_kings_bestowal_trigger_count', 'clock': {'side': 'defender', 'hero': 'Gatot', 'skill': "King's Bestowal", 'triggers': 186}}
+  notes: 33 Lv 3.0 Marksman attackers with the matching hero slot vacant versus 1 Lv 1.0 Infantry defender with Gatot. Gatot Skills 1 and 2 are level 1.
+====================================================================================================
+LabRat_66v1_T3LanvT1Inf_NoAttackerHero_Gatotlvl1_20260712_214434 | MuellerAlpaca | clean | []
+  source: wos_sim/data/experiments/MuellerAlpaca/LabRat_66v1_T3LanvT1Inf_NoAttackerHero_Gatotlvl1_20260712_214434.json
+  attacker: Lab Rat heroes=[]
+     66 x Lancer T3 fc=None base={'A': 6, 'D': 4, 'L': 8, 'H': 4} panel={'Attack': 14.1, 'Defense': 13.6, 'Lethality': 0.5, 'Health': 1.5} eff={'A': 6.846, 'D': 4.544, 'L': 8.04, 'H': 4.06}
+     casualties={'troops': 66, 'losses': 0, 'injured': 7, 'lightly_injured': 13, 'survivors': 46, 'kills': 0}
+  defender: Far Seer heroes=[('Gatot', '1', 1, 1), ('Gatot', '2', 1, 1500)]
+     1 x Infantry T1 fc=None base={'A': 1, 'D': 4, 'L': 1, 'H': 6} panel={'Attack': 200.1, 'Defense': 192.1, 'Lethality': 0.0, 'Health': 0.0} eff={'A': 3.001, 'D': 11.684, 'L': 1.0, 'H': 6.0}
+     casualties={'troops': 1, 'losses': 0, 'injured': 0, 'lightly_injured': 0, 'survivors': 1, 'kills': 7}
+  outcome: {'winner': 'defender', 'turns': 1500, 'turns_range': [1500, 1500], 'turn_method': 'gatot_kings_bestowal_trigger_count', 'clock': {'side': 'defender', 'hero': 'Gatot', 'skill': "King's Bestowal", 'triggers': 1500}}
+  notes: 66 Lv 3.0 Lancer attackers with the matching hero slot vacant versus 1 Lv 1.0 Infantry defender with Gatot. Gatot Skills 1 and 2 are level 1.
+====================================================================================================
+LabRat_67v1_T3LanvT1Inf_NoAttackerHero_Gatotlvl1_20260712_214455 | MuellerAlpaca | clean | []
+  source: wos_sim/data/experiments/MuellerAlpaca/LabRat_67v1_T3LanvT1Inf_NoAttackerHero_Gatotlvl1_20260712_214455.json
+  attacker: Lab Rat heroes=[]
+     67 x Lancer T3 fc=None base={'A': 6, 'D': 4, 'L': 8, 'H': 4} panel={'Attack': 14.1, 'Defense': 13.6, 'Lethality': 0.5, 'Health': 1.5} eff={'A': 6.846, 'D': 4.544, 'L': 8.04, 'H': 4.06}
+     casualties={'troops': 67, 'losses': 0, 'injured': 2, 'lightly_injured': 2, 'survivors': 63, 'kills': 1}
+  defender: Far Seer heroes=[('Gatot', '1', 1, 1), ('Gatot', '2', 1, 334)]
+     1 x Infantry T1 fc=None base={'A': 1, 'D': 4, 'L': 1, 'H': 6} panel={'Attack': 200.1, 'Defense': 192.1, 'Lethality': 0.0, 'Health': 0.0} eff={'A': 3.001, 'D': 11.684, 'L': 1.0, 'H': 6.0}
+     casualties={'troops': 1, 'losses': 0, 'injured': 1, 'lightly_injured': 0, 'survivors': 0, 'kills': 2}
+  outcome: {'winner': 'attacker', 'turns': 334, 'turns_range': [334, 334], 'turn_method': 'gatot_kings_bestowal_trigger_count', 'clock': {'side': 'defender', 'hero': 'Gatot', 'skill': "King's Bestowal", 'triggers': 334}}
+  notes: 67 Lv 3.0 Lancer attackers with the matching hero slot vacant versus 1 Lv 1.0 Infantry defender with Gatot. Gatot Skills 1 and 2 are level 1.
+====================================================================================================
+MuellerAlpaca_204v1_T6LanvFC1T1Inf_AttLanA+179.1D+169.2L+105.3H+102.6_DefInfA+514.1D+506.9L+109.7H+109.3_NoAttackerHero_AlpacaGatotAurad_20260719_004328 | MuellerAlpaca | clean | []
+  source: wos_sim/data/experiments/MuellerAlpaca/MuellerAlpaca_204v1_T6LanvFC1T1Inf_AttLanA+179.1D+169.2L+105.3H+102.6_DefInfA+514.1D+506.9L+109.7H+109.3_NoAttackerHero_AlpacaGatotAurad_20260719_004328.json
+  attacker: Colonel Müller heroes=[]
+     204 x Lancer T6 fc=None base={'A': 10, 'D': 8, 'L': 11, 'H': 7} panel={'Attack': 179.1, 'Defense': 169.2, 'Lethality': 105.3, 'Health': 102.6} eff={'A': 27.91, 'D': 21.536, 'L': 22.583, 'H': 14.182}
+     casualties={'troops': 204, 'losses': 0, 'injured': 4, 'lightly_injured': 6, 'survivors': 194, 'kills': 0}
+  defender: 沃草泥的馬 heroes=[('Gatot', '1', 2, 1), ('Gatot', '2', 2, 1500), ('Gatot', '3', 3, 1)]
+     1 x Infantry T1 fc=None base={'A': 1, 'D': 4, 'L': 1, 'H': 6} panel={'Attack': 514.1, 'Defense': 506.9, 'Lethality': 109.7, 'Health': 109.3} eff={'A': 6.141, 'D': 24.276, 'L': 2.097, 'H': 12.558}
+     casualties={'troops': 1, 'losses': 0, 'injured': 0, 'lightly_injured': 0, 'survivors': 1, 'kills': 4}
+  outcome: {'winner': 'defender', 'turns': 1500, 'turns_range': [1500, 1500], 'turn_method': 'gatot_kings_bestowal_trigger_count', 'clock': {'side': 'defender', 'hero': 'Gatot', 'skill': "King's Bestowal", 'triggers': 1500}}
+  notes: B_Alpaca knife-edge, capped side: 204 Lv 6.0 Lancers (no hero) vs Alpaca's AURA'D Gatot-led FC1 T1 Infantry - one below the threshold; the Infantry survives the full 1500-turn cap untouched. Pairs wit
+====================================================================================================
+MuellerAlpaca_205v1_T6LanvFC1T1Inf_AttLanA+179.1D+169.2L+105.3H+102.6_DefInfA+514.1D+506.9L+109.7H+109.3_NoAttackerHero_AlpacaGatotAurad_20260719_004208 | MuellerAlpaca | clean | []
+  source: wos_sim/data/experiments/MuellerAlpaca/MuellerAlpaca_205v1_T6LanvFC1T1Inf_AttLanA+179.1D+169.2L+105.3H+102.6_DefInfA+514.1D+506.9L+109.7H+109.3_NoAttackerHero_AlpacaGatotAurad_20260719_004208.json
+  attacker: Colonel Müller heroes=[]
+     205 x Lancer T6 fc=None base={'A': 10, 'D': 8, 'L': 11, 'H': 7} panel={'Attack': 179.1, 'Defense': 169.2, 'Lethality': 105.3, 'Health': 102.6} eff={'A': 27.91, 'D': 21.536, 'L': 22.583, 'H': 14.182}
+     casualties={'troops': 205, 'losses': 0, 'injured': 2, 'lightly_injured': 1, 'survivors': 202, 'kills': 1}
+  defender: 沃草泥的馬 heroes=[('Gatot', '1', 2, 1), ('Gatot', '2', 2, 575), ('Gatot', '3', 3, 1)]
+     1 x Infantry T1 fc=None base={'A': 1, 'D': 4, 'L': 1, 'H': 6} panel={'Attack': 514.1, 'Defense': 506.9, 'Lethality': 109.7, 'Health': 109.3} eff={'A': 6.141, 'D': 24.276, 'L': 2.097, 'H': 12.558}
+     casualties={'troops': 1, 'losses': 0, 'injured': 1, 'lightly_injured': 0, 'survivors': 0, 'kills': 2}
+  outcome: {'winner': 'attacker', 'turns': 575, 'turns_range': [575, 575], 'turn_method': 'gatot_kings_bestowal_trigger_count', 'clock': {'side': 'defender', 'hero': 'Gatot', 'skill': "King's Bestowal", 'triggers': 575}}
+  notes: B_Alpaca knife-edge, kill side: 205 Lv 6.0 Lancers (no hero) vs Alpaca's AURA'D Gatot-led FC1 T1 Infantry - the count one above the threshold; the Infantry dies at turn 575. Pairs with the 204v1 battl
+====================================================================================================
+manual_mixed_1_infantry_10_lancer | MuellerAlpaca_Gatot_2v2 | vulcanus_deterministic | ['manual_tier_assumed_T1', 'manual_no_panel_captured']
+  source: wos_sim/data/experiments/MuellerAlpaca_Gatot_2v2/COMPOSITION_TESTS_manual.md
+  attacker: Colonel Mueller heroes=[]
+     1 x Infantry T1 fc=None base={'A': 1, 'D': 4, 'L': 1, 'H': 6} panel=None eff={'A': 1, 'D': 4, 'L': 1, 'H': 6}
+     10 x Lancer T1 fc=None base={'A': 4, 'D': 2, 'L': 5, 'H': 2} panel=None eff={'A': 4, 'D': 2, 'L': 5, 'H': 2}
+     casualties={'troops': 11, 'losses': None, 'injured': None, 'lightly_injured': None, 'survivors': 0, 'kills': None}
+  defender: Alpaca heroes=[('Gatot', '?', None, None), ('Vulcanus', '?', None, None)]
+     1 x Infantry T1 fc=1 base={'A': 1, 'D': 4, 'L': 1, 'H': 6} panel=None eff={'A': 1, 'D': 4, 'L': 1, 'H': 6}
+     1 x Marksman T1 fc=1 base={'A': 5, 'D': 1, 'L': 6, 'H': 1} panel=None eff={'A': 5, 'D': 1, 'L': 6, 'H': 1}
+     casualties={'troops': 2, 'losses': 0, 'injured': 0, 'lightly_injured': 0, 'survivors': 2, 'kills': None}
+  outcome: {'winner': 'defender', 'turns': 47, 'turns_range': None, 'turn_method': 'manual_ladder_note', 'clock': {'side': 'defender', 'hero': 'Gatot', 'skill': "King's Bestowal", 'triggers': 47}}
+  notes: 1 Infantry + 10 Lancer | Lancer-backline ladder, Martin 2026-07-14
+====================================================================================================
+NanoMart_100_NoHero | NanoMart | clean | []
+  source: wos_sim/formula_research/ledger_dataset.json#NanoMart_100_NoHero
+  attacker: None heroes=[]
+     100 x Infantry T6 fc=None base=None panel=None eff={'A': 6.132, 'D': 9.018, 'L': 6.0, 'H': 11.0}
+     casualties={'troops': 100, 'losses': 0, 'injured': 35, 'lightly_injured': 65, 'survivors': 0, 'kills': None}
+  defender: None heroes=[]
+     200 x Infantry T6 fc=None base=None panel=None eff={'A': 6.12, 'D': 9.0, 'L': 6.0, 'H': 11.0}
+     casualties={'troops': 200, 'losses': 0, 'injured': 18, 'lightly_injured': 33, 'survivors': 149, 'kills': None}
+  outcome: {'winner': 'defender', 'turns': None, 'turns_range': None, 'turn_method': None, 'clock': {'side': None, 'hero': None, 'skill': None, 'triggers': None}}
+  notes: 100x T6 Infantry vs 200x T6 Infantry
+====================================================================================================
+NanoMart_100_SeoYoonlvl1 | NanoMart | clean | []
+  source: wos_sim/formula_research/ledger_dataset.json#NanoMart_100_SeoYoonlvl1
+  attacker: None heroes=[('SeoYoon', '1', 1, None)]
+     100 x Infantry T6 fc=None base=None panel=None eff={'A': 6.132, 'D': 9.018, 'L': 6.0, 'H': 11.0}
+     casualties={'troops': 100, 'losses': 0, 'injured': 35, 'lightly_injured': 65, 'survivors': 0, 'kills': None}
+  defender: None heroes=[]
+     200 x Infantry T6 fc=None base=None panel=None eff={'A': 6.12, 'D': 9.0, 'L': 6.0, 'H': 11.0}
+     casualties={'troops': 200, 'losses': 0, 'injured': 19, 'lightly_injured': 34, 'survivors': 147, 'kills': None}
+  outcome: {'winner': 'defender', 'turns': None, 'turns_range': None, 'turn_method': None, 'clock': {'side': None, 'hero': None, 'skill': None, 'triggers': None}}
+  notes: 100x T6 Infantry vs 200x T6 Infantry
+====================================================================================================
+NanoMart_100_SeoYoonlvl2 | NanoMart | clean | []
+  source: wos_sim/formula_research/ledger_dataset.json#NanoMart_100_SeoYoonlvl2
+  attacker: None heroes=[('SeoYoon', '1', 2, None)]
+     100 x Infantry T6 fc=None base=None panel=None eff={'A': 6.132, 'D': 9.018, 'L': 6.0, 'H': 11.0}
+     casualties={'troops': 100, 'losses': 0, 'injured': 35, 'lightly_injured': 65, 'survivors': 0, 'kills': None}
+  defender: None heroes=[]
+     200 x Infantry T6 fc=None base=None panel=None eff={'A': 6.12, 'D': 9.0, 'L': 6.0, 'H': 11.0}
+     casualties={'troops': 200, 'losses': 0, 'injured': 20, 'lightly_injured': 36, 'survivors': 144, 'kills': None}
+  outcome: {'winner': 'defender', 'turns': None, 'turns_range': None, 'turn_method': None, 'clock': {'side': None, 'hero': None, 'skill': None, 'triggers': None}}
+  notes: 100x T6 Infantry vs 200x T6 Infantry
+====================================================================================================
+NanoMart_100_SeoYoonlvl3 | NanoMart | clean | []
+  source: wos_sim/formula_research/ledger_dataset.json#NanoMart_100_SeoYoonlvl3
+  attacker: None heroes=[('SeoYoon', '1', 3, None)]
+     100 x Infantry T6 fc=None base=None panel=None eff={'A': 6.132, 'D': 9.018, 'L': 6.0, 'H': 11.0}
+     casualties={'troops': 100, 'losses': 0, 'injured': 35, 'lightly_injured': 65, 'survivors': 0, 'kills': None}
+  defender: None heroes=[]
+     200 x Infantry T6 fc=None base=None panel=None eff={'A': 6.12, 'D': 9.0, 'L': 6.0, 'H': 11.0}
+     casualties={'troops': 200, 'losses': 0, 'injured': 21, 'lightly_injured': 38, 'survivors': 141, 'kills': None}
+  outcome: {'winner': 'defender', 'turns': None, 'turns_range': None, 'turn_method': None, 'clock': {'side': None, 'hero': None, 'skill': None, 'triggers': None}}
+  notes: 100x T6 Infantry vs 200x T6 Infantry
+====================================================================================================
+NanoMart_100_SeoYoonlvl3_Vulcanus | NanoMart | vulcanus_deterministic | ['band_rederived_phase3(was 210-210)']
+  source: wos_sim/formula_research/ledger_dataset.json#NanoMart_100_SeoYoonlvl3_Vulcanus
+  attacker: None heroes=[('SeoYoon', '1', 3, None)]
+     100 x Infantry T6 fc=None base=None panel=None eff={'A': 6.132, 'D': 9.018, 'L': 6.0, 'H': 11.0}
+     casualties={'troops': 100, 'losses': 0, 'injured': 35, 'lightly_injured': 65, 'survivors': 0, 'kills': None}
+  defender: None heroes=[('Vulcanus', '1', None, 1), ('Vulcanus', '2', None, 35), ('Vulcanus', '3', None, 70)]
+     200 x Infantry T6 fc=None base=None panel=None eff={'A': 6.12, 'D': 9.0, 'L': 6.0, 'H': 11.0}
+     casualties={'troops': 200, 'losses': 0, 'injured': 19, 'lightly_injured': 33, 'survivors': 148, 'kills': None}
+  outcome: {'winner': 'defender', 'turns': None, 'turns_range': [210, 212], 'turn_method': 'vulcanus_proc_count', 'clock': {'side': 'defender', 'hero': 'Vulcanus', 'skill': None, 'triggers': None}}
+  notes: 100x T6 Infantry vs 200x T6 Infantry
+====================================================================================================
+NanoMart_100_Vulcanus | NanoMart | vulcanus_deterministic | ['band_rederived_phase3(was 205-207)']
+  source: wos_sim/formula_research/ledger_dataset.json#NanoMart_100_Vulcanus
+  attacker: None heroes=[]
+     100 x Infantry T6 fc=None base=None panel=None eff={'A': 6.132, 'D': 9.018, 'L': 6.0, 'H': 11.0}
+     casualties={'troops': 100, 'losses': 0, 'injured': 35, 'lightly_injured': 65, 'survivors': 0, 'kills': None}
+  defender: None heroes=[('Vulcanus', '1', None, 1), ('Vulcanus', '2', None, 34), ('Vulcanus', '3', None, 69)]
+     200 x Infantry T6 fc=None base=None panel=None eff={'A': 6.12, 'D': 9.0, 'L': 6.0, 'H': 11.0}
+     casualties={'troops': 200, 'losses': 0, 'injured': 16, 'lightly_injured': 28, 'survivors': 156, 'kills': None}
+  outcome: {'winner': 'defender', 'turns': None, 'turns_range': [207, 209], 'turn_method': 'vulcanus_proc_count', 'clock': {'side': 'defender', 'hero': 'Vulcanus', 'skill': None, 'triggers': None}}
+  notes: 100x T6 Infantry vs 200x T6 Infantry
+====================================================================================================
+NanoMart_10v10_SeoYoonlvl3_Vulcanus | NanoMart | vulcanus_deterministic | ['band_rederived_phase3(was 400-402)']
+  source: wos_sim/formula_research/ledger_dataset.json#NanoMart_10v10_SeoYoonlvl3_Vulcanus
+  attacker: None heroes=[('SeoYoon', '1', 3, None)]
+     10 x Infantry T6 fc=None base=None panel=None eff={'A': 6.132, 'D': 9.018, 'L': 6.0, 'H': 11.0}
+     casualties={'troops': 10, 'losses': 0, 'injured': 4, 'lightly_injured': 5, 'survivors': 1, 'kills': None}
+  defender: None heroes=[('Vulcanus', '1', None, 1), ('Vulcanus', '2', None, 67), ('Vulcanus', '3', None, 134)]
+     10 x Infantry T6 fc=None base=None panel=None eff={'A': 6.12, 'D': 9.0, 'L': 6.0, 'H': 11.0}
+     casualties={'troops': 10, 'losses': 0, 'injured': 4, 'lightly_injured': 6, 'survivors': 0, 'kills': None}
+  outcome: {'winner': 'attacker', 'turns': None, 'turns_range': [402, 404], 'turn_method': 'vulcanus_proc_count', 'clock': {'side': 'defender', 'hero': 'Vulcanus', 'skill': None, 'triggers': None}}
+  notes: 10x T6 Infantry vs 10x T6 Infantry
+====================================================================================================
+NanoMart_200_NoHero | NanoMart | clean | []
+  source: wos_sim/formula_research/ledger_dataset.json#NanoMart_200_NoHero
+  attacker: None heroes=[]
+     200 x Infantry T6 fc=None base=None panel=None eff={'A': 6.132, 'D': 9.018, 'L': 6.0, 'H': 11.0}
+     casualties={'troops': 200, 'losses': 0, 'injured': 69, 'lightly_injured': 127, 'survivors': 4, 'kills': None}
+  defender: None heroes=[]
+     200 x Infantry T6 fc=None base=None panel=None eff={'A': 6.12, 'D': 9.0, 'L': 6.0, 'H': 11.0}
+     casualties={'troops': 200, 'losses': 0, 'injured': 70, 'lightly_injured': 130, 'survivors': 0, 'kills': None}
+  outcome: {'winner': 'attacker', 'turns': None, 'turns_range': None, 'turn_method': None, 'clock': {'side': None, 'hero': None, 'skill': None, 'triggers': None}}
+  notes: 200x T6 Infantry vs 200x T6 Infantry
+====================================================================================================
+NanoMart_200_SeoYoonlvl3 | NanoMart | clean | []
+  source: wos_sim/formula_research/ledger_dataset.json#NanoMart_200_SeoYoonlvl3
+  attacker: None heroes=[('SeoYoon', '1', 3, None)]
+     200 x Infantry T6 fc=None base=None panel=None eff={'A': 6.132, 'D': 9.018, 'L': 6.0, 'H': 11.0}
+     casualties={'troops': 200, 'losses': 0, 'injured': 52, 'lightly_injured': 96, 'survivors': 52, 'kills': None}
+  defender: None heroes=[]
+     200 x Infantry T6 fc=None base=None panel=None eff={'A': 6.12, 'D': 9.0, 'L': 6.0, 'H': 11.0}
+     casualties={'troops': 200, 'losses': 0, 'injured': 70, 'lightly_injured': 130, 'survivors': 0, 'kills': None}
+  outcome: {'winner': 'attacker', 'turns': None, 'turns_range': None, 'turn_method': None, 'clock': {'side': None, 'hero': None, 'skill': None, 'triggers': None}}
+  notes: 200x T6 Infantry vs 200x T6 Infantry
+====================================================================================================
+NanoMart_200_Vulcanus | NanoMart | vulcanus_deterministic | ['band_rederived_phase3(was 379-381)']
+  source: wos_sim/formula_research/ledger_dataset.json#NanoMart_200_Vulcanus
+  attacker: None heroes=[]
+     200 x Infantry T6 fc=None base=None panel=None eff={'A': 6.132, 'D': 9.018, 'L': 6.0, 'H': 11.0}
+     casualties={'troops': 200, 'losses': 0, 'injured': 70, 'lightly_injured': 130, 'survivors': 0, 'kills': None}
+  defender: None heroes=[('Vulcanus', '1', None, 1), ('Vulcanus', '2', None, 63), ('Vulcanus', '3', None, 127)]
+     200 x Infantry T6 fc=None base=None panel=None eff={'A': 6.12, 'D': 9.0, 'L': 6.0, 'H': 11.0}
+     casualties={'troops': 200, 'losses': 0, 'injured': 54, 'lightly_injured': 100, 'survivors': 46, 'kills': None}
+  outcome: {'winner': 'defender', 'turns': None, 'turns_range': [381, 383], 'turn_method': 'vulcanus_proc_count', 'clock': {'side': 'defender', 'hero': 'Vulcanus', 'skill': None, 'triggers': None}}
+  notes: 200x T6 Infantry vs 200x T6 Infantry
+====================================================================================================
+NanoMart_250_NoHero | NanoMart | clean | []
+  source: wos_sim/formula_research/ledger_dataset.json#NanoMart_250_NoHero
+  attacker: None heroes=[]
+     250 x Infantry T6 fc=None base=None panel=None eff={'A': 6.132, 'D': 9.018, 'L': 6.0, 'H': 11.0}
+     casualties={'troops': 250, 'losses': 0, 'injured': 50, 'lightly_injured': 91, 'survivors': 109, 'kills': None}
+  defender: None heroes=[]
+     200 x Infantry T6 fc=None base=None panel=None eff={'A': 6.12, 'D': 9.0, 'L': 6.0, 'H': 11.0}
+     casualties={'troops': 200, 'losses': 0, 'injured': 70, 'lightly_injured': 130, 'survivors': 0, 'kills': None}
+  outcome: {'winner': 'attacker', 'turns': None, 'turns_range': None, 'turn_method': None, 'clock': {'side': None, 'hero': None, 'skill': None, 'triggers': None}}
+  notes: 250x T6 Infantry vs 200x T6 Infantry
+====================================================================================================
+NanoMart_250_SeoYoonlvl3 | NanoMart | clean | []
+  source: wos_sim/formula_research/ledger_dataset.json#NanoMart_250_SeoYoonlvl3
+  attacker: None heroes=[('SeoYoon', '1', 3, None)]
+     250 x Infantry T6 fc=None base=None panel=None eff={'A': 6.132, 'D': 9.018, 'L': 6.0, 'H': 11.0}
+     casualties={'troops': 250, 'losses': 0, 'injured': 42, 'lightly_injured': 77, 'survivors': 131, 'kills': None}
+  defender: None heroes=[]
+     200 x Infantry T6 fc=None base=None panel=None eff={'A': 6.12, 'D': 9.0, 'L': 6.0, 'H': 11.0}
+     casualties={'troops': 200, 'losses': 0, 'injured': 70, 'lightly_injured': 130, 'survivors': 0, 'kills': None}
+  outcome: {'winner': 'attacker', 'turns': None, 'turns_range': None, 'turn_method': None, 'clock': {'side': None, 'hero': None, 'skill': None, 'triggers': None}}
+  notes: 250x T6 Infantry vs 200x T6 Infantry
+====================================================================================================
+NanoMart_250_Vulcanus | NanoMart | vulcanus_deterministic | ['band_rederived_phase3(was 355-357)']
+  source: wos_sim/formula_research/ledger_dataset.json#NanoMart_250_Vulcanus
+  attacker: None heroes=[]
+     250 x Infantry T6 fc=None base=None panel=None eff={'A': 6.132, 'D': 9.018, 'L': 6.0, 'H': 11.0}
+     casualties={'troops': 250, 'losses': 0, 'injured': 59, 'lightly_injured': 107, 'survivors': 84, 'kills': None}
+  defender: None heroes=[('Vulcanus', '1', None, 1), ('Vulcanus', '2', None, 59), ('Vulcanus', '3', None, 119)]
+     200 x Infantry T6 fc=None base=None panel=None eff={'A': 6.12, 'D': 9.0, 'L': 6.0, 'H': 11.0}
+     casualties={'troops': 200, 'losses': 0, 'injured': 70, 'lightly_injured': 130, 'survivors': 0, 'kills': None}
+  outcome: {'winner': 'attacker', 'turns': None, 'turns_range': [357, 359], 'turn_method': 'vulcanus_proc_count', 'clock': {'side': 'defender', 'hero': 'Vulcanus', 'skill': None, 'triggers': None}}
+  notes: 250x T6 Infantry vs 200x T6 Infantry
+====================================================================================================
+NanoMart_300_NoHero | NanoMart | clean | []
+  source: wos_sim/formula_research/ledger_dataset.json#NanoMart_300_NoHero
+  attacker: None heroes=[]
+     300 x Infantry T6 fc=None base=None panel=None eff={'A': 6.132, 'D': 9.018, 'L': 6.0, 'H': 11.0}
+     casualties={'troops': 300, 'losses': 0, 'injured': 43, 'lightly_injured': 79, 'survivors': 178, 'kills': None}
+  defender: None heroes=[]
+     200 x Infantry T6 fc=None base=None panel=None eff={'A': 6.12, 'D': 9.0, 'L': 6.0, 'H': 11.0}
+     casualties={'troops': 200, 'losses': 0, 'injured': 70, 'lightly_injured': 130, 'survivors': 0, 'kills': None}
+  outcome: {'winner': 'attacker', 'turns': None, 'turns_range': None, 'turn_method': None, 'clock': {'side': None, 'hero': None, 'skill': None, 'triggers': None}}
+  notes: 300x T6 Infantry vs 200x T6 Infantry
+====================================================================================================
+NanoMart_300_SeoYoonlvl3 | NanoMart | clean | []
+  source: wos_sim/formula_research/ledger_dataset.json#NanoMart_300_SeoYoonlvl3
+  attacker: None heroes=[('SeoYoon', '1', 3, None)]
+     300 x Infantry T6 fc=None base=None panel=None eff={'A': 6.132, 'D': 9.018, 'L': 6.0, 'H': 11.0}
+     casualties={'troops': 300, 'losses': 0, 'injured': 37, 'lightly_injured': 67, 'survivors': 196, 'kills': None}
+  defender: None heroes=[]
+     200 x Infantry T6 fc=None base=None panel=None eff={'A': 6.12, 'D': 9.0, 'L': 6.0, 'H': 11.0}
+     casualties={'troops': 200, 'losses': 0, 'injured': 70, 'lightly_injured': 130, 'survivors': 0, 'kills': None}
+  outcome: {'winner': 'attacker', 'turns': None, 'turns_range': None, 'turn_method': None, 'clock': {'side': None, 'hero': None, 'skill': None, 'triggers': None}}
+  notes: 300x T6 Infantry vs 200x T6 Infantry
+====================================================================================================
+NanoMart_300_Vulcanus | NanoMart | vulcanus_deterministic | ['band_rederived_phase3(was 295-297)']
+  source: wos_sim/formula_research/ledger_dataset.json#NanoMart_300_Vulcanus
+  attacker: None heroes=[]
+     300 x Infantry T6 fc=None base=None panel=None eff={'A': 6.132, 'D': 9.018, 'L': 6.0, 'H': 11.0}
+     casualties={'troops': 300, 'losses': 0, 'injured': 50, 'lightly_injured': 91, 'survivors': 159, 'kills': None}
+  defender: None heroes=[('Vulcanus', '1', None, 1), ('Vulcanus', '2', None, 49), ('Vulcanus', '3', None, 99)]
+     200 x Infantry T6 fc=None base=None panel=None eff={'A': 6.12, 'D': 9.0, 'L': 6.0, 'H': 11.0}
+     casualties={'troops': 200, 'losses': 0, 'injured': 70, 'lightly_injured': 130, 'survivors': 0, 'kills': None}
+  outcome: {'winner': 'attacker', 'turns': None, 'turns_range': [297, 299], 'turn_method': 'vulcanus_proc_count', 'clock': {'side': 'defender', 'hero': 'Vulcanus', 'skill': None, 'triggers': None}}
+  notes: 300x T6 Infantry vs 200x T6 Infantry
+====================================================================================================
+exp0_beast | legacy | legacy_unverified | []
+  source: wos_sim/data/experiments/exp0_beast.json
+  attacker: [RTS]Colonel Müller heroes=[]
+     20000 x Infantry TNone fc=None base=None panel={'Attack': 181.3, 'Defense': 153.0, 'Lethality': 112.0, 'Health': 108.7} eff=None
+     casualties={'troops': 20000, 'losses': 0, 'injured': 40, 'lightly_injured': 19960, 'survivors': 0, 'kills': 1469}
+  defender: Lv.18 Titan Roc heroes=[]
+     casualties={'troops': 8645, 'losses': 1469, 'injured': 0, 'lightly_injured': 0, 'survivors': 7176, 'kills': 40}
+  outcome: {'winner': 'defender', 'turns': None, 'turns_range': None, 'turn_method': None, 'clock': {'side': None, 'hero': None, 'skill': None, 'triggers': None}}
+  notes: 20,000 Lv 1.0 Infantry (attacker [RTS]Colonel Müller) vs Lv.18 Titan Roc BEAST (defender), 8,645 beast troops in 3 Lv 6.0 units. DETERMINISTIC. Beast stats FLAT +57.0% on every stat.
+====================================================================================================
+exp1_mirror_20k | legacy | legacy_unverified | []
+  source: wos_sim/data/experiments/exp1_mirror_20k.json
+  attacker: 沃草泥的馬 heroes=[]
+     casualties={'troops': 20000, 'losses': 0, 'injured': 5308, 'lightly_injured': 9855, 'survivors': 4837, 'kills': None}
+  defender: Colonel Müller heroes=[]
+     casualties={'troops': 20000, 'losses': 0, 'injured': 7000, 'lightly_injured': 13000, 'survivors': 0, 'kills': None}
+  outcome: {'winner': 'attacker', 'turns': None, 'turns_range': None, 'turn_method': None, 'clock': {'side': None, 'hero': None, 'skill': None, 'triggers': None}}
+  notes: 20,000 v 20,000 Infantry, NO heroes, OPEN-FIELD ENCAMPMENT (no alliance = no garrison research bonus), ran x3 IDENTICAL. DETERMINISTIC (no procs). Exact-fit Type-1 target.
+====================================================================================================
+exp2_mirror_2k | legacy | legacy_unverified | []
+  source: wos_sim/data/experiments/exp2_mirror_2k.json
+  attacker: 沃草泥的馬 heroes=[]
+     casualties={'troops': 2000, 'losses': 0, 'injured': 531, 'lightly_injured': 985, 'survivors': 484, 'kills': None}
+  defender: Colonel Müller heroes=[]
+     casualties={'troops': 2000, 'losses': 0, 'injured': 700, 'lightly_injured': 1300, 'survivors': 0, 'kills': None}
+  outcome: {'winner': 'attacker', 'turns': None, 'turns_range': None, 'turn_method': None, 'clock': {'side': None, 'hero': None, 'skill': None, 'triggers': None}}
+  notes: 2,000 v 2,000 Infantry, NO heroes, OPEN-FIELD ENCAMPMENT. DETERMINISTIC (no procs). SAME players/stats as exp1 (20k), 1/10th the count - a scale check. Exact-fit Type-1 target.
+====================================================================================================
+exp3a_lancer | legacy | legacy_unverified | []
+  source: wos_sim/data/experiments/exp3a_lancer.json
+  attacker: None heroes=[]
+     10000 x Lancer TNone fc=None base=None panel=None eff=None
+     casualties={'troops': 10000, 'losses': None, 'injured': None, 'lightly_injured': None, 'survivors': 4205, 'kills': None}
+  defender: None heroes=[]
+     10000 x Marksman TNone fc=None base=None panel=None eff=None
+     casualties={'troops': 10000, 'losses': None, 'injured': None, 'lightly_injured': None, 'survivors': 0, 'kills': None}
+  outcome: {'winner': 'attacker', 'turns': None, 'turns_range': None, 'turn_method': None, 'clock': {'side': None, 'hero': None, 'skill': None, 'triggers': None}}
+  notes: ATTACHMENT-2 battle (23:23:25): 10k PURE LANCER vs 10k PURE MARKSMAN, Lv 6.0 (no skills/procs => DETERMINISTIC). Attacker (Lancer) WON with 4205 survivors (~42%) per Martin.
+====================================================================================================
+exp3b_lancer | legacy | legacy_unverified | []
+  source: wos_sim/data/experiments/exp3b_lancer.json
+  attacker: None heroes=[]
+     casualties={'troops': 20000, 'losses': None, 'injured': None, 'lightly_injured': None, 'survivors': 0, 'kills': None}
+  defender: None heroes=[]
+     casualties={'troops': 20000, 'losses': None, 'injured': None, 'lightly_injured': None, 'survivors': 4963, 'kills': None}
+  outcome: {'winner': 'defender', 'turns': None, 'turns_range': None, 'turn_method': None, 'clock': {'side': None, 'hero': None, 'skill': None, 'triggers': None}}
+  notes: same as 3a (repeat)
+====================================================================================================
+exp4_inf_vs_lancer | legacy | legacy_unverified | []
+  source: wos_sim/data/experiments/exp4_inf_vs_lancer.json
+  attacker: None heroes=[]
+     10000 x Infantry TNone fc=None base=None panel={'Attack': 199.2, 'Defense': 192.0, 'Lethality': 119.7, 'Health': 119.3} eff=None
+     casualties={'troops': 10000, 'losses': 0, 'injured': 1913, 'lightly_injured': 3551, 'survivors': 4536, 'kills': None}
+  defender: None heroes=[]
+     10000 x Lancer TNone fc=None base=None panel={'Attack': 189.1, 'Defense': 160.7, 'Lethality': 115.3, 'Health': 112.6} eff=None
+     casualties={'troops': 10000, 'losses': None, 'injured': None, 'lightly_injured': None, 'survivors': 0, 'kills': None}
+  outcome: {'winner': 'attacker', 'turns': None, 'turns_range': None, 'turn_method': None, 'clock': {'side': None, 'hero': None, 'skill': None, 'triggers': None}}
+  notes: 10k INFANTRY attacker vs 10k LANCER defender, Lv 6.0 (no skills/procs => DETERMINISTIC), heroes-no-skill, encampment. SAME two players/stats as exp5 (only the DEFENDER's deployed class differs). Exact
+====================================================================================================
+exp4b_inf_vs_lancer_mueller_updated | legacy | legacy_unverified | []
+  source: wos_sim/data/experiments/exp4b_inf_vs_lancer_mueller_updated.json
+  attacker: [Rfj] ... heroes=[]
+     10000 x Infantry TNone fc=None base=None panel={'Attack': 199.2, 'Defense': 192.0, 'Lethality': 119.7, 'Health': 119.3} eff=None
+     casualties={'troops': 10000, 'losses': 0, 'injured': 2002, 'lightly_injured': 3716, 'survivors': 4282, 'kills': None}
+  defender: [Rfj] Colonel Muller heroes=[]
+     10000 x Lancer TNone fc=None base=None panel={'Attack': 194.1, 'Defense': 165.7, 'Lethality': 115.3, 'Health': 112.6} eff=None
+     casualties={'troops': 10000, 'losses': 0, 'injured': 3500, 'lightly_injured': 6500, 'survivors': 0, 'kills': None}
+  outcome: {'winner': 'attacker', 'turns': None, 'turns_range': None, 'turn_method': None, 'clock': {'side': None, 'hero': None, 'skill': None, 'triggers': None}}
+  notes: exp4b: 10k INFANTRY attacker vs 10k LANCER defender, Lv 6.0, no hero skill procs. Same controlled setup as exp4, but Colonel Mueller's infantry/global stats had increased and cannot be reversed. | Inf
+====================================================================================================
+exp4c_inf_vs_lancer_gordon | legacy | legacy_unverified | []
+  source: wos_sim/data/experiments/exp4c_inf_vs_lancer_gordon.json
+  attacker: [Rfj] ... heroes=[]
+     10000 x Infantry TNone fc=None base=None panel={'Attack': 199.2, 'Defense': 192.0, 'Lethality': 119.7, 'Health': 119.3} eff=None
+     casualties={'troops': 10000, 'losses': 0, 'injured': 1914, 'lightly_injured': 3553, 'survivors': 4533, 'kills': None}
+  defender: [Rfj] Colonel Muller heroes=[]
+     10000 x Lancer TNone fc=None base=None panel={'Attack': 194.1, 'Defense': 165.7, 'Lethality': 115.3, 'Health': 112.6} eff=None
+     casualties={'troops': 10000, 'losses': 0, 'injured': 3500, 'lightly_injured': 6500, 'survivors': 0, 'kills': None}
+  outcome: {'winner': 'attacker', 'turns': None, 'turns_range': None, 'turn_method': None, 'clock': {'side': None, 'hero': None, 'skill': None, 'triggers': None}}
+  notes: exp4c: 10k INFANTRY attacker vs 10k LANCER defender, Lv 6.0. Attacker brings Gordon. Gordon S1/S3 have no practical effect on this pure Infantry-vs-Lancer matchup; Gordon S2 level 2 reduces enemy Dama
+====================================================================================================
+exp5_inf_vs_marksman | legacy | legacy_unverified | []
+  source: wos_sim/data/experiments/exp5_inf_vs_marksman.json
+  attacker: None heroes=[]
+     10000 x Infantry TNone fc=None base=None panel={'Attack': 199.2, 'Defense': 192.0, 'Lethality': 119.7, 'Health': 119.3} eff=None
+     casualties={'troops': 10000, 'losses': 0, 'injured': 3330, 'lightly_injured': 6182, 'survivors': 488, 'kills': None}
+  defender: None heroes=[]
+     10000 x Marksman TNone fc=None base=None panel={'Attack': 189.1, 'Defense': 165.7, 'Lethality': 131.2, 'Health': 128.6} eff=None
+     casualties={'troops': 10000, 'losses': None, 'injured': None, 'lightly_injured': None, 'survivors': 0, 'kills': None}
+  outcome: {'winner': 'attacker', 'turns': None, 'turns_range': None, 'turn_method': None, 'clock': {'side': None, 'hero': None, 'skill': None, 'triggers': None}}
+  notes: 10k INFANTRY attacker vs 10k MARKSMAN defender, Lv 6.0 (no skills/procs => DETERMINISTIC). SAME two players/stats as exp4 (only the DEFENDER's deployed class differs). Exact-fit Type-1 counter target.

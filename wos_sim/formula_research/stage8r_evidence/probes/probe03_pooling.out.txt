@@ -1,0 +1,57 @@
+﻿PART 1  NanoMart N v 200 T6 Infantry, no heroes (survivor counts)
+  observed: [(100, 200, 'B', 149), (200, 200, 'A', 4), (250, 200, 'A', 109), (300, 200, 'A', 178)]
+  joint best: p=0.50 r=0.997  rms=0.26 troops
+  p=0.5: best r=0.997: 100v200 obs B149 pred B149.4; 200v200 obs A4 pred A4.2; 250v200 obs A109 pred A108.7; 300v200 obs A178 pred A178.1
+  p=1.0: best r=0.999: 100v200 obs B149 pred B173.2; 200v200 obs A4 pred A6.3; 250v200 obs A109 pred A150.1; 300v200 obs A178 pred A223.7
+  r implied row by row under p=1 (one r if the square law held):
+     100v200: r = 0.562
+     200v200: r = 1.000
+     250v200: r = 1.265
+     300v200: r = 1.458
+
+PART 2  army-scale lab battles (hero-free / skill-free)
+  battle                         S(panels)   f obs |   R p=1  R p=1/2
+  exp1  Inf->Inf 20k                0.9416  0.2419 |  0.9999   0.9357
+  exp2  Inf->Inf  2k                0.9416  0.2420 |  0.9998   0.9356
+  exp7  Inf->Inf 20k garrison       0.8910  0.3021 |  1.0199   0.9359
+  exp4  Inf->Lan 10k                0.8196  0.4536 |  0.9691   0.8474
+  exp4b Inf->Lan 10k                0.8497  0.4282 |  0.9611   0.8471
+  exp5  Inf->MM  10k                0.9645  0.0488 |  1.0344   1.0257
+  X2    Inf->MM  10k                0.0313  0.9841 |  1.0086   0.7594
+  exp3a Lan->MM  10k                0.8419  0.4205 |  0.9778   0.8639
+  X1    Lan->MM  10k                0.9028  0.3013 |  1.0071   0.9245
+
+  same-class rows: R should be exactly 1 if the law and the panels are complete
+    exp1: R(p=1) = 0.9999   R(p=1/2) = 0.9357   (pred f with R=1: p=1 0.2417, p=1/2 0.1505; obs 0.2419)
+    exp2: R(p=1) = 0.9998   R(p=1/2) = 0.9356   (pred f with R=1: p=1 0.2417, p=1/2 0.1505; obs 0.2420)
+    exp7: R(p=1) = 1.0199   R(p=1/2) = 0.9359   (pred f with R=1: p=1 0.3302, p=1/2 0.2282; obs 0.3021)
+
+  cross-class pairs: the two battles of a pair should give the SAME R
+    exp4 /exp4b: p=1 0.9691/0.9611 (diff +0.84%)   p=1/2 0.8474/0.8471 (diff +0.04%)
+    exp5 /X2   : p=1 1.0344/1.0086 (diff +2.56%)   p=1/2 1.0257/0.7594 (diff +35.05%)
+    exp3a/X1   : p=1 0.9778/1.0071 (diff -2.91%)   p=1/2 0.8639/0.9245 (diff -6.55%)
+
+  attacker-side factor F needed under p=1/2 (r_needed = S / F):
+    exp1: F = 1.0687
+    exp7: F = 1.0684
+
+PART 3  NanoMart Vulcanus-clocked N v 200 series: observed turns
+  NanoMart_100_SeoYoonlvl3_Vulcanus          100v200 winner=def surv A=0 B=148 turns=[210, 212]
+  NanoMart_100_Vulcanus                      100v200 winner=def surv A=0 B=156 turns=[207, 209]
+  NanoMart_10v10_SeoYoonlvl3_Vulcanus        10v10 winner=att surv A=1 B=0 turns=[402, 404]
+  NanoMart_200_Vulcanus                      200v200 winner=def surv A=0 B=46 turns=[381, 383]
+  NanoMart_250_Vulcanus                      250v200 winner=att surv A=84 B=0 turns=[357, 359]
+  NanoMart_300_Vulcanus                      300v200 winner=att surv A=159 B=0 turns=[297, 299]
+  1v1 T6 Inf mirror in the same regime (NanoMart): see corpus rows below
+    NanoMart_1v1_T6InfvT1Inf_SeoYoonlvl3_Vulcanus                turns=[96, 98] winner=attacker
+    NanoMart_1v1_T6InfvT6Inf_SeoYoonlvl3_Vulcanus                turns=[264, 266] winner=attacker
+    NanoMart_SetA_1v1_T6InfvT2Inf_SeoYoonlvl3_Vulcanus           turns=[102, 104] winner=attacker
+    NanoMart_SetA_1v1_T6InfvT2Inf_SeoYoonlvl3_Vulcanus_Duplicate2 turns=[102, 104] winner=attacker
+
+  continuum durations in units of the 1v1 clock t1 (r chosen from Part 1 fits):
+    p=1.0 r=1.0 100v200: T =    0.549 t1
+    p=1.0 r=1.0 250v200: T =    1.099 t1
+    p=1.0 r=1.0 300v200: T =    0.805 t1
+    p=0.5 r=1.0 100v200: T =    7.690 t1
+    p=0.5 r=1.0 250v200: T =   15.760 t1
+    p=0.5 r=1.0 300v200: T =   13.350 t1

@@ -1,0 +1,51 @@
+1. Marksman factorisation check, f(MM) from MM->Inf (x1.1 passive or not) vs MM->MM
+   Inf->MM  73.16  MM->Inf  90.11: no passive  7.7%   passive  2.2%
+   Inf->MM  73.16  MM->Inf  91.16: no passive  6.4%   passive  3.4%
+   Inf->MM  76.84  MM->Inf  90.11: no passive  2.5%   passive  7.3%
+   Inf->MM  76.84  MM->Inf  91.16: no passive  1.3%   passive  8.6%
+   Inf->MM  77.15  MM->Inf  90.11: no passive  2.1%   passive  7.8%
+   Inf->MM  77.15  MM->Inf  91.16: no passive  0.9%   passive  9.0%
+
+2. T5a(iii) candidate K(Lan->Inf) = Lan->MM [x1.1] / Inf->MM x Inf->Inf
+   Inf->MM  73.16 Lan->MM 488.71: no passive  83.66   passive  92.03
+   Inf->MM  73.16 Lan->MM 516.32: no passive  88.39   passive  97.23
+   Inf->MM  77.15 Lan->MM 488.71: no passive  79.33   passive  87.27
+   Inf->MM  77.15 Lan->MM 516.32: no passive  83.82   passive  92.20
+
+3. T1' (Alpaca attacking Mueller, exp1 panels)
+   2000 v 2000: L att 0.242 (483) | Cx0.936 att 0.242 (484) | C att 0.151 (301)
+   3000 v 2000: L att 0.763 (2288) | Cx0.936 att 0.647 (1941) | C att 0.619 (1858)
+   2000 v 3000: L def 0.727 (2180) | Cx0.936 def 0.527 (1580) | C def 0.563 (1688)
+   T7 (Mueller attacking Alpaca), r = beta/alpha with Alpaca defending, panel r0 = 1/S
+     Mueller 2000 v Alpaca 2000: account  r=1.1350 -> def 0.242 (484)   r+1% -> def 0.254
+     Mueller 2000 v Alpaca 2000: role     r=0.9937 -> att 0.034 (68)   r+1% -> def 0.024
+     Mueller 2000 v Alpaca 2000: none     r=1.0620 -> def 0.151 (301)   r+1% -> def 0.166
+     Mueller 1800 v Alpaca 2000: account  r=1.1350 -> def 0.394 (789)   r+1% -> def 0.402
+     Mueller 1800 v Alpaca 2000: role     r=0.9937 -> def 0.271 (541)   r+1% -> def 0.281
+     Mueller 1800 v Alpaca 2000: none     r=1.0620 -> def 0.337 (675)   r+1% -> def 0.347
+
+4. T2 counts, T6b deaths, T3 edges, F2
+   T2 N= 1: sqrt/turn  64 sqrt/troop   64 lin/turn  64 lin/troop  64
+   T2 N= 2: sqrt/turn  46 sqrt/troop   92 lin/turn  32 lin/troop  64
+   T2 N= 4: sqrt/turn  32 sqrt/troop  128 lin/turn  16 lin/troop  64
+   T2 N= 8: sqrt/turn  23 sqrt/troop  184 lin/turn   8 lin/troop  64
+   T2 N=16: sqrt/turn  16 sqrt/troop  256 lin/turn   4 lin/troop  64
+   T6b deaths (t_solo 78, C = 2): [56, 111, 166, 221, 276]
+   T3 pooled 2B under sqrt: N* in (4*21, 4*22] = (84, 88]; linear (42, 44]
+   F2: law t1 31.30, needed <= 17.57, ratio 1.781 (G_w^MM(6) = 1.17 -> 2.08)
+
+5. R5 (a): v9 casualties under C (E = 1.5), K solved from the 10k v 10k source rung only
+   K = 0.1413
+     4000 v   3000: obs   244  pred   248.7    +1.9%
+     6000 v   6000: obs   579  pred   579.6    +0.1%
+    10000 v  10000: obs   966  pred   966.0    +0.0%
+    10000 v   3000: obs   169  pred   155.4    -8.0%
+    10000 v   6000: obs   447  pred   442.9    -0.9%
+    10000 v  16000: obs  1835  pred  2011.9    +9.6%
+     3000 v   6000: obs   775  pred   865.3   +11.7%
+    16000 v   6000: obs   343  pred   348.1    +1.5%
+    20000 v   6000: obs   338  pred   310.9    -8.0%
+   non-source rows outside +-5 %: 4 of 8 (the design counts 7 non-source rows; 6k v 6k appears in v9 and v9c)
+6. comparative criterion: L (E = 2) vs C (E = 1.5), each with K from the 10k v 10k source rung
+   E=2.0: 4k/3k -12.9%  6k/6k +0.1%  10k/3k -50.8%  10k/6k -24.7%  10k/16k +48.5%  3k/6k +88.0%  16k/6k -39.3%  20k/6k -50.8%
+   E=1.5: 4k/3k +1.9%  6k/6k +0.1%  10k/3k -8.0%  10k/6k -0.9%  10k/16k +9.6%  3k/6k +11.7%  16k/6k +1.5%  20k/6k -8.0%

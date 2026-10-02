@@ -1,0 +1,37 @@
+﻿cells: current factorised  Lan->Lan 149.83  MM->Lan 167.56
+       passive-corrected   Lan->Lan 179.67  MM->Lan 193.18
+
+--- baseline lines ---
+  Lanx1->Mar  band [24,26]  s5   25.0 in   s6   24.5 (-2.2%) in   [old Lan->MM source (cell now R08)]  LabRat_1v1_T1LanvT1MM_NoAttackerHero_Gordo
+  Lanx1->Lan  band [21,21]  s5   25.5 OUT  s6   24.9 (+18.7%) OUT  [blind]  Alpaca_1v1_FC1T1LanvT1Lan_Gordonlvl64_Gord
+  Lan->Lan  [factorized]  band [ 30, 32]  pred   26.6 (-14.3%)  s5 -12.4% -> s6 -14.3%  WORSE  NanoMart_1v1_T1LanvT1Lan_SeoYoonlvl3_Vulcanus
+  Lan->Mar  [measured  ]  band [ 21, 23]  pred   23.2 ( +5.6%)  s5  +7.9% -> s6  +5.6%  IMPROVED  NanoMart_1v1_T1MMvT1Lan_NoAttackerHero_Vulcanus
+  Lan->Lan  [factorized]  band [ 30, 32]  pred   25.1 (-19.1%)  s5 -17.3% -> s6 -19.1%  WORSE  NanoMart_SetB_1v1_T1LanvT1Lan_NoAttackerHero_Vul
+    shorter clock; COIN_FLIP <=10% gap (not graded); ABSTAIN = kit unmeasured for
+    this configuration (never a guess); everything else CORRECT or WRONG.
+  CORRECT   160
+  COIN_FLIP  16  (near-even by design, project standing rule #4 -- not graded)
+  WRONG       3
+    LabRat_1v1_T1LanvT1MM_NoAttackerHero_Gordonlvl1_20260711_213859        obs=attacker  law_pred=defender  t_att=   22.00 t_def=   25.00 gap=13.6%
+        flags=['K(Mar->Lan) factorized', 'non-Inf dealer: G_w hypothesis + proc-gating risk']
+  W6 gate: FAIL (WRONG == 0 required) -- 194 scored (160 correct + 16 coin_flip + 15 abstain + 3 wrong)
+    FAIL  D6 factorized moved rows within the +-15% estimator band
+    FAIL  W6 two-sided winner gate (WRONG == 0)
+  OVERALL: GATE FAILURES -- see above
+
+--- with the passive-corrected cells ---
+  Lanx1->Mar  band [24,26]  s5   25.0 in   s6   24.5 (-2.2%) in   [old Lan->MM source (cell now R08)]  LabRat_1v1_T1LanvT1MM_NoAttackerHero_Gordo
+  Lanx1->Lan  band [21,21]  s5   25.5 OUT  s6   29.9 (+42.3%) OUT  [blind]  Alpaca_1v1_FC1T1LanvT1Lan_Gordonlvl64_Gord
+  Lan->Lan  [factorized]  band [ 30, 32]  pred   31.8 ( +2.7%)  s5 -12.4% -> s6  +2.7%  IMPROVED  NanoMart_1v1_T1LanvT1Lan_SeoYoonlvl3_Vulcanus
+  Lan->Mar  [measured  ]  band [ 21, 23]  pred   23.2 ( +5.6%)  s5  +7.9% -> s6  +5.6%  IMPROVED  NanoMart_1v1_T1MMvT1Lan_NoAttackerHero_Vulcanus
+  Lan->Lan  [factorized]  band [ 30, 32]  pred   30.1 ( -3.0%)  s5 -17.3% -> s6  -3.0%  IMPROVED  NanoMart_SetB_1v1_T1LanvT1Lan_NoAttackerHero_Vul
+    shorter clock; COIN_FLIP <=10% gap (not graded); ABSTAIN = kit unmeasured for
+    this configuration (never a guess); everything else CORRECT or WRONG.
+  CORRECT   161
+  COIN_FLIP  16  (near-even by design, project standing rule #4 -- not graded)
+    LabRat_1v1_T1LanvT1MM_NoAttackerHero_Gordonlvl1_20260711_213859        obs=attacker  law_pred=attacker  t_att=   26.00 t_def=   25.00 gap=4.0%
+  WRONG       2
+  W6 gate: FAIL (WRONG == 0 required) -- 194 scored (161 correct + 16 coin_flip + 15 abstain + 2 wrong)
+    PASS  D6 factorized moved rows within the +-15% estimator band
+    FAIL  W6 two-sided winner gate (WRONG == 0)
+  OVERALL: GATE FAILURES -- see above

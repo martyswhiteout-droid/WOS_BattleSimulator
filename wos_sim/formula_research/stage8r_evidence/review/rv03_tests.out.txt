@@ -1,0 +1,23 @@
+T1  3:2, attacker survivor fraction
+   r=0.900: p=1 0.7746   p=1/2 0.6384
+   r=0.950: p=1 0.7601   p=1/2 0.6155
+   r=0.997: p=1 0.7462   p=1/2 0.5936
+   r=1.000: p=1 0.7454   p=1/2 0.5922
+   r=1.050: p=1 0.7303   p=1/2 0.5683
+   r=1.100: p=1 0.7149   p=1/2 0.5440
+   p=1 reproduces the p=1/2 value only at r=1.461; midpoint 0.669 needs r=1.244 (p=1) or r=0.832 (p=1/2)
+
+T1' exp1 pair (Alpaca attacker vs Mueller), Lv1 Inf, hero-free, exp1 panels
+   3:2: p=1 A 0.763 | p=1/2 + exp1 factor A 0.647 | p=1/2 no factor A 0.619
+   2:3: p=1 D 0.727 | p=1/2 + exp1 factor D 0.527 | p=1/2 no factor D 0.563
+   1:1: p=1 A 0.242 | p=1/2 + exp1 factor A 0.242 | p=1/2 no factor A 0.151
+
+T2  N Gatot-led T6 Inf vs 1 T1 Inf (t_unit 63.68 from the stage6 law)
+     N | turns sqrt turns lin | S2 count/troop sqrt S2 count/troop lin
+     1 |         64        64 |                  64                 64
+     2 |         46        32 |                  92                 64
+     4 |         32        16 |                 128                 64
+     8 |         23         8 |                 184                 64
+    16 |         16         4 |                 256                 64
+    32 |         12         2 |                 384                 64
+   with G_w(6) = 12.7-13.0 (the cross-instrument tension) the N=1 rung reads ~75 instead of 64; ratios t(N)/t(1) are unaffected

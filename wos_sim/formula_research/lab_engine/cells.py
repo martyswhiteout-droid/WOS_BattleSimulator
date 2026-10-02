@@ -1,0 +1,151 @@
+"""Stage 8R / R0 -- the per-unit clock's table lookups, in the design-4.3 order, always with provenance.
+
+    t_unit(d -> t) = K(c_d, c_t) * D_t*H_t / (A_d*L_d*offense) * G_w(c_d, tau_d) * G_l(c_t, tau_t)
+
+Every value comes from the FROZEN stage-6 tables (`stage6_tables.K / g_w / g_l / g_w_pair`, which read
+`K_CELLS`, `_G_W_MEASURED` + geometric fill, `_G_L_MEASURED` + geometric fill, `PAIR_CELLS`).  This module
+adds NO value of its own on the default path ("stage6"); it only records which cell answered and its status:
+
+    1. a MEASURED cell (or a measured PAIR cell)                       -> exact
+    2. a DERIVED stage-6 reading: factorized K, geometrically
+       interpolated G (between measured rungs), edge-implied K          -> flagged
+    3. the stage-6 extrapolation (cube-root / last-ratio / Infantry
+       fallback / Marksman bounded)                                     -> flagged, answer demoted
+
+R6 CANDIDATES (design section 2), DISABLED by default -- `cells_mode="derived_r6"` switches them on as a
+separate, reported branch, never as the default:
+  * passive-corrected factorisation for the two never-measured K cells (Lan->Lan, MM->Lan):
+        K(d,t) = f(d) * g(t) / 1.10^[d counters t]
+    with g(t) = K(Inf->t) * 1.10^[Inf counters t] and f(d) = geometric mean of the dealer's two measured
+    cells, each corrected the same way (design L5, probe08).  The 1.10 and the counter triangle are the
+    game's troop passives (run-stage SKILL.md "Confirmed mechanics": Master Brawler Inf->Lan, Charge
+    Lan->MM, Ranged Strike MM->Inf, always-on x1.10 damage).
+  * hidden-base m(tau) for a G cell the tables do not measure:
+        m(tau)          = [D*H_Inf(tau) / D*H_Inf(T1)] * G_l(Infantry, tau)       (measured Infantry column)
+        G_l(c, tau)     = m(tau) / [D*H_c(tau) / D*H_c(T1)]
+        G_w(c, tau)     = [A*L_c(tau) / A*L_c(T1)] / m(tau)
+    (design section 2 point 2, probe09 T4; approximate to +-12 %).  Base stats: docs/TroopStats FC1.
+"""
+from __future__ import annotations
+
+import math
+
+from wos_sim.formula_research import stage6_tables as t6
+from wos_sim.formula_research.stage4_common import base_stats
+
+#: the game's directional counter passives (run-stage SKILL.md "Confirmed mechanics"): dealer -> target
+COUNTER_PAIRS = frozenset({("Infantry", "Lancer"), ("Lancer", "Marksman"), ("Marksman", "Infantry")})
+#: their damage multiplier, same source ("always-on x1.10 damage")
+COUNTER_PASSIVE = 1.10
+
+CELLS_MODES = ("stage6", "derived_r6")
+_MEASURED_G = ("measured", "measured_pair")
+
+
+def _short(cls):
+    return cls[:3]
+
+
+# --------------------------------------------------------------------------- the R6 candidate readings
+def passive_corrected_k(dealer_cls: str, target_cls: str) -> float:
+    """design L5 / probe08: f(d) * g(t) / 1.10^[d counters t], from the measured K cells only."""
+    meas = {k: v["value"] for k, v in t6.K_CELLS.items()}
+
+    def pas(d, t):
+        return COUNTER_PASSIVE if (d, t) in COUNTER_PAIRS else 1.0
+
+    g = {t: meas[("Infantry", t)] * pas("Infantry", t) for t in t6.CLASSES}
+    ests = [meas[(dealer_cls, t)] * pas(dealer_cls, t) / g[t]
+            for t in t6.CLASSES if (dealer_cls, t) in meas]
+    if dealer_cls == "Infantry":
+        f = 1.0
+    elif len(ests) == 2:
+        f = math.sqrt(ests[0] * ests[1])
+    else:                                                              # pragma: no cover
+        raise ValueError(f"passive-corrected f({dealer_cls}) needs two measured cells, got {len(ests)}")
+    return f * g[target_cls] / pas(dealer_cls, target_cls)
+
+
+def _al(cls, tier):
+    a, _, l, _ = base_stats(cls, tier, 1)
+    return a * l
+
+
+def _dh(cls, tier):
+    _, d, _, h = base_stats(cls, tier, 1)
+    return d * h
+
+
+def hidden_base_m(tier: int) -> float:
+    """m(tau) from the MEASURED Infantry toughness column (G_l Infantry T1-T10, v5 ladder)."""
+    cell = t6.G_L["Infantry"].get(tier)
+    if cell is None or cell["status"] != "measured":
+        raise ValueError(f"m(tau) needs a measured Infantry G_l cell at T{tier}")
+    return _dh("Infantry", tier) / _dh("Infantry", 1) * cell["value"]
+
+
+def hidden_base_g_l(cls: str, tier: int) -> float:
+    return hidden_base_m(tier) / (_dh(cls, tier) / _dh(cls, 1))
+
+
+def hidden_base_g_w(cls: str, tier: int) -> float:
+    return (_al(cls, tier) / _al(cls, 1)) / hidden_base_m(tier)
+
+
+# --------------------------------------------------------------------------- the lookup chain
+def k_cell(dealer_cls: str, target_cls: str, prov, cells_mode: str = "stage6"):
+    """(value, status) of K(dealer -> target)."""
+    value, status = t6.K(dealer_cls, target_cls)
+    key = f"{_short(dealer_cls)}->{_short(target_cls)}"
+    if cells_mode == "derived_r6" and status == "factorized":
+        value, status = passive_corrected_k(dealer_cls, target_cls), "derived_passive_corrected"
+        prov.cell("K", key, value, status, "design L5 / probe08 (R6 candidate branch)")
+        return value, status
+    src = (t6.K_CELLS.get((dealer_cls, target_cls)) or {}).get("sources") or [
+        "stage6_tables K_F x K_G factorization"]
+    prov.cell("K", key, value, status, src[0])
+    return value, status
+
+
+def g_w_cell(stack: dict, target: dict, dealer_kit, prov, cells_mode: str = "stage6"):
+    """(value, status) of the dealer-tier factor: a measured PAIR cell when its whole key matches
+    (stage6_tables.g_w_pair -- dealer kit must declare Gatot 3/2/2, one unit each side), else G_w."""
+    pair = t6.g_w_pair(stack, target, dealer_kit)
+    if pair is not None:
+        value, status = pair
+        prov.cell("G_w_pair", f"{_short(stack['cls'])} T{stack['tier']}FC{stack.get('fc') or 1}->"
+                              f"{_short(target['cls'])} T{target['tier']}", value, status,
+                  "stage6_tables.PAIR_CELLS (H11)")
+        return value, status
+    value, status = t6.g_w(stack["cls"], stack["tier"])
+    key = f"{stack['cls']} T{stack['tier']}"
+    if cells_mode == "derived_r6" and status not in _MEASURED_G:
+        value, status = hidden_base_g_w(stack["cls"], stack["tier"]), "derived_hidden_base"
+        prov.cell("G_w", key, value, status, "design s.2 hidden-base m(tau) (R6 candidate branch)")
+        return value, status
+    src = (t6.G_W.get(stack["cls"], {}).get(stack["tier"]) or {}).get("sources") or [
+        "stage6_tables.g_w extrapolation"]
+    prov.cell("G_w", key, value, status, src[0])
+    return value, status
+
+
+def g_l_cell(target: dict, prov, cells_mode: str = "stage6"):
+    """(value, status) of the target-tier factor."""
+    value, status = t6.g_l(target["cls"], target["tier"])
+    key = f"{target['cls']} T{target['tier']}"
+    if cells_mode == "derived_r6" and status not in _MEASURED_G:
+        value, status = hidden_base_g_l(target["cls"], target["tier"]), "derived_hidden_base"
+        prov.cell("G_l", key, value, status, "design s.2 hidden-base m(tau) (R6 candidate branch)")
+        return value, status
+    src = (t6.G_L.get(target["cls"], {}).get(target["tier"]) or {}).get("sources") or [
+        "stage6_tables.g_l fallback/extrapolation"]
+    prov.cell("G_l", key, value, status, src[0])
+    return value, status
+
+
+def t_unit(stack: dict, target: dict, offense_mult: float, k: float, gw: float, gl: float) -> float:
+    """The per-unit clock with the SAME float expression order as stage5_composition._dealer_rate
+    (so the turn loop and the closed form start from bit-identical numbers)."""
+    return (k * target["eff"]["D"] * target["eff"]["H"]
+            / (stack["eff"]["A"] * stack["eff"]["L"] * offense_mult)
+            * gw * gl)

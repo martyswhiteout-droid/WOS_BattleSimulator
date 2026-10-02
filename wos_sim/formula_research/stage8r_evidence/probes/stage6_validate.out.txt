@@ -1,0 +1,238 @@
+﻿================================================================================================
+A6  clean exact 1v1 (stage5 gate: ceil-exact or <=3%) -- stage6 vs stage5
+================================================================================================
+  ENIF                         n=  3  stage5 pass=  0  stage6 pass=  2  ceil-exact=  1  median  -0.0%
+  FarSeerGatot_v3              n= 17  stage5 pass= 15  stage6 pass= 15  ceil-exact= 15  median  -4.2%
+  Health_Eleanora_Patrick_2026-10-01 n= 11  stage5 pass=  0  stage6 pass=  0  ceil-exact=  0  median -10.1%
+  Lab Rat                      n= 35  stage5 pass= 35  stage6 pass= 35  ceil-exact= 21  median  -0.1%
+  MuellerAlpaca                n= 16  stage5 pass= 11  stage6 pass= 12  ceil-exact=  2  median  +2.7%
+  MuellerAlpaca_Gatot_v4       n= 15  stage5 pass= 15  stage6 pass= 15  ceil-exact=  6  median  +0.1%
+  MuellerAlpaca_Gatot_v5       n=  9  stage5 pass=  9  stage6 pass=  9  ceil-exact=  4  median  +0.0%
+  TOTAL 106 rows: stage5 85 pass, stage6 88 pass; unchanged-cell predictions identical: True (differences only on fallback->measured cells)
+
+================================================================================================
+B6  GORDON band rows (battery + E-NIF); * = row SOURCED its cell
+================================================================================================
+  Infx1->Mar  band [69,71]  s5   66.4 OUT  s6   66.4 (-5.1%) OUT  [blind]  ENIF1b_R01_MuellerGordon_T1Inf_v_AlpacaFC1
+  Marx1->Inf  band [66,67]  s5   67.3 in   s6   66.5 (+0.0%) in   [K(MM->Inf) FROZEN source]  ENIF1b_R02_MuellerGordon_T1Inf_v_AlpacaFC1
+  Marx2->Inf  band [52,53]  s5   54.0 OUT  s6   53.3 (+1.6%) in   [blind]  ENIF1b_R03_MuellerGordon_T1Inf_v_AlpacaFC1
+  Infx1->Mar  band [69,71]  s5   66.4 OUT  s6   66.4 (-5.1%) OUT  [blind]  ENIF1b_R04_MuellerGordon_T1Inf_v_AlpacaFC1
+  Lanx1->Mar  band [21,23]  s5   22.5 in   s6   22.0 (-0.0%) in   [K(Lan->MM) FROZEN source]  ENIF3_R08_AlpacaFC1T1Lan_v_MuellerT1MMGord
+  Lanx1->Mar  band [9,11]  s5   40.5 OUT  s6   10.0 (-0.0%) in   [G_w(Lan,3) source]  ENIF3_R09_AlpacaFC1T3Lan_v_MuellerT1MMGord
+  Lanx1->Mar  band [6,7]  s5   44.5 OUT  s6    6.5 (-0.0%) in   [G_w(Lan,6) source]  ENIF3_R10_AlpacaFC1T6Lan_v_MuellerT1MMGord
+  Marx1->Mar  band [18,19]  s5   18.5 in   s6   18.5 (+0.0%) in   [K(MM->MM) source]  FarSeer_1v1_T1MMvT1MM_Gordonlvl1_NoDefende
+  Infx1->Inf  band [44,44]  s5   44.8 OUT  s6   44.8 (+1.8%) OUT  [blind]  LabRat_1v1_T1InfvT1Inf_NoAttackerHero_Elif
+  Infx1->Inf  band [285,287]  s5  294.4 OUT  s6  294.4 (+2.9%) OUT  [blind]  LabRat_1v1_T1InfvT1Inf_NoAttackerHero_Gord
+  Infx1->Lan  band [90,91]  s5   87.9 OUT  s6   87.9 (-2.9%) OUT  [blind]  LabRat_1v1_T1LanvT1Inf_NoAttackerHero_Gord
+  Lanx1->Mar  band [24,26]  s5   25.0 in   s6   24.5 (-2.2%) in   [old Lan->MM source (cell now R08)]  LabRat_1v1_T1LanvT1MM_NoAttackerHero_Gordo
+  Marx1->Inf  band [72,74]  s5   73.0 in   s6   72.2 (-1.2%) in   [old MM->Inf source (cell now R02)]  LabRat_1v1_T1MMvT1Inf_NoAttackerHero_Gordo
+  Marx1->Inf  band [72,74]  s5   73.0 in   s6   72.2 (-1.2%) in   [old MM->Inf source (cell now R02)]  LabRat_1v1_T1MMvT1Inf_NoAttackerHero_Gordo
+  Lanx1->Lan  band [21,21]  s5   25.5 OUT  s6   24.9 (+18.7%) OUT  [blind]  Alpaca_1v1_FC1T1LanvT1Lan_Gordonlvl64_Gord
+  in-band: stage5 6/15  stage6 9/15
+
+  ENIF1b two-sided race (K-table must call the alliance winner-flip):
+    ENIF1b_R01_MuellerGordon_T1Inf_v_AlpacaFC1T1  att needs  66.4t  def needs  75.4t  pred attacker  obs attacker  OK
+    ENIF1b_R02_MuellerGordon_T1Inf_v_AlpacaFC1T1  att needs  75.3t  def needs  66.5t  pred defender  obs defender  OK
+    ENIF1b_R03_MuellerGordon_T1Inf_v_AlpacaFC1T1  att needs 132.9t  def needs  53.3t  pred defender  obs defender  OK
+    ENIF1b_R04_MuellerGordon_T1Inf_v_AlpacaFC1T1  att needs  66.4t  def needs  75.4t  pred attacker  obs attacker  OK
+
+================================================================================================
+C6  BEAST ladder (blind per-kill; cells unchanged -- must equal stage5)
+================================================================================================
+  T1Inf x18 kills  obs 1411  pred  1412.7  (+0.1%)  FarSeer_Beast_1v18_T1InfvT1Inf_Att+32.7L+53.2H_Gatot
+  T2Inf x18 kills  obs 1255  pred  1256.0  (+0.1%)  FarSeer_Beast_1v18_T2InfvT1Inf_Gatotlvl1_NoDefenderH
+  T6Inf x18 kills  obs 486  pred   486.0  (+0.0%)  FarSeer_Beast_1v18_T6InfvT1Inf_Gatotlvl1_NoDefenderH
+  stage6 == stage5 on all beast rows: True
+
+================================================================================================
+D6  NANOMART T1 blind (Vulcanus regime, hero-adjusted).
+    non-Inf-dealer rows move with the updated K cells -- direction check.
+================================================================================================
+  Inf->Inf  [measured  ]  band [264,266]  pred  266.4 ( +0.5%)  NanoMart_1v1_T1InfvT1Inf_SeoYoonlvl3_Vulcanus
+  Inf->Lan  [measured  ]  band [ 81, 83]  pred   79.5 ( -3.0%)  NanoMart_1v1_T1InfvT1Lan_SeoYoonlvl3_Vulcanus
+  Mar->Inf  [measured  ]  band [  9, 11]  pred   11.5 (+15.0%)  s5 +16.3% -> s6 +15.0%  IMPROVED  NanoMart_1v1_T1InfvT1MM_SeoYoonlvl3_Vulcanus
+  Lan->Lan  [factorized]  band [ 30, 32]  pred   26.6 (-14.3%)  s5 -12.4% -> s6 -14.3%  WORSE  NanoMart_1v1_T1LanvT1Lan_SeoYoonlvl3_Vulcanus
+  Inf->Lan  [measured  ]  band [ 81, 83]  pred   75.1 ( -8.5%)  NanoMart_1v1_T1LanvT1MM_SeoYoonlvl3_Vulcanus
+  Mar->Inf  [measured  ]  band [ 69, 71]  pred   88.2 (+26.0%)  s5 +27.4% -> s6 +26.0%  IMPROVED  NanoMart_1v1_T1MMvT1Inf_NoAttackerHero_Vulcanus
+  Lan->Mar  [measured  ]  band [ 21, 23]  pred   23.2 ( +5.6%)  s5  +7.9% -> s6  +5.6%  IMPROVED  NanoMart_1v1_T1MMvT1Lan_NoAttackerHero_Vulcanus
+  Mar->Mar  [measured  ]  band [ 12, 14]  pred   15.5 (+18.9%)  NanoMart_1v1_T1MMvT1MM_VulcanusVsVulcanus
+  Inf->Inf  [measured  ]  band [246,248]  pred  228.6 ( -7.5%)  NanoMart_Exp4_1v1_T1InfvT1Inf_Att+10A+10L_Def+10
+  Inf->Inf  [measured  ]  band [243,245]  pred  226.2 ( -7.3%)  NanoMart_Exp4_1v1_T1InfvT1Inf_Att+10A+10L_Def+10
+  Inf->Inf  [measured  ]  band [267,269]  pred  267.1 ( -0.3%)  NanoMart_Exp4_1v1_T1InfvT1Inf_Att+10A+10L_Def+10
+  Inf->Inf  [measured  ]  band [264,266]  pred  266.4 ( +0.5%)  NanoMart_Exp4_1v1_T1InfvT1Inf_Att+10A+10L_Def+10
+  Inf->Inf  [measured  ]  band [243,245]  pred  226.2 ( -7.3%)  NanoMart_Exp4_1v1_T1InfvT1Inf_Att+10L_Def+10A+20
+  Inf->Inf  [measured  ]  band [270,272]  pred  251.5 ( -7.2%)  NanoMart_Exp4_1v1_T1InfvT1Inf_Att+10L_Def+10D+10
+  Inf->Inf  [measured  ]  band [264,266]  pred  266.4 ( +0.5%)  NanoMart_Exp4_1v1_T1InfvT1Inf_Att+10L_Def+10D_Se
+  Inf->Inf  [measured  ]  band [243,245]  pred  226.2 ( -7.3%)  NanoMart_Exp4_1v1_T1InfvT1Inf_Def+10A+10D_SeoYoo
+  Inf->Inf  [measured  ]  band [243,245]  pred  226.2 ( -7.3%)  NanoMart_Exp4_1v1_T1InfvT1Inf_Def+10A+20D+10H_Se
+  Inf->Inf  [measured  ]  band [243,245]  pred  226.2 ( -7.3%)  NanoMart_Exp4_1v1_T1InfvT1Inf_Def+10A+20D_SeoYoo
+  Inf->Inf  [measured  ]  band [270,272]  pred  251.5 ( -7.2%)  NanoMart_Exp4_1v1_T1InfvT1Inf_Def+10D_SeoYoonlvl
+  Inf->Inf  [measured  ]  band [264,266]  pred  266.4 ( +0.5%)  NanoMart_SetA_1v1_T1InfvT1Inf_Vulcanus_SeoYoonlv
+  Inf->Inf  [measured  ]  band [270,272]  pred  251.5 ( -7.2%)  NanoMart_SetB_1v1_T1InfvT1Inf_NoAttackerHero_Vul
+  Inf->Inf  [measured  ]  band [264,266]  pred  266.4 ( +0.5%)  NanoMart_SetB_1v1_T1InfvT1Inf_Vulcanus_SeoYoonlv
+  Lan->Lan  [factorized]  band [ 30, 32]  pred   25.1 (-19.1%)  s5 -17.3% -> s6 -19.1%  WORSE  NanoMart_SetB_1v1_T1LanvT1Lan_NoAttackerHero_Vul
+  moved rows: 5 (measured 3: all improved; factorized 2: OUT OF BAND)
+
+================================================================================================
+E6  COMPOSITION (algorithm unchanged -- anchor-mode exactness re-asserted)
+================================================================================================
+  ladder N=3: obs 144 pred 144 OK
+  ladder N=4: obs 198 pred 198 OK
+  ladder N=5: obs 252 pred 252 OK
+  naked pair: obs 8 pred 8 OK
+  (full 16/16 mop-up table: py -m wos_sim.formula_research.stage5_composition)
+
+================================================================================================
+G6  E-NIF table (12 rows; sources marked; +5% Alpaca-MM-instrument edge)
+================================================================================================
+  ENIF1b_R01_MuellerGordon_T1Inf_v_AlpacaFC1T1MM_20260 band [69,71]  pred   66.4 ( -5.1%)  K=73.2 G_w=1.000 G_l=1.000
+  ENIF1b_R02_MuellerGordon_T1Inf_v_AlpacaFC1T1MM_20260 band [66,67]  pred   66.5 ( +0.0%)  K=90.1 G_w=1.000 G_l=1.000
+  ENIF1b_R03_MuellerGordon_T1Inf_v_AlpacaFC1T1MM_20260 band [52,53]  pred   53.3 ( +1.6%)  K=90.1 G_w=1.000 G_l=1.000
+  ENIF1b_R04_MuellerGordon_T1Inf_v_AlpacaFC1T1MM_20260 band [69,71]  pred   66.4 ( -5.1%)  K=73.2 G_w=1.000 G_l=1.000
+  ENIF2_R05_AlpacaFC1T1MM_v_MuellerT1InfGatot_20260717 band [38,38]  pred   36.2 ( -4.8%)  K=73.2 G_w=1.000 G_l=1.000
+  ENIF2_R06_AlpacaFC1T3MM_v_MuellerT1InfGatot_20260717 band [81,81]  pred   81.0 ( +0.0%)  K=73.2 G_w=1.000 G_l=0.249
+  ENIF2_R07_AlpacaFC1T6MM_v_MuellerT1InfGatot_20260717 band [150,150]  pred  150.0 ( -0.0%)  K=73.2 G_w=1.000 G_l=0.085
+  ENIF3_R08_AlpacaFC1T1Lan_v_MuellerT1MMGordon_2026071 band [21,23]  pred   22.0 ( -0.0%)  K=488.7 G_w=1.000 G_l=1.000
+  ENIF3_R09_AlpacaFC1T3Lan_v_MuellerT1MMGordon_2026071 band [9,11]  pred   10.0 ( -0.0%)  K=488.7 G_w=1.091 G_l=1.000
+  ENIF3_R10_AlpacaFC1T6Lan_v_MuellerT1MMGordon_2026071 band [6,7]  pred    6.5 ( -0.0%)  K=488.7 G_w=1.625 G_l=1.000
+  (R01/R04 sit at -4.6%: the Alpaca-FC1-T1-MM instrument reads +5% vs the frozen Inf->MM cell -- same offset as the R05 replicate; the RACE calls in B6 are the pass criterion for these rows)
+
+================================================================================================
+H6  GATOT-KIT (two-regime model; every number from stage6_gatot)
+================================================================================================
+  budget gate: B(Mueller) = 201.95, B(FarSeer) = 30.15; all consistency checks PASS
+  count-threshold battles (model: capped iff N*r1 <= B + pool/1500):
+    M_MM_21  N=21  obs  CAP  pred CAP  OK  [cap check (blind)]
+    M_MM_22  N=22  obs  147  pred  146.5  OK  [B-SOLVE SOURCE]
+    M_Lan_40 N=40  obs  CAP  pred CAP  OK  [cap check (bracket consistency)]
+    M_Lan_41 N=41  obs  286  pred  285.5  OK  [win-turn pins r1L (bracket)]
+    F_MM_32  N=32  obs  CAP  pred CAP  OK  [cap check (blind)]
+    F_MM_33  N=33  obs  186  pred  185.5  OK  [B'-SOLVE SOURCE]
+    F_Lan_66 N=66  obs  CAP  pred CAP  OK  [cap check (bracket consistency)]
+    F_Lan_67 N=67  obs  334  pred  333.5  OK  [win-turn pins r1L (bracket)]
+  hero-led singles: surviving family(ies): ['exp_decay S=1+a*exp(-d/d0)']
+    T1_102  d= 13.94  S band (5.667,5.732]  S_pred 5.699  OK
+    T3_R11  d= 31.89  S band (2.562,2.686]  S_pred 2.624  OK
+    T6_R12  d= 58.46  S band (1.140,1.414]  S_pred 1.337  OK
+    T6_RFJ  d= 61.35  S band (1.196,1.484]  S_pred 1.284  OK
+
+================================================================================================
+W6  TWO-SIDED WINNER GATE (corpus-wide, through the ACTUAL seam:
+    stage5_composition.predict_battle + the stage6_gatot kit). Predicted winner =
+    shorter clock; COIN_FLIP <=10% gap (not graded); ABSTAIN = kit unmeasured for
+    this configuration (never a guess); everything else CORRECT or WRONG.
+================================================================================================
+  CORRECT   160
+  COIN_FLIP  16  (near-even by design, project standing rule #4 -- not graded)
+    A04_minimart_v_ColonelMueller_1v3_T6InfvT1Inf_Gatot_NoDefenderHero_202 obs=attacker  law_pred=attacker  t_att=  293.00 t_def=  283.00 gap=3.5%
+    ENIF3_R08_AlpacaFC1T1Lan_v_MuellerT1MMGordon_20260717_005355           obs=attacker  law_pred=attacker  t_att=   23.00 t_def=   22.00 gap=4.5%
+    FarSeer_1v1_T1MMvT1MM_Gordonlvl1_NoDefenderHero_20260711_213829        obs=attacker  law_pred=attacker  t_att=   19.00 t_def=   19.00 gap=0.0%
+    LabRat_1v1_T1InfvT1Inf_NoAttackerHero_Gordonlvl1_20260711_214025       obs=defender  law_pred=defender  t_att=  295.00 t_def=  301.00 gap=2.0%
+    LabRat_1v1_T1MMvT1Inf_NoAttackerHero_Gordonlvl1_20260711_213754        obs=attacker  law_pred=defender  t_att=   72.00 t_def=   73.00 gap=1.4%
+    LabRat_1v1_T1MMvT1Inf_NoAttackerHero_Gordonlvl1_20260711_214115        obs=attacker  law_pred=defender  t_att=   72.00 t_def=   73.00 gap=1.4%
+    LabRat_32v1_T3MMvT1Inf_NoAttackerHero_Gatotlvl1_20260712_213727        obs=defender  law_pred=defender  t_att= 1394.00 t_def= 1501.00 gap=7.7%
+    NanoMart_1v1_T1InfvT1Inf_SeoYoonlvl3_Vulcanus                          obs=attacker  law_pred=defender  t_att=  252.00 t_def=  267.00 gap=6.0%
+    NanoMart_1v1_T1LanvT1Lan_SeoYoonlvl3_Vulcanus                          obs=attacker  law_pred=defender  t_att=   26.00 t_def=   27.00 gap=3.8%
+    NanoMart_Exp4_1v1_T1InfvT1Inf_Att+10A+10L_Def+10A+20D_SeoYoonlvl3_Vulc obs=attacker  law_pred=defender  t_att=  252.00 t_def=  268.00 gap=6.3%
+    NanoMart_Exp4_1v1_T1InfvT1Inf_Att+10A+10L_Def+10D+10H_SeoYoonlvl3_Vulc obs=attacker  law_pred=defender  t_att=  252.00 t_def=  267.00 gap=6.0%
+    NanoMart_Exp4_1v1_T1InfvT1Inf_Att+10L_Def+10D_SeoYoonlvl3_Vulcanus     obs=attacker  law_pred=defender  t_att=  252.00 t_def=  267.00 gap=6.0%
+    NanoMart_SetA_1v1_T1InfvT1Inf_Vulcanus_SeoYoonlvl3                     obs=defender  law_pred=attacker  t_att=  267.00 t_def=  252.00 gap=6.0%
+    NanoMart_SetB_1v1_T1InfvT1Inf_Vulcanus_SeoYoonlvl3                     obs=defender  law_pred=attacker  t_att=  267.00 t_def=  252.00 gap=6.0%
+    NanoMart_SetC_2v2_T1InfvT1Inf_SeoYoonlvl3_Vulcanus                     obs=attacker  law_pred=defender  t_att=  206.00 t_def=  218.00 gap=5.8%
+    NanoMart_SetC_2v2_T1LanvT1Lan_SeoYoonlvl3_Vulcanus                     obs=attacker  law_pred=defender  t_att=   21.00 t_def=   22.00 gap=4.8%
+  ABSTAIN    15  (Gatot-kit constants unmeasured for this configuration)
+    A01_minimart_v_ColonelMueller_1v3_T6InfvT1Inf_Gatot_1xAhmose_CaptainS1 [gatot_kit_unmeasured_inf_dealer]
+        M >= 1.928  (defender_kills_attacker)
+    A02_minimart_v_ColonelMueller_1v3_T6InfvT1Inf_Gatot_2xAhmose_CaptainS1 [gatot_kit_unmeasured_inf_dealer]
+        M >= 1.928  (defender_kills_attacker)
+    A03_minimart_v_nanomart_1v3_T6InfvT1Inf_Gatot_3xAhmose_CaptainS1L1_2Jo [gatot_kit_unmeasured_inf_dealer]
+        M >= 1.928  (defender_kills_attacker)
+    A05_minimart_v_ColonelMueller_1v3_T6InfvT1Inf_Gatot_3xAhmose_CaptainS1 [gatot_kit_unmeasured_inf_dealer]
+        M >= 1.928  (defender_kills_attacker)
+    A06_minimart_v_nanomart_1v3_T6InfvT1Inf_Gatot_1xAhmose_CaptainS1L2_202 [gatot_kit_unmeasured_inf_dealer]
+        M >= 1.928  (defender_kills_attacker)
+    H01_MatiSparks_v_MatiLife_1v1_FC2T10InfvT9Inf_Gatot322_Eleanora444_NoP [gatot_kit_unmeasured_inf_dealer]
+        M >= 1.936  (defender_kills_attacker)
+    H02_MatiSparks_v_MatiLife_1v1_FC2T10InfvT9Inf_Gatot322_Eleanora444_NoP [gatot_kit_unmeasured_inf_dealer]
+        M >= 2.598  (defender_kills_attacker)
+    H03_MatiSparks_v_MatiLife_1v1_FC2T10InfvT9Inf_Gatot322_Eleanora444_NoP [gatot_kit_unmeasured_inf_dealer]
+        M >= 2.843  (defender_kills_attacker)
+    H04_MatiSparks_v_MatiLife_1v1_FC2T10InfvT9Inf_Gatot322_Eleanora444_Pat [gatot_kit_unmeasured_inf_dealer]
+        M >= 2.843  (defender_kills_attacker)
+    H05_MatiSparks_v_MatiLife_1v1_FC2T10InfvT9Inf_Gatot322_Eleanora444_NoP [gatot_kit_unmeasured_inf_dealer]
+        M >= 3.547  (defender_kills_attacker)
+    H06_MatiSparks_v_MatiLife_1v1_FC2T10InfvT9Inf_Gatot322_Eleanora444_Pat [gatot_kit_unmeasured_inf_dealer]
+        M >= 3.547  (defender_kills_attacker)
+    H07_MatiSparks_v_MatiLife_1v1_FC2T10InfvT9Inf_Gatot322_Eleanora444_NoP [gatot_kit_unmeasured_inf_dealer]
+        M >= 3.857  (defender_kills_attacker)
+    H08_MatiSparks_v_MatiLife_1v1_FC2T10InfvT9Inf_Gatot322_Eleanora444_Pat [gatot_kit_unmeasured_inf_dealer]
+        M >= 3.857  (defender_kills_attacker)
+    H09_MatiSparks_v_MatiLife_1v1_FC2T10InfvT9Inf_Gatot322_Eleanora444_Pat [gatot_kit_unmeasured_inf_dealer]
+        M >= 3.857  (defender_kills_attacker)
+    MuellerAlpaca_1v1_T7InfvFC1T1Inf_GatotAurad_AlpacaFC1T1Vulcanus_202607 [gatot_gate_unmodeled]
+        the S(d) curve is solved on Marksman dealers only (got Infantry)
+  WRONG       3
+    LabRat_1v1_T1LanvT1MM_NoAttackerHero_Gordonlvl1_20260711_213859        obs=attacker  law_pred=defender  t_att=   22.00 t_def=   25.00 gap=13.6%
+        flags=['K(Mar->Lan) factorized', 'non-Inf dealer: G_w hypothesis + proc-gating risk']
+        diagnosis: no Gatot/Vulcanus on either side. Pre-existing K(Lan->MM) [measured, 488.71] vs K(MM->Lan) [factorized, ~167.6] cross-cell tension; gap 13.6% (ceil 22 vs 25), just outside the 10% coin_flip band. Out of the Gatot-kit's scope; fixing it means re-deriving a K cell (stage6_tables.py, off-limits this window) or inventing one -- neither is permitted. Report only.
+    MuellerAlpaca_1v1_T7InfvFC1T1Inf_AttInfA+194.1D+172.2L+122.0H+118.7_De obs=defender  law_pred=attacker  t_att=  600.00 t_def=  153.00 gap=292.2%
+        flags=['gatot_inert_no_kit', 'gatot_state_detected_inert_mueller']
+        diagnosis: the Gatot holder here is the ATTACKER (Mueller), not the defender -- the OPPOSITE polarity from the v5 series. Gatot only shields its holder as a TARGET, never buffs its holder's own offense, so the decisive attacker->defender clock (ceil 141t, no Gatot-target involved) is not rescued by any M>=1 story on the defender-kills-attacker leg (ceil 600t, already close to observed 599). Resembles the ALREADY-OPEN 'reverse-race residual' (STAGE6_REPORT.md S6, item 6: a Gatot-side's own kill-rate running ~2.5x slower than the law elsewhere) at ~4.3x here -- Stage-7 mechanism territory (target-switching/wounded), not a Gatot-kit-gate fix. Flagged per the OCR-anomaly-flag-rule as well: recommend Martin double-check this specific capture.
+    NanoMart_1v1_T1MMvT1Inf_NoAttackerHero_Vulcanus                        obs=attacker  law_pred=defender  t_att=   70.00 t_def=   89.00 gap=27.1%
+        flags=['att:fold_vulcanus_s1_enemy_atk', 'def:fold_vulcanus_s2', 'non-Inf dealer: G_w hypothesis + proc-gating risk']
+        diagnosis: defender has Vulcanus, NOT Gatot -- outside the Gatot-kit's scope entirely. Pre-existing gap, already visible one-directionally in D6 (+29.7%, 'IMPROVED' vs stage5 but still large); the two-sided race just surfaces it as a winner miss too. Report only, not a Gatot-kit defect.
+
+  W6 gate: FAIL (WRONG == 0 required) -- 194 scored (160 correct + 16 coin_flip + 15 abstain + 3 wrong)
+
+================================================================================================
+I6  FULL 232-ROW ACCOUNTING + REGRESSION GATES
+================================================================================================
+    7  6.6 instrument (discriminator/regime-pair/knife-edge; W6-raced)
+  106  A6
+   15  B6
+    3  C6
+   23  D6
+    3  E6
+    4  H6 (kit single)
+    8  H6 (threshold)
+   16  W6-raced: NanoMart count row (winner-only; clocks stay Stage-3 sqrt-N evidence)
+   21  composition regime (validated via stage5_composition 16/16)
+   31  excluded: NanoMart tier row (wrong-additive-base captures)
+   15  excluded: OTHER (inspect!)
+        !! AV01_minimart_v_MartysOtherFarm_1v4_T6InfvT1Inf_Gatot_Ahmose_ViperL1_2
+        !! AV02_minimart_v_MartysOtherFarm_1v4_T6InfvT1Inf_Gatot_Ahmose_ViperL2_2
+        !! AV03_minimart_v_MartysOtherFarm_1v4_T6InfvT1Inf_Gatot_Ahmose_ViperL3_2
+        !! Alpaca_3v1_FC1T6MMvT1Inf_Vulcanus_GatotAurad_20260719_120930
+        !! MuellerMiniMart_1v1_T6InfvT1Inf_NoAttackerHero_Vulcanus_20260719_12180
+        !! A01_minimart_v_ColonelMueller_1v3_T6InfvT1Inf_Gatot_1xAhmose_CaptainS1
+        !! A02_minimart_v_ColonelMueller_1v3_T6InfvT1Inf_Gatot_2xAhmose_CaptainS1
+        !! A03_minimart_v_nanomart_1v3_T6InfvT1Inf_Gatot_3xAhmose_CaptainS1L1_2Jo
+        !! A04_minimart_v_ColonelMueller_1v3_T6InfvT1Inf_Gatot_NoDefenderHero_202
+        !! A05_minimart_v_ColonelMueller_1v3_T6InfvT1Inf_Gatot_3xAhmose_CaptainS1
+        !! A06_minimart_v_nanomart_1v3_T6InfvT1Inf_Gatot_1xAhmose_CaptainS1L2_202
+        !! N01_MartysOtherFarm_v_MartysAssistant_1v3_T1InfvT1Inf_Gatot_NoDefender
+        !! N02_MartysOtherFarm_v_MartysAssistant_1v3_T1InfvT1Inf_Gatot_1xNorah_Ca
+        !! N03_MartysOtherFarm_v_MartysAssistant_1v3_T1InfvT1Inf_Gatot_2xNorah_Ca
+        !! N04_MartysOtherFarm_v_MartysAssistant_1v3_T1InfvT1Inf_Gatot_3xNorah_Ca
+    4  excluded: capped beast row (attrition regime, no kill clock)
+    9  excluded: legacy_unverified (pre-corpus instruments)
+    7  excluded: multi-class side (composition regime, unscored)
+    1  excluded: no turn clock captured
+  TOTAL accounted: 273 / 273
+
+  REGRESSION GATES (stage6 vs the stage5 report):
+    PASS  A6 pass count >= stage5 (85/91 report)
+    PASS  A6 predictions identical except fallback->measured cells
+    PASS  B6 in-band count >= stage5
+    PASS  B6 ENIF1b alliance-flip races all correct
+    PASS  C6 beast rows identical
+    PASS  D6 measured-cell moved rows improved-or-equal
+    FAIL  D6 factorized moved rows within the +-15% estimator band
+    PASS  E6 composition anchor-mode exact
+    PASS  H6 budget-gate consistency checks
+    PASS  H6 eight threshold battles reproduced
+    PASS  H6 hero-led singles in-band under surviving family
+    PASS  I6 all 232 rows accounted
+    FAIL  W6 two-sided winner gate (WRONG == 0)
+
+  OVERALL: GATE FAILURES -- see above

@@ -1,0 +1,29 @@
+﻿battle  own role     N own   N enemy  real  obs turns |  linear: win turns |  sqrtNC: win turns | sqrtN: turns
+RAW_01  rally      1721628   1484190 enemy   (28, 29) |    own     84.1t |    own     53.2t |      65500t
+RAW_02  rally      1689834   1739298   own   (12, 14) |    own     72.8t |    own     36.9t |      48500t
+RAW_03  garrison   1502640   1824471   own   (18, 20) |  enemy     68.1t |  enemy     37.5t |      46500t
+RAW_04  garrison   1771872   1732624 enemy   (42, 43) |    own     71.7t |    own     37.4t |      50000t
+RAW_05  garrison   1771872   1678243 enemy   (45, 47) |    own     65.0t |    own     32.3t |      42500t
+RAW_06  rally      1652218   1618726   own   (32, 35) |    own     82.4t |    own     56.7t |      73000t
+RAW_07  garrison   1506372   1590225   own   (40, 43) |  enemy     84.5t |  enemy     46.8t |      58000t
+RAW_08  rally      1615546   1618726   own   (40, 43) |    own     83.9t |    own     57.5t |      73500t
+T12_01  rally      1805272   1868495   own   (15, 17) |  enemy     67.8t |  enemy     34.6t |      47500t
+T12_02  rally      1805272   1868872   own   (23, 27) |  enemy     69.9t |  enemy     33.5t |      45500t
+T12_03  rally       272772    217673   own          - |  enemy     66.0t |  enemy     38.5t |      18500t
+T12_04  rally       261972    203010   own          - |  enemy     61.6t |    own     46.5t |      21500t
+T12_05  rally      1421184   1421819 enemy   (20, 45) |    own     85.1t |  enemy     51.0t |      61000t
+
+compositions (own | enemy) and Infantry panel multipliers (A, D, L, H):
+  RAW_01  own       1033k/17k/672k [40.9,30.8,29.0,28.8]   enemy        782k/603k/99k [41.4,34.7,31.3,31.1]
+  RAW_02  own       972k/143k/574k [37.8,28.5,28.1,27.9]   enemy       679k/145k/915k [30.1,28.0,27.8,30.9]
+  RAW_03  own       729k/162k/612k [36.5,33.7,32.3,28.6]   enemy       941k/404k/479k [36.3,30.3,30.5,30.4]
+  RAW_04  own       978k/231k/562k [39.3,32.6,33.7,33.1]   enemy       950k/494k/289k [38.0,31.8,28.9,28.7]
+  RAW_05  own      1092k/309k/371k [39.3,32.6,33.7,33.1]   enemy       858k/451k/369k [37.8,31.8,25.8,25.6]
+  RAW_06  own         849k/0k/803k [32.3,29.3,27.0,28.2]   enemy         983k/636k/0k [32.8,26.5,25.8,29.0]
+  RAW_07  own        1065k/441k/0k [29.4,29.8,26.8,24.0]   enemy       750k/307k/533k [29.4,26.8,30.3,27.1]
+  RAW_08  own         815k/0k/801k [32.3,29.3,27.0,28.2]   enemy         992k/626k/0k [32.8,26.5,25.8,29.0]
+  T12_01  own       784k/332k/690k [41.9,35.2,34.9,31.4]   enemy       979k/348k/541k [38.1,39.5,37.2,33.3]
+  T12_02  own       657k/522k/626k [41.9,35.2,34.9,31.4]   enemy      1088k/354k/427k [38.1,39.5,37.2,33.3]
+  T12_03  own         136k/68k/68k [34.1,31.9,27.0,26.8]   enemy          92k/27k/98k [39.8,33.1,32.1,31.9]
+  T12_04  own         157k/26k/79k [33.6,31.6,26.3,26.1]   enemy         41k/21k/141k [33.9,35.2,35.4,35.1]
+  T12_05  own         745k/0k/676k [27.5,24.7,27.5,24.4]   enemy       674k/480k/268k [22.2,25.5,25.4,28.6]

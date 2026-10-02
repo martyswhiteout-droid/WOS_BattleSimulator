@@ -1,0 +1,24 @@
+﻿T1  3:2 unequal counts, attacker survivor fraction (scale-free in the continuum)
+    r=1.0: p=1 (linear) 0.7454   p=1/2 (sqrt) 0.5922
+    r=0.997: p=1 (linear) 0.7462   p=1/2 (sqrt) 0.5936
+    300 v 200: survivors p=1      224   p=1/2      178
+    3000 v 2000: survivors p=1     2239   p=1/2     1781
+    30000 v 20000: survivors p=1    22387   p=1/2    17807
+
+T2  N Gatot-led T6 Infantry dealers vs ONE T1 Infantry target (no hero), turns (ceil)
+    1v1 clock t_unit = 63.68 (K=12.524, G_w=10.889, G_l=1.0)
+    N= 1: sqrt(N) pooling   64   linear pooling   64
+    N= 2: sqrt(N) pooling   46   linear pooling   32
+    N= 4: sqrt(N) pooling   32   linear pooling   16
+    N= 8: sqrt(N) pooling   23   linear pooling    8
+    N=16: sqrt(N) pooling   16   linear pooling    4
+    N=32: sqrt(N) pooling   12   linear pooling    2
+
+T4  Gatot-led T6 Infantry dealer vs ONE naked Lancer target, turns (ceil)
+    T2: today G_l=0.654 (measured) ->   12 turns;   hidden-base G_l=0.646 ->   12 turns
+    T3: today G_l=0.904 (fallback_infantry) ->   29 turns;   hidden-base G_l=0.509 ->   16 turns
+    T6: today G_l=0.748 (fallback_infantry) ->   82 turns;   hidden-base G_l=0.267 ->   29 turns
+
+T5  naked T1 1v1 clocks (no panel), K x D*H/(A*L), turns (ceil)
+    Lan->Lan: today K= 149.83 ->  30 turns;   passive-corrected K= 179.67 ->  36 turns
+    Mar->Lan: today K= 167.56 ->  23 turns;   passive-corrected K= 193.18 ->  26 turns

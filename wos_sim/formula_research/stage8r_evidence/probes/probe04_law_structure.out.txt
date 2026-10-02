@@ -1,0 +1,55 @@
+﻿(a) frozen vs corpus-derived (repo derive functions)
+   K('Infantry', 'Infantry'): derived(stage5 rule)   12.524   frozen(stage6) 12.524
+   K('Infantry', 'Lancer'): derived(stage5 rule)   22.431   frozen(stage6) 22.43
+   K('Infantry', 'Marksman'): derived(stage5 rule)   73.304   frozen(stage6) 73.16
+   K('Lancer', 'Lancer'): derived(stage5 rule)  126.223   frozen(stage6) None
+   K('Lancer', 'Marksman'): derived(stage5 rule)  516.320   frozen(stage6) 488.71
+   K('Marksman', 'Infantry'): derived(stage5 rule)   91.159   frozen(stage6) 90.11
+   K('Marksman', 'Marksman'): derived(stage5 rule)  566.655   frozen(stage6) 566.66
+   anchor rows (Inf->Inf within-tier): 39 spread (12.13, 12.89)
+   G_w(Inf) derived: {1: 1.0, 2: 2.68, 3: 4.323, 4: 5.884, 5: 9.791, 6: 10.889}
+   G_l(Inf) derived: {1: 1.0, 2: 0.996, 3: 0.904, 4: 0.795, 5: 0.77, 6: 0.748, 7: 0.742, 8: 0.744, 9: 0.757, 10: 0.777}
+   G_w(Lan) derived: {1: 1.0, 3: 1.0909, 6: 1.625}
+   G_l(MM)  derived: {1: 1.0503, 3: 0.2488, 6: 0.0846}
+
+(b) factorisation K(d,t) = f(d) g(t) [/1.10 on the three counter cells]
+   no passive term : f(Mar) from Mar->Inf 7.195, Mar->Mar 7.745   spread 7.7%
+   no passive term : f(Lan) from Lan->Mar 6.680, Lan->Inf 7.217   spread 8.0%
+   WITH +10% passive: f(Mar) from Mar->Inf 7.914, Mar->Mar 7.745   spread 2.2%
+   WITH +10% passive: f(Lan) from Lan->Mar 7.348, Lan->Inf 7.217   spread 1.8%
+   (Lan->Inf is the stage-6.6 edge-implied cell, 90.38 [90.38, 91.04]; MM->Inf band [88.71, 91.16])
+
+(c) hidden-base reading: effective offense / toughness relative to T1 (docs FC1 table)
+    offense O(t)/O(1) = [A*L(t)/A*L(1)] / G_w(t);  toughness T(t)/T(1) = [D*H(t)/D*H(1)] * G_l(t)
+    T2  Infantry  offense                        table x   4.00   G= 2.6800   effective x  1.49
+    T2  Infantry  toughness                      table x   1.46   G= 0.9960   effective x  1.45
+    T2  Lancer    toughness                      table x   2.25   G= 0.6540   effective x  1.47
+    T3  Infantry  offense                        table x   9.00   G= 4.3230   effective x  2.08
+    T3  Infantry  toughness                      table x   2.25   G= 0.9040   effective x  2.03
+    T3  Lancer    offense                        table x   2.40   G= 1.0909   effective x  2.20
+    T3  Marksman  offense(MM, G_w in [1,1.17])   table x   2.40   G= 1.0000   effective x  2.40
+    T3  Marksman  toughness                      table x   9.00   G= 0.2488   effective x  2.24
+    T4  Infantry  offense                        table x  16.00   G= 5.8840   effective x  2.72
+    T4  Infantry  toughness                      table x   3.33   G= 0.7950   effective x  2.65
+    T5  Infantry  offense                        table x  30.00   G= 9.7910   effective x  3.06
+    T5  Infantry  toughness                      table x   4.12   G= 0.7700   effective x  3.18
+    T6  Infantry  offense                        table x  42.00   G=10.8890   effective x  3.86
+    T6  Infantry  toughness                      table x   5.00   G= 0.7480   effective x  3.74
+    T6  Lancer    offense                        table x   5.50   G= 1.6250   effective x  3.38
+    T6  Marksman  offense(MM, G_w in [1,1.17])   table x   4.40   G= 1.0000   effective x  4.40
+    T6  Marksman  toughness                      table x  49.00   G= 0.0846   effective x  4.15
+    T7  Infantry  offense                        table x  56.00   G=14.2850   effective x  3.92
+    T7  Infantry  toughness                      table x   5.96   G= 0.7420   effective x  4.42
+    T8  Infantry  toughness                      table x   7.00   G= 0.7440   effective x  5.21
+    T9  Infantry  toughness                      table x   8.12   G= 0.7570   effective x  6.15
+    T10 Infantry  toughness                      table x   9.33   G= 0.7770   effective x  7.25
+    T10FC2 Infantry offense (pair cell 16.658, G_l(9)=0.757) effective x7.92;  T9 Infantry toughness effective x6.15
+
+(d) T1 class constants with the passive-corrected factorisation
+    Infantry  Tough = g*DH =  12.524 x  24 =  300.58   Off = AL/f =   1 / 1.000 =  1.000   Off*Tough =   300.6
+    Lancer    Tough = g*DH =  24.673 x   4 =   98.69   Off = AL/f =  20 / 7.282 =  2.747   Off*Tough =   271.1
+    Marksman  Tough = g*DH =  73.160 x   1 =   73.16   Off = AL/f =  30 / 7.830 =  3.832   Off*Tough =   280.3
+    per-unit 1v1 clock (equal panels, T1) = Tough(target)/Off(dealer) [/1.10 if counter]:
+     Inf->Inf  300.6 (K-table  300.6)  Inf->Lan   89.7 (K-table   89.7)  Inf->Mar   73.2 (K-table   73.2)
+     Lan->Inf  109.4 (K-table  108.5)  Lan->Lan   35.9 (K-table   30.0)  Lan->Mar   24.2 (K-table   24.4)
+     Mar->Inf   71.3 (K-table   72.1)  Mar->Lan   25.8 (K-table   22.3)  Mar->Mar   19.1 (K-table   18.9)

@@ -1,0 +1,12 @@
+ Lan->MM  MM->Inf Lan->Inf |         spread Lan |          spread MM | Lan->Lan / MM->Lan (passive)
+  488.71    90.11    90.38 | no   8.0% pas   1.8% | no   7.7% pas   2.2% |  179.7 /  193.2   (no-passive  155.7 /  167.4)
+  488.71    90.11   111.29 | no  33.0% pas  20.9% | no   7.7% pas   2.2% |  199.4 /  193.2   (no-passive  172.8 /  167.4)
+  488.71    91.16    90.38 | no   8.0% pas   1.8% | no   6.4% pas   3.4% |  179.7 /  194.3   (no-passive  155.7 /  168.4)
+  488.71    91.16   111.29 | no  33.0% pas  20.9% | no   6.4% pas   3.4% |  199.4 /  194.3   (no-passive  172.8 /  168.4)
+  516.32    90.11    90.38 | no   2.3% pas   7.6% | no   7.7% pas   2.2% |  184.7 /  193.2   (no-passive  160.1 /  167.4)
+  516.32    90.11   111.29 | no  25.9% pas  14.5% | no   7.7% pas   2.2% |  204.9 /  193.2   (no-passive  177.6 /  167.4)
+  516.32    91.16    90.38 | no   2.3% pas   7.6% | no   6.4% pas   3.4% |  184.7 /  194.3   (no-passive  160.1 /  168.4)
+  516.32    91.16   111.29 | no  25.9% pas  14.5% | no   6.4% pas   3.4% |  204.9 /  194.3   (no-passive  177.6 /  168.4)
+
+NanoMart Lan mirrors (band 30-32) are satisfied by K(Lan->Lan) ~ 175-185 (scaled from probe08).
+Third Lan->Lan row Alpaca_..._Gordon: +18.7 % at 149.83 -> +42.3 % at 179.67 (wants ~126, = the stage5 corpus-derived Lan->Lan 126.22, probe04 a).

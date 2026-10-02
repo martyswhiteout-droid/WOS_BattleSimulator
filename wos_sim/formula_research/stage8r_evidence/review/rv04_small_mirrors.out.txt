@@ -1,0 +1,4 @@
+battle           observed |  linear literal sqrt C-normalised
+2v2 T1 Inf     (318, 320) |     397          453          320
+2v2 T1 Lan       (36, 38) |      46           53           38
+10v10 T6 Inf   (402, 404) |     775         1331          421

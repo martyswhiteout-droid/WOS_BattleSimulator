@@ -1,0 +1,29 @@
+PART A  v9b: attacker FIXED 10k, defender 3k/6k/10k/16k
+   def: [3000, 6000, 10000, 16000]  att Inf casualties: [169, 447, 966, 1835]  turns_est (Bradley x4): [8, 12, 16, 24]
+   casualty slope d ln C / d ln N_def = 1.432   (linear 2.0, sqrt 1.5)
+   last-3 slope (6k-16k)               = 1.441
+   duration ratios vs the 10k rung (16 t):
+     def   3000: obs   8   linear   4.8   C-normalised   8.8   literal-sqrt   4.8
+     def   6000: obs  12   linear   9.6   C-normalised  12.4   literal-sqrt   9.6
+     def  10000: obs  16   linear  16.0   C-normalised  16.0   literal-sqrt  16.0
+     def  16000: obs  24   linear  25.6   C-normalised  25.6   literal-sqrt  25.6
+
+PART A' v9c: defender FIXED 6k, attacker 3k/6k/10k/16k/20k
+   att: [3000, 6000, 10000, 16000, 20000]  att Inf casualties: [775, 579, 447, 343, 338]  Bradley S3 procs: [7, 4, 3, 2, 2] -> turns in [4p, 4p+3]
+   casualty slope (6k-20k, attacker >= defender) = -0.472   (linear -1.0, sqrt -0.5)
+   duration vs the 6k rung (16 t):
+     att   6000: obs  16- 19   linear  16.0   C-normalised / literal-sqrt  16.0
+     att  10000: obs  12- 15   linear   9.6   C-normalised / literal-sqrt  12.4
+     att  16000: obs   8- 11   linear   6.0   C-normalised / literal-sqrt   9.8
+     att  20000: obs   8- 11   linear   4.8   C-normalised / literal-sqrt   8.8
+
+PART B  homogeneous survivor law  S = (A^E - K D^E)^(1/E), total troops, 8 unique points
+   E = 2.0000: best K = 0.1986, log-RMSE of casualties = 0.452
+   E = 1.5000: best K = 0.1402, log-RMSE of casualties = 0.062
+   E = 1.4291: best K = 0.1312, log-RMSE of casualties = 0.028
+
+PART C  equal-tier single-class army battles under each reading
+   exp1: obs f 0.2419 | p=1 (L) 0.2417 | p=1/2 (C or literal) 0.1505 | p=1/2 with exp1's 0.9357 factor 0.2419
+   exp7: obs f 0.3021 | p=1 (L) 0.3302 | p=1/2 (C or literal) 0.2282 | p=1/2 with exp1's 0.9357 factor 0.3024
+   X2 from exp5's R, p=1.0: survivors    9837 of 10,000 (obs 9841; casualties pred 163 vs obs 159)
+   X2 from exp5's R, p=0.5: survivors    9785 of 10,000 (obs 9841; casualties pred 215 vs obs 159)
