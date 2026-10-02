@@ -42,7 +42,8 @@ Code: `wos_sim/` package loads the workbook into typed models.
 
 ```
 Displayed stat (scout / battle-report panel) = TroopBase × (1 + Σ standard bonuses) × (1 + Σ special bonuses, net)
-Effective stat IN BATTLE = Displayed stat × (1 + Σ hero skill increases on that stat)     [three piles, s.6t]
+Effective stat IN BATTLE = Displayed stat × (1 + Σ hero skill increases on that stat) × (1 + Σ troop-skill rows)
+                           ÷ (1 + Σ enemy cuts + self-penalties on that stat)               [s.6t, decided 2026-10-02]
 ```
 
 **[Corrected 2026-10-02.]** Until this date the standard-pool bullet below also
@@ -72,8 +73,19 @@ above is exactly what the PANEL shows; the engine adds the third factor in battl
   add (Eleonora S1 + Patrick S1), beside one widget and one buff item, and the
   pile is not in the panel. ADOPTED by the engine on the same rule, NOT
   measured: joiners' skills, copies of one skill, timed rows, and Attack /
-  Defense / Lethality. Cuts of an ENEMY stat and self-penalties are not
-  measured by that experiment and keep composing as a product (s.6l).
+  Defense / Lethality.
+- **Cuts of an ENEMY stat and self-penalties (every negative hero stat row),
+  decided 2026-10-02**: they ADD inside ONE divisor per (side, class, stat), the
+  stat is divided by 1 + sum of the cuts (a -25% Attack cut is x0.80, two are
+  x0.667, a +25% buff and a -25% cut cancel exactly). No exponent, no floor: the
+  divisor cannot reach zero. ADOPTED, not measured for hero stat cuts - every cut
+  measured so far is a divisor (the panel's enemy penalties, STAT_PANELS_FORMULA.md;
+  damage-taken cuts, s.6u); Test E of EXPERIMENT_SKILL_POOLS.md (a buff against a
+  cut) decides the form and whether a cut nets against the target's own buff.
+  This replaces the s.6l product of (1 - x) and the mod_gamma squeeze. Troop-skill
+  stat rows (Bands of Steel, Body of Light, Flame Charge) are their own factor at
+  face value (ADOPTED). In a RAW profile a widget ADDS to the own item / pet pool
+  (MEASURED, s.6t).
 - **Enemy debuff items net against the special pool before applying**:
   +20% buff vs −20% enemy debuff → net 0.
 - Verified against Martin's own calculator (Current Stats - Self):
@@ -108,8 +120,9 @@ above is exactly what the PANEL shows; the engine adds the third factor in battl
   by the Wu Ming rungs re-read this way (worst error 0.7 % against 4.8 % for
   `Π(1 − x_i)`; `formula_research/dt_pooled_divisor_wuming_20261002.py`). The
   09-11 acceptance of `Π(1 − x_i)` came from a ±5 % rule that could not tell
-  the forms apart. See §6u. The ARMY engine's `modifier_stacking` still
-  implements the product: an OPEN OWNER DECISION, §6u.]**; Damage-Dealt increases are multiplicative by
+  the forms apart. See §6u. DECIDED 2026-10-02 and IMPLEMENTED: the ARMY
+  engine now pools damage-taken cuts in one divisor (and damage-dealt cuts in
+  their own); increases keep the product; PATCH_NOTES.md.]**; Damage-Dealt increases are multiplicative by
   symmetry only (UNMEASURED — Nora/Reina/Jessie ladders pending). The
   earlier "additively" wording here pre-dated the measurement (fixed 2026-09-28).
   **Timed same-skill copies do NOT stack (MEASURED 2026-09-29 on Ahmose S1,
@@ -236,7 +249,7 @@ Codified in `wos_sim/battle.py`; every choice is a parameter.
   add (4×25% → 2.0×) but DIFFERENT heroes' buffs multiply (1.5×1.5).
   Martin confirmed additive for same-skill stacks; cross-source
   composition is a fittable engine option (modifier_stacking).
-- **MEASURED 2026-09-11 (first pass, six Gatot-clock battles, Wu Ming S1 Lv2/Lv3 — `wos_sim/formula_research/EXPERIMENT_DT_STACKING.md` §8):** same-hero Damage-Taken stacks **multiplicatively** (accepted at ±5%); raw additive REJECTED (−7.5% on the two-source rung); the engine's `mod_gamma=0.30` compression on DT REJECTED (+8.9% single-source). A consistent 3–4.5% shortfall below pure multiplicative hints at mild compression (recorded, not fitted; max-level rungs infeasible — owner 2026-09-11). **ENGINE 2026-09-16:** `TURN_PARAMS["modifier_stacking"] = "multiplicative"` — DT by measurement, Damage-Dealt by symmetry (owner decision; hypothesis, unmeasured). Retires the additive −100% floor that made a class immune.
+- **MEASURED 2026-09-11 (first pass, six Gatot-clock battles, Wu Ming S1 Lv2/Lv3 — `wos_sim/formula_research/EXPERIMENT_DT_STACKING.md` §8):** same-hero Damage-Taken stacks **multiplicatively** (accepted at ±5%); raw additive REJECTED (−7.5% on the two-source rung); the engine's `mod_gamma=0.30` compression on DT REJECTED (+8.9% single-source). A consistent 3–4.5% shortfall below pure multiplicative hints at mild compression (recorded, not fitted; max-level rungs infeasible — owner 2026-09-11). **ENGINE 2026-09-16:** `TURN_PARAMS["modifier_stacking"] = "multiplicative"` — DT by measurement, Damage-Dealt by symmetry (owner decision; hypothesis, unmeasured). Retires the additive −100% floor that made a class immune. **[SUPERSEDED 2026-10-02: the "mild compression" this pass hinted at is the divider (s.6u). The default mode now composes a channel as (product of the increases) / (1 + sum of the cuts) for DT (measured) and DD (adopted); `mod_gamma` is read only by the non-default modes.]**
 - **Casualty split**: incapacitated = damage received / unit health, then
   split killed / severely injured / lightly injured by parameterized
   shares (context-dependent; fit from reports). RNG = optional
@@ -1125,10 +1138,10 @@ MEASURED LAW (one fitted constant, all nine counts within 0.7 turns):
   of every captain's and joiner's positive Friend stat row, copies included) and the SPECIAL pile (widget rows of a
   raw profile) apart from the old accumulator, and `_stat_multiplier` applies the skill pile at FACE VALUE; at the
   recorded skill levels it returns the law's effective-Health factor, which fits the eleven clocks. A final panel no
-  longer hides a captain's stat skill (hero skills are in no panel, which is why). Enemy stat cuts and troop-skill rows
-  keep their old product / additive arithmetic AND the `mod_gamma` compression, bit for bit (unmeasured here;
-  dropping `mod_gamma` for them too passed G12 but fails the headline-monotone guard and changes arithmetic no
-  experiment has measured, so it was NOT landed). A captain's own penalty (Seigel S2) now applies on a final panel
+longer hides a captain's stat skill (hero skills are in no panel, which is why). [SUPERSEDED 2026-10-02, later: enemy
+  stat cuts / self-penalties are now ONE divisor and troop-skill rows their own face-value factor, with no `mod_gamma`
+  and no floor, see the DECIDED paragraph below and s.2; the sentence this replaces kept their old product / additive
+  arithmetic AND the `mod_gamma` compression.] A captain's own penalty (Seigel S2) now applies on a final panel
   (the suppression used to drop it). Only Health is measured; the rest of the pile is adopted (above). The
   displayed-win% fold counts the same pile and the captains.
   NOT mirrored yet: replaying H01-H11 through construct.build -> skill_defs_from_matchup -> simulate_turns gives
@@ -1143,13 +1156,18 @@ MEASURED LAW (one fitted constant, all nine counts within 0.7 turns):
   target's death clock inside an abstain note and calls no winner (s.6u). The ARMY engine is unchanged: it still
   ignores levels and still does not replay these battles (items (a)-(d) above stand for it); on an abstain the facade
   shows the army engine's forecast.
-  Open owner decisions: whether known proxy rows (Gatot S2 and Elif S3 shields coded as +30% Defense, Lloyd S2 Attack
-  +150%, Sonya S2 +100%, Rufus S2 / Cara S2 damage bonuses coded as Attack) belong in a face-value pile (a Gatot
-  captain on a final panel went from x1.00 to x1.60 Infantry Defense); and the BUFF / CUT ASYMMETRY - a +25% buff is
-  now x1.25 while an enemy -25% cut is still compressed to x0.917 (at HEAD x1.069 vs x0.917), unmeasured; Test E
-  (a buff against a cut) decides it.
+  DECIDED 2026-10-02 (owner, Martin: "never apply fudge factors ever, use deterministic algorithms"; PATCH_NOTES.md):
+  (1) the face-value pile is correct for EVERY hero stat row, the proxy rows included (Gatot S2 and Elif S3 shields coded
+  as +30% Defense, Lloyd S2 Attack +150%, Sonya S2 +100%, Rufus S2 / Cara S2 damage bonuses coded as Attack; a Gatot
+  captain on a final panel x1.00 -> x1.60 Infantry Defense stands); (2) the remaining squeeze on stat cuts was a fudge
+  and is gone: cuts add inside one divisor, so the BUFF / CUT ASYMMETRY is gone (+25% buff x1.25, -25% cut x0.80,
+  reciprocals); (3) the damage-taken stacking is the pooled divisor (s.6u). IMPLEMENTED in the army engine and the
+  display fold. Still open: Test E (a buff against a cut) is the lab test that decides the cut form for HERO stat cuts.
   Gate: G12 7 -> 8 of 13 at the gate's n = 25 (RAW_05 reads right there but is a sampling outcome, not locked),
   regression ALL GREEN (the A1-A4 ranking line is now a PASS).
+  Gate of the 2026-10-02 no-fudge change (later): G12 9 of 13 (RAW_04, RAW_05 read right), regression ALL GREEN,
+  `stage6_validate` byte-identical; the stat-only stage alone failed the A1-A4 ranking line (A4 to the defender at
+  30 turns). RAW_03 now displays 0.000 directional where it was a 0.250 coin flip (PATCH_NOTES.md).
 
 ## 6u. Lab-battle law extension: the divide rule, Ahmose's trigger, the linear count rule, the T10 cell (2026-10-02)
 
@@ -1159,7 +1177,7 @@ Scripts: `py -m wos_sim.formula_research.ahmose_viper_20261002`, `...health_pool
 `...dt_pooled_divisor_wuming_20261002`, `...stage6_lab_kits` (derives the cell). Replay:
 `wos_sim/predictor/tests/test_lab_law.py` (every claim of a replay goes through `api.predict`).
 
-- **A damage-taken cut x passes 1/(1+x) - MEASURED up to x = 0.40.** Ahmose Viper Formation level 1 / 2 / 3 (Infantry
+- **A damage-taken cut x passes 1/(1+x) - MEASURED up to x = 0.40** (the ARMY engine uses it since 2026-10-02). Ahmose Viper Formation level 1 / 2 / 3 (Infantry
   cut 10 / 25 / 40 %, 2 turns in 5) against 4 x T1 Infantry: 264 / 277 / 287 turns. ONE pool of 254.00-254.43
   undefended turns reproduces all three counts under the divide rule; the literal (1 - x) form has no common pool
   (the three levels need 252.6-253.6, 248.5-249.5 and 240.4-241.4: a gap of 11.2 turns) - REJECTED. Eleonora S2 L4 (-8 %,
@@ -1178,10 +1196,14 @@ Scripts: `py -m wos_sim.formula_research.ahmose_viper_20261002`, `...health_pool
   pooled 1/(1 + SUM x) worst error 0.7 %, one divisor per cut 2.4 %, the product of 1/(1 - x) 4.8 %. So the 09-11 verdict
   (PROD(1 - x) accepted under a +-5 % rule, with every rung 2.8-4.5 % below that curve) is superseded: the "mild
   compression" it hinted at is the divider. A timed cut overlapping a permanent one is measured by Eleonora's pair alone.
-- **OPEN OWNER DECISION - the army engine's damage-taken stacking.** `pvp_turn_engine` `TURN_PARAMS["modifier_stacking"] =
-  "multiplicative"` still implements the product of (1 - x_i) (the 2026-09-16 change on the Wu Ming rungs). The Ahmose
-  ladder, Eleonora's pair and the Wu Ming recheck all point at the pooled divisor. NOT changed here (the army engine is out
-  of scope for the lab-law commit; a change needs gate G12 and `ENGINE_REBUILD/ENGINE_CHANGE_CHECKLIST.md`).
+- **DECIDED 2026-10-02 (owner) and IMPLEMENTED - the army engine's damage-taken stacking.** `pvp_turn_engine`
+  `TURN_PARAMS["modifier_stacking"] = "multiplicative"` implemented the product of (1 - x_i) (the 2026-09-16 change on
+  the Wu Ming rungs). The Ahmose ladder, Eleonora's pair and the Wu Ming recheck all point at the pooled divisor, and the
+  owner ruled "never apply fudge factors ever, use deterministic algorithms": cuts active on the same turn on one
+  (side, class, channel) now add inside one divisor 1/(1 + sum x) (two 20% cuts 0.64 -> 0.714; Ahmose level 5 0.30 ->
+  0.588). Cuts to the enemy's damage dealt use the same divisor in their own channel (ADOPTED, unmeasured); increases
+  (damage dealt +x, "target takes +x more") keep the product (unmeasured, Test C); a row of -100% or more (Reina S2's
+  dodge) is a negation of the hit, not a cut. Gate G12 and the checklist were run: PATCH_NOTES.md 2026-10-02 (latest).
 - **N units of one target that is not Gatot-led take N x t_unit - MEASURED** on the five hero-less corpus rows with
   several targets (FarSeer 1v18 beasts at T1 / T2 / T6 as ceil of the linear sum: obs / linear 0.999-1.001; A04 458 vs
   458.0; N01 281 vs 280.9) and, with the Ahmose cut applied, AV01-AV03 (pool 4 x 63.676 = 254.70, +0.1 to +0.3 % over the

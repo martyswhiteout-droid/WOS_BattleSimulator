@@ -81,53 +81,53 @@ TURN_PARAMS = {
     # Defender fires at ~0.45x the attacker's per-capita scale (flat). The
     # anchor-4 lock; ranks A1-A4 winners correctly. A5 (near-mirror rally that
     # the defender WON) is a coin-flip the engine cannot call - declared miss.
+    # FITTED, not measured (a suspect attacker-bias fudge, GAME_RULES.md s.4); unchanged.
     "def_k": 0.45,
     "def_ed": 1.0,
     # Wounded-keep-fighting: stacks fire at STARTING strength until broken
     # (the anchors show constant-in-time absolute casualty rates, not
     # Lanchester taper).
     "fire_mode": "start",
-    # Diminishing returns on stacked skill modifiers: raw multiplicative kits
-    # predict a 3-4x exchange edge; the anchors show ~0.9-1.1x real.
-    # SINCE 2026-10-02 (Health ladder H01-H11, GAME_RULES.md s.6t) this no longer
-    # touches the hero SKILL pile of a stat: hero stat skills act at face value
-    # (+20 % Health = x1.20): the law's effective-Health factor, which the lab
-    # clocks fit to within one turn with one constant (the engine does not yet
-    # REPLAY those battles - PATCH_NOTES.md 2026-10-02, "what mirroring ... needs").
-    # It still compresses everything else on a stat (enemy cuts, self-penalties,
-    # troop-skill rows, widget rows of a raw profile) and the legacy DD/DT
-    # modes - none of which that experiment measured. It is an army-scale FIT,
-    # not a measurement: dropping it for those rows too (variant "C2") was measured
-    # on the gate and NOT landed - see PATCH_NOTES.md 2026-10-02.
+    # Diminishing-returns exponent of the LEGACY DD/DT modes ("legacy" below), an
+    # army-scale FIT (2026-07), not a measurement. UNUSED on the production path
+    # since 2026-10-02 (owner ruling: "never apply fudge factors ever, use
+    # deterministic algorithms"): the STAT channel has no exponent and no floor
+    # any more (_stat_multiplier: every stat row is a sum in its own pile, cuts
+    # are one divisor, nothing is compressed), and the shipped modifier_stacking
+    # "multiplicative" never reads it. It is kept ONLY because the non-default
+    # "legacy" / "dt_multiplicative" modes (test_modifier_stacking.py) still do.
+    # The former "stat_floor" (0.4) is deleted: a divisor cannot reach zero.
     "mod_gamma": 0.30,
-    # Floor on the composed per-stat modifier (additive stacking used to reach
-    # -97.8% defense and blow up damage through def^qd). Applies to the
-    # compressed non-skill-pile part of the multiplier (_stat_multiplier).
-    "stat_floor": 0.4,
     # How DD/DT modifiers from multiple sources compose in a channel.
     #   legacy            additive sum, then (1+sum)**mod_gamma - 1   (the fitted 2026-07 form)
-    #   dt_multiplicative Damage-Taken composes as prod(1+x_i), NO gamma; Damage-Dealt stays legacy
-    #   multiplicative    both DD and DT compose as prod(1+x_i), NO gamma
-    # MEASURED 2026-09-11 (EXPERIMENT_DT_STACKING.md s.8, six Type-1 battles): DT is multiplicative
-    # and the gamma compression on DT is rejected. DD is UNMEASURED (symmetry hypothesis only).
-    # DEFAULT = multiplicative since 2026-09-16 (owner decision, Martin). DT is MEASURED
-    # multiplicative (EXPERIMENT_DT_STACKING.md s.8); DD is adopted by SYMMETRY -- same
-    # modifier family in the game, same additive-floor hazard in legacy -- as a documented
-    # hypothesis, not a measurement. Gates at adoption: G12 7/13 PASS (no locked regression),
-    # suite green, 22-battle Brier 0.1817 (vs 0.2011 legacy). The legacy hazard this retires:
-    # an additive DD/DT sum reaching exactly -100% floors at -1.0 and zeroes damage
-    # (Gen15_Rally_WM: Estrella S3 + 3x Wu Ming = -100% DT -> Infantry immune -> 99/100 "hold").
-    # 2026-09-28 refresh-window fix (PATCH_NOTES.md): sim-level winners 9/13; the displayed-win%
-    # Brier is 0.2179 under legacy AND multiplicative (the 0.1817 gap closed) because winprob's
-    # decisive_disagree override now contradicts a correct sim on RAW_04/RAW_05 (RAW_05 recorded
-    # in golden_baseline.json; display rework pending).
+    #   dt_multiplicative Damage-Taken composes as (product of the increases) / (1 + sum of the
+    #                     cuts), NO gamma; Damage-Dealt stays legacy
+    #   multiplicative    both DD and DT compose that way, NO gamma
+    # 2026-10-02 (owner ruling "never apply fudge factors ever, use deterministic algorithms"):
+    # in the two non-legacy modes the CUTS of a channel (negative rows) add inside ONE divisor,
+    # 1/(1 + sum x), instead of multiplying as (1 - x_i); the INCREASES (positive rows: damage
+    # dealt +x, "target takes +x more") still multiply, unmeasured. MEASURED for damage taken
+    # (Ahmose ladder AV01-AV03, Wu Ming recheck, Eleonora's pair: GAME_RULES.md s.6u; the 09-11
+    # verdict below that chose prod(1 - x) is superseded); ADOPTED for damage dealt. A row of
+    # -100 % or more (Reina S2's dodge) is a negation, not a cut (_cut_split).
+    # History: MEASURED 2026-09-11 (EXPERIMENT_DT_STACKING.md s.8, six Type-1 battles): DT is
+    # not additive and the gamma compression on DT is rejected; the +-5 % rule of that pass could
+    # not tell prod(1 - x) from the pooled divisor. DEFAULT = multiplicative since 2026-09-16
+    # (owner decision, Martin); DD is adopted by SYMMETRY. The legacy hazard this retires: an
+    # additive DD/DT sum reaching exactly -100% floors at -1.0 and zeroes damage
+    # (Gen15_Rally_WM: Estrella S3 + 3x Wu Ming = -100% DT -> Infantry immune -> 99/100 "hold");
+    # in the default mode those four quarter cuts are now a x0.5, never zero.
     "modifier_stacking": "multiplicative",
     # Skill packets scaled to the A4 report's per-skill kill columns: real
     # skill-attributed kills are ~7% of casualties; K_skill=1.0 produced 38-50%
     # (def Ligeia 99k engine kills vs 8.6k real).
+    # STILL FITTED, NOT MEASURED (2026-10-02, PATCH_NOTES.md "still fitted"): that basis
+    # compares the skill Kills with ALL casualties, while a report's Kills are Losses +
+    # Injured (about 35 % of casualties), so the basis has to be re-derived before this
+    # value can be called measured. Value unchanged.
     "K_skill": 0.15,
     # Mild compression of the defense-side stat denominator (beast-fitted
-    # H^1.45 over-rewards health-stacked panels; anchor A4).
+    # H^1.45 over-rewards health-stacked panels; anchor A4). FITTED, not measured.
     "q_def": 0.7,
     # km REMOVED 2026-07-09: the km=2.41 override was a FUDGE tuned to force-fit
     # the counter magnitude to Type-2/composition data. Per the calibration rule
@@ -226,61 +226,106 @@ class TurnEngineResult:
     turn_log: list[TurnRecord] = field(default_factory=list)
 
 
+def _cut_split(value: float) -> tuple[float, float]:
+    """How one damage-dealt / damage-taken row enters a channel, by its sign:
+    (factor on the channel's PRODUCT of increases, magnitude added to its CUT sum).
+
+        value > 0         an INCREASE: (1 + value, 0)             product, unmeasured
+        -1 < value < 0    a CUT:       (1, |value|)               one divisor 1/(1 + sum)
+        value <= -1       a NEGATION:  (0, 0)                     the channel is zero
+
+    A row of -100 % or more says "takes no damage" / "deals no damage" - Reina S2's
+    dodge, stored as Damage Taken -100 % per proc, is the only such row in the
+    catalog - and the pooled divisor 1/(1 + x) was measured only up to x = 0.40
+    (GAME_RULES.md s.6u): read at x = 1 it would turn a dodged hit into a half hit.
+    Negation is the meaning of the row, not a fudge; no other row comes near it
+    (the largest cut is Ahmose S1 at -70 %)."""
+    if value > 0.0:
+        return 1.0 + value, 0.0
+    if value <= -1.0:
+        return 0.0, 0.0
+    if value < 0.0:
+        return 1.0, -value
+    return 1.0, 0.0
+
+
 @dataclass
 class _Mods:
-    # STAT ROWS are held as THREE running numbers per (side, troop, stat) - MEASURED
-    # 2026-10-01 (Health ladder H01-H11, GAME_RULES.md s.6t):
-    #     effective stat = TierBase x (1 + standard pile) x (1 + widget + items)
-    #                               x (1 + SUM of hero skill increases on that stat)
-    # The displayed panel already carries the first two factors (and the browser's
-    # panel folds widget + items additively); hero expedition skills are NEVER in any
+    # STAT ROWS are held as FOUR running SUMS per (side, troop, stat), each its own
+    # factor on the displayed panel (_stat_multiplier):
+    #     effective stat = TierBase x (1 + standard pile)               [in the panel]
+    #                        x (1 + widget + items)                      special pile
+    #                        x (1 + SUM of hero skill increases)         skill pile
+    #                        x (1 + SUM of troop-skill rows)             troop pile
+    #                        / (1 + SUM of enemy cuts and self-penalties) cut divisor
+    # The displayed panel already carries the first factor (and the browser's panel
+    # folds widget + items additively); hero expedition skills are NEVER in any
     # panel, captains' included. This object carries what the panel does not:
-    #   skill_stat    SKILL PILE   - the SUM of every positive Friend hero stat row
+    #   special_stat  SPECIAL PILE - the SUM of widget stat rows (only present when
+    #                 the widget is not already in the panel, i.e. raw profiles);
+    #                 it ADDS to the item / pet pool `item_stat` below.
+    #                 MEASURED (Health ladder H01-H11, GAME_RULES.md s.6t).
+    #   skill_stat    SKILL PILE   - the SUM of every positive hero stat row
     #                 (captain + joiner, every copy: two heroes' +25% make +50%, not
     #                 +56%). MEASURED: Health, two different CAPTAINS' passive
     #                 skills. ADOPTED, not measured: joiners, copies of one skill
     #                 (four copies of a +25% joiner make +100%), timed rows, and
     #                 Attack / Defense / Lethality.
-    #   special_stat  SPECIAL PILE - the SUM of widget stat rows (only present when
-    #                 the widget is not already in the panel, i.e. raw profiles)
-    #   stat          everything that experiment did NOT measure, with its
-    #                 arithmetic AND call order exactly as before: hero rows with a
-    #                 negative amount (enemy stat cuts, self-penalties such as
-    #                 Seigel S2) compose as a PRODUCT of (1 + amount); troop-skill
-    #                 rows ADD.
-    # The three factors multiply (_stat_multiplier). The two PILES are sums, so they
-    # do not depend on the order in which rows arrive. The old accumulator `stat`
-    # is unchanged and keeps its old order dependence wherever it mixes a running
-    # product (cuts) with a running sum (troop-skill rows): that is arithmetic
-    # nobody has measured, so it was left alone.
-    stat: dict[tuple[str, TroopType, StatType], float] = field(default_factory=dict)
+    #   cut_stat      CUT DIVISOR  - the SUM of the magnitudes of every negative
+    #                 hero stat row (enemy stat cuts; self-penalties such as Seigel
+    #                 S2): the stat is DIVIDED by (1 + sum), so it never reaches
+    #                 zero and nothing needs a floor. ADOPTED, not measured for hero
+    #                 stat cuts: every cut measured so far is a divisor (the panel's
+    #                 enemy penalties, STAT_PANELS_FORMULA.md; damage-taken cuts,
+    #                 GAME_RULES.md s.6u). Test E of EXPERIMENT_SKILL_POOLS.md decides
+    #                 the form and whether a cut nets against the target's own buff.
+    #   troop_stat    TROOP PILE   - the SUM of troop-skill stat rows (Bands of Steel,
+    #                 Body of Light, Flame Charge) at face value. ADOPTED, not
+    #                 measured: no experiment separates this pile.
+    #   item_stat     the own item / pet pool a RAW ("pools") profile already
+    #                 multiplied into the units' stats in construct.effective_stats;
+    #                 the engine only needs it to make the widget ADD to it
+    #                 ((1 + item + widget) / (1 + item), _stat_multiplier). Empty
+    #                 for every other profile.
+    # Every one of these is a SUM, so nothing depends on the order rows arrive in.
     skill_stat: dict[tuple[str, TroopType, StatType], float] = field(default_factory=dict)
     special_stat: dict[tuple[str, TroopType, StatType], float] = field(default_factory=dict)
+    cut_stat: dict[tuple[str, TroopType, StatType], float] = field(default_factory=dict)
+    troop_stat: dict[tuple[str, TroopType, StatType], float] = field(default_factory=dict)
+    item_stat: dict[tuple[str, StatType], float] = field(default_factory=dict)
     normal_dd: dict[tuple[str, TroopType], float] = field(default_factory=dict)
     normal_dt: dict[tuple[str, TroopType], float] = field(default_factory=dict)
     skill_dd: dict[tuple[str, TroopType], float] = field(default_factory=dict)
     skill_dt: dict[tuple[str, TroopType], float] = field(default_factory=dict)
     normal_dd_target: dict[tuple[str, TroopType, TroopType], float] = field(default_factory=dict)
     skill_dd_target: dict[tuple[str, TroopType, TroopType], float] = field(default_factory=dict)
-    # Running PRODUCTS parallel to the additive dicts above: prod(1+x_i) per
-    # key, initialised to 1.0 and multiplied by (1+value) in add_dd/add_dt.
+    # The DD / DT channels split every row BY SIGN (2026-10-02, owner ruling
+    # "never apply fudge factors ever, use deterministic algorithms"); net factor
+    # of a channel = (product of the INCREASES) / (1 + sum of the CUTS):
+    #   *_mult   running PRODUCT prod(1 + x_i) over the INCREASES only (x_i > 0:
+    #            damage dealt +x, "target takes +x more"), initialised to 1.0.
+    #            Unmeasured (Test C); unchanged.
+    #   *_cut    running SUM of the cut magnitudes (x_i < 0 -> |x_i|): the cuts
+    #            active on the same turn on one (side, class) ADD inside ONE
+    #            divisor 1/(1 + sum). DT cuts: MEASURED (Ahmose ladder AV01-AV03,
+    #            Wu Ming recheck, Eleonora's pair - GAME_RULES.md s.6u). DD cuts:
+    #            ADOPTED by the same reasoning, unmeasured; its own channel,
+    #            never merged with DT.
     # Only read by _stack_view when TURN_PARAMS["modifier_stacking"] is
-    # "multiplicative"/"dt_multiplicative"; legacy mode never looks at them,
-    # so keeping them in sync unconditionally here costs legacy nothing
-    # observable (EXPERIMENT_DT_STACKING.md s.8).
+    # "multiplicative"/"dt_multiplicative"; the legacy mode reads the signed
+    # additive sums above and never looks at these.
     normal_dd_mult: dict[tuple[str, TroopType], float] = field(default_factory=dict)
     normal_dt_mult: dict[tuple[str, TroopType], float] = field(default_factory=dict)
     skill_dd_mult: dict[tuple[str, TroopType], float] = field(default_factory=dict)
     skill_dt_mult: dict[tuple[str, TroopType], float] = field(default_factory=dict)
     normal_dd_target_mult: dict[tuple[str, TroopType, TroopType], float] = field(default_factory=dict)
     skill_dd_target_mult: dict[tuple[str, TroopType, TroopType], float] = field(default_factory=dict)
-
-    def add_stat(self, side: str, troop: TroopType, stat: StatType, value: float):
-        self.stat[(side, troop, stat)] = self.stat.get((side, troop, stat), 0.0) + value
-
-    def mul_stat(self, side: str, troop: TroopType, stat: StatType, value: float):
-        key = (side, troop, stat)
-        self.stat[key] = (1.0 + self.stat.get(key, 0.0)) * (1.0 + value) - 1.0
+    normal_dd_cut: dict[tuple[str, TroopType], float] = field(default_factory=dict)
+    normal_dt_cut: dict[tuple[str, TroopType], float] = field(default_factory=dict)
+    skill_dd_cut: dict[tuple[str, TroopType], float] = field(default_factory=dict)
+    skill_dt_cut: dict[tuple[str, TroopType], float] = field(default_factory=dict)
+    normal_dd_target_cut: dict[tuple[str, TroopType, TroopType], float] = field(default_factory=dict)
+    skill_dd_target_cut: dict[tuple[str, TroopType, TroopType], float] = field(default_factory=dict)
 
     def add_skill_stat(self, side: str, troop: TroopType, stat: StatType, value: float):
         key = (side, troop, stat)
@@ -290,48 +335,88 @@ class _Mods:
         key = (side, troop, stat)
         self.special_stat[key] = self.special_stat.get(key, 0.0) + value
 
-    def stat_increment(self, side: str, troop: TroopType, stat: StatType) -> float:
-        """The composed RAW increment x of one stat, before mod_gamma / floor:
-        (1 + skill pile)(1 + special pile)(1 + other rows) - 1."""
+    def add_cut_stat(self, side: str, troop: TroopType, stat: StatType, cut: float):
+        """`cut` is the MAGNITUDE of a negative row (a -25 % cut is passed as 0.25)."""
         key = (side, troop, stat)
-        return ((1.0 + self.skill_stat.get(key, 0.0))
-                * (1.0 + self.special_stat.get(key, 0.0))
-                * (1.0 + self.stat.get(key, 0.0)) - 1.0)
+        self.cut_stat[key] = self.cut_stat.get(key, 0.0) + cut
+
+    def add_troop_stat(self, side: str, troop: TroopType, stat: StatType, value: float):
+        key = (side, troop, stat)
+        self.troop_stat[key] = self.troop_stat.get(key, 0.0) + value
+
+    def stat_increment(self, side: str, troop: TroopType, stat: StatType) -> float:
+        """The composed increment x of one stat on top of the panel: the factor
+        _stat_multiplier returns, minus 1."""
+        return _stat_multiplier(self, side, troop, stat) - 1.0
+
+    def dd_factor(self, side: str, troop: TroopType,
+                  channel: DamageCategory = DamageCategory.NORMAL,
+                  target_troop: TroopType | None = None) -> float:
+        """Net damage-dealt factor of one (side, class) in one channel:
+        (product of the increases) / (1 + sum of the cuts)."""
+        pre = "skill" if channel == DamageCategory.SKILLS else "normal"
+        key = (side, troop)
+        grow = getattr(self, f"{pre}_dd_mult").get(key, 1.0)
+        cut = getattr(self, f"{pre}_dd_cut").get(key, 0.0)
+        if target_troop is not None:
+            tkey = (side, troop, target_troop)
+            grow *= getattr(self, f"{pre}_dd_target_mult").get(tkey, 1.0)
+            cut += getattr(self, f"{pre}_dd_target_cut").get(tkey, 0.0)
+        return grow / (1.0 + cut)
+
+    def dt_factor(self, side: str, troop: TroopType,
+                  channel: DamageCategory = DamageCategory.NORMAL) -> float:
+        """Net damage-taken factor of one (side, class) in one channel:
+        (product of the increases) / (1 + sum of the cuts)."""
+        pre = "skill" if channel == DamageCategory.SKILLS else "normal"
+        key = (side, troop)
+        return (getattr(self, f"{pre}_dt_mult").get(key, 1.0)
+                / (1.0 + getattr(self, f"{pre}_dt_cut").get(key, 0.0)))
 
     def add_dd(self, side: str, troop: TroopType, value: float,
                category: DamageCategory = DamageCategory.BOTH,
                target_troop: TroopType | None = None):
-        factor = 1.0 + value
+        # increases multiply (product of 1 + x); cuts ADD into one divisor; a row
+        # of -100 % or more is a NEGATION (factor 0), not a cut (see _cut_split)
+        factor, cut = _cut_split(value)
         if category in (DamageCategory.BOTH, DamageCategory.NORMAL):
             if target_troop is None:
                 key = (side, troop)
                 self.normal_dd[key] = self.normal_dd.get(key, 0.0) + value
                 self.normal_dd_mult[key] = self.normal_dd_mult.get(key, 1.0) * factor
+                self.normal_dd_cut[key] = self.normal_dd_cut.get(key, 0.0) + cut
             else:
                 key = (side, troop, target_troop)
                 self.normal_dd_target[key] = self.normal_dd_target.get(key, 0.0) + value
                 self.normal_dd_target_mult[key] = self.normal_dd_target_mult.get(key, 1.0) * factor
+                self.normal_dd_target_cut[key] = self.normal_dd_target_cut.get(key, 0.0) + cut
         if category in (DamageCategory.BOTH, DamageCategory.SKILLS):
             if target_troop is None:
                 key = (side, troop)
                 self.skill_dd[key] = self.skill_dd.get(key, 0.0) + value
                 self.skill_dd_mult[key] = self.skill_dd_mult.get(key, 1.0) * factor
+                self.skill_dd_cut[key] = self.skill_dd_cut.get(key, 0.0) + cut
             else:
                 key = (side, troop, target_troop)
                 self.skill_dd_target[key] = self.skill_dd_target.get(key, 0.0) + value
                 self.skill_dd_target_mult[key] = self.skill_dd_target_mult.get(key, 1.0) * factor
+                self.skill_dd_target_cut[key] = self.skill_dd_target_cut.get(key, 0.0) + cut
 
     def add_dt(self, side: str, troop: TroopType, value: float,
                category: DamageCategory = DamageCategory.BOTH):
-        factor = 1.0 + value
+        # increases multiply (product of 1 + x); cuts ADD into one divisor; a row
+        # of -100 % or more is a NEGATION (factor 0), not a cut (see _cut_split)
+        factor, cut = _cut_split(value)
         if category in (DamageCategory.BOTH, DamageCategory.NORMAL):
             key = (side, troop)
             self.normal_dt[key] = self.normal_dt.get(key, 0.0) + value
             self.normal_dt_mult[key] = self.normal_dt_mult.get(key, 1.0) * factor
+            self.normal_dt_cut[key] = self.normal_dt_cut.get(key, 0.0) + cut
         if category in (DamageCategory.BOTH, DamageCategory.SKILLS):
             key = (side, troop)
             self.skill_dt[key] = self.skill_dt.get(key, 0.0) + value
             self.skill_dt_mult[key] = self.skill_dt_mult.get(key, 1.0) * factor
+            self.skill_dt_cut[key] = self.skill_dt_cut.get(key, 0.0) + cut
 
 
 @dataclass
@@ -1041,84 +1126,79 @@ def _enemy_stacks(side: str, a, d):
     return d if side == "attacker" else a
 
 
-def _stat_multiplier(mods: _Mods, side: str, troop: TroopType, stat: StatType,
-                     mod_gamma: float = 1.0, stat_floor: float = 0.0) -> float:
-    """The factor one stat is multiplied by on top of the panel: the three piles
-    of _Mods composed (see the _Mods comment).
+def _stat_multiplier(mods: _Mods, side: str, troop: TroopType, stat: StatType) -> float:
+    """The factor one stat is multiplied by on top of the panel: the piles of
+    _Mods composed (see the _Mods comment). No fudge: no compression exponent and
+    no floor.
 
-    The hero SKILL pile acts at FACE VALUE: a +20 % Health skill is x1.20 of Health
-    (Health ladder H01-H11, GAME_RULES.md s.6t - the lab law: the effective-Health
-    factor fits every H01-H09 clock to within one turn, with one constant, only at
-    face value; the engine does not yet replay those battles). Everything else - widget
-    rows of a raw profile, enemy cuts, self-penalties, troop-skill rows, none of
-    which that experiment measured - is composed as before and then compressed by
-    ``mod_gamma`` and floored at ``stat_floor``, exactly as the single accumulator
-    always was; with an empty skill pile the result is bit-for-bit the old
-    max(stat_floor, (1 + x) ** mod_gamma). (mod_gamma itself is an army-scale fit,
-    not a measurement; removing it from the other rows is a separate decision -
-    PATCH_NOTES.md 2026-10-02 reports why it was not made here.)"""
+        (1 + widget + item) / (1 + item)     special pile; construct already
+                                             multiplied (1 + item) into the unit
+                                             stat of a raw profile, so the widget
+                                             ADDS to the item pool (MEASURED, s.6t)
+      x (1 + hero skill increases)           skill pile (MEASURED on Health: two
+                                             captains' skills add and multiply the
+                                             panel at face value, s.6t)
+      x (1 + troop-skill rows)               troop pile (ADOPTED)
+      / (1 + enemy cuts + self-penalties)    cut divisor (ADOPTED for hero stat cuts)
+
+    The divisor is >= 1, so the factor can approach but never reach zero: a stat
+    cut cannot floor or zero a stat, and nothing is clamped."""
     key = (side, troop, stat)
-    skill = 1.0 + mods.skill_stat.get(key, 0.0)
-    rest = (1.0 + mods.special_stat.get(key, 0.0)) * (1.0 + mods.stat.get(key, 0.0))
-    if mod_gamma != 1.0:
-        rest = rest ** mod_gamma if rest > 0.0 else 0.0
-    return skill * max(stat_floor, rest)
+    item = mods.item_stat.get((side, stat), 0.0)
+    special = (1.0 + item + mods.special_stat.get(key, 0.0)) / (1.0 + item)
+    return (special
+            * (1.0 + mods.skill_stat.get(key, 0.0))
+            * (1.0 + mods.troop_stat.get(key, 0.0))
+            / (1.0 + mods.cut_stat.get(key, 0.0)))
+
+
+def _legacy_sum(mods: _Mods, kind: str, side: str, troop: TroopType,
+                channel: DamageCategory, target_troop: TroopType | None = None) -> float:
+    """The SIGNED additive sum of one channel (kind "dd" or "dt") that the
+    non-default "legacy" / "dt_multiplicative" modes of _stack_view read."""
+    pre = "skill" if channel == DamageCategory.SKILLS else "normal"
+    total = getattr(mods, f"{pre}_{kind}").get((side, troop), 0.0)
+    if kind == "dd" and target_troop is not None:
+        total += getattr(mods, f"{pre}_dd_target").get((side, troop, target_troop), 0.0)
+    return total
 
 
 def _stack_view(stack: TypeStack, side: str, mods: _Mods,
                 channel: DamageCategory = DamageCategory.NORMAL,
-                stat_floor: float = 0.25, mod_gamma: float = 1.0,
+                mod_gamma: float = 1.0,
                 target_troop: TroopType | None = None,
                 modifier_stacking: str = "legacy") -> TypeStack:
     """Stack with skill modifiers applied.
 
-    ``mod_gamma`` compresses every composed modifier multiplier toward 1
-    (diminishing returns on stacked bonuses): all three T12 anchors show that
-    nominally huge kits (+45% DD, -60% debuffs) net out to a ~0.9-1.1x real
-    exchange ratio, while raw multiplicative stacking predicts 3-4x. Stat rows
-    go through ``_stat_multiplier`` (three piles; the hero skill pile at face
-    value, everything else gamma-compressed and floored as before).
+    Stat rows go through ``_stat_multiplier`` (no ``mod_gamma``, no floor).
 
-    ``modifier_stacking`` (TURN_PARAMS, see its comment) instead governs how
-    the DD/DT channels compose: "legacy" keeps additive-sum-then-gamma;
-    "dt_multiplicative"/"multiplicative" compose the channel as prod(1+x_i)
-    with NO gamma (EXPERIMENT_DT_STACKING.md s.8 — MEASURED for DT, a
-    symmetry hypothesis for DD).
+    ``modifier_stacking`` (TURN_PARAMS, see its comment) governs how the DD/DT
+    channels compose: "legacy" keeps the additive-sum-then-``mod_gamma`` form of
+    2026-07 (``mod_gamma`` is read ONLY here, by the legacy modes);
+    "dt_multiplicative"/"multiplicative" compose a channel as
+    (product of the increases) / (1 + sum of the cuts), NO gamma: the increases
+    (damage dealt +x, "target takes +x more") multiply (unmeasured, Test C), the
+    cuts active on one (side, class) add inside one divisor (DT cuts MEASURED,
+    GAME_RULES.md s.6u; DD cuts ADOPTED), and the divisor cannot reach zero.
     """
     astat = dict(stack.astat)
     for stat in (A, D, L, H):
-        astat[stat] *= _stat_multiplier(mods, side, stack.troop, stat,
-                                        mod_gamma=mod_gamma, stat_floor=stat_floor)
-    if channel == DamageCategory.SKILLS:
-        dd = mods.skill_dd.get((side, stack.troop), 0.0)
-        dt = mods.skill_dt.get((side, stack.troop), 0.0)
-        dd_mult = mods.skill_dd_mult.get((side, stack.troop), 1.0)
-        dt_mult = mods.skill_dt_mult.get((side, stack.troop), 1.0)
-        if target_troop is not None:
-            dd += mods.skill_dd_target.get((side, stack.troop, target_troop), 0.0)
-            dd_mult *= mods.skill_dd_target_mult.get((side, stack.troop, target_troop), 1.0)
-    else:
-        dd = mods.normal_dd.get((side, stack.troop), 0.0)
-        dt = mods.normal_dt.get((side, stack.troop), 0.0)
-        dd_mult = mods.normal_dd_mult.get((side, stack.troop), 1.0)
-        dt_mult = mods.normal_dt_mult.get((side, stack.troop), 1.0)
-        if target_troop is not None:
-            dd += mods.normal_dd_target.get((side, stack.troop, target_troop), 0.0)
-            dd_mult *= mods.normal_dd_target_mult.get((side, stack.troop, target_troop), 1.0)
-
-    # DD composes multiplicatively only in full "multiplicative" mode; DT
-    # composes multiplicatively in EITHER multiplicative mode ("legacy" is
-    # additive-sum-then-gamma in both cases). See TURN_PARAMS comment.
+        astat[stat] *= _stat_multiplier(mods, side, stack.troop, stat)
+    # DD composes (increases) / (1 + cuts) only in full "multiplicative" mode; DT
+    # composes it in EITHER multiplicative mode ("legacy" is additive-sum-then-
+    # gamma in both cases, reading the signed sums). See TURN_PARAMS comment.
     if modifier_stacking == "multiplicative":
-        dd_total = max(dd_mult * (1.0 + stack.dd) - 1.0, -1.0)
+        dd_total = mods.dd_factor(side, stack.troop, channel, target_troop) * (1.0 + stack.dd) - 1.0
     else:
+        dd = _legacy_sum(mods, "dd", side, stack.troop, channel, target_troop)
         dd_total = max(stack.dd + dd, -1.0)
         if mod_gamma != 1.0:
             dd_total = (1.0 + dd_total) ** mod_gamma - 1.0
 
     if modifier_stacking in ("multiplicative", "dt_multiplicative"):
-        dt_total = max(dt_mult * (1.0 + stack.dt) - 1.0, -1.0)
+        dt_total = mods.dt_factor(side, stack.troop, channel) * (1.0 + stack.dt) - 1.0
     else:
+        dt = _legacy_sum(mods, "dt", side, stack.troop, channel)
         dt_total = max(stack.dt + dt, -1.0)
         if mod_gamma != 1.0:
             dt_total = (1.0 + dt_total) ** mod_gamma - 1.0
@@ -1152,22 +1232,21 @@ def _apply_row_to_mods(mods: _Mods, row: SkillEffect, skill: SkillDef,
                 # SPECIAL PILE (GAME_RULES s.6t): widget rows ADD to each other
                 # (and to buff items, which a panel already carries).
                 mods.add_special_stat(target_side, troop, stat, amount)
-            elif skill.role in ("captain", "joiner"):
-                if row.side == AffectingSide.FRIEND and amount > 0:
-                    # SKILL PILE (GAME_RULES s.6t): every hero's positive stat
-                    # increase on a stat ADDS into one pile, timed rows too
-                    # (while they are up); the pile multiplies the panel.
-                    mods.add_skill_stat(target_side, troop, stat, amount)
-                else:
-                    # NOT measured by the Health ladder: enemy stat CUTS and
-                    # self-penalties (Seigel S2) keep composing as a product of
-                    # (1 + amount) (GAME_RULES 6l), for timed rows too: additive
-                    # stacking let -25%/-25%/-60% kits reach -97.8% and blow up
-                    # damage through def^qd (A1 2-turn blowout). _stat_multiplier
-                    # floors the composed multiplier.
-                    mods.mul_stat(target_side, troop, stat, amount)
-            else:
-                mods.add_stat(target_side, troop, stat, amount)
+            elif amount > 0:
+                # SKILL PILE (GAME_RULES s.6t): every hero's positive stat
+                # increase on a stat ADDS into one pile, timed rows too
+                # (while they are up); the pile multiplies the panel.
+                mods.add_skill_stat(target_side, troop, stat, amount)
+            elif amount < 0:
+                # CUT DIVISOR (2026-10-02, owner ruling "never apply fudge
+                # factors ever, use deterministic algorithms"): enemy stat cuts
+                # and self-penalties (Seigel S2) on one (side, class, stat) ADD
+                # inside ONE divisor 1/(1 + sum of cuts), timed rows too (while
+                # they are up). ADOPTED, not measured for hero stat cuts: every
+                # cut measured so far is a divisor (GAME_RULES s.6u,
+                # STAT_PANELS_FORMULA.md). The divisor cannot reach zero, so the
+                # old stat floor and the mod_gamma squeeze are gone.
+                mods.add_cut_stat(target_side, troop, stat, -amount)
         elif row.attribute == SkillAttribute.DAMAGE_DEALT:
             mods.add_dd(target_side, troop, amount, row.damage_category)
         elif row.attribute == SkillAttribute.DAMAGE_TAKEN:
@@ -1233,7 +1312,8 @@ def _apply_troop_skill_to_mods(mods: _Mods, skill: SkillDef, active: list[TroopS
         receivers = [t for t in targets if t is not None]
     for troop in receivers:
         if ts.attribute in STAT_ATTRS:
-            mods.add_stat(side, troop, STAT_ATTRS[ts.attribute], amount)
+            # TROOP PILE: face value, its own factor (ADOPTED, not measured)
+            mods.add_troop_stat(side, troop, STAT_ATTRS[ts.attribute], amount)
         elif ts.attribute == SkillAttribute.DAMAGE_DEALT:
             mods.add_dd(side, troop, amount, target_troop=target)
         elif ts.attribute == SkillAttribute.DAMAGE_TAKEN:
@@ -1253,7 +1333,7 @@ def _apply_active_troop_skill_to_mods(mods: _Mods, skill: SkillDef):
     side = skill.side
     troop = ts.troop_type
     if ts.attribute in STAT_ATTRS:
-        mods.add_stat(side, troop, STAT_ATTRS[ts.attribute], amount)
+        mods.add_troop_stat(side, troop, STAT_ATTRS[ts.attribute], amount)
     elif ts.attribute == SkillAttribute.DAMAGE_TAKEN:
         mods.add_dt(side, troop, amount)
     elif ts.attribute == SkillAttribute.DAMAGE_DEALT:
@@ -1358,6 +1438,20 @@ def _passive_mods(skills: list[SkillDef], a, d) -> _Mods:
     return mods
 
 
+def _item_pools(p: dict) -> dict[tuple[str, StatType], float]:
+    """The own item / pet pool per (side, stat) that construct.build has ALREADY
+    multiplied into a RAW ("pools") profile's unit stats (construct.effective_stats),
+    taken from the profile-derived engine params a_item_pool / d_item_pool (empty
+    for a scouted / final panel, whose panel already nets items and widgets).
+    The engine uses it for one thing: the widget row ADDS to this pool instead of
+    multiplying it (MEASURED, GAME_RULES.md s.6t) - see _stat_multiplier."""
+    out: dict[tuple[str, StatType], float] = {}
+    for side, key in (("attacker", "a_item_pool"), ("defender", "d_item_pool")):
+        for stat_name, value in (p.get(key) or {}).items():
+            out[(side, StatType(stat_name))] = float(value)
+    return out
+
+
 def _skill_is_alive(skill: SkillDef, stacks: dict[TroopType, TypeStack]) -> bool:
     if skill.role in ("captain", "joiner"):
         return any(st.n > EPS for st in stacks.values())
@@ -1453,9 +1547,11 @@ def _trigger_count_for_skill(skill: SkillDef, turn: int,
 def _build_mods(base: _Mods, active: list[_ActiveEffect], turn: int, a, d,
                 dependents: dict[tuple[str, TroopType], list[SkillDef]] | None = None) -> _Mods:
     mods = _Mods(
-        stat=dict(base.stat),
         skill_stat=dict(base.skill_stat),
         special_stat=dict(base.special_stat),
+        cut_stat=dict(base.cut_stat),
+        troop_stat=dict(base.troop_stat),
+        item_stat=dict(base.item_stat),
         normal_dd=dict(base.normal_dd),
         normal_dt=dict(base.normal_dt),
         skill_dd=dict(base.skill_dd),
@@ -1468,6 +1564,12 @@ def _build_mods(base: _Mods, active: list[_ActiveEffect], turn: int, a, d,
         skill_dt_mult=dict(base.skill_dt_mult),
         normal_dd_target_mult=dict(base.normal_dd_target_mult),
         skill_dd_target_mult=dict(base.skill_dd_target_mult),
+        normal_dd_cut=dict(base.normal_dd_cut),
+        normal_dt_cut=dict(base.normal_dt_cut),
+        skill_dd_cut=dict(base.skill_dd_cut),
+        skill_dt_cut=dict(base.skill_dt_cut),
+        normal_dd_target_cut=dict(base.normal_dd_target_cut),
+        skill_dd_target_cut=dict(base.skill_dd_target_cut),
     )
     dependents = dependents or {}
     for effect in active:
@@ -1520,17 +1622,16 @@ def _damage_for(src: TypeStack, target: TypeStack, own_front: TypeStack | None,
                 src_side: str, target_side: str, mods: _Mods, p: dict,
                 marks_dd: float,
                 channel: DamageCategory = DamageCategory.NORMAL) -> float:
-    floor = float(p.get("stat_floor", 0.25))
-    gamma = float(p.get("mod_gamma", 1.0))
+    gamma = float(p.get("mod_gamma", 1.0))      # read by the legacy DD/DT modes only
     modifier_stacking = p.get("modifier_stacking", "legacy")
     if modifier_stacking not in MODIFIER_STACKING_MODES:
         raise ValueError(
             f"modifier_stacking must be one of {MODIFIER_STACKING_MODES}, "
             f"got {modifier_stacking!r}"
         )
-    src_v = _stack_view(src, src_side, mods, channel, stat_floor=floor, mod_gamma=gamma,
+    src_v = _stack_view(src, src_side, mods, channel, mod_gamma=gamma,
                         target_troop=target.troop, modifier_stacking=modifier_stacking)
-    tgt_v = _stack_view(target, target_side, mods, channel, stat_floor=floor, mod_gamma=gamma,
+    tgt_v = _stack_view(target, target_side, mods, channel, mod_gamma=gamma,
                         modifier_stacking=modifier_stacking)
     # Firing strength blend between LIVE (n = current count, Lanchester taper)
     # and START (n = starting count, constant casualty rate). fire_blend in
@@ -1760,6 +1861,7 @@ def simulate_turns(a_units, d_units, skills: list[SkillDef], params=None,
     rng = rng or random.Random(0)
     a, d = _clone_units(a_units), _clone_units(d_units)
     base_mods = _passive_mods(skills, a, d)
+    base_mods.item_stat = _item_pools(p)
     dependent_mods = _troop_dependents(skills)
     active_effects: list[_ActiveEffect] = []
     _init_passive_triggers(skills)

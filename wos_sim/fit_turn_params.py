@@ -3,7 +3,7 @@
 Deterministic, replayable search (seed 0 sims; no wall-clock/randomized moves):
 
     py -m wos_sim.fit_turn_params            # coarse grid
-    py -m wos_sim.fit_turn_params --refine "rate=60,def_k=300,def_ed=0.75,stat_floor=0.25"
+    py -m wos_sim.fit_turn_params --refine "rate=60,def_k=300,def_ed=0.75"
 
 Objective (lexicographic):
   1. all three winners correct (hard filter, reported either way)
@@ -32,9 +32,12 @@ COARSE = {
     # (constant absolute casualty rates, all three anchors) vs legacy live-count.
     "fire_mode": ["start", "live"],
     # diminishing returns on stacked skill modifiers: anchors show big kits
-    # net to ~1x exchange; raw stacking gives 3-4x.
+    # net to ~1x exchange; raw stacking gives 3-4x. Since 2026-10-02 this reaches
+    # only the legacy DD/DT modes of pvp_turn_engine (modifier_stacking "legacy" /
+    # "dt_multiplicative"); the stat channel has no exponent and no floor
+    # ("stat_floor" was deleted), so with the shipped "multiplicative" mode it is
+    # a no-op here.
     "mod_gamma": [0.25, 0.5],
-    "stat_floor": [0.40],
 }
 
 

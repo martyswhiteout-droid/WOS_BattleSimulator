@@ -28,8 +28,8 @@ def _predict(own_d, enemy_d):
 
 
 @pytest.mark.xfail(strict=True, reason=(
-    "owner decision pending 2026-10-02: 0 joiners vs 4 reads 0.275 flagged coin flip after the "
-    "face-value pile (was 0.162 directional)"))
+    "owner decision pending 2026-10-02: 0 joiners vs 4 reads 0.325 flagged coin flip after the "
+    "face-value pile and the divisor rules (0.275 after the pile alone; was 0.162 directional)"))
 @pytest.mark.skipif(not os.path.exists(_SCEN), reason="Scenario_1 fixture absent")
 def test_no_joiners_vs_four_is_an_underdog_not_a_coinflip():
     """own 0 joiners vs enemy 4: the joiner deficit must drag the win% well below
@@ -41,7 +41,8 @@ def test_no_joiners_vs_four_is_an_underdog_not_a_coinflip():
     (0.162, directional): the simulation called own the winner at 1.00, blind to the four
     joiners, only because mod_gamma shrank a joiner's +25 % stat skill to +7 %. At face
     value the simulation sees the deficit itself (own wins 0-5 %), the override no longer
-    fires, and the unchanged knife-edge rule shows 0.275 with the coin-flip badge. No badge
+    fires, and the unchanged knife-edge rule shows 0.275 (0.325 after the 2026-10-02 divisor
+    rules) with the coin-flip badge. No badge
     and no winprob rule was changed; if the display rule is revisited this test flips to a
     pass and strict xfail forces the marker to be removed."""
     d = _load()

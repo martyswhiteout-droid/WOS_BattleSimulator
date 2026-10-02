@@ -665,7 +665,8 @@ class TestCatalogCoverage(unittest.TestCase):
         # A final panel carries no hero skill (GAME_RULES s.6g / s.6t), so a
         # captain's Friend stat row (Karol S3: own Lancer Attack +15 %) is applied
         # like a joiner's, in the SKILL pile; enemy cuts (Vulcanus S1, -20 % Attack
-        # on the other side) keep their product slot.
+        # on the other side) go into the CUT DIVISOR (2026-10-02: they used to
+        # compose as a product in the old accumulator, `mods.stat`).
         # joiners=[""] -> genuinely NO joiners: the helper's `joiners or [...]`
         # default silently adds four, which would mask that this test is
         # captain-only.
@@ -694,10 +695,14 @@ class TestCatalogCoverage(unittest.TestCase):
 
         self.assertAlmostEqual(
             mods.skill_stat[("defender", TroopType.LANCER, StatType.ATTACK)], 0.15)
-        self.assertNotIn(("defender", TroopType.LANCER, StatType.ATTACK), mods.stat)
+        self.assertNotIn(("defender", TroopType.LANCER, StatType.ATTACK), mods.cut_stat)
         self.assertAlmostEqual(
-            mods.stat[("attacker", TroopType.INFANTRY, StatType.ATTACK)],
-            -0.20,
+            mods.cut_stat[("attacker", TroopType.INFANTRY, StatType.ATTACK)],
+            0.20,
+        )
+        self.assertAlmostEqual(
+            mods.stat_increment("attacker", TroopType.INFANTRY, StatType.ATTACK),
+            1.0 / 1.20 - 1.0,
         )
 
     def test_final_panel_does_not_suppress_joiner_stat_rows(self):
@@ -782,10 +787,10 @@ class TestCatalogCoverage(unittest.TestCase):
         }
         cases = [
             ("Seo-yoon", SkillSource.SKILL_1, "attacker", TroopType.INFANTRY, StatType.ATTACK, 0.25),
-            ("Elif", SkillSource.SKILL_1, "defender", TroopType.INFANTRY, StatType.ATTACK, -0.25),
+            ("Elif", SkillSource.SKILL_1, "defender", TroopType.INFANTRY, StatType.ATTACK, 1.0 / 1.25 - 1.0),
             ("Elif", SkillSource.SKILL_2, "attacker", TroopType.LANCER, StatType.ATTACK, 0.15),
             ("Elif", SkillSource.SKILL_2, "attacker", TroopType.MARKSMAN, StatType.DEFENSE, 0.10),
-            ("Cara", SkillSource.SKILL_1, "defender", TroopType.MARKSMAN, StatType.LETHALITY, -0.20),
+            ("Cara", SkillSource.SKILL_1, "defender", TroopType.MARKSMAN, StatType.LETHALITY, 1.0 / 1.20 - 1.0),
             ("Cara", SkillSource.SKILL_2, "attacker", TroopType.LANCER, StatType.ATTACK, 0.30),
             ("Jeronimo", SkillSource.SKILL_2, "attacker", TroopType.MARKSMAN, StatType.ATTACK, 0.25),
         ]
@@ -795,8 +800,10 @@ class TestCatalogCoverage(unittest.TestCase):
                 skill = _make_hero_skill(hero, source, rows, "attacker",
                                          "captain", troop, 0)
                 mods = pvp_turn_engine._passive_mods([skill], stacks, stacks)
-                # one row: its composed increment is its amount (a positive Friend row
-                # sits in the skill pile, an enemy cut in the product accumulator)
+                # one row: a positive row's composed increment is its amount (skill
+                # pile); a cut of x divides the stat by 1 + x, so its increment is
+                # 1/(1 + x) - 1 (2026-10-02: it used to be -x, a product slot, then
+                # squeezed by mod_gamma and floored)
                 self.assertAlmostEqual(mods.stat_increment(side, troop, stat), expected)
 
     def test_static_hero_stat_skills_add_in_one_pile(self):
@@ -1706,7 +1713,7 @@ class TestGen16EngineSemantics(unittest.TestCase):
                 msg=f"turn {turn} {troop} Lethality")
         self.assertAlmostEqual(
             mods.stat_increment("attacker", TroopType.INFANTRY, L), 0.0, places=9)
-        want_def = -0.30 if (turn >= 2 and turn % 2 == 0) else 0.0
+        want_def = (1.0 / 1.30 - 1.0) if (turn >= 2 and turn % 2 == 0) else 0.0   # a -30 % cut divides
         for troop in (TroopType.INFANTRY, TroopType.LANCER, TroopType.MARKSMAN):
             self.assertAlmostEqual(
                 mods.stat_increment("defender", troop, D), want_def, places=9,
@@ -1781,11 +1788,12 @@ class TestGen16EngineSemantics(unittest.TestCase):
                    if any(p["name"] == "Aisling" and p["slot"] == "skill_2" for p in r.procs)}
         self.assertTrue(a2_turns)
         for turn, mods, _fronts in rec:
-            want = 0.7 if turn in a2_turns else 1.0
+            # a -30 % damage-dealt CUT divides: 1/(1 + 0.30) (2026-10-02; it was 0.70)
+            want = 1.0 / 1.3 if turn in a2_turns else 1.0
             with self.subTest(turn=turn):
                 for troop in (TroopType.INFANTRY, TroopType.LANCER, TroopType.MARKSMAN):
-                    for channel in ("normal_dd_mult", "skill_dd_mult"):
-                        got = getattr(mods, channel).get(("defender", troop), 1.0)
+                    for channel in (DamageCategory.NORMAL, DamageCategory.SKILLS):
+                        got = mods.dd_factor("defender", troop, channel)
                         self.assertAlmostEqual(got, want, places=9)
         own_units = pvp_turn_engine._clone_units(con.attacker_units)
         enemy_units = pvp_turn_engine._clone_units(con.defender_units)
@@ -1831,12 +1839,13 @@ class TestGen16EngineSemantics(unittest.TestCase):
         con = _g16_build(own, enemy)
         defs, _merged = _g16_defs(con)
         mods = _g16_passive(con, defs)
-        self.assertAlmostEqual(mods.stat.get(("attacker", TroopType.INFANTRY, A)), -0.20, places=9)
-        self.assertAlmostEqual(mods.stat.get(("defender", TroopType.LANCER, A)), -0.35, places=9)
-        self.assertAlmostEqual(mods.stat.get(("defender", TroopType.MARKSMAN, A)), -0.35, places=9)
-        self.assertNotIn(("defender", TroopType.INFANTRY, A), mods.stat)
-        self.assertNotIn(("attacker", TroopType.LANCER, A), mods.stat)
-        self.assertNotIn(("attacker", TroopType.MARKSMAN, A), mods.stat)
+        # 2026-10-02: the own penalty and the enemy cuts are CUT-DIVISOR magnitudes now
+        self.assertAlmostEqual(mods.cut_stat.get(("attacker", TroopType.INFANTRY, A)), 0.20, places=9)
+        self.assertAlmostEqual(mods.cut_stat.get(("defender", TroopType.LANCER, A)), 0.35, places=9)
+        self.assertAlmostEqual(mods.cut_stat.get(("defender", TroopType.MARKSMAN, A)), 0.35, places=9)
+        self.assertNotIn(("defender", TroopType.INFANTRY, A), mods.cut_stat)
+        self.assertNotIn(("attacker", TroopType.LANCER, A), mods.cut_stat)
+        self.assertNotIn(("attacker", TroopType.MARKSMAN, A), mods.cut_stat)
 
     def test_seigel_skill3_splits_damage_taken_by_channel_on_own_infantry_only(self):
         own = _g16_side("rally", {"Infantry": "Seigel"})
@@ -1846,8 +1855,15 @@ class TestGen16EngineSemantics(unittest.TestCase):
         mods = _g16_passive(con, defs)
         self.assertAlmostEqual(mods.normal_dt.get(("attacker", TroopType.INFANTRY)), -0.25, places=9)
         self.assertAlmostEqual(mods.skill_dt.get(("attacker", TroopType.INFANTRY)), -0.30, places=9)
-        self.assertAlmostEqual(mods.normal_dt_mult.get(("attacker", TroopType.INFANTRY)), 0.75, places=9)
-        self.assertAlmostEqual(mods.skill_dt_mult.get(("attacker", TroopType.INFANTRY)), 0.70, places=9)
+        # 2026-10-02: damage-taken CUTS divide - the channels' net factors are
+        # 1/(1 + 0.25) and 1/(1 + 0.30) (they were 0.75 and 0.70); the signed sums
+        # above are what the legacy modes read, the cut sums what the default reads
+        self.assertAlmostEqual(mods.normal_dt_cut.get(("attacker", TroopType.INFANTRY)), 0.25, places=9)
+        self.assertAlmostEqual(mods.skill_dt_cut.get(("attacker", TroopType.INFANTRY)), 0.30, places=9)
+        self.assertAlmostEqual(
+            mods.dt_factor("attacker", TroopType.INFANTRY, DamageCategory.NORMAL), 1.0 / 1.25, places=9)
+        self.assertAlmostEqual(
+            mods.dt_factor("attacker", TroopType.INFANTRY, DamageCategory.SKILLS), 1.0 / 1.30, places=9)
         for troop in (TroopType.LANCER, TroopType.MARKSMAN):
             self.assertIsNone(mods.normal_dt.get(("attacker", troop)))
             self.assertIsNone(mods.skill_dt.get(("attacker", troop)))
@@ -1900,7 +1916,7 @@ class TestGen16EngineSemantics(unittest.TestCase):
                         [("Aisling", "skill_1"), ("Seigel", "skill_1"), ("Ursar", "skill_1")])
         mods = _g16_passive(con, defs)
         self.assertAlmostEqual(mods.skill_stat.get(("attacker", TroopType.INFANTRY, H)), 0.25, places=9)
-        self.assertAlmostEqual(mods.stat.get(("defender", TroopType.LANCER, A)), -0.25, places=9)
+        self.assertAlmostEqual(mods.cut_stat.get(("defender", TroopType.LANCER, A)), 0.25, places=9)
         self.assertAlmostEqual(mods.normal_dd_mult.get(("attacker", TroopType.MARKSMAN)), 1.20, places=9)
 
 

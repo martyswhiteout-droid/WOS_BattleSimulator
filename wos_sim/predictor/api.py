@@ -103,7 +103,7 @@ def predict(own: SideProfile, enemy: SideProfile, *, n: int = 10_000, seed: int 
         # so S was bit-identical across own-joiner variants whenever the ratio
         # stayed inside the near-even band (test_winprob_stability.py Defect 1).
         defs = skill_defs_from_matchup(con)
-        mults = winprob._joiner_mults(defs)
+        mults = winprob._joiner_mults(defs, winprob.item_pools(con))
         S, _ = kernel.call_stability(con.attacker_units, con.defender_units,
                                      dict(eng_params), con.own_is_attacker,
                                      side_mults=mults)

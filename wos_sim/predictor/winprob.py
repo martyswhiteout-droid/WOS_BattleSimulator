@@ -177,7 +177,27 @@ def _stat_pile_amount(row, copies: int) -> float:
     return _fold_amount(row, copies)
 
 
-def _joiner_mults(skill_defs):
+def _cut_amount(row, copies: int) -> float:
+    """What `copies` copies of one NEGATIVE hero row (a stat cut, a damage-taken
+    cut, a damage-dealt cut) add to that channel's CUT DIVISOR, as a magnitude
+    >= 0 (a -25 % cut is 0.25). Passive rows ADD per copy (k x magnitude: every
+    copy adds its own term to the one divisor, as the engine does); timed /
+    chance rows put ONE status on the troops however many copies fire, so they
+    contribute their expected value exactly as _fold_amount computes it."""
+    return abs(_stat_pile_amount(row, copies))
+
+
+def item_pools(con) -> dict:
+    """{"attacker": {stat: pool}, "defender": {...}}: the own item / pet pool that
+    construct.build already multiplied into a RAW profile's unit stats (empty for
+    a scouted / final panel) - the same engine params the turn engine reads
+    (pvp_turn_engine._item_pools), so the display fold lets a widget ADD to it."""
+    params = getattr(con, "engine_params", None) or {}
+    return {"attacker": dict(params.get("a_item_pool") or {}),
+            "defender": dict(params.get("d_item_pool") or {})}
+
+
+def _joiner_mults(skill_defs, pools=None):
     """Per-side per-class {'off','tough'} multipliers from the hero skills that
     sit OUTSIDE the displayed panel: every JOINER skill, and (2026-10-02) the
     CAPTAINS' stat skills. Hero expedition skills are never inside any panel
@@ -191,14 +211,23 @@ def _joiner_mults(skill_defs):
 
     2026-10-02 (Health ladder H01-H11, GAME_RULES.md s.6t): STAT increases are a
     SUM per (side, class, stat), across heroes and across copies, the way the
-    engine's skill pile composes them: every positive Friend stat row (captain or
+    engine's skill pile composes them: every positive hero stat row (captain or
     joiner, any copy) adds into one pile and the pile multiplies the strength index
-    once; widget rows (raw profiles only) form the special pile the same way.
-    Negative stat rows (enemy cuts, self-penalties) keep composing as a product,
-    and the damage-dealt / damage-taken folding below is untouched. Captains
+    once; widget rows (raw profiles only) form the special pile the same way and
+    ADD to the profile's own item / pet pool (`pools`, see item_pools), exactly as
+    pvp_turn_engine._stat_multiplier does.
+
+    2026-10-02 (owner ruling: "never apply fudge factors ever, use deterministic
+    algorithms"): enemy stat cuts and self-penalties (every negative hero stat row)
+    ADD inside ONE divisor per (side, class, stat), the form the engine now uses -
+    the strength index is divided by 1 + the sum of the cuts. Damage-taken and
+    damage-dealt CUTS likewise add inside one divisor per (side, class) in their own
+    channel (the stat, DT and DD channels are not merged); damage-taken / damage-
+    dealt INCREASES keep composing as a product of (1 + x), unchanged. Captains
     contribute their STAT rows only (their damage-dealt / damage-taken skills were
     never folded and still are not)."""
     from wos_sim.pvp_turn_engine import _row_amount
+    pools = pools or {}
     mult = {sd: {c: {"off": 1.0, "tough": 1.0} for c in _CLS}
             for sd in ("attacker", "defender")}
     groups: dict[tuple, list] = {}
@@ -207,6 +236,9 @@ def _joiner_mults(skill_defs):
             groups.setdefault((s.side, str(s.owner).casefold(), s.slot), []).append(s)
     skill_pile: dict[tuple, float] = {}      # (side, class, stat) -> summed increase
     special_pile: dict[tuple, float] = {}    # widget rows, same keys
+    cut_pile: dict[tuple, float] = {}        # (side, class, stat) -> summed cut magnitude
+    dt_cut: dict[tuple, float] = {}          # (side, class) -> summed damage-taken cuts
+    dd_cut: dict[tuple, float] = {}          # (side, class) -> summed damage-dealt cuts
     for (owner, _hero, slot), copies in groups.items():
         s = copies[0]
         k_stat = len(copies)                 # captain + joiner copies share the pile
@@ -236,18 +268,24 @@ def _joiner_mults(skill_defs):
                 for c in classes:
                     if c not in mult[target]:
                         continue
-                    if r.side.value == "Friend" and _row_amount(r) > 0:
-                        # SKILL / SPECIAL PILE: a sum, multiplied in once below
-                        pile = special_pile if slot == "widget" else skill_pile
-                        key = (target, c, r.attribute.value)
-                        pile[key] = pile.get(key, 0.0) + _stat_pile_amount(r, k_stat)
-                    else:
-                        # enemy cuts / self-penalties: unchanged product
-                        mult[target][c][bucket] *= (1.0 + _fold_amount(r, k_stat))
+                    key = (target, c, r.attribute.value)
+                    amount = _row_amount(r)
+                    if slot == "widget":
+                        # SPECIAL PILE: a sum, multiplied in once below
+                        special_pile[key] = special_pile.get(key, 0.0) + _stat_pile_amount(r, k_stat)
+                    elif amount > 0:
+                        # SKILL PILE: a sum, multiplied in once below
+                        skill_pile[key] = skill_pile.get(key, 0.0) + _stat_pile_amount(r, k_stat)
+                    elif amount < 0:
+                        # enemy cuts / self-penalties: ONE divisor, divided in below
+                        cut_pile[key] = cut_pile.get(key, 0.0) + _cut_amount(r, k_stat)
                 continue
             if not k:
                 continue          # a captain-only group folds its stat rows, nothing else
-            amt = _fold_amount(r, k)
+            # a CUT (negative row) contributes its magnitude to the channel's one
+            # divisor; an INCREASE keeps the product form (unmeasured, unchanged)
+            is_cut = _row_amount(r) < 0
+            amt = _cut_amount(r, k) if is_cut else _fold_amount(r, k)
             if r.attribute.value in ("Damage Taken", "Damage Dealt"):
                 cat = r.damage_category.value
                 for c in classes:
@@ -255,21 +293,35 @@ def _joiner_mults(skill_defs):
                         continue
                     key = (target, c, r.attribute.value)
                     if cat in ("Normal", "Both"):
-                        normal_rows.setdefault(key, []).append(amt)
+                        normal_rows.setdefault(key, []).append((is_cut, amt))
                     else:
-                        skills_rows.setdefault(key, []).append(amt)
+                        skills_rows.setdefault(key, []).append((is_cut, amt))
                 continue
         for key in set(normal_rows) | set(skills_rows):
             amounts = normal_rows.get(key) or skills_rows.get(key, [])
             target, c, attr = key
-            for amt in amounts:
+            for is_cut, amt in amounts:
                 if attr == "Damage Taken":
-                    mult[target][c]["tough"] *= 1.0 / (1.0 + amt)   # -25% taken ~ x1.333 tough
+                    if is_cut:
+                        dt_cut[(target, c)] = dt_cut.get((target, c), 0.0) + amt
+                    else:
+                        mult[target][c]["tough"] *= 1.0 / (1.0 + amt)   # target takes +x more
                 else:
-                    mult[target][c]["off"] *= (1.0 + amt)           # +20% dealt ~ x1.20 offence
-    for pile in (skill_pile, special_pile):
-        for (target, c, attr), total in pile.items():
-            mult[target][c][_ATTR[attr]] *= (1.0 + total)
+                    if is_cut:
+                        dd_cut[(target, c)] = dd_cut.get((target, c), 0.0) + amt
+                    else:
+                        mult[target][c]["off"] *= (1.0 + amt)           # +20% dealt ~ x1.20 offence
+    for (target, c), total in dt_cut.items():
+        mult[target][c]["tough"] *= (1.0 + total)       # -25% taken = 1/(1.25) taken ~ x1.25 tough
+    for (target, c), total in dd_cut.items():
+        mult[target][c]["off"] /= (1.0 + total)         # enemy -20% dealt: offence / 1.20
+    for (target, c, attr), total in skill_pile.items():
+        mult[target][c][_ATTR[attr]] *= (1.0 + total)
+    for (target, c, attr), total in special_pile.items():
+        item = pools.get(target, {}).get(attr, 0.0)      # widget ADDS to the item pool
+        mult[target][c][_ATTR[attr]] *= (1.0 + item + total) / (1.0 + item)
+    for (target, c, attr), total in cut_pile.items():
+        mult[target][c][_ATTR[attr]] /= (1.0 + total)
     return mult
 
 
@@ -292,7 +344,8 @@ def joiner_blind_ratio(con, skill_defs) -> float:
     the captains' skills, so only the joiners count as what it is blind to.
     With no captain stat skill (or before captains were folded, 2026-10-02) it is
     the plain troop-only ratio kernel._strength_index gives."""
-    mult = _joiner_mults([s for s in skill_defs if getattr(s, "role", None) == "captain"])
+    mult = _joiner_mults([s for s in skill_defs if getattr(s, "role", None) == "captain"],
+                         item_pools(con))
     a = _eff_index(con.attacker_units, mult["attacker"])
     d = _eff_index(con.defender_units, mult["defender"])
     return (a / d) if d > 0 else 1.0
@@ -301,7 +354,7 @@ def joiner_blind_ratio(con, skill_defs) -> float:
 def effective_ratio(con) -> float:
     """attacker_effective_strength / defender_effective_strength, joiners folded in."""
     from wos_sim.pvp_turn_engine import skill_defs_from_matchup
-    mult = _joiner_mults(skill_defs_from_matchup(con))
+    mult = _joiner_mults(skill_defs_from_matchup(con), item_pools(con))
     a = _eff_index(con.attacker_units, mult["attacker"])
     d = _eff_index(con.defender_units, mult["defender"])
     return (a / d) if d > 0 else 1.0

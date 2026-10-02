@@ -308,7 +308,15 @@ the game shows either (`GAME_RULES.md` s.6g, s.6t; `docs/STAT_PANELS_FORMULA.md`
 s.2), so the turn engine applies EVERY hero stat skill in battle, captains' and
 joiners' alike: all heroes' positive increases on one stat ADD into one skill
 pile that multiplies the panel (`pvp_turn_engine._stat_multiplier`; widget rows
-of a raw profile form a second pile, `PATCH_NOTES.md` 2026-10-02). Only Health
+of a raw profile form a second pile that ADDS to the profile's own item / pet
+pool, `PATCH_NOTES.md` 2026-10-02). Enemy stat cuts and self-penalties ADD inside
+ONE divisor `1 / (1 + sum of cuts)` and troop-skill stat rows are their own
+face-value factor: NO `mod_gamma` exponent and NO stat floor (decided 2026-10-02,
+owner: "never apply fudge factors ever, use deterministic algorithms"; the divisor
+is ADOPTED for hero stat cuts, unmeasured). Damage-taken cuts pool in one divisor
+(measured), damage-dealt cuts in their own (adopted), increases keep the product;
+`params["mod_gamma"]` is read only by the non-default `modifier_stacking` modes.
+Only Health
 with two different captains' skills is MEASURED (the Health ladder, `GAME_RULES.md`
 s.6t); joiners, copies of one skill, timed rows and Attack / Defense / Lethality
 follow the same rule on adoption, unmeasured. At the recorded skill levels the
@@ -351,6 +359,10 @@ params["d_debuffs_on_enemy"]  = { ... }   # magnitude the DEFENDER applies to th
 - Keys are **stat strings** `"Attack" | "Defense" | "Lethality" | "Health"`; values
   are **fractions** (`0.30 = +30%`; debuff magnitudes are positive, `0.20 = −20%`).
 - Missing stat → treat as `0.0`. All four dicts are always present (may be empty).
+- Two more profile-derived engine params, `a_item_pool` / `d_item_pool` (2026-10-02): the part of
+  `*_buffs` that `construct.effective_stats` ALREADY multiplied into a RAW (`stats_mode="pools"`)
+  profile's unit stats (empty for a scouted / final panel). The turn engine uses it for one thing: a
+  widget row ADDS to it, `(1 + item + widget) / (1 + item)` (measured, `GAME_RULES.md` s.6t). Not a tunable.
 - **These are RAW pools, NOT baked into `astat`.** In the current browser
   contract they are empty because the browser sends Final Stats. For legacy
   callers, scouted mode `astat` starts as `TierBase x (1+panel)`; the older

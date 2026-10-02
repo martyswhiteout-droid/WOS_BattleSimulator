@@ -504,48 +504,55 @@ class TestDiceAndProcDisplayUnchanged(unittest.TestCase):
 # value, captains' stat skills no longer hidden by a final panel): all three
 # lineups carry captains / joiners with positive stat skills (Gatot, Dominic,
 # Vulcanus, Rufus, Gregory, Hector ...), which the pile change legitimately moves.
+# RE-RECORDED AGAIN 2026-10-02 (PATCH_NOTES.md, owner ruling "never apply fudge
+# factors ever, use deterministic algorithms"): the stat channel lost its
+# mod_gamma exponent and its floor, enemy stat cuts and self-penalties add inside
+# one divisor, and damage-taken / damage-dealt cuts add inside one divisor per
+# channel. All three lineups carry such cuts (Greg, Alonso, Rufus, Gregory,
+# Vulcanus ...), so the batch results move; the dice, statuses and triggers are
+# the same stream, only the damage arithmetic differs.
 # The values below are the engine as of that change; the per-attack no-change
 # property itself is still pinned by the catalog sweep and the other tests here.
 _NO_CHANGE_N, _NO_CHANGE_SEED, _NO_CHANGE_RATE = 6, 2026, 10.0
 _ORIGINAL_ENGINE_FINGERPRINTS = {
     "statuses_and_bursts_A": {
-        "wins": {"D": 5, "A": 1}, "turns": 1690, "a_incap": 3289115.6126, "d_incap": 2177527.9406,
+        "wins": {"A": 2, "D": 4}, "turns": 1252, "a_incap": 2875260.1932, "d_incap": 2519509.8639,
         "triggers": {
-            "attacker:Greg:captain:skill_1": 344, "attacker:Greg:captain:skill_2": 1004,
+            "attacker:Greg:captain:skill_1": 264, "attacker:Greg:captain:skill_2": 778,
             "attacker:Greg:captain:skill_3": 6, "attacker:Gregory:captain:skill_1": 6,
-            "attacker:Gregory:captain:skill_2": 1232, "attacker:Gregory:captain:skill_3": 6,
-            "attacker:Molly:captain:skill_1": 660, "attacker:Molly:captain:skill_2": 2474,
-            "attacker:Molly:captain:skill_3": 6, "defender:Alonso:captain:skill_1": 681,
-            "defender:Alonso:captain:skill_2": 951, "defender:Alonso:captain:skill_3": 2421,
-            "defender:Hector:captain:skill_1": 656, "defender:Hector:captain:skill_2": 6,
-            "defender:Hector:captain:skill_3": 1216, "defender:Philly:captain:skill_1": 6,
-            "defender:Philly:captain:skill_2": 1240, "defender:Philly:captain:skill_3": 675}},
+            "attacker:Gregory:captain:skill_2": 918, "attacker:Gregory:captain:skill_3": 6,
+            "attacker:Molly:captain:skill_1": 500, "attacker:Molly:captain:skill_2": 1864,
+            "attacker:Molly:captain:skill_3": 6, "defender:Alonso:captain:skill_1": 494,
+            "defender:Alonso:captain:skill_2": 693, "defender:Alonso:captain:skill_3": 1818,
+            "defender:Hector:captain:skill_1": 474, "defender:Hector:captain:skill_2": 6,
+            "defender:Hector:captain:skill_3": 896, "defender:Philly:captain:skill_1": 6,
+            "defender:Philly:captain:skill_2": 883, "defender:Philly:captain:skill_3": 501}},
     "statuses_and_bursts_B": {
-        "wins": {"A": 6}, "turns": 73, "a_incap": 1525135.3916, "d_incap": 3600000.0,
+        "wins": {"A": 6}, "turns": 84, "a_incap": 1711303.2362, "d_incap": 3600000.0,
         "triggers": {
-            "attacker:Jessie:captain:skill_1": 6, "attacker:Natalia:captain:skill_1": 27,
+            "attacker:Jessie:captain:skill_1": 6, "attacker:Natalia:captain:skill_1": 28,
             "attacker:Natalia:captain:skill_2": 6, "attacker:Natalia:captain:skill_3": 6,
-            "attacker:Rufus:captain:skill_1": 6, "attacker:Rufus:captain:skill_2": 73,
-            "attacker:Rufus:captain:skill_3": 39, "defender:Dominic:captain:skill_1": 6,
-            "defender:Dominic:captain:skill_2": 49, "defender:Dominic:captain:skill_3": 6,
+            "attacker:Rufus:captain:skill_1": 6, "attacker:Rufus:captain:skill_2": 84,
+            "attacker:Rufus:captain:skill_3": 42, "defender:Dominic:captain:skill_1": 6,
+            "defender:Dominic:captain:skill_2": 60, "defender:Dominic:captain:skill_3": 6,
             "defender:Gatot:captain:skill_1": 6, "defender:Gatot:captain:skill_2": 6,
             "defender:Gatot:captain:skill_3": 6, "defender:Vulcanus:captain:skill_1": 6,
-            "defender:Vulcanus:captain:skill_2": 18, "defender:Vulcanus:captain:skill_3": 24}},
+            "defender:Vulcanus:captain:skill_2": 24, "defender:Vulcanus:captain:skill_3": 24}},
     "joiners": {
-        "wins": {"D": 6}, "turns": 254, "a_incap": 3600000.0, "d_incap": 1002903.3246,
+        "wins": {"D": 6}, "turns": 291, "a_incap": 3600000.0, "d_incap": 1361214.8655,
         "triggers": {
-            "attacker:Dominic:captain:skill_1": 6, "attacker:Dominic:captain:skill_2": 184,
+            "attacker:Dominic:captain:skill_1": 6, "attacker:Dominic:captain:skill_2": 212,
             "attacker:Dominic:captain:skill_3": 6, "attacker:Gatot:captain:skill_1": 6,
             "attacker:Gatot:captain:skill_2": 6, "attacker:Gatot:captain:skill_3": 6,
-            "attacker:Greg:joiner:skill_1": 47, "attacker:Gregory:joiner:skill_1": 6,
-            "attacker:Molly:joiner:skill_1": 97, "attacker:Philly:joiner:skill_1": 6,
-            "attacker:Vulcanus:captain:skill_1": 6, "attacker:Vulcanus:captain:skill_2": 93,
-            "attacker:Vulcanus:captain:skill_3": 83, "defender:Alonso:joiner:skill_1": 113,
+            "attacker:Greg:joiner:skill_1": 56, "attacker:Gregory:joiner:skill_1": 6,
+            "attacker:Molly:joiner:skill_1": 113, "attacker:Philly:joiner:skill_1": 6,
+            "attacker:Vulcanus:captain:skill_1": 6, "attacker:Vulcanus:captain:skill_2": 108,
+            "attacker:Vulcanus:captain:skill_3": 94, "defender:Alonso:joiner:skill_1": 131,
             "defender:Cara:captain:skill_1": 6, "defender:Cara:captain:skill_2": 6,
-            "defender:Cara:captain:skill_3": 125, "defender:Elif:captain:skill_1": 6,
-            "defender:Elif:captain:skill_2": 6, "defender:Elif:captain:skill_3": 254,
-            "defender:Hector:joiner:skill_1": 92, "defender:Jessie:captain:skill_1": 6,
-            "defender:Natalia:joiner:skill_1": 108, "defender:Rufus:joiner:skill_1": 6}},
+            "defender:Cara:captain:skill_3": 144, "defender:Elif:captain:skill_1": 6,
+            "defender:Elif:captain:skill_2": 6, "defender:Elif:captain:skill_3": 288,
+            "defender:Hector:joiner:skill_1": 102, "defender:Jessie:captain:skill_1": 6,
+            "defender:Natalia:joiner:skill_1": 122, "defender:Rufus:joiner:skill_1": 6}},
 }
 
 

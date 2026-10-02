@@ -6,9 +6,19 @@ Damage-Taken reductions were measured to compose multiplicatively
 (``prod(1-x_i)``), not additively-then-gamma-compressed as the legacy mode
 does; Damage-Dealt composition is UNMEASURED (a symmetry hypothesis only).
 
-Three modes: "legacy" (today's additive-sum-then-``mod_gamma``, byte-for-byte
-unchanged), "dt_multiplicative" (DT only -> ``prod(1+x_i)``, no gamma; DD
-stays legacy), "multiplicative" (both channels -> ``prod(1+x_i)``, no gamma).
+Three modes: "legacy" (additive-sum-then-``mod_gamma`` on the DD / DT channels),
+"dt_multiplicative" (DT only -> (product of the increases) / (1 + sum of the
+cuts), no gamma; DD stays legacy), "multiplicative" (both channels -> that same
+form, no gamma).
+
+2026-10-02 (owner ruling "never apply fudge factors ever, use deterministic
+algorithms"): the multiplicative modes no longer compose a CUT as a factor
+(1 - x), the form this file's 2026-09-16 measurement chose and the Ahmose ladder,
+the Wu Ming recheck and Eleonora's pair rejected (GAME_RULES.md s.6u): cuts active
+on one (side, class) add inside ONE divisor 1/(1 + sum x). Increases keep the
+product. The STAT channel lost its mod_gamma exponent and its floor in every mode
+(pvp_turn_engine._stat_multiplier), so "legacy" is no longer byte-identical to the
+pre-2026-10-02 engine on stat rows; it still reads mod_gamma for DD / DT.
 """
 import json
 import os
@@ -97,18 +107,24 @@ def test_legacy_is_byte_identical(monkeypatch):
     # moved the legacy hold from 0.97 to 1.00; the cliff itself is intact (the two
     # multiplicative modes still read 0.00, test_default_does_not_reproduce_the_
     # immunity_cliff below).
+    # 2026-10-02 (later): re-measured at 0.96 (n=100, seed=4471). The stat channel
+    # has no mod_gamma exponent and no floor any more - in the legacy mode too - so
+    # the garrison's stacked stat cuts bite harder and 4 of the 100 runs no longer
+    # hold; the immunity cliff itself (Normal DT exactly -100 %, damage x 0) is
+    # untouched and the multiplicative modes still read 0.00.
     if os.path.exists(_GEN15_RALLY_WM):
         o, e = _cliff_scenario()
         fc = api.predict(o, e, n=100, seed=4471,
                          params={"engine": "turn", "modifier_stacking": "legacy"})
-        assert fc.sim_hold_rate.p == pytest.approx(1.0, abs=1e-12), fc.sim_hold_rate.p
+        assert fc.sim_hold_rate.p == pytest.approx(0.96, abs=1e-12), fc.sim_hold_rate.p
 
 
 def test_dt_composes_multiplicatively():
     """Three stacked -25% Normal-DT rows on one (side, troop): legacy keeps
     additive-sum-then-gamma; both multiplicative modes compose DT as
-    prod(1+x_i) with no gamma (dt_multiplicative and multiplicative must
-    agree -- DT is the one channel they treat identically)."""
+    1 / (1 + sum of the cuts) with no gamma (dt_multiplicative and multiplicative
+    must agree -- DT is the one channel they treat identically). 2026-10-02: the
+    cuts ADD inside one divisor, 1/(1 + 0.75); they used to multiply, 0.75**3."""
     mods = _Mods()
     for _ in range(3):
         mods.add_dt("attacker", TroopType.INFANTRY, -0.25, category=DamageCategory.NORMAL)
@@ -121,8 +137,9 @@ def test_dt_composes_multiplicatively():
                             modifier_stacking="multiplicative")
 
     assert legacy.dt == pytest.approx((1.0 - 0.75) ** 0.30 - 1.0)
-    assert dt_mult.dt == pytest.approx(0.75 ** 3 - 1.0)
-    assert both_mult.dt == pytest.approx(0.75 ** 3 - 1.0)
+    assert dt_mult.dt == pytest.approx(1.0 / (1.0 + 3 * 0.25) - 1.0)
+    assert both_mult.dt == pytest.approx(1.0 / (1.0 + 3 * 0.25) - 1.0)
+    assert both_mult.dt != pytest.approx(0.75 ** 3 - 1.0)       # the rejected product form
 
 
 def test_dd_follows_mode():

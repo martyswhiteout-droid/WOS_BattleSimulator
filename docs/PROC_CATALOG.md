@@ -183,9 +183,11 @@ Martin-confirmed in report_001 notes and triangulated for Vulcanus S3 2026-07-18
   multiplicatively with `mod_gamma` DR + `stat_floor` (assemble.py:87–116). **That is the legacy
   `assemble` / `skills.py` path only.** Since 2026-10-02 the turn engine adds every hero's positive
   stat increase on a stat into ONE skill pile (timed rows while up, copies included) that multiplies
-  the panel at face value (measured only for Health with two captains' skills; the rest is adopted); enemy cuts, self-penalties and troop-skill rows keep their product /
-  additive form with `mod_gamma` + `stat_floor` (`_Mods` / `_stat_multiplier`; `GAME_RULES.md` §6t;
-  `PATCH_NOTES.md` 2026-10-02).
+  the panel at face value (measured only for Health with two captains' skills; the rest is adopted); since the later
+  2026-10-02 ruling ("never apply fudge factors") enemy cuts and self-penalties ADD inside ONE divisor `1/(1 + Σ cuts)`,
+  troop-skill rows are their own face-value factor, and neither `mod_gamma` nor `stat_floor` touches the stat channel
+  (`_Mods` / `_stat_multiplier`; `GAME_RULES.md` §2, §6t; `PATCH_NOTES.md` 2026-10-02 latest). Damage-taken cuts pool the
+  same way (measured), damage-dealt cuts in their own divisor (adopted), increases keep the product.
 - **Duplicate joiner flags STACK** (dedup removed 2026-07-09 — guardrail comments in both paths; do
   not re-add): passive Damage-Dealt / Damage-Taken copies multiply, passive STAT copies add into the
   skill pile (since 2026-10-02), timed / chance copies share one status.

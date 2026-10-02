@@ -273,9 +273,12 @@ one fitted constant, H11 → H10 inside the interval above). **The engine does n
 end they last 9–96 turns against 117–1035 observed, and the defender wins H04–H09. Missing: (a) skill levels (the
 catalog rows are level 5); (b) Gatot S2 is a shield coded as Infantry Defense +30 %, with no absorb mechanic; (c)
 Patrick S2 is absent from the catalog; (d) the turn engine's single-troop clock is about 9–13× too fast and the Type-1
-router declines these battles (`test_the_engine_replays_h01_to_h11`, strict xfail). Cuts of an enemy stat (Tests B, E)
-and a hero's own penalties keep their old product form until those tests are fought; Test E (a buff against a cut) also
-decides the buff / cut asymmetry the change introduces (a +25 % buff is now ×1.25, an enemy −25 % cut is still ×0.917).
+router declines these battles (`test_the_engine_replays_h01_to_h11`, strict xfail). **Later 2026-10-02 (owner ruling, "never apply fudge factors ever, use deterministic algorithms"):** cuts of an enemy
+stat and a hero's own penalties ADD inside one divisor, ÷ (1 + Σ cuts), with no exponent and no floor (ADOPTED, not
+measured for hero stat cuts); damage-taken cuts pool the same way in the engine (MEASURED, §9b and `GAME_RULES.md` s.6u),
+damage-dealt cuts in their own divisor (adopted), increases keep the product. The buff / cut asymmetry of the first
+change (+25 % buff ×1.25 against −25 % cut ×0.917) is gone: ×1.25 against ×0.80. Test E (a buff against a cut) is the
+lab test that decides the cut form for hero stats and whether a cut nets against the target's own buff.
 
 ## 9b. Results — Test B (a bigger cut, Ahmose), fought 2026-10-02 as AV01–AV03
 
@@ -315,7 +318,8 @@ assigned to DIVIDE; level 1 is inconclusive (both within 1 %: the two readings a
   (`py -m wos_sim.formula_research.dt_pooled_divisor_wuming_20261002`; observed multiples 1.143 / 1.085 / 1.123 / 1.044 /
   1.036): pooled worst error 0.7 %, one divisor per cut 2.4 %, the product of 1/(1 − x) 4.8 %. This supersedes the 09-11
   verdict that PROD(1 − x) was accepted (`GAME_RULES.md` s.3 note, s.6u). The ARMY engine's `modifier_stacking` still
-  implements the product: an open owner decision.
+  implemented the product until the later 2026-10-02 ruling; it now pools damage-taken cuts in one divisor (DECIDED and
+implemented, `PATCH_NOTES.md`).
 
 **Law status.** The deterministic router gives the TARGET's death clock of these three through `api.predict` (265 / 277 /
 288 in the abstain note, +1 / 0 / +1, `test_lab_law.py`) and calls NO winner: the losing side has four units (its reverse

@@ -177,6 +177,11 @@ def build(matchup: Matchup, *, apply_legacy_skills: bool = True) -> Construct:
         #   *_buffs            = that side's own item/pet buffs   {stat: fraction}
         #   *_debuffs_on_enemy = debuffs that side applies to the OTHER side.
         "a_buffs": dict(attacker.own_buffs), "d_buffs": dict(defender.own_buffs),
+        # The part of those pools that effective_stats ALREADY multiplied into the
+        # units' stats (a RAW "pools" profile only): the turn engine adds a widget
+        # row to it instead of multiplying (GAME_RULES.md s.6t, measured).
+        "a_item_pool": dict(attacker.own_buffs) if attacker.stats_mode == "pools" else {},
+        "d_item_pool": dict(defender.own_buffs) if defender.stats_mode == "pools" else {},
         "a_debuffs_on_enemy": dict(attacker.debuffs_on_enemy),
         "d_debuffs_on_enemy": dict(defender.debuffs_on_enemy),
     }
