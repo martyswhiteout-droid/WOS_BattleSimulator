@@ -395,6 +395,10 @@ class Forecast:
     strength_ratio_own: float | None = None
     display_branch: str | None = None
     call_stability: float | None = None
+    # Stage 8R R1 (2026-10-02): the lab engine's provenance summary for an input the deterministic router
+    # classified (cells by status, rules by status, source rows, confident_headline_allowed).  Set by the
+    # router / api.predict; NOT serialized (serialize.forecast_to_dict is unchanged), so the UI sees nothing new.
+    provenance: dict | None = None
 
 
 def summarize(records, own_is_attacker: bool, engine_model_error: float = 0.13,

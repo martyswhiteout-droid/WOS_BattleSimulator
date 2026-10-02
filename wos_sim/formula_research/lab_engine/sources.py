@@ -1,7 +1,9 @@
 """Stage 8R / R0 -- which corpus rows each frozen cell / measured rule was SOLVED FROM.
 
 A row whose answer depends on a cell solved from that same row is SOURCE (non-evidence): reproducing it
-proves nothing about the law (2026-10-02 design review).  The sets below are read from the frozen tables'
+proves nothing about the law (2026-10-02 design review).  These sets are MEMBERSHIP: the scoreboard reports them
+as such ("SOURCE (1 of 39)"); the lab-gate ratchet decides SOURCE / EVIDENCE among the members by leave-one-out
+(wos_sim/lab_gate.SOURCE_RULE, eval-R1 condition 3).  The sets below are read from the frozen tables'
 own `sources` text and, for the median cells, re-selected with the SAME filters the derive functions use
 (stage5_law.derive_from_corpus, stage6_tables.derive_from_corpus) -- the registry adds no number.
 
@@ -132,6 +134,24 @@ def build(rows) -> dict:
             if cell["status"] == "interpolated":
                 out[f"G_l {cls} T{tier}"] = out.get(f"G_l {cls} T3", set()) | out.get(f"G_l {cls} T6", set())
     return out
+
+
+_REGISTRY = None
+
+
+def registry() -> dict:
+    """{"cells": build(rows), "construction": construction(rows)} for the corpus on disk, built once per
+    process (the corpus is the frozen tables' own source file, stage6_tables.CORPUS)."""
+    global _REGISTRY
+    if _REGISTRY is None:
+        rows = t6._rows()
+        _REGISTRY = {"cells": build(rows), "construction": construction(rows)}
+    return _REGISTRY
+
+
+def rule_keys(rule_names) -> list:
+    """The registry keys of the rules an answer used (matched by rule-name prefix)."""
+    return sorted({rk for name in rule_names for prefix, rk in _RULE_KEYS if name.startswith(prefix)})
 
 
 def construction(rows) -> dict:

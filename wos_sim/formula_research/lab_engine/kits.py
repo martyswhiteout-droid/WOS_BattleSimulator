@@ -21,6 +21,7 @@ differ the engine BRANCHES and reports (the R0 brief: "order of events inside a 
 """
 from __future__ import annotations
 
+import math
 import re
 
 from wos_sim.formula_research import stage5_composition as comp
@@ -75,6 +76,19 @@ class FoldPlan:
     @property
     def is_constant(self) -> bool:
         return not (self._s2 or self._shred or self._own_mm)
+
+    def periodicity(self) -> tuple:
+        """(start, period): from turn `start` on, per_turn(turn + period, c) == per_turn(turn, c) for every
+        target class.  Read off the three conditions of `per_turn` (turn % 6, turn >= 3, turn % 3); used by
+        the engine's exact one-direction jump (engine._fast_forward), never as a value."""
+        start, period = 1, 1
+        if self._s2:
+            period = math.lcm(period, VULC_S2_PERIOD)
+        if self._shred and self._shred != "from_turn_1":
+            start = max(start, VULC_S3_PERIOD)
+        if self._own_mm:
+            period = math.lcm(period, VULC_S3_PERIOD)
+        return start, period
 
 
 def fold_plan(dealers, dealer_kit, targets, target_kit, mode="average", apply_royal_legion=False) -> FoldPlan:

@@ -2,7 +2,40 @@
 
 Newest first. Engine changes carry their gate results (`py -m wos_sim.backtest` = G12, `py -m pytest wos_sim`, `py -m wos_sim.regression`).
 
-## 2026-10-02 (latest) — Army engine: no fudge left in the stat and damage-modifier channels — cuts divide, nothing is squeezed or floored
+## 2026-10-02 (latest) — Lab battles are answered by the new turn-by-turn lab engine (Stage 8R step R1); the lab gate tags source rows by leave-one-out
+
+**What the user sees: nothing changes.** Every input the deterministic router answers is now computed by
+`wos_sim/formula_research/lab_engine` (the measured lab law run turn by turn, Stage 8R step R0) through
+`api.predict_lab_battle`, instead of the closed-form `stage5_composition.predict_battle`. Winner, rounds, losses,
+p_win, confidence and note are identical on all 265 router inputs (the 99-row snapshot and its count-domain rows,
+the 14 lab-law battles, every gate row the router classifies) and on 5,664 synthetic "N Infantry vs one unit"
+inputs; pinned by `test_r1_lab_engine_router.py`. The domain is not widened and the display policy is unchanged
+(the router's coin-flip band and model-error number stay until step R5, where every display change lands together).
+
+- **Abstain notes:** the abstain reason is read from the independent clocks the note quotes (rule A,
+  `lab_engine/bridge.clock_reading`). The engine's two-sided HP-mode battle disagrees with those clocks on 329 of
+  the 5,664 synthetic inputs (dealers dying mid-battle); there its verdict is recorded as a provenance flag only.
+- **Clock lengths:** a one-direction clock is now computed exactly to its true length by jumping whole periods of
+  its per-turn damage (cadences and timed damage-taken cuts); the closed form stopped at 20,000 turns and printed
+  20001. 978 of a 3,276-input lab-kit sweep print a different (true) clock number in an abstain note; no forecast
+  changes. The +4000 % Ahmose case that took 28 s per call now takes about 1 ms.
+- **Provenance:** every router forecast carries the engine's provenance (each cell and rule with its status) in a
+  new `Forecast.provenance` field, not serialized. `confident_headline_allowed` (every cell AND rule MEASURED) is
+  stored, not yet used by the display; it is False on all 115 router forecasts today.
+- **Gatot:** no router answer uses the Gatot shield budget or the fitted S-curve. A Gatot whose copy is unknown (always,
+  from a profile) keeps the stage-6.5 rule: a non-Infantry dealer abstains; an Infantry dealer runs the plain law as a
+  lower bound and abstains if that clock decides (recorded as a DERIVED rule).
+- **Lab gate, source rows (leave-one-out):** a baseline row is SOURCE if it stops reproducing when its cell is
+  re-solved without it (or the cell cannot be solved without it); otherwise it is EVIDENCE, whatever the size of the
+  cell's source set. Result: SOURCE 4 (H11, the T7 discriminator, v5_R01, v5_R05: each the only row behind its cell),
+  EVIDENCE 35. Any dropped row fails the gate; a SOURCE drop can be excused only by a dated `source_drops_accepted`
+  entry AND only if that cell's stored value has changed (a better measurement replaced it).
+
+Gates: `py -m wos_sim.backtest` PASS 39/39 (SOURCE 4/4, EVIDENCE 35/35; 0 improved, 0 dropped); `py -m wos_sim.regression`
+ALL GREEN; `py -m pytest wos_sim` 814 passed, 7 skipped, 21 xfailed; `stage6_validate` and the Stage 8R scoreboard
+identical. Independent evaluation: `wos_sim/formula_research/STAGE8R_R1_EVAL.md` (ACCEPT WITH CONDITIONS; all three applied).
+
+## 2026-10-02 — Army engine: no fudge left in the stat and damage-modifier channels — cuts divide, nothing is squeezed or floored
 
 **Owner ruling, Martin, 2026-10-02: "never apply fudge factors ever, use deterministic algorithms".** Army turn engine (`pvp_turn_engine`, `construct`, `api`) and the display fold (`winprob._joiner_mults` / `joiner_blind_ratio`) only. Untouched: the lab-law files (`stage5_*`, `stage6_*`, `type1_router.py`), `_corpus/`, `prototype/`, the workbook, `golden_baseline.json` lists and counts, `hybrid_win_prob_ex` with its constants and badges. The owner's three decisions: (1) the face-value column is correct for EVERY hero stat row, the proxy rows included (Gatot S2 / Elif S3 ×1.30, Lloyd S2 ×2.5, Sonya S2, Rufus S2, Cara S2: **decided, no code change**); (2) the remaining squeeze on stat cuts is a fudge and must go; (3) the damage-taken stacking is wrong and must be fixed. (2) and (3) are this change; the buff / cut asymmetry of the previous entry is gone.
 

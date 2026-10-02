@@ -24,11 +24,17 @@ def predict(own: SideProfile, enemy: SideProfile, *, n: int = 10_000, seed: int 
     # classification runs the UNCHANGED body that follows. Opt-out (tests/
     # comparisons only -- server.py never sets this):
     # params={"deterministic_router": False}.
+    # Stage 8R R1 (2026-10-02): the router's law call is answered by the lab engine (the turn-by-turn
+    # simulation of the measured law, wos_sim/formula_research/lab_engine); the router stays the domain
+    # classifier and keeps its guards.  `law_provenance` is the lab engine's provenance summary: it rides on
+    # the Forecast (Forecast.provenance, not serialized -- no change the UI sees), also when the law abstains
+    # and the army engine answers below.
     abstain_note = ""
+    law_provenance = None
     if (params or {}).get("deterministic_router") is not False:
         classifiable, _reason = type1_router._type1_classifiable(matchup)
         if classifiable:
-            forecast, abstain_note = type1_router._try_deterministic(matchup)
+            forecast, abstain_note, law_provenance = type1_router._try_deterministic_ex(matchup)
             if forecast is not None:
                 return forecast
 
@@ -172,7 +178,7 @@ def predict(own: SideProfile, enemy: SideProfile, *, n: int = 10_000, seed: int 
     if abstain_note:
         note = f"{note} {abstain_note}".strip()
 
-    return summary.summarize(
+    fc = summary.summarize(
         records, own_is_attacker=con.own_is_attacker, engine_model_error=err,
         engine_path=meta.get("path", "general"), engine_note=note,
         stochastic=meta.get("stochastic", True), calibrated=meta.get("calibrated", False),
@@ -180,6 +186,8 @@ def predict(own: SideProfile, enemy: SideProfile, *, n: int = 10_000, seed: int 
         sim_hold_rate=sim_hold_rate, casualty_margin=casualty_margin,
         strength_ratio_own=strength_ratio_own, display_branch=display_branch,
         call_stability=call_stability)
+    fc.provenance = law_provenance          # the abstaining law's provenance (None off the router's domain)
+    return fc
 
 
 def _stage6_tables_meta() -> dict:
@@ -199,6 +207,24 @@ def _stage6_tables_meta() -> dict:
     _S6_META = {"law_version": j["law_version"], "frozen": j["frozen"],
                 "corpus": j["corpus"], "gatot_kit_status": j["gatot_kit"]["status"]}
     return _S6_META
+
+
+def predict_lab_battle(att_army: list, def_army: list, *, att_kit=None, def_kit=None,
+                       count_law: str = "linear_unless_gatot") -> dict:
+    """Stage 8R R1: the Type-1 router's law call, answered by the LAB ENGINE (the turn-by-turn simulation of
+    the measured law, wos_sim/formula_research/lab_engine).  Same dict shape as predict_deterministic_battle
+    (winner, turns, att_deaths / def_deaths = each side's independent clock, survivors, flags, capped,
+    gatot_abstain, meta) plus `provenance` (the lab engine's summary) and the two-sided battle's casualties
+    (`battle_att_deaths` / `battle_def_deaths`).  Its default reading (HP mode, the measured pooling regimes
+    and rule C beyond them, no fitted piece) can differ from the closed form only on a multi-unit side; the
+    router's domain is unchanged (a Gatot whose copy a profile cannot carry keeps the stage-6.5 rule).
+    Non-mutating, no RNG.  predict_deterministic_battle (the closed form) stays for the validators."""
+    from wos_sim.formula_research.lab_engine import bridge
+    res = bridge.router_battle(att_army, def_army, att_kit, def_kit, count_law=count_law)
+    res["meta"] = {**_stage6_tables_meta(), "law_version": "stage6.7", "engine": "lab_engine (Stage 8R R1)"}
+    if res.get("gatot_abstain") is not None:
+        res["meta"]["gatot_abstain"] = res["gatot_abstain"]
+    return res
 
 
 def predict_deterministic_1v1(dealer: dict, target: dict, *,

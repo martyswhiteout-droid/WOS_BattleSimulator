@@ -279,18 +279,19 @@ def test_corpus_derived_confident_winner():
     assert "stage6.7" in fc.engine_note
     assert "105" in fc.engine_note                  # the law's own exact clock
 
-    # cross-check: the SAME law call (predict_deterministic_battle) the
-    # router uses internally, called directly with the equivalent army
-    # dicts, reproduces the identical clock -- proves the SideProfile ->
-    # army/kit mapping is wired correctly, not just "a Forecast came back".
-    direct = api.predict_deterministic_battle(
-        [{"cls": "Infantry", "tier": 1, "fc": 1, "count": 1,
-          "panel": {"Attack": 188.6, "Defense": 186.6, "Lethality": 0.0, "Health": 0.0}}],
-        [{"cls": "Infantry", "tier": 1, "fc": 1, "count": 1,
-          "panel": {"Attack": 0.0, "Defense": 0.0, "Lethality": 0.0, "Health": 0.0}}],
-        att_kit={"gatot": True})
-    assert direct["winner"] == "attacker"
-    assert direct["turns"] == 105
+    # cross-check: the SAME law call the router uses internally (Stage 8R R1: predict_lab_battle, the lab
+    # engine), called directly with the equivalent army dicts, reproduces the identical clock -- proves the
+    # SideProfile -> army/kit mapping is wired correctly, not just "a Forecast came back"; the closed form
+    # (predict_deterministic_battle, kept for the validators) gives the same answer on this one-unit input.
+    armies = ([{"cls": "Infantry", "tier": 1, "fc": 1, "count": 1,
+                "panel": {"Attack": 188.6, "Defense": 186.6, "Lethality": 0.0, "Health": 0.0}}],
+              [{"cls": "Infantry", "tier": 1, "fc": 1, "count": 1,
+                "panel": {"Attack": 0.0, "Defense": 0.0, "Lethality": 0.0, "Health": 0.0}}])
+    for law_call in (api.predict_lab_battle, api.predict_deterministic_battle):
+        direct = law_call(*armies, att_kit={"gatot": True})
+        assert direct["winner"] == "attacker"
+        assert direct["turns"] == 105
+    assert fc.provenance is not None and fc.provenance["engine"].startswith("lab_engine")
 
 
 def test_serialize_round_trips_without_modification():
@@ -344,7 +345,8 @@ def test_try_deterministic_converts_exceptions_to_abstain(monkeypatch):
     def boom(*_a, **_kw):
         raise RuntimeError("boom")
 
-    monkeypatch.setattr(api, "predict_deterministic_battle", boom)
+    # Stage 8R R1: the router's law call is api.predict_lab_battle (the lab engine)
+    monkeypatch.setattr(api, "predict_lab_battle", boom)
     fc, note = router._try_deterministic(Matchup(att, dfn))
     assert fc is None
     assert "exception:RuntimeError" in note

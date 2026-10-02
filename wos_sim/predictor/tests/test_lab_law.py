@@ -294,8 +294,9 @@ class TestMutationChecks:
             check_death_clocks()
 
     def test_tanking_factors_on_a_hero_less_target_are_caught(self, monkeypatch):
-        real = api.predict_deterministic_battle
-        monkeypatch.setattr(api, "predict_deterministic_battle",
+        # Stage 8R R1: the router's law call is api.predict_lab_battle (the lab engine); the mutation targets it
+        real = api.predict_lab_battle
+        monkeypatch.setattr(api, "predict_lab_battle",
                             lambda a, d, **kw: real(a, d, **{**kw, "count_law": "legacy"}))
         with pytest.raises(AssertionError):
             check_death_clocks()

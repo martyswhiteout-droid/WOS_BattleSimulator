@@ -355,6 +355,124 @@ def test_headline_needs_every_cell_and_rule_measured(rows):
     assert clean.provenance.all_rules_measured and clean.provenance.confident_headline_allowed
 
 
+# =========================================================================== one-direction clocks (eval-R1 condition 1)
+def _stepping(d, Y, turn, packet, limit):
+    """engine._fast_forward replaced by a turn-by-turn step (the 'never' answer kept so an endless clock ends)."""
+    if Y.regime == "tanking" and Y.tank_i >= len(Y.tank_factors):
+        return 0
+    if packet is not None and packet[1] <= 0:
+        return None
+    return 0
+
+
+def _clock_key(res):
+    return (res.winner, res.turns, res.capped, tuple(sorted(res.survivors.items())), tuple(res.att_deaths),
+            tuple(res.def_deaths), tuple(sorted(res.wipe_turn.items())),
+            tuple(sorted((k, round(v, 9) if v is not None else None) for k, v in res.t_cross.items())),
+            (res.abstain or {}).get("flag"))
+
+
+def _lab_kit_battles():
+    """Synthetic lab-kit targets (timed damage-taken cuts: periodic per-turn damage) incl. a linear multi-unit
+    target, a Gatot-led tanking front and a Vulcanus dealer on the cadence folds."""
+    kits = {"ahmose L1": lab.build_kit({"ahmose": (1, None, None)}, "Infantry"),
+            "ahmose L3": lab.build_kit({"ahmose": (3, None, None)}, "Infantry"),
+            "eleonora 4/4/4 + patrick 1": lab.build_kit({"eleonora": (4, 4, 4), "patrick": (1, None, None)},
+                                                        "Infantry")}
+    out = []
+    for name, kit in kits.items():
+        for A in (3.0, 1.0, 0.3, 0.1):
+            out.append((f"{name} A={A}", [unit(A=A, L=A)], [unit(tier=7, D=20.0, H=20.0)], None, kit))
+        out.append((f"{name} x7 linear", [unit(A=2.0, L=2.0)], [unit(count=7, D=5.0, H=5.0)], None, kit))
+        out.append((f"{name} Gatot-led tanking", [unit(count=3, A=2.0, L=2.0)],
+                    [unit(D=4.0, H=4.0), unit("Marksman")], None, {**kit, "gatot": True}))
+        out.append((f"{name} Vulcanus dealer", [unit(count=2, A=1.5, L=1.5)], [unit(count=3, D=6.0, H=6.0)],
+                    {"vulcanus": True}, kit))
+    return out
+
+
+def test_the_one_direction_jump_equals_stepping_on_a_broad_sample(rows, monkeypatch):
+    """The exact period jump (engine._fast_forward) against turn-by-turn stepping: every corpus row on both
+    paths and the synthetic lab-kit targets, under the router's until_wiped clocks, finite limits, the cadence
+    and h6 folds, the closed form and the budget branches.  Clocks longer than 30,000 turns are compared only
+    where the lab-kit sample puts them (stepping time)."""
+    from dataclasses import replace
+    from wos_sim.formula_research.lab_engine import bridge, engine as eng
+    battles = []
+    for r in rows.values():
+        try:
+            b = adapters.battle_from_corpus(r)
+            battles.append((r["id"], b["att_army"], b["def_army"], b["att_kit"], b["def_kit"]))
+        except adapters.CorpusInputMissing:
+            pass
+    battles += _lab_kit_battles()
+    variants = [
+        ("router until_wiped", lambda d: replace(bridge.router_options(), directions=(d,), until_wiped=True)),
+        ("limit 1500", lambda d: Options(directions=(d,))),
+        ("limit 6000", lambda d: Options(directions=(d,), turn_limit=6000)),
+        ("cadence", lambda d: Options(directions=(d,), fold_mode="cadence", turn_limit=3000)),
+        ("h6_model", lambda d: Options(directions=(d,), fold_mode="h6_model", turn_limit=3000)),
+        ("closed form", lambda d: replace(Options.closed_form(), directions=(d,))),
+        ("budget start", lambda d: Options(directions=(d,), gatot_budget="start")),
+    ]
+    n_cmp = n_long = n_periodic = 0
+    for name, a, dfn, ak, dk in battles:
+        for vname, mk in variants:
+            for d in ("att", "def"):
+                opt = mk(d)
+                fast = simulate(a, dfn, ak, dk, opt)
+                if fast.turns is not None and fast.turns > 30000:
+                    continue
+                with monkeypatch.context() as mp:
+                    mp.setattr(eng, "_fast_forward", _stepping)
+                    slow = simulate(a, dfn, ak, dk, opt)
+                assert _clock_key(fast) == _clock_key(slow), (name, vname, d)
+                n_cmp += 1
+                n_long += bool(fast.turns and fast.turns > CAP_TURNS)
+                n_periodic += bool(dk and dk.get("dt_cuts")) or opt.fold_mode != "average"
+    assert n_cmp > 3000 and n_long >= 20 and n_periodic >= 200
+
+
+def test_a_lab_kit_clock_jumps_whole_periods_exactly(monkeypatch):
+    # 1 x T1 Infantry into one Ahmose-L3 T7 Infantry with huge Defense / Health: ~24,000 turns, every one of
+    # them under a 5-turn damage-taken cycle
+    from wos_sim.formula_research.lab_engine import engine as eng
+    kit = lab.build_kit({"ahmose": (3, None, None)}, "Infantry")
+    args = ([unit(A=0.63, L=0.63)], [unit(tier=7, D=30.0, H=30.0)], None, kit,
+            Options(directions=("att",), until_wiped=True))
+    calls = []
+    orig = eng._fast_forward
+    monkeypatch.setattr(eng, "_fast_forward", lambda *a: calls.append(1) or orig(*a))
+    fast = simulate(*args)
+    monkeypatch.setattr(eng, "_fast_forward", _stepping)
+    slow = simulate(*args)
+    assert _clock_key(fast) == _clock_key(slow) and fast.turns > 20000
+    assert len(calls) < 20                                       # jumped, not stepped
+
+
+def test_a_one_direction_clock_that_never_lands_damage(rows):
+    # the budget branch's capped gate adds zero damage: a limited clock ends AT its limit (as the turn loop
+    # would), an until_wiped clock reports no turn (never)
+    b = adapters.battle_from_corpus(_row(rows, "AlpacaMueller_21v1_FC1T6MMvT1Inf"))
+    args = (b["att_army"], b["def_army"], b["att_kit"], b["def_kit"])
+    capped = simulate(*args, Options(directions=("att",), gatot_budget="start"))
+    assert capped.capped and capped.turns == CAP_TURNS and capped.winner == "defender"
+    longer = simulate(*args, Options(directions=("att",), gatot_budget="start", turn_limit=6000))
+    assert longer.capped and longer.turns == 6000
+    never = simulate(*args, Options(directions=("att",), gatot_budget="start", until_wiped=True))
+    assert never.capped and never.turns is None and never.wipe_turn["def"] is None
+
+
+@pytest.mark.parametrize("mode", ["average", "cadence", "h6_model"])
+def test_fold_plan_periodicity_is_the_per_turn_cycle(mode):
+    from wos_sim.formula_research.lab_engine import kits
+    plan = kits.fold_plan([unit(count=2), unit("Marksman")], {"vulcanus": True}, [unit()], None, mode)
+    start, period = plan.periodicity()
+    for cls in ("Infantry", "Marksman"):
+        for t in range(start, start + 4 * period):
+            assert plan.per_turn(t + period, cls) == plan.per_turn(t, cls)
+
+
 # =========================================================================== count-rule sources (condition 4)
 def test_count_rule_sources_and_c_grading(rows):
     from wos_sim.formula_research.lab_engine import sources

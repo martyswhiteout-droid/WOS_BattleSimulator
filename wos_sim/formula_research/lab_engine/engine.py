@@ -100,6 +100,16 @@ class Options:
                                              #   in) | "live" (the volley at its live count)
     cap_sentinel_as_damage: bool = False     # True ONLY in closed-form replication: stage5_composition's
                                              #   capped-gate clock marker 1/(CAP+1) counted as HP damage
+    gatot_unresolved: str = "guard"          # a Gatot target whose copy / aura state is unresolved (always the
+                                             #   case from an app profile): "guard" (R0: every hero-less class
+                                             #   with a measured K races naively under the guard) | "frozen"
+                                             #   (stage-6.5 rule the router has always applied: non-Infantry
+                                             #   dealers abstain, an Infantry dealer races naively) -- R1 keeps
+                                             #   the router's domain with "frozen" (no widening before R2/R3)
+    turn_limit: int | None = None            # None = the 1500-turn cap
+    until_wiped: bool = False                # ONE-direction runs only: no cap -- run until the target side is
+                                             #   wiped (or provably never is): the INDEPENDENT clocks the
+                                             #   router's notes report (no winner is read from them)
     pool_scope: str = "stack"                # beyond-measured pooling per dealer STACK (as the closed form
                                              #   pools) | "side": the side's live total, shared by count
     apply_kits: bool = True                  # False = the kit-free law of validator sections A6/B6/C6
@@ -133,6 +143,8 @@ class Result:
     beyond_measured_pooling: bool = False
     gate_engaged: bool = False                         # a Gatot budget / S-curve question arose
     multi_stack_beyond: bool = False                   # a multi-stack dealer side pooled beyond the measured range
+    naive: dict = field(default_factory=dict)          # {"att"|"def": abstain flag} of a direction that raced
+                                                       #   NAIVELY (shield-free lower bound) into a Gatot target
 
     @property
     def scored_winner(self):
@@ -272,6 +284,10 @@ class _Direction:
         resolved = state == "aurad" and copy is not None
         other_hero = any(v for kk, v in dk.items() if kk not in ("gatot", "vulcanus", "gatot_state"))
         budget_on = opt.gatot_budget in ("start", "live")
+        if not resolved and opt.gatot_unresolved == "frozen":
+            prov.rule("Gatot target, copy / state unresolved: the frozen stage-6.5 rule (non-Infantry dealers "
+                      "abstain; an Infantry dealer races naively, abstain if its clock decides)", "DERIVED",
+                      "stage5_composition._dealer_rate / predict_battle part (i); the router's domain (R1)")
 
         def frozen_unresolved():
             """stage5_composition's unresolved-copy rule: non-Infantry dealers abstain; an Infantry dealer
@@ -312,6 +328,8 @@ class _Direction:
                       "DERIVED", why)
             return None
 
+        if not resolved and opt.gatot_unresolved == "frozen":
+            return frozen_unresolved()
         if dk.get("vulcanus"):
             if not opt.gatot_s_curve:
                 return naive("needs_fitted_piece",
@@ -467,13 +485,32 @@ class _Direction:
             if ab is not None:
                 self.abstain = ab
                 return None
-        mult = self.plan.per_turn(turn, target.cls)
+        return target, rate, self.inc_at(turn, target.cls, rate)
+
+    def inc_at(self, turn, target_cls, rate):
+        """The effective incoming damage of `turn` (target pools, exact Fraction): the undefended rate times
+        the turn's fold multiplier and the target's damage-taken pass fraction."""
+        mult = self.plan.per_turn(turn, target_cls)
         inc = Fraction(rate)
         if mult != 1.0:
             inc *= Fraction(mult)
         if self.sched is not None:
             inc *= Fraction(self.sched.pass_at(turn))
-        return target, rate, inc
+        return inc
+
+    def periodicity(self):
+        """(start, period): from turn `start` on, the per-turn factor of `inc_at` repeats every `period` turns
+        -- the fold plan's cadences (kits.FoldPlan.periodicity) and the damage-taken schedule's timed cuts
+        (stage6_lab_kits.DamageTakenSchedule.x_at: a cut is active on turn t >= first iff
+        (t - first) % period < length, so it repeats every `period` turns once t >= first)."""
+        start, period = self.plan.periodicity()
+        if self.sched is not None:
+            for c in self.sched.cuts:
+                if c.get("first") is None:
+                    continue                                   # an always-on cut: constant
+                start = max(start, c["first"])
+                period = math.lcm(period, c["period"])
+        return start, period
 
 
 # =========================================================================== damage application
@@ -567,6 +604,49 @@ def _apply_hp_limited(Y, d, turn, target, rate, inc):
         rate = r2
 
 
+def _fast_forward(d: _Direction, Y: _Side, turn: int, packet, limit):
+    """ONE-direction runs only (the dealer side takes no damage, so its output never changes): the number of
+    turns that can be added at once before the next event, None when the target can never die.
+
+    Exact, not an approximation.  From turn `start` on the per-turn damage repeats every P turns
+    (`_Direction.periodicity`: the fold cadences and the timed damage-taken cuts; P = 1 when both are
+    constant), so one whole period adds the same exact Fraction  inc_P = sum of `inc_at` over P consecutive
+    turns.  Every turn's damage is positive, so the accumulator only grows and no death can fall inside k
+    whole periods iff  acc + k x inc_P + guard < threshold  -- the very test `_apply` makes turn by turn, at
+    the last turn of the k-th period.  The largest such k is jumped in one step (k x P turns); the turn after
+    the jump has the same packet as the current one (periodicity), and is applied normally.  Before `start`
+    the loop steps turn by turn (at most the first trigger turn of a cut, or turn 3 of a fold)."""
+    if Y.regime == "tanking" and Y.tank_i >= len(Y.tank_factors):        # mop-up phase: scheduled deaths
+        if not Y.mopup:
+            return 0
+        skip = max(0, min(t for t, _ in Y.mopup) - turn)
+        return skip if limit is None else min(skip, max(0, limit - turn))
+    if packet is None:
+        return 0
+    target, rate, inc = packet
+    if rate <= 0:
+        return None                                                         # nothing ever lands
+    start, period = d.periodicity()
+    if turn < start:
+        return 0                                                            # before the cycle: step
+    inc_p = inc if period == 1 else sum((d.inc_at(turn + j, target.cls, rate) for j in range(period)),
+                                        Fraction(0))
+    guard = _EPS * Fraction(rate)
+    if Y.regime == "tanking":
+        need = Fraction(Y.tank_factors[Y.tank_i]) - Y.phase - guard
+    else:
+        need = Fraction(target.dead + 1) - target.cum - guard
+    k = max(1, math.ceil(need / inc_p)) - 1
+    if limit is not None:
+        k = min(k, max(0, (limit - turn) // period))
+    if k > 0:
+        if Y.regime == "tanking":
+            Y.phase += k * inc_p
+        else:
+            target.cum += k * inc_p
+    return k * period
+
+
 # =========================================================================== the simulation
 def _rules_static(prov: Provenance, att: _Side, dfn: _Side, opt: Options):
     prov.rule("cap: 1500 turns, the attacker loses at the cap", "MEASURED",
@@ -611,6 +691,8 @@ def simulate(att_army, def_army, att_kit=None, def_kit=None, options: Options | 
     {"cls", "tier", "fc", "count", "eff" | "panel", "panel_pct"}; kits: stage5_composition kit dicts
     (+ the stage6_lab_kits keys).  Never mutates its inputs."""
     opt = options or Options()
+    if len(opt.directions) == 2 and ((opt.turn_limit and opt.turn_limit > CAP_TURNS) or opt.until_wiped):
+        raise ValueError("running past the 1500-turn cap is for one-direction clocks only")
     prov = Provenance()
     A = comp._norm_army(att_army)
     D = comp._norm_army(def_army)
@@ -652,13 +734,20 @@ def simulate(att_army, def_army, att_kit=None, def_kit=None, options: Options | 
                   gate_engaged=any(d.gate_kind in ("budget", "scurve") or d.naive_flag in (
                       "gatot_shield_mechanism_unknown", "needs_fitted_piece") for d in dirs.values()),
                   multi_stack_beyond=any(len(d.X.stacks) > 1 and pooling.BEYOND in d.regimes.values()
-                                         for d in dirs.values()))
+                                         for d in dirs.values()),
+                  naive={name: d.naive_flag for name, d in dirs.items() if d.naive_flag})
     if ab is not None:
         return Result("uncertain", None, {"attacker": None, "defender": None}, abstain=ab,
                       provenance=prov, options=opt, **flags_)
 
     turn, capped = 0, False
-    for turn in range(1, CAP_TURNS + 1):
+    one_way = len(dirs) == 1
+    limit = None if (opt.until_wiped and one_way) else (opt.turn_limit or CAP_TURNS)
+    while True:
+        turn += 1
+        if limit is not None and turn > limit:
+            turn, capped = limit, True
+            break
         alive_start = {"att": att.alive > 0, "def": dfn.alive > 0}
         packets = {name: d.incoming(turn) for name, d in dirs.items()}
         ab = next((d.abstain for d in dirs.values() if d.abstain is not None), None)
@@ -666,6 +755,14 @@ def simulate(att_army, def_army, att_kit=None, def_kit=None, options: Options | 
             prov.flag("gate abstained mid-battle (live dealer count)")
             return Result("uncertain", turn, {"attacker": att.alive, "defender": dfn.alive},
                           abstain=ab, provenance=prov, options=opt, **flags_)
+        if one_way:
+            name = next(iter(dirs))
+            skip = _fast_forward(dirs[name], dirs[name].Y, turn, packets[name], limit)
+            if skip is None:                   # no damage and nothing scheduled: the target never dies --
+                capped = True                  # the turn loop would run to its limit (an until_wiped clock
+                turn = limit                   # has none: turns None = never)
+                break
+            turn += skip
         cleared = []
         if "att" in dirs and _apply(dfn, dirs["att"], turn, packets["att"], alive_start["att"]):
             cleared.append((dfn, dirs["att"]))
@@ -675,8 +772,6 @@ def simulate(att_army, def_army, att_kit=None, def_kit=None, options: Options | 
             _schedule_mopup(Y, d, turn)
         if att.alive == 0 or dfn.alive == 0:
             break
-    else:
-        capped = True
 
     a_dead, d_dead = att.alive == 0, dfn.alive == 0
     if capped:

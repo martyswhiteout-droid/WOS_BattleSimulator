@@ -413,14 +413,41 @@ def _unsupported_winner(res: dict, att_n: int, def_n: int, att_kit, def_kit):
     return None
 
 
+#: Stage 8R R1: the status the router's validity guards are recorded with in the provenance summary.  The
+#: offense guards abstain because the lab heroes' offense skills are not in the law (UNMODELLED); the count
+#: guards because the clock the call would rest on is not supported (ASSUMED).
+_GUARD_STATUS = {"count_dealer_clock_unvalidated": "ASSUMED", "loser_clock_unsupported": "ASSUMED",
+                 "winner_offense_not_in_clock": "UNMODELLED", "loser_offense_unrecorded": "UNMODELLED",
+                 "loser_offense_could_close_gap": "UNMODELLED"}
+
+
 def _try_deterministic(matchup: Matchup):
-    """(Forecast|None, note_suffix). Assumes `_type1_classifiable(matchup)`
+    """(Forecast|None, note_suffix) -- see _try_deterministic_ex (this is it without the provenance)."""
+    fc, note, _prov = _try_deterministic_ex(matchup)
+    return fc, note
+
+
+def _try_deterministic_ex(matchup: Matchup):
+    """(Forecast|None, note_suffix, provenance|None). Assumes `_type1_classifiable(matchup)`
     already returned True. None -> the law abstained (gatot_abstain) or
     raised; `note_suffix` is a short "(deterministic law abstained: ...)"
     clause the caller appends to whatever engine_note the turn/general path
     produces. Never raises -- every failure mode is converted to the abstain
     return so a bug here can only ever fall back to the pre-6.8 behavior,
-    never break `predict()`."""
+    never break `predict()`.
+
+    Stage 8R R1 (2026-10-02): the law call is `api.predict_lab_battle` -- the lab engine, the turn-by-turn
+    simulation of the measured law -- instead of the closed form `api.predict_deterministic_battle`.  The
+    classification, the guards, the coin-flip relabel, the notes and every Forecast field are unchanged; the
+    lab engine's provenance summary rides on the Forecast (`Forecast.provenance`, not serialized) and is
+    returned for the abstain path, with the router's own guards recorded as rules.
+
+    RULE A (eval-R1 condition 2): every abstain reason is read from the two independent clocks the note
+    quotes -- the winner the guards judge is the side whose clock kills first, and a naive race into a Gatot
+    target abstains when its clock is the shorter one (bridge.clock_reading).  The two-sided HP-mode battle
+    answers where it agrees with them (always, one unit a side); where several units make it disagree, its
+    verdict is a provenance flag, not the note."""
+    prov = None
     try:
         own_unit, own_cls, own_n, own_kit = _army_for_side(matchup.own)
         enemy_unit, enemy_cls, enemy_n, enemy_kit = _army_for_side(matchup.enemy)
@@ -433,9 +460,11 @@ def _try_deterministic(matchup: Matchup):
             def_unit, def_cls, def_n, def_kit = own_unit, own_cls, own_n, own_kit
 
         from . import api          # deferred: api imports this module at load time
-        res = api.predict_deterministic_battle(
+        from wos_sim.formula_research.lab_engine import bridge
+        res = api.predict_lab_battle(
             [att_unit], [def_unit], att_kit=att_kit or None, def_kit=def_kit or None,
             count_law="linear_unless_gatot")
+        prov = res.get("provenance")
         lab_notes = _lab_notes(matchup, {"own": own_kit, "enemy": enemy_kit})
 
         if res["winner"] == "uncertain":
@@ -445,7 +474,7 @@ def _try_deterministic(matchup: Matchup):
             if lab_notes and res.get("att_deaths") and res.get("def_deaths"):
                 # the two clocks are the lab ladders' observable: show them even though no winner is called
                 clocks = _clocks_note(res, "a naive lower bound: the Gatot shield is not modelled")
-            return None, f"(deterministic law abstained: {flag}{clocks})"
+            return None, f"(deterministic law abstained: {flag}{clocks})", prov
 
         turns = res["turns"]
         # NO VALIDATED WINNER where the winner call rests on the LOSING side's own clock and that clock is not
@@ -453,15 +482,19 @@ def _try_deterministic(matchup: Matchup):
         unsupported = _unsupported_winner(res, att_n, def_n, att_kit, def_kit)
         if unsupported is not None:
             flag, why = unsupported
-            return None, f"(deterministic law abstained: {flag}{_clocks_note(res, why)})"
+            bridge.add_rule(prov, f"router validity guard: {flag} (no validated winner)",
+                            _GUARD_STATUS.get(flag, "ASSUMED"))
+            return None, f"(deterministic law abstained: {flag}{_clocks_note(res, why)})", prov
         t_att = res["att_deaths"][-1][0]
         t_def = res["def_deaths"][-1][0]
         denom = max(t_att, t_def)
         gap = abs(t_att - t_def) / denom if denom > 0 else 0.0
         coin_flip = gap <= COIN_FLIP_GAP
 
-        att_lost = sum(1 for t, _cls in res["att_deaths"] if t <= turns)
-        def_lost = sum(1 for t, _cls in res["def_deaths"] if t <= turns)
+        # losses: the answered reading's casualties up to the answered turn (R1: the two-sided battle's,
+        # identical to the closed form's timelines on every input the router answers -- one unit a side)
+        att_lost = sum(1 for t, _cls in res.get("answer_att_deaths", res["att_deaths"]) if t <= turns)
+        def_lost = sum(1 for t, _cls in res.get("answer_def_deaths", res["def_deaths"]) if t <= turns)
         winner_tag = "A" if res["winner"] == "attacker" else "D"
         record = RunRecord(
             winner=winner_tag, turns=turns,
@@ -482,12 +515,16 @@ def _try_deterministic(matchup: Matchup):
                 engine_model_error=LAW_MODEL_ERROR, engine_path="deterministic_law",
                 engine_note=note, stochastic=False, calibrated=True,
                 near_even=True, confidence="coin_flip", win_prob_override=0.5)
+            if prov is not None:
+                prov["flags"] = sorted(set(prov["flags"]) | {
+                    "display: coin_flip (clock gap <= COIN_FLIP_GAP 0.10; display policy unchanged until R5)"})
         else:
             fc = summarize(
                 [record], own_is_attacker=own_is_attacker,
                 engine_model_error=LAW_MODEL_ERROR, engine_path="deterministic_law",
                 engine_note=note, stochastic=False, calibrated=True,
                 near_even=False, confidence="validated")
-        return fc, ""
+        fc.provenance = prov
+        return fc, "", prov
     except Exception as e:                                   # noqa: BLE001
-        return None, f"(deterministic law abstained: exception:{type(e).__name__})"
+        return None, f"(deterministic law abstained: exception:{type(e).__name__})", prov

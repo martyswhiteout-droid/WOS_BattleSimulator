@@ -24,6 +24,7 @@ declaration"): the verdict depends ONLY on the deterministic lab corpus.
 Exit code 0 = PASS (the lab ratchet holds), 1 = FAIL (a reproduced lab row regressed or there is no baseline file).
 
     py -m wos_sim.backtest --accept-improved   # add the IMPROVED rows to lab_baseline.json (never removes one)
+    py -m wos_sim.backtest --tag-sources       # refresh the SOURCE / EVIDENCE tags of the listed rows (adds none)
 """
 from __future__ import annotations
 
@@ -88,7 +89,7 @@ def main(argv=None):
     print("=" * 72)
 
     # 1. LAB GATE (blocking) ---------------------------------------------------------
-    res = lab_gate.run(update="--accept-improved" in argv)
+    res = lab_gate.run(update="--accept-improved" in argv, tag_sources="--tag-sources" in argv)
     print("\n[1] LAB GATE (BLOCKING) - every Type-1 corpus row through the production facade")
     lab_gate.print_lab_report(res["results"], res["corpus"], res["baseline"])
     print("\n[2] RATCHET - wos_sim/data/lab_baseline.json")
@@ -109,6 +110,8 @@ def main(argv=None):
     print("\n" + "=" * 72)
     if res["ok"]:
         print(" VERDICT: PASS - every lab row in the baseline still reproduces.")
+        if v.get("dropped_source_accepted"):
+            print(f"   (SOURCE rows retired explicitly via source_drops_accepted: {v['dropped_source_accepted']})")
         if v["improved"]:
             print(f"   IMPROVED ({len(v['improved'])} rows; add deliberately with --accept-improved): {v['improved']}")
         print("=" * 72)
@@ -118,6 +121,11 @@ def main(argv=None):
         print("   no wos_sim/data/lab_baseline.json (create it once with --accept-improved)")
     else:
         print(f"   DROPPED (reproduced in the baseline, not now): {v['dropped']}")
+        if "dropped_evidence" in v:
+            print(f"   of which EVIDENCE: {v['dropped_evidence']}; SOURCE: {v['dropped_source']} "
+                  f"(accepted by a dated reason and a changed cell value: {v['dropped_source_accepted']})")
+        if v.get("acceptances_refused"):
+            print(f"   source_drops_accepted entries NOT honoured: {v['acceptances_refused']}")
         if v["missing_from_corpus"]:
             print(f"   (no longer in the corpus: {v['missing_from_corpus']})")
     print("=" * 72)

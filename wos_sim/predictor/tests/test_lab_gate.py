@@ -161,6 +161,43 @@ class TestRatchet:
         v = lg.ratchet_verdict(["a", "gone"], {"a"}, self.CORPUS)
         assert not v["ok"] and v["dropped"] == ["gone"] and v["missing_from_corpus"] == ["gone"]
 
+    # ---- Stage 8R R1: SOURCE / EVIDENCE rows (design v2.1 ratchet rule 1)
+    def test_an_evidence_row_that_drops_fails(self):
+        v = lg.ratchet_verdict(["a", "b"], {"a"}, self.CORPUS, source_ids={"a"})
+        assert not v["ok"] and v["dropped_evidence"] == ["b"] and v["dropped_source"] == []
+
+    def test_a_source_row_that_drops_fails_unless_accepted(self):
+        v = lg.ratchet_verdict(["a", "b"], {"a"}, self.CORPUS, source_ids={"b"})
+        assert not v["ok"] and v["dropped_source"] == ["b"] and v["blocking"] == ["b"]
+
+    def test_a_source_row_retired_with_a_dated_reason_passes_and_stays_visible(self):
+        accepted = lg.accepted_source_drops({"source_drops_accepted": {
+            "b": {"date": "2026-10-03", "reason": "cell replaced by the T5b measurement"}}})
+        v = lg.ratchet_verdict(["a", "b"], {"a"}, self.CORPUS, source_ids={"b"}, accepted=accepted)
+        assert v["ok"] and v["dropped"] == ["b"] and v["dropped_source_accepted"] == ["b"]
+
+    @pytest.mark.parametrize("entry", [{"reason": "no date"}, {"date": "yesterday", "reason": "bad date"},
+                                       {"date": "2026-10-03", "reason": "  "}, "just a string"])
+    def test_an_acceptance_without_a_date_and_a_reason_does_not_count(self, entry):
+        accepted = lg.accepted_source_drops({"source_drops_accepted": {"b": entry}})
+        assert accepted == {}
+        v = lg.ratchet_verdict(["a", "b"], {"a"}, self.CORPUS, source_ids={"b"}, accepted=accepted)
+        assert not v["ok"]
+
+    def test_an_acceptance_never_excuses_an_evidence_row(self):
+        accepted = lg.accepted_source_drops({"source_drops_accepted": {
+            "b": {"date": "2026-10-03", "reason": "tried to retire an evidence row"}}})
+        v = lg.ratchet_verdict(["a", "b"], {"a"}, self.CORPUS, source_ids=set(), accepted=accepted)
+        assert not v["ok"] and v["dropped_evidence"] == ["b"] and v["dropped_source_accepted"] == []
+
+    def test_source_and_evidence_counts(self):
+        v = lg.ratchet_verdict(["a", "b", "c"], {"a", "b", "c"}, self.CORPUS, source_ids={"a", "z"})
+        assert v["ok"] and v["n_source"] == 1 and v["n_evidence"] == 2
+
+    def test_an_untagged_baseline_row_counts_as_evidence(self):
+        assert lg.baseline_source_ids({"row_tags": {"a": {"source": True}, "b": {"source": False}}}) == {"a"}
+        assert lg.baseline_source_ids({}) == set()
+
 
 class TestRun:
     """lab_gate.run / --accept-improved on a three-row corpus with the replay stubbed."""
@@ -204,6 +241,73 @@ class TestRun:
         doc = lg.baseline_document([], self.CORPUS, 25, 1, ["r1"])
         assert list(doc)[0] == "_definition" and doc["_definition"] == lg.DEFINITION
 
+    # ---- Stage 8R R1: source tags through run()
+    def _patch_tagged(self, monkeypatch, tmp_path, baseline_doc, reproduced, tags):
+        path = tmp_path / "lab_baseline.json"
+        path.write_text(json.dumps(baseline_doc), encoding="utf-8")
+        monkeypatch.setattr(lg, "BASELINE_PATH", path)
+        monkeypatch.setattr(lg, "load_corpus", lambda p=None: self.CORPUS)
+
+        def replay(rows, n=25, seed=1, progress=None):
+            out = []
+            for r in rows:
+                res = _result(r["id"], lg.REPRODUCED if r["id"] in reproduced else lg.NOT_REPRODUCED, fails=["turns"])
+                res.tag = tags.get(r["id"], {"source": False, "source_of": [], "answered_by": "deterministic_law"})
+                out.append(res)
+            return out
+        monkeypatch.setattr(lg, "replay_corpus", replay)
+        return path
+
+    @staticmethod
+    def _tag(key, value, n=1):
+        return {"source": True, "loo": True, "answered_by": "deterministic_law",
+                "source_of": [{"key": key, "n_rows": n, "kind": "SOURCE", "value": value, "source": True,
+                               "loo": "cannot be solved without the row (1 of 1)"}]}
+
+    def test_tag_sources_refreshes_the_tags_and_adds_no_id(self, monkeypatch, tmp_path):
+        doc = lg.baseline_document([], self.CORPUS, 25, 1, ["r1"])
+        tags = {"r1": self._tag("G_w Infantry T7", 14.285)}
+        path = self._patch_tagged(monkeypatch, tmp_path, doc, {"r1", "r2"}, tags)
+        res = lg.run(tag_sources=True)
+        written = json.loads(path.read_text(encoding="utf-8"))
+        assert written["reproduced"] == ["r1"]                                  # r2 IMPROVED, not added
+        assert written["row_tags"]["r1"]["source"] is True and written["source_counts"] == {"source": 1, "evidence": 0}
+        assert written["row_tags"]["r1"]["source_of"][0]["value"] == 14.285     # the cell value is stored
+        assert written["source_drops_accepted"] == {} and written["_source_rule"] == lg.SOURCE_RULE
+        assert res["ok"] and res["verdict"]["improved"] == ["r2"]
+
+    def test_a_dated_retirement_is_not_honoured_while_the_source_cell_is_unchanged(self, monkeypatch, tmp_path):
+        # eval-R1 condition 3: the stored value equals the table's current G_w(Infantry, T7)
+        from wos_sim.formula_research import stage6_tables as t6
+        tags = {"r1": self._tag("G_w Infantry T7", t6.g_w("Infantry", 7)[0])}
+        doc = lg.baseline_document([], self.CORPUS, 25, 1, ["r1", "r2"], row_tags=tags)
+        self._patch_tagged(monkeypatch, tmp_path, doc, {"r2"}, tags)
+        res = lg.run()
+        assert not res["ok"] and res["verdict"]["dropped_source"] == ["r1"]
+        doc["source_drops_accepted"] = {"r1": {"date": "2026-10-03", "reason": "the cell was re-measured (T8)"}}
+        self._patch_tagged(monkeypatch, tmp_path, doc, {"r2"}, tags)
+        res = lg.run()
+        assert not res["ok"] and res["verdict"]["blocking"] == ["r1"]           # FAILS like an evidence drop
+        assert "r1" in res["verdict"]["acceptances_refused"]
+
+    def test_a_dated_retirement_is_honoured_when_the_source_cell_has_a_new_value(self, monkeypatch, tmp_path):
+        tags = {"r1": self._tag("G_w Infantry T7", 13.5)}                       # stored: the value BEFORE a re-measure
+        doc = lg.baseline_document([], self.CORPUS, 25, 1, ["r1", "r2"], row_tags=tags)
+        doc["source_drops_accepted"] = {"r1": {"date": "2026-10-03", "reason": "the cell was re-measured (T8)"}}
+        self._patch_tagged(monkeypatch, tmp_path, doc, {"r2"}, tags)
+        res = lg.run()
+        assert res["ok"] and res["verdict"]["dropped_source_accepted"] == ["r1"]
+
+    def test_print_ratchet_reports_source_and_evidence_separately(self, monkeypatch, tmp_path, capsys):
+        tags = {"r1": self._tag("G_w Infantry T7", 14.285)}
+        doc = lg.baseline_document([], self.CORPUS, 25, 1, ["r1", "r2"], row_tags=tags)
+        self._patch_tagged(monkeypatch, tmp_path, doc, {"r1", "r2", "r3"}, {**tags, "r3": tags["r1"]})
+        res = lg.run()
+        lg.print_ratchet(res["verdict"], res["results"], res["corpus"], res["baseline"])
+        out = capsys.readouterr().out
+        assert "SOURCE rows" in out and "1/1 reproduce" in out and "EVIDENCE rows: 1/1" in out
+        assert "IMPROVED [SOURCE]   r3" in out
+
     def test_the_real_battles_are_not_consulted_by_the_gate(self, monkeypatch, tmp_path):
         self._patch(monkeypatch, tmp_path, ["r1"], {"r1"})
 
@@ -211,6 +315,69 @@ class TestRun:
             raise AssertionError("the lab gate must not run the real battles")
         monkeypatch.setattr(lg, "real_battle_rows", boom)
         assert lg.run()["ok"]
+
+
+# ----------------------------------------------------------------------------------------------- leave-one-out sources
+class TestLeaveOneOut:
+    """eval-R1 condition 3 (2026-10-02): SOURCE = leave-one-out (lab_gate.SOURCE_RULE), on real corpus rows."""
+
+    K_ROW = "FarSeer_1v1_T1InfvT1Inf_AttInfA+257.7D+186.6L+0.0H+0.0_DefInfA+19.6"
+
+    @staticmethod
+    def _replayed(prefix):
+        corpus = lg.load_corpus()
+        row = next(r for r in corpus["rows"] if r["id"].startswith(prefix))
+        return corpus, row, lg.replay_row(row)
+
+    def test_the_replay_gives_a_membership_tag_with_the_cell_value(self):
+        _corpus, _row_, res = self._replayed(self.K_ROW)
+        assert res.status == lg.REPRODUCED and res.tag["loo"] is False and res.tag["source"] is None
+        e = res.tag["source_of"][0]
+        assert (e["key"], e["n_rows"], e["kind"], e["value"]) == ("K Inf->Inf", 39, "SOURCE", 12.524)
+
+    def test_one_of_39_in_a_median_that_still_reproduces_without_it_is_evidence(self):
+        corpus, row, res = self._replayed(self.K_ROW)
+        tag = lg.loo_tag(row, res.tag, rows=corpus["rows"])
+        e = tag["source_of"][0]
+        assert tag["source"] is False and tag["loo"] is True and e["source"] is False
+        assert abs(e["loo_value"] / 12.524 - 1) < 0.001 and "still reproduces" in e["loo"]
+
+    def test_the_same_row_is_source_when_the_cell_solved_without_it_no_longer_reproduces_it(self, monkeypatch):
+        corpus, row, res = self._replayed(self.K_ROW)
+        full = lg._derived(corpus["rows"])
+        orig = lg.resolve_cell
+        monkeypatch.setattr(lg, "resolve_cell", lambda key, d: orig(key, d) * (1.0 if d is full else 1.01))
+        tag = lg.loo_tag(row, res.tag, rows=corpus["rows"], derived_all=full)
+        assert tag["source"] is True and "no longer reproduces" in tag["source_of"][0]["loo"]
+
+    def test_a_cell_with_one_source_row_cannot_be_solved_without_it(self):
+        corpus, row, res = self._replayed("H11_")
+        tag = lg.loo_tag(row, res.tag, rows=corpus["rows"])
+        assert tag["source"] is True and tag["source_of"][0]["loo"].startswith("cannot be solved without the row")
+
+    def test_a_cell_or_rule_no_repo_function_re_solves_stays_source(self):
+        corpus = lg.load_corpus()
+        tag = {"source": None, "loo": False, "answered_by": "deterministic_law",
+               "source_of": [{"key": "rule pooling C", "n_rows": 4, "kind": "SOURCE", "value": {}}]}
+        out = lg.loo_tag(corpus["rows"][0], tag, rows=corpus["rows"])
+        assert out["source"] is True and "kept SOURCE" in out["source_of"][0]["loo"]
+
+    def test_the_current_cell_values_are_read_from_the_tables(self):
+        from wos_sim.formula_research import stage6_tables as t6
+        assert lg.current_cell_value("K Inf->Inf") == t6.K("Infantry", "Infantry")[0] == 12.524
+        assert lg.current_cell_value("G_w Infantry T7") == 14.285
+        assert lg.current_cell_value("G_l Lancer T2") == 0.654
+        assert lg.current_cell_value("G_w_pair Inf T10FC2->Inf T9") == 16.658
+        assert lg.current_cell_value("G_w_pair Inf T9FC2->Inf T8") == "removed"
+        assert lg.current_cell_value("rule pooling C") is lg._UNKNOWN
+
+    def test_an_acceptance_on_an_unreadable_cell_or_an_evidence_row_is_refused(self):
+        entry = {"date": "2026-10-03", "reason": "r"}
+        base = {"row_tags": {"a": {"source": True, "source_of": [{"key": "rule pooling C", "source": True, "value": {}}]},
+                             "b": {"source": False, "source_of": []}},
+                "source_drops_accepted": {"a": entry, "b": entry}}
+        honoured, refused = lg.honoured_source_drops(base)
+        assert honoured == {} and set(refused) == {"a", "b"}
 
 
 # ----------------------------------------------------------------------------------------------- IMPOSSIBLE (report only)
@@ -530,6 +697,29 @@ class TestBaselineFile:
         ids = BASELINE["reproduced"]
         assert ids == sorted(set(ids)) and ids
         assert set(ids) <= set(CORPUS_ROWS)
+
+    def test_every_listed_id_carries_a_source_tag(self):
+        # Stage 8R R1 (design v2.1 ratchet rule 1), leave-one-out (eval-R1 condition 3)
+        tags = BASELINE["row_tags"]
+        assert sorted(tags) == BASELINE["reproduced"]
+        assert BASELINE["_source_rule"] == lg.SOURCE_RULE and BASELINE["source_drops_accepted"] == {}
+        n_src = sum(1 for t in tags.values() if t["source"])
+        assert BASELINE["source_counts"] == {"source": n_src, "evidence": len(tags) - n_src}
+        for rid, t in tags.items():
+            assert t["loo"] is True, rid
+            assert t["source"] == any(e["source"] for e in t["source_of"]), rid
+            for e in t["source_of"]:
+                assert e["n_rows"] >= 1 and e["kind"] in ("SOURCE", "CONSTRUCTION") and "value" in e and e["loo"]
+        h11 = [t for i, t in tags.items() if i.startswith("H11_")][0]
+        assert h11["source"] and h11["source_of"][0]["key"] == "G_w_pair Inf T10FC2->Inf T9"
+        assert h11["source_of"][0]["n_rows"] == 1 and h11["source_of"][0]["value"] == 16.658    # 1 of 1, value kept
+        h10 = [t for i, t in tags.items() if i.startswith("H10_")][0]
+        assert not h10["source"]                                     # uses the H11 cell: evidence for it
+        farseer = [t for i, t in tags.items() if i.startswith("FarSeer_1v1_T1InfvT1Inf")]
+        # 1 of the 39 rows of the K(Inf->Inf) median: K re-solved without the row still reproduces it -> EVIDENCE
+        assert len(farseer) == 10 and not any(t["source"] for t in farseer)
+        assert all(t["source_of"][0]["key"] == "K Inf->Inf" and t["source_of"][0]["n_rows"] == 39 for t in farseer)
+        assert n_src <= 14
 
     def test_the_two_newest_lab_ladders_are_in_the_corpus_and_in_the_gate(self):
         ladder = {i: r for i, r in CORPUS_ROWS.items() if r["folder"] in (

@@ -62,5 +62,483 @@
   "NanoMart_SetA_1v1_T4InfvT2Inf_SeoYoonlvl3_Vulcanus",
   "NanoMart_SetA_1v1_T6InfvT2Inf_SeoYoonlvl3_Vulcanus",
   "NanoMart_SetA_1v1_T6InfvT2Inf_SeoYoonlvl3_Vulcanus_Duplicate2"
- ]
+ ],
+ "_source_rule": "SOURCE = LEAVE-ONE-OUT. A row is a candidate when its answer (the facade's DETERMINISTIC answer: the lab engine behind the Type-1 router) uses a cell or a rule whose source set contains the row (wos_sim/formula_research/lab_engine/sources.py: the frozen tables' own sources, the derive functions' filters, the count rules' fit and construction rows). The candidate is SOURCE when (a) the cell cannot be solved without it (it is the cell's only row, or the derive function returns no value without it), (b) no function in the repo re-solves that cell or rule (the count rules, the named ENIF / Gatot cells: kept SOURCE, stated in the tag), or (c) the cell RE-SOLVED WITHOUT THE ROW -- stage5_law.derive_from_corpus on the corpus minus that row, scaled onto the frozen value (frozen x derived-without / derived-with-all, so only the row's own pull on the cell is removed) -- makes the row stop reproducing through the production facade. Otherwise it is EVIDENCE, whatever the size of the set: a row that is 1 of the 39 rows of the K(Inf->Inf) median is EVIDENCE when K solved without it still reproduces it. Every entry of `source_of` stores the cell's value as used, the set size and the leave-one-out result. A row the ARMY engine answered uses no lab cell and is EVIDENCE. An EVIDENCE row that drops FAILS the gate. A SOURCE row that drops FAILS too unless `source_drops_accepted` lists it with a dated reason ({\"date\": \"YYYY-MM-DD\", \"reason\": \"...\"}) AND a SOURCE cell of its tag now has a value different from the stored one (a cell replaced by a new measurement); with the value unchanged, or not readable, the acceptance is not honoured and the drop FAILS like an evidence drop.",
+ "source_counts": {
+  "source": 4,
+  "evidence": 35
+ },
+ "row_tags": {
+  "ColonelMuller_2v2_T1Inf+T1LanvT1Inf+T1MM_Gatot_Gatot+Vulcanus_20260714_004535": {
+   "source": false,
+   "loo": true,
+   "source_of": [],
+   "answered_by": "pvp_turn_engine"
+  },
+  "ColonelMuller_2v2_T1Inf+T1MMvT1Inf+T1MM_Gatot+NoMMHero_Gatot+Vulcanus_20260714_003822": {
+   "source": false,
+   "loo": true,
+   "source_of": [],
+   "answered_by": "pvp_turn_engine"
+  },
+  "FarSeer_1v1_T1InfvT1Inf_AttInfA+257.7D+186.6L+0.0H+0.0_DefInfA+14.0D+15.0L+11.8H+12.8_Gatotlvl1_NoDefenderHero_20260712_125440": {
+   "source": false,
+   "loo": true,
+   "source_of": [
+    {
+     "key": "K Inf->Inf",
+     "n_rows": 39,
+     "kind": "SOURCE",
+     "value": 12.524,
+     "loo_value": 12.526110010884528,
+     "source": false,
+     "loo": "re-solved without the row: 12.5261 (+0.0168%); the row still reproduces"
+    }
+   ],
+   "answered_by": "deterministic_law"
+  },
+  "FarSeer_1v1_T1InfvT1Inf_AttInfA+257.7D+186.6L+0.0H+0.0_DefInfA+19.6D+20.6L+1.8H+2.8_Gatotlvl1_NoDefenderHero_20260712_125607": {
+   "source": false,
+   "loo": true,
+   "source_of": [
+    {
+     "key": "K Inf->Inf",
+     "n_rows": 39,
+     "kind": "SOURCE",
+     "value": 12.524,
+     "loo_value": 12.528132234737738,
+     "source": false,
+     "loo": "re-solved without the row: 12.5281 (+0.0330%); the row still reproduces"
+    }
+   ],
+   "answered_by": "deterministic_law"
+  },
+  "FarSeer_1v1_T1InfvT1Inf_AttInfA+257.7D+186.6L+0.0H+0.0_DefInfA+4.0D+5.0L+1.8H+14.4_Gatotlvl1_NoDefenderHero_20260712_130906": {
+   "source": false,
+   "loo": true,
+   "source_of": [
+    {
+     "key": "K Inf->Inf",
+     "n_rows": 39,
+     "kind": "SOURCE",
+     "value": 12.524,
+     "loo_value": 12.52197777614679,
+     "source": false,
+     "loo": "re-solved without the row: 12.522 (-0.0161%); the row still reproduces"
+    }
+   ],
+   "answered_by": "deterministic_law"
+  },
+  "FarSeer_1v1_T1InfvT1Inf_AttInfA+257.7D+186.6L+0.0H+0.0_DefInfA+4.0D+5.0L+1.8H+4.0_Gatotlvl1_NoDefenderHero_20260712_130534": {
+   "source": false,
+   "loo": true,
+   "source_of": [
+    {
+     "key": "K Inf->Inf",
+     "n_rows": 39,
+     "kind": "SOURCE",
+     "value": 12.524,
+     "loo_value": 12.52197777614679,
+     "source": false,
+     "loo": "re-solved without the row: 12.522 (-0.0161%); the row still reproduces"
+    }
+   ],
+   "answered_by": "deterministic_law"
+  },
+  "FarSeer_1v1_T1InfvT1Inf_AttInfA+257.7D+186.6L+0.0H+0.0_DefInfA+4.0D+5.0L+1.8H+4.0_Gatotlvl1_NoDefenderHero_20260712_130627": {
+   "source": false,
+   "loo": true,
+   "source_of": [
+    {
+     "key": "K Inf->Inf",
+     "n_rows": 39,
+     "kind": "SOURCE",
+     "value": 12.524,
+     "loo_value": 12.52197777614679,
+     "source": false,
+     "loo": "re-solved without the row: 12.522 (-0.0161%); the row still reproduces"
+    }
+   ],
+   "answered_by": "deterministic_law"
+  },
+  "FarSeer_1v1_T1InfvT1Inf_AttInfA+257.7D+192.1L+0.0H+0.0_DefInfA+14.0D+15.0L+11.8H+27.1_Gatotlvl1_NoDefenderHero_20260712_135033": {
+   "source": false,
+   "loo": true,
+   "source_of": [
+    {
+     "key": "K Inf->Inf",
+     "n_rows": 39,
+     "kind": "SOURCE",
+     "value": 12.524,
+     "loo_value": 12.52197777614679,
+     "source": false,
+     "loo": "re-solved without the row: 12.522 (-0.0161%); the row still reproduces"
+    }
+   ],
+   "answered_by": "deterministic_law"
+  },
+  "FarSeer_1v1_T1InfvT1Inf_AttInfA+257.7D+192.1L+0.0H+0.0_DefInfA+4.0D+5.0L+1.8H+16.1_Gatotlvl1_NoDefenderHero_20260712_135000": {
+   "source": false,
+   "loo": true,
+   "source_of": [
+    {
+     "key": "K Inf->Inf",
+     "n_rows": 39,
+     "kind": "SOURCE",
+     "value": 12.524,
+     "loo_value": 12.52197777614679,
+     "source": false,
+     "loo": "re-solved without the row: 12.522 (-0.0161%); the row still reproduces"
+    }
+   ],
+   "answered_by": "deterministic_law"
+  },
+  "FarSeer_1v1_T1InfvT1Inf_AttInfA+269.7D+196.6L+10.0H+10.0_DefInfA+4.0D+5.0L+1.8H+14.4_Gatotlvl1_NoDefenderHero_20260712_131030": {
+   "source": false,
+   "loo": true,
+   "source_of": [
+    {
+     "key": "K Inf->Inf",
+     "n_rows": 39,
+     "kind": "SOURCE",
+     "value": 12.524,
+     "loo_value": 12.52197777614679,
+     "source": false,
+     "loo": "re-solved without the row: 12.522 (-0.0161%); the row still reproduces"
+    }
+   ],
+   "answered_by": "deterministic_law"
+  },
+  "FarSeer_1v1_T1InfvT1Inf_AttInfA+269.7D+202.1L+10.0H+10.0_DefInfA+4.0D+5.0L+1.8H+16.1_Gatotlvl1_NoDefenderHero_20260712_134827": {
+   "source": false,
+   "loo": true,
+   "source_of": [
+    {
+     "key": "K Inf->Inf",
+     "n_rows": 39,
+     "kind": "SOURCE",
+     "value": 12.524,
+     "loo_value": 12.528132234737738,
+     "source": false,
+     "loo": "re-solved without the row: 12.5281 (+0.0330%); the row still reproduces"
+    }
+   ],
+   "answered_by": "deterministic_law"
+  },
+  "FarSeer_1v1_T1InfvT1Inf_AttInfA+269.7D+202.1L+10.0H+10.0_DefInfA+4.0D+5.0L+1.8H+16.1_Gatotlvl1_NoDefenderHero_20260712_135653": {
+   "source": false,
+   "loo": true,
+   "source_of": [
+    {
+     "key": "K Inf->Inf",
+     "n_rows": 39,
+     "kind": "SOURCE",
+     "value": 12.524,
+     "loo_value": 12.528132234737738,
+     "source": false,
+     "loo": "re-solved without the row: 12.5281 (+0.0330%); the row still reproduces"
+    }
+   ],
+   "answered_by": "deterministic_law"
+  },
+  "FarSeer_1v1_T3InfvT1Inf_AttInfA+257.7D+186.6L+0.0H+0.0_DefInfA+4.0D+5.0L+1.8H+14.4_Gatotlvl1_NoDefenderHero_20260712_130941": {
+   "source": false,
+   "loo": true,
+   "source_of": [
+    {
+     "key": "G_w Infantry T3",
+     "n_rows": 14,
+     "kind": "SOURCE",
+     "value": 4.323,
+     "loo_value": 4.322859304457069,
+     "source": false,
+     "loo": "re-solved without the row: 4.32286 (-0.0033%); the row still reproduces"
+    }
+   ],
+   "answered_by": "deterministic_law"
+  },
+  "FarSeer_1v1_T3InfvT1Inf_AttInfA+257.7D+186.6L+0.0H+0.0_DefInfA+4.0D+5.0L+1.8H+4.0_Gatotlvl1_NoDefenderHero_20260712_130801": {
+   "source": false,
+   "loo": true,
+   "source_of": [
+    {
+     "key": "G_w Infantry T3",
+     "n_rows": 14,
+     "kind": "SOURCE",
+     "value": 4.323,
+     "loo_value": 4.323140695542932,
+     "source": false,
+     "loo": "re-solved without the row: 4.32314 (+0.0033%); the row still reproduces"
+    }
+   ],
+   "answered_by": "deterministic_law"
+  },
+  "FarSeer_1v1_T3InfvT1Inf_AttInfA+257.7D+192.1L+0.0H+0.0_DefInfA+14.0D+15.0L+11.8H+27.1_Gatotlvl1_NoDefenderHero_20260712_135113": {
+   "source": false,
+   "loo": true,
+   "source_of": [
+    {
+     "key": "G_w Infantry T3",
+     "n_rows": 14,
+     "kind": "SOURCE",
+     "value": 4.323,
+     "loo_value": 4.322859304457069,
+     "source": false,
+     "loo": "re-solved without the row: 4.32286 (-0.0033%); the row still reproduces"
+    }
+   ],
+   "answered_by": "deterministic_law"
+  },
+  "FarSeer_1v1_T3InfvT1Inf_AttInfA+257.7D+192.1L+0.0H+0.0_DefInfA+4.0D+5.0L+1.8H+16.1_Gatotlvl1_NoDefenderHero_20260712_135603": {
+   "source": false,
+   "loo": true,
+   "source_of": [
+    {
+     "key": "G_w Infantry T3",
+     "n_rows": 14,
+     "kind": "SOURCE",
+     "value": 4.323,
+     "loo_value": 4.323140695542932,
+     "source": false,
+     "loo": "re-solved without the row: 4.32314 (+0.0033%); the row still reproduces"
+    }
+   ],
+   "answered_by": "deterministic_law"
+  },
+  "FarSeer_1v1_T3InfvT1Inf_AttInfA+269.7D+196.6L+10.0H+10.0_DefInfA+4.0D+5.0L+1.8H+14.4_Gatotlvl1_NoDefenderHero_20260712_131118": {
+   "source": false,
+   "loo": true,
+   "source_of": [
+    {
+     "key": "G_w Infantry T3",
+     "n_rows": 14,
+     "kind": "SOURCE",
+     "value": 4.323,
+     "loo_value": 4.322859304457069,
+     "source": false,
+     "loo": "re-solved without the row: 4.32286 (-0.0033%); the row still reproduces"
+    }
+   ],
+   "answered_by": "deterministic_law"
+  },
+  "FarSeer_1v1_T3InfvT1Inf_AttInfA+269.7D+202.1L+10.0H+10.0_DefInfA+4.0D+5.0L+1.8H+16.1_Gatotlvl1_NoDefenderHero_20260712_134910": {
+   "source": false,
+   "loo": true,
+   "source_of": [
+    {
+     "key": "G_w Infantry T3",
+     "n_rows": 14,
+     "kind": "SOURCE",
+     "value": 4.323,
+     "loo_value": 4.323140695542932,
+     "source": false,
+     "loo": "re-solved without the row: 4.32314 (+0.0033%); the row still reproduces"
+    }
+   ],
+   "answered_by": "deterministic_law"
+  },
+  "FarSeer_1v1_T3InfvT1Inf_AttInfA+272.1D+202.1L+10.0H+10.0_DefInfA+4.0D+5.0L+1.8H+16.1_Gatotlvl1_NoDefenderHero_20260712_135804": {
+   "source": false,
+   "loo": true,
+   "source_of": [
+    {
+     "key": "G_w Infantry T3",
+     "n_rows": 14,
+     "kind": "SOURCE",
+     "value": 4.323,
+     "loo_value": 4.323140695542932,
+     "source": false,
+     "loo": "re-solved without the row: 4.32314 (+0.0033%); the row still reproduces"
+    }
+   ],
+   "answered_by": "deterministic_law"
+  },
+  "H10_MatiSparks_v_MatiLife_1v1_FC2T10InfvT9Inf_Gatot322_NoEleanora_PatrickS1L2S2L1_WidgetH0_ItemH20_20261002_002108": {
+   "source": false,
+   "loo": true,
+   "source_of": [],
+   "answered_by": "deterministic_law"
+  },
+  "H11_MatiSparks_v_MatiLife_1v1_FC2T10InfvT9Inf_Gatot322_NoEleanora_NoPatrick_WidgetH0_ItemH20_20261002_002425": {
+   "source": true,
+   "loo": true,
+   "source_of": [
+    {
+     "key": "G_w_pair Inf T10FC2->Inf T9",
+     "n_rows": 1,
+     "kind": "SOURCE",
+     "value": 16.658,
+     "source": true,
+     "loo": "cannot be solved without the row (1 of 1)"
+    }
+   ],
+   "answered_by": "deterministic_law"
+  },
+  "LabRat_1v1_T1InfvT2Inf_NoAttackerHero_Gatotlvl1_20260712_180229": {
+   "source": false,
+   "loo": true,
+   "source_of": [
+    {
+     "key": "G_w Infantry T2",
+     "n_rows": 10,
+     "kind": "SOURCE",
+     "value": 2.68,
+     "loo_value": 2.677823191124129,
+     "source": false,
+     "loo": "re-solved without the row: 2.67782 (-0.0812%); the row still reproduces"
+    }
+   ],
+   "answered_by": "deterministic_law"
+  },
+  "MuellerAlpaca_1v1_T2InfvFC1T1Inf_AttInfA+194.1D+221.4L+122.0H+118.7_DefInfA+514.1D+506.9L+109.7H+109.3_Gatotlvl1_AlpacaFC1T1_NoDefenderHero_20260712_154739": {
+   "source": false,
+   "loo": true,
+   "source_of": [
+    {
+     "key": "G_l Lancer T2",
+     "n_rows": 2,
+     "kind": "SOURCE",
+     "value": 0.654,
+     "loo_value": 0.6538400486639367,
+     "source": false,
+     "loo": "re-solved without the row: 0.65384 (-0.0245%); the row still reproduces"
+    }
+   ],
+   "answered_by": "deterministic_law"
+  },
+  "MuellerAlpaca_1v1_T2InfvFC1T1Inf_AttInfA+194.1D+221.4L+122.0H+118.7_DefInfA+514.1D+506.9L+109.7H+109.3_Gatotlvl1_AlpacaFC1T1_NoDefenderHero_20260712_154928": {
+   "source": false,
+   "loo": true,
+   "source_of": [
+    {
+     "key": "G_l Lancer T2",
+     "n_rows": 2,
+     "kind": "SOURCE",
+     "value": 0.654,
+     "loo_value": 0.6541599513360633,
+     "source": false,
+     "loo": "re-solved without the row: 0.65416 (+0.0245%); the row still reproduces"
+    }
+   ],
+   "answered_by": "deterministic_law"
+  },
+  "MuellerAlpaca_1v1_T7InfvFC1T1Inf_AttInfA+179.1D+179.7L+112.0H+108.7_DefInfA+176.2D+169.0L+109.7H+109.3_NoAttackerHero_AlpacaFC1T1Vulcanus_20260718_235302": {
+   "source": true,
+   "loo": true,
+   "source_of": [
+    {
+     "key": "G_w Infantry T7",
+     "n_rows": 1,
+     "kind": "SOURCE",
+     "value": 14.285,
+     "source": true,
+     "loo": "cannot be solved without the row (1 of 1)"
+    }
+   ],
+   "answered_by": "deterministic_law"
+  },
+  "MuellerAlpaca_1v1_T7InfvFC1T1Inf_GatotAurad_AlpacaFC1T1Vulcanus_20260719_121104": {
+   "source": false,
+   "loo": true,
+   "source_of": [],
+   "answered_by": "deterministic_law"
+  },
+  "MuellerAlpaca_v5_R01_1v1_T2InfvFC1T1Inf_AttInfA+179.1D+179.7L+112.0H+108.7_DefInfA+537.1D+529.9L+119.7H+119.3_NoAttackerHero_Gatotlvl1_20260713_012528": {
+   "source": true,
+   "loo": true,
+   "source_of": [
+    {
+     "key": "G_l Infantry T2",
+     "n_rows": 1,
+     "kind": "SOURCE",
+     "value": 0.996,
+     "source": true,
+     "loo": "cannot be solved without the row (1 of 1)"
+    }
+   ],
+   "answered_by": "deterministic_law"
+  },
+  "MuellerAlpaca_v5_R05_1v1_T3InfvFC1T1Inf_AttInfA+179.1D+179.7L+112.0H+108.7_DefInfA+537.1D+529.9L+119.7H+119.3_NoAttackerHero_Gatotlvl1_20260713_012912": {
+   "source": true,
+   "loo": true,
+   "source_of": [
+    {
+     "key": "G_l Infantry T3",
+     "n_rows": 1,
+     "kind": "SOURCE",
+     "value": 0.904,
+     "source": true,
+     "loo": "cannot be solved without the row (1 of 1)"
+    }
+   ],
+   "answered_by": "deterministic_law"
+  },
+  "MuellerMiniMart_1v1_T6InfvT1Inf_NoAttackerHero_Vulcanus_20260719_121806": {
+   "source": false,
+   "loo": true,
+   "source_of": [],
+   "answered_by": "deterministic_law"
+  },
+  "NanoMart_1v1_T1InfvT1Lan_SeoYoonlvl3_Vulcanus": {
+   "source": false,
+   "loo": true,
+   "source_of": [],
+   "answered_by": "deterministic_law"
+  },
+  "NanoMart_1v1_T1InfvT1MM_SeoYoonlvl3_Vulcanus": {
+   "source": false,
+   "loo": true,
+   "source_of": [],
+   "answered_by": "deterministic_law"
+  },
+  "NanoMart_1v1_T1MMvT1MM_VulcanusVsVulcanus": {
+   "source": false,
+   "loo": true,
+   "source_of": [],
+   "answered_by": "deterministic_law"
+  },
+  "NanoMart_1v1_T2InfvT1Inf_SeoYoonlvl3_Vulcanus": {
+   "source": false,
+   "loo": true,
+   "source_of": [],
+   "answered_by": "deterministic_law"
+  },
+  "NanoMart_1v1_T3InfvT1Inf_SeoYoonlvl3_Vulcanus": {
+   "source": false,
+   "loo": true,
+   "source_of": [],
+   "answered_by": "deterministic_law"
+  },
+  "NanoMart_1v1_T4InfvT1Inf_SeoYoonlvl3_Vulcanus": {
+   "source": false,
+   "loo": true,
+   "source_of": [],
+   "answered_by": "deterministic_law"
+  },
+  "NanoMart_1v1_T6InfvT1Inf_SeoYoonlvl3_Vulcanus": {
+   "source": false,
+   "loo": true,
+   "source_of": [],
+   "answered_by": "deterministic_law"
+  },
+  "NanoMart_SetA_1v1_T4InfvT2Inf_SeoYoonlvl3_Vulcanus": {
+   "source": false,
+   "loo": true,
+   "source_of": [],
+   "answered_by": "deterministic_law"
+  },
+  "NanoMart_SetA_1v1_T6InfvT2Inf_SeoYoonlvl3_Vulcanus": {
+   "source": false,
+   "loo": true,
+   "source_of": [],
+   "answered_by": "deterministic_law"
+  },
+  "NanoMart_SetA_1v1_T6InfvT2Inf_SeoYoonlvl3_Vulcanus_Duplicate2": {
+   "source": false,
+   "loo": true,
+   "source_of": [],
+   "answered_by": "deterministic_law"
+  }
+ },
+ "source_drops_accepted": {}
 }
