@@ -2,7 +2,52 @@
 
 Newest first. Engine changes carry their gate results (`py -m wos_sim.backtest` = G12, `py -m pytest wos_sim`, `py -m wos_sim.regression`).
 
-## 2026-10-02 (latest) — Every hero through the measured channels in the lab engine (Stage 8R step R2); not wired
+## 2026-10-07 (latest) — The lab engine handles sides with more than one class (Stage 8R step R3); not wired
+
+**Lab engine only: no router, app, army-engine, corpus, gate or baseline change.** The router still declines every
+multi-class input: no multi-class shape is reproduced by its own reading on the corpus, so its domain widens by
+nothing. `STAGE8R_R3_REPORT.md` has the details.
+
+- **Targeting (MEASURED order):** every dealer stack hits the enemy's front class (Infantry, then Lancers, then
+  Marksmen). The backline takes nothing until the front class is dead. Rates of several dealer stacks onto one
+  target add.
+- **Overflow (ASSUMED, HP-limited):** the damage beyond the front class's last troop goes to the next class in the
+  same turn. There is no cadence rule and no tanking factor, except in the measured regime below.
+- **Pooling per class (split invariance, eval-R3):** the stacks of one class of a side pool together, P =
+  √(n_class × min of the two sides' starting totals), shared by count. The same troops filed in different stacks
+  now give the same battle; per-stack pooling had let a 2 + 3 split beat its own 5 v 5 mirror. The side scope (the
+  R0 branch) is printed beside it; class against side scope is ASSUMED until the pooling-scope ladder. L stays the
+  diagnostic.
+- **The duo regime (MEASURED, restricted to what was measured):** the stage-5 tanking factors (33/54/57 of 78) and
+  the mop-up cadence (4/3 turns per unit, latency MM 2 / Lan 3) apply only to the Alpaca duo (a known copy) against
+  Mueller's aura'd Gatot-led T1 front, on a measured rung: N = 2–5 Infantry, or 1 Infantry + k = 1–5 or 10
+  backliners. No app profile carries a Gatot copy, so no app input is in it. In law mode it always abstains: the
+  duo's clock needs the FITTED S-curve. The `front_hp` reading is HP-limited everywhere, for the owner's T6b.
+- **Multi-unit Gatot-led fronts** get the one-unit front's guard: a dealer's shield-free clock is a lower bound, and
+  the battle abstains where that clock decides. MuellerAlpaca_2v2 now abstains instead of answering 19 against 90.
+  Its Gatot is aura'd; the earlier report's "inert" was wrong.
+- **Mixed tiers of one class (ASSUMED, a choice):** the class is hit one troop at a time, the next from the stack
+  with the most standing troops. This levels the stacks: with 9 T1 + 1 T3, the T3 dies last. A mixed-tier lab row
+  whose surviving tier changes the reverse clock would decide it. Two identical stacks give exactly one merged stack.
+- **Smaller changes:**
+  - A Gatot-led dealer side of several stacks races the plain law as a lower bound, under the guard. Lancer stacks
+    still abstain.
+  - A hero packet that names another live class (Cara S3) lands on that class and is flagged R4.
+- **Scoreboard [10]:** 25 multi-class rows.
+  - **Class scope**, REPRODUCED / NOT / ABSTAIN: validator 2 / 5 / 18, gate 2 / 1 / 11 (+ 11 not expressible).
+  - **Side scope:** validator 2 / 3 / 20, gate 1 / 2 / 11.
+  - **The 2 reproduced rows** (EVIDENCE) do not exercise R3's targeting; one of them separates the scopes (class t4,
+    side t5, against an observed 3).
+  - The ColonelMuller_2v2 baseline rows stay on the army engine.
+  - The army-scale rows are unchanged (one class per side).
+  - **Anchor mode:** the cadence reading reproduces the duo ladders (its own source rows). The HP-limited reading gets
+    the interval (55.2 against 54 / 57) but misses the first death (56 against 33).
+- **Sections [1]–[9b] are pinned to the R2 reading** (`composition="stage5"`, `pool_scope="stack"`). They are
+  byte-identical only because of that pin.
+
+Gates: `py -m wos_sim.backtest` PASS 39/39 (SOURCE 4/4, EVIDENCE 35/35, 0 IMPROVED, 0 DROPPED; output byte-identical to R2). `py -m wos_sim.regression` ALL GREEN. `py -m pytest wos_sim` 868 passed, 7 skipped, 21 xfailed. `stage6_validate` byte-identical (exit 1, the standing D6 / W6 FAILs). Scoreboard: sections [1]–[9b] byte-identical because they are pinned to the R2 reading (unpinned, 52 lines change: validator NOT REPRODUCED 84 → 86, ABSTAIN 82 → 80); [10] is new.
+
+## 2026-10-02 — Every hero through the measured channels in the lab engine (Stage 8R step R2); not wired
 
 **Lab engine only: no router, app, army-engine, corpus, gate or baseline change.** `lab_engine/heroes.py` lets the
 turn-by-turn lab engine run any hero (3 captains, up to 4 joiners) at its recorded skill levels. It is reached only

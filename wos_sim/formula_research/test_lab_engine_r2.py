@@ -310,8 +310,15 @@ def test_section_9_tags_non_discriminating_construction_and_the_out_of_sample_ro
 
 def test_a_packet_in_the_mop_up_phase_is_flagged_not_dropped_silently():
     # 3 Infantry with Vulcanus S2 (an Infantry packet every 5 strikes) against a Gatot-led Infantry + Marksman duo:
-    # once the Infantry front is down, the Marksman dies on the mop-up cadence; a packet fired then is flagged
+    # once the Infantry front is down, the Marksman dies on the mop-up cadence; a packet fired then is flagged.
+    # R3: the mop-up cadence runs only in the measured duo regime, so this battle has one only in the stage-5
+    # composition reading; under R3's front absorption the Marksman takes HP damage and the packet lands on it
     att_kit = {"hero_channels": spec(captain("Vulcanus", cls="Infantry", slots=(2,)), role="rally")}
-    res = simulate([unit(count=3, A=3.0, L=3.0)], [unit(D=2.0, H=2.0), unit("Marksman", D=20.0, H=20.0)],
-                   att_kit, {"gatot": True}, Options(directions=("att",)))
+    args = ([unit(count=3, A=3.0, L=3.0)], [unit(D=2.0, H=2.0), unit("Marksman", D=20.0, H=20.0)],
+            att_kit, {"gatot": True})
+    res = simulate(*args, Options(directions=("att",), composition="stage5"))
+    assert res.regimes["def"] == "tanking"
     assert any("mop-up phase" in f for f in res.provenance.flags)
+    r3 = simulate(*args, Options(directions=("att",)))
+    assert r3.regimes["def"] == "front" and not any("mop-up phase" in f for f in r3.provenance.flags)
+    assert r3.def_deaths and r3.def_deaths[-1][1] == "Marksman"

@@ -36,19 +36,40 @@ DEATHS ON WHOLE TURNS (design 4.5).  The accumulator reproduces, by construction
 Whole-turn tests carry the law files' own float guard (stage6_lab_kits.EPS = 1e-9 TURNS: "an exact
 integer pool is not pushed up one turn by float noise"), expressed in pools as EPS x the turn's rate.
 
-TARGET-SIDE REGIMES (static, decided from the starting armies exactly as stage5_composition decides them):
+TARGET-SIDE REGIMES (static, decided from the starting armies).  R3 (`composition="front"`, the DEFAULT):
   single       one unit in total
-  linear       one class, N > 1 units, not Gatot-led, count_law "linear_unless_gatot" (the measured
-               linear target count; > 18 units flagged extrapolated)
-  tanking      everything else: the stage-5 composition algorithm -- the i-th front unit dies once it has
-               taken (first 33/78 | middle 54/78 | last 57/78) x one pool counted from the previous front
-               death turn (the closed form restarts each phase at the integer death turn, so damage beyond a
-               front death in its turn is NOT carried); backline units die on the MEASURED mop-up cadence
-               t_front + max(ceil(4j/3), latency).  Measured only for a Gatot-led front against the Alpaca
-               duo -- flagged elsewhere.
-  hp_limited   (BRANCH, ASSUMED) a multi-class target that is not Gatot-led: per-class HP accumulators in
-               absorption order, overflow cascading to the next class inside the turn (GAME_RULES
-               2026-07-02 rule 4, "mid-turn retargeting is immediate when a class falls").
+  linear       one class in ONE stack, N > 1 units, not Gatot-led, count_law "linear_unless_gatot" (the
+               measured linear target count; > 18 units flagged ASSUMED)
+  tanking      ONLY the measured composition regime (`_duo_regime`): the dealer side is the Alpaca duo (a KNOWN
+               copy: one T1 Gatot-led Infantry + one T1 Vulcanus-led Marksman) and the target is MUELLER's AURA'D
+               Gatot-led T1 front on a measured rung: N = 2..5 Infantry, or one Infantry + k = 1..5 or 10
+               backliners of one class.  The i-th front unit dies once it has taken (first 33/78 | middle 54/78
+               | last 57/78) x one pool counted from the previous front death turn; backline units die on the
+               MEASURED mop-up cadence t_front + max(ceil(4j/3), latency MM 2 / Lan 3) (stage5_composition
+               docstring, design L14 / L15).  No app profile carries a Gatot copy, so no app input is in it.
+  front        everything else with more than one unit (several classes, several stacks of one class, a
+               Gatot-led multi-unit side outside the duo regime): every dealer stack hits the enemy FRONT
+               class (absorption order Infantry -> Lancer -> Marksman, MEASURED); per-stack HP accumulators;
+               the damage beyond the front class's last troop flows to the next class IN THE SAME TURN
+               (HP-limited, ASSUMED at army scale, design 4.5); no cadence rule and no tanking factor.  A class
+               of several stacks (mixed tiers) is hit ONE TROOP AT A TIME as one stack is (the measured linear
+               count); the next troop comes from the stack with the most standing troops, ties to the troop that
+               dies sooner; each troop dies on its own stack's per-unit clock and a death's excess goes to the
+               next troop in the same turn (ASSUMED: `_focus`, `_apply_front`; two identical stacks = one merged
+               stack).  The rule LEVELS the stacks (9 T1 + 1 T3: the T3 dies last) -- a choice, not the analogue
+               of a random pick; a mixed-tier class whose surviving tier changes the reverse clock decides it.
+               A hero packet whose skill names another live class is a REDIRECTED stream that starts on that
+               class (R3 machinery, flagged R4).
+A Gatot-led front of SEVERAL units gets the one-unit front's Gatot handling (R3, eval-R3 condition 2): a dealer
+racing it shield-free has a lower-bound clock and the monotonicity guard abstains where that clock decides.
+POOLING SCOPE (R3, eval-R3 condition 1): the stacks of one class of a side pool together (regime from the class's
+starting total, P from its live total, shared by count), so the same troops filed in different stacks give the
+same battle; "side" (the side's total beyond the measured range, the R0 branch) is the printed alternative, and
+class vs side scope is ASSUMED; "stack" is R0 / R2's per-stack pooling, kept for the closed form.
+The other readings: "front_hp" = "front" everywhere, the duo regime too (the HP-limited reading the owner's
+T6b decides against the cadence); "stage5" = the R0 / R2 dispatch, exactly stage5_composition's (tanking +
+mop-up for every multi-unit side that is not a one-class non-Gatot side; the closed form's reading);
+"hp_limited" = the R0 branch (per-stack overflow in stack order, no class sharing).
 
 CAP (MEASURED, design L16): at the end of turn 1500 with both sides alive the ATTACKER loses.
 
@@ -74,24 +95,42 @@ from .provenance import Provenance
 CAP_TURNS = t6.CAP_TURNS            # 1500, MEASURED (design L16)
 EPS_TURNS = lab.EPS                 # the law files' whole-turn float guard (1e-9 turns)
 _EPS = Fraction(EPS_TURNS)
+CLASS_ORDER = comp.ABSORB_ORDER     # Infantry -> Lancer -> Marksman (MEASURED, GAME_RULES s.4)
 
 COUNT_LAWS = ("linear_unless_gatot", "legacy")
 DEALER_OUTPUT = ("live", "start")
-COMPOSITIONS = ("stage5", "hp_limited")
+COMPOSITIONS = ("front", "front_hp", "stage5", "hp_limited")
+R3_COMPOSITIONS = ("front", "front_hp")
 POOLING_BRANCHES = ("L", "C", "sqrt")
+
+#: the measured composition regime's rungs (stage5_composition docstring), all fought by Mueller's aura'd Gatot-led
+#: front against the Alpaca duo: the N-Infantry ladder's multi-unit rungs N = 2..5 (90/144/198/252; N = 1 is one
+#: unit) and the backline mop-up ladders' rungs k = 1..5, 10 (Marksman end-33 = 2/3/4/6/7/14, Lancer 3/3/4/6/7/14).
+#: The rungs themselves, not a range: k = 6..9 lie between measured rungs and are NOT in the regime
+DUO_FRONT_RUNGS = (2, 3, 4, 5)
+DUO_BACKLINE_RUNGS = (1, 2, 3, 4, 5, 10)
+#: kit keys the measured sides carried (anything else is another hero: outside the regime)
+_DUO_DEALER_KEYS = frozenset({"gatot", "vulcanus", "gatot_state", "gatot_levels", "royal_legion_level"})
+_DUO_TARGET_KEYS = frozenset({"gatot", "gatot_state", "gatot_levels", "royal_legion_level"})
+POOL_SCOPES = ("class", "side", "stack")
 
 
 @dataclass(frozen=True)
 class Options:
-    """Every reading the engine can take.  The defaults are the R0 engine; `closed_form()` is the exact
-    replication of stage5_composition.predict_battle (used to prove the turn loop reproduces the law)."""
+    """Every reading the engine can take.  The defaults are the engine's reading (R0, with R3's multi-class
+    composition); `closed_form()` is the exact replication of stage5_composition.predict_battle (used to prove the
+    turn loop reproduces the law)."""
     count_law: str = "linear_unless_gatot"   # | "legacy" (every N>1 target tanked, the validators' W6)
     dealer_output: str = "live"              # | "start": every dealer fires at its starting count until
                                              #   the race ends -- the closed form's shortcut
     pooling_branch: str = "C"                # beyond the measured pooling range: "C" (the rule) |
                                              #   "L" (diagnostic) | "sqrt" (closed-form replication)
     fold_mode: str = "average"               # | "cadence" | "h6_model" (kits.FOLD_MODES)
-    composition: str = "stage5"              # | "hp_limited" (branch, ASSUMED)
+    composition: str = "front"               # R3 default: front-class absorption, HP-limited overflow, the
+                                             #   duo's tanking / mop-up only in its measured regime |
+                                             #   "front_hp" (HP-limited everywhere, the T6b reading) |
+                                             #   "stage5" (the R0 / R2 dispatch = the closed form's) |
+                                             #   "hp_limited" (R0 branch, per-stack overflow)
     cells_mode: str = "stage6"               # | "derived_r6" (disabled R6 candidates, branch only)
     gatot_s_curve: bool = False              # the FITTED hero-led S-curve: OFF by default (review 2026-10-02)
     gatot_budget: str = "off"                # the Gatot budget absorb for hero-less dealers: "off" (DEFAULT,
@@ -111,8 +150,14 @@ class Options:
     until_wiped: bool = False                # ONE-direction runs only: no cap -- run until the target side is
                                              #   wiped (or provably never is): the INDEPENDENT clocks the
                                              #   router's notes report (no winner is read from them)
-    pool_scope: str = "stack"                # beyond-measured pooling per dealer STACK (as the closed form
-                                             #   pools) | "side": the side's live total, shared by count
+    pool_scope: str = "class"                # R3 (eval-R3 condition 1): the stacks of one CLASS of a side are
+                                             #   pooled together (regime from the class's starting total, P
+                                             #   from its live total) and share the class's P by count, so the
+                                             #   same troops filed in different stacks give the same battle |
+                                             #   "side": beyond the measured range the side's live total pooled
+                                             #   once, shared by count (the R0 branch; class vs side scope is
+                                             #   ASSUMED, decided by the pooling-scope ladder) | "stack": per
+                                             #   dealer STACK (R0 / R2, the closed form's pooling)
     seed: int = 0                            # R2: the CRN seed of the hero channels' chance rolls (a battle
                                              #   without a chance skill draws nothing: one run = every run)
     apply_kits: bool = True                  # False = the kit-free law of validator sections A6/B6/C6
@@ -127,7 +172,8 @@ class Options:
         1/(CAP+1) counted as damage (the closed form's artifact: a capped front still dies at
         ceil(33/78 x 1501) = 636 when it tanks) -- replication only, never an engine reading."""
         return cls(count_law=count_law, dealer_output="start", pooling_branch="sqrt",
-                   gatot_s_curve=gatot_s_curve, gatot_budget="start", cap_sentinel_as_damage=True)
+                   gatot_s_curve=gatot_s_curve, gatot_budget="start", cap_sentinel_as_damage=True,
+                   composition="stage5", pool_scope="stack")
 
 
 @dataclass
@@ -149,6 +195,7 @@ class Result:
     naive: dict = field(default_factory=dict)          # {"att"|"def": abstain flag} of a direction that raced
                                                        #   NAIVELY (shield-free lower bound) into a Gatot target
     hero_triggers: dict = field(default_factory=dict)  # R2: {(side, role, hero, slot): fire events} of the channels
+    regimes: dict = field(default_factory=dict)        # R3: {"att"|"def": that side's target regime}
 
     @property
     def scored_winner(self):
@@ -188,6 +235,8 @@ class _Side:
         self.fronts = [s for s in self.stacks if s.cls == self.front_cls]
         self.backs = [s for s in self.stacks if s.cls != self.front_cls]
         self.regime = None
+        self.duo_regime = False                # R3: tanking because the side is in the MEASURED duo regime
+        self.focus = {}                        # R3 "front" regime: class -> the stack whose troop is being hit
         self.deaths = []                       # [(turn, cls)]
         self.t_cross_last = None
         # tanking state
@@ -213,11 +262,64 @@ class _Side:
             self.t_cross_last = t_cross
 
 
-def _target_regime(side: _Side, opt: Options, anchored: bool) -> str:
-    """stage5_composition.army_kill_timeline's dispatch, verbatim, plus the hp_limited branch."""
+def _gatot_copy(kit) -> str | None:
+    """The Gatot COPY a kit names ("mueller" / "alpaca" / "farseer"; the 6.5 instrument tokens mapped), None when
+    the kit carries no copy (gatot=True, as every app profile does)."""
+    token = (kit or {}).get("gatot")
+    if not isinstance(token, str):
+        return None
+    return comp._LEGACY_TOKEN_COPY.get(token, token)
+
+
+def _duo_regime(dealer: _Side | None, side: _Side) -> bool:
+    """R3 (eval-R3 condition 2): is `side`, dealt into by `dealer`, EXACTLY the measured composition regime
+    (stage5_composition docstring: Meuller_Alpaca_v5_8_Battle + the 2v2 + the manual ladders)?
+
+    Dealer: the ALPACA duo, a KNOWN copy -- one T1 Gatot-led Infantry and one T1 Vulcanus-led Marksman, one unit each
+    (FC1 or FC not recorded: the corpus records the same duo both ways), no other hero.  A profile never carries
+    the copy, so no app input is ever in the regime.  Target: MUELLER's AURA'D Gatot-led T1 front (copy and state
+    as stage5_composition._gatot_resolve reads them; no other hero), on a measured rung: an Infantry stack of N in
+    DUO_FRONT_RUNGS, or ONE Infantry plus one backline stack (Lancer or Marksman) of k in DUO_BACKLINE_RUNGS.
+    Anything else -- a hero-less or other-hero front, another Gatot copy, an unknown copy, k = 6..9 -- is outside
+    the regime: the "front" reading, ASSUMED, no tanking factor and no cadence.  (The naked pair at N = 2 was
+    measured in ANCHOR mode only: the stage-5 dispatch keeps it there.)"""
+    if dealer is None or not dealer.kit or not side.kit:
+        return False
+    dk, tk = dealer.kit, side.kit
+    if _gatot_copy(dk) != "alpaca" or not dk.get("vulcanus") or set(dk) - _DUO_DEALER_KEYS:
+        return False
+    if set(tk) - _DUO_TARGET_KEYS:
+        return False
+    shape = sorted((s.cls, s.tier, s.n0) for s in dealer.stacks)
+    if shape != [("Infantry", 1, 1), ("Marksman", 1, 1)] or any(s.fc not in (None, 1) for s in dealer.stacks):
+        return False
+    if any(s.tier != 1 for s in side.stacks) or side.front_cls != "Infantry" or len(side.fronts) != 1:
+        return False
+    copy, state, _flags = comp._gatot_resolve(tk, side.fronts[0].as_dict())
+    if (copy, state) != ("mueller", "aurad"):
+        return False
+    n_front = side.fronts[0].n0
+    if not side.backs:
+        return n_front in DUO_FRONT_RUNGS
+    return (n_front == 1 and len(side.backs) == 1 and side.backs[0].cls in ("Lancer", "Marksman")
+            and side.backs[0].n0 in DUO_BACKLINE_RUNGS)
+
+
+def _target_regime(side: _Side, opt: Options, anchored: bool, dealer: _Side | None = None) -> str:
+    """R3 (`composition` "front" / "front_hp", count_law "linear_unless_gatot", not anchored): single | the
+    measured duo regime's tanking ("front" only) | linear (one class in one stack, not Gatot-led) | front.
+    Otherwise stage5_composition.army_kill_timeline's dispatch, verbatim, plus the R0 hp_limited branch (the
+    closed form, the validators' legacy count law and the stage-5 anchor mode keep it)."""
     n_back = sum(s.n0 for s in side.backs)
     if side.n_total0 == 1:
         return "single"
+    if opt.composition in R3_COMPOSITIONS and opt.count_law == "linear_unless_gatot" and not anchored:
+        if opt.composition == "front" and _duo_regime(dealer, side):
+            side.duo_regime = True
+            return "tanking"
+        if len(side.stacks) == 1 and not side.gatot_led:
+            return "linear"
+        return "front"
     if (opt.count_law == "linear_unless_gatot" and not anchored and n_back == 0
             and not side.gatot_led):
         return "linear"
@@ -252,6 +354,16 @@ def _record_gate_k(prov: Provenance, gflags):
                   "T6 edge value, verdict required invariant across the robustness span")
 
 
+class _Stream:
+    """R3: one part of a turn's damage onto a "front"-regime side -- the class it lands on first, and per live
+    target stack idx (undefended rate onto that stack, the damage in that stack's HP pools IF THE WHOLE STREAM
+    hit it).  `redirect`: the skill a redirected packet came from (None = the normal stream)."""
+    __slots__ = ("cls", "per", "redirect")
+
+    def __init__(self, cls, per, redirect=None):
+        self.cls, self.per, self.redirect = cls, per, redirect
+
+
 # =========================================================================== one race direction
 class _Direction:
     """Dealer side X -> target side Y: the per-turn incoming damage (rates cached by X's live counts)."""
@@ -270,11 +382,13 @@ class _Direction:
         self.naive_flag = None      # abstain flag of a naive (shield-free, lower-bound) clock, or None
         self.abstain = None
         self.regimes = {}           # dealer stack idx -> pooling regime
+        self.multi_front = False    # R3: the target's Gatot-led front has more than one unit
         self.sched = lab.schedule_from_kit(self.target_kit) if anchor is None else None
 
     # ------------------------------------------------------------------ the Gatot target
     def _gatot_setup(self, copy, state):
-        """A Gatot-led single-unit Infantry front that is NOT inert (aura'd, or copy / state unresolved).
+        """A Gatot-led Infantry front that is NOT inert (aura'd, or copy / state unresolved): one unit, or -- R3,
+        eval-R3 condition 2 -- several units (`self.multi_front`: the same handling; the one-unit gate models abstain).
 
         Design 4.4 (as applied after eval-R0): the budget model is contradicted under HP mode on its own
         solve rows, so by DEFAULT a hero-less dealer races the plain law into the Gatot unit -- a LOWER
@@ -310,6 +424,11 @@ class _Direction:
             return None
 
         def frozen_gate(kind):
+            if self.multi_front:
+                self.abstain = {"flag": "gatot_gate_unmodeled",
+                                "detail": "a multi-unit Gatot-led front: the budget / S-curve gates are one-unit "
+                                          "models"}
+                return "stop"
             if len(X.stacks) > 1:
                 self.abstain = {"flag": "gatot_gate_unmodeled",
                                 "detail": "multi-stack dealer side vs an aura'd Gatot target: volley pooling "
@@ -351,6 +470,16 @@ class _Direction:
                       "solved from T1_102 + T3_R11 (stage6_gatot.SINGLE_IDS)")
             return None
         if dk.get("gatot"):
+            if (len(X.stacks) > 1 and opt.composition in R3_COMPOSITIONS and opt.gatot_unresolved == "guard"
+                    and not budget_on):
+                # R3: a Gatot-led dealer side of several stacks (the frozen kit abstains, "volley pooling across
+                # mixed stacks is unmeasured").  Every stack races the plain law into the Gatot unit: the Gatot-led
+                # Infantry stack's plain law is MEASURED for a lone dealer, and any Gatot effect on the other
+                # stacks can only lengthen the side's clock -- the hero-less dealer's lower-bound rule
+                return naive("gatot_shield_mechanism_unknown",
+                             "R3: a Gatot-led dealer side of several stacks races the plain law with every stack "
+                             "(a lower bound: the shield's effect on the stacks without the Gatot lead is unknown "
+                             "and can only lengthen the clock); the router's frozen rule is unchanged")
             if not resolved:
                 return frozen_unresolved()
             if len(X.stacks) > 1:                          # the frozen kit's mixed-stack abstain
@@ -381,13 +510,22 @@ class _Direction:
 
     # ------------------------------------------------------------------ static set-up
     def setup(self):
-        X, Y, prov = self.X, self.Y, self.prov
+        X, Y, prov, opt = self.X, self.Y, self.prov, self.opt
         front = Y.fronts[0]
+        n_front_cls = sum(s.n0 for s in Y.fronts)          # R3: the front CLASS (all its stacks)
         tk = self.target_kit
-        gatot_target = bool(front.cls == "Infantry" and front.n0 == 1 and tk and tk.get("gatot")
-                            and self.anchor is None)
-        if (front.cls == "Infantry" and front.n0 > 1 and tk and tk.get("gatot")):
-            prov.flag("gatot_kit_multiunit_unmodeled (plain law on a multi-unit Gatot-led front)")
+        gatot_front = bool(front.cls == "Infantry" and tk and tk.get("gatot") and self.anchor is None)
+        # R3 (eval-R3 condition 2): a MULTI-unit Gatot-led front goes through the same Gatot handling as a one-unit
+        # front -- the dealer's shield-free clock is a lower bound under the monotonicity guard -- instead of the
+        # R0 / R2 plain law; the budget and S-curve gates (one-unit models) abstain on it
+        self.multi_front = gatot_front and n_front_cls > 1
+        gatot_target = gatot_front and (n_front_cls == 1 or opt.composition in R3_COMPOSITIONS)
+        if self.multi_front:
+            if opt.composition in R3_COMPOSITIONS:
+                prov.flag("gatot_front_multiunit: the dealer's shield-free clock is a lower bound under the "
+                          "monotonicity guard (R3)")
+            else:
+                prov.flag("gatot_kit_multiunit_unmodeled (plain law on a multi-unit Gatot-led front)")
         if gatot_target:
             copy, state, det = comp._gatot_resolve(tk, front.as_dict())
             for f in det:
@@ -397,15 +535,36 @@ class _Direction:
                           "12 MuellerAlpaca T1 rows, D4 (stage6_hero_state)")
             elif self._gatot_setup(copy, state) == "stop":
                 return
+        # R3 (eval-R3 condition 1): with the class / side scope a stack's pooling regime is read from its CLASS's
+        # starting total, so the same troops filed in different stacks classify alike
+        cls_n0: dict = {}
         for s in X.stacks:
-            reg = pooling.classify(s.n0, X.n_total0, Y.n_total0,
+            cls_n0[s.cls] = cls_n0.get(s.cls, 0) + s.n0
+        for s in X.stacks:
+            n0 = s.n0 if opt.pool_scope == "stack" else cls_n0[s.cls]
+            reg = pooling.classify(n0, X.n_total0, Y.n_total0,
                                    gatot_gate=self.gate_kind in ("budget", "scurve"),
                                    target_regime=Y.regime)
             self.regimes[s.idx] = reg
-            for name, status, src in pooling.regime_rules(reg, self.opt.pooling_branch):
+            for name, status, src in pooling.regime_rules(reg, opt.pooling_branch):
                 prov.rule(name, status, src)
             if reg == pooling.BEYOND:
-                prov.flag(f"pooling_beyond_measured: {X.name} {s.cls} x{s.n0} -> {Y.name} ({Y.n_total0} units)")
+                prov.flag(f"pooling_beyond_measured: {X.name} {s.cls} x{n0} -> {Y.name} ({Y.n_total0} units)")
+        # the scope is an assumption only where it changes P: a class filed in several stacks, or a side of several
+        # classes pooled beyond the measured range (class vs side scope)
+        split_cls = len(cls_n0) < len(X.stacks)
+        beyond_mixed = len(cls_n0) > 1 and pooling.BEYOND in self.regimes.values()
+        if opt.pool_scope != "stack" and (split_cls or beyond_mixed):
+            if opt.pool_scope == "class":
+                prov.rule("pooling scope (R3): the stacks of one class pool together and share the class's P by "
+                          "count; classes pool separately", "ASSUMED",
+                          "split invariance (eval-R3 condition 1); class against side scope is decided by the "
+                          "pooling-scope ladder (round-2 red team: 300 hero-less T1 Inf+MM vs 480 T1 Inf)")
+            else:
+                prov.rule("pooling scope (branch): beyond the measured range the side's live total pools once, "
+                          "shared by count", "ASSUMED",
+                          "the R0 pool_C_side_scope branch; decided by the pooling-scope ladder (round-2 red team: "
+                          "300 hero-less T1 Inf+MM vs 480 T1 Inf)")
         # first evaluation: records the cells, surfaces a gate abstain before turn 1
         if self.anchor is None:
             _, ab = self.rate_onto(front, start=True)
@@ -434,6 +593,9 @@ class _Direction:
         rate, abstain = 0.0, None
         parts = []
         n_side = sum(counts)
+        n_cls: dict = {}                       # R3: each class's live total (class / side scope)
+        for s, n in zip(X.stacks, counts):
+            n_cls[s.cls] = n_cls.get(s.cls, 0) + n
         for s, n in zip(X.stacks, counts):
             if n <= 0:
                 continue
@@ -461,10 +623,16 @@ class _Direction:
                 continue
             t1 = cells.t_unit(s.as_dict(), tdict, self.plan.const, k, gw, gl)
             reg = self.regimes[s.idx]
+            nc = n_cls[s.cls]
             if opt.pool_scope == "side" and reg == pooling.BEYOND and len(X.stacks) > 1:
                 # BRANCH: the side's live total pooled once, shared among its stacks by count
                 p = pooling.pool(reg, opt.pooling_branch, n_side, self.n_a0, self.n_b0) * n / n_side
+            elif opt.pool_scope != "stack" and nc != n:
+                # R3 class scope (also the side branch's measured regimes): the class's live total pooled once,
+                # the stack taking its share by count -- a class filed in several stacks pools as one stack
+                p = pooling.pool(reg, opt.pooling_branch, nc, self.n_a0, self.n_b0) * n / nc
             else:
+                # one stack in its class (or the R0 / R2 per-stack scope): the R0 expression, bit for bit
                 p = pooling.pool(reg, opt.pooling_branch, n, self.n_a0, self.n_b0)
             rate += p / t1
             parts.append((s, p / t1))
@@ -487,6 +655,8 @@ class _Direction:
         Y = self.Y
         if Y.alive == 0 or self.X.alive == 0:
             return None
+        if Y.regime == "front":
+            return self._front_streams(turn)
         if Y.regime == "tanking":
             if Y.tank_i >= len(Y.tank_factors):
                 if self.chan is not None and self.chan.packets(self.X.name):
@@ -508,12 +678,74 @@ class _Direction:
             return target, rate, self._channel_inc(turn, target)
         return target, rate, self.inc_at(turn, target.cls, rate)
 
-    def _channel_inc(self, turn, target: _Stack):
+    def _front_streams(self, turn):
+        """R3: the turn's damage onto a "front"-regime side, as [_Stream] (None = an abstain).  The NORMAL stream
+        starts on the FRONT class -- the first class in absorption order with a live troop (Y.stacks are in that
+        order, stage5_composition._norm_army) -- and carries every dealer stack's law damage (rates of several
+        dealer stacks onto one target ADD) plus the hero packets aimed at the struck class.  It is evaluated onto
+        EVERY live stack, so the part beyond the front class's last troop can flow on (`_apply_front`).  A hero
+        packet whose skill names another live class is a separate REDIRECTED stream (`_redirects`)."""
+        Y = self.Y
+        live = [s for s in Y.stacks if s.n > 0]
+        front_cls = live[0].cls
+        normal = {}
+        for s in live:
+            rate, ab = self.rate_onto(s)
+            if ab is not None:
+                self.abstain = ab
+                return None
+            if self.chan is not None:
+                inc = self._channel_inc(turn, s, struck_cls=front_cls, redirect=True)
+            else:
+                inc = self.inc_at(turn, s.cls, rate)
+            normal[s.idx] = (rate, inc)
+        streams = [_Stream(front_cls, normal)]
+        if self.chan is not None:
+            streams += self._redirects(turn, live, front_cls)
+        return streams
+
+    def _redirects(self, turn, live, front_cls):
+        """R3 redirect machinery: a damage packet whose skill names a live class other than the struck front class
+        ("the target" rows, Cara S3; the Ambusher extra attack is a TROOP skill, R4) lands on THAT class -- one troop
+        at a time like any stream (`_apply_front`), its excess flowing on in absorption order.  Every redirected
+        packet is flagged: the redirect rules themselves are validated in R4."""
+        chan, X, Y = self.chan, self.X, self.Y
+        out = []
+        alive_cls = {s.cls for s in live}
+        for src_cls, amount, t_cls, nxt, sk in chan.packets(X.name):
+            if t_cls not in CLASS_ORDER or t_cls == front_cls or t_cls not in alive_cls:
+                continue
+            mult_rows = {}
+            for s in live:
+                r_src = sum(r for d, r in self.rate_parts(s) if d.cls == src_cls)
+                if r_src <= 0:
+                    mult_rows[s.idx] = (0.0, Fraction(0))
+                    continue
+                inst = chan.instant_dt(nxt, s.cls)
+                mag = amount * chan.factor(X.name, src_cls, s.cls, DamageCategory.SKILLS)
+                if inst:
+                    mag *= max(0.0, 1.0 + inst)
+                term = Fraction(r_src) * Fraction(mag)
+                mult = self.plan.per_turn(turn, s.cls)
+                if mult != 1.0:
+                    term *= Fraction(mult)
+                mult_rows[s.idx] = (r_src, term)
+            self.prov.flag(f"{X.name}: {sk.owner} {sk.slot} packet REDIRECTED to {t_cls} (front {front_cls}): applied "
+                           f"by the R3 redirect machinery -- the redirect rules are R4")
+            self.prov.rule("redirected packet lands on the class its skill names (R3 machinery)", "ASSUMED",
+                           "design 4.2 ('the target', Cara S3, the Ambusher extra attack); validated in R4")
+            out.append(_Stream(t_cls, mult_rows, redirect=f"{sk.owner} {sk.slot}"))
+        return out
+
+    def _channel_inc(self, turn, target: _Stack, struck_cls=None, redirect=False):
         """R2: the turn's incoming damage with the hero channels -- per dealer stack (a stack's channel factor
         depends on its class): its law rate x the fold plan x the damage-taken schedule x the channel factor,
         a paused class adding nothing; plus the damage packets of the skills that fired (skill % x that
-        stack's law rate onto the target, the SKILLS channel, the 'next attack' curse), with NO K_skill."""
+        stack's law rate onto the target, the SKILLS channel, the 'next attack' curse), with NO K_skill.
+        R3: `struck_cls` = the class the turn strikes (default: the target's own); a packet aimed at another
+        class is left to `_redirects` when `redirect` (the "front" regime), else flagged and not applied (R2)."""
         chan, X, Y = self.chan, self.X, self.Y
+        struck_cls = target.cls if struck_cls is None else struck_cls
         parts = self.rate_parts(target)
         mult = self.plan.per_turn(turn, target.cls)
         sched = Fraction(self.sched.pass_at(turn)) if self.sched is not None else None
@@ -531,10 +763,13 @@ class _Direction:
                 term *= Fraction(f)
             inc += term
         for src_cls, amount, t_cls, nxt, sk in chan.packets(X.name):
-            if t_cls is not None and t_cls != target.cls:
+            if t_cls is not None and t_cls != struck_cls:
+                if redirect and t_cls in CLASS_ORDER:
+                    continue                                   # R3: `_redirects` lands it on its class
                 if any(st.cls == t_cls and st.n > 0 for st in Y.stacks):
                     self.prov.flag(f"{X.name}: {sk.owner} {sk.slot} packet aimed at {t_cls}, not the struck front "
-                                   f"{target.cls}: not applied (multi-class targeting is R3)")
+                                   f"{struck_cls}: not applied (the {Y.regime} regime has no per-class "
+                                   f"accumulator to land it on)")
                 continue
             r_src = sum(r for s, r in parts if s.cls == src_cls)
             if r_src <= 0:
@@ -590,6 +825,9 @@ def _apply(Y: _Side, d: _Direction, turn: int, packet, dealer_alive_at_start: bo
         Y.mopup = [(t, s) for (t, s) in Y.mopup if t != turn]
     if packet is None:
         return False
+    if Y.regime == "front":
+        _apply_front(Y, packet, turn)
+        return False
     target, rate, inc = packet
     guard = _EPS * Fraction(rate)
     if Y.regime in ("single", "linear"):
@@ -620,11 +858,13 @@ def _apply(Y: _Side, d: _Direction, turn: int, packet, dealer_alive_at_start: bo
 
 
 def _schedule_mopup(Y: _Side, d: _Direction, t_front: int):
-    """stage5_composition's backline mop-up: death j at t_front + max(ceil(4j/3), latency)."""
+    """stage5_composition's backline mop-up: death j at t_front + max(ceil(4j/3), latency).  The latency is the
+    MEASURED one (MM 2 / Lan 3) in anchor mode and in R3's measured duo regime; elsewhere (the closed form's law
+    mode, `composition="stage5"`) the law's single-unit clock ceil(1/r) onto the backliner."""
     Y.t_front = t_front
     j = 0
     for u in Y.backs:
-        if d.anchor is not None:
+        if d.anchor is not None or Y.duo_regime:
             latency = comp.MOPUP_SINGLE_LATENCY[u.cls]
         else:
             r_u, _ = d.rate_onto(u)
@@ -666,6 +906,85 @@ def _apply_hp_limited(Y, d, turn, target, rate, inc):
         rate = r2
 
 
+def _standing(s: _Stack, guard) -> int:
+    """Troops of stack s not yet killed by the damage landed so far (this turn's included)."""
+    return s.n0 - min(s.n0, math.floor(s.cum + guard.get(s.idx, 0)))
+
+
+def _focus(Y: _Side, cls: str, normal: dict, guard):
+    """R3: the stack of class `cls` whose troop the class's incoming is on.  The current focus while its troop
+    stands (one troop at a time, as within one stack: the measured linear count); else the stack with the MOST
+    STANDING TROOPS, ties to the troop that dies sooner (the larger undefended rate onto it), then the stack order
+    (only identical stacks can tie there, and they give identical deaths).  None = the class is gone.
+    ASSUMED, and a CHOICE (eval-R3): it LEVELS the stacks' standing counts -- with 9 T1 + 1 T3 the T3 dies last
+    (#10 of 10; a uniformly random pick averages #5.5) -- so a stronger minority tier survives longest.  Weakest-
+    first / strongest-first are the alternatives; the deciding lab row is a mixed-tier class whose surviving tier
+    changes the reverse clock (STAGE8R_R3_REPORT.md 2.4)."""
+    cur = Y.focus.get(cls)
+    if cur is not None and cur.idx in normal and _standing(cur, guard) > 0:
+        return cur
+    cands = [s for s in Y.stacks if s.cls == cls and s.idx in normal and _standing(s, guard) > 0]
+    if not cands:
+        Y.focus[cls] = None
+        return None
+    best = max(cands, key=lambda s: (_standing(s, guard), normal[s.idx][0], -s.idx))
+    Y.focus[cls] = best
+    return best
+
+
+def _apply_front(Y: _Side, streams, turn: int):
+    """R3, the "front" regime: land the turn's streams on Y's per-stack HP accumulators, then record the deaths.
+
+    A stream is a whole turn's damage: a fraction f of it puts f x inc pools on the troop it hits (inc = the
+    stream's damage in that stack's pools).  It lands on its first class (the front, or a redirected packet's
+    named class), then flows on in absorption order:
+      * within a class it is on ONE troop at a time (`_focus`): a troop dies once it has taken one pool of its own
+        stack (its own per-unit clock); the rest of the stream goes to the next troop IN THE SAME TURN, so nothing
+        is dropped at a troop or stack boundary (one stack = the measured linear count, ceil(k x t_unit); two
+        identical stacks = one merged stack);
+      * what is left once the whole class is dead flows to the next class IN THE SAME TURN (HP-limited, the
+        ASSUMED army-scale reading of design 4.5); beyond the last class it has nothing to hit.
+    Exact Fractions.  A troop dies when acc + f x inc + guard >= its whole-troop mark (the whole-turn float guard of
+    `_apply`, EPS x the normal stream's undefended rate onto that stack).  Casualties are recorded after every
+    stream has landed (simultaneous resolution)."""
+    normal = streams[0].per
+    guard = {idx: _EPS * Fraction(rate) for idx, (rate, _inc) in normal.items()}
+    before = {s.idx: s.cum for s in Y.stacks}
+    for st in streams:
+        order = [st.cls] + [c for c in CLASS_ORDER if c != st.cls]
+        left = Fraction(1)
+        for cls in order:
+            while left > 0:
+                s = _focus(Y, cls, normal, guard)
+                if s is None:
+                    break
+                inc = st.per[s.idx][1]
+                if inc <= 0:                       # nothing of this stream lands on the troop it is on
+                    left = Fraction(0)
+                    break
+                mark = (s.n0 - _standing(s, guard)) + 1        # the whole-troop mark of the troop it is on
+                if s.cum + left * inc + guard[s.idx] >= mark:
+                    used = min(left, (mark - s.cum) / inc)
+                    s.cum += used * inc
+                    left -= used
+                    Y.focus[cls] = None                        # that troop is dead: the next one is chosen
+                else:
+                    s.cum += left * inc
+                    left = Fraction(0)
+            if left <= 0:
+                break
+    for s in Y.stacks:
+        if s.n <= 0:
+            continue
+        k_total = min(s.n0, math.floor(s.cum + guard.get(s.idx, 0)))
+        new = k_total - s.dead
+        if new > 0:
+            added = s.cum - before[s.idx]
+            # sub-turn crossing of the stack's last death this turn (diagnostic, as `_apply`)
+            tc = (turn - 1) + (Fraction(k_total) - before[s.idx]) / added if added > 0 else Fraction(turn)
+            Y.record(turn, s, new, float(tc))
+
+
 def _fast_forward(d: _Direction, Y: _Side, turn: int, packet, limit):
     """ONE-direction runs only (the dealer side takes no damage, so its output never changes): the number of
     turns that can be added at once before the next event, None when the target can never die.
@@ -687,6 +1006,8 @@ def _fast_forward(d: _Direction, Y: _Side, turn: int, packet, limit):
         return skip if limit is None else min(skip, max(0, limit - turn))
     if packet is None:
         return 0
+    if Y.regime == "front":
+        return _fast_forward_front(d, Y, turn, packet, limit)
     target, rate, inc = packet
     if rate <= 0:
         return None                                                         # nothing ever lands
@@ -708,6 +1029,35 @@ def _fast_forward(d: _Direction, Y: _Side, turn: int, packet, limit):
             Y.phase += k * inc_p
         else:
             target.cum += k * inc_p
+    return k * period
+
+
+def _fast_forward_front(d: _Direction, Y: _Side, turn: int, streams, limit):
+    """`_fast_forward` for the "front" regime (one direction, no hero channels: the normal stream only).  Until the
+    troop the front class is on dies, the whole per-turn damage (repeating every P turns) lands on that one troop of
+    stack s, so no death falls inside k whole periods iff acc_s + k x inc_P + guard_s < its whole-troop mark -- the
+    test `_apply_front` makes turn by turn (no death means no change of focus and no overflow).  The largest such k
+    is jumped; a troop that never takes damage (rate 0) never dies (None)."""
+    st = streams[0]
+    guard = {idx: _EPS * Fraction(rate) for idx, (rate, _inc) in st.per.items()}
+    s = _focus(Y, st.cls, st.per, guard)              # the same deterministic choice `_apply_front` makes
+    if s is None:
+        return 0
+    rate, inc = st.per[s.idx]
+    if rate <= 0:
+        return None                                   # the troop the front is on never takes damage
+    start, period = d.periodicity()
+    if turn < start:
+        return 0
+    inc_p = inc if period == 1 else sum((d.inc_at(turn + j, s.cls, rate) for j in range(period)), Fraction(0))
+    if inc_p <= 0:
+        return None
+    need = Fraction(s.n0 - _standing(s, guard) + 1) - s.cum - guard[s.idx]
+    k = max(1, math.ceil(need / inc_p)) - 1
+    if limit is not None:
+        k = min(k, max(0, (limit - turn) // period))
+    if k > 0:
+        s.cum += k * inc_p
     return k * period
 
 
@@ -774,7 +1124,13 @@ def _rules_static(prov: Provenance, att: _Side, dfn: _Side, opt: Options):
             other = dfn if side is att else att
             duo = (other.kit and other.kit.get("gatot") and other.kit.get("vulcanus")
                    and {s.cls for s in other.stacks} == {"Infantry", "Marksman"})
-            if side.gatot_led and duo:
+            if side.duo_regime:
+                prov.rule("composition (R3): sequential tanking 33/54/57 of 78 + mop-up 4/3 turns/unit, latency "
+                          "MM 2 / Lan 3 -- inside its measured regime only", "MEASURED",
+                          f"the Alpaca duo against Mueller's aura'd Gatot-led T1 front: Infantry x{DUO_FRONT_RUNGS} "
+                          f"or 1 Infantry + {DUO_BACKLINE_RUNGS} backliners of one class (stage5_composition "
+                          f"docstring: the N-Infantry ladder and the MM / Lancer mop-up ladders; design L14 / L15)")
+            elif side.gatot_led and duo:
                 prov.rule("composition: sequential tanking 33/54/57 of 78 + mop-up 4/3 turns/unit",
                           "MEASURED", "Gatot-led front vs the Alpaca duo only (stage5_composition, "
                                       "design L14/L15)")
@@ -785,6 +1141,30 @@ def _rules_static(prov: Provenance, att: _Side, dfn: _Side, opt: Options):
         elif side.regime == "hp_limited":
             prov.rule("composition: per-class HP accumulators, overflow cascades within the turn",
                       "ASSUMED", "GAME_RULES 2026-07-02 rule 4; design 4.5 (army-scale reading)")
+        elif side.regime == "front":
+            prov.rule("targeting (R3): every dealer stack hits the enemy FRONT class; the backline is untouched "
+                      "until the front class is gone", "MEASURED",
+                      "GAME_RULES s.4; design G8 / 4.5 (the absorption order, measured in the duo regime)")
+            if side.backs:
+                prov.rule("overflow (R3): the damage beyond the front class's last troop flows to the next class in "
+                          "the same turn (HP-limited; no mop-up cadence, no tanking factor)", "ASSUMED",
+                          "design 4.5: the army-scale reading until T6b; GAME_RULES 2026-07-02 rule 4 ('mid-turn "
+                          "retargeting is immediate when a class falls'); the cadence is measured in the duo "
+                          "regime only")
+            if side.gatot_led and not side.backs and len(side.stacks) == 1:
+                prov.rule("target count (R3): a Gatot-led multi-unit side outside the duo regime takes N x t_unit "
+                          "(no tanking factor)", "ASSUMED",
+                          "the tanking factors are measured against the Alpaca duo only (stage5_composition); the "
+                          "linear count is measured on non-Gatot targets (design L13)")
+            if len({s.cls for s in side.stacks}) < len(side.stacks):
+                prov.rule("mixed tiers (R3): a class of several stacks is hit one troop at a time; the next troop "
+                          "comes from the stack with the most standing troops (ties: the troop that dies sooner); "
+                          "each troop dies on its own stack's per-unit clock, a death's excess goes to the next "
+                          "troop in the same turn", "ASSUMED",
+                          "one troop at a time = the measured linear count of one stack (design L13); the stack "
+                          "choice LEVELS the stacks (a stronger minority tier dies last) -- a choice, decided by a "
+                          "lab row whose surviving tier changes the reverse clock; two identical stacks give one "
+                          "merged stack; no tier order within a class is measured")
 
 
 def simulate(att_army, def_army, att_kit=None, def_kit=None, options: Options | None = None) -> Result:
@@ -807,8 +1187,9 @@ def simulate(att_army, def_army, att_kit=None, def_kit=None, options: Options | 
     att, dfn = _Side("att", A, att_kit), _Side("def", D, def_kit)
     n_a0, n_b0 = att.n_total0, dfn.n_total0
     anchor_att, anchor_def = opt.anchor_t_solo
-    att.regime = _target_regime(att, opt, anchor_att is not None)
-    dfn.regime = _target_regime(dfn, opt, anchor_def is not None)
+    att.regime = _target_regime(att, opt, anchor_att is not None, dealer=dfn)
+    dfn.regime = _target_regime(dfn, opt, anchor_def is not None, dealer=att)
+    regimes = {"att": att.regime, "def": dfn.regime}
     for side in (att, dfn):
         if side.regime == "tanking":
             side.tank_factors = _tank_factors(side)
@@ -838,7 +1219,8 @@ def simulate(att_army, def_army, att_kit=None, def_kit=None, options: Options | 
                       "gatot_shield_mechanism_unknown", "needs_fitted_piece") for d in dirs.values()),
                   multi_stack_beyond=any(len(d.X.stacks) > 1 and pooling.BEYOND in d.regimes.values()
                                          for d in dirs.values()),
-                  naive={name: d.naive_flag for name, d in dirs.items() if d.naive_flag})
+                  naive={name: d.naive_flag for name, d in dirs.items() if d.naive_flag},
+                  regimes=regimes)
     if ab is not None:
         return Result("uncertain", None, {"attacker": None, "defender": None}, abstain=ab,
                       provenance=prov, options=opt, **flags_)

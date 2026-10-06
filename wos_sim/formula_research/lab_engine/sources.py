@@ -62,7 +62,9 @@ _CONSTRUCTION = {"rule pooling C": ["NanoMart_SetC_2v2", "NanoMart_10v10"]}
 _RULE_KEYS = (("pooling: beyond_measured (C)", "rule pooling C"),
               ("pooling: sqrt_measured", "rule pooling sqrt_measured"),
               ("target count: linear, ceil", "rule target count linear"),
-              ("composition: sequential tanking", "rule composition: sequential tanking"))
+              ("composition: sequential tanking", "rule composition: sequential tanking"),
+              # R3: the same stage-5 measurements, applied only inside their measured regime
+              ("composition (R3): sequential tanking", "rule composition: sequential tanking"))
 
 
 def _ids_with_prefixes(rows, prefixes):

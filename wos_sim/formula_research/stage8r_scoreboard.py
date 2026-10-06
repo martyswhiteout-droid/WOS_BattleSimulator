@@ -23,6 +23,12 @@ row); the R0 acceptance (2026-10-02 review): (a) every lab_baseline row the engi
 every kit-free row the closed form reproduces; the NanoMart count rows; SOURCE rows (the answer uses a
 cell solved from that same row = non-evidence); and, for information, stage6_validate's per-row sections
 recomputed through the engine.
+
+Sections [1]-[9b] (R0-R2) run the R2 composition reading (`composition="stage5"`, the closed form's dispatch)
+so they print exactly what they printed before R3.  Section [10] (R3) is the engine's default reading on every
+multi-class row (front-class absorption, HP-limited overflow, the duo's cadence only in its measured regime),
+with the R2 reading and the HP-limited "front_hp" reading beside it, the router's own reading, the T6b ladder
+readings, and the identity of the two readings on every other row.
 """
 from __future__ import annotations
 
@@ -40,8 +46,20 @@ from wos_sim.formula_research import stage6_tables as t6
 from wos_sim.formula_research import stage6_validate as v6
 from wos_sim.formula_research.lab_engine import Options, run_battle, simulate
 from wos_sim.formula_research.lab_engine import adapters, kits, sources
+from wos_sim.formula_research.lab_engine import engine as eng
 
 LAW = t6.law_funcs()
+#: R3: sections [1]-[9b] are the R0-R2 scoreboard, PINNED to the R2 reading (the stage-5 composition dispatch and
+#: per-stack pooling, the closed form's); they are byte-identical to R2 only because of this pin -- R3's default
+#: (front-class absorption, class-scope pooling) is section [10], with the two readings compared on every row
+R2_READING = {"composition": "stage5", "pool_scope": "stack"}
+
+
+def _opts(**kw) -> Options:
+    """The engine options of sections [1]-[9b]: the R2 composition reading plus `kw`."""
+    return Options(**{**R2_READING, **kw})
+
+
 #: heroes whose effect is a FIXED schedule already frozen in the law (review 2026-10-02 acceptance (b))
 FIXED_SCHEDULE_HEROES = {"seoyoon", "vulcanus"} | {"eleonora", "patrick", "ahmose"}
 REPRO, NOT_REPRO, ABSTAIN, NOT_EXPR = "REPRODUCED", "NOT REPRODUCED", "ABSTAIN", "NOT EXPRESSIBLE"
@@ -168,7 +186,7 @@ def replay_row(row, registry, baseline_ids):
 def _path(row, b, count_law, registry, extra_cf=None):
     att_total = sum(u["count"] for u in b["att_army"])
     def_total = sum(u["count"] for u in b["def_army"])
-    base = Options(count_law=count_law)
+    base = _opts(count_law=count_law)
     ans = run_battle(b["att_army"], b["def_army"], b["att_kit"], b["def_kit"], options=base,
                      unmodelled=b["unmodelled"])
     res, prov = ans["result"], ans["provenance"]
@@ -225,7 +243,7 @@ def _one_direction(dealer, target, opt):
 def section_rows(rows):
     """stage6_validate's per-row verdicts (its own helper functions) next to the engine's, same criterion."""
     out = {"A6": [], "B6": [], "C6": [], "H6": [], "E6": []}
-    kitfree = Options(apply_kits=False, directions=("att",))
+    kitfree = _opts(apply_kits=False, directions=("att",))
     for r in rows:                                      # A6 (validator section_a filter, verbatim)
         if r["determinism"] != "clean" or r["outcome"]["turns"] is None:
             continue
@@ -293,7 +311,7 @@ def section_rows(rows):
         bv = adapters.battle_from_corpus(r)
         # the H6 model IS the budget model: its branch, at the starting volley (one direction, no deaths)
         res = simulate(bv["att_army"], bv["def_army"], bv["att_kit"], bv["def_kit"],
-                       Options(directions=("att",), gatot_budget="start"))
+                       _opts(directions=("att",), gatot_budget="start"))
         lab_capped = res.capped
         lab_pass = lab_capped == b["capped"] and (b["capped"] or abs(res.turns - b["turns"]) <= 1)
         out["H6"].append((r["id"], val_pass, lab_pass, f"{key}: validator {'CAP' if pred_capped else f'{pred_t:.1f}'}"
@@ -302,9 +320,9 @@ def section_rows(rows):
     for key, rid in gk.SINGLE_IDS.items():              # H6 hero-led singles: need the FITTED S-curve
         r = gk._get(rows, rid)
         bv = adapters.battle_from_corpus(r)
-        res = simulate(bv["att_army"], bv["def_army"], bv["att_kit"], bv["def_kit"], Options(directions=("att",)))
+        res = simulate(bv["att_army"], bv["def_army"], bv["att_kit"], bv["def_kit"], _opts(directions=("att",)))
         fit = simulate(bv["att_army"], bv["def_army"], bv["att_kit"], bv["def_kit"],
-                       Options(directions=("att",), gatot_s_curve=True, fold_mode="h6_model"))
+                       _opts(directions=("att",), gatot_s_curve=True, fold_mode="h6_model"))
         obs = r["outcome"]["turns"]
         out["H6"].append((r["id"], True, fit.turns == obs and not fit.capped,
                           f"{key}: default (naive lower bound, one direction) {res.turns} | with the FITTED S-curve "
@@ -317,12 +335,12 @@ def section_rows(rows):
     for n, (rid, obs) in sorted(ladder.items()):
         res = simulate([{"cls": "Infantry", "tier": 1, "count": n, "eff": one}],
                        [{"cls": "Marksman", "tier": 1, "count": 1, "eff": one}], None, None,
-                       Options(apply_kits=False, directions=("def",), anchor_t_solo=(78.0, None)))
+                       _opts(apply_kits=False, directions=("def",), anchor_t_solo=(78.0, None)))
         out["E6"].append((rid, True, res.wipe_turn.get("att") == obs,
                           f"N={n} anchor 78: engine {res.wipe_turn.get('att')} | obs {obs}"))
     res = simulate([{"cls": "Infantry", "tier": 1, "count": 2, "eff": one}],
                    [{"cls": "Marksman", "tier": 1, "count": 1, "eff": one}], None, None,
-                   Options(apply_kits=False, directions=("def",), anchor_t_solo=(6.0, None)))
+                   _opts(apply_kits=False, directions=("def",), anchor_t_solo=(6.0, None)))
     out["E6"].append(("naked pair (anchor 6)", True, res.wipe_turn.get("att") == 8,
                       f"engine {res.wipe_turn.get('att')} | obs 8"))
     return out
@@ -403,11 +421,13 @@ def _channel_heroes(b) -> list:
 
 
 def _r2_run(b, seed=0):
-    return simulate(b["att_army"], b["def_army"], b["att_kit"], b["def_kit"], Options(seed=seed))
+    return simulate(b["att_army"], b["def_army"], b["att_kit"], b["def_kit"], _opts(seed=seed))
 
 
-def _loo_r2(row, b, res, status, registry, all_rows, derived_all):
-    """SOURCE / EVIDENCE by the lab gate's leave-one-out rule (lab_gate.SOURCE_RULE), on the channel engine."""
+def _loo_r2(row, b, res, status, registry, all_rows, derived_all, run=None):
+    """SOURCE / EVIDENCE by the lab gate's leave-one-out rule (lab_gate.SOURCE_RULE), on the channel engine (R2) or
+    on the engine reading `run` re-runs (R3: the default reading)."""
+    run = run or _r2_run
     hits = sources.sources_hit(res.provenance, row["id"], registry["cells"], registry["construction"])
     if not hits:
         return "EVIDENCE", "no cell or rule solved from the row"
@@ -428,7 +448,7 @@ def _loo_r2(row, b, res, status, registry, all_rows, derived_all):
     if status != REPRO:
         return "EVIDENCE", "re-solvable without the row; the row does not reproduce either way"
     with lab_gate._CellsOverridden(overrides):
-        again = _r2_run(b)
+        again = run(b)
     att_total = sum(u["count"] for u in b["att_army"])
     def_total = sum(u["count"] for u in b["def_army"])
     st2, _ = score(row, lab_answer(again, att_total, def_total), (again.abstain or {}).get("flag"))
@@ -580,8 +600,8 @@ def channel_identity(rows, names, opts):
                 continue
             if any(b0["unmodelled"][s] for s in ("att", "def")):
                 continue
-            x0 = simulate(b0["att_army"], b0["def_army"], b0["att_kit"], b0["def_kit"], Options())
-            x1 = simulate(b1["att_army"], b1["def_army"], b1["att_kit"], b1["def_kit"], Options())
+            x0 = simulate(b0["att_army"], b0["def_army"], b0["att_kit"], b0["def_kit"], _opts())
+            x1 = simulate(b1["att_army"], b1["def_army"], b1["att_kit"], b1["def_kit"], _opts())
             n += 1
             same += _key(x0) == _key(x1)
     return n, same
@@ -696,12 +716,326 @@ def r2_section(rows, registry):
             continue
         att_total = sum(u["count"] for u in b0["att_army"])
         def_total = sum(u["count"] for u in b0["def_army"])
-        x0 = simulate(b0["att_army"], b0["def_army"], b0["att_kit"], b0["def_kit"], Options())
+        x0 = simulate(b0["att_army"], b0["def_army"], b0["att_kit"], b0["def_kit"], _opts())
         x1 = _r2_run(b1)
         a0, a1 = lab_answer(x0, att_total, def_total), lab_answer(x1, att_total, def_total)
         print(f"      {r['id'][:66]:66} obs {fmt_obs(r):16} | frozen kit {fmt(a0):18} {score(r, a0)[0][:9]:9} | "
               f"channels {fmt(a1):18} {score(r, a1)[0][:9]:9}"
               + (f"  ({(x1.abstain or {}).get('flag')})" if a1 is None else ""))
+
+
+# =========================================================================== R3: multi-class sides (section [10])
+#: the R4b army-scale rows (one class per side; the brief's exp3a / 4 / 4b / 4c / 5 / 7, X1, X2 and exp1 / exp2)
+ARMY_SCALE_FOLDER = "ArmyScale_FullPanel_2026-07"
+#: the readings printed next to R3's default (class scope) on every multi-class row
+R3_READINGS = (("side scope", {"pool_scope": "side"}), ("R2 reading", dict(R2_READING)),
+               ("front_hp", {"composition": "front_hp"}))
+
+
+def multi_class(row) -> bool:
+    """A side with more than one class, or more than one stack of one class (mixed tiers)."""
+    for k in ("attacker", "defender"):
+        names = [c["cls"] for c in row[k].get("classes") or []]
+        if len(set(names)) > 1 or len(names) > len(set(names)):
+            return True
+    return False
+
+
+def multi_unit_gatot(row) -> bool:
+    """A Gatot-led side whose Infantry has more than one unit (R3 puts its front under the shield-free clock guard)."""
+    for k in ("attacker", "defender"):
+        side = row[k]
+        if any(h.get("hero") == "Gatot" for h in side.get("heroes") or []) and sum(
+                c["count"] for c in side.get("classes") or [] if c["cls"] == "Infantry") > 1:
+            return True
+    return False
+
+
+def _r3_battles(row) -> dict:
+    """{"val" | "gate": the battle, or the reason the row is not expressible on that path}."""
+    out = {}
+    for path in ("val", "gate"):
+        try:
+            if path == "val":
+                out[path] = adapters.battle_from_corpus(row)
+            else:
+                m, _ = lab_gate.row_matchup(row)
+                out[path] = adapters.battle_from_matchup(m)
+        except (adapters.CorpusInputMissing, lab_gate.NotExpressible) as e:
+            out[path] = str(e)
+    return out
+
+
+def _r3_run(b, **kw):
+    return simulate(b["att_army"], b["def_army"], b["att_kit"], b["def_kit"], Options(**kw))
+
+
+def _totals(b):
+    return sum(u["count"] for u in b["att_army"]), sum(u["count"] for u in b["def_army"])
+
+
+def _abstain_text(res) -> str:
+    ab = res.abstain or {}
+    return " ".join(str(ab[k]) for k in ("flag", "direction", "why") if ab.get(k))
+
+
+def router_reading(b):
+    """(Answer | None, text): what the Type-1 router would answer IF it classified the input -- the bridge's reading
+    (router options: the frozen stage-6.5 Gatot rule, rule A on the independent clocks) and its validity guards."""
+    from wos_sim.formula_research.lab_engine import bridge
+    from wos_sim.predictor import type1_router as tr
+    rb = bridge.router_battle(b["att_army"], b["def_army"], b["att_kit"], b["def_kit"])
+    if rb["winner"] == "uncertain":
+        return None, f"abstain {(rb.get('gatot_abstain') or {}).get('flag')}"
+    at, dt = _totals(b)
+    res = rb["lab_result"]
+    if rb["winner"] == res.scored_winner and rb["turns"] == res.turns:
+        ans = lab_answer(res, at, dt)
+    else:
+        left = float(rb["survivors"]["winner_units_left"])
+        ans = lab_gate.Answer(winner=rb["winner"], turns=float(rb["turns"]),
+                              survivors={"attacker": left if rb["winner"] == "attacker" else 0.0,
+                                         "defender": left if rb["winner"] == "defender" else 0.0},
+                              p_win_own=float("nan"), path="router")
+    guard = tr._unsupported_winner(rb, at, dt, b["att_kit"], b["def_kit"])
+    return ans, (f"validity guard {guard[0]}: the router would abstain" if guard else "no guard: would answer")
+
+
+def _r3_tag(row, b, res, status, registry, rows, derived_all):
+    """SOURCE / CONSTRUCTION / EVIDENCE of the R3 answer: a construction row of a rule it uses is CONSTRUC; else
+    the lab gate's leave-one-out rule on the default reading."""
+    hits = sources.sources_hit(res.provenance, row["id"], registry["cells"], registry["construction"])
+    cons = sorted({k for k, _n, kind in hits if kind == "CONSTRUCTION"})
+    if cons:
+        return "CONSTRUC", f"a construction row of {', '.join(cons)}"
+    return _loo_r2(row, b, res, status, registry, rows, derived_all, run=lambda bb: _r3_run(bb))
+
+
+def r3_one(row, b, registry, rows, derived_all) -> dict:
+    """The R3 default on one battle, scored, with the other readings and the SOURCE / EVIDENCE tag."""
+    at, dt = _totals(b)
+    res = _r3_run(b)
+    la = lab_answer(res, at, dt)
+    status, fails = score(row, la, (res.abstain or {}).get("flag"))
+    out = {"status": status, "fails": fails, "answer": fmt(la), "abstain": _abstain_text(res),
+           "regimes": dict(res.regimes), "rollup": res.provenance.rollup(), "readings": {},
+           "redirects": sorted(f for f in res.provenance.flags if "REDIRECTED" in f)}
+    for name, kw in R3_READINGS:
+        x = _r3_run(b, **kw)
+        xa = lab_answer(x, at, dt)
+        out["readings"][name] = (fmt(xa) if xa else f"abstain {(x.abstain or {}).get('flag')}",
+                                 score(row, xa, (x.abstain or {}).get("flag"))[0])
+    # eval-R3 condition 3(c): a row every reading answers alike cannot tell R3's rules from R2's
+    out["discriminating"] = any(a != (out["answer"] if la else f"abstain {(res.abstain or {}).get('flag')}")
+                                for a, _s in out["readings"].values())
+    out["tag"], out["tag_why"] = _r3_tag(row, b, res, status, registry, rows, derived_all)
+    return out
+
+
+def r3_identity(rows):
+    """(compared, identical, [(path, id)] that differ): R3's default against the R2 reading on every row, both paths."""
+    n = same = 0
+    diff = []
+    for r in rows:
+        for path, b in _r3_battles(r).items():
+            if isinstance(b, str):
+                continue
+            n += 1
+            if _key(_r3_run(b)) == _key(_r3_run(b, **R2_READING)):
+                same += 1
+            else:
+                diff.append((path, r["id"]))
+    return n, same, diff
+
+
+def t6b_tables(rows):
+    """[10c] The duo ladders under the two readings T6b decides between, in ANCHOR mode (the law cannot give the duo's
+    clock into a Gatot-led front without the FITTED S-curve; the measured N = 1 rung gives it: t_solo = 78).
+      cadence     the stage-5 factors 33/54/57 of 78 and the mop-up 4/3 turns per unit (the engine's anchor mode, E6)
+      HP-limited  rule C: each of the duo's two one-unit stacks pools P = sqrt(1 x min(2, N_target)) instead of the
+                  single-target 1, so a unit takes t / P; deaths on whole turns with carry-over (the linear count);
+                  front t = 78; a backliner's t = the LAW clock of the duo onto one backliner of that row (validator
+                  path, Vulcanus folds) -- no number fitted, nothing taken from the observed turns."""
+    from wos_sim.formula_research.lab_engine import pooling
+    one = {"A": 1, "D": 1, "L": 1, "H": 1}             # anchor mode reads no stat (as section [7] E6)
+    ladder = {1: "ColonelMuller_1v2_T1InfvT1Inf+T1MM_Gatot_Gatot", 2: "MuellerAlpaca_2v2_2T1InfvFC1T1Inf",
+              3: "manual_ladder_n3", 4: "manual_ladder_n4", 5: "manual_ladder_n5"}
+    obs_by_n = {n: (next((x for x in rows if x["id"].startswith(p)), None) or {}).get("outcome", {}).get("turns")
+                for n, p in ladder.items()}
+    t_solo = float(obs_by_n[1])                          # the MEASURED N = 1 rung (78)
+    print(f"    front ladder (N T1 Infantry against the duo): end turn; t_solo = {t_solo:g} (the N = 1 row, MEASURED)")
+    print(f"      {'N':>2} {'observed':>9} {'cadence':>8} {'HP-limited (C)':>15}   per unit: cadence 54 / 57, HP-limited "
+          f"t_solo/P = {t_solo / pooling.pool(pooling.BEYOND, 'C', 1, 2, 2):.2f}")
+    for n in ladder:
+        obs = obs_by_n[n]
+        cad = simulate([{"cls": "Infantry", "tier": 1, "count": n, "eff": one}],
+                       [{"cls": "Marksman", "tier": 1, "count": 1, "eff": one}], None, None,
+                       _opts(apply_kits=False, directions=("def",), anchor_t_solo=(t_solo, None))).wipe_turn.get("att")
+        p = pooling.pool(pooling.BEYOND, "C", 1, 2, n) if n > 1 else 1.0
+        hp = lab.ceil_turns(n * t_solo / p)
+        print(f"      {n:2d} {str(obs):>9} {str(cad):>8} {hp:15d}")
+    print("    backline ladders (1 Gatot-led T1 Infantry + k T1 backliners against the duo): front death / end turn")
+    print("      (observed = the attacker's / defender's Gatot S2 trigger counts, stage5_composition.derive_ratios' "
+          "convention, or the recorded turns; the gate scores neither)")
+    print(f"      {'row':52} {'k':>2} {'observed':>11} | {'cadence':>9} | {'law t_back':>10} {'HP-limited (C)':>14}")
+    for r in rows:
+        if r["folder"] not in ("Meuller_Alpaca_v5_8_Battle", "MuellerAlpaca_Gatot_2v2") and not r["id"].startswith(
+                "manual_mixed_1_infantry"):
+            continue
+        att = r["attacker"]["classes"]
+        backs = [c for c in att if c["cls"] != "Infantry"]
+        if len(backs) != 1 or sum(c["count"] for c in att if c["cls"] == "Infantry") != 1:
+            continue
+        k, bcls = backs[0]["count"], backs[0]["cls"]
+        s2 = {side: [h.get("triggers") for h in r[side].get("heroes") or []
+                     if h.get("hero") == "Gatot" and h.get("slot") == "Skill 2"] for side in ("attacker", "defender")}
+        front_obs = s2["attacker"][0] if s2["attacker"] and s2["attacker"][0] else None
+        end_obs = (s2["defender"][0] if s2["defender"] and s2["defender"][0] else None) or r["outcome"].get("turns")
+        cadx = simulate([{"cls": "Infantry", "tier": 1, "count": 1, "eff": one},
+                         {"cls": bcls, "tier": 1, "count": k, "eff": one}],
+                        [{"cls": "Marksman", "tier": 1, "count": 1, "eff": one}], None, None,
+                        _opts(apply_kits=False, directions=("def",), anchor_t_solo=(t_solo, None)))
+        cad_front = next(t for t, c in cadx.att_deaths if c == "Infantry")
+        try:
+            bv = adapters.battle_from_corpus(r)
+        except adapters.CorpusInputMissing:
+            bv = None
+        t_back = None
+        if bv is not None:
+            unit = next(u for u in bv["att_army"] if u["cls"] == bcls)
+            lone = simulate([{**unit, "count": 1}], bv["def_army"], None, bv["def_kit"], Options(directions=("def",)))
+            t_back = lone.t_cross.get("att")
+        p = pooling.pool(pooling.BEYOND, "C", 1, 2, 1 + k)
+        hp = "-" if t_back is None else f"{lab.ceil_turns(t_solo / p)}/{lab.ceil_turns((t_solo + k * t_back) / p)}"
+        note = "  (manual row: tier assumed, no panel -- its law clock is not comparable)" if r["id"].startswith(
+            "manual_") else ""
+        print(f"      {r['id'][:52]:52} {k:2d} {str(front_obs) + '/' + str(end_obs):>11} | "
+              f"{cad_front:>3}/{cadx.wipe_turn.get('att')!s:<5} | {('-' if t_back is None else f'{t_back:.2f}'):>10} "
+              f"{hp:>14}{note}")
+    per = t_solo / pooling.pool(pooling.BEYOND, "C", 1, 2, 2)
+    print("    cadence = the stage-5 rule on its own SOURCE rows (it reproduces them by construction: not evidence);")
+    print(f"    HP-limited misses every rung through the first death ({lab.ceil_turns(per)} against "
+          f"{math.ceil(comp.TANK_FIRST * t_solo)}: the design's listed miss);")
+    print(f"    its per-unit interval is C's {per:.1f} against the measured {round(comp.TANK_MIDDLE * t_solo)} / "
+          f"{round(comp.TANK_LAST * t_solo)}.  The owner's T6b (the hero-less duo ladder) decides.")
+
+
+def r3_section(rows, registry):
+    """[10] R3 -- sides with more than one class (or several stacks of one class): front-class absorption, HP-limited
+    overflow, the duo's tanking / mop-up only in its measured regime.  Nothing here touches the baseline."""
+    from wos_sim.predictor import type1_router as tr
+    print("\n[10] R3 MULTI-CLASS SIDES -- every dealer stack hits the enemy FRONT class (Infantry -> Lancer -> Marksman);")
+    print("     the damage beyond the front class's last troop flows to the next class in the same turn (HP-limited,")
+    print("     ASSUMED); a class of several stacks is hit one troop at a time, the next from the stack with the most")
+    print("     standing troops (ASSUMED); the stage-5 tanking factors and the mop-up cadence only in their MEASURED")
+    print(f"     regime (the Alpaca duo, a known copy, against Mueller's aura'd Gatot-led T1 front: Infantry x "
+          f"{eng.DUO_FRONT_RUNGS}, or 1 Infantry + {eng.DUO_BACKLINE_RUNGS} backliners of one class).")
+    print("     Pooling: the stacks of one class pool together (class scope, R3 default); the side scope is the")
+    print("     printed alternative -- class vs side scope is ASSUMED, decided by the pooling-scope ladder (round-2")
+    print("     red team: 300 hero-less T1 Inf+MM vs 480 T1 Inf).  A multi-unit Gatot-led front gets the shield-free")
+    print("     clock guard, as a one-unit front does.")
+    print("     Sections [1]-[9b] are PINNED to the R2 reading (composition='stage5', pool_scope='stack') and are")
+    print("     byte-identical to R2 only because of that pin; this section is R3's default reading.")
+    abs_rows = [r for r in rows if not lab_gate.is_relative_only(r)]
+    by_id = {r["id"]: r for r in abs_rows}
+    n, same, diff = r3_identity(abs_rows)
+    mc = [(p, rid) for p, rid in diff if multi_class(by_id[rid])]
+    gm = [(p, rid) for p, rid in diff if not multi_class(by_id[rid]) and multi_unit_gatot(by_id[rid])]
+    off = [(p, rid) for p, rid in diff if not multi_class(by_id[rid]) and not multi_unit_gatot(by_id[rid])]
+    print(f"\n[10a] R3 default against the R2 reading, every row, both paths: compared {n}, identical {same}, differ "
+          f"{len(diff)}: multi-class {len(mc)}, single-class with a multi-unit Gatot-led side (the R3 guard) "
+          f"{len(gm)}, any other single-class row {len(off)}")
+    for p, rid in gm:
+        print(f"      multi-unit Gatot-led side: {p} {rid}")
+    for p, rid in off:
+        print(f"      OTHER single-class row differs: {p} {rid}")
+    baseline = lab_gate.load_baseline() or {}
+    base_ids = set(baseline.get("reproduced", []))
+    tags = baseline.get("row_tags") or {}
+    derived_all = lab_gate._derived(rows)
+    print("\n[10b] multi-class rows: R3 default = class scope (status by the lab gate's definition) | side scope (the")
+    print("      alternative, ASSUMED either way) | the R2 reading | front_hp | regimes")
+    print("      tag = SOURCE / CONSTRUC / EVIDENCE of the R3 answer (leave-one-out); the router line = what the Type-1")
+    print("      router would answer if it classified the input (it does not: multi_class)")
+    tot = {"val": Counter(), "gate": Counter()}
+    router_tot = Counter()
+    sel = [r for r in abs_rows if multi_class(r)]
+    for r in sel:
+        bs = _r3_battles(r)
+        mark = ""
+        if r["id"] in base_ids:
+            t = tags.get(r["id"], {})
+            mark = (f"  [lab_baseline.json: {'SOURCE' if t.get('source') else 'EVIDENCE'}, answered by "
+                    f"{t.get('answered_by')}]")
+        print(f"    {r['id'][:96]}  obs {fmt_obs(r)}{mark}")
+        for path in ("val", "gate"):
+            b = bs[path]
+            if isinstance(b, str):
+                tot[path]["not expressible"] += 1
+                print(f"      {path:4} NOT EXPRESSIBLE ({b[:70]})")
+                continue
+            p = r3_one(r, b, registry, rows, derived_all)
+            tot[path][p["status"]] += 1
+            for name, (_a, s) in p["readings"].items():
+                tot[path][f"{name} {s}"] += 1
+            if p["status"] == REPRO:
+                tot[path][f"REPRODUCED {p['tag']}"] += 1
+                tot[path]["REPRODUCED discriminating"] += p["discriminating"]
+            rd = " | ".join(f"{k} {a} {s[:9]}" for k, (a, s) in p["readings"].items())
+            print(f"      {path:4} {p['tag']:8} {p['status'][:9]:9} {p['answer']:18} | {rd} | {p['regimes']}")
+            extra = [x for x in (p["abstain"], f"fails {p['fails']}" if p["status"] == NOT_REPRO else "",
+                                 "; ".join(p["redirects"]),
+                                 "NON-DISCRIMINATING: every reading gives the same answer" if not p["discriminating"]
+                                 else "") if x]
+            print(f"           {p['tag_why']}" + ("  |  " + "  |  ".join(extra) if extra else ""))
+            if path == "gate":
+                ans, why = router_reading(b)
+                rs = score(r, ans)[0] if ans is not None else ABSTAIN
+                router_tot[rs] += 1
+                if ans is not None and not why.startswith("validity guard"):
+                    router_tot["unguarded " + rs] += 1
+                print(f"           router: {fmt(ans) if ans else why} {rs[:9] if ans else ''} "
+                      f"{why if ans else ''}; classifier: {tr._type1_classifiable(lab_gate.row_matchup(r)[0])[1][:60]}")
+    print(f"    multi-class rows: {len(sel)} (RELATIVE ONLY rows with several classes, not replayed: "
+          f"{sum(1 for r in rows if lab_gate.is_relative_only(r) and multi_class(r))})")
+    for path in ("val", "gate"):
+        c = tot[path]
+        print(f"    {path:4}: class scope (R3 default) REPRODUCED {c[REPRO]} (SOURCE {c['REPRODUCED SOURCE']} / "
+              f"CONSTRUCTION {c['REPRODUCED CONSTRUC']} / EVIDENCE {c['REPRODUCED EVIDENCE']}; discriminating "
+              f"{c['REPRODUCED discriminating']}), NOT REPRODUCED {c[NOT_REPRO]}, ABSTAIN {c[ABSTAIN]}, "
+              f"not expressible {c['not expressible']}")
+        print("          " + "  |  ".join(f"{name} REPRO/NOT/ABST {c[name + ' ' + REPRO]}/{c[name + ' ' + NOT_REPRO]}/"
+                                         f"{c[name + ' ' + ABSTAIN]}" for name, _kw in R3_READINGS))
+    print(f"    router reading on the gate path: REPRODUCED {router_tot[REPRO]}, NOT REPRODUCED {router_tot[NOT_REPRO]}, "
+          f"ABSTAIN {router_tot[ABSTAIN]}; answered AND past the router's validity guards: REPRODUCED "
+          f"{router_tot['unguarded ' + REPRO]}, NOT REPRODUCED {router_tot['unguarded ' + NOT_REPRO]}")
+    if router_tot["unguarded " + REPRO] == 0:
+        print("    => ROUTER DOMAIN (R3): no multi-class row is reproduced by the router's own reading past its validity")
+        print("       guards, so no multi-class shape qualifies: type1_router._type1_classifiable keeps declining every")
+        print("       multi-class input ('multi_class') -- the widening is EMPTY, the router is unchanged")
+    else:
+        print("    => ROUTER DOMAIN (R3): rows reproduced by the router's reading past its guards exist -- review them "
+              "before any widening (none is applied by this scoreboard)")
+
+    print("\n[10c] T6b: the duo ladders under the two readings (anchor mode)")
+    t6b_tables(rows)
+
+    print("\n[10d] army-scale rows (R4b; ONE class per side, so R3's targeting does not apply: the linear regime, unchanged)")
+    for r in abs_rows:
+        if r["folder"] != ARMY_SCALE_FOLDER:
+            continue
+        for path, b in _r3_battles(r).items():
+            if isinstance(b, str):
+                print(f"      {path:4} {'-':8} {r['id'][:60]:60} NOT EXPRESSIBLE ({b[:50]})")
+                continue
+            at, dt = _totals(b)
+            res = _r3_run(b)
+            la = lab_answer(res, at, dt)
+            st_ = score(r, la, (res.abstain or {}).get("flag"))[0]
+            same_r2 = _key(res) == _key(_r3_run(b, **R2_READING))
+            tag, _why = _r3_tag(r, b, res, st_, registry, rows, derived_all)
+            print(f"      {path:4} {tag:8} {r['id'][:60]:60} obs {fmt_obs(r):18} | R3 {fmt(la):20} {st_[:9]:9} | "
+                  f"{'= R2 reading' if same_r2 else 'DIFFERS from the R2 reading'} | {res.regimes}")
 
 
 def main(argv=None):
@@ -923,8 +1257,10 @@ def main(argv=None):
                         f"{x['rollup'][:12]:12}")
             print(f"    {r['id'][:70]:70} obs {r['obs']:16} | {one(g)} | {one(p)}")
 
-    # ------------------------------------------------------------------ R2: hero channels (new)
+    # ------------------------------------------------------------------ R2: hero channels
     r2_section(rows, registry)
+    # ------------------------------------------------------------------ R3: multi-class sides (new)
+    r3_section(rows, registry)
     if args.json:
         with open(args.json, "w", encoding="utf-8") as fh:
             json.dump({"results": results, "relative_only": [r["id"] for r in rel_rows],

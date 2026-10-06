@@ -322,14 +322,20 @@ def test_budget_is_never_measured(rows):
 
 def test_capped_gate_adds_zero_damage_even_on_a_tanking_front(rows):
     """stage5_composition's capped-gate rate 1/(CAP+1) is a clock marker; counted as damage it kills a
-    capped Gatot front that tanks (33/78 x 1501 -> turn 636).  The engine counts it only in replication."""
+    capped Gatot front that tanks (33/78 x 1501 -> turn 636).  The engine counts it only in replication.
+    R3: a tanking front exists only in the stage-5 composition reading here (the duo as a TARGET is outside R3's
+    measured regime), so the test runs that reading; under R3's front absorption the marker cannot kill within the
+    cap either (1501 x 1/1501 pools reaches one pool only at turn 1501)."""
     r = _row(rows, "ColonelMuller_1v2_T1MMvFC1T1Inf+FC1T1MM_NoHeroes")
     b = adapters.battle_from_corpus(r)
     args = (b["att_army"], b["def_army"], b["att_kit"], b["def_kit"])
-    marker = simulate(*args, Options(directions=("att",), gatot_budget="start", cap_sentinel_as_damage=True))
+    marker = simulate(*args, Options(directions=("att",), gatot_budget="start", cap_sentinel_as_damage=True,
+                                     composition="stage5"))
     assert marker.def_deaths[0] == (636, "Infantry")
-    zero = simulate(*args, Options(directions=("att",), gatot_budget="start"))
+    zero = simulate(*args, Options(directions=("att",), gatot_budget="start", composition="stage5"))
     assert zero.def_deaths == [] and zero.capped
+    r3 = simulate(*args, Options(directions=("att",), gatot_budget="start", cap_sentinel_as_damage=True))
+    assert r3.regimes["def"] == "front" and r3.def_deaths == [] and r3.capped
 
 
 def test_default_never_engages_the_budget_or_the_s_curve(rows):
@@ -359,6 +365,11 @@ def test_headline_needs_every_cell_and_rule_measured(rows):
 def _stepping(d, Y, turn, packet, limit):
     """engine._fast_forward replaced by a turn-by-turn step (the 'never' answer kept so an endless clock ends)."""
     if Y.regime == "tanking" and Y.tank_i >= len(Y.tank_factors):
+        return 0
+    if Y.regime == "front":                    # R3: the packet is a list of streams; the first is the normal one
+        if packet is not None and all(packet[0].per[s.idx][0] <= 0 for s in Y.stacks
+                                      if s.cls == packet[0].cls and s.n > 0):
+            return None
         return 0
     if packet is not None and packet[1] <= 0:
         return None
@@ -414,6 +425,7 @@ def test_the_one_direction_jump_equals_stepping_on_a_broad_sample(rows, monkeypa
         ("h6_model", lambda d: Options(directions=(d,), fold_mode="h6_model", turn_limit=3000)),
         ("closed form", lambda d: replace(Options.closed_form(), directions=(d,))),
         ("budget start", lambda d: Options(directions=(d,), gatot_budget="start")),
+        ("stage5 composition (R2 reading)", lambda d: Options(directions=(d,), composition="stage5")),
     ]
     n_cmp = n_long = n_periodic = 0
     for name, a, dfn, ak, dk in battles:
