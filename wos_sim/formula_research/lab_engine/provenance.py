@@ -25,6 +25,10 @@ Two kinds of entries:
         FITTED      a fitted piece is in the answer (off by default; flagged branch only)
         UNMODELLED  something is present that no frozen kit models (a hero, a joiner, a buff); the turn
                     loop runs WITHOUT it and the answer leaves the validated domain
+        STRUCTURAL  (R2) the meaning of the row, not a reading (a -100 % row is a negation: x0)
+        MISENCODED  (R2) a catalog row known to encode a different mechanic than the game text (QA 2026-10-02:
+                    shields coded as +30 % Defense, damage bonuses coded as Attack); carried as coded,
+                    unvalidated
 
 HEADLINE SUPPRESSION (design 4.9; eval-R0 M3): `all_cells_measured` is False as soon as ANY cell used is
 not MEASURED; `confident_headline_allowed` is True only when every cell AND every rule used is MEASURED
@@ -49,13 +53,13 @@ CELL_LEVEL = {
     "fitted": "fitted",
 }
 RULE_STATUSES = ("MEASURED", "DERIVED", "ADOPTED", "PRESUMED", "SUPPORTED", "ASSUMED", "FITTED",
-                 "UNMODELLED")
+                 "UNMODELLED", "STRUCTURAL", "MISENCODED")
 #: the answer's one-word grade, best to worst
 ROLLUP_ORDER = ("measured", "measured_model_conditional", "derived", "supported", "assumed",
                 "extrapolated", "fitted", "unmodelled")
 _RULE_GRADE = {"MEASURED": "measured", "DERIVED": "derived", "ADOPTED": "derived", "PRESUMED": "derived",
                "SUPPORTED": "supported", "ASSUMED": "assumed", "FITTED": "fitted",
-               "UNMODELLED": "unmodelled"}
+               "UNMODELLED": "unmodelled", "STRUCTURAL": "derived", "MISENCODED": "assumed"}
 
 
 class Provenance:

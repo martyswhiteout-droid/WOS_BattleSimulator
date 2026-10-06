@@ -2,7 +2,53 @@
 
 Newest first. Engine changes carry their gate results (`py -m wos_sim.backtest` = G12, `py -m pytest wos_sim`, `py -m wos_sim.regression`).
 
-## 2026-10-02 (latest) — The army-scale lab battles enter the Type-1 corpus (Stage 8R step R4b); new lab-gate status RELATIVE ONLY
+## 2026-10-02 (latest) — Every hero through the measured channels in the lab engine (Stage 8R step R2); not wired
+
+**Lab engine only: no router, app, army-engine, corpus, gate or baseline change.** `lab_engine/heroes.py` lets the
+turn-by-turn lab engine run any hero (3 captains, up to 4 joiners) at its recorded skill levels. It is reached only
+when an adapter is asked for it (`battle_from_corpus(row, channels=True)` / `battle_from_matchup(m, channels=True)`),
+so the router's answers and every existing path are byte-identical.
+
+- **Skill definitions are the army engine's,** called rather than copied: catalog rows, SkillDef, triggers and chance
+  rolls, status sharing and window refresh, and the channel arithmetic (piles, one divisor for cuts, products for
+  increases, ×0 for a −100 % row). Three helpers are re-encoded with a change:
+  - the packet row selection;
+  - the next-attack curse;
+  - the shared-status merge, which keeps the highest level.
+- **Levels:**
+  - a row's level-L value is the ladder in the hero's own skill text;
+  - an unrecorded level is level 5, flagged ASSUMED.
+- **Measured overrides:**
+  - Ahmose S1 first fires on turn 4;
+  - the measured proc streams of Lloyd S3, Gisela S2/S3, Gregory S2 and Rufus S3.
+- **Damage skills:**
+  - a packet is skill % × that stack's law damage, with no K_skill (ASSUMED until T4);
+  - a packet aimed at a non-front class, or fired in the mop-up phase, is flagged, not applied.
+- **Shields:** no absorb anywhere. The catalog's proxy rows (Gatot S2, Elif S3: +30 % Defense), and the damage bonuses
+  coded as Attack (Lloyd S2, Sonya S2, Rufus S2, Cara S2), are applied as coded and labelled MISENCODED.
+- **Statuses:**
+  - "copies share one status" is MEASURED for Ahmose S1 and Flora S1 only, ADOPTED for every other skill;
+  - "the highest level that fired" is ADOPTED (an L1 captain with an L2 joiner would decide it).
+- **Frozen kits:**
+  - The Eleonora / Patrick / Ahmose lab kits give identical answers through the channels on 30/30 rows, and
+    Seo-yoon's fold on 112/112.
+  - Gatot and Vulcanus keep their frozen kits.
+    - Gatot: the cells were solved on Gatot-led instruments.
+    - Vulcanus: the corpus records no Vulcanus level, so the channels take level 5 against the folds' level 1. At
+      level 1 the channels reproduce 19 of 20.
+  - Four catalog rows disagree with the measured Vulcanus mechanics: the S2 cadence (5 vs 6), the S2 counter
+    (per stack vs per unit), an extra S2 damage-taken row, and the S3 window (3 turns vs 1 in 3). These are listed
+    as inputs for R4 / R5.
+- **Scoreboard [9]:** the 27 rows R0/R1 left with an unmodelled hero or joiner.
+  - Validator path: 9 reproduce (3 source, 2 construction, 4 evidence, of which Elif and Ursar are
+    non-discriminating).
+  - **Out-of-sample evidence for the channels: 2 rows (Norah N02, Gordon Inf-v-Inf).**
+  - All three Norah reproductions run one turn slow (±1).
+  - Most Gordon rows miss: the cells they use were solved on Gordon instruments, so his kit is counted twice.
+
+Gates: `py -m wos_sim.backtest` PASS 39/39 (SOURCE 4/4, EVIDENCE 35/35; 279 rows = 39 / 180 / 50 / 10 relative only; output byte-identical to R4b). `py -m wos_sim.regression` ALL GREEN. `py -m pytest wos_sim` 842 passed, 7 skipped, 21 xfailed. `stage6_validate` byte-identical (exit 1, the standing D6 / W6 FAILs). Scoreboard: the old sections are byte-identical; [9] / [9b] are new.
+
+## 2026-10-02 — The army-scale lab battles enter the Type-1 corpus (Stage 8R step R4b); new lab-gate status RELATIVE ONLY
 
 **Data only: no engine, router, display or baseline change.** The owner's older army-scale deterministic lab battles are now
 corpus rows, transcribed field for field from their pre-v2 summary files (`wos_sim/data/experiments/exp*.json`,

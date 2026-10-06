@@ -367,6 +367,343 @@ def print_family_table(results, path):
     return tot
 
 
+# =========================================================================== R2: hero channels (section [9])
+#: the R0/R1 adapters' words for a hero or joiner no frozen kit models
+_UNMODELLED_HERO = ("hero ", "joiner ", "joiners ", "lab kit declined")
+
+
+def _r0_unmodelled(row) -> list:
+    """The hero / joiner items the R0/R1 adapters leave UNMODELLED on either path ([] = none)."""
+    items = []
+    try:
+        items += [f"val {u}" for v in adapters.battle_from_corpus(row)["unmodelled"].values() for u in v]
+    except adapters.CorpusInputMissing:
+        pass
+    try:
+        m, _ = lab_gate.row_matchup(row)
+        items += [f"gate {u}" for v in adapters.battle_from_matchup(m)["unmodelled"].values() for u in v]
+    except Exception:                                                  # noqa: BLE001
+        pass
+    return sorted({i for i in items if i.split(" ", 1)[1].startswith(_UNMODELLED_HERO)})
+
+
+def _row_heroes(row) -> set:
+    return {kits.norm(h.get("hero")) for k in ("attacker", "defender") for h in (row[k].get("heroes") or [])}
+
+
+def _channel_heroes(b) -> list:
+    out = []
+    for role in ("att", "def"):
+        spec = (b[f"{role}_kit"] or {}).get("hero_channels")
+        for e in (spec.entries if spec else ()):
+            lv = [f"S{i + 1} L{x}" if x else f"S{i + 1} L5?" for i, x in enumerate(e.levels)
+                  if (i + 1) in (e.slots if e.role == "captain" else (1,))]
+            out.append(f"{role}:{e.role[0]}:{e.hero}({','.join(lv)})")
+    return out
+
+
+def _r2_run(b, seed=0):
+    return simulate(b["att_army"], b["def_army"], b["att_kit"], b["def_kit"], Options(seed=seed))
+
+
+def _loo_r2(row, b, res, status, registry, all_rows, derived_all):
+    """SOURCE / EVIDENCE by the lab gate's leave-one-out rule (lab_gate.SOURCE_RULE), on the channel engine."""
+    hits = sources.sources_hit(res.provenance, row["id"], registry["cells"], registry["construction"])
+    if not hits:
+        return "EVIDENCE", "no cell or rule solved from the row"
+    without = None
+    overrides = {}
+    for key, n, kind in hits:
+        if n <= 1:
+            return "SOURCE", f"{key}: cannot be solved without the row (1 of 1)"
+        full = lab_gate.resolve_cell(key, derived_all)
+        if kind != "SOURCE" or full is lab_gate._NO_RESOLVER:
+            return "SOURCE", f"{key} (1 of {n}): no function in the repo re-solves it"
+        if without is None:
+            without = lab_gate._derived([r for r in all_rows if r["id"] != row["id"]])
+        w = lab_gate.resolve_cell(key, without)
+        if w is None or not full:
+            return "SOURCE", f"{key} (1 of {n}): no value without the row"
+        overrides[key] = res.provenance.cells[key]["value"] * w / full
+    if status != REPRO:
+        return "EVIDENCE", "re-solvable without the row; the row does not reproduce either way"
+    with lab_gate._CellsOverridden(overrides):
+        again = _r2_run(b)
+    att_total = sum(u["count"] for u in b["att_army"])
+    def_total = sum(u["count"] for u in b["def_army"])
+    st2, _ = score(row, lab_answer(again, att_total, def_total), (again.abstain or {}).get("flag"))
+    keys = ", ".join(overrides)
+    return ("EVIDENCE" if st2 == REPRO else "SOURCE"), f"{keys} re-solved without the row: {'still reproduces' if st2 == REPRO else 'no longer reproduces'}"
+
+
+def _overlap(row, b, res, registry, heroes_by_row) -> list:
+    """Double-count risk: a hero the channels apply that is also present in the source rows of a cell the answer
+    uses (the cell may already contain its effect -- design 4.7 'never re-apply what the cell contains')."""
+    applied = set()
+    for role in ("att", "def"):
+        spec = (b[f"{role}_kit"] or {}).get("hero_channels")
+        applied |= {kits.norm(e.hero) for e in (spec.entries if spec else ())}
+    out = []
+    for key in res.provenance.cells:
+        ids = registry["cells"].get(key) or set()
+        inside = applied & set().union(*(heroes_by_row.get(i, set()) for i in ids)) if ids else set()
+        if inside:
+            out.append(f"{'/'.join(sorted(inside))} in the source rows of {key} ({len(ids)})")
+    return out
+
+
+def _r2_one(row, b, registry, all_rows, derived_all, heroes_by_row) -> dict:
+    att_total = sum(u["count"] for u in b["att_army"])
+    def_total = sum(u["count"] for u in b["def_army"])
+    res = _r2_run(b)
+    la = lab_answer(res, att_total, def_total)
+    status, fails = score(row, la, (res.abstain or {}).get("flag"))
+    out = {"status": status, "fails": fails, "answer": fmt(la), "abstain": (res.abstain or {}).get("flag"),
+           "heroes": _channel_heroes(b), "rollup": res.provenance.rollup(),
+           "misencoded": sorted({k.split(':')[0] for k, v in res.provenance.rules.items()
+                                 if v["status"] == "MISENCODED"}),
+           "overlap": _overlap(row, b, res, registry, heroes_by_row)}
+    if any("chance rolled" in k for k in res.provenance.rules):
+        runs = [_r2_run(b, seed=s) for s in range(lab_gate.N_RUNS)]
+        sts = [score(row, lab_answer(x, att_total, def_total), (x.abstain or {}).get("flag"))[0] for x in runs]
+        out["distribution"] = f"{sum(1 for s in sts if s == REPRO)}/{len(runs)} seeds reproduce"
+    out["tag"], out["tag_why"] = _loo_r2(row, b, res, status, registry, all_rows, derived_all)
+    # CONSTRUCTION (eval-R2 condition 3): a channel reading was read off this row
+    from wos_sim.formula_research.lab_engine import heroes
+    for reading, prefixes in heroes.CONSTRUCTION_ROWS.items():
+        uses = any(reading.split(" (")[0] in k for k in res.provenance.rules)
+        if uses and row["id"].startswith(prefixes) and out["tag"] != "SOURCE":
+            out["tag"], out["tag_why"] = "CONSTRUC", f"the reading '{reading}' was constructed on this row"
+    # NON-DISCRIMINATING: the same battle WITHOUT the channel heroes reproduces too
+    free = {**b, "att_kit": _without_channels(b["att_kit"]), "def_kit": _without_channels(b["def_kit"])}
+    fres = _r2_run(free)
+    fst, _ = score(row, lab_answer(fres, att_total, def_total), (fres.abstain or {}).get("flag"))
+    out["free_answer"], out["free_status"] = fmt(lab_answer(fres, att_total, def_total)), fst
+    out["discriminating"] = not (status == REPRO and fst == REPRO)
+    # +/-1: a reproduced turn count outside the recorded interval passes only on the gate's one-turn widening
+    iv = lab_gate.turn_interval(row)
+    out["tolerance"] = bool(status == REPRO and iv and la is not None and not (iv[0] <= la.turns <= iv[1]))
+    # the report's trigger counts against the engine's, where the row records them (the gate does not score them)
+    trig = []
+    for side in ("attacker", "defender"):
+        for h in row[side].get("heroes") or []:
+            n_rep = h.get("triggers")
+            if not isinstance(n_rep, int) or "joiner" in str(h.get("slot", "")).lower():
+                continue
+            m = heroes._SLOT_ANY.search(str(h.get("slot") or ""))
+            if not m:
+                continue
+            slot = f"skill_{m.group(1)}"
+            want = kits.norm(lab_gate.HERO_ALIASES.get(kits.norm(h.get("hero")), h.get("hero")))
+            got = [v for (sd, role, hero, sl), v in res.hero_triggers.items()
+                   if sd == side and role == "captain" and sl == slot and kits.norm(hero) == want]
+            if got:
+                trig.append(f"{h.get('hero')} S{m.group(1)} report {n_rep} / engine {got[0]}")
+    out["triggers"] = trig
+    return out
+
+
+def _with_levels(b, hero_n, levels):
+    """The battle with every captain `hero_n` of the channel specs set to `levels` (a report reading only)."""
+    from dataclasses import replace as _rep
+    out = dict(b)
+    for role in ("att", "def"):
+        kit = b[f"{role}_kit"]
+        spec = (kit or {}).get("hero_channels")
+        if spec is None:
+            continue
+        entries = tuple(_rep(e, levels=tuple(levels)) if kits.norm(e.hero) == hero_n and e.role == "captain" else e
+                        for e in spec.entries)
+        out[f"{role}_kit"] = {**kit, "hero_channels": _rep(spec, entries=entries)}
+    return out
+
+
+def _without_channels(kit):
+    if not kit:
+        return kit
+    k = {kk: vv for kk, vv in kit.items() if kk != "hero_channels"}
+    return k or None
+
+
+def _count_changes(rows, names, frozen_captains, path="val", vulcanus_level=None):
+    """Rows with a captain in `names`: (rows, answers changed, REPRODUCED default -> channel reading, the rows
+    whose REPRODUCED status moves).  `vulcanus_level`: the Vulcanus captain's three skills at that level (the
+    corpus records none) instead of the level-5 default."""
+    n = changed = rep0 = rep1 = 0
+    moved = []
+    for r in rows:
+        if not _row_heroes(r) & names:
+            continue
+        try:
+            b0 = adapters.battle_from_corpus(r, channels=True)
+            b1 = adapters.battle_from_corpus(r, channels=True, frozen_captains=frozen_captains)
+        except adapters.CorpusInputMissing:
+            continue
+        if vulcanus_level is not None:
+            b1 = _with_levels(b1, "vulcanus", (vulcanus_level,) * 3)
+        att_total = sum(u["count"] for u in b0["att_army"])
+        def_total = sum(u["count"] for u in b0["def_army"])
+        x0, x1 = _r2_run(b0), _r2_run(b1)
+        n += 1
+        a0, a1 = lab_answer(x0, att_total, def_total), lab_answer(x1, att_total, def_total)
+        changed += fmt(a0) != fmt(a1)
+        s0, s1 = score(r, a0)[0], score(r, a1)[0]
+        rep0 += s0 == REPRO
+        rep1 += s1 == REPRO
+        if (s0 == REPRO) != (s1 == REPRO):
+            moved.append(f"{'GAINED' if s1 == REPRO else 'LOST'} {r['id'][:70]} {fmt(a0)} -> {fmt(a1)} obs {fmt_obs(r)}")
+    return n, changed, rep0, rep1, moved
+
+
+def _key(res):
+    return (res.winner, res.turns, res.capped, tuple(sorted(res.survivors.items())), tuple(res.att_deaths),
+            tuple(res.def_deaths), (res.abstain or {}).get("flag"))
+
+
+def channel_identity(rows, names, opts):
+    """(rows, identical): the frozen kit's answer against the channel code's on every row (both paths) where a
+    hero in `names` is present and nothing else is left unmodelled (death turns of both sides compared)."""
+    n = same = 0
+    for path in ("val", "gate"):
+        for r in rows:
+            hs = _row_heroes(r)
+            if not hs & names or ("seoyoon" in names and hs - {"seoyoon", "vulcanus", "gatot"}):
+                continue
+            try:
+                if path == "val":
+                    b0, b1 = adapters.battle_from_corpus(r), adapters.battle_from_corpus(r, channels=True, **opts)
+                else:
+                    m, _ = lab_gate.row_matchup(r)
+                    b0 = adapters.battle_from_matchup(m)
+                    b1 = adapters.battle_from_matchup(m, channels=True, **opts)
+            except (adapters.CorpusInputMissing, lab_gate.NotExpressible):
+                continue
+            if any(b0["unmodelled"][s] for s in ("att", "def")):
+                continue
+            x0 = simulate(b0["att_army"], b0["def_army"], b0["att_kit"], b0["def_kit"], Options())
+            x1 = simulate(b1["att_army"], b1["def_army"], b1["att_kit"], b1["def_kit"], Options())
+            n += 1
+            same += _key(x0) == _key(x1)
+    return n, same
+
+
+def r2_section(rows, registry):
+    """[9] R2 -- every Type-1 row with a hero or joiner the R0/R1 engine left UNMODELLED, answered through the
+    hero channels; SOURCE / EVIDENCE by leave-one-out.  Nothing here touches the baseline."""
+    from wos_sim.formula_research.lab_engine import heroes
+    print("\n[9] R2 HERO CHANNELS -- rows with a hero or joiner the R0/R1 engine left UNMODELLED, answered through")
+    print("    lab_engine.heroes (catalog rows at the recorded levels; Gatot / Vulcanus captains on their frozen kits).")
+    print("    Status = the lab gate's REPRODUCED definition; SOURCE / EVIDENCE = the gate's leave-one-out rule run on")
+    print("    the channel engine.  overlap = a hero applied by the channels that is also in the source rows of a cell")
+    print("    the answer uses (the cell may already contain it).  Nothing is added to lab_baseline.json.")
+    print("    NON-DISCRIMINATING = the same battle without the channel heroes reproduces too (the row cannot tell the")
+    print("    channels right from wrong); CONSTRUC = a channel reading was constructed on the row; '+/-1' = the turn")
+    print("    count passes only on the gate's one-turn widening.  RELATIVE ONLY rows are not replayed (R4b).")
+    heroes_by_row = {r["id"]: _row_heroes(r) for r in rows}
+    derived_all = lab_gate._derived(rows)
+    abs_rows = [r for r in rows if not lab_gate.is_relative_only(r)]
+    sel = [(r, _r0_unmodelled(r)) for r in abs_rows]
+    sel = [(r, u) for r, u in sel if u]
+    tot = {"val": Counter(), "gate": Counter()}
+    oos = []
+    for r, items in sel:
+        for path in ("val", "gate"):
+            try:
+                if path == "val":
+                    b = adapters.battle_from_corpus(r, channels=True)
+                else:
+                    m, _ = lab_gate.row_matchup(r)
+                    b = adapters.battle_from_matchup(m, channels=True)
+            except (adapters.CorpusInputMissing, lab_gate.NotExpressible) as e:
+                tot[path]["not expressible"] += 1
+                if path == "gate":
+                    print(f"    {'-':8} {'NOT EXPR':9} gate {r['id'][:70]:70} ({str(e)[:60]})")
+                continue
+            p = _r2_one(r, b, registry, rows, derived_all, heroes_by_row)
+            tot[path][p["status"]] += 1
+            if p["status"] == REPRO:
+                tot[path][f"REPRODUCED {p['tag']}"] += 1
+                if not p["discriminating"]:
+                    tot[path]["REPRODUCED NON-DISCRIMINATING"] += 1
+                elif p["tag"] == "EVIDENCE":
+                    oos.append(f"{path} {r['id'][:60]}" + (" (+/-1)" if p["tolerance"] else ""))
+            extra = []
+            if p["status"] == REPRO and not p["discriminating"]:
+                extra.append(f"NON-DISCRIMINATING (without the channel heroes: {p['free_answer']} "
+                             f"{p['free_status'][:9]})")
+            if p["tolerance"]:
+                extra.append("+/-1: passes only on the one-turn widening")
+            if p["triggers"]:
+                extra.append("triggers " + "; ".join(p["triggers"]) + " (not scored by the gate)")
+            if p.get("distribution"):
+                extra.append(f"procs: {p['distribution']}")
+            if p["misencoded"]:
+                extra.append("MISENCODED " + "; ".join(p["misencoded"]))
+            if p["overlap"]:
+                extra.append("overlap: " + "; ".join(p["overlap"]))
+            if p["status"] == NOT_REPRO:
+                extra.append(f"fails {p['fails']}")
+            if p["status"] == ABSTAIN:
+                extra.append(f"abstain {p['abstain']}")
+            print(f"    {p['tag']:8} {p['status'][:9]:9} {path:4} {r['id'][:70]:70} obs {fmt_obs(r):16} | R2 "
+                  f"{p['answer']:18} {p['rollup'][:10]:10} | {' '.join(p['heroes'])}")
+            print(f"             {p['tag_why']}" + ("  |  " + "  |  ".join(extra) if extra else ""))
+    print(f"    rows selected: {len(sel)}")
+    for path in ("val", "gate"):
+        c = tot[path]
+        print(f"    {path:4}: REPRODUCED {c[REPRO]} (SOURCE {c['REPRODUCED SOURCE']} / CONSTRUCTION "
+              f"{c['REPRODUCED CONSTRUC']} / EVIDENCE {c['REPRODUCED EVIDENCE']}; of these NON-DISCRIMINATING "
+              f"{c['REPRODUCED NON-DISCRIMINATING']}), NOT REPRODUCED {c[NOT_REPRO]}, ABSTAIN {c[ABSTAIN]}, "
+              f"not expressible {c['not expressible']}")
+    print(f"    out-of-sample EVIDENCE for the channels (reproduced, discriminating, not a source or construction "
+          f"row): {len(oos)} -- " + "; ".join(oos))
+
+    print("\n[9b] R2 the frozen kits against the channel code (both paths for the identities; VALIDATOR path for the "
+          "changes)")
+    for label, names, opts in (("lab kits (Eleonora / Patrick / Ahmose) through the channels, the rows the frozen "
+                                "kits model, no pause", {"eleonora", "patrick", "ahmose"},
+                                dict(only_lab_kit_rows=True, pause=False, seoyoon_via_channels=False)),
+                               ("Seo-yoon through the channels instead of its frozen fold", {"seoyoon"},
+                                dict(seoyoon_via_channels=True))):
+        n, same = channel_identity(abs_rows, names, opts)
+        print(f"    {label}: rows {n}, identical answers {same}" + ("  => channels" if n == same else ""))
+    for label, names, frozen in (
+            ("Vulcanus through the channels instead of its frozen folds (level 5: no Vulcanus level is recorded)",
+             {"vulcanus"}, ("gatot",)),
+            ("Gatot's catalog rows added through the channels on top of its frozen kit", {"gatot"}, ("vulcanus",))):
+        n, changed, rep0, rep1, moved = _count_changes(abs_rows, names, frozen)
+        print(f"    {label}: rows {n}, answers changed {changed}, REPRODUCED {rep0} -> {rep1}  => frozen kit kept")
+        for m in moved:
+            print(f"        {m}")
+    n, changed, rep0, rep1, moved = _count_changes(abs_rows, {"vulcanus"}, ("gatot",), vulcanus_level=1)
+    print(f"    Vulcanus through the channels at LEVEL 1 (the frozen folds' level; the corpus records no Vulcanus "
+          f"level): rows {n}, answers changed {changed}, REPRODUCED {rep0} -> {rep1}")
+    for m in moved:
+        print(f"        {m}")
+    print("    the catalog's Vulcanus rows against the MEASURED mechanics (inputs to R4 / R5; nothing changed here):")
+    for i, d in enumerate(heroes.VULCANUS_CATALOG_DISCREPANCIES, 1):
+        print(f"      ({i}) {d}")
+    for hero, why in heroes.FROZEN_CAPTAINS.items():
+        print(f"      {hero}: {why}")
+    print("    lab-kit rows (H01-H11, AV01-AV03) with ALL their catalog rows through the channels (offense included):")
+    for r in abs_rows:
+        if not r["id"].startswith(("H0", "H1", "AV0")):
+            continue
+        try:
+            b0 = adapters.battle_from_corpus(r)
+            b1 = adapters.battle_from_corpus(r, channels=True)
+        except adapters.CorpusInputMissing:
+            continue
+        att_total = sum(u["count"] for u in b0["att_army"])
+        def_total = sum(u["count"] for u in b0["def_army"])
+        x0 = simulate(b0["att_army"], b0["def_army"], b0["att_kit"], b0["def_kit"], Options())
+        x1 = _r2_run(b1)
+        a0, a1 = lab_answer(x0, att_total, def_total), lab_answer(x1, att_total, def_total)
+        print(f"      {r['id'][:66]:66} obs {fmt_obs(r):16} | frozen kit {fmt(a0):18} {score(r, a0)[0][:9]:9} | "
+              f"channels {fmt(a1):18} {score(r, a1)[0][:9]:9}"
+              + (f"  ({(x1.abstain or {}).get('flag')})" if a1 is None else ""))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--rows", action="store_true", help="one line per corpus row")
@@ -585,6 +922,9 @@ def main(argv=None):
                 return (f"{x['status'][:9]:9} {x['answer']:18} cf {x['cf_status'][:9]:9} {x['cf_answer']:18} "
                         f"{x['rollup'][:12]:12}")
             print(f"    {r['id'][:70]:70} obs {r['obs']:16} | {one(g)} | {one(p)}")
+
+    # ------------------------------------------------------------------ R2: hero channels (new)
+    r2_section(rows, registry)
     if args.json:
         with open(args.json, "w", encoding="utf-8") as fh:
             json.dump({"results": results, "relative_only": [r["id"] for r in rel_rows],

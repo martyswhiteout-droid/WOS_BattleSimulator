@@ -67,6 +67,7 @@ from fractions import Fraction
 from wos_sim.formula_research import stage5_composition as comp
 from wos_sim.formula_research import stage6_lab_kits as lab
 from wos_sim.formula_research import stage6_tables as t6
+from wos_sim.models import DamageCategory
 from . import cells, kits, pooling
 from .provenance import Provenance
 
@@ -112,6 +113,8 @@ class Options:
                                              #   router's notes report (no winner is read from them)
     pool_scope: str = "stack"                # beyond-measured pooling per dealer STACK (as the closed form
                                              #   pools) | "side": the side's live total, shared by count
+    seed: int = 0                            # R2: the CRN seed of the hero channels' chance rolls (a battle
+                                             #   without a chance skill draws nothing: one run = every run)
     apply_kits: bool = True                  # False = the kit-free law of validator sections A6/B6/C6
     directions: tuple = ("att", "def")       # one direction only = a section-mode clock
     anchor_t_solo: tuple = (None, None)      # (att_t_solo, def_t_solo): stage5 anchor mode (E6)
@@ -145,6 +148,7 @@ class Result:
     multi_stack_beyond: bool = False                   # a multi-stack dealer side pooled beyond the measured range
     naive: dict = field(default_factory=dict)          # {"att"|"def": abstain flag} of a direction that raced
                                                        #   NAIVELY (shield-free lower bound) into a Gatot target
+    hero_triggers: dict = field(default_factory=dict)  # R2: {(side, role, hero, slot): fire events} of the channels
 
     @property
     def scored_winner(self):
@@ -259,6 +263,8 @@ class _Direction:
         self.dealer_kit = dealer.kit if opt.apply_kits else None
         self.target_kit = target.kit if opt.apply_kits else None
         self.cache = {}
+        self.parts = {}             # (counts, target idx) -> [(dealer stack, its rate)] (R2 hero channels)
+        self.chan = None            # heroes.Channels of the battle (R2), set by simulate
         self.gate = None            # the Gatot copy when the frozen gate function computes the rate
         self.gate_kind = None       # "budget" | "scurve" | "other" (the gate abstains) | None
         self.naive_flag = None      # abstain flag of a naive (shield-free, lower-bound) clock, or None
@@ -426,6 +432,7 @@ class _Direction:
         dkit = self.dealer_kit if is_front else None
         tdict = target.as_dict()
         rate, abstain = 0.0, None
+        parts = []
         n_side = sum(counts)
         for s, n in zip(X.stacks, counts):
             if n <= 0:
@@ -450,6 +457,7 @@ class _Direction:
                     prov.flag("gatot_capped: zero damage (the 1/(CAP+1) marker is not counted)")
                     r = 0.0
                 rate += r
+                parts.append((s, r))
                 continue
             t1 = cells.t_unit(s.as_dict(), tdict, self.plan.const, k, gw, gl)
             reg = self.regimes[s.idx]
@@ -459,9 +467,16 @@ class _Direction:
             else:
                 p = pooling.pool(reg, opt.pooling_branch, n, self.n_a0, self.n_b0)
             rate += p / t1
+            parts.append((s, p / t1))
         out = (None, abstain) if abstain is not None else (rate, None)
         self.cache[key] = out
+        self.parts[key] = parts
         return out
+
+    def rate_parts(self, target: _Stack):
+        """[(dealer stack, its rate onto `target`)] at the live counts -- the terms `rate_onto` sums (R2)."""
+        self.rate_onto(target)
+        return self.parts.get((self._counts(False), target.idx), [])
 
     def anchored_rate(self):
         return 1.0 / self.anchor
@@ -474,6 +489,10 @@ class _Direction:
             return None
         if Y.regime == "tanking":
             if Y.tank_i >= len(Y.tank_factors):
+                if self.chan is not None and self.chan.packets(self.X.name):
+                    # R2 (eval-R2 minor): flagged, never dropped silently
+                    self.prov.flag(f"{self.X.name}: a damage packet fired in the mop-up phase: not applied (the "
+                                   "backline dies on the measured mop-up cadence, stage5_composition)")
                 return None                                    # mop-up phase: scheduled deaths only
             target = Y.fronts[0]
         else:
@@ -485,7 +504,50 @@ class _Direction:
             if ab is not None:
                 self.abstain = ab
                 return None
+        if self.chan is not None and self.anchor is None:
+            return target, rate, self._channel_inc(turn, target)
         return target, rate, self.inc_at(turn, target.cls, rate)
+
+    def _channel_inc(self, turn, target: _Stack):
+        """R2: the turn's incoming damage with the hero channels -- per dealer stack (a stack's channel factor
+        depends on its class): its law rate x the fold plan x the damage-taken schedule x the channel factor,
+        a paused class adding nothing; plus the damage packets of the skills that fired (skill % x that
+        stack's law rate onto the target, the SKILLS channel, the 'next attack' curse), with NO K_skill."""
+        chan, X, Y = self.chan, self.X, self.Y
+        parts = self.rate_parts(target)
+        mult = self.plan.per_turn(turn, target.cls)
+        sched = Fraction(self.sched.pass_at(turn)) if self.sched is not None else None
+        inc = Fraction(0)
+        for s, r in parts:
+            if chan.is_paused(X.name, s.cls):
+                continue
+            term = Fraction(r)
+            if mult != 1.0:
+                term *= Fraction(mult)
+            if sched is not None:
+                term *= sched
+            f = chan.factor(X.name, s.cls, target.cls)
+            if f != 1.0:
+                term *= Fraction(f)
+            inc += term
+        for src_cls, amount, t_cls, nxt, sk in chan.packets(X.name):
+            if t_cls is not None and t_cls != target.cls:
+                if any(st.cls == t_cls and st.n > 0 for st in Y.stacks):
+                    self.prov.flag(f"{X.name}: {sk.owner} {sk.slot} packet aimed at {t_cls}, not the struck front "
+                                   f"{target.cls}: not applied (multi-class targeting is R3)")
+                continue
+            r_src = sum(r for s, r in parts if s.cls == src_cls)
+            if r_src <= 0:
+                continue
+            inst = chan.instant_dt(nxt, target.cls)
+            mag = amount * chan.factor(X.name, src_cls, target.cls, DamageCategory.SKILLS)
+            if inst:
+                mag *= max(0.0, 1.0 + inst)
+            term = Fraction(r_src) * Fraction(mag)
+            if mult != 1.0:
+                term *= Fraction(mult)
+            inc += term
+        return inc
 
     def inc_at(self, turn, target_cls, rate):
         """The effective incoming damage of `turn` (target pools, exact Fraction): the undefended rate times
@@ -616,6 +678,8 @@ def _fast_forward(d: _Direction, Y: _Side, turn: int, packet, limit):
     the last turn of the k-th period.  The largest such k is jumped in one step (k x P turns); the turn after
     the jump has the same packet as the current one (periodicity), and is applied normally.  Before `start`
     the loop steps turn by turn (at most the first trigger turn of a cut, or turn 3 of a fold)."""
+    if d.chan is not None:
+        return 0                     # R2 hero channels: every turn is stepped (windows, procs, packets, triggers)
     if Y.regime == "tanking" and Y.tank_i >= len(Y.tank_factors):        # mop-up phase: scheduled deaths
         if not Y.mopup:
             return 0
@@ -645,6 +709,43 @@ def _fast_forward(d: _Direction, Y: _Side, turn: int, packet, limit):
         else:
             target.cum += k * inc_p
     return k * period
+
+
+# =========================================================================== R2: hero channels
+def _class_counts(side: _Side) -> dict:
+    out: dict = {}
+    for s in side.stacks:
+        out[s.cls] = out.get(s.cls, 0) + s.n
+    return out
+
+
+def _hero_channels(A, D, att_kit, def_kit, opt: Options, prov: Provenance):
+    """The battle's heroes.Channels when a kit carries `hero_channels` (R2; never on the router's path), with
+    the PASSIVE rows' stat factors folded into the effective stats (as the lab kits' Health pile is)."""
+    if not opt.apply_kits:
+        return None
+    specs = {"att": (att_kit or {}).get("hero_channels"), "def": (def_kit or {}).get("hero_channels")}
+    if not any(specs.values()):
+        return None
+    if opt.until_wiped:
+        raise ValueError("hero channels: an until_wiped clock cannot jump over windows, procs and packets")
+    from . import heroes
+    counts = []
+    for army in (A, D):
+        c: dict = {}
+        for s in army:
+            c[s["cls"]] = c.get(s["cls"], 0) + s["count"]
+        counts.append(c)
+    chan = heroes.Channels(specs, counts[0], counts[1], prov, seed=opt.seed)
+    for side, army in (("att", A), ("def", D)):
+        for stack in army:
+            eff = dict(stack["eff"])
+            for letter in "ADLH":
+                m = chan.static_multiplier(side, stack["cls"], letter)
+                if m != 1.0:
+                    eff[letter] = eff[letter] * m
+            stack["eff"] = eff
+    return chan
 
 
 # =========================================================================== the simulation
@@ -702,6 +803,7 @@ def simulate(att_army, def_army, att_kit=None, def_kit=None, options: Options | 
         stack["eff"] = lab.apply_health_pile(stack["eff"], att_kit)
     for stack in D:
         stack["eff"] = lab.apply_health_pile(stack["eff"], def_kit)
+    chan = _hero_channels(A, D, att_kit, def_kit, opt, prov)
     att, dfn = _Side("att", A, att_kit), _Side("def", D, def_kit)
     n_a0, n_b0 = att.n_total0, dfn.n_total0
     anchor_att, anchor_def = opt.anchor_t_solo
@@ -727,6 +829,7 @@ def simulate(att_army, def_army, att_kit=None, def_kit=None, options: Options | 
     if "def" in opt.directions:
         dirs["def"] = _Direction("def", dfn, att, plan_def, opt, prov, n_a0, n_b0, anchor_att)
     for d in dirs.values():
+        d.chan = chan
         d.setup()
     ab = next((d.abstain for d in dirs.values() if d.abstain is not None), None)
     beyond = any(r == pooling.BEYOND for d in dirs.values() for r in d.regimes.values())
@@ -749,6 +852,9 @@ def simulate(att_army, def_army, att_kit=None, def_kit=None, options: Options | 
             turn, capped = limit, True
             break
         alive_start = {"att": att.alive > 0, "def": dfn.alive > 0}
+        if chan is not None:
+            live = {"att": _class_counts(att), "def": _class_counts(dfn)}
+            chan.begin_turn(turn, live)
         packets = {name: d.incoming(turn) for name, d in dirs.items()}
         ab = next((d.abstain for d in dirs.values() if d.abstain is not None), None)
         if ab is not None:
@@ -770,6 +876,8 @@ def simulate(att_army, def_army, att_kit=None, def_kit=None, options: Options | 
             cleared.append((att, dirs["def"]))
         for Y, d in cleared:                   # after BOTH sides' casualties of this turn are removed
             _schedule_mopup(Y, d, turn)
+        if chan is not None:
+            chan.end_turn(live)
         if att.alive == 0 or dfn.alive == 0:
             break
 
@@ -785,6 +893,7 @@ def simulate(att_army, def_army, att_kit=None, def_kit=None, options: Options | 
     else:
         winner = "defender"
     res = Result(winner, turn, {"attacker": att.alive, "defender": dfn.alive}, capped=capped,
+                 hero_triggers=dict(chan.triggers) if chan is not None else {},
                  att_deaths=list(att.deaths), def_deaths=list(dfn.deaths),
                  wipe_turn={"att": turn if a_dead else None, "def": turn if d_dead else None},
                  t_cross={"att": att.t_cross_last if a_dead else None,

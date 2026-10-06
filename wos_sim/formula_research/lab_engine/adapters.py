@@ -21,8 +21,12 @@ class CorpusInputMissing(ValueError):
     """The corpus row lacks an input the law needs (no effective stats, tier or count); never invented."""
 
 
-def battle_from_corpus(row: dict) -> dict:
-    """VALIDATOR path.  {att_army, def_army, att_kit, def_kit, unmodelled: {att: [...], def: [...]}}."""
+def battle_from_corpus(row: dict, channels: bool = False, frozen_captains=None, **spec_opts) -> dict:
+    """VALIDATOR path.  {att_army, def_army, att_kit, def_kit, unmodelled: {att: [...], def: [...]}}.
+
+    `channels=True` (R2, opt-in): every hero the frozen kits do not model -- and the lab heroes and Seo-yoon,
+    whose frozen kits the channel code reproduces -- goes through lab_engine.heroes (the kit's
+    `hero_channels`); Gatot and Vulcanus captains keep their frozen kits (heroes.FROZEN_CAPTAINS)."""
     out = {"unmodelled": {}}
     for role, key in (("att", "attacker"), ("def", "defender")):
         side = row[key]
@@ -37,8 +41,36 @@ def battle_from_corpus(row: dict) -> dict:
             army.append({"cls": c["cls"], "tier": c["tier"], "fc": c.get("fc"), "count": c["count"],
                          "eff": dict(eff), "panel_pct": c.get("panel_pct")})
         kit, unmod = kits.kit_from_corpus_side(side)
+        if channels:
+            from . import heroes
+            kit, frozen = _channel_kit(kit, spec_opts, frozen_captains)
+            spec, notes = heroes.side_spec_from_corpus(side, "rally" if role == "att" else "garrison", frozen,
+                                                       **spec_opts)
+            if spec is not None:
+                kit = {**(kit or {}), "hero_channels": spec}
+            unmod = [u for u in unmod if not u.startswith(("hero ", "joiner ", "lab kit declined"))] + notes
         out[f"{role}_army"], out[f"{role}_kit"], out["unmodelled"][role] = army, kit, unmod
     return out
+
+
+_LAB_KIT_KEYS = ("health_pile", "dt_cuts", "lab_heroes")
+
+
+def _channel_kit(kit, spec_opts, frozen_captains=None):
+    """(the frozen kit without what the channel code now carries, the captains left to the frozen kit).
+
+    `frozen_captains` (default heroes.FROZEN_CAPTAINS) -- REPORT readings only: leaving "vulcanus" out drops the
+    frozen Vulcanus folds and sends Vulcanus through the channels; leaving "gatot" out keeps the frozen Gatot
+    kit (cells, target handling) AND adds Gatot's catalog rows through the channels (the double application
+    the frozen kit avoids)."""
+    from . import heroes
+    kit = dict(kit or {})
+    keep = set(heroes.FROZEN_CAPTAINS if frozen_captains is None else frozen_captains)
+    via = spec_opts.get("seoyoon_via_channels", True)
+    frozen = {h for h in keep if kit.get(h)}
+    drop = set(_LAB_KIT_KEYS) | ({"seoyoon"} if via else set()) | ({"vulcanus"} - keep)
+    kit = {k: v for k, v in kit.items() if k not in drop}
+    return (kit or None), frozen
 
 
 def _deployed(side) -> list:
@@ -61,8 +93,10 @@ def army_from_profile(side) -> list:
     return army
 
 
-def battle_from_matchup(matchup) -> dict:
-    """GATE path.  The attacker is the rally side (lab_gate: the attacker is `own`, the rally)."""
+def battle_from_matchup(matchup, channels: bool = False, frozen_captains=None, **spec_opts) -> dict:
+    """GATE path.  The attacker is the rally side (lab_gate: the attacker is `own`, the rally).
+    `channels=True`: as battle_from_corpus (R2, opt-in), from the profile's lead_heroes / hero_levels /
+    joiners."""
     own_att = matchup.own_is_attacker
     att, dfn = (matchup.own, matchup.enemy) if own_att else (matchup.enemy, matchup.own)
     out = {"unmodelled": {}}
@@ -71,5 +105,12 @@ def battle_from_matchup(matchup) -> dict:
             raise ValueError("fractional tier")
         out[f"{role}_army"] = army_from_profile(side)
         kit, unmod = kits.kit_from_profile(side, _deployed(side))
+        if channels:
+            from . import heroes
+            kit, frozen = _channel_kit(kit, spec_opts, frozen_captains)
+            spec = heroes.side_spec_from_profile(side, frozen, **spec_opts)
+            if spec is not None:
+                kit = {**(kit or {}), "hero_channels": spec}
+            unmod = [u for u in unmod if not u.startswith(("hero ", "joiners ", "lab kit declined"))]
         out[f"{role}_kit"], out["unmodelled"][role] = kit, unmod
     return out
