@@ -1,0 +1,318 @@
+[
+ {
+  "set": "set2 rally Seigel/Dominic/Viveca",
+  "own": "60-40-0",
+  "scope": "stack",
+  "best": {
+   "divisor": {
+    "joiners": [
+     [
+      "Renee",
+      "Renee Lancer +200% every 2t (OPEN)"
+     ],
+     [
+      "Gisela",
+      "Inf Def+30 Gisela/Gatot"
+     ],
+     [
+      "Ligeia",
+      "en-Def-25 Estrella/Ligeia/Hendrik"
+     ],
+     [
+      "Hank",
+      "Leth+25 Hank/Hervor/Blanchette"
+     ]
+    ],
+    "scores": {
+     "divisor": 0.6423155121381856,
+     "signed": 0.6844633253118084
+    }
+   },
+   "signed": {
+    "joiners": [
+     [
+      "Elif",
+      "en-Atk-25 Elif/Ursar"
+     ],
+     [
+      "Ursar",
+      "en-Atk-25 Elif/Ursar"
+     ],
+     [
+      "Gisela",
+      "Inf Def+30 Gisela/Gatot"
+     ],
+     [
+      "Seo-yoon",
+      "Atk+25 Seo-yoon/Rufus/Magnus/Bradley/Viveca"
+     ]
+    ],
+    "scores": {
+     "divisor": 0.5000943571900262,
+     "signed": 0.8791949492129586
+    }
+   },
+   "robust": {
+    "joiners": [
+     [
+      "Renee",
+      "Renee Lancer +200% every 2t (OPEN)"
+     ],
+     [
+      "Gisela",
+      "Inf Def+30 Gisela/Gatot"
+     ],
+     [
+      "Ligeia",
+      "en-Def-25 Estrella/Ligeia/Hendrik"
+     ],
+     [
+      "Hank",
+      "Leth+25 Hank/Hervor/Blanchette"
+     ]
+    ],
+    "scores": {
+     "divisor": 0.6423155121381856,
+     "signed": 0.6844633253118084
+    }
+   }
+  }
+ },
+ {
+  "set": "set3 garrison Seigel/Estrella/Aisling",
+  "own": "40-0-60",
+  "scope": "stack",
+  "best": {
+   "divisor": {
+    "joiners": [
+     [
+      "Hank",
+      "Leth+25 Hank/Hervor/Blanchette"
+     ],
+     [
+      "Nora",
+      "Nora (I+M DT-15, DD+15)"
+     ],
+     [
+      "Gregory",
+      "Atk+15 Def+10 Gregory/Philly"
+     ],
+     [
+      "Nora",
+      "Nora (I+M DT-15, DD+15)"
+     ]
+    ],
+    "scores": {
+     "divisor": 0.5706906155697107,
+     "signed": 0.6555201385952247
+    }
+   },
+   "signed": {
+    "joiners": [
+     [
+      "Ligeia",
+      "en-Def-25 Estrella/Ligeia/Hendrik"
+     ],
+     [
+      "Seo-yoon",
+      "Atk+25 Seo-yoon/Rufus/Magnus/Bradley/Viveca"
+     ],
+     [
+      "Elif",
+      "en-Atk-25 Elif/Ursar"
+     ],
+     [
+      "Ursar",
+      "en-Atk-25 Elif/Ursar"
+     ]
+    ],
+    "scores": {
+     "divisor": 0.4641157649235766,
+     "signed": 1.0488154050768332
+    }
+   },
+   "robust": {
+    "joiners": [
+     [
+      "Hank",
+      "Leth+25 Hank/Hervor/Blanchette"
+     ],
+     [
+      "Nora",
+      "Nora (I+M DT-15, DD+15)"
+     ],
+     [
+      "Gregory",
+      "Atk+15 Def+10 Gregory/Philly"
+     ],
+     [
+      "Nora",
+      "Nora (I+M DT-15, DD+15)"
+     ]
+    ],
+    "scores": {
+     "divisor": 0.5706906155697107,
+     "signed": 0.6555201385952247
+    }
+   }
+  }
+ },
+ {
+  "set": "set2 rally Seigel/Dominic/Viveca",
+  "own": "60-40-0",
+  "scope": "side",
+  "best": {
+   "divisor": {
+    "joiners": [
+     [
+      "Renee",
+      "Renee Lancer +200% every 2t (OPEN)"
+     ],
+     [
+      "Gisela",
+      "Inf Def+30 Gisela/Gatot"
+     ],
+     [
+      "Ligeia",
+      "en-Def-25 Estrella/Ligeia/Hendrik"
+     ],
+     [
+      "Hank",
+      "Leth+25 Hank/Hervor/Blanchette"
+     ]
+    ],
+    "scores": {
+     "divisor": 0.6610148406767324,
+     "signed": 0.7021343762938971
+    }
+   },
+   "signed": {
+    "joiners": [
+     [
+      "Elif",
+      "en-Atk-25 Elif/Ursar"
+     ],
+     [
+      "Ursar",
+      "en-Atk-25 Elif/Ursar"
+     ],
+     [
+      "Gregory",
+      "Atk+15 Def+10 Gregory/Philly"
+     ],
+     [
+      "Renee",
+      "Renee Lancer +200% every 2t (OPEN)"
+     ]
+    ],
+    "scores": {
+     "divisor": 0.552148816425256,
+     "signed": 0.8757127078566931
+    }
+   },
+   "robust": {
+    "joiners": [
+     [
+      "Renee",
+      "Renee Lancer +200% every 2t (OPEN)"
+     ],
+     [
+      "Gisela",
+      "Inf Def+30 Gisela/Gatot"
+     ],
+     [
+      "Ligeia",
+      "en-Def-25 Estrella/Ligeia/Hendrik"
+     ],
+     [
+      "Hank",
+      "Leth+25 Hank/Hervor/Blanchette"
+     ]
+    ],
+    "scores": {
+     "divisor": 0.6610148406767324,
+     "signed": 0.7021343762938971
+    }
+   }
+  }
+ },
+ {
+  "set": "set3 garrison Seigel/Estrella/Aisling",
+  "own": "40-0-60",
+  "scope": "side",
+  "best": {
+   "divisor": {
+    "joiners": [
+     [
+      "Nora",
+      "Nora (I+M DT-15, DD+15)"
+     ],
+     [
+      "Hank",
+      "Leth+25 Hank/Hervor/Blanchette"
+     ],
+     [
+      "Gregory",
+      "Atk+15 Def+10 Gregory/Philly"
+     ],
+     [
+      "Nora",
+      "Nora (I+M DT-15, DD+15)"
+     ]
+    ],
+    "scores": {
+     "divisor": 0.5733245202456893,
+     "signed": 0.6592056836473866
+    }
+   },
+   "signed": {
+    "joiners": [
+     [
+      "Ligeia",
+      "en-Def-25 Estrella/Ligeia/Hendrik"
+     ],
+     [
+      "Seo-yoon",
+      "Atk+25 Seo-yoon/Rufus/Magnus/Bradley/Viveca"
+     ],
+     [
+      "Elif",
+      "en-Atk-25 Elif/Ursar"
+     ],
+     [
+      "Ursar",
+      "en-Atk-25 Elif/Ursar"
+     ]
+    ],
+    "scores": {
+     "divisor": 0.4637248779312072,
+     "signed": 1.0521915658442287
+    }
+   },
+   "robust": {
+    "joiners": [
+     [
+      "Nora",
+      "Nora (I+M DT-15, DD+15)"
+     ],
+     [
+      "Hank",
+      "Leth+25 Hank/Hervor/Blanchette"
+     ],
+     [
+      "Gregory",
+      "Atk+15 Def+10 Gregory/Philly"
+     ],
+     [
+      "Nora",
+      "Nora (I+M DT-15, DD+15)"
+     ]
+    ],
+    "scores": {
+     "divisor": 0.5733245202456893,
+     "signed": 0.6592056836473866
+    }
+   }
+  }
+ }
+]

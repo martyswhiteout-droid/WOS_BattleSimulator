@@ -1,0 +1,13 @@
+single Inf Def+30 Gisela/Gatot                  div +0.163 signed +0.210
+single Renee Lancer +200% every 2t (OPEN)       div +0.200 signed +0.200
+single Atk+15 Def+10 Gregory/Philly             div +0.139 signed +0.211
+single DD+25 Jessie/Jasser/Jeronimo             div +0.149 signed +0.149
+single en-Def-25 Estrella/Ligeia/Hendrik        div +0.135 signed +0.167
+single en-Atk-25 Elif/Ursar                     div +0.098 signed +0.222
+single en-Leth-20 Cara/Lloyd/Fred               div +0.122 signed +0.149
+single HP+25 Eleonora/Patrick/Seigel            div +0.122 signed +0.122
+single Edith (Lan DD+20, MM DT-20)              div +0.112 signed +0.111
+single Leth+25 Hank/Hervor/Blanchette           div +0.120 signed +0.120
+best [divisor]: Renee, Gisela, Jessie, Ligeia | div +0.646 signed +0.728
+best [signed]: Elif, Gregory, Renee, Gisela | div +0.586 signed +0.820
+best [robust]: Renee, Gisela, Jessie, Ligeia | div +0.646 signed +0.728

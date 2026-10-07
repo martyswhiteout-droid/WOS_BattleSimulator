@@ -1250,6 +1250,93 @@ Scripts: `py -m wos_sim.formula_research.ahmose_viper_20261002`, `...health_pool
   0.75, 12 turns against 264-287; n = 200, seed 0). The browser does not send `hero_levels`, so the lab domain is
   reachable only through the API.
 
+## 6v. Attack vs Lethality: the customer-support texts against the lab (2026-10-07)
+
+Martin's support transcripts (screenshots, 2026-10-07; agents EN119 / EN127 / EN171 / EN198), recorded verbatim in
+substance because the H2 hypothesis in the "Battle formula hypotheses" block above came from the same source:
+- EN119: Attack damage "is adjusted by the target's Defense ... the higher the enemy's Defense, the lower the actual
+  Attack damage"; Lethality is "pure, unmodified damage that directly reduces the enemy unit's Health ... completely
+  ignores the enemy's Defense stats, damage reduction buffs, or any defensive modifiers ... usually rare and often
+  attached to specific skills, items, or special effects".
+- EN127: Sergey's "Defender's Edge" damage-taken reduction "applies to Lethality damages ... all damage types -
+  including Lethality damages - are covered". (Contradicts EN119's "ignores damage reduction buffs".)
+- EN171: "Lethality refers to the FINAL damage received by the enemy. The damage dealt ... is the value BEFORE the
+  calculation of defense attributes; the damage received ... is the final damage value after the calculation of
+  defense attributes."
+- EN198: "The numerical value of lethality is not affected by attack power or defense power"; "Attack and lethality
+  are independent; ... in a single turn you may receive damage effects from both".
+
+**What the lab measured (all before these texts arrived; nothing re-fitted):**
+1. Lethality multiplies NORMAL attack damage, not only skill damage: Set 6 (6m), beast battles with no damage skill,
+   effective Lethality x1.0909 -> kills x1.0997; Lloyd's -6 % enemy-Lethality cut -> our survival +5.2 %. The beast's
+   normal hits scale with its Lethality.
+2. Attack and Lethality each have exponent +1 on the kill clock, and Defense and Health each -1: the four Gatot
+   isolation ladders (36 Type-1 rows within 0.4 turn; Lethality band [0.954, 1.106]; STAGE8R_DESIGN L1). Under the
+   two-channel reading (Attack damage reduced by Defense PLUS Lethality damage that ignores it) the Attack and
+   Lethality elasticities would have to add up to about 1, not be 1 each, and the Defense exponent would be weaker
+   than -1 by the Lethality share. Both are rejected by the ladders.
+3. Defense cuts divide ALL of a side's output (6o: Estrella's -5 % Defense cut exact; Estrella + Ligeia stack as one
+   divisor); damage-taken cuts divide ALL incoming damage (6u, Ahmose ladder). That matches EN127 and EN171 and
+   contradicts EN119's "ignores ... damage reduction buffs".
+4. EN171's wording IS the product law: damage received = (Attack against Defense) x Lethality, divided by Health. That
+   is turns = K D_t H_t / (A_d L_d) x G_w G_l (6u). Nothing in the measured law has Lethality as a separate channel.
+
+**Why this matters for the "widget direction vs skill stat" question (JOINER_WIDGET_REDTEAM_2026-10-07.md):** under the
+two-channel reading a Lethality widget (+15 %) would amplify a Lethality skill's gain (0.25 x 1.15) and not an Attack
+skill's, so widget direction and skill stat would interact; under the product law the widget multiplies both equally,
+so it is irrelevant to the choice of stat. The product law is MEASURED for normal attacks (items 1-3).
+
+**OPEN (not measured): hero DAMAGE PACKETS (bursts, procs with Kills rows).** Whether a packet scales with Lethality only
+and ignores Defense, as EN119's "attached to specific skills" suggests, or with the law's A L / (D H) as the engine
+assumes (lab test T4, STAGE8R_DESIGN section 6), is undecided. Bound on the stake: skill-attributed kills are ~7 %
+(T12_04) to ~16-20 % (T12_05) of casualties in the real reports, so any Attack-vs-Lethality asymmetry is worth at
+most that share of a buff. Decisive cheap test **T4c**: the 7c pair (one Gatot-clock instrument, Seo-yoon L3 Attack
+vs Blanchette L3 Lethality, equal %) fought WITH a Kills-row hero on the dealer side (Gordon S2 / S3 on the Mueller
+account, already in the corpus: exp4c, ENIF1b), reading the clock AND the skill Kills row under each buff, then once
+more against a Defense-buffed target. Product law: clock and Kills row move by the same factor under either buff.
+Two-channel for skills: the Kills row moves only under the Lethality buff and is untouched by the target's Defense.
+Until T4c: for burst-heavy captains (Aisling S2 / S3, Ursar S3, Viveca S2) break a tie between the two offense piles
+toward Lethality; the widget still does not enter that choice (it is a different pile, 6t).
+
+**RESULT (fought the same evening, 2026-10-07): the Lethality / Attack / damage joiner ladder,
+`wos_sim/data/experiments/Lethality_Attack_Joiners_2026-10-07/` (12 Type-1 reports, OCR by Codex, corpus rows L01-L12).**
+Setup: attacker 2,000 T1 Infantry + Gatot 1/1; defender 4 T7 Infantry + 100 FC1 T6 Marksmen + three one-troop
+reinforcements, Gatot 3/3/3 + Aisling 1/1/3 (S3 Forest Fury L3 = Marksman attacks +24 % extra damage every 3 turns, a
+Kills row). Clock = Gatot S2 count. Only the defender's joiner Skill 1 (level 1, +5 % per copy) changes: Lethality
+(Hervor, Hank), Attack (Seo-yoon), damage dealt (Jasser); R11 / R12 raise the Lethality panel (gear x1.172 on the
+Marksmen; +10 % buff = x1.10 on every displayed Lethality).
+- **Twins are byte-identical:** +5 % Lethality / Attack / damage all give 21 turns and 57 S3 kills; +10 % all give 21
+  and 53; +15 % Lethality and damage both give 20 and 56. A 5 % buff on any of the three stats is the same multiplier
+  on every hit, the burst included. That is the product law's signature, and it holds for Aisling's burst: under the
+  two-channel reading the Attack rungs would lag their Lethality twins by 2-6 burst kills (engine arithmetic).
+- **Lethality on the burst, model-free:** rows whose last turn is not a burst turn (R04, R10, R11) give a Lethality
+  exponent on S3 kills per firing of 1.08-1.10, interval [0.98, 1.19]; the clock exponent is 1.0-1.2. The +5 % / +10 %
+  rungs carry no information on the burst (their seventh firing lands on the dying turn: 57 / 53 against 56).
+- **R07 (3 x Seo-yoon: 18 turns, 50 kills)** is +25 % Attack, not +15 %: the owner confirmed on 2026-10-08 that
+  nanomart's Seo-yoon is Skill 1 LEVEL 3 (+15 %). With that, ONE continuous wipe time T0 in (22.0, 22.05] turns
+  reproduces all twelve clocks as ceil(T0 / m) with m = the product multiplier (1.05, 1.10, 1.15, 1.25, 1.172,
+  1.483), and R07's five full firings give 10.0 burst kills each = 8.00 x 1.25: the burst scales with ATTACK with
+  exponent 1.00, against 1.08-1.10 for Lethality (R04, R11) and 1.10 for damage dealt (R10). Under the two-channel
+  reading R07's burst total could not exceed 6 x 8.0 = 48; it is 50 with the sixth firing on the dying turn.
+  Partial last firings (R02 6.6, R03 0.2, R07 ~0, R12 ~4.5 kills) follow from where the wipe falls inside the final
+  turn, within +-3 kills. The burst's absolute size (8.0 per full firing) is 24 % of a normal Marksman event to
+  within ~15 %, so Aisling S2's +30 % (kill dash) is not inside the S3 row.
+- **Engine (lab_engine, R4):** abstains on all 12 (`gatot_shield_mechanism_unknown`); its shield-free clock runs 0-2
+  turns short; its burst is 6.94 kills per firing against 8.00 observed; it treats Aisling S2 as its own kill packet
+  although the report shows a kill dash for S2 (hypothesis: S2 is a +30 % boost on its turn that also lifts that
+  turn's S3 burst). A single shield value of any of three readings (fraction absorbed 0.072-0.080; flat budget 8.0-8.3
+  troops per turn; per-troop 0.0074-0.0076) reproduces all eleven clocks: DIAGNOSTIC ONLY, nothing is fitted, and this
+  ladder cannot tell per-troop from pooled shields (design T3).
+- **Verdict (MEASURED 2026-10-07/08):** for normal hits AND for Aisling's burst, Attack, Lethality and damage dealt
+  enter as one multiplier each with exponent 1 (Attack 1.00, Lethality 1.08-1.10, damage 1.10, all within +-10 %);
+  the two-channel reading (Lethality as a separate true-damage channel that drives skills) is REJECTED by the
+  identical twins and by R07. Still untested on a Kills row: whether the TARGET's Defense divides the burst as it
+  divides normal hits (vary the attacker's Infantry Defense and read the S3 row), and packets whose text is not
+  a percentage of the dealer's own attack (T4). The widget's stat therefore does not interact with the
+  joiner's stat (section 6t piles); add the stat the captains left empty. T4c is answered for this burst type; a hero
+  whose packet is NOT a percentage of its own class's attack (a flat "damage equal to X" skill) would still need its
+  own row.
+
 ## 7. Open items
 
 - Encoding consistency (flagged in audit, not yet resolved): "X deals +N% to

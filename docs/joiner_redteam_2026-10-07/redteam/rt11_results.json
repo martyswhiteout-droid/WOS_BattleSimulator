@@ -1,0 +1,118 @@
+{
+ "singles": {
+  "Inf Def+30 Gisela/Gatot": {
+   "divisor": 0.1633639960055869,
+   "signed": 0.21014872689474612
+  },
+  "Renee Lancer +200% every 2t (OPEN)": {
+   "divisor": 0.2000853467922815,
+   "signed": 0.2001446111040294
+  },
+  "Atk+15 Def+10 Gregory/Philly": {
+   "divisor": 0.1390880448753165,
+   "signed": 0.2109924226504149
+  },
+  "DD+25 Jessie/Jasser/Jeronimo": {
+   "divisor": 0.14876934801282046,
+   "signed": 0.14876168454478828
+  },
+  "en-Def-25 Estrella/Ligeia/Hendrik": {
+   "divisor": 0.13489251239360908,
+   "signed": 0.16726087746085955
+  },
+  "en-Atk-25 Elif/Ursar": {
+   "divisor": 0.09786247781403987,
+   "signed": 0.22230690858893512
+  },
+  "en-Leth-20 Cara/Lloyd/Fred": {
+   "divisor": 0.1215626268211741,
+   "signed": 0.14876168454478822
+  },
+  "HP+25 Eleonora/Patrick/Seigel": {
+   "divisor": 0.12156262682117412,
+   "signed": 0.12154255926998343
+  },
+  "Edith (Lan DD+20, MM DT-20)": {
+   "divisor": 0.11236709807874304,
+   "signed": 0.11145127907360278
+  },
+  "Leth+25 Hank/Hervor/Blanchette": {
+   "divisor": 0.11989919606978841,
+   "signed": 0.1201340835738523
+  }
+ },
+ "best": {
+  "divisor": {
+   "joiners": [
+    [
+     "Renee",
+     "Renee Lancer +200% every 2t (OPEN)"
+    ],
+    [
+     "Gisela",
+     "Inf Def+30 Gisela/Gatot"
+    ],
+    [
+     "Jessie",
+     "DD+25 Jessie/Jasser/Jeronimo"
+    ],
+    [
+     "Ligeia",
+     "en-Def-25 Estrella/Ligeia/Hendrik"
+    ]
+   ],
+   "scores": {
+    "divisor": 0.6461261249843987,
+    "signed": 0.7283918213265949
+   }
+  },
+  "signed": {
+   "joiners": [
+    [
+     "Elif",
+     "en-Atk-25 Elif/Ursar"
+    ],
+    [
+     "Gregory",
+     "Atk+15 Def+10 Gregory/Philly"
+    ],
+    [
+     "Renee",
+     "Renee Lancer +200% every 2t (OPEN)"
+    ],
+    [
+     "Gisela",
+     "Inf Def+30 Gisela/Gatot"
+    ]
+   ],
+   "scores": {
+    "divisor": 0.586018986748196,
+    "signed": 0.8203734158013786
+   }
+  },
+  "robust": {
+   "joiners": [
+    [
+     "Renee",
+     "Renee Lancer +200% every 2t (OPEN)"
+    ],
+    [
+     "Gisela",
+     "Inf Def+30 Gisela/Gatot"
+    ],
+    [
+     "Jessie",
+     "DD+25 Jessie/Jasser/Jeronimo"
+    ],
+    [
+     "Ligeia",
+     "en-Def-25 Estrella/Ligeia/Hendrik"
+    ]
+   ],
+   "scores": {
+    "divisor": 0.6461261249843987,
+    "signed": 0.7283918213265949
+   }
+  }
+ }
+}

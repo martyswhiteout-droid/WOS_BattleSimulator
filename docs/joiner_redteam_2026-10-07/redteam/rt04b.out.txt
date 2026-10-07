@@ -1,0 +1,6 @@
+garrison 480 T1 Infantry; attacker 300 T1 (Inf/MM); hp_limited; reference panels {'att_I': {'Attack': 12.0, 'Defense': 10.0, 'Lethality': 10.0, 'Health': 2.0}, 'att_M': {'Attack': 12.0, 'Defense': 10.0, 'Lethality': 10.0, 'Health': 4.0}, 'def_I': {'Attack': 12.0, 'Defense': 10.0, 'Lethality': 10.0, 'Health': 2.0}}
+  300/0: per-stack defender t=246 att_left=0 def_left=304 (Inf lost 300, MM lost 0) | per-side defender t=246 att_left=0 def_left=304 (Inf lost 300, MM lost 0)
+  270/30: per-stack attacker t=218 att_left=104 def_left=0 (Inf lost 196, MM lost 0) | per-side defender t=250 att_left=0 def_left=156 (Inf lost 270, MM lost 30)
+  210/90: per-stack attacker t=150 att_left=163 def_left=0 (Inf lost 137, MM lost 0) | per-side attacker t=215 att_left=98 def_left=0 (Inf lost 202, MM lost 0)
+  150/150: per-stack attacker t=127 att_left=184 def_left=0 (Inf lost 116, MM lost 0) | per-side attacker t=160 att_left=151 def_left=0 (Inf lost 149, MM lost 0)
+  300/0 under L (linear pooling, refuted diagnostic): defender 201 {'attacker': 0, 'defender': 374}

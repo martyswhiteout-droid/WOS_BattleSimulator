@@ -1,0 +1,38 @@
+== P4: own Marksmen lost by the time own Infantry wall falls (equal sizes, enemy sized at B) ==
+  own 5-1-4 vs enemy 4-3-3 [extra   ]: B=1.017  own MM lost at wall fall = 42%
+  own 5-1-4 vs enemy 4-3-3 [redirect]: B=1.031  own MM lost at wall fall = 46%
+  own 5-1-4 vs enemy 3-5-2 [extra   ]: B=1.104  own MM lost at wall fall = 55%
+  own 5-1-4 vs enemy 3-5-2 [redirect]: B=1.130  own MM lost at wall fall = 61%
+  own 5-1-4 vs enemy 5-1-4 [extra   ]: B=1.000  own MM lost at wall fall = 26%
+  own 5-1-4 vs enemy 5-1-4 [redirect]: B=1.000  own MM lost at wall fall = 27%
+  own 5-1-4 vs enemy 6-4-0 [extra   ]: B=1.083  own MM lost at wall fall = 90%
+  own 5-1-4 vs enemy 6-4-0 [redirect]: B=1.144  own MM lost at wall fall = 100%
+  own 5-2-3 vs enemy 4-3-3 [extra   ]: B=1.038  own MM lost at wall fall = 57%
+  own 5-2-3 vs enemy 4-3-3 [redirect]: B=1.039  own MM lost at wall fall = 63%
+  own 5-2-3 vs enemy 3-5-2 [extra   ]: B=1.124  own MM lost at wall fall = 76%
+  own 5-2-3 vs enemy 3-5-2 [redirect]: B=1.133  own MM lost at wall fall = 85%
+  own 5-2-3 vs enemy 5-1-4 [extra   ]: B=1.024  own MM lost at wall fall = 35%
+  own 5-2-3 vs enemy 5-1-4 [redirect]: B=1.014  own MM lost at wall fall = 37%
+  own 5-2-3 vs enemy 6-4-0 [extra   ]: B=1.038  own MM lost at wall fall = 100%
+  own 5-2-3 vs enemy 6-4-0 [redirect]: B=1.093  own MM lost at wall fall = 100%
+  own 4-3-3 vs enemy 4-3-3 [extra   ]: B=1.000  own MM lost at wall fall = 46%
+  own 4-3-3 vs enemy 4-3-3 [redirect]: B=1.000  own MM lost at wall fall = 50%
+  own 4-3-3 vs enemy 3-5-2 [extra   ]: B=1.094  own MM lost at wall fall = 61%
+  own 4-3-3 vs enemy 3-5-2 [redirect]: B=1.108  own MM lost at wall fall = 69%
+  own 4-3-3 vs enemy 5-1-4 [extra   ]: B=0.984  own MM lost at wall fall = 28%
+  own 4-3-3 vs enemy 5-1-4 [redirect]: B=0.970  own MM lost at wall fall = 29%
+  own 4-3-3 vs enemy 6-4-0 [extra   ]: B=1.015  own MM lost at wall fall = 94%
+  own 4-3-3 vs enemy 6-4-0 [redirect]: B=1.078  own MM lost at wall fall = 100%
+
+== P4/P3: value (ln B) of a 20% damage-taken cut (divisor 1.2) or +20% damage dealt, per class ==
+  own 5-1-4 vs 4-3-3: B0=1.017 | dt-Inf +0.098 | dt-Lan +0.006 | dt-MM +0.018 | dt-ALL +0.123 | dd-Inf +0.013 | dd-Lan +0.037 | dd-MM +0.078 | dd-ALL +0.121
+  own 5-1-4 vs 3-5-2: B0=1.104 | dt-Inf +0.092 | dt-Lan +0.005 | dt-MM +0.025 | dt-ALL +0.121 | dd-Inf +0.016 | dd-Lan +0.040 | dd-MM +0.075 | dd-ALL +0.122
+  own 4-3-3 vs 4-3-3: B0=1.000 | dt-Inf +0.089 | dt-Lan +0.015 | dt-MM +0.016 | dt-ALL +0.122 | dd-Inf +0.011 | dd-Lan +0.057 | dd-MM +0.059 | dd-ALL +0.122
+  own 6-4-0 vs 4-3-3: B0=0.986 | dt-Inf +0.110 | dt-Lan +0.012 | dt-MM +0.000 | dt-ALL +0.121 | dd-Inf +0.016 | dd-Lan +0.107 | dd-MM +0.000 | dd-ALL +0.121
+  own 5-0-5 vs 3-5-2: B0=0.943 | dt-Inf +0.091 | dt-Lan +0.000 | dt-MM +0.027 | dt-ALL +0.123 | dd-Inf +0.020 | dd-Lan +0.000 | dd-MM +0.106 | dd-ALL +0.122
+
+== P9: break-even B by own shape vs a fixed enemy, stack vs side pooling scope ==
+  enemy 4-3-3 [stack]: 5-2-3 1.038, 5-1-4 1.017, 6-2-2 1.003, 4-3-3 1.000, 6-4-0 0.986, 4-4-2 0.976, 7-2-1 0.944, 3-5-2 0.914, 4-6-0 0.909, 5-0-5 0.875, 3-7-0 0.843, 2-8-0 0.757
+  enemy 4-3-3 [side]: 6-4-0 1.157, 4-6-0 1.135, 3-7-0 1.080, 4-4-2 1.005, 5-0-5 1.001, 4-3-3 1.000, 5-1-4 0.998, 5-2-3 0.995, 2-8-0 0.994, 3-5-2 0.973, 7-2-1 0.962, 6-2-2 0.950
+  enemy 3-5-2 [stack]: 5-2-3 1.124, 6-4-0 1.123, 5-1-4 1.104, 4-3-3 1.094, 6-2-2 1.082, 7-2-1 1.067, 4-4-2 1.059, 4-6-0 1.025, 3-5-2 1.000, 3-7-0 0.945, 5-0-5 0.943, 2-8-0 0.848
+  enemy 3-5-2 [side]: 6-4-0 1.215, 4-6-0 1.174, 3-7-0 1.111, 4-4-2 1.041, 7-2-1 1.035, 4-3-3 1.028, 5-0-5 1.027, 5-1-4 1.019, 2-8-0 1.017, 5-2-3 1.007, 6-2-2 1.003, 3-5-2 1.000

@@ -1,0 +1,356 @@
+{
+ "set1 rally Seigel/Ursar/Viveca": {
+  "DD+25 Jessie/Jasser/Jeronimo": {
+   "divisor": 0.14256782369591148,
+   "signed": 0.14245452211397547
+  },
+  "DD+20 Sonya/Dominic/Aisling": {
+   "divisor": 0.11636399061232944,
+   "signed": 0.11629122925600807
+  },
+  "Reina normal-attack +30": {
+   "divisor": 0.1439967793749339,
+   "signed": 0.14396878939876284
+  },
+  "Leth+25 Hank/Hervor/Blanchette": {
+   "divisor": 0.11967098933896103,
+   "signed": 0.1395838638990522
+  },
+  "Atk+25 Seo-yoon/Rufus/Magnus/Bradley/Viveca": {
+   "divisor": 0.12155188454602012,
+   "signed": 0.1443717080561528
+  },
+  "Atk+15 Def+10 Gregory/Philly": {
+   "divisor": 0.13908474093147838,
+   "signed": 0.17377787180853024
+  },
+  "Inf Def+30 Gisela/Gatot": {
+   "divisor": 0.11534312095662615,
+   "signed": 0.1469961360386505
+  },
+  "HP+25 Eleonora/Patrick/Seigel": {
+   "divisor": 0.12155188454602016,
+   "signed": 0.12153471549795308
+  },
+  "Zinman Def+10 HP+10": {
+   "divisor": 0.1148587090658493,
+   "signed": 0.13475032060169623
+  },
+  "DT-20 Karol/Sergey/Bahiti": {
+   "divisor": 0.10146444152653518,
+   "signed": 0.10131479472999125
+  },
+  "Wu Ming Inf DT-25": {
+   "divisor": 0.0748168953070088,
+   "signed": 0.07519401764894823
+  },
+  "DT-50 40%/turn Hector/Molly/Natalia": {
+   "divisor": 0.0824055790301474,
+   "signed": 0.08232258537548627
+  },
+  "Ahmose S1 (DT 2-in-5, pause)": {
+   "divisor": 0.07362512222204323,
+   "signed": 0.07530922921617428
+  },
+  "Edith (Lan DD+20, MM DT-20)": {
+   "divisor": 0.0853488087728413,
+   "signed": 0.0851235968345134
+  },
+  "Nora (I+M DT-15, DD+15)": {
+   "divisor": 0.12796087577496873,
+   "signed": 0.12769054366212798
+  },
+  "en-Leth-20 Cara/Lloyd/Fred": {
+   "divisor": 0.12155188454602012,
+   "signed": 0.11623603854257539
+  },
+  "en-Atk-25 Elif/Ursar": {
+   "divisor": 0.09859851576911122,
+   "signed": 0.21274232456441633
+  },
+  "en-Atk-20 Ling Xue/Vulcanus/Freya/Logan": {
+   "divisor": 0.0799928047744965,
+   "signed": 0.20803997990078785
+  },
+  "en-Def-25 Estrella/Ligeia/Hendrik": {
+   "divisor": 0.13487469301101823,
+   "signed": 0.15714308916363773
+  },
+  "en-DD-20 Lumak Bokan/Xura": {
+   "divisor": 0.1215518845460202,
+   "signed": 0.12153471549795304
+  },
+  "Gwen target +25 (OPEN: ALL reading)": {
+   "divisor": 0.13378473399781227,
+   "signed": 0.13378754421689149
+  },
+  "Mia/Flora per-attack +50% p0.5": {
+   "divisor": 0.11118888766501461,
+   "signed": 0.1107388754896715
+  },
+  "Lynn DD+50 40%/turn": {
+   "divisor": 0.11636399061232942,
+   "signed": 0.11629122925600807
+  },
+  "Greg DD+40 3t on 20%/turn": {
+   "divisor": 0.11381201102263,
+   "signed": 0.11373511936411326
+  },
+  "Alonso Leth+50 40%/turn": {
+   "divisor": 0.09737385766298474,
+   "signed": 0.11392116734774799
+  },
+  "Wayne extra attack every 4t": {
+   "divisor": 0.11118888766501461,
+   "signed": 0.1107388754896715
+  },
+  "Renee Lancer +200% every 2t (OPEN)": {
+   "divisor": 0.13364165581354315,
+   "signed": 0.13295208578942497
+  },
+  "Gordon Lancer +100%/2 + poison": {
+   "divisor": 0.07460616637342384,
+   "signed": 0.07530307607425495
+  },
+  "Flint Inf DD+100 (OPEN)": {
+   "divisor": 0.04816601489788108,
+   "signed": 0.04283951686098365
+  }
+ },
+ "set2 rally Seigel/Dominic/Viveca": {
+  "DD+25 Jessie/Jasser/Jeronimo": {
+   "divisor": 0.11400708657012366,
+   "signed": 0.11395443735433493
+  },
+  "DD+20 Sonya/Dominic/Aisling": {
+   "divisor": 0.09274770477853507,
+   "signed": 0.09265052418037356
+  },
+  "Reina normal-attack +30": {
+   "divisor": 0.14332405536126197,
+   "signed": 0.14315297223285872
+  },
+  "Leth+25 Hank/Hervor/Blanchette": {
+   "divisor": 0.14877773038097963,
+   "signed": 0.1812922905447829
+  },
+  "Atk+25 Seo-yoon/Rufus/Magnus/Bradley/Viveca": {
+   "divisor": 0.12155075598140148,
+   "signed": 0.1453272161004124
+  },
+  "Atk+15 Def+10 Gregory/Philly": {
+   "divisor": 0.13910271951641093,
+   "signed": 0.17437597660009177
+  },
+  "Inf Def+30 Gisela/Gatot": {
+   "divisor": 0.11492539805332848,
+   "signed": 0.146115560161111
+  },
+  "HP+25 Eleonora/Patrick/Seigel": {
+   "divisor": 0.12155075598140144,
+   "signed": 0.1215567126592507
+  },
+  "Zinman Def+10 HP+10": {
+   "divisor": 0.1148657296493933,
+   "signed": 0.13474465441229683
+  },
+  "DT-20 Karol/Sergey/Bahiti": {
+   "divisor": 0.09089744918118138,
+   "signed": 0.09084468348882706
+  },
+  "Wu Ming Inf DT-25": {
+   "divisor": 0.06817707398754556,
+   "signed": 0.06802554756727419
+  },
+  "DT-50 40%/turn Hector/Molly/Natalia": {
+   "divisor": 0.07528659714683154,
+   "signed": 0.07524477794414841
+  },
+  "Ahmose S1 (DT 2-in-5, pause)": {
+   "divisor": 0.06270640292594,
+   "signed": 0.06358869523424956
+  },
+  "Edith (Lan DD+20, MM DT-20)": {
+   "divisor": 0.06677724880014478,
+   "signed": 0.06690973380786328
+  },
+  "Nora (I+M DT-15, DD+15)": {
+   "divisor": 0.11160258286302321,
+   "signed": 0.11145703138762726
+  },
+  "en-Leth-20 Cara/Lloyd/Fred": {
+   "divisor": 0.12155075598140153,
+   "signed": 0.11623116932609885
+  },
+  "en-Atk-25 Elif/Ursar": {
+   "divisor": 0.1159652480344211,
+   "signed": 0.24235840949245324
+  },
+  "en-Atk-20 Ling Xue/Vulcanus/Freya/Logan": {
+   "divisor": 0.09433368428552441,
+   "signed": 0.1863283438870105
+  },
+  "en-Def-25 Estrella/Ligeia/Hendrik": {
+   "divisor": 0.14877773038097972,
+   "signed": 0.1366885311189213
+  },
+  "en-DD-20 Lumak Bokan/Xura": {
+   "divisor": 0.12155075598140144,
+   "signed": 0.12155671265925075
+  },
+  "Gwen target +25 (OPEN: ALL reading)": {
+   "divisor": 0.12155075598140148,
+   "signed": 0.12155671265925079
+  },
+  "Mia/Flora per-attack +50% p0.5": {
+   "divisor": 0.11312626948110953,
+   "signed": 0.11292774737083527
+  },
+  "Lynn DD+50 40%/turn": {
+   "divisor": 0.09274770477853499,
+   "signed": 0.09265052418037356
+  },
+  "Greg DD+40 3t on 20%/turn": {
+   "divisor": 0.09063697093029044,
+   "signed": 0.09059444270396161
+  },
+  "Alonso Leth+50 40%/turn": {
+   "divisor": 0.12155075598140148,
+   "signed": 0.14878365928677684
+  },
+  "Wayne extra attack every 4t": {
+   "divisor": 0.11312626948110953,
+   "signed": 0.11292774737083527
+  },
+  "Renee Lancer +200% every 2t (OPEN)": {
+   "divisor": 0.1120741098491513,
+   "signed": 0.11239450977360954
+  },
+  "Gordon Lancer +100%/2 + poison": {
+   "divisor": 0.0629920504915479,
+   "signed": 0.06335191620936002
+  },
+  "Flint Inf DD+100 (OPEN)": {
+   "divisor": 0.049151136747361865,
+   "signed": 0.04653177364798171
+  }
+ },
+ "set3 garrison Seigel/Estrella/Aisling": {
+  "DD+25 Jessie/Jasser/Jeronimo": {
+   "divisor": 0.12123745920343354,
+   "signed": 0.12113513491741512
+  },
+  "DD+20 Sonya/Dominic/Aisling": {
+   "divisor": 0.09865714774913259,
+   "signed": 0.09862865325870303
+  },
+  "Reina normal-attack +30": {
+   "divisor": 0.13348035316257473,
+   "signed": 0.13341953831063658
+  },
+  "Leth+25 Hank/Hervor/Blanchette": {
+   "divisor": 0.14876294871336282,
+   "signed": 0.14876952383781655
+  },
+  "Atk+25 Seo-yoon/Rufus/Magnus/Bradley/Viveca": {
+   "divisor": 0.13115312457603984,
+   "signed": 0.1330603214382277
+  },
+  "Atk+15 Def+10 Gregory/Philly": {
+   "divisor": 0.13975937908030084,
+   "signed": 0.14097257589259654
+  },
+  "Inf Def+30 Gisela/Gatot": {
+   "divisor": 0.11838909476422692,
+   "signed": 0.1186459891040016
+  },
+  "HP+25 Eleonora/Patrick/Seigel": {
+   "divisor": 0.12156848508646571,
+   "signed": 0.12155016896741748
+  },
+  "Zinman Def+10 HP+10": {
+   "divisor": 0.10932603407232373,
+   "signed": 0.10931952075400675
+  },
+  "DT-20 Karol/Sergey/Bahiti": {
+   "divisor": 0.09167392276469877,
+   "signed": 0.0917357958654379
+  },
+  "Wu Ming Inf DT-25": {
+   "divisor": 0.07716530657805833,
+   "signed": 0.0774511789597373
+  },
+  "DT-50 40%/turn Hector/Molly/Natalia": {
+   "divisor": 0.07579502247652932,
+   "signed": 0.07576432236958808
+  },
+  "Ahmose S1 (DT 2-in-5, pause)": {
+   "divisor": 0.0718747138489382,
+   "signed": 0.07199845685648038
+  },
+  "Edith (Lan DD+20, MM DT-20)": {
+   "divisor": 0.044256291517932284,
+   "signed": 0.04410921303898162
+  },
+  "Nora (I+M DT-15, DD+15)": {
+   "divisor": 0.12787031911204008,
+   "signed": 0.12781889581385142
+  },
+  "en-Leth-20 Cara/Lloyd/Fred": {
+   "divisor": 0.12156848508646571,
+   "signed": 0.11623774916549598
+  },
+  "en-Atk-25 Elif/Ursar": {
+   "divisor": 0.1165063718733738,
+   "signed": 0.2101597585037299
+  },
+  "en-Atk-20 Ling Xue/Vulcanus/Freya/Logan": {
+   "divisor": 0.09476213600816195,
+   "signed": 0.16248495012117914
+  },
+  "en-Def-25 Estrella/Ligeia/Hendrik": {
+   "divisor": 0.12156848508646562,
+   "signed": 0.2703153147812688
+  },
+  "en-DD-20 Lumak Bokan/Xura": {
+   "divisor": 0.11419168438282847,
+   "signed": 0.11418641507060845
+  },
+  "Gwen target +25 (OPEN: ALL reading)": {
+   "divisor": 0.1487629487133629,
+   "signed": 0.14876952383781655
+  },
+  "Mia/Flora per-attack +50% p0.5": {
+   "divisor": 0.10634623327090528,
+   "signed": 0.10630681699132147
+  },
+  "Lynn DD+50 40%/turn": {
+   "divisor": 0.09865714774913259,
+   "signed": 0.09862865325870303
+  },
+  "Greg DD+40 3t on 20%/turn": {
+   "divisor": 0.09643310979630117,
+   "signed": 0.09639714352200585
+  },
+  "Alonso Leth+50 40%/turn": {
+   "divisor": 0.12156848508646571,
+   "signed": 0.12155016896741748
+  },
+  "Wayne extra attack every 4t": {
+   "divisor": 0.10634623327090528,
+   "signed": 0.10630681699132147
+  },
+  "Renee Lancer +200% every 2t (OPEN)": {
+   "divisor": 0.12287638740541477,
+   "signed": 0.12270929535046352
+  },
+  "Gordon Lancer +100%/2 + poison": {
+   "divisor": 0.06922879018857238,
+   "signed": 0.06935907034242499
+  },
+  "Flint Inf DD+100 (OPEN)": {
+   "divisor": 0.04109517290775042,
+   "signed": 0.040806428334781486
+  }
+ }
+}

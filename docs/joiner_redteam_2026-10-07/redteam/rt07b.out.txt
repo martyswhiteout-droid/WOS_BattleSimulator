@@ -1,0 +1,6 @@
+== set1 stack with Gregory,Philly,Jessie,Ligeia: max-min 60-40-0 1.104, 70-30-0 1.100, 50-50-0 1.075 | 5-1-4 worst 0.955 | 60-40-0 worst 1.104 | 40-0-60 worst 0.669
+== set1 side with Gregory,Philly,Jessie,Ligeia: max-min 60-40-0 1.273, 50-50-0 1.271, 70-30-0 1.232 | 5-1-4 worst 0.925 | 60-40-0 worst 1.273 | 40-0-60 worst 0.794
+== set2 stack with Hank,Gregory,Ligeia,Philly: max-min 60-20-20 0.945, 70-30-0 0.942, 60-40-0 0.939 | 5-1-4 worst 0.900 | 60-40-0 worst 0.939 | 40-0-60 worst 0.619
+== set2 side with Hank,Gregory,Ligeia,Philly: max-min 60-40-0 1.135, 50-50-0 1.113, 70-30-0 1.085 | 5-1-4 worst 0.883 | 60-40-0 worst 1.135 | 40-0-60 worst 0.731
+== set3 stack with Hank,Gregory,Philly,Ligeia: max-min 50-10-40 1.316, 40-20-40 1.286, 40-10-50 1.273 | 5-1-4 worst 1.316 | 60-40-0 worst 1.003 | 40-0-60 worst 1.154
+== set3 side with Hank,Gregory,Philly,Ligeia: max-min 40-0-60 1.300, 30-0-70 1.270, 50-0-50 1.231 | 5-1-4 worst 1.081 | 60-40-0 worst 0.992 | 40-0-60 worst 1.300

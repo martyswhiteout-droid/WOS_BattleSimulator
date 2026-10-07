@@ -1,0 +1,239 @@
+[
+ {
+  "set": "set1 rally Seigel/Ursar/Viveca",
+  "own": "50-10-40",
+  "scope": "stack",
+  "best": {
+   "divisor": {
+    "joiners": [
+     [
+      "Jessie",
+      "DD+25 Jessie/Jasser/Jeronimo"
+     ],
+     [
+      "Gregory",
+      "Atk+15 Def+10 Gregory/Philly"
+     ],
+     [
+      "Ligeia",
+      "en-Def-25 Estrella/Ligeia/Hendrik"
+     ],
+     [
+      "Philly",
+      "Atk+15 Def+10 Gregory/Philly"
+     ]
+    ],
+    "scores": {
+     "divisor": 0.5421889149831731,
+     "signed": 0.692874179161867
+    }
+   },
+   "signed": {
+    "joiners": [
+     [
+      "Elif",
+      "en-Atk-25 Elif/Ursar"
+     ],
+     [
+      "Gregory",
+      "Atk+15 Def+10 Gregory/Philly"
+     ],
+     [
+      "Philly",
+      "Atk+15 Def+10 Gregory/Philly"
+     ],
+     [
+      "Gregory",
+      "Atk+15 Def+10 Gregory/Philly"
+     ]
+    ],
+    "scores": {
+     "divisor": 0.4772197594599781,
+     "signed": 0.7687377150949395
+    }
+   },
+   "robust": {
+    "joiners": [
+     [
+      "Jessie",
+      "DD+25 Jessie/Jasser/Jeronimo"
+     ],
+     [
+      "Gregory",
+      "Atk+15 Def+10 Gregory/Philly"
+     ],
+     [
+      "Ligeia",
+      "en-Def-25 Estrella/Ligeia/Hendrik"
+     ],
+     [
+      "Philly",
+      "Atk+15 Def+10 Gregory/Philly"
+     ]
+    ],
+    "scores": {
+     "divisor": 0.5421889149831731,
+     "signed": 0.692874179161867
+    }
+   }
+  }
+ },
+ {
+  "set": "set2 rally Seigel/Dominic/Viveca",
+  "own": "50-10-40",
+  "scope": "stack",
+  "best": {
+   "divisor": {
+    "joiners": [
+     [
+      "Ligeia",
+      "en-Def-25 Estrella/Ligeia/Hendrik"
+     ],
+     [
+      "Hank",
+      "Leth+25 Hank/Hervor/Blanchette"
+     ],
+     [
+      "Gregory",
+      "Atk+15 Def+10 Gregory/Philly"
+     ],
+     [
+      "Philly",
+      "Atk+15 Def+10 Gregory/Philly"
+     ]
+    ],
+    "scores": {
+     "divisor": 0.5624744745712136,
+     "signed": 0.676965113161095
+    }
+   },
+   "signed": {
+    "joiners": [
+     [
+      "Elif",
+      "en-Atk-25 Elif/Ursar"
+     ],
+     [
+      "Ursar",
+      "en-Atk-25 Elif/Ursar"
+     ],
+     [
+      "Gregory",
+      "Atk+15 Def+10 Gregory/Philly"
+     ],
+     [
+      "Philly",
+      "Atk+15 Def+10 Gregory/Philly"
+     ]
+    ],
+    "scores": {
+     "divisor": 0.4762670509366301,
+     "signed": 0.8553170242375777
+    }
+   },
+   "robust": {
+    "joiners": [
+     [
+      "Hank",
+      "Leth+25 Hank/Hervor/Blanchette"
+     ],
+     [
+      "Gregory",
+      "Atk+15 Def+10 Gregory/Philly"
+     ],
+     [
+      "Ligeia",
+      "en-Def-25 Estrella/Ligeia/Hendrik"
+     ],
+     [
+      "Philly",
+      "Atk+15 Def+10 Gregory/Philly"
+     ]
+    ],
+    "scores": {
+     "divisor": 0.5624744745712136,
+     "signed": 0.676965113161095
+    }
+   }
+  }
+ },
+ {
+  "set": "set3 garrison Seigel/Estrella/Aisling",
+  "own": "50-10-40",
+  "scope": "stack",
+  "best": {
+   "divisor": {
+    "joiners": [
+     [
+      "Hank",
+      "Leth+25 Hank/Hervor/Blanchette"
+     ],
+     [
+      "Gregory",
+      "Atk+15 Def+10 Gregory/Philly"
+     ],
+     [
+      "Nora",
+      "Nora (I+M DT-15, DD+15)"
+     ],
+     [
+      "Philly",
+      "Atk+15 Def+10 Gregory/Philly"
+     ]
+    ],
+    "scores": {
+     "divisor": 0.5456252743445832,
+     "signed": 0.6919946975601927
+    }
+   },
+   "signed": {
+    "joiners": [
+     [
+      "Ligeia",
+      "en-Def-25 Estrella/Ligeia/Hendrik"
+     ],
+     [
+      "Seo-yoon",
+      "Atk+25 Seo-yoon/Rufus/Magnus/Bradley/Viveca"
+     ],
+     [
+      "Elif",
+      "en-Atk-25 Elif/Ursar"
+     ],
+     [
+      "Ursar",
+      "en-Atk-25 Elif/Ursar"
+     ]
+    ],
+    "scores": {
+     "divisor": 0.4638940614762742,
+     "signed": 1.0495123320188724
+    }
+   },
+   "robust": {
+    "joiners": [
+     [
+      "Hank",
+      "Leth+25 Hank/Hervor/Blanchette"
+     ],
+     [
+      "Gregory",
+      "Atk+15 Def+10 Gregory/Philly"
+     ],
+     [
+      "Nora",
+      "Nora (I+M DT-15, DD+15)"
+     ],
+     [
+      "Philly",
+      "Atk+15 Def+10 Gregory/Philly"
+     ]
+    ],
+    "scores": {
+     "divisor": 0.5456252743445832,
+     "signed": 0.6919946975601927
+    }
+   }
+  }
+ }
+]

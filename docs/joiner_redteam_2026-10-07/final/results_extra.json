@@ -1,0 +1,242 @@
+{
+ "proc|S1|both|Gisela, Reina, Ligeia, Nora": {
+  "divisor": 0.5624911371424602,
+  "signed": 0.7138527878823839
+ },
+ "proc|S1|both|Gisela, Gregory, Ligeia, Nora": {
+  "divisor": 0.5592266023418545,
+  "signed": 0.7696053814082853
+ },
+ "proc|S1|both|Gisela, Jessie, Ligeia, Nora": {
+  "divisor": 0.5584507128824102,
+  "signed": 0.7096752950585938
+ },
+ "proc|S1|both|Gisela, Jessie, Ligeia, Gregory": {
+  "divisor": 0.5552680407749582,
+  "signed": 0.7673777300984549
+ },
+ "proc|S1|both|Gregory, Philly, Jessie, Ligeia": {
+  "divisor": 0.5386306524368489,
+  "signed": 0.7171552803137136
+ },
+ "proc|S1|stack|Gisela, Reina, Ligeia, Nora": {
+  "divisor": 0.5513893633415651,
+  "signed": 0.6936703608536805
+ },
+ "proc|S1|stack|Gisela, Gregory, Ligeia, Nora": {
+  "divisor": 0.5462861392693983,
+  "signed": 0.7495340458474407
+ },
+ "proc|S1|stack|Gisela, Jessie, Ligeia, Nora": {
+  "divisor": 0.5490982568812218,
+  "signed": 0.6911128339909639
+ },
+ "proc|S1|stack|Gisela, Jessie, Ligeia, Gregory": {
+  "divisor": 0.5540531771837912,
+  "signed": 0.7582221640822733
+ },
+ "proc|S1|stack|Gregory, Philly, Jessie, Ligeia": {
+  "divisor": 0.5406304553835093,
+  "signed": 0.718729806250548
+ },
+ "proc|S1|side|Gisela, Reina, Ligeia, Nora": {
+  "divisor": 0.5624911371424602,
+  "signed": 0.7138527878823839
+ },
+ "proc|S1|side|Gisela, Gregory, Ligeia, Nora": {
+  "divisor": 0.5592266023418545,
+  "signed": 0.7696053814082853
+ },
+ "proc|S1|side|Gisela, Jessie, Ligeia, Nora": {
+  "divisor": 0.5584507128824102,
+  "signed": 0.7096752950585938
+ },
+ "proc|S1|side|Gisela, Jessie, Ligeia, Gregory": {
+  "divisor": 0.5552680407749582,
+  "signed": 0.7673777300984549
+ },
+ "proc|S1|side|Gregory, Philly, Jessie, Ligeia": {
+  "divisor": 0.5386306524368489,
+  "signed": 0.7171552803137136
+ },
+ "proc|S3|both|Hank, Seo-yoon, Gisela, Nora": {
+  "divisor": 0.5458514868454107,
+  "signed": 0.7271248136650232
+ },
+ "proc|S3|both|Hank, Gregory, Gisela, Nora": {
+  "divisor": 0.5442586932910799,
+  "signed": 0.7065851389368695
+ },
+ "proc|S3|both|Hank, Gregory, Nora, Philly": {
+  "divisor": 0.5423782519873364,
+  "signed": 0.7303927926299857
+ },
+ "proc|S3|both|Hank, Nora, Gregory, Nora": {
+  "divisor": 0.5328881139437041,
+  "signed": 0.6407025477913604
+ },
+ "proc|S3|both|Hank, Gregory, Philly, Ligeia": {
+  "divisor": 0.5362024813659456,
+  "signed": 0.8061666586159069
+ },
+ "proc|S3|stack|Hank, Seo-yoon, Gisela, Nora": {
+  "divisor": 0.5458514868454107,
+  "signed": 0.7271248136650232
+ },
+ "proc|S3|stack|Hank, Gregory, Gisela, Nora": {
+  "divisor": 0.5442586932910799,
+  "signed": 0.7065851389368695
+ },
+ "proc|S3|stack|Hank, Gregory, Nora, Philly": {
+  "divisor": 0.5423782519873364,
+  "signed": 0.7303927926299857
+ },
+ "proc|S3|stack|Hank, Nora, Gregory, Nora": {
+  "divisor": 0.5328881139437041,
+  "signed": 0.6407025477913604
+ },
+ "proc|S3|stack|Hank, Gregory, Philly, Ligeia": {
+  "divisor": 0.5362024813659456,
+  "signed": 0.8061666586159069
+ },
+ "proc|S3|side|Hank, Seo-yoon, Gisela, Nora": {
+  "divisor": 0.5612299497082361,
+  "signed": 0.7433931759294893
+ },
+ "proc|S3|side|Hank, Gregory, Gisela, Nora": {
+  "divisor": 0.5596734414361781,
+  "signed": 0.7224288652219278
+ },
+ "proc|S3|side|Hank, Gregory, Nora, Philly": {
+  "divisor": 0.5617552152852971,
+  "signed": 0.7517126088730973
+ },
+ "proc|S3|side|Hank, Nora, Gregory, Nora": {
+  "divisor": 0.5682284753373271,
+  "signed": 0.6768808139203837
+ },
+ "proc|S3|side|Hank, Gregory, Philly, Ligeia": {
+  "divisor": 0.5362209836866484,
+  "signed": 0.807940667696362
+ },
+ "noproc|S1|both|Gisela, Reina, Ligeia, Nora": {
+  "divisor": 0.5534895223302705,
+  "signed": 0.699271381711678
+ },
+ "noproc|S1|both|Gisela, Gregory, Ligeia, Nora": {
+  "divisor": 0.5530364944194096,
+  "signed": 0.7581266285303349
+ },
+ "noproc|S1|both|Gisela, Jessie, Ligeia, Nora": {
+  "divisor": 0.5536924919665831,
+  "signed": 0.6994392300878797
+ },
+ "noproc|S1|both|Gisela, Jessie, Ligeia, Gregory": {
+  "divisor": 0.5542972082306177,
+  "signed": 0.759396759157335
+ },
+ "noproc|S1|both|Gregory, Philly, Jessie, Ligeia": {
+  "divisor": 0.5393042288789079,
+  "signed": 0.7174882782963751
+ },
+ "noproc|S1|stack|Gisela, Reina, Ligeia, Nora": {
+  "divisor": 0.5386645614959074,
+  "signed": 0.6796831983429711
+ },
+ "noproc|S1|stack|Gisela, Gregory, Ligeia, Nora": {
+  "divisor": 0.5365129948734999,
+  "signed": 0.7387072916282905
+ },
+ "noproc|S1|stack|Gisela, Jessie, Ligeia, Nora": {
+  "divisor": 0.5406020376726518,
+  "signed": 0.6817491142765659
+ },
+ "noproc|S1|stack|Gisela, Jessie, Ligeia, Gregory": {
+  "divisor": 0.5500541466270737,
+  "signed": 0.7519970566459206
+ },
+ "noproc|S1|stack|Gregory, Philly, Jessie, Ligeia": {
+  "divisor": 0.5414358802394605,
+  "signed": 0.7191706046107269
+ },
+ "noproc|S1|side|Gisela, Reina, Ligeia, Nora": {
+  "divisor": 0.5534895223302705,
+  "signed": 0.699271381711678
+ },
+ "noproc|S1|side|Gisela, Gregory, Ligeia, Nora": {
+  "divisor": 0.5530364944194096,
+  "signed": 0.7581266285303349
+ },
+ "noproc|S1|side|Gisela, Jessie, Ligeia, Nora": {
+  "divisor": 0.5536924919665831,
+  "signed": 0.6994392300878797
+ },
+ "noproc|S1|side|Gisela, Jessie, Ligeia, Gregory": {
+  "divisor": 0.5542972082306177,
+  "signed": 0.759396759157335
+ },
+ "noproc|S1|side|Gregory, Philly, Jessie, Ligeia": {
+  "divisor": 0.5393042288789079,
+  "signed": 0.7174882782963751
+ },
+ "noproc|S3|both|Hank, Seo-yoon, Gisela, Nora": {
+  "divisor": 0.5354174947703292,
+  "signed": 0.7091865484788703
+ },
+ "noproc|S3|both|Hank, Gregory, Gisela, Nora": {
+  "divisor": 0.5346692110788733,
+  "signed": 0.6912680100728945
+ },
+ "noproc|S3|both|Hank, Gregory, Nora, Philly": {
+  "divisor": 0.5418317422267592,
+  "signed": 0.7285498422733435
+ },
+ "noproc|S3|both|Hank, Nora, Gregory, Nora": {
+  "divisor": 0.5311290171640677,
+  "signed": 0.6381613452820105
+ },
+ "noproc|S3|both|Hank, Gregory, Philly, Ligeia": {
+  "divisor": 0.5362477126687863,
+  "signed": 0.8051023832949942
+ },
+ "noproc|S3|stack|Hank, Seo-yoon, Gisela, Nora": {
+  "divisor": 0.5354174947703292,
+  "signed": 0.7091865484788703
+ },
+ "noproc|S3|stack|Hank, Gregory, Gisela, Nora": {
+  "divisor": 0.5346692110788733,
+  "signed": 0.6912680100728945
+ },
+ "noproc|S3|stack|Hank, Gregory, Nora, Philly": {
+  "divisor": 0.5418317422267592,
+  "signed": 0.7285498422733435
+ },
+ "noproc|S3|stack|Hank, Nora, Gregory, Nora": {
+  "divisor": 0.5311290171640677,
+  "signed": 0.6381613452820105
+ },
+ "noproc|S3|stack|Hank, Gregory, Philly, Ligeia": {
+  "divisor": 0.5362477126687863,
+  "signed": 0.8051023832949942
+ },
+ "noproc|S3|side|Hank, Seo-yoon, Gisela, Nora": {
+  "divisor": 0.5532259195376227,
+  "signed": 0.7287897641543646
+ },
+ "noproc|S3|side|Hank, Gregory, Gisela, Nora": {
+  "divisor": 0.5525062784598311,
+  "signed": 0.7103062952251806
+ },
+ "noproc|S3|side|Hank, Gregory, Nora, Philly": {
+  "divisor": 0.5620950174719672,
+  "signed": 0.7515188007499068
+ },
+ "noproc|S3|side|Hank, Nora, Gregory, Nora": {
+  "divisor": 0.5687684884606548,
+  "signed": 0.6772888614906875
+ },
+ "noproc|S3|side|Hank, Gregory, Philly, Ligeia": {
+  "divisor": 0.5362302981400506,
+  "signed": 0.8075584086745206
+ }
+}

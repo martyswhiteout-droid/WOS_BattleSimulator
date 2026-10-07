@@ -1,0 +1,24 @@
+--- garrison G = 1000 T1 Infantry  [hp_limited]
+    rung (Inf/MM) | PER-STACK: winner turn att_surv def_surv (att Inf lost, MM lost) | PER-SIDE: same
+    1000/0    | mutual    t= 534 A=   0 D=   0 (I-1000, M-0) | mutual    t= 534 A=   0 D=   0 (I-1000, M-0)
+     900/100  | attacker  t= 127 A= 693 D=   0 (I-307, M-0) | attacker  t= 227 A= 455 D=   0 (I-545, M-0)
+     700/300  | attacker  t=  91 A= 780 D=   0 (I-220, M-0) | attacker  t= 140 A= 658 D=   0 (I-342, M-0)
+     500/500  | attacker  t=  77 A= 813 D=   0 (I-187, M-0) | attacker  t= 104 A= 745 D=   0 (I-255, M-0)
+--- garrison G = 1200 T1 Infantry  [hp_limited]
+    rung (Inf/MM) | PER-STACK: winner turn att_surv def_surv (att Inf lost, MM lost) | PER-SIDE: same
+    1000/0    | defender  t= 320 A=   0 D= 461 (I-1000, M-0) | defender  t= 320 A=   0 D= 461 (I-1000, M-0)
+     900/100  | attacker  t= 155 A= 591 D=   0 (I-409, M-0) | attacker  t= 278 A= 269 D=   0 (I-731, M-0)
+     700/300  | attacker  t= 110 A= 709 D=   0 (I-291, M-0) | attacker  t= 167 A= 553 D=   0 (I-447, M-0)
+     500/500  | attacker  t=  93 A= 752 D=   0 (I-248, M-0) | attacker  t= 123 A= 668 D=   0 (I-332, M-0)
+--- garrison G = 1400 T1 Infantry  [hp_limited]
+    rung (Inf/MM) | PER-STACK: winner turn att_surv def_surv (att Inf lost, MM lost) | PER-SIDE: same
+    1000/0    | defender  t= 274 A=   0 D= 754 (I-1000, M-0) | defender  t= 274 A=   0 D= 754 (I-1000, M-0)
+     900/100  | attacker  t= 185 A= 475 D=   0 (I-525, M-0) | defender  t= 320 A=   0 D=  39 (I-900, M-100)
+     700/300  | attacker  t= 129 A= 630 D=   0 (I-370, M-0) | attacker  t= 192 A= 442 D=   0 (I-558, M-0)
+     500/500  | attacker  t= 110 A= 685 D=   0 (I-315, M-0) | attacker  t= 142 A= 586 D=   0 (I-414, M-0)
+--- garrison G = 1600 T1 Infantry  [hp_limited]
+    rung (Inf/MM) | PER-STACK: winner turn att_surv def_surv (att Inf lost, MM lost) | PER-SIDE: same
+    1000/0    | defender  t= 246 A=   0 D=1014 (I-1000, M-0) | defender  t= 246 A=   0 D=1014 (I-1000, M-0)
+     900/100  | attacker  t= 218 A= 345 D=   0 (I-655, M-0) | defender  t= 251 A=   0 D= 517 (I-900, M-100)
+     700/300  | attacker  t= 150 A= 543 D=   0 (I-457, M-0) | attacker  t= 215 A= 328 D=   0 (I-672, M-0)
+     500/500  | attacker  t= 127 A= 612 D=   0 (I-388, M-0) | attacker  t= 159 A= 501 D=   0 (I-499, M-0)

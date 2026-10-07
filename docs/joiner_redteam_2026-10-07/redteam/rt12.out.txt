@@ -1,0 +1,12 @@
+set2 @60-40-0 stack [divisor]: Renee, Gisela, Ligeia, Hank | div +0.642 signed +0.684
+set2 @60-40-0 stack [signed]: Elif, Ursar, Gisela, Seo-yoon | div +0.500 signed +0.879
+set2 @60-40-0 stack [robust]: Renee, Gisela, Ligeia, Hank | div +0.642 signed +0.684
+set3 @40-0-60 stack [divisor]: Hank, Nora, Gregory, Nora | div +0.571 signed +0.656
+set3 @40-0-60 stack [signed]: Ligeia, Seo-yoon, Elif, Ursar | div +0.464 signed +1.049
+set3 @40-0-60 stack [robust]: Hank, Nora, Gregory, Nora | div +0.571 signed +0.656
+set2 @60-40-0 side [divisor]: Renee, Gisela, Ligeia, Hank | div +0.661 signed +0.702
+set2 @60-40-0 side [signed]: Elif, Ursar, Gregory, Renee | div +0.552 signed +0.876
+set2 @60-40-0 side [robust]: Renee, Gisela, Ligeia, Hank | div +0.661 signed +0.702
+set3 @40-0-60 side [divisor]: Nora, Hank, Gregory, Nora | div +0.573 signed +0.659
+set3 @40-0-60 side [signed]: Ligeia, Seo-yoon, Elif, Ursar | div +0.464 signed +1.052
+set3 @40-0-60 side [robust]: Nora, Hank, Gregory, Nora | div +0.573 signed +0.659

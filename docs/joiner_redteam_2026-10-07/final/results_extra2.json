@@ -1,0 +1,88 @@
+{
+ "gain_divisor": 0.5592266023418545,
+ "gain_signed": 0.7696053814082853,
+ "marginal_divisor": {
+  "Gisela [Inf Def+30 Gisela/Gatot]": 0.14239721356780208,
+  "Gregory [Atk+15 Def+10 Gregory/Philly]": 0.12654245184727378,
+  "Ligeia [en-Def-25 Ligeia/Hendrik/Estrella]": 0.13487053024913329,
+  "Nora [Nora (I+M DT-15, DD+15)]": 0.14301279590709318
+ },
+ "marginal_signed": {
+  "Gisela [Inf Def+30 Gisela/Gatot]": 0.23963231265155902,
+  "Gregory [Atk+15 Def+10 Gregory/Philly]": 0.18680213494588174,
+  "Ligeia [en-Def-25 Ligeia/Hendrik/Estrella]": 0.16340909528342581,
+  "Nora [Nora (I+M DT-15, DD+15)]": 0.1415587645529233
+ },
+ "runner_ups": [
+  {
+   "slot": "Gregory",
+   "replace_with": "Reina [Reina normal +30 (pooled with DD)]",
+   "tier": "primary",
+   "delta_div": 0.0032645348006056785,
+   "delta_signed": -0.055752593525901256
+  },
+  {
+   "slot": "Gregory",
+   "replace_with": "Nora [Nora (I+M DT-15, DD+15)]",
+   "tier": "primary",
+   "delta_div": 0.0024525457832442754,
+   "delta_signed": -0.058753082203543194
+  },
+  {
+   "slot": "Nora",
+   "replace_with": "Reina [Reina normal +30 (pooled with DD)]",
+   "tier": "primary",
+   "delta_div": 0.00044059561813100667,
+   "delta_signed": 0.0019885816310392934
+  },
+  {
+   "slot": "Gregory",
+   "replace_with": "Jessie [DD+25 Jessie/Jasser/Jeronimo]",
+   "tier": "primary",
+   "delta_div": -0.0007758894594443455,
+   "delta_signed": -0.05993008634969141
+  },
+  {
+   "slot": "Gregory",
+   "replace_with": "Mia [Mia/Flora per-attack +50% p0.5]",
+   "tier": "primary",
+   "delta_div": -0.0008974742854842566,
+   "delta_signed": -0.0638142521020833
+  },
+  {
+   "slot": "Nora",
+   "replace_with": "Jessie [DD+25 Jessie/Jasser/Jeronimo]",
+   "tier": "primary",
+   "delta_div": -0.00395856156689639,
+   "delta_signed": -0.0022276513098303807
+  },
+  {
+   "slot": "Gregory",
+   "replace_with": "Gatot [Inf Def+30 Gisela/Gatot]",
+   "tier": "primary",
+   "delta_div": -0.004252051438485005,
+   "delta_signed": -0.02407549189699379
+  },
+  {
+   "slot": "Gregory",
+   "replace_with": "Seo-yoon [Atk+25 Seo-yoon/Rufus/Magnus/Bradley/Viveca]",
+   "tier": "primary",
+   "delta_div": -0.005033525121361931,
+   "delta_signed": -0.02462739473216702
+  },
+  {
+   "slot": "Gregory",
+   "replace_with": "Eleonora [HP+25 Eleonora/Patrick/Seigel]",
+   "tier": "primary",
+   "delta_div": -0.005033525121361931,
+   "delta_signed": -0.06530354346804623
+  },
+  {
+   "slot": "Gregory",
+   "replace_with": "Cara [en-Leth-20 Cara/Lloyd/Fred]",
+   "tier": "primary",
+   "delta_div": -0.00503352512136207,
+   "delta_signed": -0.07059929970346526
+  }
+ ]
+}

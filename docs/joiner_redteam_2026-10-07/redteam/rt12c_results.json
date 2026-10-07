@@ -1,0 +1,239 @@
+[
+ {
+  "set": "set1 rally Seigel/Ursar/Viveca",
+  "own": "50-10-40",
+  "scope": "stack",
+  "best": {
+   "divisor": {
+    "joiners": [
+     [
+      "Reina",
+      "Reina normal-attack +30"
+     ],
+     [
+      "Jessie",
+      "DD+25 Jessie/Jasser/Jeronimo"
+     ],
+     [
+      "Gregory",
+      "Atk+15 Def+10 Gregory/Philly"
+     ],
+     [
+      "Ligeia",
+      "en-Def-25 Estrella/Ligeia/Hendrik"
+     ]
+    ],
+    "scores": {
+     "divisor": 0.5625720243263383,
+     "signed": 0.6586102980457151
+    }
+   },
+   "signed": {
+    "joiners": [
+     [
+      "Elif",
+      "en-Atk-25 Elif/Ursar"
+     ],
+     [
+      "Gregory",
+      "Atk+15 Def+10 Gregory/Philly"
+     ],
+     [
+      "Philly",
+      "Atk+15 Def+10 Gregory/Philly"
+     ],
+     [
+      "Gregory",
+      "Atk+15 Def+10 Gregory/Philly"
+     ]
+    ],
+    "scores": {
+     "divisor": 0.4772197594599781,
+     "signed": 0.7687377150949395
+    }
+   },
+   "robust": {
+    "joiners": [
+     [
+      "Reina",
+      "Reina normal-attack +30"
+     ],
+     [
+      "Jessie",
+      "DD+25 Jessie/Jasser/Jeronimo"
+     ],
+     [
+      "Gregory",
+      "Atk+15 Def+10 Gregory/Philly"
+     ],
+     [
+      "Ligeia",
+      "en-Def-25 Estrella/Ligeia/Hendrik"
+     ]
+    ],
+    "scores": {
+     "divisor": 0.5625720243263383,
+     "signed": 0.6586102980457151
+    }
+   }
+  }
+ },
+ {
+  "set": "set2 rally Seigel/Dominic/Viveca",
+  "own": "50-10-40",
+  "scope": "stack",
+  "best": {
+   "divisor": {
+    "joiners": [
+     [
+      "Ligeia",
+      "en-Def-25 Estrella/Ligeia/Hendrik"
+     ],
+     [
+      "Hank",
+      "Leth+25 Hank/Hervor/Blanchette"
+     ],
+     [
+      "Reina",
+      "Reina normal-attack +30"
+     ],
+     [
+      "Gregory",
+      "Atk+15 Def+10 Gregory/Philly"
+     ]
+    ],
+    "scores": {
+     "divisor": 0.5821349220624895,
+     "signed": 0.6421280350704658
+    }
+   },
+   "signed": {
+    "joiners": [
+     [
+      "Elif",
+      "en-Atk-25 Elif/Ursar"
+     ],
+     [
+      "Ursar",
+      "en-Atk-25 Elif/Ursar"
+     ],
+     [
+      "Gregory",
+      "Atk+15 Def+10 Gregory/Philly"
+     ],
+     [
+      "Philly",
+      "Atk+15 Def+10 Gregory/Philly"
+     ]
+    ],
+    "scores": {
+     "divisor": 0.4762670509366301,
+     "signed": 0.8553170242375777
+    }
+   },
+   "robust": {
+    "joiners": [
+     [
+      "Hank",
+      "Leth+25 Hank/Hervor/Blanchette"
+     ],
+     [
+      "Reina",
+      "Reina normal-attack +30"
+     ],
+     [
+      "Gregory",
+      "Atk+15 Def+10 Gregory/Philly"
+     ],
+     [
+      "Ligeia",
+      "en-Def-25 Estrella/Ligeia/Hendrik"
+     ]
+    ],
+    "scores": {
+     "divisor": 0.5821349220624895,
+     "signed": 0.6421280350704658
+    }
+   }
+  }
+ },
+ {
+  "set": "set3 garrison Seigel/Estrella/Aisling",
+  "own": "50-10-40",
+  "scope": "stack",
+  "best": {
+   "divisor": {
+    "joiners": [
+     [
+      "Hank",
+      "Leth+25 Hank/Hervor/Blanchette"
+     ],
+     [
+      "Gregory",
+      "Atk+15 Def+10 Gregory/Philly"
+     ],
+     [
+      "Reina",
+      "Reina normal-attack +30"
+     ],
+     [
+      "Nora",
+      "Nora (I+M DT-15, DD+15)"
+     ]
+    ],
+    "scores": {
+     "divisor": 0.5520184338739786,
+     "signed": 0.6368870362536247
+    }
+   },
+   "signed": {
+    "joiners": [
+     [
+      "Ligeia",
+      "en-Def-25 Estrella/Ligeia/Hendrik"
+     ],
+     [
+      "Seo-yoon",
+      "Atk+25 Seo-yoon/Rufus/Magnus/Bradley/Viveca"
+     ],
+     [
+      "Elif",
+      "en-Atk-25 Elif/Ursar"
+     ],
+     [
+      "Ursar",
+      "en-Atk-25 Elif/Ursar"
+     ]
+    ],
+    "scores": {
+     "divisor": 0.4638940614762742,
+     "signed": 1.0495123320188724
+    }
+   },
+   "robust": {
+    "joiners": [
+     [
+      "Hank",
+      "Leth+25 Hank/Hervor/Blanchette"
+     ],
+     [
+      "Gregory",
+      "Atk+15 Def+10 Gregory/Philly"
+     ],
+     [
+      "Reina",
+      "Reina normal-attack +30"
+     ],
+     [
+      "Nora",
+      "Nora (I+M DT-15, DD+15)"
+     ]
+    ],
+    "scores": {
+     "divisor": 0.5520184338739786,
+     "signed": 0.6368870362536247
+    }
+   }
+  }
+ }
+]
