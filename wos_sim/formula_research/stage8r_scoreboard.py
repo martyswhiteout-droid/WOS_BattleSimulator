@@ -47,6 +47,7 @@ from wos_sim.formula_research import stage6_validate as v6
 from wos_sim.formula_research.lab_engine import Options, run_battle, simulate
 from wos_sim.formula_research.lab_engine import adapters, kits, sources
 from wos_sim.formula_research.lab_engine import engine as eng
+from wos_sim.formula_research.lab_engine import cells as cells_mod
 
 LAW = t6.law_funcs()
 #: R3: sections [1]-[9b] are the R0-R2 scoreboard, PINNED to the R2 reading (the stage-5 composition dispatch and
@@ -1038,10 +1039,484 @@ def r3_section(rows, registry):
                   f"{'= R2 reading' if same_r2 else 'DIFFERS from the R2 reading'} | {res.regimes}")
 
 
+# =========================================================================== R4: troop skills (new)
+#: [11c] runs per real battle (CRN seeds 0..n-1): the R4 default, and the two comparison readings with fewer runs
+REAL_RUNS, REAL_RUNS_BRANCH = 50, 25
+R4_REAL_READINGS = (("R4 default", {}), ("Ambusher redirect", {"ambusher": "redirect"}),
+                    ("R3 (no troop skills)", {"troop_skills": False}))
+#: eval-R4 condition 1: where an Ambusher strike lands when the enemy has NO Marksmen standing (the default first)
+NO_MM_READINGS = (("rearmost (default)", "rearmost"), ("front (branch)", "front"), ("none (branch)", "none"))
+#: eval-R4 condition 2, REPORT ONLY: G_l of the Marksmen above their last MEASURED rung held at that rung's value
+HELD_GL = ("Marksman",)
+HELD = "R4 default, G_l(MM) held"
+#: the runs behind each no-Marksmen reading
+NO_MM_RUNS = {"rearmost": "R4 default", "front": "no-MM front (branch)", "none": "no-MM none (branch)"}
+#: STAGE7A s.4.6: the candidate identities of the unidentified troop-skill icon rows (hypotheses only, never fitted)
+ICON_CANDIDATES = (("fiery gate", "Infantry", "Crystal Shield"), ("blue blade", "Lancer", "Crystal Lance"),
+                   ("gun", "Marksman", "Crystal Gunpowder"))
+#: the class each proc family belongs to and the damage sources (troops.TroopLayer.deliver) its kills compare with
+PROC_CLASS = {"Ambusher": "Lancer", "Volley": "Marksman", "Crystal Lance": "Lancer", "Crystal Gunpowder": "Marksman",
+              "Crystal Shield": "Infantry", "Incandescent Field": "Lancer"}
+KILL_SOURCES = {"Ambusher": ("Ambusher",), "Volley": ("Volley",),
+                "Crystal Gunpowder": ("Crystal Gunpowder", "Flame Charge")}
+
+
+def _unlocks():
+    """(the T-unlock of the T7 troop skills, the lowest FC unlocking a troop PROC) -- read from troop_catalog."""
+    from wos_sim.troop_catalog import TROOP_SKILL_CATALOG as cat
+    t_min = min(int(s.unlock[1:]) for s in cat if s.unlock.startswith("T") and s.proc_chance)
+    fc_min = min(int(s.unlock[2:]) for s in cat if s.unlock.startswith("FC") and s.proc_chance)
+    return t_min, fc_min
+
+
+def _row_troop_skills(row) -> list:
+    from wos_sim.formula_research.lab_engine import troops
+    counters = {n for n, _p in troops.COUNTERS.values()}
+    out = set()
+    for k in ("attacker", "defender"):
+        for c in row[k].get("classes") or []:
+            for s in troops.stack_skills(c["cls"], c.get("tier"), c.get("fc")):
+                if s.name not in counters:
+                    out.add(f"{k[:3]} {c['cls'][:3]} T{c.get('tier')}: {s.name}")
+    return sorted(out)
+
+
+def troop_rows(rows) -> list:
+    """Corpus rows with a class at the T7 unlock or above, or at FC >= the lowest troop-proc unlock."""
+    t_min, fc_min = _unlocks()
+    return [r for r in rows if any((c.get("tier") or 0) >= t_min or (c.get("fc") or 0) >= fc_min
+                                   for k in ("attacker", "defender") for c in r[k].get("classes") or [])]
+
+
+def r4_identity(sel) -> tuple:
+    """(compared, identical, [(path, reading, id, R4 answer, troop-free answer, obs)]): R4's default against
+    troop_skills=False, both paths, under R3's default and the R2 reading ([1]-[9b])."""
+    n = same = 0
+    diff = []
+    for r in sel:
+        if lab_gate.is_relative_only(r):
+            continue
+        for path, b in _r3_battles(r).items():
+            if isinstance(b, str):
+                continue
+            at, dt = _totals(b)
+            for reading, kw in (("R3 default", {}), ("R2 reading", dict(R2_READING))):
+                n += 1
+                x, y = _r3_run(b, **kw), _r3_run(b, troop_skills=False, **kw)
+                if _key(x) == _key(y):
+                    same += 1
+                else:
+                    diff.append((path, reading, r["id"], fmt(lab_answer(x, at, dt)), fmt(lab_answer(y, at, dt)),
+                                 fmt_obs(r)))
+    return n, same, diff
+
+
+def passive_matrix(tier: int, fc=None) -> dict:
+    """{(dealer class, target class): the factor the troop PASSIVES put on t_unit} for one stack per side."""
+    from wos_sim.formula_research.lab_engine import troops
+    from wos_sim.formula_research.lab_engine.provenance import Provenance
+    out = {}
+    for dc in comp.ABSORB_ORDER:
+        for tc in comp.ABSORB_ORDER:
+            unit = lambda c: {"cls": c, "tier": tier, "fc": fc, "count": 1,          # noqa: E731
+                              "eff": {"A": 1.0, "D": 1.0, "L": 1.0, "H": 1.0}}
+            A, D = eng._Side("att", [unit(dc)], None), eng._Side("def", [unit(tc)], None)
+            layer = troops.TroopLayer({"att": A, "def": D}, {}, Provenance())
+            out[(dc, tc)] = layer.passive_clock_factor(
+                "att", A.stacks[0], D.stacks[0], (f"K {dc[:3]}->{tc[:3]}", f"G_w {dc} T{tier}", f"G_l {tc} T{tier}"))
+    return out
+
+
+def _telemetry() -> dict:
+    import os
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "stage7a_telemetry.json"),
+              encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def _raw_report(aid: str):
+    """RAW_0n -> wos_sim/data/reports/report_00n.json (None for the T12 reports)."""
+    import os
+    if not aid.startswith("RAW_"):
+        return None
+    p = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "reports",
+                     f"report_0{aid[4:]}.json")
+    with open(p, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def real_clocks(tel) -> dict:
+    """{battle: ((lo, hi), source)}: RAW = STAGE7A s.4.1 (stage7a_telemetry.json `clocks`, T_band); T12_0n =
+    anchor_eval.REALITY An (the same five battles, A1-A5)."""
+    from wos_sim import anchor_eval as ae
+    out = {c["rid"]: (tuple(c["T_band"]), "STAGE7A s.4.1") for c in tel["clocks"]}
+    for i, a in enumerate(sorted(ae.REALITY), start=1):
+        out[f"T12_{i:02d}"] = (tuple(ae.REALITY[a]["turns"]), f"anchor_eval {a}")
+    return out
+
+
+def _summary(res, real) -> dict:
+    return {"win": res.scored_winner == real, "turns": res.turns, "capped": res.capped,
+            "abstain": (res.abstain or {}).get("flag"), "trig": dict(res.troop_triggers),
+            "src": dict(res.damage_by_source), "amb": dict(res.ambush_strikes)}
+
+
+def real_battles(n_main: int, n_branch: int) -> list:
+    """The 13 real battles (REPORT ONLY) through lab_engine: adapters.battle_from_real, Options(beyond_table=
+    "t10_standin"), each reading over CRN seeds 0..n-1.  Nothing here is scored or enters any ratchet."""
+    from wos_sim.normalize_reports import golden_anchors
+    from wos_sim.predictor import serialize
+    from wos_sim.predictor.profiles import Matchup
+    out = []
+    for aid, scen, exp in golden_anchors():
+        m = Matchup(serialize.profile_from_dict(scen["own"]), serialize.profile_from_dict(scen["enemy"]))
+        b = adapters.battle_from_real(m)
+        real = "attacker" if (exp["real_winner"] == "own") == m.own_is_attacker else "defender"
+        rec = {"id": aid, "real": real, "own": "att" if m.own_is_attacker else "def", "notes": b["notes"],
+               "t12": {k: (b[f"{k}_kit"] or {}).get("t12_levels") for k in ("att", "def")},
+               "army": {k: [(u["cls"][:3], u["tier"], u.get("fc"), u["count"]) for u in b[f"{k}_army"]]
+                        for k in ("att", "def")}, "runs": {}}
+        t_min, _fc_min = _unlocks()
+        # a side whose T7+ Lancers (Ambusher) face an enemy that deploys no Marksmen (eval-R4 condition 1: RAW_07)
+        rec["no_mm"] = [k for k, o in (("att", "def"), ("def", "att"))
+                        if any(u["cls"] == "Lancer" and u["tier"] >= t_min for u in b[f"{k}_army"])
+                        and not any(u["cls"] == "Marksman" for u in b[f"{o}_army"])]
+        # [11e]: the default with G_l(MM) held (the counterfactual); [11c] / [11e]: the two other no-Marksmen readings
+        # where a side's Ambusher faces no Marksmen
+        extra = [(HELD, {"g_l_hold": HELD_GL})]
+        if rec["no_mm"]:
+            extra += [(NO_MM_RUNS[v], {"ambusher_no_mm": v}) for _lab, v in NO_MM_READINGS[1:]]
+        for name, kw in tuple(R4_REAL_READINGS) + tuple(extra):
+            n = n_main if not kw else n_branch
+            rec["runs"][name] = [_summary(simulate(b["att_army"], b["def_army"], b["att_kit"], b["def_kit"],
+                                                   Options(seed=s, beyond_table="t10_standin", **kw)), real)
+                                 for s in range(n)]
+        out.append(rec)
+    return out
+
+
+def _ambush_per_trigger(runs, side, unit=1.0, on=None):
+    """(mean Ambusher damage per trigger over the runs that triggered, runs that triggered, runs whose Ambusher dealt
+    nothing although it triggered) -- `unit` converts troops into the report's Kills unit.  `on` = a class: per
+    strike that LANDED on that class instead (Result.ambush_strikes)."""
+    per, dead = [], 0
+    for r in runs:
+        if on is not None:
+            t, mine = r["amb"].get((side, on), (0, 0.0))
+        else:
+            t, mine = r["trig"].get((side, "Lancer", "Ambusher"), 0), r["src"].get((side, "Ambusher"), 0.0)
+        if not t:
+            continue
+        per.append(mine / t * unit)
+        dead += mine == 0
+    return (sum(per) / len(per) if per else float("nan")), len(per), dead
+
+
+def _median(xs):
+    """The conventional median of a non-empty list (the [11e] ratio summaries)."""
+    import statistics
+    return statistics.median(xs)
+
+
+def _q(xs, q):
+    """Nearest-rank quantile of a non-empty list."""
+    s = sorted(xs)
+    return s[min(len(s) - 1, max(0, math.ceil(q * len(s)) - 1))]
+
+
+def _report_rows(tel, aid, own) -> tuple:
+    """({(side, family): (n, label)} trigger rows, [kills rows]) of one RAW battle from stage7a_telemetry.json;
+    side = "att" | "def" (friendly = the profile's own side)."""
+    side_of = {"friendly": own, "enemy": "def" if own == "att" else "att"}
+    trig = {}
+    for t in tel["tests"]:
+        if t["rid"] == aid and t["skill"] in ("Ambusher", "Volley"):
+            trig[(side_of[t["side"]], t["skill"])] = (t["n"], "identified" if t.get("identified_in_file", True)
+                                                      else "likely")
+    for u in tel["unidentified"]:
+        if u["rid"] != aid:
+            continue
+        for text, _cls, fam in ICON_CANDIDATES:
+            if text in u["skill"]:
+                n0, _l = trig.get((side_of[u["side"]], fam), (0, ""))
+                trig[(side_of[u["side"]], fam)] = (n0 + u["n"], f"candidate '{text}'")
+    kills = []
+    for k in tel["kills"]:
+        if k["rid"] != aid:
+            continue
+        fam = ("Ambusher" if "Ambusher" in k["skill"] else "Volley" if "Volley" in k["skill"]
+               else "Crystal Gunpowder" if "gun" in k["skill"] else None)
+        if fam is not None:
+            kills.append((side_of[k["side"]], fam, k["kills"], k["n"], k["skill"]))
+    return trig, kills, side_of
+
+
+def r4_section(rows, n_main=REAL_RUNS, n_branch=REAL_RUNS_BRANCH):
+    """[11] R4 -- troop passives, troop procs (Type 2) and the T12 skills in lab_engine.  Nothing enters the ratchet."""
+    from wos_sim.formula_research.lab_engine import troops
+    t_min, fc_min = _unlocks()
+    print("\n[11] R4 TROOP SKILLS -- passives on the clock (each once, skipped where a cell already carries it), troop")
+    print("     procs as chance events per CLASS attack event on their measured / assumed streams (any unlocked proc")
+    print("     makes a battle Type 2: a distribution, CRN-seeded), the T12 skills pooled with the hero channels' sums.")
+    print("     Nothing in this section is scored against the ratchet or enters it.")
+    sel = troop_rows(rows)
+    print(f"\n[11a] corpus rows with a class at T{t_min}+ or FC >= {fc_min} (the troop-proc unlocks): {len(sel)} "
+          f"(RELATIVE ONLY: {sum(1 for r in sel if lab_gate.is_relative_only(r))})")
+    for r in sel:
+        rel = lab_gate.is_relative_only(r)
+        print(f"    {'REL ' if rel else '    '}{r['id'][:72]:72} {'; '.join(_row_troop_skills(r))[:120]}")
+    n, same, diff = r4_identity(sel)
+    print(f"    R4 default against troop_skills=False (both paths; R3's default and the R2 reading): compared {n}, "
+          f"identical {same}, differ {len(diff)}")
+    for path, reading, rid, a, z, obs in diff:
+        print(f"      NEWLY APPLIES {path} {reading:10} {rid[:70]:70} R4 {a:18} troop-free {z:18} obs {obs}")
+    if not diff:
+        print("    => no replayed row has a passive that applies (every T7+ class is Infantry; Bands of Steel needs a")
+        print("       LANCER attacker; no row reaches FC3) and no row unlocks a proc or carries a T12 level: every lab")
+        print("       row is byte-identical, [1]-[10] included.  The one row where a passive would apply is RELATIVE")
+        print("       ONLY (v9c_7500: T6 Lancers attack T7 Infantry -> Bands of Steel x1.10 on that clock), not replayed.")
+    print("\n[11b] NO DOUBLE COUNT -- the passives ACTIVE in each cell's own-pair source rows (ratchet rule 2; the roles")
+    print("      from the cell key: K A->B the class-A side deals, G_w the dealer, G_l the struck side) and the factor")
+    print("      the layer puts on t_unit, one stack per side:")
+    reg = troops.cell_passives()
+    for key in sorted(k for k in reg if k.startswith("K ")):
+        print(f"      {key:14} carries {sorted(reg[key]) or '-'}")
+    other = {k: sorted(v) for k, v in sorted(reg.items()) if v and not k.startswith("K ")}
+    print(f"      other cells carrying a passive: {other}")
+    conf = troops.cell_passive_conflicts()
+    print(f"      conflicts (active in some of a cell's own-pair source rows, not all): {conf or 'none'}")
+    print("        -> on the cells the layer reads they are T1 COUNTERS in TIER cells (G_w Infantry T2-T6: rows against")
+    print("           Lancers and against Infantry); each row's solve divides by the K cell of its own pair, which")
+    print("           carries the same counter, so it cancels in the tier ratio.  Budget / gate / rule entries are not")
+    print("           read by the troop layer")
+    for d_cls, t_cls in (("Lancer", "Lancer"), ("Marksman", "Lancer")):
+        v, stt = t6.K(d_cls, t_cls)
+        print(f"      K {d_cls[:3]}->{t_cls[:3]} is {stt} ({v:.2f}; with the passive, design L5's other reading, "
+              f"{cells_mod.passive_corrected_k(d_cls, t_cls):.2f}), built from other pairs' rows carrying "
+              f"{troops.cell_factor_sources().get(f'K {d_cls[:3]}->{t_cls[:3]}')}: not a counter pair, so the layer "
+              "adds nothing; the factorisation itself is L5 (T5a / T5c, R6) -- R4 moves no cell")
+    for tier, fc in ((1, None), (t_min, None), (10, 10)):
+        mx = passive_matrix(tier, fc)
+        txt = ", ".join(f"{d[:3]}->{t[:3]} {v:.4f}" for (d, t), v in mx.items() if v != 1.0) or "all 1"
+        print(f"      T{tier} FC{fc or 0}: factors != 1: {txt}")
+    print("      => the T1 counters never enter a factor (their K cells carry them): no battle gets x1.21; Bands of")
+    print("         Steel / Body of Light / Flame Charge enter once each, at face value; every damage-taken cut (lab")
+    print("         kits, T12, Body of Light's extra) is one pooled divisor; T12 damage-dealt rows pool with the hero")
+    print("         channels' sums (heroes.Channels.extra_rows)")
+
+    tel = _telemetry()
+    clocks = real_clocks(tel)
+    print(f"\n[11c] the 13 REAL battles through lab_engine (REPORT ONLY; adapters.battle_from_real: mixed tiers split,")
+    print("      T11/T12 displayed base from troop_catalog, the T10 rung's cells standing in above T10 -- extrapolated,")
+    print(f"      flagged).  n = {n_main} runs (R4 default) / {n_branch} (every other reading), CRN seeds 0..n-1;")
+    print("      'real' = the share of runs the REAL winner wins; turns = median [p10, p90] of the runs' end turns")
+    recs = real_battles(n_main, n_branch)
+    called = Counter()
+    in_band = Counter()
+    for rec in recs:
+        (lo, hi), src = clocks.get(rec["id"], ((None, None), "no clock"))
+        t12 = {k: v for k, v in rec["t12"].items() if v}
+        print(f"    {rec['id']:7} real {rec['real']:8} clock {lo}-{hi} ({src})" + (f"; T12 levels {t12}" if t12 else ""))
+        print(f"            att {rec['army']['att']}  def {rec['army']['def']}")
+        for name, _kw in R4_REAL_READINGS:
+            runs = rec["runs"][name]
+            wins = sum(r["win"] for r in runs)
+            ab = sum(1 for r in runs if r["abstain"])
+            ts = [r["turns"] for r in runs if r["turns"] is not None]
+            med = _q(ts, 0.5) if ts else None
+            called[name] += wins * 2 > len(runs)
+            in_band[name] += bool(med is not None and lo is not None and lo <= med <= hi)
+            print(f"            {name:20} n {len(runs):3}: real winner {wins:3}/{len(runs)} = {wins / len(runs):4.0%} | "
+                  f"turns {med} [{_q(ts, 0.1) if ts else '-'}, {_q(ts, 0.9) if ts else '-'}]"
+                  + (f" | abstain {ab}" if ab else "") + (f" | capped {sum(r['capped'] for r in runs)}"
+                                                          if any(r["capped"] for r in runs) else ""))
+        for side in rec["no_mm"]:
+            other = "def" if side == "att" else "att"
+            print(f"            {side}'s Ambusher faces a side with NO Marksmen deployed ({other}: "
+                  f"{sorted({u[0] for u in rec['army'][other]})}): where the strike lands (eval-R4 condition 1)")
+            kills = _no_mm_report(tel, rec, side)
+            for lab, v in NO_MM_READINGS:
+                runs = rec["runs"][NO_MM_RUNS[v]]
+                wins = sum(r["win"] for r in runs)
+                ts = [r["turns"] for r in runs if r["turns"] is not None]
+                per, n_t, dead = _ambush_per_trigger(runs, side, kills["unit"] if kills else 1.0)
+                imp = kills and n_t and dead == n_t
+                print(f"              {lab:20} n {len(runs):3}: real winner {wins:3}/{len(runs)} = "
+                      f"{wins / len(runs):4.0%} | turns {_q(ts, 0.5) if ts else None} | {side} Ambusher "
+                      + (f"{per:,.0f} Kills/trigger (report {kills['per']:,.0f})" if kills else f"{per:,.0f} troops/trigger")
+                      + (f" | 0 kills in every run: IMPOSSIBLE (the report shows {kills['kills']:,} in {kills['n']} procs)"
+                         if imp else ""))
+    print("    called (the real winner wins > half the runs) / median end turn inside the clock band, of 13:")
+    for name, _kw in R4_REAL_READINGS:
+        print(f"      {name:20} called {called[name]:2}/13; median turn in band {in_band[name]:2}/13")
+
+    print("\n[11d] troop-skill TRIGGERS (R4 default, median over runs) against the reports (stage7a_telemetry.json:")
+    print("      Ambusher / Volley rows; the unidentified icon rows only as STAGE7A s.4.6 CANDIDATES).  Rates are per turn")
+    print("      of the battle (the report's n over its clock midpoint; the sim's count over its own end turn)")
+    for rec in recs:
+        if not rec["id"].startswith("RAW_"):
+            continue
+        (lo, hi), _src = clocks[rec["id"]]
+        mid = (lo + hi) / 2
+        trig, _kills, _so = _report_rows(tel, rec["id"], rec["own"])
+        runs = rec["runs"]["R4 default"]
+        fams = sorted({(k[0], k[2]) for r in runs for k in r["trig"]} | set(trig))
+        parts = []
+        for side, fam in fams:
+            key = (side, PROC_CLASS[fam], fam)
+            cnt = [r["trig"].get(key, 0) for r in runs]
+            rate = [r["trig"].get(key, 0) / r["turns"] for r in runs if r["turns"]]
+            rep = trig.get((side, fam))
+            parts.append(f"{side} {fam}: sim {_q(cnt, 0.5)} ({_q(rate, 0.5):.2f}/t)" +
+                         (f" vs {rep[0]} ({rep[0] / mid:.2f}/t, {rep[1]})" if rep else ""))
+        print(f"    {rec['id']}: " + "; ".join(parts))
+
+    print("\n[11e] KILL SHARES (R4 default, mean over runs) against the reports' Kills (= Losses + Injured of the side")
+    print("      struck; share = the skill's Kills / that total).  sim share = the source's damage / all the side's")
+    print("      damage (front-class troops' worth); per trigger in the Kills unit = sim casualties x the struck side's")
+    print("      (Losses + Injured) / all its casualties, read from the same report")
+    ratios = {}
+    for rec in recs:
+        if not rec["id"].startswith("RAW_"):
+            continue
+        raw = _raw_report(rec["id"])
+        _trig, kills, side_of = _report_rows(tel, rec["id"], rec["own"])
+        block = {side_of["friendly"]: raw["friendly"], side_of["enemy"]: raw["enemy"]}
+        runs = rec["runs"]["R4 default"]
+        for side, fam, k, n_rep, label in kills:
+            opp = block["def" if side == "att" else "att"]
+            li = (opp.get("losses") or 0) + (opp.get("injured") or 0)
+            ratio_ki = li / (li + (opp.get("lightly_injured") or 0)) if li else 0.0
+            shares, per = [], []
+            for r in runs:
+                tot = sum(v for (sd, _s), v in r["src"].items() if sd == side)
+                mine = sum(r["src"].get((side, s), 0.0) for s in KILL_SOURCES[fam])
+                if tot > 0:
+                    shares.append(mine / tot)
+                t = r["trig"].get((side, PROC_CLASS[fam], fam), 0)
+                if t:
+                    per.append(mine / t * ratio_ki)
+            sim_share = sum(shares) / len(shares) if shares else float("nan")
+            sim_per = sum(per) / len(per) if per else float("nan")
+            no_mm = fam == "Ambusher" and not any(u[0] == "Mar" for u in rec["army"]["def" if side == "att" else "att"])
+            if per and not no_mm:
+                ratios.setdefault(fam, []).append(sim_per / (k / n_rep))
+            print(f"    {rec['id']} {side} {fam:17} report {k:7,} kills = {k / li if li else float('nan'):5.1%} of "
+                  f"{li:,}; {k / n_rep:8,.0f}/trigger (n {n_rep}) | sim share {sim_share:5.1%}, {sim_per:9,.0f}/trigger"
+                  f"   [{label[:44]}]" + ("  << NO enemy Marksmen deployed: the three readings below"
+                                          if no_mm else ""))
+    for fam, xs in ratios.items():
+        print(f"    {fam}: sim / report kills per trigger, median over {len(xs)} report sides: {_median(xs):.1f}x "
+              f"(range {min(xs):.1f}x - {max(xs):.1f}x)")
+    r4e_confound(recs, tel, clocks)
+
+
+def _no_mm_report(tel, rec, side):
+    """The report's Ambusher kills of a side that faces no Marksmen: {kills, n, per, unit} or None."""
+    if not rec["id"].startswith("RAW_"):
+        return None
+    raw = _raw_report(rec["id"])
+    _trig, kills, side_of = _report_rows(tel, rec["id"], rec["own"])
+    block = {side_of["friendly"]: raw["friendly"], side_of["enemy"]: raw["enemy"]}
+    for sd, fam, k, n_rep, _label in kills:
+        if sd == side and fam == "Ambusher":
+            opp = block["def" if side == "att" else "att"]
+            li = (opp.get("losses") or 0) + (opp.get("injured") or 0)
+            return {"kills": k, "n": n_rep, "per": k / n_rep,
+                    "unit": li / (li + (opp.get("lightly_injured") or 0)) if li else 0.0}
+    return None
+
+
+def r4e_confound(recs, tel, clocks):
+    """[11e] cont. (eval-R4 condition 2): what confounds the Ambusher's kills-per-trigger gap, the held-G_l
+    counterfactual beside the default, the no-Marksmen readings of RAW_07, and the lab test that would measure one
+    strike (T4b)."""
+    top = cells_mod.last_measured_g_l("Marksman")
+    g_top, g_t10 = t6.g_l("Marksman", top)[0], t6.g_l("Marksman", cells_mod.TABLE_TOP_TIER)[0]
+    ratios = []
+    for rec in recs:
+        if not rec["id"].startswith("RAW_"):
+            continue
+        (lo, hi), _src = clocks[rec["id"]]
+        ts = [r["turns"] for r in rec["runs"]["R3 (no troop skills)"] if r["turns"] is not None]
+        if ts:
+            ratios.append(((lo + hi) / 2) / _q(ts, 0.5))
+    shorter = sum(1 for x in ratios if x > 1)
+    print("    The Ambusher gap is CONFOUNDED (it cannot yet speak to the strike's size, A12):")
+    print(f"      (a) the struck Marksmen's G_l above T{top} is the stage-6 geometric extrapolation: T{top} {g_top:.4f} "
+          f"(last measured) -> T{cells_mod.TABLE_TOP_TIER} {g_t10:.4f}, which stands in for T11 / T12;")
+    print(f"      (b) the army-scale damage rate: without troop skills (R3) the median end turn is SHORTER than the real "
+          f"clock in {shorter} of {len(ratios)} RAW battles (real / sim: median {_median(ratios):.2f}x, up to "
+          f"{max(ratios):.2f}x) -- the law's army-scale rate is unvalidated.")
+    print(f"    Held-cell counterfactual (REPORT ONLY: G_l(MM, T>{top}) held at the T{top} value {g_top:.4f}): troops per")
+    print("      Ambusher strike that LANDED on the Marksmen, default cells / held cells (R4 default otherwise)")
+    held_ratios = []
+    for rec in recs:
+        parts = []
+        for side in ("att", "def"):
+            d, nd, _ = _ambush_per_trigger(rec["runs"]["R4 default"], side, on="Marksman")
+            h, nh, _ = _ambush_per_trigger(rec["runs"][HELD], side, on="Marksman")
+            if nd and nh and h > 0:
+                parts.append(f"{side} {d:,.0f} / {h:,.0f} = {d / h:.2f}x")
+                if side not in rec["no_mm"]:
+                    held_ratios.append(d / h)
+        if parts:
+            print(f"      {rec['id']:7} " + "; ".join(parts))
+    if held_ratios:
+        print(f"      default / held: median {_median(held_ratios):.2f}x (range {min(held_ratios):.2f}x - "
+              f"{max(held_ratios):.2f}x) over {len(held_ratios)} sides with Marksmen to strike")
+    sides, with_mm = [], []
+    for rec in recs:
+        if not rec["id"].startswith("RAW_"):
+            continue
+        raw = _raw_report(rec["id"])
+        _trig, kills, side_of = _report_rows(tel, rec["id"], rec["own"])
+        block = {side_of["friendly"]: raw["friendly"], side_of["enemy"]: raw["enemy"]}
+        for side, fam, k, n_rep, _label in kills:
+            if fam != "Ambusher" or side in rec["no_mm"]:
+                continue
+            with_mm.append(k / n_rep)
+            opp = block["def" if side == "att" else "att"]
+            li = (opp.get("losses") or 0) + (opp.get("injured") or 0)
+            unit = li / (li + (opp.get("lightly_injured") or 0)) if li else 0.0
+            d, nd, _ = _ambush_per_trigger(rec["runs"]["R4 default"], side, unit, on="Marksman")
+            h, nh, _ = _ambush_per_trigger(rec["runs"][HELD], side, unit, on="Marksman")
+            if nd and nh:
+                sides.append((d / (k / n_rep), h / (k / n_rep)))
+    if sides:
+        dd, hh = sorted(x for x, _ in sides), sorted(y for _, y in sides)
+        print(f"      Ambusher sim per strike on the Marksmen / report per trigger (Kills unit), {len(sides)} report "
+              f"sides: default cells median {_median(dd):.1f}x ({dd[0]:.1f}x - {dd[-1]:.1f}x); G_l(MM) held: median "
+              f"{_median(hh):.1f}x ({hh[0]:.1f}x - {hh[-1]:.1f}x)")
+    for rec in recs:
+        for side in rec["no_mm"]:
+            kills = _no_mm_report(tel, rec, side)
+            if not kills:
+                continue
+            print(f"    {rec['id']} {side} Ambusher against a side with NO Marksmen deployed: report {kills['kills']:,} "
+                  f"kills in {kills['n']} procs = {kills['per']:,.0f} per trigger (the {len(with_mm)} report rows "
+                  f"with Marksmen: {min(with_mm):,.0f} - {max(with_mm):,.0f})")
+            for lab, v in NO_MM_READINGS:
+                runs = rec["runs"][NO_MM_RUNS[v]]
+                per, n_t, dead = _ambush_per_trigger(runs, side, kills["unit"])
+                imp = n_t and dead == n_t
+                print(f"      {lab:20} sim {per:9,.0f} Kills/trigger ({n_t} runs triggered)"
+                      + ("  IMPOSSIBLE: 0 kills in every run" if imp else ""))
+    print("    Lab test that measures ONE Ambusher strike (design v2.2 s.6, T4b): Gatot-clocked, no FC, T7 Lancers")
+    print("      attack ONE Gatot-led T1 Infantry + 10 T1 Marksmen.  Every Marksman casualty is an Ambusher kill (the")
+    print("      front absorbs the normal attack).  Compare kills per trigger with 1 / t_unit(Lan->MM) from measured")
+    print("      cells (K 488.7, G_l MM T1 = 1); N = 1 against N > 1 Lancers shows how the strike pools.")
+    print("    => report only: nothing is tuned to these rows")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--rows", action="store_true", help="one line per corpus row")
     ap.add_argument("--json", help="write the per-row results to this JSON file")
+    ap.add_argument("--real-runs", type=int, default=REAL_RUNS,
+                    help="[11c] runs per real battle, R4 default reading (CRN seeds 0..n-1)")
+    ap.add_argument("--real-runs-branch", type=int, default=REAL_RUNS_BRANCH,
+                    help="[11c] runs per real battle, the two comparison readings")
     args = ap.parse_args(argv)
     corpus = lab_gate.load_corpus()
     rows = corpus["rows"]
@@ -1261,6 +1736,8 @@ def main(argv=None):
     r2_section(rows, registry)
     # ------------------------------------------------------------------ R3: multi-class sides (new)
     r3_section(rows, registry)
+    # ------------------------------------------------------------------ R4: troop skills (new)
+    r4_section(rows, args.real_runs, args.real_runs_branch)
     if args.json:
         with open(args.json, "w", encoding="utf-8") as fh:
             json.dump({"results": results, "relative_only": [r["id"] for r in rel_rows],

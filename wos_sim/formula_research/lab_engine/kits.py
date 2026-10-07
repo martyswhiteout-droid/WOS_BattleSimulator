@@ -251,4 +251,11 @@ def kit_from_profile(side, deployed: list):
         unmodelled.append(f"lab kit declined: {e}")
     except Exception as e:                                          # noqa: BLE001
         unmodelled.append(f"kit error {type(e).__name__}: {e}")
+    # R4: the side's T12 tier-3 skill levels (the profile's per-class t12_stack, gated on Tier 12 exactly as the
+    # army engine reads them: wos_sim.predictor.construct.t12_levels); absent unless a class is T12 with a level.
+    # (The report-only path, adapters.battle_from_real, reads the levels as recorded instead.)
+    from wos_sim.predictor import construct
+    t12 = construct.t12_levels(side)
+    if t12 and any(t12.values()):
+        kit = {**(kit or {}), "t12_levels": dict(t12)}
     return (kit or None), sorted(set(unmodelled))

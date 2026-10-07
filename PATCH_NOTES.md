@@ -2,7 +2,50 @@
 
 Newest first. Engine changes carry their gate results (`py -m wos_sim.backtest` = G12, `py -m pytest wos_sim`, `py -m wos_sim.regression`).
 
-## 2026-10-07 (latest) — The lab engine handles sides with more than one class (Stage 8R step R3); not wired
+## 2026-10-07 (latest) — Troop skills and the T12 skills in the lab engine (Stage 8R step R4); not wired
+
+**Lab engine only: no router, app, army-engine, corpus, gate or baseline change.** The router's reading keeps
+`troop_skills=False`, so no app answer changes; every R1 router input is identical with the layer on or off.
+`STAGE8R_R4_REPORT.md` has the details and the troop-skill table.
+
+- **Passives, each once (ratchet rule 2 in code):** every frozen cell records the passives its own source rows had
+  ACTIVE (`troops.cell_passives`), and the engine adds only what the cells used do not already carry.
+  - The T1 counters ride in their MEASURED K cells (Inf→Lan, Lan→MM, MM→Inf), so the engine never adds one: no
+    battle gets ×1.21 (tested over every class pair, T1–T10, FC 0–10).
+  - Bands of Steel is Infantry Defense +10 % when the ATTACKER is a Lancer (not a Lancer buff).
+  - Body of Light is Infantry only.
+  - Flame Charge is read as Marksman Attack (ADOPTED).
+- **Troop procs, Type 2, CRN-seeded, one roll per CLASS attack event** (the stacks of a class share it; split
+  invariance holds with procs on):
+  - Ambusher 0.20 per own Lancer attack: an EXTRA whole-stack attack on the enemy Marksmen (owner rule); the redirect
+    reading is a branch.
+  - Volley: a second attack event.
+  - Crystal Lance ×2 / Gunpowder ×1.5 (+ Flame Charge's extra).
+  - Crystal Shield: 36 DAMAGE off the event, converted by the law's own clock to 36 / (K D H G_w G_l) troops
+    (ASSUMED; about 10⁻⁷–10⁻⁶ troops per hit in the real battles).
+  - Incandescent Field: half the hit (the 1/1.5 divisor reading is a branch).
+  - Received-hit procs roll for the class an event strikes.
+- **T12 pooled:** Meridian Phalanx's Infantry damage-taken cut goes into the one divisor with the lab-kit and Body of
+  Light cuts (MEASURED form). Damage-dealt rows (Meridian Phalanx, Starfire increases; Indomitable Wall's cut on the
+  enemy) pool with the hero channels' sums (ADOPTED). Levels from the profile's `t12_stack`, clamp 24.
+- **Army scale:** R3's per-troop landing is jumped in whole cycles, exactly (same Fractions, same focus; equivalence
+  test). Tiers above T10 are refused unless the report-only stand-in is asked for.
+- **Scoreboard [11]: the 13 real battles** (report only; n = 50 runs, CRN):
+  - The real winner is called (more than half the runs) in 5 / 13 under R4, the Ambusher redirect branch and the
+    troop-free R3 engine alike. R4 gains RAW_01 and loses T12_04.
+  - The median end turn lands in the observed clock band in 1 / 13.
+  - Ambusher triggers run at the reports' rate (sim 0.17–0.21 per turn, reports 0.07–0.26). The owner rule's
+    whole-stack strike, though, kills about 6× the reports' Kills per trigger (median over 13 sides; Volley 2.5×,
+    Gunpowder 1.8×). Reported, never tuned (design A12).
+  - RAW_07's report shows 12,584 Ambusher kills (7 procs) against a side with no Marksmen. The pre-condition reading
+    (no target, 0 kills) is IMPOSSIBLE on that row; the default is now the rearmost standing class (ASSUMED; 3,211 per
+    trigger against the report's 1,798; the `front` branch gives 1,807). One Type-2 sample: reported, not used to choose.
+- **No lab row moves:** the 29 rows with a T7+ class or FC ≥ 3 are R4 = troop-free on all 76 comparisons. The one row
+  where a passive would apply (v9c_7500, T6 Lancers → T7 Infantry) is RELATIVE ONLY.
+
+Gates: `py -m wos_sim.backtest` PASS 39/39 (0 IMPROVED, 0 DROPPED; output byte-identical to R3). `py -m wos_sim.regression` ALL GREEN. `py -m pytest wos_sim` 898 passed, 7 skipped, 21 xfailed. `stage6_validate` byte-identical (exit 1, the standing D6 / W6 FAILs). Scoreboard: [1]–[10] byte-identical; [11] is new.
+
+## 2026-10-07 — The lab engine handles sides with more than one class (Stage 8R step R3); not wired
 
 **Lab engine only: no router, app, army-engine, corpus, gate or baseline change.** The router still declines every
 multi-class input: no multi-class shape is reproduced by its own reading on the corpus, so its domain widens by

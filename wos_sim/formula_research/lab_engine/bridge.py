@@ -47,7 +47,10 @@ LEVELS = ("measured", "measured_model_conditional", "derived", "extrapolated", "
 
 
 def router_options(count_law="linear_unless_gatot") -> Options:
-    return Options(count_law=count_law, gatot_unresolved="frozen")
+    """The router's reading.  R4: troop_skills=False -- the troop layer is NOT wired into the app's answers (the only
+    troop skill inside the router's domain is Bands of Steel on T7 Infantry, which applies against a Lancer attacker:
+    no corpus row tests that pair, so wiring it is an owner-visible decision for later)."""
+    return Options(count_law=count_law, gatot_unresolved="frozen", troop_skills=False)
 
 
 def _timeline(run, side):

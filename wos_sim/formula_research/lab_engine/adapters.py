@@ -93,6 +93,81 @@ def army_from_profile(side) -> list:
     return army
 
 
+def real_army(side, notes: list) -> list:
+    """R4, REPORT ONLY (scoreboard [11]): unit dicts for an army-scale profile the router never sees.  Two readings
+    the gated paths never need, both flagged in `notes`:
+      * a fractional tier tau = k + f (a mixed-tier class) is read as (1 - f) of the class at T_k and f at T_k+1
+        (ASSUMED; R3 runs the two stacks of one class);
+      * the displayed base of a tier above the law's table (docs/TroopStats ends at T10) is troop_catalog's
+        (identical to the law's table at T10 for every FC; T12 = T11 + 3 screenshot-verified at FC10,
+        GAME_RULES s.6e).  Effective stats = base x (1 + panel), as stage5_law.eff_stats."""
+    import math
+    from wos_sim.formula_research.stage4_common import base_stats
+    from wos_sim.models import StatType, TroopType
+    from wos_sim.predictor import construct
+    from wos_sim.predictor.profiles import ClassQuality
+    from wos_sim.troop_catalog import troop_base_stats
+    from .cells import TABLE_TOP_TIER
+    counts = construct.class_counts(side)
+    army = []
+    for cls in _deployed(side):
+        q = side.quality.get(cls) or ClassQuality()
+        n = int(round(counts[cls]))
+        lo = int(math.floor(q.tier))
+        frac = float(q.tier) - lo
+        hi_n = int(round(frac * n))
+        parts = [(lo, n - hi_n), (lo + 1, hi_n)] if frac else [(lo, n)]
+        if frac:
+            notes.append(f"{cls} tier {q.tier}: read as {n - hi_n} at T{lo} + {hi_n} at T{lo + 1} (ASSUMED)")
+        panel_pct = {stat: side.panel.get((cls, stat), 0.0) * 100.0 for stat in STATS}
+        for tier, cnt in parts:
+            if cnt <= 0:
+                continue
+            if tier <= TABLE_TOP_TIER:
+                base = base_stats(cls, tier, q.fc or 1)
+            else:
+                b = troop_base_stats(tier, q.fc or 1, TroopType(cls))
+                base = (b[StatType.ATTACK], b[StatType.DEFENSE], b[StatType.LETHALITY], b[StatType.HEALTH])
+                notes.append(f"{cls} T{tier}: displayed base from troop_catalog (the law's table ends at T10)")
+            eff = {letter: base[i] * (1.0 + panel_pct[stat] / 100.0)
+                   for i, (letter, stat) in enumerate(zip("ADLH", STATS))}
+            army.append({"cls": cls, "tier": tier, "fc": q.fc, "count": cnt, "eff": eff, "panel_pct": panel_pct})
+    return army
+
+
+def battle_from_real(matchup, channels: bool = True, **spec_opts) -> dict:
+    """R4, REPORT ONLY: the kits of `battle_from_matchup` (the tiers floored only to build them) and the armies of
+    `real_army`.  Run it with Options(beyond_table="t10_standin")."""
+    import copy
+    import math
+    m2 = copy.deepcopy(matchup)
+    for side in (m2.own, m2.enemy):
+        for q in side.quality.values():
+            q.tier = float(math.floor(q.tier))
+    out = battle_from_matchup(m2, channels=channels, **spec_opts)
+    att, dfn = (matchup.own, matchup.enemy) if matchup.own_is_attacker else (matchup.enemy, matchup.own)
+    notes: list = []
+    out["att_army"], out["def_army"] = real_army(att, notes), real_army(dfn, notes)
+    # T12 levels AS RECORDED (GAME_RULES s.6e: the skills poll the side's top-8 members by level; the report shows
+    # them active).  The gate path keeps the army engine's gate (class AVERAGE tier >= 12, construct.t12_levels),
+    # which drops the levels of a mixed T11 / T12 class.
+    from wos_sim.predictor import construct
+    from wos_sim.predictor.profiles import ClassQuality
+    for role, side in (("att", att), ("def", dfn)):
+        lv = {construct._T12_SKILL[c]: int((side.quality.get(c) or ClassQuality()).t12_stack)
+              for c in construct.CLASSES}
+        kit = {k: v for k, v in (out[f"{role}_kit"] or {}).items() if k != "t12_levels"}
+        if any(lv.values()):
+            kit["t12_levels"] = lv
+            gated = construct.t12_levels(side) or {}
+            if any(gated.get(k, 0) != v for k, v in lv.items()):
+                notes.append(f"{role} T12 levels {lv} read as recorded (the army engine's tier gate keeps "
+                             f"{dict(gated) or 'none'})")
+        out[f"{role}_kit"] = kit or None
+    out["notes"] = sorted(set(notes))
+    return out
+
+
 def battle_from_matchup(matchup, channels: bool = False, frozen_captains=None, **spec_opts) -> dict:
     """GATE path.  The attacker is the rally side (lab_gate: the attacker is `own`, the rally).
     `channels=True`: as battle_from_corpus (R2, opt-in), from the profile's lead_heroes / hero_levels /

@@ -107,9 +107,28 @@ def k_cell(dealer_cls: str, target_cls: str, prov, cells_mode: str = "stage6"):
     return value, status
 
 
-def g_w_cell(stack: dict, target: dict, dealer_kit, prov, cells_mode: str = "stage6"):
+#: the law's tables end at T10 (docs/TroopStats, stage6_tables): a higher tier has no cell and no base
+TABLE_TOP_TIER = max(t6.G_L["Infantry"])
+
+
+def _beyond(cls: str, tier: int, which: str, prov, beyond: str):
+    """R4: a tier above the law's tables.  "refuse" raises; "t10_standin" (REPORT ONLY) answers the top rung's value,
+    status "extrapolated", flagged -- m(tau) above T10 is unmeasured (design 4.11, test T8)."""
+    if beyond != "t10_standin":
+        raise ValueError(f"{which} {cls} T{tier}: above the law's tables (T1-T{TABLE_TOP_TIER}); "
+                         f"Options(beyond_table='t10_standin') is the report-only stand-in")
+    value, _status = (t6.g_w if which == "G_w" else t6.g_l)(cls, TABLE_TOP_TIER)
+    prov.cell(which, f"{cls} T{tier}", value, "extrapolated",
+              f"the T{TABLE_TOP_TIER} rung stands in (report only; m(tau) above T{TABLE_TOP_TIER} unmeasured)")
+    prov.flag(f"tier above the law's tables: {which} {cls} T{tier} = the T{TABLE_TOP_TIER} rung (report only)")
+    return value, "extrapolated"
+
+
+def g_w_cell(stack: dict, target: dict, dealer_kit, prov, cells_mode: str = "stage6", beyond: str = "refuse"):
     """(value, status) of the dealer-tier factor: a measured PAIR cell when its whole key matches
     (stage6_tables.g_w_pair -- dealer kit must declare Gatot 3/2/2, one unit each side), else G_w."""
+    if stack["tier"] > TABLE_TOP_TIER:
+        return _beyond(stack["cls"], stack["tier"], "G_w", prov, beyond)
     pair = t6.g_w_pair(stack, target, dealer_kit)
     if pair is not None:
         value, status = pair
@@ -129,8 +148,24 @@ def g_w_cell(stack: dict, target: dict, dealer_kit, prov, cells_mode: str = "sta
     return value, status
 
 
-def g_l_cell(target: dict, prov, cells_mode: str = "stage6"):
-    """(value, status) of the target-tier factor."""
+def last_measured_g_l(cls: str) -> int:
+    """The highest tier whose G_l cell of class `cls` is MEASURED (stage6_tables.G_L)."""
+    return max(t for t, v in t6.G_L[cls].items() if v.get("status") == "measured")
+
+
+def g_l_cell(target: dict, prov, cells_mode: str = "stage6", beyond: str = "refuse", hold: tuple = ()):
+    """(value, status) of the target-tier factor.  `hold` (REPORT ONLY counterfactual, eval-R4): for a class in it,
+    a tier above its last MEASURED rung takes that rung's value instead of the extrapolation / the T10 stand-in."""
+    cls = target["cls"]
+    if cls in hold and target["tier"] > last_measured_g_l(cls):
+        top = last_measured_g_l(cls)
+        value = t6.g_l(cls, top)[0]
+        prov.cell("G_l", f"{cls} T{target['tier']}", value, "extrapolated",
+                  f"held at the last measured rung T{top} (report-only counterfactual)")
+        prov.flag(f"G_l {cls} T{target['tier']} held at its T{top} value (counterfactual, report only)")
+        return value, "extrapolated"
+    if target["tier"] > TABLE_TOP_TIER:
+        return _beyond(target["cls"], target["tier"], "G_l", prov, beyond)
     value, status = t6.g_l(target["cls"], target["tier"])
     key = f"{target['cls']} T{target['tier']}"
     if cells_mode == "derived_r6" and status not in _MEASURED_G:

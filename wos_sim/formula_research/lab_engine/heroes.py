@@ -308,6 +308,7 @@ class Channels:
         self.paused = {"attacker": set(), "defender": set()}
         self.turn = 0
         self.triggers: dict = {}            # (side, role, hero, slot) -> fire events (a report's "Triggered" count)
+        self.extra_rows = None              # R4: callable(mods, turn) adding the T12 rows (troops.TroopLayer.inject)
         for name in ("att", "def"):
             spec = specs.get(name)
             if spec is not None:
@@ -556,17 +557,27 @@ class Channels:
                     pte._apply_per_attack_row_to_mods(mods, lv[id(row)], effect, a, d)
                 else:
                     pte._apply_row_to_mods(mods, lv[id(row)], effect.skill, a, d)
+        if self.extra_rows is not None:
+            self.extra_rows(mods, turn)                 # R4: the T12 rows, pooled with the hero rows
         return mods
 
-    def end_turn(self, alive_at_start: dict):
-        """Attack counters: every class alive at the start of the turn and not paused made one attack."""
+    def end_turn(self, alive_at_start: dict, extra: dict | None = None):
+        """Attack counters: every class alive at the start of the turn and not paused made one attack; R4: plus
+        the troop layer's extra attack events {(side name, class): n} (Volley's second event)."""
         for name, classes in alive_at_start.items():
             side = SIDE[name]
             for troop, st in self.shadow[side].items():
                 if classes.get(CLS_NAME[troop], 0) > 0:
                     ev = 0 if troop in self.paused[side] else 1
+                    if ev and extra:
+                        ev += extra.get((name, CLS_NAME[troop]), 0)
                     st.attacks_made += ev
                     self.side_events[side] += ev
+
+    def dt_cut(self, side: str, cls: str) -> float:
+        """R4: the NORMAL channel's damage-taken CUT sum of (side, class) this turn (the one divisor's sum), so a
+        hit's own cut (Body of Light while Crystal Shield fires) pools with it."""
+        return self.mods.normal_dt_cut.get((SIDE[side], CLS[cls]), 0.0)
 
     # ------------------------------------------------------------------ what the turn loop reads
     def is_paused(self, side: str, cls: str) -> bool:

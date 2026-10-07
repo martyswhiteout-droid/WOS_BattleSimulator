@@ -89,7 +89,7 @@ from wos_sim.formula_research import stage5_composition as comp
 from wos_sim.formula_research import stage6_lab_kits as lab
 from wos_sim.formula_research import stage6_tables as t6
 from wos_sim.models import DamageCategory
-from . import cells, kits, pooling
+from . import cells, kits, pooling, troops
 from .provenance import Provenance
 
 CAP_TURNS = t6.CAP_TURNS            # 1500, MEASURED (design L16)
@@ -164,6 +164,25 @@ class Options:
     directions: tuple = ("att", "def")       # one direction only = a section-mode clock
     anchor_t_solo: tuple = (None, None)      # (att_t_solo, def_t_solo): stage5 anchor mode (E6)
     apply_royal_legion: bool = False
+    troop_skills: bool = True                # R4: troop passives, troop procs and T12 skills (lab_engine.troops);
+                                             #   False = the R3 engine, troop-skill-free
+    ambusher: str = "extra"                  # R4: "extra" (owner rule: an extra whole-stack attack on the
+                                             #   Marksmen) | "redirect" (branch: the normal attack goes there)
+    ambusher_no_mm: str = "rearmost"         # R4 (eval-R4 condition 1, DECIDED): where an Ambusher strike lands
+                                             #   when the enemy has NO Marksmen standing: "rearmost" (the rearmost
+                                             #   standing class, ASSUMED: GAME_RULES s.4 "bypassing the front
+                                             #   line"; with Marksmen standing it IS the Marksmen) | "front" (branch:
+                                             #   the normal target) | "none" (branch: nowhere -- RAW_07 contradicts
+                                             #   it: 12,584 Ambusher kills against a side with no Marksmen)
+    g_l_hold: tuple = ()                     # REPORT ONLY counterfactual (eval-R4 condition 2): the classes whose
+                                             #   G_l above their last MEASURED rung is held at that rung's value
+                                             #   instead of the stage-6 extrapolation / the T10 stand-in
+    incandescent: str = "half"               # R4, Incandescent Field's "half damage" (design A11): "half" (the
+                                             #   text, x 0.5 on the hit) | "divisor" (branch: a 50 % damage-taken
+                                             #   cut inside the one pooled divisor, the army engine's 1 / 1.5)
+    beyond_table: str = "refuse"             # R4, tiers above the law's tables (T1-T10): "refuse" (raise) |
+                                             #   "t10_standin" (REPORT ONLY: the T10 rung's cells stand in, flagged
+                                             #   extrapolated -- m(tau) above T10 is unmeasured, design 4.11 T8)
 
     @classmethod
     def closed_form(cls, count_law="linear_unless_gatot", gatot_s_curve=True):
@@ -196,6 +215,11 @@ class Result:
                                                        #   NAIVELY (shield-free lower bound) into a Gatot target
     hero_triggers: dict = field(default_factory=dict)  # R2: {(side, role, hero, slot): fire events} of the channels
     regimes: dict = field(default_factory=dict)        # R3: {"att"|"def": that side's target regime}
+    troop_triggers: dict = field(default_factory=dict)  # R4: {(side, class, troop skill): procs}
+    ambush_strikes: dict = field(default_factory=dict)  # R4: {(dealer side, struck class): (Ambusher strikes that
+                                                        #   landed, troops' worth delivered to that class's first stack)}
+    damage_by_source: dict = field(default_factory=dict)  # R4: {(dealer side, source): troops' worth of damage
+                                                        #   delivered to the struck stack} (kill-share diagnostic)
 
     @property
     def scored_winner(self):
@@ -383,6 +407,8 @@ class _Direction:
         self.abstain = None
         self.regimes = {}           # dealer stack idx -> pooling regime
         self.multi_front = False    # R3: the target's Gatot-led front has more than one unit
+        self.layer = None           # R4: troops.TroopLayer of the battle (set by simulate)
+        self.clock = {}             # R4: (dealer idx, target idx) -> the per-unit clock t_unit used (passives in)
         self.sched = lab.schedule_from_kit(self.target_kit) if anchor is None else None
 
     # ------------------------------------------------------------------ the Gatot target
@@ -600,8 +626,8 @@ class _Direction:
             if n <= 0:
                 continue
             k, k_status = cells.k_cell(s.cls, target.cls, prov, opt.cells_mode)
-            gw, _ = cells.g_w_cell(s.as_dict(), tdict, dkit, prov, opt.cells_mode)
-            gl, _ = cells.g_l_cell(tdict, prov, opt.cells_mode)
+            gw, _ = cells.g_w_cell(s.as_dict(), tdict, dkit, prov, opt.cells_mode, opt.beyond_table)
+            gl, _ = cells.g_l_cell(tdict, prov, opt.cells_mode, opt.beyond_table, opt.g_l_hold)
             if use_gate:
                 # the budget and the S-curve were solved with the volley at its starting count; only the
                 # gatot_budget="live" branch counts live dealers
@@ -622,6 +648,14 @@ class _Direction:
                 parts.append((s, r))
                 continue
             t1 = cells.t_unit(s.as_dict(), tdict, self.plan.const, k, gw, gl)
+            if self.layer is not None:
+                # R4: the troop PASSIVES the clock's cells do not already carry (ratchet rule 2)
+                pf = self.layer.passive_clock_factor(
+                    X.name, s, target, (f"K {s.cls[:3]}->{target.cls[:3]}", f"G_w {s.cls} T{s.tier}",
+                                        f"G_l {target.cls} T{target.tier}"))
+                if pf != 1.0:
+                    t1 *= pf
+            self.clock[(s.idx, target.idx)] = t1
             reg = self.regimes[s.idx]
             nc = n_cls[s.cls]
             if opt.pool_scope == "side" and reg == pooling.BEYOND and len(X.stacks) > 1:
@@ -674,9 +708,21 @@ class _Direction:
             if ab is not None:
                 self.abstain = ab
                 return None
+        if self.dynamic and self.anchor is None:
+            # R4: per attack event; an Ambusher strike lands here only when its target class is the struck class
+            # (one class standing: the Marksmen, or, with none, that class under the rearmost / front readings)
+            inc = self._troop_inc(turn, target, record=True)
+            if self.layer.ambush_target(self.X.name) == target.cls:
+                inc += self._troop_inc(turn, target, ambush=True, record=True)
+            return target, rate, inc
         if self.chan is not None and self.anchor is None:
             return target, rate, self._channel_inc(turn, target)
         return target, rate, self.inc_at(turn, target.cls, rate)
+
+    @property
+    def dynamic(self) -> bool:
+        """R4: the troop layer moves turn by turn (a troop proc unlocked, a T12 window)."""
+        return self.layer is not None and self.layer.dynamic
 
     def _front_streams(self, turn):
         """R3: the turn's damage onto a "front"-regime side, as [_Stream] (None = an abstain).  The NORMAL stream
@@ -694,7 +740,9 @@ class _Direction:
             if ab is not None:
                 self.abstain = ab
                 return None
-            if self.chan is not None:
+            if self.dynamic:
+                inc = self._troop_inc(turn, s, struck_cls=front_cls, redirect=True, record=s is live[0])
+            elif self.chan is not None:
                 inc = self._channel_inc(turn, s, struck_cls=front_cls, redirect=True)
             else:
                 inc = self.inc_at(turn, s.cls, rate)
@@ -702,6 +750,14 @@ class _Direction:
         streams = [_Stream(front_cls, normal)]
         if self.chan is not None:
             streams += self._redirects(turn, live, front_cls)
+        amb_cls = self.layer.ambush_target(self.X.name) if self.dynamic else None
+        if amb_cls is not None and any(self.layer.ambush_mult(self.X.name, d) for d in self.X.stacks):
+            # R4 (owner rule): the Ambusher strike is a stream that starts on its target class -- the Marksmen while
+            # any stand, else the rearmost standing class (eval-R4, ASSUMED) -- through R3's redirect machinery
+            first = next(s for s in live if s.cls == amb_cls)
+            amb = {s.idx: (normal[s.idx][0], self._troop_inc(turn, s, struck_cls=amb_cls, ambush=True,
+                                                             record=s is first)) for s in live}
+            streams.append(_Stream(amb_cls, amb, redirect="Ambusher"))
         return streams
 
     def _redirects(self, turn, live, front_cls):
@@ -762,6 +818,13 @@ class _Direction:
             if f != 1.0:
                 term *= Fraction(f)
             inc += term
+        return inc + self._channel_packets(target, struck_cls, redirect, parts, mult)
+
+    def _channel_packets(self, target: _Stack, struck_cls, redirect, parts, mult):
+        """R2: the damage packets of the skills that fired this turn onto `target` (exact Fractions, so the split from
+        `_channel_inc` changes no sum)."""
+        chan, X, Y = self.chan, self.X, self.Y
+        inc = Fraction(0)
         for src_cls, amount, t_cls, nxt, sk in chan.packets(X.name):
             if t_cls is not None and t_cls != struck_cls:
                 if redirect and t_cls in CLASS_ORDER:
@@ -783,6 +846,118 @@ class _Direction:
                 term *= Fraction(mult)
             inc += term
         return inc
+
+    def _troop_inc(self, turn, target: _Stack, struck_cls=None, redirect=False, ambush=False, record=False):
+        """R4: the turn's incoming onto `target` (pools, exact Fraction) when the troop layer moves turn by turn (a
+        troop proc unlocked, a T12 window).  Per ATTACK EVENT of each dealer CLASS (its stacks share the event and its
+        rolls, troops.TroopLayer: Crystal Lance / Gunpowder (+ Flame Charge's extra) multiply the event, Volley adds a
+        second event; `ambush` takes the class's Ambusher strike instead), each stack's part = its law rate (passives
+        inside, R4) x the fold plan x the hero channel factor (T12 rows pooled inside it, R2) -- or, without
+        channels, the T12 sums formed the same way.  The event's received-hit procs are rolled for the class it
+        strikes (`struck_cls`; the overflow into the next class rolls none): ONE damage-taken divisor 1 / (1 + the
+        lab-kit cuts + the T12 cut + the hit's own cut (Body of Light while Crystal Shield fires)) -- with the
+        channels, the hit's cut pooled with theirs --, Incandescent Field's half, then Crystal Shield's offset off
+        the event (never below 0).  Hero packets as R2 (`_channel_packets`), never rolled as received hits
+        (simplification, flagged)."""
+        chan, layer, X, Y = self.chan, self.layer, self.X, self.Y
+        struck_cls = target.cls if struck_cls is None else struck_cls
+        parts = self.rate_parts(target)
+        mult = self.plan.per_turn(turn, target.cls)
+        sums = layer.t12_sums(turn) if chan is None else None
+        sched_x = Fraction(self.sched.x_at(turn)) if self.sched is not None else Fraction(0)
+        sched_pass = Fraction(self.sched.pass_at(turn)) if self.sched is not None else None
+        t12_cut = Fraction(sums.get((Y.name, target.cls), (1.0, 0.0, 0.0))[2]) if sums else Fraction(0)
+        chan_cut = Fraction(chan.dt_cut(Y.name, target.cls)) if chan is not None else None
+        groups: dict = {}                      # an attack event is the dealer CLASS's (troops.TroopLayer)
+        for s, r in parts:
+            groups.setdefault(s.cls, []).append((s, r))
+        inc = Fraction(0)
+        for d_cls, members in groups.items():
+            if chan is not None and chan.is_paused(X.name, d_cls):
+                continue
+            for e in range(layer.n_events(X.name, d_cls, ambush)):
+                hits = []
+                for s, r in members:
+                    ev = layer.stack_event(X.name, s, e, ambush)
+                    if ev is None:
+                        continue
+                    per = Fraction(r)
+                    if mult != 1.0:
+                        per *= Fraction(mult)
+                    if chan is not None:
+                        f = chan.factor(X.name, s.cls, target.cls)
+                        if f != 1.0:
+                            per *= Fraction(f)
+                    elif sums:
+                        prod, ddc, _dtc = sums.get((X.name, s.cls), (1.0, 0.0, 0.0))
+                        if prod != 1.0 or ddc:
+                            per *= Fraction(prod) / (1 + Fraction(ddc))
+                    hits.append([s, per * Fraction(ev[0]), ev[0], ev[1]])
+                if not hits:
+                    continue
+                # the received-hit procs of the class this event strikes (the overflow beyond it rolls none)
+                rec = (layer.received(Y.name, target.cls, X.name, d_cls, "ambush" if ambush else e)
+                       if target.cls == struck_cls else troops.NO_PROC)
+                cut = Fraction(rec["cut"])
+                if rec["half"] and self.opt.incandescent == "divisor":
+                    cut += -Fraction(rec["half"])    # BRANCH (A11): the catalog's -50 % as a damage-taken cut
+                if chan is None:
+                    extra = t12_cut + cut
+                    f = (1 / (1 + sched_x + extra) if extra       # ONE pooled divisor (SUPPORTED, s.6u)
+                         else sched_pass if sched_pass is not None else None)
+                else:
+                    f = sched_pass                                # R2's form: the lab-kit schedule apart ...
+                    if cut:                                       # ... the hit's cut pooled with the channels'
+                        g = (1 + chan_cut) / (1 + chan_cut + cut)
+                        f = g if f is None else f * g
+                if rec["half"] and self.opt.incandescent == "half":
+                    g = 1 + Fraction(rec["half"])            # "half damage": x (1 - 0.5), the catalog's amount
+                    f = g if f is None else f * g
+                if f is not None:
+                    for h in hits:
+                        h[1] *= f
+                if rec["offset"]:
+                    # Crystal Shield: 36 damage off the EVENT (once, however the class is filed), each dealer
+                    # stack's part converted at its own clock (ASSUMED conversion, troops.py)
+                    tot = sum((h[1] for h in hits), Fraction(0))
+                    if tot > 0:
+                        off = sum((h[1] / tot * Fraction(rec["offset"])
+                                   / (Fraction(self.clock[(h[0].idx, target.idx)]) * Fraction(h[0].eff["A"])
+                                      * Fraction(h[0].eff["L"])) for h in hits), Fraction(0))
+                        keep = max(Fraction(0), tot - off) / tot
+                        for h in hits:
+                            h[1] *= keep
+                for s, hit, m, tags in hits:
+                    inc += hit
+                    if record:
+                        self._record_sources(hit, m, tags, ambush, e, struck_cls)
+        if chan is not None and not ambush:
+            pk = self._channel_packets(target, struck_cls, redirect, parts, mult)
+            inc += pk
+            if record and pk:
+                layer.deliver(X.name, "hero packets", pk)
+        return inc
+
+    def _record_sources(self, hit, m, tags, ambush, e, struck_cls=None):
+        """R4 diagnostics: split one hit into the source that dealt it (Ambusher strike, Volley's second event, the
+        extra part of Crystal Lance / Gunpowder / Flame Charge, the normal attack); an Ambusher strike also by the
+        class it struck (`TroopLayer.ambush_hits`)."""
+        layer, name = self.layer, self.X.name
+        if ambush:
+            layer.deliver(name, "Ambusher", hit)
+            if (name, struck_cls) in layer.ambush_hits:
+                layer.ambush_hits[(name, struck_cls)][1] += hit
+            return
+        if e > 0:
+            layer.deliver(name, "Volley", hit)
+            return
+        plain = hit / Fraction(m) if m else Fraction(0)
+        layer.deliver(name, "normal", plain)
+        done = Fraction(1)
+        for fam, amount in tags:
+            part = plain * done * Fraction(amount)
+            layer.deliver(name, fam, part)
+            done *= 1 + Fraction(amount)
 
     def inc_at(self, turn, target_cls, rate):
         """The effective incoming damage of `turn` (target pools, exact Fraction): the undefended rate times
@@ -932,6 +1107,84 @@ def _focus(Y: _Side, cls: str, normal: dict, guard):
     return best
 
 
+def _land_one(Y: _Side, cls: str, st, left, normal: dict, guard):
+    """One step of R3's per-troop landing: the part `left` of stream `st` goes onto the troop class `cls` is on
+    (`_focus`) until that troop dies (its whole-troop mark) or the stream is spent.  (left, stop)."""
+    s = _focus(Y, cls, normal, guard)
+    if s is None:
+        return left, True
+    inc = st.per[s.idx][1]
+    if inc <= 0:                                   # nothing of this stream lands on the troop it is on
+        return Fraction(0), True
+    mark = (s.n0 - _standing(s, guard)) + 1        # the whole-troop mark of the troop it is on
+    if s.cum + left * inc + guard[s.idx] >= mark:
+        used = min(left, (mark - s.cum) / inc)
+        s.cum += used * inc
+        left -= used
+        Y.focus[cls] = None                        # that troop is dead: the next one is chosen
+    else:
+        s.cum += left * inc
+        left = Fraction(0)
+    return left, False
+
+
+def _land_class_ref(Y: _Side, cls: str, st, left, normal: dict, guard):
+    """R3's landing of a stream on one class, one troop at a time (the reference `_land_class` must equal)."""
+    while left > 0:
+        left, stop = _land_one(Y, cls, st, left, normal, guard)
+        if stop:
+            break
+    return left
+
+
+def _bulk_cycles(Y: _Side, cls: str, st, left, normal: dict, guard):
+    """R4 (army scale): (c, group, top, need) -- c whole cycles of `_land_one` steps that can be taken at once.
+    With no troop in focus, `_focus` picks the stack with the most standing troops; the stacks tied at the top
+    (`group`, `top` standing each) are then hit one troop each per cycle, in a fixed order, until they come down to
+    the next stack's standing (`top - rest` cycles).  A cycle in which the stream outlasts every death is a run of
+    exact crossings (each troop's accumulator ends ON its whole-troop mark), so c cycles move each group stack from
+    `cum` to `dead + c` and spend  need = sum (dead + c - cum) / inc  of the stream -- the very sum the per-troop
+    steps subtract, in exact Fractions.  c is the largest count that leaves the stream strictly positive (so every
+    crossing in it is a full one) and never passes the next stack's standing."""
+    cands = [(s, _standing(s, guard)) for s in Y.stacks if s.cls == cls and s.idx in normal]
+    cands = [(s, n) for s, n in cands if n > 0]
+    if not cands:
+        return 0, None, 0, None
+    top = max(n for _, n in cands)
+    group = [s for s, n in cands if n == top]
+    rest = max((n for _, n in cands if n < top), default=0)
+    incs = [st.per[s.idx][1] for s in group]
+    if any(i <= 0 for i in incs):
+        return 0, None, 0, None
+    a0 = sum(((s.n0 - top) - s.cum) / i for s, i in zip(group, incs))
+    b = sum(1 / i for i in incs)
+    c = min(top - rest, math.ceil((left - a0) / b) - 1)
+    if c <= 0:
+        return 0, None, 0, None
+    return c, group, top, a0 + c * b
+
+
+def _land_class(Y: _Side, cls: str, st, left, normal: dict, guard):
+    """R4: `_land_class_ref` in bulk, EXACTLY (same Fractions, same focus state; test_lab_engine_r4 checks the two on
+    random states): whole cycles of the per-troop steps are jumped at once (`_bulk_cycles`); the troop in focus, the
+    group changes and the last partial cycle are stepped one troop at a time.  Army-scale sides (10^5 - 10^6 troops,
+    scoreboard [11]) would otherwise step every death."""
+    while left > 0:
+        cur = Y.focus.get(cls)
+        if not (cur is not None and cur.idx in normal and _standing(cur, guard) > 0):
+            c, group, top, need = _bulk_cycles(Y, cls, st, left, normal, guard)
+            if c > 0:
+                for s in group:
+                    s.cum = Fraction(s.n0 - top + c)
+                left -= need
+                Y.focus[cls] = None
+                continue
+        left, stop = _land_one(Y, cls, st, left, normal, guard)
+        if stop:
+            break
+    return left
+
+
 def _apply_front(Y: _Side, streams, turn: int):
     """R3, the "front" regime: land the turn's streams on Y's per-stack HP accumulators, then record the deaths.
 
@@ -954,23 +1207,7 @@ def _apply_front(Y: _Side, streams, turn: int):
         order = [st.cls] + [c for c in CLASS_ORDER if c != st.cls]
         left = Fraction(1)
         for cls in order:
-            while left > 0:
-                s = _focus(Y, cls, normal, guard)
-                if s is None:
-                    break
-                inc = st.per[s.idx][1]
-                if inc <= 0:                       # nothing of this stream lands on the troop it is on
-                    left = Fraction(0)
-                    break
-                mark = (s.n0 - _standing(s, guard)) + 1        # the whole-troop mark of the troop it is on
-                if s.cum + left * inc + guard[s.idx] >= mark:
-                    used = min(left, (mark - s.cum) / inc)
-                    s.cum += used * inc
-                    left -= used
-                    Y.focus[cls] = None                        # that troop is dead: the next one is chosen
-                else:
-                    s.cum += left * inc
-                    left = Fraction(0)
+            left = _land_class(Y, cls, st, left, normal, guard)
             if left <= 0:
                 break
     for s in Y.stacks:
@@ -997,8 +1234,8 @@ def _fast_forward(d: _Direction, Y: _Side, turn: int, packet, limit):
     the last turn of the k-th period.  The largest such k is jumped in one step (k x P turns); the turn after
     the jump has the same packet as the current one (periodicity), and is applied normally.  Before `start`
     the loop steps turn by turn (at most the first trigger turn of a cut, or turn 3 of a fold)."""
-    if d.chan is not None:
-        return 0                     # R2 hero channels: every turn is stepped (windows, procs, packets, triggers)
+    if d.chan is not None or d.dynamic:
+        return 0                     # R2 hero channels / R4 troop procs and T12 windows: every turn is stepped
     if Y.regime == "tanking" and Y.tank_i >= len(Y.tank_factors):        # mop-up phase: scheduled deaths
         if not Y.mopup:
             return 0
@@ -1096,6 +1333,30 @@ def _hero_channels(A, D, att_kit, def_kit, opt: Options, prov: Provenance):
                     eff[letter] = eff[letter] * m
             stack["eff"] = eff
     return chan
+
+
+# =========================================================================== R4: troop skills and T12
+def _troop_layer(att: _Side, dfn: _Side, att_kit, def_kit, opt: Options, prov: Provenance, chan):
+    """R4: the battle's troops.TroopLayer -- None when no stack has a troop skill beyond the T1 counters (which the
+    K cells already carry) and no side has a T12 level, so every R0-R3 battle runs exactly as before."""
+    if not opt.troop_skills:
+        return None
+    t12 = {"att": (att_kit or {}).get("t12_levels") if opt.apply_kits else None,
+           "def": (def_kit or {}).get("t12_levels") if opt.apply_kits else None}
+    counters = {name for name, _prey in troops.COUNTERS.values()}
+    extra = any(troops.family(sk.name) not in counters for side in (att, dfn) for s in side.stacks
+                for sk in troops.stack_skills(s.cls, s.tier, s.fc))
+    if not extra and not any(v for lv in t12.values() for v in (lv or {}).values()):
+        return None
+    layer = troops.TroopLayer({"att": att, "def": dfn}, t12, prov, seed=opt.seed, ambusher=opt.ambusher,
+                              incandescent=opt.incandescent, no_mm=opt.ambusher_no_mm)
+    if chan is not None and layer.t12_on:
+        chan.extra_rows = layer.inject
+    if chan is not None and any(troops.family(sk.name) in ("Crystal Shield", "Incandescent Field")
+                                for sks in layer.skills.values() for sk in sks):
+        prov.flag("hero damage packets are not rolled as received hits (Crystal Shield / Incandescent Field roll on "
+                  "the troops' attack events only): simplification")
+    return layer
 
 
 # =========================================================================== the simulation
@@ -1204,6 +1465,7 @@ def simulate(att_army, def_army, att_kit=None, def_kit=None, options: Options | 
         prov.flag(f"att:{f}")
     for f in plan_def.flags:
         prov.flag(f"def:{f}")
+    layer = _troop_layer(att, dfn, att_kit, def_kit, opt, prov, chan)
     dirs = {}
     if "att" in opt.directions:          # the attacker deals: anchor = the DEFENDER's solo anchor
         dirs["att"] = _Direction("att", att, dfn, plan_att, opt, prov, n_a0, n_b0, anchor_def)
@@ -1211,6 +1473,7 @@ def simulate(att_army, def_army, att_kit=None, def_kit=None, options: Options | 
         dirs["def"] = _Direction("def", dfn, att, plan_def, opt, prov, n_a0, n_b0, anchor_att)
     for d in dirs.values():
         d.chan = chan
+        d.layer = layer
         d.setup()
     ab = next((d.abstain for d in dirs.values() if d.abstain is not None), None)
     beyond = any(r == pooling.BEYOND for d in dirs.values() for r in d.regimes.values())
@@ -1237,6 +1500,8 @@ def simulate(att_army, def_army, att_kit=None, def_kit=None, options: Options | 
         if chan is not None:
             live = {"att": _class_counts(att), "def": _class_counts(dfn)}
             chan.begin_turn(turn, live)
+        if layer is not None and layer.dynamic:
+            layer.begin_turn(turn, chan.is_paused if chan is not None else None)
         packets = {name: d.incoming(turn) for name, d in dirs.items()}
         ab = next((d.abstain for d in dirs.values() if d.abstain is not None), None)
         if ab is not None:
@@ -1259,7 +1524,10 @@ def simulate(att_army, def_army, att_kit=None, def_kit=None, options: Options | 
         for Y, d in cleared:                   # after BOTH sides' casualties of this turn are removed
             _schedule_mopup(Y, d, turn)
         if chan is not None:
-            chan.end_turn(live)
+            if layer is not None and layer.dynamic:
+                chan.end_turn(live, layer.extra_events())          # R4: Volley's second events count
+            else:
+                chan.end_turn(live)
         if att.alive == 0 or dfn.alive == 0:
             break
 
@@ -1276,6 +1544,10 @@ def simulate(att_army, def_army, att_kit=None, def_kit=None, options: Options | 
         winner = "defender"
     res = Result(winner, turn, {"attacker": att.alive, "defender": dfn.alive}, capped=capped,
                  hero_triggers=dict(chan.triggers) if chan is not None else {},
+                 troop_triggers=dict(layer.triggers) if layer is not None else {},
+                 damage_by_source={k: float(v) for k, v in layer.by_source.items()} if layer is not None else {},
+                 ambush_strikes={k: (v[0], float(v[1])) for k, v in layer.ambush_hits.items()}
+                 if layer is not None else {},
                  att_deaths=list(att.deaths), def_deaths=list(dfn.deaths),
                  wipe_turn={"att": turn if a_dead else None, "def": turn if d_dead else None},
                  t_cross={"att": att.t_cross_last if a_dead else None,
