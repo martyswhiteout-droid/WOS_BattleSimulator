@@ -1,0 +1,128 @@
+Increased Lethality Gear
+Baseline (No Joiners)
+X:767Y:489
+2026-10-0721-43-39
+Skill Details
+Gatot
+Gatot
+Batte Overview
+Triggered
+Kille
+Kills
+Triggered
+DEFEAT!
+19
+19
+LabjMartysOtherFarm
+RTS沃草泥的用
+X765Y487
+X769Y492
+Marisman Hero:
+Aisling
+￥5
+Vacant
+2.100
+Triggered
+KCills
+Kills
+Triggered
+2,000
+Troops
+104
+Losses
+口
+G
+700
+Injured
+0
+57
+6
+1,300
+Lightly Injured 
+0
+Defender
+Survivors
+104
+[RTS跃草泥的用
+101
+700
+Infantry
+0
+口
+[RTS]Martys Assistant
+Marksiman
+21
+口
+0
+L.10
+L.7.
+2,000
+100
+Lightly
+Kills
+Losses
+Injured
+Survivors
+Injured
+Stat Bonuses
+D
+D
+0
++198.3%
+Infantry Attack
++524.1%
+[RTS]minimart
++196.3%
+Infantry Defense
++508.9%
+中
+口
++10.0%
+Infantry Lethality
++109.7%
++2.0%
+Infantry Health
++109.3%
+Lightly
+24.8%
++192.7%
+Kills
+Losses
+Injured
+Survivors
+Lancer Attaek
+Injured
+-22.8%
+Lancer Defense
++166.0%
+D
+0
++10.0%
+Lancer Lethality
++135.5%
+[RTSjnanomart
+21
+2.0%
+Lancer Health
++134.1%
++12.0%
+Marksman Attack
++1010.7%
+10.0%
+Marksman Defense
+%9966+
+Lightly
+Kills
+Losses
+Injured
+Survivors
++10.0%
+Marksman Lethality
++307.0%
+Injured
+0
++4.0%
+D
+0
+Marksman Health
++150.6%

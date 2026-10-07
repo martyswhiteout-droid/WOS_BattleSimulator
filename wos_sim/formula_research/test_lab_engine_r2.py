@@ -282,10 +282,12 @@ def test_copies_share_one_status_is_measured_only_for_ahmose_s1_and_flora_s1():
 
 
 def test_vulcanus_at_level_1_gives_19_of_the_frozen_kits_20(rows):
+    # the claim, independent of how many Vulcanus rows the corpus holds (20 / 19 at R2; 21 / 20 once the True Strike
+    # ladder V01-V06 is in): at level 1 the channels reproduce every frozen-kit row but one, and that one is an abstain
     n, changed, rep0, rep1, moved = sb._count_changes(_abs_rows(rows), {"vulcanus"}, ("gatot",), vulcanus_level=1)
-    assert rep0 == 20 and rep1 == 19 and len(moved) == 1 and "abstain" in moved[0]
+    assert rep0 >= 20 and rep1 == rep0 - 1 and len(moved) == 1 and "abstain" in moved[0]
     assert len(heroes.VULCANUS_CATALOG_DISCREPANCIES) == 4
-    assert "level 5" in heroes.FROZEN_CAPTAINS["vulcanus"] and "19 of" in heroes.FROZEN_CAPTAINS["vulcanus"]
+    assert "level 5" in heroes.FROZEN_CAPTAINS["vulcanus"] and "all but one" in heroes.FROZEN_CAPTAINS["vulcanus"]
 
 
 def test_section_9_tags_non_discriminating_construction_and_the_out_of_sample_rows(rows):

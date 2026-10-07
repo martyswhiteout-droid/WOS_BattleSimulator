@@ -1,0 +1,419 @@
+{
+  "schema_version": 2,
+  "_type": "experiment_count",
+  "type": 1,
+  "battle_date": "2026-10-07 21:40:12",
+  "recommended_filename": "L09_MartysOtherFarm_v_Alpaca_2Jasser_20261007_214012.json",
+  "setup": "2000 ordinary T1 Infantry with Gatot 1/1 vs 4 ordinary T7 Infantry + 100 FC1 T6 Marksmen with Gatot 3/3/3 and Aisling 1/1/3; 2x Level 1 Damage Joiner (Jasser x2).",
+  "outcome": {
+    "winner": "defender",
+    "attacker_result": "defeat",
+    "defender_result": "victory"
+  },
+  "turn_inference": {
+    "turns": 21,
+    "turns_range": [
+      21,
+      21
+    ],
+    "method": "gatot_kings_bestowal_trigger_count",
+    "clock_hero": "Gatot",
+    "cadence": "One displayed S2 trigger per Infantry attack cycle, interpreted as one turn under the existing clock convention.",
+    "trigger_count": 21,
+    "assumptions": [
+      "Both sides display the same Gatot S2 count; these are aggregate displayed counters, not counters multiplied by troop count.",
+      "Aisling S2 and S3 both trigger 7 times, consistent with floor(21/3).",
+      "Turn count is inferred from the clock convention, not directly printed."
+    ]
+  },
+  "attacker": {
+    "name": "[Lab]MartysOtherFarm",
+    "state": null,
+    "alliance": "Lab",
+    "coords": "X:765 Y:487",
+    "role": "attacker",
+    "power_loss": -2100,
+    "troops": 2000,
+    "losses": 0,
+    "injured": 700,
+    "lightly_injured": 1300,
+    "survivors": 0,
+    "kills": null,
+    "deployed_class": "Infantry",
+    "tier_display": "Lv. 1.0",
+    "t12_skill_levels": null,
+    "stats_pct": {
+      "Infantry": {
+        "Attack": 198.3,
+        "Defense": 196.3,
+        "Lethality": 10,
+        "Health": 2
+      },
+      "Lancer": {
+        "Attack": 24.8,
+        "Defense": 22.8,
+        "Lethality": 10,
+        "Health": 2
+      },
+      "Marksman": {
+        "Attack": 12,
+        "Defense": 10,
+        "Lethality": 10,
+        "Health": 4
+      }
+    },
+    "stats_capture": {
+      "attack_defense": "visible",
+      "lethality_health": "visible",
+      "notes": "All 12 percentages checked against this report. The panels are observed values, not recalculated from the skills. Garrison stats-source selector is not supplied; do not infer the named source from the city owner or captain."
+    },
+    "lead_heroes": {
+      "Infantry": {
+        "name": "Gatot",
+        "level": null,
+        "stars": null
+      }
+    },
+    "hero_skills": [
+      {
+        "hero": "Gatot",
+        "slot": "Skill 1",
+        "name": "Golden Guard",
+        "level": 1,
+        "effect": "Increases his Infantry Defense by 6%.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Gatot",
+        "slot": "Skill 2",
+        "name": "King's Bestowal",
+        "level": 1,
+        "effect": "Each time his Infantry attacks, grants a shield with protection equal to Attack x 6% for 1 turn.",
+        "triggers": 21,
+        "kills": 0,
+        "status": "identified"
+      }
+    ],
+    "troop_passives_active": [
+      {
+        "class": "Infantry",
+        "skill": "Master Brawler",
+        "unlock": "T1",
+        "effect": "+10% attack damage to Lancers",
+        "applies_in_this_battle": false,
+        "reason": "Opponent fields no Lancers."
+      }
+    ],
+    "specials": []
+  },
+  "defender": {
+    "name": "[RTS]沃草泥的馬",
+    "state": null,
+    "alliance": "RTS",
+    "coords": "X:769 Y:492",
+    "role": "garrison",
+    "power_loss": 0,
+    "troops": 104,
+    "losses": 0,
+    "injured": 0,
+    "lightly_injured": 0,
+    "survivors": 104,
+    "kills": 700,
+    "composition": {
+      "Infantry": {
+        "count": 4,
+        "share": 0.038461538461538464,
+        "fc_badge": null,
+        "tier_level": 7.0
+      },
+      "Marksman": {
+        "count": 100,
+        "share": 0.9615384615384616,
+        "fc_badge": 1,
+        "tier_level": 6.0
+      }
+    },
+    "tier_display": "Infantry Lv. 7.0; Marksman Lv. 6.0 with FC1 badge",
+    "t12_skill_levels": null,
+    "stats_pct": {
+      "Infantry": {
+        "Attack": 524.1,
+        "Defense": 508.9,
+        "Lethality": 109.7,
+        "Health": 109.3
+      },
+      "Lancer": {
+        "Attack": 192.7,
+        "Defense": 166,
+        "Lethality": 135.5,
+        "Health": 134.1
+      },
+      "Marksman": {
+        "Attack": 1010.7,
+        "Defense": 993.5,
+        "Lethality": 247.2,
+        "Health": 150.6
+      }
+    },
+    "stats_capture": {
+      "attack_defense": "visible",
+      "lethality_health": "visible",
+      "notes": "All 12 percentages checked against this report. The panels are observed values, not recalculated from the skills. Garrison stats-source selector is not supplied; do not infer the named source from the city owner or captain."
+    },
+    "lead_heroes": {
+      "Infantry": {
+        "name": "Gatot",
+        "level": null,
+        "stars": null
+      },
+      "Marksman": {
+        "name": "Aisling",
+        "level": 53,
+        "stars": null
+      }
+    },
+    "hero_skills": [
+      {
+        "hero": "Gatot",
+        "slot": "Skill 1",
+        "name": "Golden Guard",
+        "level": 3,
+        "effect": "Increases his Infantry Defense by 18%.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Gatot",
+        "slot": "Skill 2",
+        "name": "King's Bestowal",
+        "level": 3,
+        "effect": "Each time his Infantry attacks, grants a shield with protection equal to Attack x 18% for 1 turn.",
+        "triggers": 21,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Gatot",
+        "slot": "Skill 3",
+        "name": "Royal Legion",
+        "level": 3,
+        "effect": "Reduces enemy Attack by 15%.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Aisling",
+        "slot": "Skill 1",
+        "name": "Songs of the Ancestors",
+        "level": 1,
+        "effect": "Increases damage dealt by 4% for all troops.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Aisling",
+        "slot": "Skill 2",
+        "name": "Rock Storm",
+        "level": 1,
+        "effect": "Her Marksmen deal 30% extra damage every 3 turns; enemies' damage is reduced by 6% for 1 turn.",
+        "triggers": 7,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Aisling",
+        "slot": "Skill 3",
+        "name": "Forest Fury",
+        "level": 3,
+        "effect": "Marksman attacks deal 24% extra damage against all enemy troops every 3 turns.",
+        "triggers": 7,
+        "kills": 53,
+        "status": "identified"
+      },
+      {
+        "hero": "Jasser",
+        "slot": "Joiner [RTS]minimart Skill 1",
+        "name": "Tactical Genius",
+        "level": 1,
+        "effect": "Increases damage dealt by 5% for all troops.",
+        "triggers": null,
+        "kills": null,
+        "status": "identified"
+      },
+      {
+        "hero": "Jasser",
+        "slot": "Joiner [RTS]nanomart Skill 1",
+        "name": "Tactical Genius",
+        "level": 1,
+        "effect": "Increases damage dealt by 5% for all troops.",
+        "triggers": null,
+        "kills": null,
+        "status": "identified"
+      }
+    ],
+    "troop_passives_active": [
+      {
+        "class": "Infantry",
+        "skill": "Master Brawler",
+        "unlock": "T1",
+        "effect": "+10% attack damage to Lancers",
+        "applies_in_this_battle": false,
+        "reason": "Opponent fields no Lancers."
+      },
+      {
+        "class": "Infantry",
+        "skill": "Bands of Steel",
+        "unlock": "T7",
+        "effect": "+10% Defense against Lancers",
+        "applies_in_this_battle": false,
+        "reason": "Attacker fields Infantry only."
+      },
+      {
+        "class": "Marksman",
+        "skill": "Ranged Strike",
+        "unlock": "T1",
+        "effect": "+10% attack damage to Infantry",
+        "applies_in_this_battle": true,
+        "reason": "Attacker fields Infantry only."
+      }
+    ],
+    "specials": [],
+    "participants": [
+      {
+        "player": "[RTS]沃草泥的馬",
+        "is_captain": null,
+        "flag_hero": null,
+        "troops": 101,
+        "kills": 697,
+        "power_loss": 0,
+        "rows": []
+      },
+      {
+        "player": "[RTS]minimart",
+        "is_captain": false,
+        "flag_hero": "Jasser",
+        "troops": 1,
+        "kills": 1,
+        "power_loss": 0,
+        "rows": [
+          {
+            "troop_type": "Infantry",
+            "fc_badge": null,
+            "kills": 1,
+            "losses": 0,
+            "injured": 0,
+            "lightly_injured": 0,
+            "survivors": 1
+          }
+        ]
+      },
+      {
+        "player": "[RTS]Martys Assistant",
+        "is_captain": false,
+        "flag_hero": null,
+        "troops": 1,
+        "kills": 1,
+        "power_loss": 0,
+        "rows": [
+          {
+            "troop_type": "Infantry",
+            "fc_badge": null,
+            "kills": 1,
+            "losses": 0,
+            "injured": 0,
+            "lightly_injured": 0,
+            "survivors": 1
+          }
+        ]
+      },
+      {
+        "player": "[RTS]nanomart",
+        "is_captain": false,
+        "flag_hero": "Jasser",
+        "troops": 1,
+        "kills": 1,
+        "power_loss": 0,
+        "rows": [
+          {
+            "troop_type": "Infantry",
+            "fc_badge": null,
+            "kills": 1,
+            "losses": 0,
+            "injured": 0,
+            "lightly_injured": 0,
+            "survivors": 1
+          }
+        ]
+      }
+    ],
+    "joiner_flags": [
+      "Jasser",
+      "Jasser"
+    ]
+  },
+  "notes": [
+    "All reports: attacker 2,000 ordinary T1 Infantry; defender 4 ordinary T7 Infantry plus 100 FC1 T6 Marksmen, 104 total. No Lancers are deployed. Attacker captain Gatot S1/S2=1/1, with S3 not shown/unlocked; defender captain Gatot S1/S2/S3=3/3/3 and Aisling S1/S2/S3=1/1/3. These captain skill levels/effects come from the first-report tooltips and persist in every report per Martin. All contributing joiner skills are level 1, as confirmed by Martin and the headings. Reports R01-R10 have identical displayed panels; R11-R12 introduce the stated gear/buff changes. Each defender roster still has Alpaca with 101 troops plus three reinforcing players with one troop each. No joiners in a heading means no hero-bearing joiners, not zero reinforcements.",
+    "Experiment R09. PDF heading: 2x Level 1 Damage Joiner (Jasser x2). Source page 3, column 3 left-to-right; local timestamp 2026-10-07 21:40:12, no timezone printed. Battle tile X:767 Y:489. PDF SHA256 6a954463863a1c25caf4ea75e5c4fc42e05e77fb3cd257b20b0feffe547fea74.",
+    "Change versus preceding report: Add nanomart Jasser S1 L1; retain minimart Jasser. Martys Assistant remains hero-less. No panel change.",
+    "This report reinforcing-player loadouts: [RTS]minimart: Jasser S1 L1; [RTS]Martys Assistant: no hero; [RTS]nanomart: Jasser S1 L1.",
+    "Gatot skills are recorded separately by side. The attacker has only two unlocked/displayed skills; its empty third row is not a level-1 Royal Legion. Defender Gatot has all three skills at level 3. Aisling skills remain 1/1/3, not 1/1/1.",
+    "Observed attacker/defender Gatot S2 triggers: 21/21. Aisling S1 triggers=1, kills=dash; S2 triggers=7, kills=dash; S3 triggers=7, kills=53. Kill dashes are normalized to zero, distinct from null for unreported joiner counters.",
+    "Both Gatot counters agree; floor(21/3)=7, matching both Aisling fixed-cadence counters. turn_inference is a Gatot attack-cycle gauge under the existing once-per-turn convention, not a printed battle duration. Do not multiply the displayed trigger count by troop headcount.",
+    "Attacker is left/red with sword icon; defender is right/blue with shield icon. All reports show attacker defeat. Attacker casualty identity: 2000=0 losses+700 injured+1300 lightly injured+0 survivors. Defender: 104=0+0+0+104.",
+    "Defender total kills=700 is summed from the four participant cards: host 697 plus three joiners with 1 each. These are report kills/injuries, not the 2000 total attacker troops removed including light injuries. The Aisling S3 kill count is already a subset of these kills, not additional casualties.",
+    "The defender owner has 101 troops and its block is collapsed. Host composition 1 T7 Infantry +100 FC1 T6 Marksmen follows by subtraction of the three one-Infantry reinforcements from the aggregate icons, but hidden class-specific host kills are not assigned. Garrison captain player identity and garrison stats-source player are not printed. Host is_captain and flag_hero remain null; the active captain hero kit comes directly from Skill Details.",
+    "Each active joiner contributes only its first expedition skill at level 1. Hero copies and player ownership are retained separately; individual joiner skill trigger/kill counts are not shown and remain null. Descriptions for these four joiner skills are resolved from the local hero catalog at the user-confirmed level, not from unseen tooltips.",
+    "Type 1: all recorded hero effects are fixed or fixed-cadence; T7 Infantry unlocks a deterministic Defense passive, not a chance proc. T6 Marksmen are below the T7 Volley gate and FC1 below Crystal-proc gates. This is a classification from visible loadouts, not a claim that repeated trials have been run.",
+    "Gatot experience levels and hero star counts are too small for reliable transcription and remain null. Aisling experience level is 53, distinct from her 1/1/3 skill levels. State number is absent. Special-bonus panels are absent except R12; absent specials do not establish zero buffs.",
+    "The attacker participant card is not supplied in this report; attacker.kills remains null although the defender has no casualties. Do not substitute a copied printed kill count from R01.",
+    "All 24 displayed percentages match R01. Only the specified hero-bearing joiners are intentionally changed; participant display order and kill attribution can also change. The headings describe intended controls, not proof that every unshown setting is unchanged."
+  ],
+  "source_images": [
+    "sources/LethalityTest.pdf",
+    "pdf_page_3_column_3",
+    "sources/report_09.png",
+    "sources/captain_skill_tooltips.png",
+    "battle_overview",
+    "troop_power_comparison",
+    "stat_bonuses",
+    "skill_details",
+    "defender_participants"
+  ],
+  "_extraction": {
+    "extracted_by": "Codex: local RapidOCR ONNX plus per-report visual verification",
+    "timestamp": "2026-10-07",
+    "ocr_confidence": "high",
+    "manual_overrides": [
+      "Captain skill names, levels and effects transcribed from first-report tooltips; repeated in later reports under the explicit unchanged-skills user instruction.",
+      "Joiner S1 level 1 supplied by Martin and PDF titles; joiner skill effects resolved from local wos_sim/data/skill_display/hero_skills.json.",
+      "Small troop/FC icons, participant flags, timestamps and all skill counters visually checked. OCR plus signs sometimes appear as minus signs; positive stat bonuses preserved as shown.",
+      "Skill kill dash normalized to zero; unreported joiner skill counters remain null. Defender total kills derived from participant sums."
+    ]
+  },
+  "_validation": {
+    "arithmetic_checks": "pass",
+    "missing": [
+      "attacker.state",
+      "defender.state",
+      "attacker.lead_heroes.Infantry.level",
+      "attacker.lead_heroes.Infantry.stars",
+      "defender.lead_heroes.Infantry.level",
+      "defender.lead_heroes.Infantry.stars",
+      "defender.lead_heroes.Marksman.stars",
+      "defender.participants[0].is_captain",
+      "defender.participants[0].flag_hero",
+      "defender.participants[0].rows",
+      "garrison_stats_source_player",
+      "attacker.kills",
+      "special_bonus_popup",
+      "defender.hero_skills[Joiner [RTS]minimart Skill 1].triggers/kills (not reported)",
+      "defender.hero_skills[Joiner [RTS]nanomart Skill 1].triggers/kills (not reported)"
+    ],
+    "suspicions": []
+  }
+}

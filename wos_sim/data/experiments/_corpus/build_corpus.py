@@ -67,6 +67,7 @@ FOLDER_PREFIXES = {
     "AlpacaGatot_FC1_T6_LanMM": None,
     "Norah_Ahmose_2026-09-29": None,
     "Health_Eleanora_Patrick_2026-10-01": None,
+    "Lethality_Attack_Joiners_2026-10-07": None,
     "Ahmose_ViperFormation_2026-10-02": None,  # Viper Formation level 1/2/3 ladder (AV01-AV03, Type-1)
     "ArmyScale_FullPanel_2026-07": None,       # Stage 8R R4b: exp1/2/3a/4/4b/4c/5/7 + X1/X2, full panels (see below)
     "PvPLadder_v9_2026-07-04": None,           # Stage 8R R4b: the v9/v9b/v9c ladders, RELATIVE-ONLY rows (see below)
@@ -401,6 +402,17 @@ def build_classes(side_json: dict, base_table: dict, flags: list) -> list:
         return [make_class_entry(deployed, count, side_json, side_json, base_table, flags)]
 
     comp = side_json.get("composition")
+    if isinstance(comp, dict) and comp:
+        # Canonical v2 class-keyed composition keeps tier and FC per class.
+        return [
+            make_class_entry(
+                cls_name, part.get("count"),
+                {"tier_display": f"Lv. {part['tier_level']}" if part.get("tier_level") is not None else "",
+                 "fire_crystal_level": part.get("fc_badge")},
+                side_json, base_table, flags,
+            )
+            for cls_name, part in comp.items()
+        ]
     if isinstance(comp, list) and comp:
         return [
             make_class_entry(part.get("class"), part.get("count"), part, side_json, base_table, flags)
@@ -1095,7 +1107,7 @@ def recompute_class_entry(entry: dict, side_row: dict, base_table: dict) -> None
         entry["eff"] = None
 
 
-def apply_correction_set(row: dict, corr: dict) -> None:
+def apply_correction_set(row: dict, corr: dict) -> list:
     changes = corr.get("set", {})
     # attacker AND defender overrides, symmetric. <side>_stats_pct supplies the
     # verified panel rows for rows whose source carries none (ledger rows store
@@ -1120,6 +1132,19 @@ def apply_correction_set(row: dict, corr: dict) -> None:
             touched = True
         if touched:
             recompute_class_entry(entry, row[side_key], BASE_TABLE)
+    # <side>_hero_levels (added 2026-10-08 for the L07 Seo-yoon joiner): an owner-verified SKILL level for one
+    # recorded hero entry, matched on the entry's exact "hero" and "slot" strings (a joiner's slot names its player,
+    # "Joiner [RTS]nanomart Skill 1"). Only the level changes; a pair that matches no entry is reported, not guessed.
+    misses = []
+    for side_key in ("attacker", "defender"):
+        for fix in changes.get(f"{side_key}_hero_levels", []):
+            hits = [h for h in row[side_key].get("heroes") or []
+                    if h.get("hero") == fix.get("hero") and h.get("slot") == fix.get("slot")]
+            if not hits:
+                misses.append(f"corrections: {side_key}_hero_levels {fix.get('hero')!r} / {fix.get('slot')!r} "
+                              f"matched no hero entry of {row['id']}")
+            for h in hits:
+                h["level"] = fix["level"]
     if changes.get("attacker_naked"):
         add_flag(row, "attacker_naked_corrected")
     row["corrections_applied"].append(
@@ -1130,6 +1155,7 @@ def apply_correction_set(row: dict, corr: dict) -> None:
             "verified_by": corr.get("verified_by"),
         }
     )
+    return misses
 
 
 def resolve_ledger_md_names(line_numbers: set) -> list:
@@ -1171,7 +1197,7 @@ def apply_corrections(all_rows: list, corrections_data: dict) -> list:
             ambiguities.append(f"corrections: match_basename_prefix matched 0 rows: {prefix}")
             continue
         for r in matched:
-            apply_correction_set(r, corr)
+            ambiguities.extend(apply_correction_set(r, corr))
 
     for sus in corrections_data.get("suspect_flags", []):
         reason = sus.get("reason")

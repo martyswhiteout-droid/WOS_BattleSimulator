@@ -446,7 +446,12 @@ def test_r3_changes_no_single_class_row(rows):
     side, or a multi-unit Gatot-led side (R3's shield-free clock guard), may differ."""
     n, same, diff = sb.r3_identity([r for r in rows if not lab_gate.is_relative_only(r)])
     by_id = {r["id"]: r for r in rows}
-    assert n > 450 and same >= n - 30
+    # the count guard on the rows R3 was written against: rows of folders registered after R3 (2026-10-07: the L01-L12
+    # and V01-V06 ladders, two-class Gatot-led sides) are left out of it, whether or not the corpus holds them; the
+    # next assertion still covers every row
+    late = {"Lethality_Attack_Joiners_2026-10-07", "Vulcanus_TrueStrike_2026-10-01"}
+    n_late = sum(1 for _p, rid in diff if by_id[rid].get("folder") in late)
+    assert n > 450 and same >= n - 30 - n_late
     assert diff and all(sb.multi_class(by_id[rid]) or sb.multi_unit_gatot(by_id[rid]) for _p, rid in diff)
 
 

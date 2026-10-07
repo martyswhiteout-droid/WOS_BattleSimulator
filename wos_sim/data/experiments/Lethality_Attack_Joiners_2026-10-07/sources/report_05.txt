@@ -1,0 +1,120 @@
+1x Level 1 Attack Joiner
+(Seo-Yoon x1)
+Skill Details
+K:767Y:489
+2026-10-0721:35-36
+Gatot
+Gatot
+Triggered
+Kills
+Kills
+Triggerod
+Batte Overview
+21
+21
+DEFEAT!
+LabiMartysOtherFarm.
+RTS中用
+X765Y487
+X769Y:492
+Marisman Hero:
+Absling
+售：2.100
+0
+Triggered
+Kills
+Kills
+Triggered
+2,000
+Troops
+104
+Losses
+700
+Injured
+0
+57
+1,300
+Lightly Injured ()
+Defender
+中
+Survivors
+104
+[RTS沃草泥的用
+Infantry
+101
+700
+Markaman
+[RTS]Martys Assistant
+注1
+口
+LALO
+L.7.0
+M60
+2,000
+4
+100
+Stat Bonuses
+Lightly
+Kills
+Losses
+Injured
+Survivors
+Injured
++198.3%
+Infantry Attack
++524.1%
+0
+D
+0
++196.3%
+Infantry Defense
++508.9%
+[RTS|nanomart
+-10.0%
+Infantry Lethality
++109.7%
+注1
+2.0%
+Infantry Health
++109.3%
+-24.0%
+Lancer Attack
++192.7%
+22.8%
+Laneer Defense
++166.0%
+Lightly
+Kills
+Losses
+Injured
+Survivors
+Injured
+-10.0%
+Lancer Lethality
++135.5%
+D
+D
+2.0%
+Lancer Health
++134.1%
+[RTS]minimart
+-12.0%
+Marksman Attack
++1010.7%
+-10.0%
+Marksman Defense
++993.5%
+-10.0%
+Marksman Lethality
++247.2%
++4.0%
+Marksman Health
++150.6%
+Kills
+Lightly
+Losses
+Injured
+Survivors
+Injured
+口
+D

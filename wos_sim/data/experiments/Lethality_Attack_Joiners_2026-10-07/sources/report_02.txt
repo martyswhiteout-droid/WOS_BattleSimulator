@@ -1,0 +1,111 @@
+1x Level 1 Lethality Joiner (Hervor)
+X.767Y:489
+2026-10-0721:31:16
+Defender
+[RTS跃草泥的馬
+101
+700
+Battle Overview
+[RTS]Martys Assistant
+中
+DEFEAT!
+0
+U
+0
+iab/MnrtysOtherFarm
+RTS沃草泥的乐
+X765Y487
+X769Y492
+售-2.100
+-0
+Lightly
+Kills
+Losses
+Injured
+Survivors
+2,000
+Troops
+104
+Injured
+Losses
+0
+700
+Injured
+0
+[RTSnanomart
+1,300
+Lightly Injured 
+1
+口
+0
+0
+Survivors
+104
+LX.LD
+L.7.0
+M.6.0
+[RTS]minimart
+2,000
+100
+Stat Bonuses
+U
+0
++198.39
+InfantryAttack
++524.1%
++196.3%
+Infantry Defense
++508.9%
+-10.0%
+Infantry Lethality
+-109.7%
+Kills
+Lightly
+Losses
+Injured
+Survivors
+Injured
+-2.0%
+Infantry Health
++109.3%
+D
+-24.8%
+Lancer Attack
+-192.7%
+-22.8%
+Lancer Defense
+-166.0%
+10.0%
+Lancer Lethality
+135.5%
+-2.0%
+Lancer Health
++134.1%
+-12.0%
+Marksman Attack
++1010.7%
+-10.0%
+Marksman Defense
+%S566
+260'01-
+Marksman Lethality
+-247.2%
+14.0%
+MarksmanHealth
++150.6%
+Skill Details
+Gatot
+Gatot
+Triggered
+Kifls
+Kills
+Triggered
+21
+21
+Markaman Hero:
+Absling
+Vacant
+Triggered
+Kills
+Kills
+57

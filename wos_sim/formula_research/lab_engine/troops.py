@@ -305,9 +305,11 @@ class TroopLayer:
                       "single-cut divide form MEASURED (AV01-AV03); values: tooltips, GAME_RULES s.6e")
             prov.rule("T12 enemy damage-dealt cut (Indomitable Wall) in the enemy's pooled divisor", "ADOPTED",
                       "damage-dealt cuts divide by symmetry (design A3 / M7)")
-            prov.rule("T12 Marksman damage-dealt increases (Meridian Phalanx, Starfire) multiply", "ADOPTED",
-                      "increases multiply (design A3); 5-turn battle-start window, Starfire every 5 turns "
-                      "(GAME_RULES s.6e); level clamp 24 (owner cap)")
+            prov.rule("T12 Marksman damage-dealt increases (Meridian Phalanx, Starfire) add in the one damage-dealt "
+                      "pile", "ADOPTED",
+                      "damage-dealt increases add in one pile (heroes.LabMods, 2026-10-08: MEASURED for copies of one "
+                      "joiner skill, R09 / R10; ADOPTED across sources); 5-turn battle-start window, Starfire every 5 "
+                      "turns (GAME_RULES s.6e); level clamp 24 (owner cap)")
 
     def passive_clock_factor(self, d_name: str, dealer, target, cells: tuple) -> float:
         """The factor the PASSIVES put on t_unit(dealer -> target): x (1 + Defense) for a target's defense passive,
@@ -568,7 +570,7 @@ class TroopLayer:
 
     def inject(self, mods, turn: int) -> None:
         """heroes.Channels hook (`extra_rows`): this turn's T12 rows into the channels' modifier sums, so they pool
-        with the hero cuts and multiply with the hero increases exactly as 6a1a208 pools the hero rows."""
+        with the hero cuts and add to the hero increases in the one damage-dealt pile (heroes.LabMods)."""
         from .heroes import CLS, SIDE
         for name in self.sides:
             for kind, side, cls, v in self.t12_rows(name, turn):
@@ -578,15 +580,16 @@ class TroopLayer:
                     mods.add_dt(SIDE[side], CLS[cls], v)
 
     def t12_sums(self, turn: int) -> dict:
-        """Without the hero channels: {(side, cls): (dd product, dd cut sum, dt cut sum)} of every T12 row this turn,
-        formed exactly as the channels' modifier sums (increases multiply, cuts add into one divisor)."""
+        """Without the hero channels: {(side, cls): (dd increase factor, dd cut sum, dt cut sum)} of every T12 row this
+        turn, formed exactly as the channels' modifier sums (heroes.LabMods, 2026-10-08: damage-dealt increases ADD in
+        one pile, 1 + sum -- ADOPTED for T12 rows; cuts add into one divisor)."""
         out: dict = {}
         for name in self.sides:
             for kind, side, cls, v in self.t12_rows(name, turn):
                 prod, ddc, dtc = out.get((side, cls), (1.0, 0.0, 0.0))
                 if kind == "dd":
                     if v >= 0:
-                        prod *= 1.0 + v
+                        prod += v
                     else:
                         ddc += -v
                 else:

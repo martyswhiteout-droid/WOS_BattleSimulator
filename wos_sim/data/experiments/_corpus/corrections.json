@@ -98,6 +98,20 @@
    },
    "reason": "Ingestion error: the defender Stat Bonuses panel recorded for A05 was the A04 control's (Infantry 189.1/181.7). Martin re-checked the source screenshot 2026-09-30: A05's panel equals A06's (306.7/299.4/112/108.7 Infantry), the same captain with only joiners changed. Source JSON corrected in-file the same day; this entry keeps the audit trail.",
    "verified_by": "Martin 2026-09-30 (screenshot re-check)"
+  },
+  {
+   "match_basename_prefix": "L07_MartysOtherFarm_v_Alpaca_3SeoYoon_20261007_213742",
+   "set": {
+    "defender_hero_levels": [
+     {
+      "hero": "Seo-yoon",
+      "slot": "Joiner [RTS]nanomart Skill 1",
+      "level": 3
+     }
+    ]
+   },
+   "reason": "Joiner skill level: the defender joiner [RTS]nanomart's Seo-yoon Skill 1 (Rallying Beat) is LEVEL 3 (+15 % Attack), not level 1 as the report heading and the source JSON say; R07 is therefore +25 % Attack in total (5 + 5 + 15), not +15 %. The replay flagged R07 (18 turns, 50 S3 kills: faster than the +15 % twins R04 / R10 at 20 turns); nanomart's Seo-yoon was already level 3 in the July battles (wos_sim/data/experiments/NanoMart_100_SeoYoonlvl3_Vulcanus.json and the other NanoMart_*_SeoYoonlvl3_* reports). The source JSON is left as OCR'd (the folder README's 'Owner correction (2026-10-08)'); this registry entry carries the correction into the corpus. GAME_RULES s.6v.",
+   "verified_by": "Martin 2026-10-08 (owner confirmation)"
   }
  ],
  "suspect_flags": [

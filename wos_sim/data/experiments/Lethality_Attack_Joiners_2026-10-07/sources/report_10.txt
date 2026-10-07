@@ -1,0 +1,124 @@
+3x Level 1 Damage Joiner
+(Jasser x3)
+Skili Details
+X:767Y:489
+2026-10-0721:41:03
+Gatot
+Gatot
+Triggered
+Kills
+Kills
+Triggered
+Battle Overview
+20
+20
+DEFEAT!
+(Lab/MartysOtherFacm
+RTS读草足的历
+Marksman Hero:
+X765Y487
+X:769Y:492
+Absling
+2.100
+Triggered
+Kills
+Kills
+Triggered
+2,000
+Troops
+104
+D
+Losses
+口
+6
+700
+Injured
+0
+56
+6
+1,300
+Lightly injured
+0
+Defender
+Q
+Survivors
+104
+[RTS跃草泥的属
+101
+697
+Infantry
+[RTS|minimart
+改Markaman
+L.10
+L.7.0
+80
+2,000
+4
+100
+Lightly
+Kills
+Losses
+Injured
+Survivors
+Injured
+Stat Bonuses
+0
+0
++198.3%
+Infantry Attack
++524.1%
+[RTS]nanomart
+注1
++196.3%
+Infantry Defense
++508.9%
++10.0%
+Infantry Lethality
++109.7%
++2.0%
+Infantry Health
++109.3%
+Lightly
++24.8%
+Lancer Attack
++192.7%
+Kills
+Losses
+Injured
+Survivors
+Injured
+22.8%6
+Lancer Defense
++166.0%
+D
+D
+0
+-10.0%
+Lancer Lethality
++135.5%
+[RTS]Martys Assistant
+牌1
+2.0%
+Lancer Health
++134.1%
+国
++12.0%
+Marksman Attack
++1010.7%
++10.0%
+Marksman Defense
++993.5%
+Lightly
++10.0%
+Kills
+Losses
+Marksman Lethality
++247.2%
+Injured
+Injured
+Survivors
++4.0%
+Marksman Health
++150.6%
+D
+0

@@ -1,0 +1,118 @@
+﻿Report,Side,Hero,Slot / joiner owner,Skill,Level,Description,Triggers,Kills
+R01,attacker,Gatot,Skill 1,Golden Guard,1,Increases his Infantry Defense by 6%.,1,0
+R01,attacker,Gatot,Skill 2,King's Bestowal,1,"Each time his Infantry attacks, grants a shield with protection equal to Attack x 6% for 1 turn.",23,0
+R01,defender,Gatot,Skill 1,Golden Guard,3,Increases his Infantry Defense by 18%.,1,0
+R01,defender,Gatot,Skill 2,King's Bestowal,3,"Each time his Infantry attacks, grants a shield with protection equal to Attack x 18% for 1 turn.",23,0
+R01,defender,Gatot,Skill 3,Royal Legion,3,Reduces enemy Attack by 15%.,1,0
+R01,defender,Aisling,Skill 1,Songs of the Ancestors,1,Increases damage dealt by 4% for all troops.,1,0
+R01,defender,Aisling,Skill 2,Rock Storm,1,Her Marksmen deal 30% extra damage every 3 turns; enemies' damage is reduced by 6% for 1 turn.,7,0
+R01,defender,Aisling,Skill 3,Forest Fury,3,Marksman attacks deal 24% extra damage against all enemy troops every 3 turns.,7,56
+R02,attacker,Gatot,Skill 1,Golden Guard,1,Increases his Infantry Defense by 6%.,1,0
+R02,attacker,Gatot,Skill 2,King's Bestowal,1,"Each time his Infantry attacks, grants a shield with protection equal to Attack x 6% for 1 turn.",21,0
+R02,defender,Gatot,Skill 1,Golden Guard,3,Increases his Infantry Defense by 18%.,1,0
+R02,defender,Gatot,Skill 2,King's Bestowal,3,"Each time his Infantry attacks, grants a shield with protection equal to Attack x 18% for 1 turn.",21,0
+R02,defender,Gatot,Skill 3,Royal Legion,3,Reduces enemy Attack by 15%.,1,0
+R02,defender,Aisling,Skill 1,Songs of the Ancestors,1,Increases damage dealt by 4% for all troops.,1,0
+R02,defender,Aisling,Skill 2,Rock Storm,1,Her Marksmen deal 30% extra damage every 3 turns; enemies' damage is reduced by 6% for 1 turn.,7,0
+R02,defender,Aisling,Skill 3,Forest Fury,3,Marksman attacks deal 24% extra damage against all enemy troops every 3 turns.,7,57
+R02,defender,Hervor,Joiner [RTS]minimart Skill 1,Call For Blood,1,Increases Lethality by 5% for all troops.,,
+R03,attacker,Gatot,Skill 1,Golden Guard,1,Increases his Infantry Defense by 6%.,1,0
+R03,attacker,Gatot,Skill 2,King's Bestowal,1,"Each time his Infantry attacks, grants a shield with protection equal to Attack x 6% for 1 turn.",21,0
+R03,defender,Gatot,Skill 1,Golden Guard,3,Increases his Infantry Defense by 18%.,1,0
+R03,defender,Gatot,Skill 2,King's Bestowal,3,"Each time his Infantry attacks, grants a shield with protection equal to Attack x 18% for 1 turn.",21,0
+R03,defender,Gatot,Skill 3,Royal Legion,3,Reduces enemy Attack by 15%.,1,0
+R03,defender,Aisling,Skill 1,Songs of the Ancestors,1,Increases damage dealt by 4% for all troops.,1,0
+R03,defender,Aisling,Skill 2,Rock Storm,1,Her Marksmen deal 30% extra damage every 3 turns; enemies' damage is reduced by 6% for 1 turn.,7,0
+R03,defender,Aisling,Skill 3,Forest Fury,3,Marksman attacks deal 24% extra damage against all enemy troops every 3 turns.,7,53
+R03,defender,Hervor,Joiner [RTS]minimart Skill 1,Call For Blood,1,Increases Lethality by 5% for all troops.,,
+R03,defender,Hervor,Joiner [RTS]Martys Assistant Skill 1,Call For Blood,1,Increases Lethality by 5% for all troops.,,
+R04,attacker,Gatot,Skill 1,Golden Guard,1,Increases his Infantry Defense by 6%.,1,0
+R04,attacker,Gatot,Skill 2,King's Bestowal,1,"Each time his Infantry attacks, grants a shield with protection equal to Attack x 6% for 1 turn.",20,0
+R04,defender,Gatot,Skill 1,Golden Guard,3,Increases his Infantry Defense by 18%.,1,0
+R04,defender,Gatot,Skill 2,King's Bestowal,3,"Each time his Infantry attacks, grants a shield with protection equal to Attack x 18% for 1 turn.",20,0
+R04,defender,Gatot,Skill 3,Royal Legion,3,Reduces enemy Attack by 15%.,1,0
+R04,defender,Aisling,Skill 1,Songs of the Ancestors,1,Increases damage dealt by 4% for all troops.,1,0
+R04,defender,Aisling,Skill 2,Rock Storm,1,Her Marksmen deal 30% extra damage every 3 turns; enemies' damage is reduced by 6% for 1 turn.,6,0
+R04,defender,Aisling,Skill 3,Forest Fury,3,Marksman attacks deal 24% extra damage against all enemy troops every 3 turns.,6,56
+R04,defender,Hervor,Joiner [RTS]minimart Skill 1,Call For Blood,1,Increases Lethality by 5% for all troops.,,
+R04,defender,Hervor,Joiner [RTS]Martys Assistant Skill 1,Call For Blood,1,Increases Lethality by 5% for all troops.,,
+R04,defender,Hank,Joiner [RTS]nanomart Skill 1,Roaring Rage,1,Increases Lethality by 5% for all troops.,,
+R05,attacker,Gatot,Skill 1,Golden Guard,1,Increases his Infantry Defense by 6%.,1,0
+R05,attacker,Gatot,Skill 2,King's Bestowal,1,"Each time his Infantry attacks, grants a shield with protection equal to Attack x 6% for 1 turn.",21,0
+R05,defender,Gatot,Skill 1,Golden Guard,3,Increases his Infantry Defense by 18%.,1,0
+R05,defender,Gatot,Skill 2,King's Bestowal,3,"Each time his Infantry attacks, grants a shield with protection equal to Attack x 18% for 1 turn.",21,0
+R05,defender,Gatot,Skill 3,Royal Legion,3,Reduces enemy Attack by 15%.,1,0
+R05,defender,Aisling,Skill 1,Songs of the Ancestors,1,Increases damage dealt by 4% for all troops.,1,0
+R05,defender,Aisling,Skill 2,Rock Storm,1,Her Marksmen deal 30% extra damage every 3 turns; enemies' damage is reduced by 6% for 1 turn.,7,0
+R05,defender,Aisling,Skill 3,Forest Fury,3,Marksman attacks deal 24% extra damage against all enemy troops every 3 turns.,7,57
+R05,defender,Seo-yoon,Joiner [RTS]minimart Skill 1,Rallying Beat,1,Increases Attack by 5% for all troops.,,
+R06,attacker,Gatot,Skill 1,Golden Guard,1,Increases his Infantry Defense by 6%.,1,0
+R06,attacker,Gatot,Skill 2,King's Bestowal,1,"Each time his Infantry attacks, grants a shield with protection equal to Attack x 6% for 1 turn.",21,0
+R06,defender,Gatot,Skill 1,Golden Guard,3,Increases his Infantry Defense by 18%.,1,0
+R06,defender,Gatot,Skill 2,King's Bestowal,3,"Each time his Infantry attacks, grants a shield with protection equal to Attack x 18% for 1 turn.",21,0
+R06,defender,Gatot,Skill 3,Royal Legion,3,Reduces enemy Attack by 15%.,1,0
+R06,defender,Aisling,Skill 1,Songs of the Ancestors,1,Increases damage dealt by 4% for all troops.,1,0
+R06,defender,Aisling,Skill 2,Rock Storm,1,Her Marksmen deal 30% extra damage every 3 turns; enemies' damage is reduced by 6% for 1 turn.,7,0
+R06,defender,Aisling,Skill 3,Forest Fury,3,Marksman attacks deal 24% extra damage against all enemy troops every 3 turns.,7,53
+R06,defender,Seo-yoon,Joiner [RTS]minimart Skill 1,Rallying Beat,1,Increases Attack by 5% for all troops.,,
+R06,defender,Seo-yoon,Joiner [RTS]Martys Assistant Skill 1,Rallying Beat,1,Increases Attack by 5% for all troops.,,
+R07,attacker,Gatot,Skill 1,Golden Guard,1,Increases his Infantry Defense by 6%.,1,0
+R07,attacker,Gatot,Skill 2,King's Bestowal,1,"Each time his Infantry attacks, grants a shield with protection equal to Attack x 6% for 1 turn.",18,0
+R07,defender,Gatot,Skill 1,Golden Guard,3,Increases his Infantry Defense by 18%.,1,0
+R07,defender,Gatot,Skill 2,King's Bestowal,3,"Each time his Infantry attacks, grants a shield with protection equal to Attack x 18% for 1 turn.",18,0
+R07,defender,Gatot,Skill 3,Royal Legion,3,Reduces enemy Attack by 15%.,1,0
+R07,defender,Aisling,Skill 1,Songs of the Ancestors,1,Increases damage dealt by 4% for all troops.,1,0
+R07,defender,Aisling,Skill 2,Rock Storm,1,Her Marksmen deal 30% extra damage every 3 turns; enemies' damage is reduced by 6% for 1 turn.,6,0
+R07,defender,Aisling,Skill 3,Forest Fury,3,Marksman attacks deal 24% extra damage against all enemy troops every 3 turns.,6,50
+R07,defender,Seo-yoon,Joiner [RTS]minimart Skill 1,Rallying Beat,1,Increases Attack by 5% for all troops.,,
+R07,defender,Seo-yoon,Joiner [RTS]Martys Assistant Skill 1,Rallying Beat,1,Increases Attack by 5% for all troops.,,
+R07,defender,Seo-yoon,Joiner [RTS]nanomart Skill 1,Rallying Beat,1,Increases Attack by 5% for all troops.,,
+R08,attacker,Gatot,Skill 1,Golden Guard,1,Increases his Infantry Defense by 6%.,1,0
+R08,attacker,Gatot,Skill 2,King's Bestowal,1,"Each time his Infantry attacks, grants a shield with protection equal to Attack x 6% for 1 turn.",21,0
+R08,defender,Gatot,Skill 1,Golden Guard,3,Increases his Infantry Defense by 18%.,1,0
+R08,defender,Gatot,Skill 2,King's Bestowal,3,"Each time his Infantry attacks, grants a shield with protection equal to Attack x 18% for 1 turn.",21,0
+R08,defender,Gatot,Skill 3,Royal Legion,3,Reduces enemy Attack by 15%.,1,0
+R08,defender,Aisling,Skill 1,Songs of the Ancestors,1,Increases damage dealt by 4% for all troops.,1,0
+R08,defender,Aisling,Skill 2,Rock Storm,1,Her Marksmen deal 30% extra damage every 3 turns; enemies' damage is reduced by 6% for 1 turn.,7,0
+R08,defender,Aisling,Skill 3,Forest Fury,3,Marksman attacks deal 24% extra damage against all enemy troops every 3 turns.,7,57
+R08,defender,Jasser,Joiner [RTS]minimart Skill 1,Tactical Genius,1,Increases damage dealt by 5% for all troops.,,
+R09,attacker,Gatot,Skill 1,Golden Guard,1,Increases his Infantry Defense by 6%.,1,0
+R09,attacker,Gatot,Skill 2,King's Bestowal,1,"Each time his Infantry attacks, grants a shield with protection equal to Attack x 6% for 1 turn.",21,0
+R09,defender,Gatot,Skill 1,Golden Guard,3,Increases his Infantry Defense by 18%.,1,0
+R09,defender,Gatot,Skill 2,King's Bestowal,3,"Each time his Infantry attacks, grants a shield with protection equal to Attack x 18% for 1 turn.",21,0
+R09,defender,Gatot,Skill 3,Royal Legion,3,Reduces enemy Attack by 15%.,1,0
+R09,defender,Aisling,Skill 1,Songs of the Ancestors,1,Increases damage dealt by 4% for all troops.,1,0
+R09,defender,Aisling,Skill 2,Rock Storm,1,Her Marksmen deal 30% extra damage every 3 turns; enemies' damage is reduced by 6% for 1 turn.,7,0
+R09,defender,Aisling,Skill 3,Forest Fury,3,Marksman attacks deal 24% extra damage against all enemy troops every 3 turns.,7,53
+R09,defender,Jasser,Joiner [RTS]minimart Skill 1,Tactical Genius,1,Increases damage dealt by 5% for all troops.,,
+R09,defender,Jasser,Joiner [RTS]nanomart Skill 1,Tactical Genius,1,Increases damage dealt by 5% for all troops.,,
+R10,attacker,Gatot,Skill 1,Golden Guard,1,Increases his Infantry Defense by 6%.,1,0
+R10,attacker,Gatot,Skill 2,King's Bestowal,1,"Each time his Infantry attacks, grants a shield with protection equal to Attack x 6% for 1 turn.",20,0
+R10,defender,Gatot,Skill 1,Golden Guard,3,Increases his Infantry Defense by 18%.,1,0
+R10,defender,Gatot,Skill 2,King's Bestowal,3,"Each time his Infantry attacks, grants a shield with protection equal to Attack x 18% for 1 turn.",20,0
+R10,defender,Gatot,Skill 3,Royal Legion,3,Reduces enemy Attack by 15%.,1,0
+R10,defender,Aisling,Skill 1,Songs of the Ancestors,1,Increases damage dealt by 4% for all troops.,1,0
+R10,defender,Aisling,Skill 2,Rock Storm,1,Her Marksmen deal 30% extra damage every 3 turns; enemies' damage is reduced by 6% for 1 turn.,6,0
+R10,defender,Aisling,Skill 3,Forest Fury,3,Marksman attacks deal 24% extra damage against all enemy troops every 3 turns.,6,56
+R10,defender,Jasser,Joiner [RTS]minimart Skill 1,Tactical Genius,1,Increases damage dealt by 5% for all troops.,,
+R10,defender,Jasser,Joiner [RTS]nanomart Skill 1,Tactical Genius,1,Increases damage dealt by 5% for all troops.,,
+R10,defender,Jasser,Joiner [RTS]Martys Assistant Skill 1,Tactical Genius,1,Increases damage dealt by 5% for all troops.,,
+R11,attacker,Gatot,Skill 1,Golden Guard,1,Increases his Infantry Defense by 6%.,1,0
+R11,attacker,Gatot,Skill 2,King's Bestowal,1,"Each time his Infantry attacks, grants a shield with protection equal to Attack x 6% for 1 turn.",19,0
+R11,defender,Gatot,Skill 1,Golden Guard,3,Increases his Infantry Defense by 18%.,1,0
+R11,defender,Gatot,Skill 2,King's Bestowal,3,"Each time his Infantry attacks, grants a shield with protection equal to Attack x 18% for 1 turn.",19,0
+R11,defender,Gatot,Skill 3,Royal Legion,3,Reduces enemy Attack by 15%.,1,0
+R11,defender,Aisling,Skill 1,Songs of the Ancestors,1,Increases damage dealt by 4% for all troops.,1,0
+R11,defender,Aisling,Skill 2,Rock Storm,1,Her Marksmen deal 30% extra damage every 3 turns; enemies' damage is reduced by 6% for 1 turn.,6,0
+R11,defender,Aisling,Skill 3,Forest Fury,3,Marksman attacks deal 24% extra damage against all enemy troops every 3 turns.,6,57
+R12,attacker,Gatot,Skill 1,Golden Guard,1,Increases his Infantry Defense by 6%.,1,0
+R12,attacker,Gatot,Skill 2,King's Bestowal,1,"Each time his Infantry attacks, grants a shield with protection equal to Attack x 6% for 1 turn.",15,0
+R12,defender,Gatot,Skill 1,Golden Guard,3,Increases his Infantry Defense by 18%.,1,0
+R12,defender,Gatot,Skill 2,King's Bestowal,3,"Each time his Infantry attacks, grants a shield with protection equal to Attack x 18% for 1 turn.",15,0
+R12,defender,Gatot,Skill 3,Royal Legion,3,Reduces enemy Attack by 15%.,1,0
+R12,defender,Aisling,Skill 1,Songs of the Ancestors,1,Increases damage dealt by 4% for all troops.,1,0
+R12,defender,Aisling,Skill 2,Rock Storm,1,Her Marksmen deal 30% extra damage every 3 turns; enemies' damage is reduced by 6% for 1 turn.,5,0
+R12,defender,Aisling,Skill 3,Forest Fury,3,Marksman attacks deal 24% extra damage against all enemy troops every 3 turns.,5,52
+R12,defender,Hervor,Joiner [RTS]minimart Skill 1,Call For Blood,1,Increases Lethality by 5% for all troops.,,
+R12,defender,Hervor,Joiner [RTS]Martys Assistant Skill 1,Call For Blood,1,Increases Lethality by 5% for all troops.,,
+R12,defender,Hank,Joiner [RTS]nanomart Skill 1,Roaring Rage,1,Increases Lethality by 5% for all troops.,,

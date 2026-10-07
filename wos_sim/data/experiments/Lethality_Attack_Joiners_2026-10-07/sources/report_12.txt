@@ -1,0 +1,118 @@
+Increased Lethality + 1o% Lethality Buff + 3x
+Lethality Joiners (2x Hervor + Hank)
+X:767Y:489
+2026-10-0722:40:58
+Skill Details
+Gatot
+Gatot
+Battle Overview
+Triggered
+Kills
+Kills
+Triggered
+DEFEAT!
+15
+15
+LabMartysOtherFacm
+RTS沃草足范
+X765Y487
+X769Y:492
+Marisman Hera:
+Asling
+2.100
+0
+Vscant
+2,000
+Troops
+104
+Triggered
+Kills
+Kills
+Triggered
+Losses
+口
+700
+Injured
+5
+1,300
+Lightly Injured )
+52
+5
+Survivors
+104
+Defender
+Infantry
+[RTS跃草泥的馬
+101
+697
+Markaman
+[RTS]minimart
+D
+LALO
+L.7.0
+M.G.O
+2,000
+100
+Stat Bonuses
+[RTS]Martys Assistant
++198.3%
+Infantry Attack
++524.1%
+池1
++196.3%
+Infantry Defense
++508.9%
+-10.0%
+Infantry Lethality
++130.6%
+2.0%
+Infantry Health
++109.3%
+Lightly
+Kils
+Losses
+Injured
+Survivors
++24.0%
+Lancer Attack
++192.7%
+Injured
+Lancer Defense
+D
+22.8%
+0
++166.0%
+[RTSjnanomart
+-10.0%
+Lancer Lethality
++159.1%
+21
+2.0%
++134.1%
+Lancer Health
+口
+-12.0%
+Marksman Attack
++1010.7%
+-10.0%
+Marksman Defense
++993.5%
+Lightly
+10.0%
+Marksman Lethality
++347.7%
+Kils
+Losses
+Injured
+Survivors
+Injured
++4.0%
+Marksman Health
++150.6%
+0
+0
+0
+Stats Bonuses include the following Special Benuses:
++0.00%
+Troops Lethality Bonus
++10.00%

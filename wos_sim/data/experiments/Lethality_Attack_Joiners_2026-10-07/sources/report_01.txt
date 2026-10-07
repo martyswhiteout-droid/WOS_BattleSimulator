@@ -1,0 +1,123 @@
+X:767Y:489
+2026-10-0721:30:09
+XAttacker
+[Lab]MartysOtherFarm
+2,000
+Battle Overview
+2.100
+DEFEAT!
+Defender
+[Lab)MartysCtherEarm
+RTS版卓泥的馬
+[RTS跃草泥的用
+X765Y:487
+X:769Y:492
+101
+697
+2,100
+G-0
+2,000
+Troops
+104
+[RTS]mlnlmart
+0
+Losses
+0
+700
+Injured
+0
+1,300
+Lightly Injured
+0
+0
+Survivors
+104
+Lightly
+Killa
+Losses
+Injured
+Survivors
+Injured
+L.7.0
+2,000
+100
+0
+Stat Bonuses
+[RTS]Martys Assistant
+-198.3%
+Infantry Attack
++524.1%
+1
+-196.3%
+Infantry Defense
++508.9%
++10.0%
+Infantry Lethality
++109.7%
++2.0%
+Infantry Health
++109.39
++24.8%
+Lancer Attack
+192.7%
+Lightly
+-22.8%
+Lancer Defense
++166.0%
+Kills
+Losses
+Injured
+Injured
+Survivors
++10.0%
+Lancer Lethality
++135.5%
+D
++2.0%
+Lancer Health
++134.1%
++12.0%
+Marksman Attack
+-1010.7%
+[RTSjnanomart
++10.0%
+Marksman Defense
++10.0%
+Marksman Lethality
+247.2%
+-4.0%
+Marksman Health
++150.6%
+Slill Details
+Kills
+Lightly
+Losses
+Injured
+Survivors
+Gatot
+Gatot
+Injured
+D
+Triggered
+KIEls
+Kills
+Triggered
+Golden Guard Lv.3
+Gatot commands his troops with
+23
+23
+imperial guard tactics, increasing his
+Infantry's Defense by 18%6.
+Marksman Hero:
+King's Bestowal Lv. 3
+Aisling
+Vacant
+The great kings blesses Gatot's Infantry
+Triggered
+Kills
+Kills
+granting Infantry a Shield with
+protection equal to Attack° 187 each
+time they attack, for 1 turn.
+56
+Royal Leglon Lv. 3

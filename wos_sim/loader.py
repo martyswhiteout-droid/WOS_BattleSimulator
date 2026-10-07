@@ -504,8 +504,18 @@ _SUPPLEMENTAL_SKILL_ROWS = [
     # S2 "Rock Storm" (wiki spells it "Rock Strom"): "Marksmen deal 150%
     # extra damage every 3 turns while exhausted enemies reduce their damage
     # by 30% for 1 turn."
+    # Damage channel "Normal" (re-encoded from "Skills" 2026-10-08): the
+    # Lethality / Attack joiner ladder L01-L12 (GAME_RULES s.6v) shows a KILL
+    # DASH for S2 in all twelve reports while S3 has a Kills row, so S2's
+    # extra damage is not its own skill-damage packet: it is an increase on
+    # the Marksmen's normal attack on its turns, credited to that attack
+    # (ASSUMED reading of the dash; the lab engine reads the NORMAL channel
+    # this way, lab_engine.heroes.is_packet_row). The army engine's duration
+    # rule (pvp_turn_engine._row_is_direct_damage: a +damage row lasting one
+    # turn is a packet) still makes it a packet there, as it already did for
+    # Ligeia S3 (also coded Normal): unchanged, its numbers are identical.
     ("Aisling", "Skill 2", "All", "Friend", "Marksman", "Damage Dealt", None,
-     0.50, "Turn-based", 1.0, 1.5, 3.0, "Turns", 1.0, "Turns", "Skills",
+     0.50, "Turn-based", 1.0, 1.5, 3.0, "Turns", 1.0, "Turns", "Normal",
      None, "Damage Dealt"),
     *[
         ("Aisling", "Skill 2", "All", "Foe", troop, "Damage Dealt", None,

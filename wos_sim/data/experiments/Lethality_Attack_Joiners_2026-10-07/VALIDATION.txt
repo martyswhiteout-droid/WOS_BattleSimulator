@@ -1,0 +1,48 @@
+R01: PASS - canonical schema, casualty arithmetic, participant sums, troop tiers/FC, fixed skill levels, joiner ownership/count and clock cross-checks.
+WARNING (visually verified displayed small positive percent): attacker: stats_pct[Infantry][Health]=2 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+WARNING (visually verified displayed small positive percent): attacker: stats_pct[Lancer][Health]=2 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+WARNING (visually verified displayed small positive percent): attacker: stats_pct[Marksman][Health]=4 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+R02: PASS - canonical schema, casualty arithmetic, participant sums, troop tiers/FC, fixed skill levels, joiner ownership/count and clock cross-checks.
+WARNING (visually verified displayed small positive percent): attacker: stats_pct[Infantry][Health]=2 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+WARNING (visually verified displayed small positive percent): attacker: stats_pct[Lancer][Health]=2 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+WARNING (visually verified displayed small positive percent): attacker: stats_pct[Marksman][Health]=4 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+R03: PASS - canonical schema, casualty arithmetic, participant sums, troop tiers/FC, fixed skill levels, joiner ownership/count and clock cross-checks.
+WARNING (visually verified displayed small positive percent): attacker: stats_pct[Infantry][Health]=2 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+WARNING (visually verified displayed small positive percent): attacker: stats_pct[Lancer][Health]=2 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+WARNING (visually verified displayed small positive percent): attacker: stats_pct[Marksman][Health]=4 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+R04: PASS - canonical schema, casualty arithmetic, participant sums, troop tiers/FC, fixed skill levels, joiner ownership/count and clock cross-checks.
+WARNING (visually verified displayed small positive percent): attacker: stats_pct[Infantry][Health]=2 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+WARNING (visually verified displayed small positive percent): attacker: stats_pct[Lancer][Health]=2 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+WARNING (visually verified displayed small positive percent): attacker: stats_pct[Marksman][Health]=4 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+R05: PASS - canonical schema, casualty arithmetic, participant sums, troop tiers/FC, fixed skill levels, joiner ownership/count and clock cross-checks.
+WARNING (visually verified displayed small positive percent): attacker: stats_pct[Infantry][Health]=2 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+WARNING (visually verified displayed small positive percent): attacker: stats_pct[Lancer][Health]=2 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+WARNING (visually verified displayed small positive percent): attacker: stats_pct[Marksman][Health]=4 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+R06: PASS - canonical schema, casualty arithmetic, participant sums, troop tiers/FC, fixed skill levels, joiner ownership/count and clock cross-checks.
+WARNING (visually verified displayed small positive percent): attacker: stats_pct[Infantry][Health]=2 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+WARNING (visually verified displayed small positive percent): attacker: stats_pct[Lancer][Health]=2 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+WARNING (visually verified displayed small positive percent): attacker: stats_pct[Marksman][Health]=4 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+R07: PASS - canonical schema, casualty arithmetic, participant sums, troop tiers/FC, fixed skill levels, joiner ownership/count and clock cross-checks.
+WARNING (visually verified displayed small positive percent): attacker: stats_pct[Infantry][Health]=2 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+WARNING (visually verified displayed small positive percent): attacker: stats_pct[Lancer][Health]=2 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+WARNING (visually verified displayed small positive percent): attacker: stats_pct[Marksman][Health]=4 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+R08: PASS - canonical schema, casualty arithmetic, participant sums, troop tiers/FC, fixed skill levels, joiner ownership/count and clock cross-checks.
+WARNING (visually verified displayed small positive percent): attacker: stats_pct[Infantry][Health]=2 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+WARNING (visually verified displayed small positive percent): attacker: stats_pct[Lancer][Health]=2 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+WARNING (visually verified displayed small positive percent): attacker: stats_pct[Marksman][Health]=4 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+R09: PASS - canonical schema, casualty arithmetic, participant sums, troop tiers/FC, fixed skill levels, joiner ownership/count and clock cross-checks.
+WARNING (visually verified displayed small positive percent): attacker: stats_pct[Infantry][Health]=2 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+WARNING (visually verified displayed small positive percent): attacker: stats_pct[Lancer][Health]=2 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+WARNING (visually verified displayed small positive percent): attacker: stats_pct[Marksman][Health]=4 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+R10: PASS - canonical schema, casualty arithmetic, participant sums, troop tiers/FC, fixed skill levels, joiner ownership/count and clock cross-checks.
+WARNING (visually verified displayed small positive percent): attacker: stats_pct[Infantry][Health]=2 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+WARNING (visually verified displayed small positive percent): attacker: stats_pct[Lancer][Health]=2 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+WARNING (visually verified displayed small positive percent): attacker: stats_pct[Marksman][Health]=4 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+R11: PASS - canonical schema, casualty arithmetic, participant sums, troop tiers/FC, fixed skill levels, joiner ownership/count and clock cross-checks.
+WARNING (visually verified displayed small positive percent): attacker: stats_pct[Infantry][Health]=2 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+WARNING (visually verified displayed small positive percent): attacker: stats_pct[Lancer][Health]=2 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+WARNING (visually verified displayed small positive percent): attacker: stats_pct[Marksman][Health]=4 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+R12: PASS - canonical schema, casualty arithmetic, participant sums, troop tiers/FC, fixed skill levels, joiner ownership/count and clock cross-checks.
+WARNING (visually verified displayed small positive percent): attacker: stats_pct[Infantry][Health]=2 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+WARNING (visually verified displayed small positive percent): attacker: stats_pct[Lancer][Health]=2 looks like a fraction, not a displayed percent (expect e.g. 176.2)
+WARNING (visually verified displayed small positive percent): attacker: stats_pct[Marksman][Health]=4 looks like a fraction, not a displayed percent (expect e.g. 176.2)

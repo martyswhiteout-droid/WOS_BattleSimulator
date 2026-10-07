@@ -1,0 +1,119 @@
+2x Level 1 Attack Joiner
+(Seo-Yoon x2)
+Defender
+X.767Y:489
+2026-10-0721-36-41
+[RTS沃草混的馬
+101
+697
+Battle Overview
+[RTS|nanomart
+DEFEAT!
+江
+LabjMartysOtherFarm
+RTS草民的历
+X765Y487
+X:769Y:492
+售2.100
+-0
+2,000
+Troops
+104
+Losses
+Lightly
+D
+Killa
+Losies
+Injured
+Survivars
+Injured
+700
+Injured
+0
+1,300
+Lightly Injured
+D
+0
+Survivors
+104
+[RTS]minimart
+Infantry
+ Markaman
+口
+YLD
+L.7.0
+2,000
+4
+100
+Stat Bonuses
+Lightly
+Kils
+Losses
+Injured
+Survivors
+Injured
++198.3%
+Infantry Attack
++524.1%
++196.3%
+Inffantry Defense
++508.9%
+口
+D
+0
+-10.0%
+Infantry Lethality
++109.7%
+[RTS]MartysAssistant
+2.0%
+Infantry Health
++109.3%
++24.8%
+Lancer Attack
++192.7%
+口
++22.8%
+Lancer Defense
++166.0%
++10.0%
+Lancer Lethality
++135.5%
+2.0%
+Lancer Health
++134.1%
++12.0%
+Marksman Attack
++1010.7%
+Lightly
+Kills
+Losses
+Injured
+Survivors
++10.0%
+%S66+
+Injured
+Marksman Defense
+-10.0%
+Marksman Lethality
++247.2%
+D
++4.0%
+Marksman Health
++150.6%
+Skill Details
+Gatot
+Gatot
+Triggered
+Kills
+Kills
+Triggered
+21
+21
+Marksman Hero:
+Absling
+Vacant
+Triggered
+Kills
+Kills
+Triggered
+53

@@ -1525,8 +1525,12 @@ _G16_EXPECTED = {
     ],
     "Aisling": [
         *[_g16_sb("Skill 1", "Friend", c, "Damage Dealt", 0.20) for c in _G16_ALL3],
+        # damage channel Normal since 2026-10-08 (was Skills): the L01-L12 ladder
+        # shows a kill dash for S2 (GAME_RULES s.6v) -- an increase on the
+        # Marksmen's normal attack, not a skill packet (loader.py comment). The
+        # army engine still makes it a packet by duration (numbers unchanged).
         _g16_tb("Skill 2", "Friend", _G16_M, "Damage Dealt", 1.5, 3.0, "Turns",
-               1.0, "Turns", "Skills"),
+               1.0, "Turns", "Normal"),
         *[_g16_tb("Skill 2", "Foe", c, "Damage Dealt", -0.30, 3.0, "Turns", 1.0,
                  "Turns", "Both") for c in _G16_ALL3],
         _g16_tb("Skill 3", "Friend", _G16_M, "Damage Dealt", 0.40, 3.0, "Turns",

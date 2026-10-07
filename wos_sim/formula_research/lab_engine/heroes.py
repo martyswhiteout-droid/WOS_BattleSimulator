@@ -31,8 +31,21 @@ What this module adds is only what the lab law needs and the army engine does no
     floor((t+1)/5), stage6_lab_kits.SKILLS; the army engine starts it at 5), its window is the trigger turn
     and the next (PRESUMED, the lab kit's reading).
   * MEASURED proc streams (STAGE7A_REPORT.md s.4.2) where they differ from the army's reading.
-  * the law's damage packets: skill % x that stack's LAW damage on its fire events, NO K_skill (ASSUMED
-    until lab test T4).  Packets pool like the attack (the stack's pooled clock); also ASSUMED (T4).
+  * the law's damage packets: skill % x that stack's LAW damage on its fire events, NO K_skill, NO other factor.
+    The law damage is the normal hit's own -- A x L of the dealer over D x H of the target in the clock, times
+    the channel factor (timed stats, damage dealt, damage taken) -- so a burst moves with every one of those
+    exactly as the hit does.  For an OWN-EVENT BURST ("X % extra damage" on the class's own attack) the dealer
+    side is MEASURED (2026-10-07/08, L01-L12, GAME_RULES s.6v: Aisling S3's Kills row scales with Attack,
+    Lethality and damage dealt with exponent 1, the +5 % twins identical: `MEASURED_BURSTS`); the target side
+    (the target's Defense x Health divides the burst) is ADOPTED until design test T4d; every other packet
+    (another text form, a flat amount) stays ASSUMED (T4).  Packets pool like the attack (the stack's pooled
+    clock); ASSUMED (T4).
+  * the damage-dealt pile (`LabMods`, 2026-10-08): damage-dealt INCREASES on one (side, class, channel) ADD,
+    (1 + sum) / (1 + sum of cuts), where the army engine multiplies them -- MEASURED for copies of one joiner
+    skill (R09 / R10), ADOPTED across heroes and the T12 rows.
+  * which +damage rows are packets (`is_packet_row`): the army engine's rule, EXCEPT that a row the catalog
+    puts on the NORMAL damage channel is an increase on the class's normal attack on its turns, credited to
+    that attack, never a packet (`NORMAL_CHANNEL_ROWS`, 2026-10-08).
   * a status shared by copies at different levels carries the HIGHEST level among the copies that fired --
     ADOPTED: an L2 Ahmose captain with two L1 joiners = the L2 captain alone (705 turns) fits it and "the
     captain's level wins" alike (deciding test: an L1 captain with an L2 joiner).  That copies share ONE status
@@ -41,8 +54,8 @@ What this module adds is only what the lab law needs and the army engine does no
 
 FROZEN KITS stay where the channel code would change an answer (see `FROZEN_CAPTAINS`): Gatot (the measured
 cells were solved on Gatot-led instruments and absorb its kit; its shield mechanism is unknown), Vulcanus
-(no Vulcanus level is recorded, so the channels take level 5 against the folds' level 1; at level 1 they give 19
-of the frozen kit's 20, and four catalog rows disagree with the measured mechanics: VULCANUS_CATALOG_DISCREPANCIES).  Seo-yoon and
+(no Vulcanus level is recorded, so the channels take level 5 against the folds' level 1; at level 1 they give
+all but one of the frozen kit's rows -- 19 of 20 at R2, 20 of 21 with V01-V06 --, and four catalog rows disagree with the measured mechanics: VULCANUS_CATALOG_DISCREPANCIES).  Seo-yoon and
 the lab kits (Eleonora, Patrick, Ahmose) go through this module: the channel code gives their frozen
 answers exactly (test_lab_engine_r2.py), and adds the rows the frozen kits leave out.
 """
@@ -94,6 +107,30 @@ MEASURED_STREAMS = {
     ("rufus", "skill_3"): "per_attack_event",
 }
 
+#: own-event bursts whose magnitude was MEASURED on the dealer side (a Kills row read under a dealer-stat ladder): the
+#: burst is the skill % of its event's law damage and moves with the dealer's Attack x Lethality x damage dealt,
+#: exponent 1 each.  The target side (Defense x Health divides it like the normal hit) is ADOPTED: design test T4d.
+MEASURED_BURSTS = {
+    ("aisling", "skill_3"): "L01-L12 (2026-10-07/08, GAME_RULES s.6v): +5 % / +10 % Lethality, Attack and damage-dealt "
+                            "twins byte-identical (21 turns / 57 S3 kills; 21 / 53); per full firing 8.0 x m, exponent "
+                            "Attack 1.00 (R07, +25 %), Lethality 1.08-1.10, damage dealt 1.10",
+}
+
+#: +damage-dealt rows the catalog puts on the NORMAL damage channel that the army engine's duration rule
+#: (pvp_turn_engine._row_is_direct_damage: a row lasting one turn / one attack is a packet) would make a packet.
+#: The lab engine reads the channel instead (`is_packet_row`): an increase on the class's normal attack on its
+#: turns, credited to that attack, never a packet of its own.  The reading is ASSUMED (a kill dash says the damage
+#: is not credited to the skill, not where it goes); each row's evidence (the catalog sweep in
+#: test_lab_engine_lethality_ladder.py fails on a new row until it is listed here with its evidence):
+NORMAL_CHANNEL_ROWS = {
+    ("aisling", "skill_2"): "L01-L12 (GAME_RULES s.6v): a KILL DASH for S2 in all twelve reports while S3 has a Kills "
+                            "row, and S3's row is 24 % of a normal Marksman event to within ~15 % (S2's +30 % is not "
+                            "inside it); re-encoded Skills -> Normal 2026-10-08 (wos_sim/loader.py)",
+    ("ligeia", "skill_3"): "coded Normal in the workbook (not re-encoded); real reports 003 / 004 / 005 show S3 "
+                           "triggers with no Kills value while S2 has one (rows read by position, icons unidentified): "
+                           "consistent with the reading, not decisive",
+}
+
 #: eval-R2 condition 1 -- the only skills on which "copies of a timed / chance skill share ONE status" was MEASURED
 SHARED_STATUS_MEASURED = {
     ("ahmose", "skill_1"): "Norah_Ahmose ladder A01-A06 (1, 2, 3 copies: 673 / 673 / 673)",
@@ -119,10 +156,12 @@ FROZEN_CAPTAINS = {
     "gatot": "frozen kit: the measured cells were solved on Gatot-led instruments (K(Inf->Inf) is the Lab-Rat "
              "Gatot mirror battery; Royal Legion is absorbed in the cells) and the Gatot shield mechanism is "
              "unknown (budget off, naive lower-bound clock + monotonicity guard)",
-    "vulcanus": "frozen kit: the corpus records no Vulcanus level (all null), so the channels take level 5 (S1 20 %, "
-                "S2 +100 %, S3 60 %) while the frozen folds are level 1; at level 1 the channels reproduce 19 of the "
-                "frozen kit's 20 (the one loss is a Gatot-guard abstain).  Kept until the four catalog discrepancies "
-                "against the measured mechanics (VULCANUS_CATALOG_DISCREPANCIES) are settled in R4 / R5",
+    "vulcanus": "frozen kit: the corpus records no Vulcanus level (all null; the True Strike ladder V01-V06 records "
+                "S3 only), so the channels take level 5 (S1 20 %, S2 +100 %, S3 60 %) while the frozen folds are "
+                "level 1; at level 1 the channels reproduce all but one of the frozen kit's rows (19 of 20 at R2; "
+                "20 of 21 with the True Strike ladder V01-V06; the one loss is a Gatot-guard abstain).  Kept until the "
+                "four catalog discrepancies against the measured mechanics (VULCANUS_CATALOG_DISCREPANCIES) are "
+                "settled in R4 / R5",
 }
 
 
@@ -241,6 +280,31 @@ def _lab_kit_row(hero_n: str, slot_no: int, row) -> bool:
             and pte._row_amount(row) < 0)
 
 
+# =========================================================================== packets
+def is_packet_row(row, rows) -> bool:
+    """True for a row that deals its OWN damage packet (a Kills row of its own in the report).  The army engine's
+    rule (`pvp_turn_engine._row_is_direct_damage_for_skill`) with one change: a row the catalog puts on the
+    NORMAL damage channel is an increase on the class's normal attack on its turns, never a packet, whatever its
+    duration (the army rule makes every +damage row lasting one turn a packet).  `NORMAL_CHANNEL_ROWS` lists the
+    rows this moves and their evidence."""
+    if row.damage_category == DamageCategory.NORMAL:
+        return False
+    return pte._row_is_direct_damage_for_skill(row, rows)
+
+
+def deals_damage(skill) -> bool:
+    """`pvp_turn_engine._is_damage_bearing_rows` on the lab reading of the packet rows (`is_packet_row`)."""
+    rows = tuple(skill.rows)
+    return any(is_packet_row(r, rows) for r in rows) or any(pte._is_next_attack_dt_row(r) for r in rows)
+
+
+def normal_channel_rows(skill) -> list:
+    """The rows of `skill` that the army engine makes packets and the lab engine reads as NORMAL-channel
+    increases on the normal attack."""
+    rows = tuple(skill.rows)
+    return [r for r in rows if pte._row_is_direct_damage_for_skill(r, rows) and not is_packet_row(r, rows)]
+
+
 # =========================================================================== channel statuses
 def channel_of(skill, row, level_row_=None) -> tuple:
     """(channel name, status) of one row as the engine applies it (design 4.7 table).  `level_row_` is the row
@@ -250,8 +314,18 @@ def channel_of(skill, row, level_row_=None) -> tuple:
     if key in MISENCODED:
         return (f"{'shield proxy row' if key in SHIELDS else 'proxy row'}: {MISENCODED[key]} -- applied as coded"
                 + ("; no absorb (damage-to-HP conversion unmeasured)" if key in SHIELDS else ""), "MISENCODED")
-    if pte._row_is_direct_damage_for_skill(row, rows):
+    if is_packet_row(row, rows):
+        if key in MEASURED_BURSTS:
+            # design 4.11 (v2.3): the dealer side of an own-event burst is MEASURED; the target side is a rule of its
+            # own (ADOPTED, T4d), recorded by Channels._rules_static
+            return ("damage skill packet (own-event burst): skill % x the stack's law damage on its fire events, "
+                    "no K_skill -- moves with the dealer's Attack x Lethality x damage dealt, exponent 1", "MEASURED")
         return ("damage skill packet: skill % x the stack's law damage on its fire events, no K_skill", "ASSUMED")
+    if pte._row_is_direct_damage_for_skill(row, rows):
+        # the army engine's packet, read here on its NORMAL channel (is_packet_row); ASSUMED, evidence in
+        # NORMAL_CHANNEL_ROWS
+        return ("damage increase on the class's normal attack on its turns (NORMAL channel), in the damage-dealt "
+                "pile, credited to the normal attack -- not a packet", "ASSUMED")
     amount = pte._row_amount(level_row_ if level_row_ is not None else row)
     if amount <= -1.0:
         return ("negation (row at -100 % or below): the channel is x0", "STRUCTURAL")
@@ -272,8 +346,59 @@ def channel_of(skill, row, level_row_=None) -> tuple:
     if row.attribute in (SkillAttribute.DAMAGE_DEALT, SkillAttribute.CRIT_RATE):
         if amount < 0:
             return ("damage-dealt cut: its own pooled divisor", "ADOPTED")
-        return ("damage increase: product", "ADOPTED")
+        # LabMods (2026-10-08): one added pile per (side, class, channel); MEASURED for copies of one joiner skill
+        # (R09 / R10), ADOPTED across sources -- the row's own status stays ADOPTED
+        return ("damage-dealt increase: one pile per (side, class, channel), 1 + sum", "ADOPTED")
     return ("unclassified row", "ASSUMED")                                     # pragma: no cover
+
+
+# =========================================================================== the damage-dealt pile
+@dataclass
+class LabMods(pte._Mods):
+    """`pvp_turn_engine._Mods` with ONE change (2026-10-08): the damage-dealt INCREASES on one (side, class) -- and
+    on one target class, for the per-target rows -- in one channel ADD in one pile, so the channel's factor is
+    (1 + sum of the increases) / (1 + sum of the cuts) instead of the army engine's product of (1 + x).
+      * MEASURED for copies of one skill from different owners: two / three Jasser S1 copies (L1, +5 % each) are
+        +10 % / +15 % -- R09 / R10 are byte-identical to the stat rungs R03 / R04 (21 turns / 53 S3 kills; 20 / 56),
+        and with the one wipe time T0 in (22.0, 22.05] of the ladder, ceil(T0 / 1.10) = 21 = R09 where the product
+        x1.1025 gives 20 (GAME_RULES s.6v).
+      * ADOPTED for the increases of different heroes (Aisling S1 beside the Jassers, a captain's beside a joiner's)
+        and the T12 rows: by analogy with the Health ladder, where different heroes' same-stat skills add
+        (GAME_RULES s.6t).  On L08-L10 it makes the Jassers x(1 + 0.04 + 0.05k) / 1.04 against the Aisling-S1 base,
+        which every clock of the ladder still fits (it narrows T0 to (22.0, 22.0096]: R08 then needs T0 <= 22.0096).
+    Cuts stay one pooled divisor and a negation (<= -100 %) still zeroes the channel, as in the army engine.
+    Damage-TAKEN increases keep the army engine's product (unmeasured)."""
+    normal_dd_inc: dict = field(default_factory=dict)
+    skill_dd_inc: dict = field(default_factory=dict)
+    normal_dd_target_inc: dict = field(default_factory=dict)
+    skill_dd_target_inc: dict = field(default_factory=dict)
+
+    def add_dd(self, side, troop, value, category=DamageCategory.BOTH, target_troop=None):
+        super().add_dd(side, troop, value, category, target_troop)
+        if value <= 0.0:
+            return                                       # a cut or a negation: the army engine's bookkeeping
+        key = (side, troop) if target_troop is None else (side, troop, target_troop)
+        pile = "_dd_inc" if target_troop is None else "_dd_target_inc"
+        for pre, cats in (("normal", (DamageCategory.BOTH, DamageCategory.NORMAL)),
+                          ("skill", (DamageCategory.BOTH, DamageCategory.SKILLS))):
+            if category in cats:
+                d = getattr(self, pre + pile)
+                d[key] = d.get(key, 0.0) + value
+
+    def dd_factor(self, side, troop, channel=DamageCategory.NORMAL, target_troop=None) -> float:
+        pre = "skill" if channel == DamageCategory.SKILLS else "normal"
+        key = (side, troop)
+        if getattr(self, f"{pre}_dd_mult").get(key, 1.0) == 0.0:
+            return 0.0                                   # a negation (the product of increases is never 0)
+        inc = getattr(self, f"{pre}_dd_inc").get(key, 0.0)
+        cut = getattr(self, f"{pre}_dd_cut").get(key, 0.0)
+        if target_troop is not None:
+            tkey = (side, troop, target_troop)
+            if getattr(self, f"{pre}_dd_target_mult").get(tkey, 1.0) == 0.0:
+                return 0.0
+            inc += getattr(self, f"{pre}_dd_target_inc").get(tkey, 0.0)
+            cut += getattr(self, f"{pre}_dd_target_cut").get(tkey, 0.0)
+        return (1.0 + inc) / (1.0 + cut)
 
 
 # =========================================================================== runtime
@@ -458,12 +583,33 @@ class Channels:
             if any(r.receiver == EffectReceiver.TARGET for r in b.skill.rows):
                 self.prov.rule(f"{b.skill.side} {b.skill.owner} {b.skill.slot}: 'the target' rows act on the "
                                "struck (front) class only", "ADOPTED", "owner rule 2026-07-25 (design 4.7)")
-            if b.skill.deals_damage:
+            if deals_damage(b.skill):
                 self.prov.rule("damage packets pool like the attack (the stack's pooled clock)", "ASSUMED",
                                "design 4.11: T4 with an N > 1 rung")
+                if key in MEASURED_BURSTS:
+                    self.prov.rule(f"{b.skill.side} {b.skill.owner} {b.skill.slot}: the burst is its % of the event's "
+                                   "law damage and moves with the dealer's Attack x Lethality x damage dealt, "
+                                   "exponent 1 (no other factor)", "MEASURED", MEASURED_BURSTS[key])
+                    self.prov.rule("an own-event burst is divided by the target's Defense x Health (in the clock) and "
+                                   "its damage-taken channel exactly like the normal hit", "ADOPTED",
+                                   "design 4.11 (v2.3): the dealer side is MEASURED (L01-L12); the target side is "
+                                   "untested on a Kills row -- test T4d")
+            if normal_channel_rows(b.skill):
+                # 2026-10-08: the catalog's NORMAL channel read as an increase on the event (is_packet_row)
+                cls = "/".join(sorted({r.receiver.value for r in normal_channel_rows(b.skill)}))
+                self.prov.rule(f"{b.skill.side} {b.skill.owner} {b.skill.slot}: its extra damage is an increase on "
+                               f"the {cls} normal attack on its turns, credited to that attack (no packet of its own)",
+                               "ASSUMED", NORMAL_CHANNEL_ROWS.get(key, "the catalog puts the row on the NORMAL "
+                                                                       "channel; no report checked"))
+                if any(deals_damage(o.skill) and o.skill.side == b.skill.side for o in self.built):
+                    self.prov.rule(f"{b.skill.side}: a NORMAL-channel increase does not lift a burst fired on the "
+                                   "same turn (the burst is on the SKILLS channel)", "ASSUMED",
+                                   "L01-L12: Aisling S3's row is 24 % of a normal Marksman event to within ~15 % "
+                                   "(GAME_RULES s.6v); S2 lifting the burst (x 1.30) is not separable while the "
+                                   "Gatot shield's share of the burst is unknown")
 
     def _passive_mods(self):
-        mods = pte._Mods()
+        mods = LabMods()
         a, d = self.shadow["attacker"], self.shadow["defender"]
         for b in self.built:
             if b.skill.is_passive:
@@ -496,7 +642,8 @@ class Channels:
             self.triggers[tk] = self.triggers.get(tk, 0) + len(troops)
             if self.pause_on.get(id(sk)) and pte._skill_pauses_attack(sk):
                 self.paused[sk.side].add(sk.troop or TroopType.INFANTRY)
-            if pte._should_track_active_effect(sk, {}):
+            # a NORMAL-channel increase (is_packet_row) is a status row here, so its skill keeps a window
+            if pte._should_track_active_effect(sk, {}) or normal_channel_rows(sk):
                 self._add_effect(pte._ActiveEffect(sk, turn, turn + pte._skill_duration(sk) - 1,
                                                    pte._effect_procced_classes(sk, troops)))
         self.mods = self._build_mods(turn)
@@ -541,7 +688,7 @@ class Channels:
 
     def _build_mods(self, turn):
         base = self.base
-        mods = pte._Mods(**{f.name: dict(getattr(base, f.name)) for f in fields(pte._Mods)})
+        mods = LabMods(**{f.name: dict(getattr(base, f.name)) for f in fields(LabMods)})
         a, d = self.shadow["attacker"], self.shadow["defender"]
         for effect in self.active:
             if effect.starts_at > turn or effect.expires_after < turn:
@@ -551,8 +698,8 @@ class Channels:
             for row in rows:
                 if not pte._row_active_for_effect(effect, row, turn):
                     continue
-                if pte._row_is_direct_damage_for_skill(row, rows):
-                    continue
+                if is_packet_row(row, rows):
+                    continue                    # a packet (packets()); a NORMAL-channel increase is applied here
                 if effect.procced_classes:
                     pte._apply_per_attack_row_to_mods(mods, lv[id(row)], effect, a, d)
                 else:
@@ -599,18 +746,19 @@ class Channels:
 
     def packets(self, side: str):
         """[(source class, amount, target class | None, next-attack rows, skill)] fired by `side` this turn: the
-        army engine's packet rows (`_skill_packets`), amounts at the skill's level, NO K_skill."""
+        army engine's packet rows (`_skill_packets`) on the lab reading (`is_packet_row`: a NORMAL-channel row is
+        not one), amounts at the skill's level, NO K_skill."""
         xs = SIDE[side]
         own = self.shadow[xs]
         out = []
         for sk, troops in self.fired:
-            if sk.side != xs or not sk.deals_damage:
+            if sk.side != xs or not deals_damage(sk):
                 continue
             lv = self.by_id[id(sk)].level_rows
             skill_rows = tuple(sk.rows)
-            rows = [r for r in skill_rows if pte._row_is_direct_damage_for_skill(r, skill_rows)]
+            rows = [r for r in skill_rows if is_packet_row(r, skill_rows)]
             dt_rows = [] if rows else [r for r in skill_rows if pte._is_next_attack_dt_row(r)]
-            nxt = [lv[id(r)] for r in skill_rows if not pte._row_is_direct_damage_for_skill(r, skill_rows)
+            nxt = [lv[id(r)] for r in skill_rows if not is_packet_row(r, skill_rows)
                    and pte._is_next_attack_dt_row(r)]
             for troop in troops or [sk.troop]:
                 srcs = ([troop] if troop is not None and own.get(troop) is not None

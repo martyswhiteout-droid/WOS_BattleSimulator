@@ -1,0 +1,126 @@
+1x Level 1 Damage Joiner
+(Jasser x1)
+Skill Details
+X.767Y:489
+2026-10-0721:39:18
+Gatot
+Gatot
+Triggered
+Kill
+Kills
+Triggered
+Battle Overview
+21
+21
+DEFEAT!
+LabjMartysOtherFarm
+RTS沃草深的质
+Marisman Hero:
+Absling
+X765Y487
+X769Y:492
+Vacant
+2.100
+Triggered
+Kills
+Kills
+Triggered
+2,000
+Troops
+104
+Losses
+D
+700
+Injured
+0
+57
+1,300
+Lightly Injured()
+Defender
+Survivars
+104
+[RTS跃草泥的馬
+101
+700
+UInfantry
+0
+口
+[RTS|minimart
+NMarkaman
+1
+0
+0
+LY.LD
+LN.7.0
+L.G.O
+2,000
+100
+Lightly
+Kills
+Losses
+Injured
+Survivors
+Injured
+Stat Bonuses
+0
+0
+0
+0
++198.3%
+Infantry Attack
++524.1%
+[RTS]Martys Assistant
++196.3%
+Infantry Defense
++508.9%
+21
+-10.0%
+Inifantry Lethality
++109.7%
+2.0%
+Infantry Health
++109.3%
++24.8%
+Lancer Attack
++192.7%
+Lightly
+Kils
+Losses
+Injured
+Survivors
+Injured
++22.8%
+Lancer Defense
++166.0%
+D
+D
+0
++10.0%
+Lancer Lethality
++135.5%
+[RTS]nanomart
+21
+-2.0%
+Lancer Health
++134.1%
+D
++12.0%
+Marksman Attack
++1010.7%
+-10.0%
+Marksman Defense
+%966+
+Lightly
++10.0%
+Marksman Lethality
++247.2%
+Kils
+Losses
+Injured
+Survivors
+Injured
++4.0%
+Marksman Health
++150.6%
+D
+D

@@ -1,0 +1,116 @@
+3x Level 1 Lethality Joiner
+(Hervor x2 + Hank)
+X.767Y:489
+2026-10-0721-32:55
+Skill Details
+Gatot
+Gatot
+Battle Overview
+Triggered
+Kills
+Kills
+Triggered
+DEFEAT!
+20
+20
+(LabMartysOtherFarm
+RTS沃草泥的历
+X.765Y:407
+X769Y:492
+2.100
+0
+2,000
+Troops
+104
+Marksman Hero:
+Aisling
+Vacant
+D
+Losses
+700
+Injured
+0
+Triggered
+KHls
+Kils
+Triggered
+1,300
+Lightly Injured )
+D
+Survivors
+104
+inrantry
+56
+6
+Marksman
+DeFender
+10
+L.7.0
+80
+[RTS跃草泥的馬
+2,000
+100
+101
+697
+Stat Bonuses
+0
+司
+[RTS]minimart
++198.3%
+Infantry Attack
++524.1%
+21
++196.3%
+Infantry Defense
++508.9%
++10.0%
+Infantry Lethality
++109.7%
+-2.0%
+Infantry Health
++109.3%
++24.8%
+Lancer Attaek
++192.7%
+[RTS]Martys Assistant
++22.8%
+Lancer Defense
++166.0%
+-10.0%
+Lancer Lethality
++135.5%
+2.0%
+Lancer Health
++134.1%
+-12.0%
+Marksman Attack
++1010.7%
+-10.0%
+Markcsman Defense
++993.5%
+Lightly
+Kils
+Losses
+Injured
+Survivors
+Injured
++10.0%
+Marksman Lethality
++247.2%
++4.0%
+Marlsman Health
++150.6%
+D
+D
+0
+[RTSjnanomart
+21
+Lightly
+Kils
+Losses
+Injured
+Survivors
+Injured
+0
+D
+0

@@ -2,7 +2,78 @@
 
 Newest first. Engine changes carry their gate results (`py -m wos_sim.backtest` = G12, `py -m pytest wos_sim`, `py -m wos_sim.regression`).
 
-## 2026-10-07 (latest) — Troop skills and the T12 skills in the lab engine (Stage 8R step R4); not wired
+## 2026-10-08 (latest) — Own-event bursts measured (ladder L01-L12); Aisling S2 is not a packet; R07 corpus correction; lab engine only
+
+**Lab engine, one catalog channel and the corpus; no router, app, gate or baseline change, and the army engine's
+numbers are identical.** The measurement is `GAME_RULES.md` §6v; the design is `STAGE8R_DESIGN.md` v2.3.
+
+- **What the ladder measured (Type 1, 12 reports, `Lethality_Attack_Joiners_2026-10-07/`):** Attack, Lethality and
+  damage dealt are one product with exponent 1 each, for the normal hit and for an own-event burst (Aisling S3's Kills
+  row: 8.0 × m per full firing; the +5 % / +10 % twins byte-identical). The two-channel reading (Lethality as a
+  separate true-damage channel for skills) is rejected. Open: the target's Defense on a burst (new test T4d),
+  flat-amount packets (T4), the Gatot shield (T3).
+- **Corpus:** R07's third Seo-yoon (nanomart) is Skill 1 level 3 (+15 %; owner, 2026-10-08), so R07 is +25 % Attack.
+  Carried by `_corpus/corrections.json` with a new minimal key, `<side>_hero_levels` (`build_corpus.py`: hero and
+  slot matched exactly; a miss is reported). The source JSON stays as OCR'd. Rebuilt: every other row is unchanged.
+- **Catalog:** Aisling S2's own-side row moves from the Skills to the Normal damage channel (`wos_sim/loader.py`): the
+  report shows a kill dash for S2 in all twelve battles. The army engine still makes it a packet through its duration
+  rule, as it already did for Ligeia S3 (coded Normal), so its numbers are unchanged (Gen-16 encoding pin updated).
+- **lab_engine (`heroes.py`):**
+  - `is_packet_row`: a +damage row on the NORMAL channel is an increase on the class's normal attack on its turns,
+    credited to that attack, never a packet (ASSUMED reading of the kill dash). It moves exactly two catalog rows:
+    Aisling S2 and Ligeia S3. Ligeia S3 is ASSUMED on weak evidence: reports 003-005 show no Kills value for its S3
+    row, but the rows were read by position and the icons are unidentified. Identifying it is on the owner's check
+    list (`STAGE8R_DESIGN.md` §6). A catalog sweep test fails on any new row on this path until it is listed with its
+    evidence.
+  - `LabMods`: damage-dealt INCREASES on one (side, class, channel) ADD in one pile, (1 + Σ) / (1 + Σ cuts), where the
+    army engine multiplies them. MEASURED for copies of one skill from different owners (R09 / R10 = R03 / R04;
+    ceil(T0 / 1.10) = 21 = R09, while ×1.1025 gives 20). ADOPTED across heroes (Aisling S1 beside the Jassers) and for
+    the T12 rows (`troops.t12_sums` too), by analogy with the Health ladder (§6t). With Aisling S1 in the pile, every
+    clock of the ladder still fits (T0 narrows to (22.0, 22.0096]). Cuts stay one divisor, a negation still zeroes,
+    damage-TAKEN increases keep the product. The army engine is unchanged.
+  - `MEASURED_BURSTS`: Aisling S3's burst is X % of its event's law damage, dealer side MEASURED; the target side
+    ADOPTED until T4d. No factor was added: the packet code already used the hit's own terms.
+  - ASSUMED, stated in provenance: S2's increase does not lift the S3 burst fired on the same turn.
+- **Replay L01-L12 (all twelve abstain, `gatot_shield_mechanism_unknown`; shield-free diagnostic):**
+  - R07 goes from 18 to 17 turns and from 22.80 to 24.78 troops per firing (×1.25) after the correction.
+  - The added damage-dealt pile moves three things:
+    - the Jasser rungs' bursts: L08 20.82 → 20.78, L09 21.86 → 21.73, L10 22.95 → 22.68;
+    - L12's clock, 14 → 15 turns (observed 15): Aisling S2's +30 % now adds to S1's +4 % instead of multiplying;
+    - nothing else: every other clock and S3 burst is unchanged.
+  - Aisling S2's packet (173 troops of damage in L01) is now part of the normal attack.
+  - The engine's burst is 6.94 kills per firing against 8.0 observed.
+- **Tests:** new `test_lab_engine_lethality_ladder.py` (16 tests). Its replay builds the twelve rows from the
+  experiment folder's JSON files with the corpus builder's parser and `corrections.json`, so it does not depend on a
+  rebuilt `TYPE1_CORPUS.json`. A separate test checks the built rows equal the corpus rows, and skips when the corpus
+  has not been rebuilt with the ladder. The R2 / R3 row-count guards no longer depend on the total: R2 checks that
+  the channels reproduce all but one of the frozen kit's rows, and R3 leaves rows of folders registered after R3 out
+  of its count. Both pass on 279 and on 297 rows. The Gen-16 encoding pin in `test_pvp_turn_engine.py` now expects
+  Normal for Aisling S2's own-side row.
+- **Gates** (against a clean archive of 9942a1f, and 9942a1f plus the owner's 2026-10-07 corpus registration):
+  - `py -m wos_sim.backtest`: PASS, ratchet 39/39. The twelve L rows answer 0 reproduced, 2 NOT REPRODUCED (L01, L11:
+    no joiners; the army engine calls the right winner in 6 / 5 turns against 23 / 19) and 10 NOT EXPRESSIBLE
+    (a joiner's skill level cannot be carried). This output is identical to the registration-only base.
+  - `py -m wos_sim.regression`: ALL GREEN.
+  - `py -m pytest wos_sim`: 914 passed, 7 skipped, 21 xfailed (base 898 / 7 / 21; the 16 new tests).
+  - `stage6_validate`: exit 1 with the standing D6 / W6 FAILs. Its output is byte-identical to the registration-only
+    base; against the clean base, only the row accounting moves (279 → 297, +18 multi-class rows excluded).
+  - Scoreboard `--rows` against the registration-only base, sections [1]-[8]: one L07 line changes (joiner
+    L1 → L3).
+  - Scoreboard [9] (R2 report readings; no gate, no ratchet):
+    - Under the all-channels reading, the lab-kit rows AV01-AV03 go from ABSTAIN to REPRODUCED (t265 / 277 / 288
+      against 264 / 277 / 287): Ahmose S2 and S3 now add.
+    - "Gatot's rows through the channels" now reads 71 → 70 reproduced (was 68 → 70).
+    - A02's engine count of Ahmose S3 firings moves from 185 to 188 (the row still abstains).
+    - The printed Vulcanus frozen-kit text changes.
+  - Scoreboard [11] (real battles, report only, never tuned) moves for two reasons:
+    - Ligeia S3 is now an increase on the normal attack. This affects the five Ligeia-captained battles (T12_03,
+      T12_04, RAW_03, RAW_04, RAW_05).
+    - Damage-dealt increases now add, which moves every battle a little.
+    - Net: R4 calls 5 / 13 and R3 4 / 13 (5 / 13 before this change). The median end turn falls in the clock band
+      3 / 13 under R4 (was 1) and 2 / 13 under R3 (was 1). The Ambusher's kills per trigger run 7.1× the reports
+      (was 7.3×).
+
+## 2026-10-07 — Troop skills and the T12 skills in the lab engine (Stage 8R step R4); not wired
 
 **Lab engine only: no router, app, army-engine, corpus, gate or baseline change.** The router's reading keeps
 `troop_skills=False`, so no app answer changes; every R1 router input is identical with the layer on or off.

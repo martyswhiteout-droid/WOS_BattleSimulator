@@ -822,7 +822,10 @@ class _Direction:
 
     def _channel_packets(self, target: _Stack, struck_cls, redirect, parts, mult):
         """R2: the damage packets of the skills that fired this turn onto `target` (exact Fractions, so the split from
-        `_channel_inc` changes no sum)."""
+        `_channel_inc` changes no sum).  A packet = the skill % x the source class's LAW rate onto the target (the
+        clock: the dealer's A x L over the target's D x H) x the SKILLS-channel factor (timed stats, damage dealt,
+        damage taken) x the fold plan -- the normal hit's own terms, no other factor.  Dealer side MEASURED for
+        own-event bursts (L01-L12, heroes.MEASURED_BURSTS); target side ADOPTED until test T4d (design v2.3)."""
         chan, X, Y = self.chan, self.X, self.Y
         inc = Fraction(0)
         for src_cls, amount, t_cls, nxt, sk in chan.packets(X.name):

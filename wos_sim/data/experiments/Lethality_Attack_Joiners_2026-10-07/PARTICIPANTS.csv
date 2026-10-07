@@ -1,0 +1,49 @@
+﻿Report,Player,Troops,Kills,Power loss,Flag hero,Contributing skill level,Class row visible
+R01,[RTS]沃草泥的馬,101,697,0,,,False
+R01,[RTS]minimart,1,1,0,,,True
+R01,[RTS]Martys Assistant,1,1,0,,,True
+R01,[RTS]nanomart,1,1,0,,,True
+R02,[RTS]沃草泥的馬,101,700,0,,,False
+R02,[RTS]Martys Assistant,1,0,0,,,True
+R02,[RTS]nanomart,1,0,0,,,False
+R02,[RTS]minimart,1,0,0,Hervor,1,True
+R03,[RTS]沃草泥的馬,101,697,0,,,False
+R03,[RTS]nanomart,1,1,0,,,True
+R03,[RTS]minimart,1,1,0,Hervor,1,True
+R03,[RTS]Martys Assistant,1,1,0,Hervor,1,True
+R04,[RTS]沃草泥的馬,101,697,0,,,False
+R04,[RTS]minimart,1,1,0,Hervor,1,False
+R04,[RTS]Martys Assistant,1,1,0,Hervor,1,True
+R04,[RTS]nanomart,1,1,0,Hank,1,True
+R05,[RTS]沃草泥的馬,101,700,0,,,False
+R05,[RTS]Martys Assistant,1,0,0,,,True
+R05,[RTS]nanomart,1,0,0,,,True
+R05,[RTS]minimart,1,0,0,Seo-yoon,1,True
+R06,[RTS]沃草泥的馬,101,697,0,,,False
+R06,[RTS]nanomart,1,1,0,,,True
+R06,[RTS]minimart,1,1,0,Seo-yoon,1,True
+R06,[RTS]Martys Assistant,1,1,0,Seo-yoon,1,True
+R07,[RTS]沃草泥的馬,101,697,0,,,False
+R07,[RTS]minimart,1,1,0,Seo-yoon,1,True
+R07,[RTS]Martys Assistant,1,1,0,Seo-yoon,1,True
+R07,[RTS]nanomart,1,1,0,Seo-yoon,1,True
+R08,[RTS]沃草泥的馬,101,700,0,,,False
+R08,[RTS]minimart,1,0,0,Jasser,1,True
+R08,[RTS]Martys Assistant,1,0,0,,,True
+R08,[RTS]nanomart,1,0,0,,,True
+R09,[RTS]沃草泥的馬,101,697,0,,,False
+R09,[RTS]minimart,1,1,0,Jasser,1,True
+R09,[RTS]Martys Assistant,1,1,0,,,True
+R09,[RTS]nanomart,1,1,0,Jasser,1,True
+R10,[RTS]沃草泥的馬,101,697,0,,,False
+R10,[RTS]minimart,1,1,0,Jasser,1,True
+R10,[RTS]nanomart,1,1,0,Jasser,1,True
+R10,[RTS]Martys Assistant,1,1,0,Jasser,1,True
+R11,[RTS]沃草泥的馬,101,700,0,,,False
+R11,[RTS]Martys Assistant,1,0,0,,,True
+R11,[RTS]minimart,1,0,0,,,True
+R11,[RTS]nanomart,1,0,0,,,True
+R12,[RTS]沃草泥的馬,101,697,0,,,False
+R12,[RTS]minimart,1,1,0,Hervor,1,False
+R12,[RTS]Martys Assistant,1,1,0,Hervor,1,True
+R12,[RTS]nanomart,1,1,0,Hank,1,True

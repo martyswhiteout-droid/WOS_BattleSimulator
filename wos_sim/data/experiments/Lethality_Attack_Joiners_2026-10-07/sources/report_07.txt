@@ -1,0 +1,120 @@
+3x Level 1 Attack Joiner
+(Seo-Yoon x3)
+X.767Y:489
+2026-10-0721-37-42
+Skill Details
+Gatot
+Gatot
+Battle Overview
+Triggered
+Kills
+Kills
+Triggered
+DEFEAT!
+18
+18
+Lah|MartysOtherFacm
+RTS沃草的店
+X765Y487
+X:769Y:492
+Marksman Hero:
+Aisting
+Vacant
+中
+2.100
+-0
+Triggered
+Kills
+Kills
+Triggered
+2,000
+Troops
+104
+Losses
+G
+700
+Injured
+0
+50
+6
+1,300
+Lightly Injured ()
+Defender
+0
+Survivors
+104
+[RTS]沃草泥的用
+101
+697
+Infantry
+[RTS)mlnlmart
+Marksmas
+江
+L.10
+Lv.3.0
+2,000
+4
+100
+Loiies
+Lightly
+Killa
+Injured
+Survivors
+Injured
+Stat Bonuses
+0
++198.3%
+Infantry Attack
++524.1%
+[RTS]Martys Assistant
++196.3%
+Infantry Defense
++508.9%
++10.0%
+Infantry Lethality
++109.7%
+-2.0%
+Infantry Health
++109.3%
++24.8%
+Lightly
+Lancer Attack
++192.7%
+Kils
+Losses
+Injured
+Survivors
+Injured
++22.8%
+Lancer Defense
++166.0%
+0
+0
+-10.0%
+Lancer Lethality
++135.5%
+[RTS]nanomart
+注1
++2.0%
+Lancer Health
++134.1%
+-12.0%
+Marksman Attack
++1010.7%
+-10.0%
+Marksman Defense
++993.5%
+Lightly
++10.0%
+Kils
+Losses
+Injured
+Survivors
+Marksman Lethality
++247.2%
+Injured
++4.0%
+Marksman Health
++150.6%
+D
+0
