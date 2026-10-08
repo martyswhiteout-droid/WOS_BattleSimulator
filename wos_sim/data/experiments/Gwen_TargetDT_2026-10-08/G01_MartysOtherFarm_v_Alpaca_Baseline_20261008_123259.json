@@ -1,0 +1,318 @@
+{
+  "schema_version": 2,
+  "_type": "experiment_count",
+  "type": 1,
+  "battle_date": "2026-10-08 12:32:59",
+  "recommended_filename": "G01_MartysOtherFarm_v_Alpaca_Baseline_20261008_123259.json",
+  "setup": "2000 ordinary T1 Infantry with Gatot 1/1 vs 4 ordinary T7 Infantry + 100 FC1 T6 Marksmen with Gatot 3/3/3 and Aisling 1/1/3; increased-Lethality-gear state (Marksman Lethality 307.0%), no hero-bearing joiners (Gwen baseline, replicates L11).",
+  "outcome": {
+    "winner": "defender",
+    "attacker_result": "defeat",
+    "defender_result": "victory"
+  },
+  "turn_inference": {
+    "turns": 19,
+    "turns_range": [
+      19,
+      19
+    ],
+    "method": "gatot_kings_bestowal_trigger_count",
+    "clock_hero": "Gatot",
+    "cadence": "One displayed S2 trigger per Infantry attack cycle, interpreted as one turn under the existing clock convention.",
+    "trigger_count": 19,
+    "assumptions": [
+      "Both sides display the same Gatot S2 count; these are aggregate displayed counters, not counters multiplied by troop count.",
+      "Aisling S2 and S3 both trigger 6 times, consistent with floor(19/3).",
+      "Turn count is inferred from the clock convention, not directly printed."
+    ]
+  },
+  "attacker": {
+    "name": "[Lab]MartysOtherFarm",
+    "state": null,
+    "alliance": "Lab",
+    "coords": "X:765 Y:487",
+    "role": "attacker",
+    "power_loss": -2100,
+    "troops": 2000,
+    "losses": 0,
+    "injured": 700,
+    "lightly_injured": 1300,
+    "survivors": 0,
+    "kills": null,
+    "deployed_class": "Infantry",
+    "tier_display": "Lv. 1.0",
+    "t12_skill_levels": null,
+    "stats_pct": {
+      "Infantry": {
+        "Attack": 198.3,
+        "Defense": 196.3,
+        "Lethality": 10.0,
+        "Health": 2.0
+      },
+      "Lancer": {
+        "Attack": 24.8,
+        "Defense": 22.8,
+        "Lethality": 10.0,
+        "Health": 2.0
+      },
+      "Marksman": {
+        "Attack": 12.0,
+        "Defense": 10.0,
+        "Lethality": 10.0,
+        "Health": 4.0
+      }
+    },
+    "stats_capture": {
+      "attack_defense": "visible",
+      "lethality_health": "visible",
+      "notes": "All 12 percentages read directly from this report's Stat Bonuses screen (zoomed screenshot). The panels are observed values, not recalculated from the skills. The Bonus Source section of the Battle Overview names the stats source of each side: attacker [Lab]MartysOtherFarm, defender [RTS]沃草泥的馬 (the garrison owner)."
+    },
+    "lead_heroes": {
+      "Infantry": {
+        "name": "Gatot",
+        "level": 33,
+        "stars": 1
+      }
+    },
+    "hero_skills": [
+      {
+        "hero": "Gatot",
+        "slot": "Skill 1",
+        "name": "Golden Guard",
+        "level": 1,
+        "effect": "Increases his Infantry Defense by 6%.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Gatot",
+        "slot": "Skill 2",
+        "name": "King's Bestowal",
+        "level": 1,
+        "effect": "Each time his Infantry attacks, grants a shield with protection equal to Attack x 6% for 1 turn.",
+        "triggers": 19,
+        "kills": 0,
+        "status": "identified"
+      }
+    ],
+    "troop_passives_active": [
+      {
+        "class": "Infantry",
+        "skill": "Master Brawler",
+        "unlock": "T1",
+        "effect": "+10% attack damage to Lancers",
+        "applies_in_this_battle": false,
+        "reason": "Opponent fields no Lancers."
+      }
+    ],
+    "specials": []
+  },
+  "defender": {
+    "name": "[RTS]沃草泥的馬",
+    "state": null,
+    "alliance": "RTS",
+    "coords": "X:769 Y:492",
+    "role": "garrison",
+    "power_loss": 0,
+    "troops": 104,
+    "losses": 0,
+    "injured": 0,
+    "lightly_injured": 0,
+    "survivors": 104,
+    "kills": null,
+    "composition": {
+      "Infantry": {
+        "count": 4,
+        "share": 0.038461538461538464,
+        "fc_badge": null,
+        "tier_level": 7.0
+      },
+      "Marksman": {
+        "count": 100,
+        "share": 0.9615384615384616,
+        "fc_badge": 1,
+        "tier_level": 6.0
+      }
+    },
+    "tier_display": "Infantry Lv. 7.0; Marksman Lv. 6.0 with FC1 badge",
+    "t12_skill_levels": null,
+    "stats_pct": {
+      "Infantry": {
+        "Attack": 524.1,
+        "Defense": 508.9,
+        "Lethality": 109.7,
+        "Health": 109.3
+      },
+      "Lancer": {
+        "Attack": 192.7,
+        "Defense": 166.0,
+        "Lethality": 135.5,
+        "Health": 134.1
+      },
+      "Marksman": {
+        "Attack": 1010.7,
+        "Defense": 993.5,
+        "Lethality": 307.0,
+        "Health": 150.6
+      }
+    },
+    "stats_capture": {
+      "attack_defense": "visible",
+      "lethality_health": "visible",
+      "notes": "All 12 percentages read directly from this report's Stat Bonuses screen (zoomed screenshot). The panels are observed values, not recalculated from the skills. The Bonus Source section of the Battle Overview names the stats source of each side: attacker [Lab]MartysOtherFarm, defender [RTS]沃草泥的馬 (the garrison owner)."
+    },
+    "lead_heroes": {
+      "Infantry": {
+        "name": "Gatot",
+        "level": 64,
+        "stars": null
+      },
+      "Marksman": {
+        "name": "Aisling",
+        "level": 53,
+        "stars": null
+      }
+    },
+    "hero_skills": [
+      {
+        "hero": "Gatot",
+        "slot": "Skill 1",
+        "name": "Golden Guard",
+        "level": 3,
+        "effect": "Increases his Infantry Defense by 18%.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Gatot",
+        "slot": "Skill 2",
+        "name": "King's Bestowal",
+        "level": 3,
+        "effect": "Each time his Infantry attacks, grants a shield with protection equal to Attack x 18% for 1 turn.",
+        "triggers": 19,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Gatot",
+        "slot": "Skill 3",
+        "name": "Royal Legion",
+        "level": 3,
+        "effect": "Reduces enemy Attack by 15%.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Aisling",
+        "slot": "Skill 1",
+        "name": "Songs of the Ancestors",
+        "level": 1,
+        "effect": "Increases damage dealt by 4% for all troops.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Aisling",
+        "slot": "Skill 2",
+        "name": "Rock Storm",
+        "level": 1,
+        "effect": "Her Marksmen deal 30% extra damage every 3 turns; enemies' damage is reduced by 6% for 1 turn.",
+        "triggers": 6,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Aisling",
+        "slot": "Skill 3",
+        "name": "Forest Fury",
+        "level": 3,
+        "effect": "Marksman attacks deal 24% extra damage against all enemy troops every 3 turns.",
+        "triggers": 6,
+        "kills": 57,
+        "status": "identified"
+      }
+    ],
+    "troop_passives_active": [
+      {
+        "class": "Infantry",
+        "skill": "Master Brawler",
+        "unlock": "T1",
+        "effect": "+10% attack damage to Lancers",
+        "applies_in_this_battle": false,
+        "reason": "Opponent fields no Lancers."
+      },
+      {
+        "class": "Infantry",
+        "skill": "Bands of Steel",
+        "unlock": "T7",
+        "effect": "+10% Defense against Lancers",
+        "applies_in_this_battle": false,
+        "reason": "Attacker fields Infantry only."
+      },
+      {
+        "class": "Marksman",
+        "skill": "Ranged Strike",
+        "unlock": "T1",
+        "effect": "+10% attack damage to Infantry",
+        "applies_in_this_battle": true,
+        "reason": "Attacker fields Infantry only."
+      }
+    ],
+    "specials": [],
+    "participants": [],
+    "joiner_flags": []
+  },
+  "notes": [
+    "Battle A of the Gwen target-damage-taken pair: the BASELINE with no hero-bearing joiners. Source: three phone screenshots (Battle Overview; Troop Power Comparison + Stat Bonuses; Skill Details). Report timestamp 2026-10-08 12:32:59 (local, no timezone printed), battle tile X:767 Y:489. Its partner G02 (12:31:04, one Gwen joiner) was fought about two minutes earlier.",
+    "Instrument: identical to wos_sim/data/experiments/Lethality_Attack_Joiners_2026-10-07 (attacker 2,000 ordinary T1 Infantry, Gatot S1/S2=1/1, Marksman hero slot vacant; defender garrison 4 ordinary T7 Infantry + 100 FC1 T6 Marksmen = 104, Gatot S1/S2/S3=3/3/3 and Aisling S1/S2/S3=1/1/3; no Lancers deployed). This report is in the 'increased Lethality gear' state of L11 (defender Marksman Lethality 307.0%). The captain skill LEVELS and effect texts are carried from that instrument (the L-series tooltips and README, as stated by the owner for this task); they are NOT visible on these screenshots, which show only skill icons and counters.",
+    "Owner-supplied statement, not read from the screens: Battle A has no hero-bearing joiners. Whether the one-troop non-hero reinforcements of the L-series are present is not shown on the captured screens (the roster total 104 = 4 + 100 is identical to L11, which had three such reinforcements); the participants list was not captured.",
+    "Replicates L11 (Lethality_Attack_Joiners_2026-10-07, 21:43:39 the day before): same panels (all 24 percentages), same Gatot S2 19/19, same Aisling S2 6 / S3 6, same Aisling S3 kills 57, same casualties. Two independent fights of the same setup gave the same readings.",
+    "Skill Details counters read directly: attacker Gatot S1 1 trigger, S2 19, third row empty; defender Gatot S1 1, S2 19, S3 1; defender Aisling S1 1 (kills dash), S2 6 (kills dash), S3 6 triggers with 57 kills. Kill dashes are normalized to 0 (as in the L-series); unreported joiner counters are null. Gatot S2 agrees on both sides (19/19); floor(19/3)=6 matches both Aisling cadence counters. turn_inference is a Gatot attack-cycle gauge under the existing once-per-turn convention, not a printed battle duration. Do not multiply the displayed trigger count by troop headcount. The Aisling S3 kill count is a subset of the defender's kills, not additional casualties.",
+    "Hero cards (Skill Details screen, zoomed): attacker Gatot Lv. 33, badge S8, one lit star of five; defender Gatot Lv. 64, badge S8, two full lit stars plus a third star drawn about three-quarters filled; defender Aisling Lv. 53, badge S16, two full lit stars plus a third star drawn about half filled; attacker Marksman Hero: Vacant. The partially filled stars are not whole numbers, so those stars fields are null. Hero experience levels (33 / 64 / 53) are distinct from skill levels; the Gatot levels were unreadable in the L-series (null there) and are readable here. Badge numbers match wos_sim/data/hero_generations.json (Gatot generation 8, Aisling generation 16).",
+    "Attacker casualty identity: 2000 = 0 losses + 700 injured + 1300 lightly injured + 0 survivors; power loss -2,100. Defender: 104 = 0 + 0 + 0 + 104; power loss -0 (recorded 0). Attacker is left/red with the sword icon, defender right/blue with the shield icon; the report reads DEFEAT for the attacker. The Battle Overview kills figures are not printed on the captured screens: attacker.kills and defender.kills stay null (by the kills identity the defender's kills would be 700 = attacker losses + injured, but that is a derivation, not a reading).",
+    "Chief Gear Comparison and the Bonus Source / Stat Bonuses '!' popups were not captured (only the top edge of the gear section is visible), so no gear item identity and no special-bonus rows are recorded; absent specials do not establish zero buffs. The panel is recorded as displayed and is not decomposed.",
+    "The defender's Infantry is recorded as displayed in Troop Power Comparison: one icon Lv. 7.0 with count 4; Marksman icon Lv. 6.0 with the FC1 badge and count 100.",
+    "Type 1: all recorded hero effects are fixed or fixed-cadence; T7 Infantry unlocks a deterministic Defense passive, not a chance proc. T6 Marksmen are below the T7 Volley gate and FC1 is below the Crystal-proc gates. This is a classification from visible loadouts, not a claim that repeated trials have been run."
+  ],
+  "source_images": [
+    "sources/G01_1_battle_overview.png",
+    "sources/G01_2_troop_power_stat_bonuses.png",
+    "sources/G01_3_skill_details.png",
+    "battle_overview",
+    "troop_power_comparison",
+    "stat_bonuses",
+    "skill_details"
+  ],
+  "_extraction": {
+    "extracted_by": "claude (Sonnet 5.5 subagent): direct visual read of the phone screenshots, zoomed crops for the hero cards and stars",
+    "timestamp": "2026-10-08",
+    "ocr_confidence": "high",
+    "manual_overrides": [
+      "Owner statement (task message, not read from the screens): this battle has no hero-bearing joiners.",
+      "Captain skill names, levels and effects carried from the Lethality_Attack_Joiners_2026-10-07 instrument; the screenshots show icons and counters only.",
+      "Skill kill dashes normalized to zero, as in the L-series; unreported counters are null.",
+      "Hero card stars read from zoomed crops: attacker Gatot 1 lit star (recorded 1); the defender stars are partially filled third stars (recorded null)."
+    ]
+  },
+  "_validation": {
+    "arithmetic_checks": "pass",
+    "missing": [
+      "attacker.state",
+      "defender.state",
+      "attacker.kills",
+      "defender.kills",
+      "defender.lead_heroes.Infantry.stars (third star partially filled: not a whole number)",
+      "defender.lead_heroes.Marksman.stars (third star partially filled: not a whole number)",
+      "defender.participants (participants list not captured)",
+      "defender.joiner_flags (participants list not captured)",
+      "captain skill tooltips (skill levels carried from the L-series instrument, not visible on these screenshots)",
+      "chief_gear_comparison",
+      "special_bonus_popup"
+    ],
+    "suspicions": []
+  }
+}

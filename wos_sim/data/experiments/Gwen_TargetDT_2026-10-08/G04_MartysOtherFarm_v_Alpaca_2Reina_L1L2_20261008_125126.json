@@ -1,0 +1,407 @@
+{
+  "schema_version": 2,
+  "_type": "experiment_count",
+  "type": 1,
+  "battle_date": "2026-10-08 12:51:26",
+  "recommended_filename": "G04_MartysOtherFarm_v_Alpaca_2Reina_L1L2_20261008_125126.json",
+  "setup": "2000 ordinary T1 Infantry with Gatot 1/1 vs 4 ordinary T7 Infantry + 100 FC1 T6 Marksmen with Gatot 3/3/3 and Aisling 1/1/3; increased-Lethality-gear state (Marksman Lethality 307.0%) plus TWO Reina joiners (Skill 1 Assassin's Instinct, owner-stated levels 1 and 2: normal-attack damage +10% and +15% for all troops).",
+  "outcome": {
+    "winner": "defender",
+    "attacker_result": "defeat",
+    "defender_result": "victory"
+  },
+  "turn_inference": {
+    "turns": 16,
+    "turns_range": [
+      16,
+      16
+    ],
+    "method": "gatot_kings_bestowal_trigger_count",
+    "clock_hero": "Gatot",
+    "cadence": "One displayed S2 trigger per Infantry attack cycle, interpreted as one turn under the existing clock convention.",
+    "trigger_count": 16,
+    "assumptions": [
+      "Both sides display the same Gatot S2 count; these are aggregate displayed counters, not counters multiplied by troop count.",
+      "Aisling S2 and S3 both trigger 5 times, consistent with floor(16/3).",
+      "Turn count is inferred from the clock convention, not directly printed."
+    ]
+  },
+  "attacker": {
+    "name": "[Lab]MartysOtherFarm",
+    "state": null,
+    "alliance": "Lab",
+    "coords": "X:765 Y:487",
+    "role": "attacker",
+    "power_loss": -2100,
+    "troops": 2000,
+    "losses": 0,
+    "injured": 700,
+    "lightly_injured": 1300,
+    "survivors": 0,
+    "kills": null,
+    "deployed_class": "Infantry",
+    "tier_display": "Lv. 1.0",
+    "t12_skill_levels": null,
+    "stats_pct": {
+      "Infantry": {
+        "Attack": 198.3,
+        "Defense": 196.3,
+        "Lethality": 10.0,
+        "Health": 2.0
+      },
+      "Lancer": {
+        "Attack": 24.8,
+        "Defense": 22.8,
+        "Lethality": 10.0,
+        "Health": 2.0
+      },
+      "Marksman": {
+        "Attack": 12.0,
+        "Defense": 10.0,
+        "Lethality": 10.0,
+        "Health": 4.0
+      }
+    },
+    "stats_capture": {
+      "attack_defense": "visible",
+      "lethality_health": "visible",
+      "notes": "All 12 percentages read directly from this report's Stat Bonuses screen (zoomed screenshot). The panels are observed values, not recalculated from the skills. The Bonus Source section of the Battle Overview names the stats source of each side: attacker [Lab]MartysOtherFarm, defender [RTS]沃草泥的馬 (the garrison owner)."
+    },
+    "lead_heroes": {
+      "Infantry": {
+        "name": "Gatot",
+        "level": 33,
+        "stars": 1
+      }
+    },
+    "hero_skills": [
+      {
+        "hero": "Gatot",
+        "slot": "Skill 1",
+        "name": "Golden Guard",
+        "level": 1,
+        "effect": "Increases his Infantry Defense by 6%.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Gatot",
+        "slot": "Skill 2",
+        "name": "King's Bestowal",
+        "level": 1,
+        "effect": "Each time his Infantry attacks, grants a shield with protection equal to Attack x 6% for 1 turn.",
+        "triggers": 16,
+        "kills": 0,
+        "status": "identified"
+      }
+    ],
+    "troop_passives_active": [
+      {
+        "class": "Infantry",
+        "skill": "Master Brawler",
+        "unlock": "T1",
+        "effect": "+10% attack damage to Lancers",
+        "applies_in_this_battle": false,
+        "reason": "Opponent fields no Lancers."
+      }
+    ],
+    "specials": []
+  },
+  "defender": {
+    "name": "[RTS]沃草泥的馬",
+    "state": null,
+    "alliance": "RTS",
+    "coords": "X:769 Y:492",
+    "role": "garrison",
+    "power_loss": 0,
+    "troops": 104,
+    "losses": 0,
+    "injured": 0,
+    "lightly_injured": 0,
+    "survivors": 104,
+    "kills": null,
+    "composition": {
+      "Infantry": {
+        "count": 4,
+        "share": 0.038461538461538464,
+        "fc_badge": null,
+        "tier_level": 7.0
+      },
+      "Marksman": {
+        "count": 100,
+        "share": 0.9615384615384616,
+        "fc_badge": 1,
+        "tier_level": 6.0
+      }
+    },
+    "tier_display": "Infantry Lv. 7.0; Marksman Lv. 6.0 with FC1 badge",
+    "t12_skill_levels": null,
+    "stats_pct": {
+      "Infantry": {
+        "Attack": 524.1,
+        "Defense": 508.9,
+        "Lethality": 109.7,
+        "Health": 109.3
+      },
+      "Lancer": {
+        "Attack": 192.7,
+        "Defense": 166.0,
+        "Lethality": 135.5,
+        "Health": 134.1
+      },
+      "Marksman": {
+        "Attack": 1010.7,
+        "Defense": 993.5,
+        "Lethality": 307.0,
+        "Health": 150.6
+      }
+    },
+    "stats_capture": {
+      "attack_defense": "visible",
+      "lethality_health": "visible",
+      "notes": "All 12 percentages read directly from this report's Stat Bonuses screen (zoomed screenshot). The panels are observed values, not recalculated from the skills. The Bonus Source section of the Battle Overview names the stats source of each side: attacker [Lab]MartysOtherFarm, defender [RTS]沃草泥的馬 (the garrison owner)."
+    },
+    "lead_heroes": {
+      "Infantry": {
+        "name": "Gatot",
+        "level": 64,
+        "stars": null
+      },
+      "Marksman": {
+        "name": "Aisling",
+        "level": 53,
+        "stars": null
+      }
+    },
+    "hero_skills": [
+      {
+        "hero": "Gatot",
+        "slot": "Skill 1",
+        "name": "Golden Guard",
+        "level": 3,
+        "effect": "Increases his Infantry Defense by 18%.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Gatot",
+        "slot": "Skill 2",
+        "name": "King's Bestowal",
+        "level": 3,
+        "effect": "Each time his Infantry attacks, grants a shield with protection equal to Attack x 18% for 1 turn.",
+        "triggers": 16,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Gatot",
+        "slot": "Skill 3",
+        "name": "Royal Legion",
+        "level": 3,
+        "effect": "Reduces enemy Attack by 15%.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Aisling",
+        "slot": "Skill 1",
+        "name": "Songs of the Ancestors",
+        "level": 1,
+        "effect": "Increases damage dealt by 4% for all troops.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Aisling",
+        "slot": "Skill 2",
+        "name": "Rock Storm",
+        "level": 1,
+        "effect": "Her Marksmen deal 30% extra damage every 3 turns; enemies' damage is reduced by 6% for 1 turn.",
+        "triggers": 5,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Aisling",
+        "slot": "Skill 3",
+        "name": "Forest Fury",
+        "level": 3,
+        "effect": "Marksman attacks deal 24% extra damage against all enemy troops every 3 turns.",
+        "triggers": 5,
+        "kills": 47,
+        "status": "identified"
+      },
+      {
+        "hero": "Reina",
+        "slot": "Joiner Skill 1 (level-1 copy)",
+        "name": "Assassin's Instinct",
+        "level": 1,
+        "effect": "Increases normal attack damage by 10% for all troops (level 1 of 10%/15%/20%/25%/30%).",
+        "triggers": null,
+        "kills": null,
+        "status": "identified"
+      },
+      {
+        "hero": "Reina",
+        "slot": "Joiner Skill 1 (level-2 copy)",
+        "name": "Assassin's Instinct",
+        "level": 2,
+        "effect": "Increases normal attack damage by 15% for all troops (level 2 of 10%/15%/20%/25%/30%).",
+        "triggers": null,
+        "kills": null,
+        "status": "identified"
+      }
+    ],
+    "troop_passives_active": [
+      {
+        "class": "Infantry",
+        "skill": "Master Brawler",
+        "unlock": "T1",
+        "effect": "+10% attack damage to Lancers",
+        "applies_in_this_battle": false,
+        "reason": "Opponent fields no Lancers."
+      },
+      {
+        "class": "Infantry",
+        "skill": "Bands of Steel",
+        "unlock": "T7",
+        "effect": "+10% Defense against Lancers",
+        "applies_in_this_battle": false,
+        "reason": "Attacker fields Infantry only."
+      },
+      {
+        "class": "Marksman",
+        "skill": "Ranged Strike",
+        "unlock": "T1",
+        "effect": "+10% attack damage to Infantry",
+        "applies_in_this_battle": true,
+        "reason": "Attacker fields Infantry only."
+      }
+    ],
+    "specials": [],
+    "participants": [
+      {
+        "player": "[RTS]Martys Assistant",
+        "is_captain": false,
+        "flag_hero": "Reina",
+        "troops": 1,
+        "kills": 0,
+        "power_loss": 0,
+        "rows": [
+          {
+            "troop_type": "Infantry",
+            "fc_badge": null,
+            "kills": 0,
+            "losses": 0,
+            "injured": 0,
+            "lightly_injured": 0,
+            "survivors": 1
+          }
+        ]
+      },
+      {
+        "player": "[RTS]nanomart",
+        "is_captain": false,
+        "flag_hero": null,
+        "troops": 1,
+        "kills": 0,
+        "power_loss": 0,
+        "rows": []
+      },
+      {
+        "player": "[RTS]Colonel Müller",
+        "is_captain": false,
+        "flag_hero": "Reina",
+        "troops": 1,
+        "kills": 0,
+        "power_loss": 0,
+        "rows": [
+          {
+            "troop_type": "Infantry",
+            "fc_badge": null,
+            "kills": 0,
+            "losses": 0,
+            "injured": 0,
+            "lightly_injured": 0,
+            "survivors": 1
+          }
+        ]
+      }
+    ],
+    "joiner_flags": [
+      "Reina",
+      "Reina"
+    ]
+  },
+  "notes": [
+    "Battle D of the target-damage-taken / joiner series (G01 baseline, G02 +1 Gwen, G03 +Gwen+Hervor): the same instrument as G01-G03 plus TWO Reina joiners (Skill 1, normal-attack damage). Source: four phone screenshots (Battle Overview; Troop Power Comparison + Stat Bonuses; Skill Details; Participants). Report timestamp 2026-10-08 12:51:26 (local, no timezone printed), battle tile X:767 Y:489.",
+    "Instrument: identical to wos_sim/data/experiments/Lethality_Attack_Joiners_2026-10-07 and to G01-G03 (attacker 2,000 ordinary T1 Infantry, Gatot S1/S2=1/1, Marksman hero slot vacant; defender garrison 4 Infantry shown as one Lv. 7.0 icon + 100 FC1 T6 Marksmen = 104, Gatot S1/S2/S3=3/3/3 and Aisling S1/S2/S3=1/1/3; no Lancers deployed). 'Increased Lethality gear' state of L11 (defender Marksman Lethality 307.0%). The captain skill LEVELS and effect texts are carried from that instrument (as stated by the owner); they are NOT visible on these screenshots, which show only skill icons and counters.",
+    "Owner-supplied statement, not read from the screens: the defender has TWO Reina joiners, Skill 1 level 1 (+10% normal-attack damage) and Skill 1 level 2 (+15% normal-attack damage); Reina's skill ladder is 10/15/20/25/30%. The skill name 'Assassin's Instinct' and its ladder text come from the local hero catalog (wos_sim/data/skill_display/hero_skills.json: 'increasing normal attack damage by 10%/15%/20%/25%/30% for all troops'). The two copies are recorded as 'level-1 copy' and 'level-2 copy' because NO screen shows which player carries which level and the owner did not assign them to players. Hero experience level does not reveal the skill level (G05 shows a Lv. 1 Gwen carrying the owner-stated skill level 2), so no assignment is inferred from the Lv. 1 / Lv. 51 cards.",
+    "Participants screen (scrolled: the captain's card is above the visible area and the top card's name is cut off at its upper edge; the legible letters read '[RTS]Martys Assistant'): reinforcing players in display order [RTS]Martys Assistant, [RTS]nanomart (collapsed card), [RTS]Colonel Müller. Each header shows troops 1, skull 0, fist 0 and a cracked-shield icon 0 (the cracked-shield figure has no schema field; kills and power_loss were mapped from the skull and the fist, matching the Kills column 0 and the overview's fist = power-loss icon). Martys Assistant and Müller are expanded: one Infantry row each with the VI tier badge (= tier 6, T6) and Kills 0 / Losses 0 / Injured 0 / Lightly Injured 0 / Survivors 1. nanomart's card is collapsed, so its hero and troop row are not shown (troops 1 comes from its header). The VI badge is the tier; the schema's rows have no tier key, so T6 is recorded here only.",
+    "Hero cards on the Participants screen (zoomed): Martys Assistant's hero Lv. 1, generation badge S4, no star lit, Lancer class icon; Müller's hero Lv. 51, badge S4, one full lit star and a second star about half filled (not a whole number), same Lancer icon. Per wos_sim/data/hero_generations.json generation 4 holds Ahmose (Infantry), Lynn (Marksman) and Reina (Lancer), so badge S4 + Lancer icon = Reina for both cards, matching the owner's statement. flag_hero 'Reina' is therefore screen-supported for these two players; the third player (nanomart) shows no hero card, so its flag hero is null. The owner lists only two Reina copies, so the third reinforcing player is not hero-bearing under the owner's statement; that is not verified by a screen.",
+    "Change versus the partner baseline G01 (owner-stated: two Reina joiners, levels 1 and 2). Observed: Gatot S2 19 -> 16 on both sides, Aisling S2/S3 6 -> 5, Aisling S3 kills 57 -> 47; attacker and defender casualties identical to G01-G03; all 24 displayed panel percentages identical to G01-G03 and L11 (a joiner's skill effect is not folded into the displayed panel). Other series values for reference: G02 (+Gwen L2) 18 / 6 / 52 kills, G03 (+Gwen L2 + Hervor) 17 / 5 / 54.",
+    "Skill Details counters read directly: attacker Gatot S1 1 trigger, S2 16, third row empty; defender Gatot S1 1, S2 16, S3 1; defender Aisling S1 1 (kills dash), S2 5 (kills dash), S3 5 triggers with 47 kills. Kill dashes are normalized to 0 (as in the L-series); unreported joiner counters are null. Gatot S2 agrees on both sides (16/16); floor(16/3)=5 matches both Aisling cadence counters. turn_inference is a Gatot attack-cycle gauge under the existing once-per-turn convention, not a printed battle duration. Do not multiply the displayed trigger count by troop headcount. The Aisling S3 kill count is a subset of the defender's kills, not additional casualties.",
+    "Hero cards (Skill Details screen, zoomed): attacker Gatot Lv. 33, badge S8, one lit star of five; defender Gatot Lv. 64, badge S8, two full lit stars plus a third star about three-quarters filled; defender Aisling Lv. 53, badge S16, two full lit stars plus a third star about half filled; attacker Marksman Hero: Vacant. The partially filled stars are not whole numbers, so those stars fields are null (same readings as G02 and G03). Hero experience levels (33 / 64 / 53) are distinct from skill levels. Badge numbers match hero_generations.json (Gatot generation 8, Aisling generation 16).",
+    "Attacker casualty identity: 2000 = 0 losses + 700 injured + 1300 lightly injured + 0 survivors; power loss -2,100. Defender: 104 = 0 + 0 + 0 + 104; power loss -0 (recorded 0). Attacker is left/red with the sword icon, defender right/blue with the shield icon; the report reads DEFEAT for the attacker. The Battle Overview kills figures are not printed on the captured screens: attacker.kills and defender.kills stay null (by the kills identity the defender's kills would be 700 = attacker losses + injured, but that is a derivation, not a reading).",
+    "Chief Gear Comparison and the Bonus Source / Stat Bonuses '!' popups were not captured (only the top edge of the gear section is visible), so no gear item identity and no special-bonus rows are recorded; absent specials do not establish zero buffs. The panel is recorded as displayed and is not decomposed.",
+    "The defender's roster is recorded as displayed in Troop Power Comparison: Infantry one icon Lv. 7.0 with count 4; Marksman icon Lv. 6.0 with the FC1 badge and count 100; total 104, identical to G01-G03. The Participants screen shows three reinforcing players with one VI (T6) Infantry each, so at least three of the four Infantry are T6, not T7 (see _validation.suspicions); this also matches the L-series R01 pattern of a captain card of 101 troops plus three joiners of 1 troop each (104). The captain's own card was not captured, so that split is a derivation, not a reading.",
+    "Type 1: all recorded hero effects are fixed or fixed-cadence; T7 Infantry unlocks a deterministic Defense passive, not a chance proc. T6 Marksmen are below the T7 Volley gate and FC1 is below the Crystal-proc gates. Reina's Skill 1 is a fixed percentage normal-attack damage increase, not a chance proc; her chance-based Skill 2 (dodge) and Skill 3 (extra attack) are not active as joiner skills (only Skill 1 is, per the owner statement), so the classification stays Type 1. This is a classification from visible loadouts, not a claim that repeated trials have been run."
+  ],
+  "source_images": [
+    "sources/G04_1_battle_overview.png",
+    "sources/G04_2_troop_power_stat_bonuses.png",
+    "sources/G04_3_skill_details.png",
+    "sources/G04_4_participants.png",
+    "battle_overview",
+    "troop_power_comparison",
+    "stat_bonuses",
+    "skill_details",
+    "defender_participants"
+  ],
+  "_extraction": {
+    "extracted_by": "claude (Sonnet 5.5 subagent): direct visual read of the phone screenshots, zoomed crops for the hero cards and stars",
+    "timestamp": "2026-10-08",
+    "ocr_confidence": "high",
+    "manual_overrides": [
+      "Owner statement (task message, not read from the screens): the defender has two Reina joiners, Skill 1 level 1 (+10% normal-attack damage) and Skill 1 level 2 (+15%); which player carries which level is NOT stated and is not recorded.",
+      "Reina skill name 'Assassin's Instinct' and its level ladder 10/15/20/25/30% resolved from the local hero catalog (wos_sim/skill_display/hero_skills.json) at the owner-stated levels, not from a tooltip; the joiners' counters are not printed.",
+      "Captain skill names, levels and effects carried from the Lethality_Attack_Joiners_2026-10-07 instrument; the screenshots show icons and counters only.",
+      "Skill kill dashes normalized to zero, as in the L-series; unreported counters are null.",
+      "Hero card stars read from zoomed crops: attacker Gatot 1 lit star (recorded 1); the defender stars are partially filled third stars (recorded null).",
+      "Participant header icons mapped: person = troops, skull = kills, fist = power loss; the cracked-shield figure (0) has no schema field.",
+      "Participant name '[RTS]Martys Assistant' is read from the cut-off top edge of its card (partially legible); the identification of both flag heroes as Reina rests on the generation badge S4 + Lancer icon via hero_generations.json."
+    ]
+  },
+  "_validation": {
+    "arithmetic_checks": "pass",
+    "missing": [
+      "attacker.state",
+      "defender.state",
+      "attacker.kills",
+      "defender.kills",
+      "defender.lead_heroes.Infantry.stars (third star partially filled: not a whole number)",
+      "defender.lead_heroes.Marksman.stars (third star partially filled: not a whole number)",
+      "defender.participants[captain 沃草泥的馬] (captain card above the visible area, not captured)",
+      "defender.participants[[RTS]nanomart].flag_hero and .rows (card collapsed; troops 1 from its header)",
+      "defender.participants[[RTS]Martys Assistant].name (cut off at the top edge; read as '[RTS]Martys Assistant')",
+      "defender.participants[*].is_captain for the captain row (not captured)",
+      "defender.hero_skills[Reina Joiner Skill 1].player assignment of the level-1 and level-2 copies (not shown, not stated)",
+      "defender.hero_skills[Reina Joiner Skill 1].triggers/kills (not reported)",
+      "participant hero cards: skill levels (the Participants screen shows hero level, generation badge and stars only)",
+      "captain skill tooltips (skill levels carried from the L-series instrument, not visible on these screenshots)",
+      "chief_gear_comparison",
+      "special_bonus_popup"
+    ],
+    "suspicions": [
+      "Validator WARNING 'participants troops sum 3 != side troops 104' is expected: only the three reinforcing players' cards were captured, not the captain's (104 - 3 = 101 would be the captain's troops by arithmetic, as in the L-series R01, but that is a derivation, not a reading).",
+      "Reina levels are owner-supplied (1 and 2); the Participants screen shows Reina hero cards Lv. 1 and Lv. 51 but no skill level, and G05 shows that a Lv. 1 hero can carry skill level 2, so the player-to-level assignment cannot be inferred.",
+      "The third reinforcing player (nanomart) has a collapsed card: its flag hero is unknown. The owner lists only two Reina copies; if nanomart carries any hero-bearing joiner skill it is not accounted for here.",
+      "Composition vs participants: the Troop Power Comparison shows Infantry as one Lv. 7.0 icon with count 4, but the Participants screen shows three joiners each with one T6 (VI) Infantry. At least three of the four Infantry are therefore T6; the 'Lv. 7.0 x 4' display (and the 'tier_level 7.0, count 4' in composition, recorded as displayed) is not a per-troop tier. Martin to confirm the captain's own Infantry tier (probably 1 T7).",
+      "Compared with the partner baseline G01 the only intended change is the two Reina joiners. The panels match G01-G03 in all 24 percentages, so the 19 -> 16 turn change and the Aisling S3 kills 57 -> 47 are single-pair observations."
+    ]
+  }
+}

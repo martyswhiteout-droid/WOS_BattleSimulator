@@ -1,0 +1,459 @@
+{
+  "schema_version": 2,
+  "_type": "experiment_count",
+  "type": 2,
+  "battle_date": "2026-10-08 13:07:40",
+  "recommended_filename": "G06_MartysOtherFarm_v_AARon_GwenL4captain_20261008_130740.json",
+  "setup": "2000 ordinary T1 Infantry with Gatot 1/1 attack a 105-troop garrison (5 Infantry shown as one Lv. 5.8 icon with an FC badge 1 + 100 Lv. 6.0 Marksmen with an FC badge 1) whose captain and Bonus Source is [RTS]A A Ron with Gwen (Eagle Vision level 4, Air Dominance level 2, Blastmaster level 1; Infantry hero vacant) plus four owner-stated joiner flags: Alpaca's Gatot (Skill 1), Jasser Skill 1 level 1, Jessie Skill 1 level 1 and Colonel Müller's Gwen Skill 1 level 2; the garrison's Infantry carries a Crystal Shield chance proc.",
+  "outcome": {
+    "winner": "defender",
+    "attacker_result": "defeat",
+    "defender_result": "victory"
+  },
+  "turn_inference": {
+    "turns": 14,
+    "turns_range": [
+      14,
+      14
+    ],
+    "method": "gatot_kings_bestowal_trigger_count",
+    "clock_hero": "Gatot",
+    "cadence": "One displayed S2 trigger per Infantry attack cycle, interpreted as one turn under the existing clock convention.",
+    "trigger_count": 14,
+    "assumptions": [
+      "Only the attacker's Gatot S2 counter (14) is displayed: the defender's Infantry hero slot is Vacant, so there is no second Gatot counter to cross-check as in G01-G05 (16/16 etc.).",
+      "The displayed trigger count is an aggregate counter, not multiplied by troop count.",
+      "Gwen's cadenced counters (Air Dominance 4, Blastmaster 2) are read as consistent with 14 turns but are not an independent clock (their cadence convention is not established; see notes).",
+      "Turn count is inferred from the clock convention, not directly printed."
+    ]
+  },
+  "attacker": {
+    "name": "[Lab]MartysOtherFarm",
+    "state": null,
+    "alliance": "Lab",
+    "coords": "X:765 Y:487",
+    "role": "attacker",
+    "power_loss": -2100,
+    "troops": 2000,
+    "losses": 0,
+    "injured": 700,
+    "lightly_injured": 1300,
+    "survivors": 0,
+    "kills": null,
+    "deployed_class": "Infantry",
+    "tier_display": "Lv. 1.0",
+    "t12_skill_levels": null,
+    "stats_pct": {
+      "Infantry": {
+        "Attack": 198.3,
+        "Defense": 196.3,
+        "Lethality": 10.0,
+        "Health": 2.0
+      },
+      "Lancer": {
+        "Attack": 24.8,
+        "Defense": 22.8,
+        "Lethality": 10.0,
+        "Health": 2.0
+      },
+      "Marksman": {
+        "Attack": 12.0,
+        "Defense": 10.0,
+        "Lethality": 10.0,
+        "Health": 4.0
+      }
+    },
+    "stats_capture": {
+      "attack_defense": "visible",
+      "lethality_health": "visible",
+      "notes": "All 12 percentages read directly from this report's Stat Bonuses screen (zoomed crops); the attacker is the RIGHT column of the screen in this report (sides are drawn defender-left). All 12 values are identical to the attacker panel in G01-G05. The panel is an observed value, not recalculated from the skills. Bonus Source: attacker [Lab]MartysOtherFarm."
+    },
+    "lead_heroes": {
+      "Infantry": {
+        "name": "Gatot",
+        "level": 33,
+        "stars": 1
+      }
+    },
+    "hero_skills": [
+      {
+        "hero": "Gatot",
+        "slot": "Skill 1",
+        "name": "Golden Guard",
+        "level": 1,
+        "effect": "Increases his Infantry Defense by 6%.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Gatot",
+        "slot": "Skill 2",
+        "name": "King's Bestowal",
+        "level": 1,
+        "effect": "Each time his Infantry attacks, grants a shield with protection equal to Attack x 6% for 1 turn.",
+        "triggers": 14,
+        "kills": 0,
+        "status": "identified"
+      }
+    ],
+    "troop_passives_active": [
+      {
+        "class": "Infantry",
+        "skill": "Master Brawler",
+        "unlock": "T1",
+        "effect": "+10% attack damage to Lancers",
+        "applies_in_this_battle": false,
+        "reason": "Opponent fields no Lancers."
+      }
+    ],
+    "specials": []
+  },
+  "defender": {
+    "name": "[RTS]沃草泥的馬",
+    "state": null,
+    "alliance": "RTS",
+    "coords": "X:769 Y:492",
+    "role": "garrison",
+    "power_loss": 0,
+    "troops": 105,
+    "losses": 0,
+    "injured": 0,
+    "lightly_injured": 0,
+    "survivors": 105,
+    "kills": null,
+    "composition": {
+      "Infantry": {
+        "count": 5,
+        "share": 0.047619047619047616,
+        "fc_badge": 1,
+        "tier_level": 5.8
+      },
+      "Marksman": {
+        "count": 100,
+        "share": 0.9523809523809523,
+        "fc_badge": 1,
+        "tier_level": 6.0
+      }
+    },
+    "tier_display": "Infantry Lv. 5.8 with FC badge 1; Marksman Lv. 6.0 with FC badge 1",
+    "t12_skill_levels": null,
+    "stats_pct": {
+      "Infantry": {
+        "Attack": 512.3,
+        "Defense": 458.7,
+        "Lethality": 359.5,
+        "Health": 332.3
+      },
+      "Lancer": {
+        "Attack": 543.3,
+        "Defense": 474.8,
+        "Lethality": 380.2,
+        "Health": 334.9
+      },
+      "Marksman": {
+        "Attack": 839.2,
+        "Defense": 743.7,
+        "Lethality": 445.0,
+        "Health": 384.8
+      }
+    },
+    "stats_capture": {
+      "attack_defense": "visible",
+      "lethality_health": "visible",
+      "notes": "All 12 percentages read directly from this report's Stat Bonuses screen (zoomed crops); the defender is the LEFT column of the screen in this report (sides are drawn defender-left). The Bonus Source of the defender is [RTS]A A Ron (the garrison captain), so this is A A Ron's panel, NOT the [RTS]沃草泥的馬 panel of G01-G05: all 12 defender values differ from G01-G05 (for example Marksman Lethality 445.0 here vs 307.0, Infantry Attack 512.3 vs 524.1). Observed values, not recalculated from the skills."
+    },
+    "lead_heroes": {
+      "Marksman": {
+        "name": "Gwen",
+        "level": 1,
+        "stars": 3
+      }
+    },
+    "hero_skills": [
+      {
+        "hero": "Infantry troop skill",
+        "slot": "Infantry section row 1 (Infantry Hero: Vacant)",
+        "name": "Crystal Shield",
+        "level": null,
+        "effect": "The Fire Crystal energy attached to the surface makes the shield impregnable and grants it a 37.5% chance of offsetting 36 damage.",
+        "triggers": 4,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Gwen",
+        "slot": "Skill 1",
+        "name": "Eagle Vision",
+        "level": 4,
+        "effect": "Gwen provides unfettered vision of enemy weakpoints during flights, increasing target's Damage Taken by 20%.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Gwen",
+        "slot": "Skill 2",
+        "name": "Air Dominance",
+        "level": 2,
+        "effect": "Gwen dominates the skies, granting all troops' attack 40% extra damage after every five attacks, and causes the target to receive 7.5% extra damage for its next attack received.",
+        "triggers": 4,
+        "kills": 36,
+        "status": "identified"
+      },
+      {
+        "hero": "Gwen",
+        "slot": "Skill 3",
+        "name": "Blastmaster",
+        "level": 1,
+        "effect": "Gwen equips her Marksmen with grenades, dealing 10% extra damage to all enemies on the next attack of every 4 attacks.",
+        "triggers": 2,
+        "kills": 9,
+        "status": "identified"
+      },
+      {
+        "hero": "Gatot",
+        "slot": "Joiner [RTS]沃草泥的馬 Skill 1",
+        "name": "Golden Guard",
+        "level": null,
+        "effect": "Increases his Infantry's Defense by 6%/12%/18%/24%/30% (catalog ladder; the level of this joiner's Skill 1 is not stated by the owner and not visible on any screen).",
+        "triggers": null,
+        "kills": null,
+        "status": "uncertain"
+      },
+      {
+        "hero": "Jasser",
+        "slot": "Joiner [RTS]Martys Assistant Skill 1",
+        "name": "Tactical Genius",
+        "level": 1,
+        "effect": "Increases damage dealt by 5% for all troops (level 1 of 5%/10%/15%/20%/25%).",
+        "triggers": null,
+        "kills": null,
+        "status": "identified"
+      },
+      {
+        "hero": "Jessie",
+        "slot": "Joiner [RTS]nanomart Skill 1",
+        "name": "Stand of Arms",
+        "level": 1,
+        "effect": "Increases damage dealt by 5% for all troops (level 1 of 5%/10%/15%/20%/25%).",
+        "triggers": null,
+        "kills": null,
+        "status": "identified"
+      },
+      {
+        "hero": "Gwen",
+        "slot": "Joiner [RTS]Colonel Müller Skill 1",
+        "name": "Eagle Vision",
+        "level": 2,
+        "effect": "Increases the target's Damage Taken by 10% (level 2 of 5%/10%/15%/20%/25%).",
+        "triggers": null,
+        "kills": null,
+        "status": "identified"
+      }
+    ],
+    "troop_passives_active": [
+      {
+        "class": "Infantry",
+        "skill": "Master Brawler",
+        "unlock": "T1",
+        "effect": "+10% attack damage to Lancers",
+        "applies_in_this_battle": false,
+        "reason": "Opponent fields no Lancers."
+      },
+      {
+        "class": "Infantry",
+        "skill": "Bands of Steel",
+        "unlock": "T7",
+        "effect": "+10% Defense against Lancers",
+        "applies_in_this_battle": false,
+        "reason": "Attacker fields Infantry only (unlocked only on the one tier-X Infantry of the captain [RTS]沃草泥的馬; the other four Infantry are T6 / T6 / T6 / T1)."
+      },
+      {
+        "class": "Infantry",
+        "skill": "Crystal Shield",
+        "unlock": "tooltip: 37.5% (Crystal Shield II = FC5 per troop-passives.md; the displayed badge is 1)",
+        "effect": "37.5% chance of offsetting 36 damage (tooltip text; chance proc)",
+        "applies_in_this_battle": true,
+        "reason": "Displayed on the Skill Details screen with 4 triggers; it is a chance proc. The unlock tier is taken from the tooltip percentage; the badge on the tier-X Infantry reads 1, which does not match the FC5 gate (flagged in _validation.suspicions)."
+      },
+      {
+        "class": "Marksman",
+        "skill": "Ranged Strike",
+        "unlock": "T1",
+        "effect": "+10% attack damage to Infantry",
+        "applies_in_this_battle": true,
+        "reason": "Attacker fields Infantry only."
+      }
+    ],
+    "specials": [],
+    "participants": [
+      {
+        "player": "[RTS]沃草泥的馬",
+        "is_captain": false,
+        "flag_hero": "Gatot",
+        "troops": 101,
+        "kills": 694,
+        "power_loss": 0,
+        "rows": [
+          {
+            "troop_type": "Infantry",
+            "fc_badge": 1,
+            "kills": 10,
+            "losses": 0,
+            "injured": 0,
+            "lightly_injured": 0,
+            "survivors": 1
+          },
+          {
+            "troop_type": "Marksman",
+            "fc_badge": 1,
+            "kills": 684,
+            "losses": 0,
+            "injured": 0,
+            "lightly_injured": 0,
+            "survivors": 100
+          }
+        ]
+      },
+      {
+        "player": "[RTS]Martys Assistant",
+        "is_captain": false,
+        "flag_hero": "Jasser",
+        "troops": 1,
+        "kills": 2,
+        "power_loss": 0,
+        "rows": []
+      },
+      {
+        "player": "[RTS]nanomart",
+        "is_captain": false,
+        "flag_hero": "Jessie",
+        "troops": 1,
+        "kills": 2,
+        "power_loss": null,
+        "rows": [
+          {
+            "troop_type": "Infantry",
+            "fc_badge": null,
+            "kills": 2,
+            "losses": 0,
+            "injured": 0,
+            "lightly_injured": 0,
+            "survivors": 1
+          }
+        ]
+      },
+      {
+        "player": "[RTS]Colonel Müller",
+        "is_captain": false,
+        "flag_hero": "Gwen",
+        "troops": 1,
+        "kills": 2,
+        "power_loss": 0,
+        "rows": [
+          {
+            "troop_type": "Infantry",
+            "fc_badge": null,
+            "kills": 2,
+            "losses": 0,
+            "injured": 0,
+            "lightly_injured": 0,
+            "survivors": 1
+          }
+        ]
+      },
+      {
+        "player": "[RTS]A A Ron",
+        "is_captain": true,
+        "flag_hero": "Gwen",
+        "troops": 1,
+        "kills": 0,
+        "power_loss": 0,
+        "rows": []
+      }
+    ],
+    "joiner_flags": [
+      "Gatot",
+      "Jasser",
+      "Jessie",
+      "Gwen"
+    ]
+  },
+  "notes": [
+    "G06 is NOT part of the G01-G05 ladder (those five share one captain, Alpaca's Gatot 3/3/3 + Aisling, Type 1, attacker on the left of the screen). This battle changes the garrison CAPTAIN: the Bonus Source is [RTS]A A Ron, whose hero is Gwen, and the Infantry hero slot is Vacant. Source: eight phone screenshots (Battle Overview; Troop Power Comparison + Stat Bonuses; four Skill Details screens, each with one tooltip open; two Participants screens). Report timestamp 2026-10-08 13:07:40 (local, no timezone printed), battle tile X:767 Y:489; G05 was reported at 12:56:37.",
+    "Screen orientation is REVERSED versus G01-G05: here the defender is drawn on the LEFT (blue, shield icon, VICTORY!) and the attacker on the RIGHT (red, sword icon); in the Stat Bonuses screen the left column is the defender and the right column the attacker; in Skill Details the left half is the defender (Infantry Hero: Vacant; Marksman hero Gwen) and the right half the attacker (Gatot; Marksman Hero: Vacant). The attacker panel values (right column) are identical to G01-G05, which confirms the column assignment.",
+    "Owner-supplied statements, not read from the screens: [RTS]A A Ron joined the garrison with a single T1 Infantry and, being the stronger account, became the garrison's captain (Bonus Source), so the captain hero is his Gwen. The joiner flags are Alpaca's Gatot (Skill 1), Jasser (Skill 1 level 1), Jessie (Skill 1 level 1) and Colonel Müller's Gwen (Skill 1 level 2). The captain Gwen's skill levels (Skill 1 level 4, Skill 2 level 2, Skill 3 level 1) are READ from the tooltip titles on the Skill Details screens ('Eagle Vision Lv. 4', 'Air Dominance Lv. 2', 'Blastmaster Lv. 1'), not owner-supplied. The joiner levels are not visible anywhere; the level of Alpaca's Gatot Skill 1 was not stated at all (recorded null, status uncertain). Skill names and the 5/10/15/20/25% ladders of the joiner skills come from the local hero catalog (wos_sim/data/skill_display/hero_skills.json).",
+    "Tooltips, verbatim: 'Eagle Vision Lv. 4: Gwen provides unfettered vision of enemy weakpoints during flights, increasing target's Damage Taken by 20%.' | 'Air Dominance Lv. 2: Gwen dominates the skies, granting all troops' attack 40% extra damage after every five attacks, and causes the target to receive 7.5% extra damage for its next attack received.' | 'Blastmaster Lv. 1: Gwen equips her Marksmen with grenades, dealing 10% extra damage to all enemies on the next attack of every 4 attacks.' | 'Crystal Shield: The Fire Crystal energy attached to the surface makes the shield impregnable and grants it a 37.5% chance of offsetting 36 damage.' (the Crystal Shield tooltip carries no level).",
+    "Skill Details counters read directly (kill dashes '-' normalized to 0, as in G01-G05; unreported joiner counters are null). Attacker: Gatot Skill 1 triggered 1, Skill 2 triggered 14, third row empty, Marksman Hero: Vacant. Defender: Infantry Hero: Vacant, row 1 = the Crystal Shield troop skill, 4 triggers; Gwen (Lv. 1, S5) Eagle Vision 1 trigger (kills dash), Air Dominance 4 triggers / 36 kills, Blastmaster 2 triggers / 9 kills. The skill kills (36, 9) are subsets of the defender's kills, not additional casualties. Do not multiply any displayed trigger count by troop headcount.",
+    "Reading of the cadence counters (owner-stated interpretation, kept as a hypothesis, not a measured law): the Air Dominance tooltip says 'after every five attacks' and grants the buff to all troops; 4 triggers are consistent with one trigger per class (Marksmen and Infantry) every five attacks, i.e. 2 per class in 14 turns (floor(14/6) = floor(14/5) = 2 under either counting of the buffed attack). The 36 kills are about 2 Marksman triggers x 18. Blastmaster ('the next attack of every 4 attacks', Marksmen only) shows 2 triggers in 14 turns, which fits a cycle of five attacks (the buffed attack is the fifth, then the count restarts: attacks 5 and 10); a naive floor(14/4) = 3 would not fit. 9 kills over 2 triggers is 4.5 per trigger. Which cadence rule the game uses is not decided by this single report.",
+    "Normal Marksman kills per turn (owner-specified derivation, NOT a reading): (700 - 36 - 9 - 10 - 6) / 14 = 639 / 14 = 45.6 per turn, where 700 = attacker losses + injured (= the participants' kills sum below), 36 and 9 = the Air Dominance and Blastmaster kills, 10 = the captain player's Infantry kills, 6 = the three joiners' Infantry kills (2 each). The same 639 equals the captain player's Marksman row 684 - 36 - 9, which assumes the skill kills sit in the Marksman row (attribution unverified; any Infantry-class Air Dominance kills would sit in an Infantry row).",
+    "Participants screens (two screenshots, scrolled): [RTS]沃草泥的馬 101 troops, 694 kills, heroes Gatot Lv. 64 (S8, three stars fully lit) and Aisling Lv. 53 (S16, two full stars and a third about half filled) on its card; rows: Infantry badge X (tier 10) with a red FC-style badge 1, kills 10, survivors 1; Marksman badge VI with the same badge, kills 684, survivors 100. [RTS]Martys Assistant 1 troop, 2 kills, hero card Lv. 1 purple-framed Marksman-class (bow icon) with no S badge = Jasser; its Infantry row is scrolled out of view between the two screenshots (rows empty). The next card, whose name header is scrolled out of view (attributed to [RTS]nanomart from the owner's statement and the G04/G05 order), shows a Lv. 1 purple-framed Lancer-class card with no S badge = Jessie and one Infantry row VI: kills 2, survivors 1 (troops 1 and kills 2 are taken from that row; power_loss null). [RTS]Colonel Müller 1 troop, 2 kills, Lv. 1 S5 Gwen card (one star lit), one VI Infantry row: kills 2, survivors 1. [RTS]A A Ron 1 troop, 0 kills, Lv. 1 S5 Gwen card (three stars lit) = the captain's hero; his troop row is below the visible area (rows empty). Hero identification rests on the class icon, the generation badge and hero_generations.json, plus the owner's list; no screen prints a joiner hero's name.",
+    "Consistency checks on the Participants data (arithmetic on readings, not new readings): troops 101 + 1 + 1 + 1 + 1 = 105 = the side's troops; kills 694 + 2 + 2 + 2 + 0 = 700 = the attacker's losses + injured (0 + 700); the captain player's rows 1 + 100 survivors = 101 troops. The Troop Power Comparison's 'Infantry Lv. 5.8 x 5' equals (10 + 6 + 6 + 6 + 1) / 5 = 5.8, i.e. one tier-X Infantry, three VI Infantry and the owner-stated single T1 Infantry of A A Ron; 'Marksman Lv. 6.0 x 100' matches the VI Marksman row. By the same arithmetic the 'Infantry Lv. 7.0 x 4' of G01-G05 equals (10 + 6 + 6 + 6) / 4 = 7.0, i.e. a tier-X captain Infantry plus three VI joiner Infantry, not 'a T7 captain Infantry' as suspected in the G05 file.",
+    "Hero card stars (zoomed): attacker Gatot Lv. 33, S8, one lit star; the captain Gwen (A A Ron's Participants card) three lit stars of five, her Skill Details card Lv. 1 / S5 with the star row hidden behind the open tooltip; Alpaca's Gatot Lv. 64 shows three fully lit stars here, whereas G01-G05 recorded a third star about three-quarters filled (single observation, not rationalized); Alpaca's Aisling a third star about half filled. The lead_heroes stars value for Gwen is taken from the Participants card of the same hero. Stars are not skill levels.",
+    "The defender's Troop Power Comparison shows the Infantry icon with a red badge 1 and the Marksman icon with a red badge 1; the badge also appears on the tier-X Infantry row and on the VI Marksman row of the captain player on the Participants screen. In G01-G05 only the Marksman icon had the badge and the 'Lv. 7.0 x 4' Infantry icon had none. Recorded as displayed (fc_badge 1); what the badge number means (an FC level versus another grade) is not established, see _validation.suspicions.",
+    "Attacker casualties: 2000 = 0 losses + 700 injured + 1300 lightly injured + 0 survivors, power loss -2,100, identical to G01-G05 against a different defender. Defender: 105 = 0 + 0 + 0 + 105 survivors, power loss -0 (recorded 0). The Battle Overview kills figures are not printed on the captured screen, so attacker.kills and defender.kills stay null.",
+    "Chief Gear Comparison (only its top edge is visible on two screenshots), the Bonus Source / Stat Bonuses '!' popups and the Lightly Injured '!' popup were not captured: no gear identity and no special-bonus rows are recorded; absent specials do not establish zero buffs. The panels are recorded as displayed and are not decomposed.",
+    "Type 2: the Infantry skill Crystal Shield is a chance proc (37.5% to offset 36 damage, 4 triggers observed), so this report is a distribution-check datum only and must never be regression-fitted or used as an exact-fit target. Gwen's Air Dominance and Blastmaster are cadenced (deterministic) and Eagle Vision is a fixed effect. The attacker has no chance procs. The single run gives one realization of the Crystal Shield rolls."
+  ],
+  "source_images": [
+    "sources/G06_1_battle_overview.png",
+    "sources/G06_2_troop_power_stat_bonuses.png",
+    "sources/G06_3a_skill_details_eagle_vision_tooltip.png",
+    "sources/G06_3b_skill_details_air_dominance_tooltip.png",
+    "sources/G06_3c_skill_details_blastmaster_tooltip.png",
+    "sources/G06_3d_skill_details_crystal_shield_tooltip.png",
+    "sources/G06_4a_participants.png",
+    "sources/G06_4b_participants.png",
+    "battle_overview",
+    "troop_power_comparison",
+    "stat_bonuses",
+    "skill_details",
+    "defender_participants"
+  ],
+  "_extraction": {
+    "extracted_by": "claude (Sonnet 5.5 subagent): direct visual read of the phone screenshots, zoomed crops for the stat panel, hero cards, stars, tooltips and participant cards",
+    "timestamp": "2026-10-08",
+    "ocr_confidence": "high",
+    "manual_overrides": [
+      "Owner statement (task message, not read from the screens): A A Ron joined with a single T1 Infantry and became the garrison captain / Bonus Source; the captain hero is his Gwen; joiner flags Alpaca's Gatot (Skill 1), Jasser L1, Jessie L1 and Colonel Müller's Gwen L2.",
+      "Joiner skill levels (Jasser 1, Jessie 1, Müller's Gwen 2) are owner-supplied and unreadable on any screen; the level of Alpaca's Gatot Skill 1 was not stated (null). Skill names and ladders from the local hero catalog (wos_sim/data/skill_display/hero_skills.json).",
+      "Attacker Gatot Skill 1 / Skill 2 levels (1 / 1) and effect texts are carried from the G01-G05 / Lethality_Attack_Joiners_2026-10-07 instrument (same attacker, identical 12-value panel); the screenshots show only icons and counters for the attacker.",
+      "Skill kill dashes normalized to zero, as in G01-G05; unreported joiner counters are null.",
+      "The Crystal Shield row is stored in hero_skills with hero 'Infantry troop skill' because the schema has no troop-skill list; it is not a hero skill (the Infantry hero is Vacant).",
+      "Participant header icons mapped: person = troops, skull = kills, fist = power loss; the cracked-shield figure (0) has no schema field.",
+      "Participant order and names: [RTS]nanomart's name header is scrolled out of view (attributed from the owner's statement and the display order); Martys Assistant's row and A A Ron's row are not visible (rows left empty, not inferred).",
+      "Joiner hero identities (Jasser, Jessie, Gwen) resolved from the class icon, the generation badge and hero_generations.json plus the owner's list; the captain player's flag_hero Gatot is the owner-stated joiner flag (the card also shows Aisling in slot 2, which is not a flag).",
+      "Derived arithmetic in notes (45.6 normal Marksman kills per turn, 5.8 average tier, 700 kills sum) is computed from readings and labeled as derivation."
+    ]
+  },
+  "_validation": {
+    "arithmetic_checks": "pass",
+    "missing": [
+      "attacker.state",
+      "defender.state",
+      "attacker.kills",
+      "defender.kills",
+      "attacker.hero_skills[Gatot Skill 1 / Skill 2].level and effect (carried from the G01-G05 instrument; not visible on these screens)",
+      "defender.lead_heroes.Infantry (Infantry Hero: Vacant)",
+      "defender.hero_skills[Crystal Shield].level (the tooltip carries no level)",
+      "defender.hero_skills[Gatot Joiner Skill 1].level (not stated by the owner, not visible) and triggers/kills",
+      "defender.hero_skills[Jasser, Jessie, Gwen Joiner Skill 1].level (owner-supplied; no screen shows a skill level) and triggers/kills (not reported)",
+      "defender.participants[[RTS]Martys Assistant].rows (scrolled out of view between the two Participants screenshots; header read troops 1, kills 2)",
+      "defender.participants[[RTS]nanomart] name header, troops, kills and power_loss figures (header scrolled out of view; troops and kills taken from its row, power_loss null)",
+      "defender.participants[[RTS]A A Ron].rows (troop row below the visible area; owner: one T1 Infantry)",
+      "participant hero cards: skill levels (the Participants screen shows hero level, generation badge and stars only)",
+      "chief_gear_comparison",
+      "special_bonus_popup"
+    ],
+    "suspicions": [
+      "Crystal Shield / badge mismatch: the tooltip reads a 37.5% chance (Crystal Shield II = FC5 in troop-passives.md; FC3 = 25%), yet the badge on the captain player's tier-X Infantry (and on the VI Marksmen) reads 1. Either the red badge is not the FC level, or the gate table is wrong for tier-X Infantry. Not rationalized; Martin to confirm what the badge number means. The Infantry icon had no badge in G01-G05, where a tier-X captain Infantry is implied by the average-tier arithmetic (see notes).",
+      "Validator WARNING 'attacker stats Health +2.0 / +4.0' are real displayed values (same as G01-G05). The participants troops sum 105 equals the side troops, so no sum warning is expected.",
+      "Only one clock counter exists (attacker Gatot S2 = 14); with the defender Infantry hero Vacant the 14 cannot be cross-checked against a defender Gatot counter. Blastmaster 2 triggers vs floor(14/4) = 3: the cadence rule (fifth-attack cycle vs every four attacks) is read, not proven.",
+      "Joiner skill levels are owner-supplied (Jasser 1, Jessie 1, Müller's Gwen 2); Müller's Gwen card is Lv. 1 with one lit star, the captain's Gwen card Lv. 1 with three lit stars while her skill levels are 4 / 2 / 1: hero level and stars do not reveal skill level.",
+      "Alpaca's Gatot (Lv. 64) shows three fully lit stars here but a third star about three-quarters filled in G01-G05 screenshots at the same hero level; single observation, possibly a screenshot or UI-state difference.",
+      "Participants: [RTS]Martys Assistant's row and [RTS]nanomart's name header sit in the gap between the two screenshots; the nanomart attribution rests on the owner's list and display order, and the Jasser / Jessie identifications on class icon and absence of an S badge, not on a printed hero name.",
+      "G01-G05 caution: their 'Infantry Lv. 7.0 x 4' fits (10 + 6 + 6 + 6) / 4 = 7.0 (tier-X captain Infantry + three VI joiners), so the G05 suspicion 'probably 1 captain T7' is superseded by this report's Participants data; the older files were not edited."
+    ]
+  }
+}

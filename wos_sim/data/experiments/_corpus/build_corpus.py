@@ -68,6 +68,7 @@ FOLDER_PREFIXES = {
     "Norah_Ahmose_2026-09-29": None,
     "Health_Eleanora_Patrick_2026-10-01": None,
     "Lethality_Attack_Joiners_2026-10-07": None,
+    "Gwen_TargetDT_2026-10-08": None,  # Gwen S1 level-2 target-damage-taken joiner vs baseline (G01-G05: baseline, +1 Gwen, +Gwen+Hervor, +2 Reina L1/L2, +Jessie+Jasser+Gwen L2; Type-1, Gatot S2 clock)
     "Ahmose_ViperFormation_2026-10-02": None,  # Viper Formation level 1/2/3 ladder (AV01-AV03, Type-1)
     "ArmyScale_FullPanel_2026-07": None,       # Stage 8R R4b: exp1/2/3a/4/4b/4c/5/7 + X1/X2, full panels (see below)
     "PvPLadder_v9_2026-07-04": None,           # Stage 8R R4b: the v9/v9b/v9c ladders, RELATIVE-ONLY rows (see below)
@@ -1418,6 +1419,21 @@ def main():
         json_files = sorted(folder_path.glob("*.json"))
         for jf in json_files:
             if prefixes is not None and not any(jf.name.startswith(p) for p in prefixes):
+                continue
+            # 2026-10-08: a v2 file that declares `type: 2` (a chance proc on the field) is a Type-2 record, never a
+            # Type-1 row (the first such file was G06 in Gwen_TargetDT_2026-10-08: Crystal Shield on the defender's
+            # T10 Infantry). It is listed under non_type1_records with the file's own reason; nothing is parsed from it.
+            try:
+                declared = load_json(jf).get("type")
+            except Exception:  # noqa: BLE001 - let parse_v2_file report the real failure below
+                declared = None
+            if declared == 2:
+                NON_TYPE1_RECORDS.append({
+                    "id": jf.stem, "source_path": str(jf.relative_to(WOS_SIM_ROOT.parent)).replace("\\", "/"),
+                    "type": 2,
+                    "classification": "v2 file declares type 2 (chance proc on the field); distribution check only",
+                    "why_not_type1": "the file's own classification (schema v2 `type`)",
+                    "history": "never a corpus row (builder rule since 2026-10-08)"})
                 continue
             try:
                 row = parse_v2_file(jf, folder, BASE_TABLE)

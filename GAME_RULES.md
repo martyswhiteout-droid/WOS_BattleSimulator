@@ -1337,6 +1337,48 @@ Marksmen; +10 % buff = x1.10 on every displayed Lethality).
   whose packet is NOT a percentage of its own class's attack (a flat "damage equal to X" skill) would still need its
   own row.
 
+**Gwen rung (2026-10-08, `wos_sim/data/experiments/Gwen_TargetDT_2026-10-08/`, G01 / G02, corpus rows 298-299).** Same
+instrument in the gear state (Marksman Lethality 307.0 %). G01 (no joiners) reproduces L11 exactly: 19 turns, 6 / 6
+Aisling firings, 57 S3 kills. G02 adds ONE joiner, Gwen Skill 1 level 2 ("target damage taken +10 %"), who brought a
+single Infantry while the captain held every Marksman: 18 turns, 6 / 6 firings, 52 S3 kills.
+- MEASURED: Gwen's row is PERMANENT and covers the WHOLE struck stack (the clock moved by the full 10 %: 18.77 / 1.10 =
+  17.06 -> 18; a one-unit effect would have left 19), and a joiner's skill covers the whole side whatever troop the joiner
+  brings. With a single enemy stack, "whole stack" and "all enemies" cannot be told apart; for rally purposes the row is a
+  side-wide multiplier on everything that hits the enemy front.
+- SUGGESTED (one battle, about 1.6 sigma): the bonus reaches Aisling's burst: five full firings x 9.5 x 1.10 = 52.3 (+ ~0.5
+  from the sixth firing on the dying turn) against 47.5 (+ 0.5) if it did not; observed 52. Confirmation rung: gear state +
+  Gwen L2 + one Hervor L1 -> 17 turns, five full firings, none on the dying turn: 55 kills if the burst is reached, 50 if not.
+  Fight Reina and Jessie in the same state for the three-way comparison (Jessie moves clock and burst; Reina the clock and,
+  if normal-only, not the burst).
+- Not visible: the joiner's T6 Infantry (the troop comparison shows the same 4 x Lv 7 + 100 x Lv 6 FC1 roster as G01):
+  owner to confirm whether it replaced one of the one-troop reinforcements.
+- **G03 (12:43:52, Gwen L2 + Hervor L1): 17 turns, 5 / 5 firings, 54 S3 kills.** Predicted 17 turns (18.77 / 1.155 =
+  16.25) and, with every firing on a full stack, 54.9 kills if Gwen reaches the burst against 49.9 if not: MEASURED, the
+  bonus multiplies the burst (two independent battles, each ~4 kills above the alternative, each within 1 of the
+  prediction). Engine replay (lab_engine, shield-free): burst per full firing G02 / G01 = 1.100 and G03 / G01 = 1.155
+  exactly, clock ratios 0.909 / 0.866 = the law; the catalog row (Foe all three classes, damage taken +25 % at L5,
+  permanent, product) is RECONCILED and its scope flag is cleared. The absolute level stays off (engine clock 1-2 turns
+  short, burst 14 % low): the Gatot shield and the G_w(MM) extrapolation, not the rule. Still unknown and < 0.5 % here:
+  whether her factor is its own pile (product) or adds into the damage-dealt pile.
+
+**G04 / G05 (2026-10-08 12:51 / 12:56, same gear state; corpus rows 301-302).**
+- G04, two Reina copies (S1 level 1 = +10 % and level 2 = +15 % normal-attack damage): 16 turns, 5 / 5 firings, 47 S3
+  kills. Copies ADD (+25 %: 18.77 / 1.24 = 15.1 -> 16; multiplying, x1.265, would give 15) and Reina's bonus does NOT
+  reach the burst (5 x 9.5 = 47.5 against 59 if it did): MEASURED. "Normal-attack damage" is exactly that.
+- G05, Jessie L1 + Jasser L1 (+5 % damage dealt each) + Gwen L2: 16 turns, 5 / 5 firings, 57 S3 kills. Jessie and Jasser
+  add in the damage-dealt pile beside Aisling S1 (+4 %), Gwen multiplies on top: x1.206 -> 15.6 -> 16 turns and 57.3
+  kills (MEASURED: all three reach the burst). Gwen's own factor vs the same pile (x1.192, 56.6 kills) is NOT separated
+  (0.7 of a kill): ADOPTED, < 1 % either way.
+- The participants screens show the three reinforcements as T6 Infantry (badge VI), which settles the G02 question; the
+  troop comparison groups them under the captain's "Lv 7.0" icon (the replay uses the displayed composition: a 3-troop
+  T6 / T7 difference, negligible).
+- Engine replay (lab_engine): Reina copies add (1.04 + 0.10 + 0.15) in the normal pile only, burst x1.000, clock x1.24;
+  G05 burst x1.2058 (Gwen own factor), clock x1.21: the arithmetic already matched; only provenance labels changed
+  (Reina normal-only MEASURED; Gwen permanent / whole-stack / bursts MEASURED, own-factor ADOPTED). Absolute levels stay
+  1-2 turns short and ~15 % low on the burst in all five battles (the Gatot shield, T3).
+- Rule for flags: Reina (+30 %) beats Jessie (+25 %) only while skill-credited damage is under one sixth of the side's
+  output; Jessie / Jasser and Gwen reach every burst; Gwen sits in a pile no captain fills.
+
 ## 7. Open items
 
 - Encoding consistency (flagged in audit, not yet resolved): "X deals +N% to

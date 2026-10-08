@@ -1,0 +1,426 @@
+{
+  "schema_version": 2,
+  "_type": "experiment_count",
+  "type": 1,
+  "battle_date": "2026-10-08 12:56:37",
+  "recommended_filename": "G05_MartysOtherFarm_v_Alpaca_Jessie_Jasser_GwenL2_20261008_125637.json",
+  "setup": "2000 ordinary T1 Infantry with Gatot 1/1 vs 4 ordinary T7 Infantry + 100 FC1 T6 Marksmen with Gatot 3/3/3 and Aisling 1/1/3; increased-Lethality-gear state (Marksman Lethality 307.0%) plus THREE joiners: Jessie Skill 1 level 1 (damage dealt +5%), Jasser Skill 1 level 1 (damage dealt +5%) and Gwen Skill 1 level 2 (target Damage Taken +10%).",
+  "outcome": {
+    "winner": "defender",
+    "attacker_result": "defeat",
+    "defender_result": "victory"
+  },
+  "turn_inference": {
+    "turns": 16,
+    "turns_range": [
+      16,
+      16
+    ],
+    "method": "gatot_kings_bestowal_trigger_count",
+    "clock_hero": "Gatot",
+    "cadence": "One displayed S2 trigger per Infantry attack cycle, interpreted as one turn under the existing clock convention.",
+    "trigger_count": 16,
+    "assumptions": [
+      "Both sides display the same Gatot S2 count; these are aggregate displayed counters, not counters multiplied by troop count.",
+      "Aisling S2 and S3 both trigger 5 times, consistent with floor(16/3).",
+      "Turn count is inferred from the clock convention, not directly printed."
+    ]
+  },
+  "attacker": {
+    "name": "[Lab]MartysOtherFarm",
+    "state": null,
+    "alliance": "Lab",
+    "coords": "X:765 Y:487",
+    "role": "attacker",
+    "power_loss": -2100,
+    "troops": 2000,
+    "losses": 0,
+    "injured": 700,
+    "lightly_injured": 1300,
+    "survivors": 0,
+    "kills": null,
+    "deployed_class": "Infantry",
+    "tier_display": "Lv. 1.0",
+    "t12_skill_levels": null,
+    "stats_pct": {
+      "Infantry": {
+        "Attack": 198.3,
+        "Defense": 196.3,
+        "Lethality": 10.0,
+        "Health": 2.0
+      },
+      "Lancer": {
+        "Attack": 24.8,
+        "Defense": 22.8,
+        "Lethality": 10.0,
+        "Health": 2.0
+      },
+      "Marksman": {
+        "Attack": 12.0,
+        "Defense": 10.0,
+        "Lethality": 10.0,
+        "Health": 4.0
+      }
+    },
+    "stats_capture": {
+      "attack_defense": "visible",
+      "lethality_health": "visible",
+      "notes": "All 12 percentages read directly from this report's Stat Bonuses screen (zoomed screenshot). The panels are observed values, not recalculated from the skills. The Bonus Source section of the Battle Overview names the stats source of each side: attacker [Lab]MartysOtherFarm, defender [RTS]沃草泥的馬 (the garrison owner)."
+    },
+    "lead_heroes": {
+      "Infantry": {
+        "name": "Gatot",
+        "level": 33,
+        "stars": 1
+      }
+    },
+    "hero_skills": [
+      {
+        "hero": "Gatot",
+        "slot": "Skill 1",
+        "name": "Golden Guard",
+        "level": 1,
+        "effect": "Increases his Infantry Defense by 6%.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Gatot",
+        "slot": "Skill 2",
+        "name": "King's Bestowal",
+        "level": 1,
+        "effect": "Each time his Infantry attacks, grants a shield with protection equal to Attack x 6% for 1 turn.",
+        "triggers": 16,
+        "kills": 0,
+        "status": "identified"
+      }
+    ],
+    "troop_passives_active": [
+      {
+        "class": "Infantry",
+        "skill": "Master Brawler",
+        "unlock": "T1",
+        "effect": "+10% attack damage to Lancers",
+        "applies_in_this_battle": false,
+        "reason": "Opponent fields no Lancers."
+      }
+    ],
+    "specials": []
+  },
+  "defender": {
+    "name": "[RTS]沃草泥的馬",
+    "state": null,
+    "alliance": "RTS",
+    "coords": "X:769 Y:492",
+    "role": "garrison",
+    "power_loss": 0,
+    "troops": 104,
+    "losses": 0,
+    "injured": 0,
+    "lightly_injured": 0,
+    "survivors": 104,
+    "kills": null,
+    "composition": {
+      "Infantry": {
+        "count": 4,
+        "share": 0.038461538461538464,
+        "fc_badge": null,
+        "tier_level": 7.0
+      },
+      "Marksman": {
+        "count": 100,
+        "share": 0.9615384615384616,
+        "fc_badge": 1,
+        "tier_level": 6.0
+      }
+    },
+    "tier_display": "Infantry Lv. 7.0; Marksman Lv. 6.0 with FC1 badge",
+    "t12_skill_levels": null,
+    "stats_pct": {
+      "Infantry": {
+        "Attack": 524.1,
+        "Defense": 508.9,
+        "Lethality": 109.7,
+        "Health": 109.3
+      },
+      "Lancer": {
+        "Attack": 192.7,
+        "Defense": 166.0,
+        "Lethality": 135.5,
+        "Health": 134.1
+      },
+      "Marksman": {
+        "Attack": 1010.7,
+        "Defense": 993.5,
+        "Lethality": 307.0,
+        "Health": 150.6
+      }
+    },
+    "stats_capture": {
+      "attack_defense": "visible",
+      "lethality_health": "visible",
+      "notes": "All 12 percentages read directly from this report's Stat Bonuses screen (zoomed screenshot). The panels are observed values, not recalculated from the skills. The Bonus Source section of the Battle Overview names the stats source of each side: attacker [Lab]MartysOtherFarm, defender [RTS]沃草泥的馬 (the garrison owner)."
+    },
+    "lead_heroes": {
+      "Infantry": {
+        "name": "Gatot",
+        "level": 64,
+        "stars": null
+      },
+      "Marksman": {
+        "name": "Aisling",
+        "level": 53,
+        "stars": null
+      }
+    },
+    "hero_skills": [
+      {
+        "hero": "Gatot",
+        "slot": "Skill 1",
+        "name": "Golden Guard",
+        "level": 3,
+        "effect": "Increases his Infantry Defense by 18%.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Gatot",
+        "slot": "Skill 2",
+        "name": "King's Bestowal",
+        "level": 3,
+        "effect": "Each time his Infantry attacks, grants a shield with protection equal to Attack x 18% for 1 turn.",
+        "triggers": 16,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Gatot",
+        "slot": "Skill 3",
+        "name": "Royal Legion",
+        "level": 3,
+        "effect": "Reduces enemy Attack by 15%.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Aisling",
+        "slot": "Skill 1",
+        "name": "Songs of the Ancestors",
+        "level": 1,
+        "effect": "Increases damage dealt by 4% for all troops.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Aisling",
+        "slot": "Skill 2",
+        "name": "Rock Storm",
+        "level": 1,
+        "effect": "Her Marksmen deal 30% extra damage every 3 turns; enemies' damage is reduced by 6% for 1 turn.",
+        "triggers": 5,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Aisling",
+        "slot": "Skill 3",
+        "name": "Forest Fury",
+        "level": 3,
+        "effect": "Marksman attacks deal 24% extra damage against all enemy troops every 3 turns.",
+        "triggers": 5,
+        "kills": 57,
+        "status": "identified"
+      },
+      {
+        "hero": "Jessie",
+        "slot": "Joiner [RTS]nanomart Skill 1",
+        "name": "Stand of Arms",
+        "level": 1,
+        "effect": "Increases damage dealt by 5% for all troops (level 1 of 5%/10%/15%/20%/25%).",
+        "triggers": null,
+        "kills": null,
+        "status": "identified"
+      },
+      {
+        "hero": "Jasser",
+        "slot": "Joiner [RTS]Martys Assistant Skill 1",
+        "name": "Tactical Genius",
+        "level": 1,
+        "effect": "Increases damage dealt by 5% for all troops (level 1 of 5%/10%/15%/20%/25%).",
+        "triggers": null,
+        "kills": null,
+        "status": "identified"
+      },
+      {
+        "hero": "Gwen",
+        "slot": "Joiner [RTS]Colonel Müller Skill 1",
+        "name": "Eagle Vision",
+        "level": 2,
+        "effect": "Increases the target's Damage Taken by 10% (level 2 of 5%/10%/15%/20%/25%).",
+        "triggers": null,
+        "kills": null,
+        "status": "identified"
+      }
+    ],
+    "troop_passives_active": [
+      {
+        "class": "Infantry",
+        "skill": "Master Brawler",
+        "unlock": "T1",
+        "effect": "+10% attack damage to Lancers",
+        "applies_in_this_battle": false,
+        "reason": "Opponent fields no Lancers."
+      },
+      {
+        "class": "Infantry",
+        "skill": "Bands of Steel",
+        "unlock": "T7",
+        "effect": "+10% Defense against Lancers",
+        "applies_in_this_battle": false,
+        "reason": "Attacker fields Infantry only."
+      },
+      {
+        "class": "Marksman",
+        "skill": "Ranged Strike",
+        "unlock": "T1",
+        "effect": "+10% attack damage to Infantry",
+        "applies_in_this_battle": true,
+        "reason": "Attacker fields Infantry only."
+      }
+    ],
+    "specials": [],
+    "participants": [
+      {
+        "player": "[RTS]Martys Assistant",
+        "is_captain": false,
+        "flag_hero": "Jasser",
+        "troops": 1,
+        "kills": 0,
+        "power_loss": null,
+        "rows": [
+          {
+            "troop_type": "Infantry",
+            "fc_badge": null,
+            "kills": 0,
+            "losses": 0,
+            "injured": 0,
+            "lightly_injured": 0,
+            "survivors": 1
+          }
+        ]
+      },
+      {
+        "player": "[RTS]nanomart",
+        "is_captain": false,
+        "flag_hero": "Jessie",
+        "troops": 1,
+        "kills": 0,
+        "power_loss": 0,
+        "rows": [
+          {
+            "troop_type": "Infantry",
+            "fc_badge": null,
+            "kills": 0,
+            "losses": 0,
+            "injured": 0,
+            "lightly_injured": 0,
+            "survivors": 1
+          }
+        ]
+      },
+      {
+        "player": "[RTS]Colonel Müller",
+        "is_captain": false,
+        "flag_hero": "Gwen",
+        "troops": 1,
+        "kills": 0,
+        "power_loss": 0,
+        "rows": [
+          {
+            "troop_type": "Infantry",
+            "fc_badge": null,
+            "kills": 0,
+            "losses": 0,
+            "injured": 0,
+            "lightly_injured": 0,
+            "survivors": 1
+          }
+        ]
+      }
+    ],
+    "joiner_flags": [
+      "Jasser",
+      "Jessie",
+      "Gwen"
+    ]
+  },
+  "notes": [
+    "Battle E of the target-damage-taken / joiner series (G01 baseline, G02 +1 Gwen, G03 +Gwen+Hervor, G04 +2 Reina): the same instrument plus THREE joiners, Jessie, Jasser (both damage-dealt +5%, Skill 1 level 1) and Gwen (target Damage Taken +10%, Skill 1 level 2). Source: four phone screenshots (Battle Overview; Troop Power Comparison + Stat Bonuses; Skill Details; Participants). Report timestamp 2026-10-08 12:56:37 (local, no timezone printed), battle tile X:767 Y:489; G04 was reported at 12:51:26.",
+    "Instrument: identical to wos_sim/data/experiments/Lethality_Attack_Joiners_2026-10-07 and to G01-G04 (attacker 2,000 ordinary T1 Infantry, Gatot S1/S2=1/1, Marksman hero slot vacant; defender garrison 4 Infantry shown as one Lv. 7.0 icon + 100 FC1 T6 Marksmen = 104, Gatot S1/S2/S3=3/3/3 and Aisling S1/S2/S3=1/1/3; no Lancers deployed). 'Increased Lethality gear' state of L11 (defender Marksman Lethality 307.0%). The captain skill LEVELS and effect texts are carried from that instrument (as stated by the owner); they are NOT visible on these screenshots, which show only skill icons and counters.",
+    "Owner-supplied statement, not read from the screens: the joiners are Jessie Skill 1 level 1 (+5% damage dealt), Jasser Skill 1 level 1 (+5% damage dealt) and Gwen Skill 1 level 2 (+10% target damage taken). The skill names 'Stand of Arms' (Jessie), 'Tactical Genius' (Jasser) and 'Eagle Vision' (Gwen) and the ladders 5/10/15/20/25% come from the local hero catalog (wos_sim/data/skill_display/hero_skills.json). Skill levels are not shown on any screen; the Gwen hero card is Lv. 1 while the owner states her skill level is 2, so hero level does not indicate skill level.",
+    "Participants screen (scrolled; the first card's name header is above the visible area): the three reinforcing players' hero cards read, top to bottom, (1) a purple-framed Marksman-class (bow icon) Lv. 1 card with no generation badge and no star lit, (2) under the [RTS]nanomart header a purple-framed Lancer-class (spearhead icon) Lv. 1 card with no badge and no star lit, (3) under the [RTS]Colonel Müller header an orange-framed Marksman-class Lv. 1 card with badge S5 and one lit star. Per hero_generations.json Jasser is the SR Marksman, Jessie the SR Lancer and Gwen the generation-5 Marksman, so the cards are Jasser, Jessie and Gwen; SR heroes carry no S badge. This matches the owner's list. Card (1) is assigned to [RTS]Martys Assistant from the owner's task statement and the G04 display order; its name header is not visible, so its header figures (troops, skull, fist) are not read: troops 1 and kills 0 come from its troop row (Survivors 1, Kills 0) and power_loss is null.",
+    "Each reinforcing player shows one Infantry row with the VI tier badge (= tier 6, T6): Kills 0 / Losses 0 / Injured 0 / Lightly Injured 0 / Survivors 1. The nanomart and Müller headers read troops 1, skull 0, fist 0 and a cracked-shield icon 0 (no schema field; kills and power_loss mapped from the skull and the fist). The VI badge is the tier; the schema's rows have no tier key, so T6 is recorded here only. The captain's card was not captured.",
+    "Change versus the partner baseline G01 (owner-stated: Jessie L1 + Jasser L1 + Gwen L2 joiners). Observed: Gatot S2 19 -> 16 on both sides, Aisling S2/S3 6 -> 5, Aisling S3 kills 57 -> 57 (unchanged); attacker and defender casualties identical to G01-G04; all 24 displayed panel percentages identical to G01-G04 and L11 (joiner skill effects are not folded into the displayed panel). G04 (two Reina) read 16 / 5 / 47 kills.",
+    "Skill Details counters read directly: attacker Gatot S1 1 trigger, S2 16, third row empty; defender Gatot S1 1, S2 16, S3 1; defender Aisling S1 1 (kills dash), S2 5 (kills dash), S3 5 triggers with 57 kills. Kill dashes are normalized to 0 (as in the L-series); unreported joiner counters are null. Gatot S2 agrees on both sides (16/16); floor(16/3)=5 matches both Aisling cadence counters. turn_inference is a Gatot attack-cycle gauge under the existing once-per-turn convention, not a printed battle duration. Do not multiply the displayed trigger count by troop headcount. The Aisling S3 kill count is a subset of the defender's kills, not additional casualties. A game toast ('Troops have returned to the city') is faintly visible across the Skill Details screenshot; it hides no counter.",
+    "Hero cards (Skill Details screen, zoomed): attacker Gatot Lv. 33, badge S8, one lit star of five; defender Gatot Lv. 64, badge S8, two full lit stars plus a third star about three-quarters filled; defender Aisling Lv. 53, badge S16, two full lit stars plus a third star about half filled; attacker Marksman Hero: Vacant. The partially filled stars are not whole numbers, so those stars fields are null (same readings as G02-G04). Hero experience levels (33 / 64 / 53) are distinct from skill levels. Badge numbers match hero_generations.json (Gatot generation 8, Aisling generation 16).",
+    "Attacker casualty identity: 2000 = 0 losses + 700 injured + 1300 lightly injured + 0 survivors; power loss -2,100. Defender: 104 = 0 + 0 + 0 + 104; power loss -0 (recorded 0). Attacker is left/red with the sword icon, defender right/blue with the shield icon; the report reads DEFEAT for the attacker. The Battle Overview kills figures are not printed on the captured screens: attacker.kills and defender.kills stay null (by the kills identity the defender's kills would be 700 = attacker losses + injured, but that is a derivation, not a reading).",
+    "Chief Gear Comparison and the Bonus Source / Stat Bonuses '!' popups were not captured (only the top edge of the gear section is visible), so no gear item identity and no special-bonus rows are recorded; absent specials do not establish zero buffs. The panel is recorded as displayed and is not decomposed.",
+    "The defender's roster is recorded as displayed in Troop Power Comparison: Infantry one icon Lv. 7.0 with count 4; Marksman icon Lv. 6.0 with the FC1 badge and count 100; total 104, identical to G01-G04. The Participants screen shows three joiners with one T6 (VI) Infantry each, so at least three of the four Infantry are T6 (see _validation.suspicions).",
+    "Type 1: all recorded hero effects are fixed or fixed-cadence; T7 Infantry unlocks a deterministic Defense passive, not a chance proc. T6 Marksmen are below the T7 Volley gate and FC1 is below the Crystal-proc gates. Jessie's and Jasser's Skill 1 (damage dealt) and Gwen's Skill 1 (target damage taken) are fixed percentage effects, not chance procs; the joiners' other skills are not active as joiner skills. This is a classification from visible loadouts, not a claim that repeated trials have been run."
+  ],
+  "source_images": [
+    "sources/G05_1_battle_overview.png",
+    "sources/G05_2_troop_power_stat_bonuses.png",
+    "sources/G05_3_skill_details.png",
+    "sources/G05_4_participants.png",
+    "battle_overview",
+    "troop_power_comparison",
+    "stat_bonuses",
+    "skill_details",
+    "defender_participants"
+  ],
+  "_extraction": {
+    "extracted_by": "claude (Sonnet 5.5 subagent): direct visual read of the phone screenshots, zoomed crops for the hero cards and stars",
+    "timestamp": "2026-10-08",
+    "ocr_confidence": "high",
+    "manual_overrides": [
+      "Owner statement (task message, not read from the screens): joiners Jessie Skill 1 level 1 (+5% damage dealt), Jasser Skill 1 level 1 (+5% damage dealt) and Gwen Skill 1 level 2 (+10% target damage taken); the levels are not shown on any screen.",
+      "Skill names and level values for Jessie ('Stand of Arms'), Jasser ('Tactical Genius') and Gwen ('Eagle Vision') resolved from the local hero catalog (wos_sim/data/skill_display/hero_skills.json) at the owner-stated levels, not from a tooltip; the joiners' counters are not printed.",
+      "Captain skill names, levels and effects carried from the Lethality_Attack_Joiners_2026-10-07 instrument; the screenshots show icons and counters only.",
+      "Skill kill dashes normalized to zero, as in the L-series; unreported counters are null.",
+      "Hero card stars read from zoomed crops: attacker Gatot 1 lit star (recorded 1); the defender stars are partially filled third stars (recorded null).",
+      "Participant header icons mapped: person = troops, skull = kills, fist = power loss; the cracked-shield figure (0) has no schema field.",
+      "Participant card (1) is attributed to [RTS]Martys Assistant from the owner's task statement and the G04 display order (its name header is scrolled out of view); the three heroes were identified from the class icon, the generation badge (S5 for Gwen, none for the SR heroes) and hero_generations.json."
+    ]
+  },
+  "_validation": {
+    "arithmetic_checks": "pass",
+    "missing": [
+      "attacker.state",
+      "defender.state",
+      "attacker.kills",
+      "defender.kills",
+      "defender.lead_heroes.Infantry.stars (third star partially filled: not a whole number)",
+      "defender.lead_heroes.Marksman.stars (third star partially filled: not a whole number)",
+      "defender.participants[captain 沃草泥的馬] (captain card above the visible area, not captured)",
+      "defender.participants[[RTS]Martys Assistant].name and header figures (name header scrolled out of view; attributed from the owner's statement and G04 order; power_loss null)",
+      "defender.hero_skills[Jessie, Jasser, Gwen Joiner Skill 1].level (owner-supplied; no screen shows a skill level) and triggers/kills (not reported)",
+      "participant hero cards: skill levels (the Participants screen shows hero level, generation badge and stars only)",
+      "captain skill tooltips (skill levels carried from the L-series instrument, not visible on these screenshots)",
+      "chief_gear_comparison",
+      "special_bonus_popup"
+    ],
+    "suspicions": [
+      "Validator WARNING 'participants troops sum 3 != side troops 104' is expected: only the three reinforcing players' cards were captured, not the captain's (104 - 3 = 101 would be the captain's troops by arithmetic, as in the L-series R01, but that is a derivation, not a reading).",
+      "Joiner skill levels are owner-supplied (Jessie 1, Jasser 1, Gwen 2); the Gwen hero card is Lv. 1, so hero level does not reveal skill level and the levels cannot be cross-checked on any screen.",
+      "The first participant card's name is not visible; it is attributed to [RTS]Martys Assistant from the owner's statement and the G04 order. The hero identification (Marksman SR = Jasser) rests on the class icon and the absence of a generation badge, not on a printed hero name.",
+      "Composition vs participants: the Troop Power Comparison shows Infantry as one Lv. 7.0 icon with count 4, but the Participants screen shows three joiners each with one T6 (VI) Infantry. At least three of the four Infantry are therefore T6; the 'Lv. 7.0 x 4' display (recorded as displayed) is not a per-troop tier. Martin to confirm the captain's own Infantry tier (probably 1 T7).",
+      "Aisling S3 kills read 57 here, equal to G01 (baseline) although the clock is 16 turns versus 19; single-pair observation, not rationalized.",
+      "Compared with the partner baseline G01 the only intended change is the three joiners. The panels match G01-G04 in all 24 percentages, so the 19 -> 16 turn change is a single-pair observation."
+    ]
+  }
+}

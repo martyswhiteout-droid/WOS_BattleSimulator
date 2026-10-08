@@ -859,5 +859,8 @@ class TestArmyScaleFullPanelRows:
     def test_the_type2_records_are_listed_and_are_not_rows(self):
         corpus = lg.load_corpus()
         recs = {r["id"]: r for r in corpus["non_type1_records"]}
-        assert set(recs) == {"exp3b_lancer", "exp6a_mixed_20k_run1", "exp6b_mixed_20k_run2"}
+        # the three R4b records are always listed; since 2026-10-08 a v2 file that declares `type: 2` (G06 in
+        # Gwen_TargetDT_2026-10-08, Crystal Shield on the field) is listed the same way instead of becoming a row
+        assert {"exp3b_lancer", "exp6a_mixed_20k_run1", "exp6b_mixed_20k_run2"} <= set(recs)
         assert all(r["type"] == 2 for r in recs.values()) and not set(recs) & set(CORPUS_ROWS)
+        assert all(not i.startswith("G06_") for i in CORPUS_ROWS)       # a declared Type-2 file is never a row

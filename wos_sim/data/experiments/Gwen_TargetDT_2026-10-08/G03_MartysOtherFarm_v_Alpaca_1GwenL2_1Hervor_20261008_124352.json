@@ -1,0 +1,351 @@
+{
+  "schema_version": 2,
+  "_type": "experiment_count",
+  "type": 1,
+  "battle_date": "2026-10-08 12:43:52",
+  "recommended_filename": "G03_MartysOtherFarm_v_Alpaca_1GwenL2_1Hervor_20261008_124352.json",
+  "setup": "2000 ordinary T1 Infantry with Gatot 1/1 vs 4 ordinary T7 Infantry + 100 FC1 T6 Marksmen with Gatot 3/3/3 and Aisling 1/1/3; increased-Lethality-gear state (Marksman Lethality 307.0%) plus TWO joiners: Gwen (Skill 1 Eagle Vision level 2: target Damage Taken +10%) and Hervor (Skill 1 Call For Blood, owner-supplied level 1: all-troop Lethality +5%).",
+  "outcome": {
+    "winner": "defender",
+    "attacker_result": "defeat",
+    "defender_result": "victory"
+  },
+  "turn_inference": {
+    "turns": 17,
+    "turns_range": [
+      17,
+      17
+    ],
+    "method": "gatot_kings_bestowal_trigger_count",
+    "clock_hero": "Gatot",
+    "cadence": "One displayed S2 trigger per Infantry attack cycle, interpreted as one turn under the existing clock convention.",
+    "trigger_count": 17,
+    "assumptions": [
+      "Both sides display the same Gatot S2 count; these are aggregate displayed counters, not counters multiplied by troop count.",
+      "Aisling S2 and S3 both trigger 5 times, consistent with floor(17/3).",
+      "Turn count is inferred from the clock convention, not directly printed."
+    ]
+  },
+  "attacker": {
+    "name": "[Lab]MartysOtherFarm",
+    "state": null,
+    "alliance": "Lab",
+    "coords": "X:765 Y:487",
+    "role": "attacker",
+    "power_loss": -2100,
+    "troops": 2000,
+    "losses": 0,
+    "injured": 700,
+    "lightly_injured": 1300,
+    "survivors": 0,
+    "kills": null,
+    "deployed_class": "Infantry",
+    "tier_display": "Lv. 1.0",
+    "t12_skill_levels": null,
+    "stats_pct": {
+      "Infantry": {
+        "Attack": 198.3,
+        "Defense": 196.3,
+        "Lethality": 10.0,
+        "Health": 2.0
+      },
+      "Lancer": {
+        "Attack": 24.8,
+        "Defense": 22.8,
+        "Lethality": 10.0,
+        "Health": 2.0
+      },
+      "Marksman": {
+        "Attack": 12.0,
+        "Defense": 10.0,
+        "Lethality": 10.0,
+        "Health": 4.0
+      }
+    },
+    "stats_capture": {
+      "attack_defense": "visible",
+      "lethality_health": "visible",
+      "notes": "All 12 percentages read directly from this report's Stat Bonuses screen (zoomed screenshot). The panels are observed values, not recalculated from the skills. The Bonus Source section of the Battle Overview names the stats source of each side: attacker [Lab]MartysOtherFarm, defender [RTS]沃草泥的馬 (the garrison owner)."
+    },
+    "lead_heroes": {
+      "Infantry": {
+        "name": "Gatot",
+        "level": 33,
+        "stars": 1
+      }
+    },
+    "hero_skills": [
+      {
+        "hero": "Gatot",
+        "slot": "Skill 1",
+        "name": "Golden Guard",
+        "level": 1,
+        "effect": "Increases his Infantry Defense by 6%.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Gatot",
+        "slot": "Skill 2",
+        "name": "King's Bestowal",
+        "level": 1,
+        "effect": "Each time his Infantry attacks, grants a shield with protection equal to Attack x 6% for 1 turn.",
+        "triggers": 17,
+        "kills": 0,
+        "status": "identified"
+      }
+    ],
+    "troop_passives_active": [
+      {
+        "class": "Infantry",
+        "skill": "Master Brawler",
+        "unlock": "T1",
+        "effect": "+10% attack damage to Lancers",
+        "applies_in_this_battle": false,
+        "reason": "Opponent fields no Lancers."
+      }
+    ],
+    "specials": []
+  },
+  "defender": {
+    "name": "[RTS]沃草泥的馬",
+    "state": null,
+    "alliance": "RTS",
+    "coords": "X:769 Y:492",
+    "role": "garrison",
+    "power_loss": 0,
+    "troops": 104,
+    "losses": 0,
+    "injured": 0,
+    "lightly_injured": 0,
+    "survivors": 104,
+    "kills": null,
+    "composition": {
+      "Infantry": {
+        "count": 4,
+        "share": 0.038461538461538464,
+        "fc_badge": null,
+        "tier_level": 7.0
+      },
+      "Marksman": {
+        "count": 100,
+        "share": 0.9615384615384616,
+        "fc_badge": 1,
+        "tier_level": 6.0
+      }
+    },
+    "tier_display": "Infantry Lv. 7.0; Marksman Lv. 6.0 with FC1 badge",
+    "t12_skill_levels": null,
+    "stats_pct": {
+      "Infantry": {
+        "Attack": 524.1,
+        "Defense": 508.9,
+        "Lethality": 109.7,
+        "Health": 109.3
+      },
+      "Lancer": {
+        "Attack": 192.7,
+        "Defense": 166.0,
+        "Lethality": 135.5,
+        "Health": 134.1
+      },
+      "Marksman": {
+        "Attack": 1010.7,
+        "Defense": 993.5,
+        "Lethality": 307.0,
+        "Health": 150.6
+      }
+    },
+    "stats_capture": {
+      "attack_defense": "visible",
+      "lethality_health": "visible",
+      "notes": "All 12 percentages read directly from this report's Stat Bonuses screen (zoomed screenshot). The panels are observed values, not recalculated from the skills. The Bonus Source section of the Battle Overview names the stats source of each side: attacker [Lab]MartysOtherFarm, defender [RTS]沃草泥的馬 (the garrison owner)."
+    },
+    "lead_heroes": {
+      "Infantry": {
+        "name": "Gatot",
+        "level": 64,
+        "stars": null
+      },
+      "Marksman": {
+        "name": "Aisling",
+        "level": 53,
+        "stars": null
+      }
+    },
+    "hero_skills": [
+      {
+        "hero": "Gatot",
+        "slot": "Skill 1",
+        "name": "Golden Guard",
+        "level": 3,
+        "effect": "Increases his Infantry Defense by 18%.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Gatot",
+        "slot": "Skill 2",
+        "name": "King's Bestowal",
+        "level": 3,
+        "effect": "Each time his Infantry attacks, grants a shield with protection equal to Attack x 18% for 1 turn.",
+        "triggers": 17,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Gatot",
+        "slot": "Skill 3",
+        "name": "Royal Legion",
+        "level": 3,
+        "effect": "Reduces enemy Attack by 15%.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Aisling",
+        "slot": "Skill 1",
+        "name": "Songs of the Ancestors",
+        "level": 1,
+        "effect": "Increases damage dealt by 4% for all troops.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Aisling",
+        "slot": "Skill 2",
+        "name": "Rock Storm",
+        "level": 1,
+        "effect": "Her Marksmen deal 30% extra damage every 3 turns; enemies' damage is reduced by 6% for 1 turn.",
+        "triggers": 5,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Aisling",
+        "slot": "Skill 3",
+        "name": "Forest Fury",
+        "level": 3,
+        "effect": "Marksman attacks deal 24% extra damage against all enemy troops every 3 turns.",
+        "triggers": 5,
+        "kills": 54,
+        "status": "identified"
+      },
+      {
+        "hero": "Gwen",
+        "slot": "Joiner Skill 1",
+        "name": "Eagle Vision",
+        "level": 2,
+        "effect": "Increases the target's Damage Taken by 10% (level 2 of 5%/10%/15%/20%/25%).",
+        "triggers": null,
+        "kills": null,
+        "status": "identified"
+      },
+      {
+        "hero": "Hervor",
+        "slot": "Joiner Skill 1",
+        "name": "Call For Blood",
+        "level": 1,
+        "effect": "Increases Lethality by 5% for all troops.",
+        "triggers": null,
+        "kills": null,
+        "status": "identified"
+      }
+    ],
+    "troop_passives_active": [
+      {
+        "class": "Infantry",
+        "skill": "Master Brawler",
+        "unlock": "T1",
+        "effect": "+10% attack damage to Lancers",
+        "applies_in_this_battle": false,
+        "reason": "Opponent fields no Lancers."
+      },
+      {
+        "class": "Infantry",
+        "skill": "Bands of Steel",
+        "unlock": "T7",
+        "effect": "+10% Defense against Lancers",
+        "applies_in_this_battle": false,
+        "reason": "Attacker fields Infantry only."
+      },
+      {
+        "class": "Marksman",
+        "skill": "Ranged Strike",
+        "unlock": "T1",
+        "effect": "+10% attack damage to Infantry",
+        "applies_in_this_battle": true,
+        "reason": "Attacker fields Infantry only."
+      }
+    ],
+    "specials": [],
+    "participants": [],
+    "joiner_flags": [
+      "Gwen",
+      "Hervor"
+    ]
+  },
+  "notes": [
+    "Battle C of the Gwen target-damage-taken series: the same instrument as G01 and G02 plus TWO joiners, Gwen and Hervor. Source: three phone screenshots (Battle Overview; Troop Power Comparison + Stat Bonuses; Skill Details). Report timestamp 2026-10-08 12:43:52 (local, no timezone printed), battle tile X:767 Y:489. G02 (+1 Gwen L2) was reported at 12:31:04 and G01 (baseline, no hero-bearing joiners) at 12:32:59, so G03 was fought about 11 to 13 minutes after them.",
+    "Instrument: identical to wos_sim/data/experiments/Lethality_Attack_Joiners_2026-10-07 (attacker 2,000 ordinary T1 Infantry, Gatot S1/S2=1/1, Marksman hero slot vacant; defender garrison 4 ordinary T7 Infantry + 100 FC1 T6 Marksmen = 104, Gatot S1/S2/S3=3/3/3 and Aisling S1/S2/S3=1/1/3; no Lancers deployed). This report is in the 'increased Lethality gear' state of L11 (defender Marksman Lethality 307.0%). The captain skill LEVELS and effect texts are carried from that instrument (the L-series tooltips and README, as stated by the owner); they are NOT visible on these screenshots, which show only skill icons and counters.",
+    "Owner-supplied statement, not read from the screens: the defender has TWO joiners, Gwen Skill 1 level 2 (Eagle Vision: increases the target's Damage Taken by +10%) and Hervor Skill 1 (Call For Blood: increases Lethality by 5% for all troops). The Hervor LEVEL is recorded as owner-supplied 1 because the owner's Hervors were level 1 in the Lethality ladder (L02, L03, L04, L12) and no screen of this report shows a joiner skill level; it is an assumption carried from the owner's roster, not a reading. The Gwen name and level-2 value (5/10/15/20/25%) and the Hervor name and level-1 value (5/10/15/20/25%) come from the local hero catalog (wos_sim/data/skill_display/hero_skills.json); neither joiner skill has printed counters on the Skill Details screen (triggers/kills null).",
+    "The participants list was not captured, so the joiners' player identities, slot order, per-player troops and kills are unknown. joiner_flags ['Gwen','Hervor'] is the owner's statement; the order Gwen then Hervor is the order the owner named them, not a screen-confirmed slot order. The owner stated no joiner troop composition for this battle.",
+    "Change versus the partner baseline G01 (owner-stated): add one Gwen joiner (Skill 1 L2, +10% target damage taken) and one Hervor joiner (Skill 1, +5% Lethality all troops). Observed: Gatot S2 19 -> 17 on both sides (G02 with Gwen alone: 18), Aisling S2/S3 6 -> 5 (G02: 6), Aisling S3 kills 57 -> 54 (G02: 52); all 24 displayed panel percentages are identical to G01, G02 and L11. As in the L-series (L01-L03 share Marksman Lethality 247.2%), a joiner's skill effect is not folded into the displayed panel, so the Hervor +5% Lethality does not appear in the 307.0% Marksman Lethality reading.",
+    "Skill Details counters read directly: attacker Gatot S1 1 trigger, S2 17, third row empty; defender Gatot S1 1, S2 17, S3 1; defender Aisling S1 1 (kills dash), S2 5 (kills dash), S3 5 triggers with 54 kills. Kill dashes are normalized to 0 (as in the L-series); unreported joiner counters are null. Gatot S2 agrees on both sides (17/17); floor(17/3)=5 matches both Aisling cadence counters. turn_inference is a Gatot attack-cycle gauge under the existing once-per-turn convention, not a printed battle duration. Do not multiply the displayed trigger count by troop headcount. The Aisling S3 kill count is a subset of the defender's kills, not additional casualties.",
+    "Hero cards (Skill Details screen, zoomed): attacker Gatot Lv. 33, badge S8, one lit star of five; defender Gatot Lv. 64, badge S8, two full lit stars plus a third star about three-quarters filled; defender Aisling Lv. 53, badge S16, two full lit stars plus a third star about half filled; attacker Marksman Hero: Vacant. The partially filled stars are not whole numbers, so those stars fields are null (same readings as G02). Hero experience levels (33 / 64 / 53) are distinct from skill levels. Badge numbers match wos_sim/data/hero_generations.json (Gatot generation 8, Aisling generation 16).",
+    "Attacker casualty identity: 2000 = 0 losses + 700 injured + 1300 lightly injured + 0 survivors; power loss -2,100. Defender: 104 = 0 + 0 + 0 + 104; power loss -0 (recorded 0). Attacker is left/red with the sword icon, defender right/blue with the shield icon; the report reads DEFEAT for the attacker. The Battle Overview kills figures are not printed on the captured screens: attacker.kills and defender.kills stay null (by the kills identity the defender's kills would be 700 = attacker losses + injured, but that is a derivation, not a reading).",
+    "Chief Gear Comparison and the Bonus Source / Stat Bonuses '!' popups were not captured (only the top edge of the gear section is visible), so no gear item identity and no special-bonus rows are recorded; absent specials do not establish zero buffs. The panel is recorded as displayed and is not decomposed.",
+    "The defender's roster is recorded as displayed in Troop Power Comparison: Infantry one icon Lv. 7.0 with count 4; Marksman icon Lv. 6.0 with the FC1 badge and count 100; total 104, identical to G01 and G02. No joiner troop icon distinct from the captain's roster is visible (see _validation.suspicions).",
+    "Type 1: all recorded hero effects are fixed or fixed-cadence; T7 Infantry unlocks a deterministic Defense passive, not a chance proc. T6 Marksmen are below the T7 Volley gate and FC1 is below the Crystal-proc gates. Gwen's Skill 1 (target damage taken) and Hervor's Skill 1 (all-troop Lethality) are fixed percentage effects, not chance procs, so neither changes the classification. This is a classification from visible loadouts, not a claim that repeated trials have been run."
+  ],
+  "source_images": [
+    "sources/G03_1_battle_overview.png",
+    "sources/G03_2_troop_power_stat_bonuses.png",
+    "sources/G03_3_skill_details.png",
+    "battle_overview",
+    "troop_power_comparison",
+    "stat_bonuses",
+    "skill_details"
+  ],
+  "_extraction": {
+    "extracted_by": "claude (Sonnet 5.5 subagent): direct visual read of the phone screenshots, zoomed crops for the hero cards and stars",
+    "timestamp": "2026-10-08",
+    "ocr_confidence": "high",
+    "manual_overrides": [
+      "Owner statement (task message, not read from the screens): the defender has two joiners, Gwen Skill 1 level 2 (+10% target damage taken) and Hervor Skill 1; the Hervor level is recorded as owner-supplied 1 (the owner's Hervors were level 1 in the Lethality ladder), not read from any screen.",
+      "Gwen skill name 'Eagle Vision' and its level-2 value (+10%), and Hervor skill name 'Call For Blood' and its level-1 value (+5% Lethality all troops), resolved from the local hero catalog (wos_sim/data/skill_display/hero_skills.json) at the owner-stated levels, not from a tooltip; the joiners' counters are not printed.",
+      "Captain skill names, levels and effects carried from the Lethality_Attack_Joiners_2026-10-07 instrument; the screenshots show icons and counters only.",
+      "Skill kill dashes normalized to zero, as in the L-series; unreported counters are null.",
+      "Hero card stars read from zoomed crops: attacker Gatot 1 lit star (recorded 1); the defender stars are partially filled third stars (recorded null)."
+    ]
+  },
+  "_validation": {
+    "arithmetic_checks": "pass",
+    "missing": [
+      "attacker.state",
+      "defender.state",
+      "attacker.kills",
+      "defender.kills",
+      "defender.lead_heroes.Infantry.stars (third star partially filled: not a whole number)",
+      "defender.lead_heroes.Marksman.stars (third star partially filled: not a whole number)",
+      "defender.participants (participants list not captured)",
+      "defender.joiner_flags (participants list not captured; ['Gwen','Hervor'] is the owner's statement)",
+      "captain skill tooltips (skill levels carried from the L-series instrument, not visible on these screenshots)",
+      "chief_gear_comparison",
+      "special_bonus_popup",
+      "defender.hero_skills[Gwen Joiner Skill 1].triggers/kills (not reported)",
+      "defender.hero_skills[Hervor Joiner Skill 1].level (owner-supplied 1, not visible) and triggers/kills (not reported)",
+      "defender.hero_skills[Gwen, Hervor].joiner player identity and slot order (participants list not captured)",
+      "defender.composition: joiner troop composition not stated by the owner and not distinguishable in Troop Power Comparison"
+    ],
+    "suspicions": [
+      "Hervor joiner level is an assumption carried from the owner's roster (level 1 in the Lethality ladder), not a screen reading; if the Hervor used here is not level 1, the +5% Lethality value is wrong.",
+      "Compared with the partner baseline G01 the only intended changes are the Gwen and Hervor joiners. The panels match G01 and G02 in all 24 percentages (neither joiner skill appears in the stat panel), so the 19 -> 17 turn change and the Aisling S3 kills 57 -> 54 are single-pair observations; Aisling S3 kills across G01/G02/G03 (57/52/54) are not monotonic in the number of joiner effects.",
+      "The Troop Power Comparison of this report shows the same roster as G01 and G02 (Infantry one Lv. 7.0 icon count 4, Marksmen Lv. 6.0 FC1 count 100, total 104) with no separate joiner troop icons, so the joiners' troops are not visible; Martin to confirm what the two joiners actually deployed."
+    ]
+  }
+}

@@ -131,6 +131,13 @@ NORMAL_CHANNEL_ROWS = {
                            "consistent with the reading, not decisive",
 }
 
+#: NORMAL-channel rows whose "does not lift a burst" reading was MEASURED on a Kills row (G04, 2026-10-08,
+#: GAME_RULES s.6v): two Reina S1 copies (+10 % and +15 % normal-attack damage, adding to +25 %) moved the clock
+#: 19 -> 16 turns and left Aisling's S3 burst at 5 x 9.5 = 47 kills (x1.000; x1.24 would have given 59).
+NORMAL_ONLY_MEASURED = {
+    ("reina", "skill_1"): "G04 (2026-10-08): +25 % normal-attack damage from two adding copies, burst x1.000, clock x1.24",
+}
+
 #: eval-R2 condition 1 -- the only skills on which "copies of a timed / chance skill share ONE status" was MEASURED
 SHARED_STATUS_MEASURED = {
     ("ahmose", "skill_1"): "Norah_Ahmose ladder A01-A06 (1, 2, 3 copies: 673 / 673 / 673)",
@@ -342,7 +349,12 @@ def channel_of(skill, row, level_row_=None) -> tuple:
         if amount < 0:
             return ("damage-taken cut: one pooled divisor per (side, class, channel), per-turn schedule",
                     "MEASURED" if -amount <= lab.SKILLS[("ahmose", 1)].ladder[2] + lab.EPS else "ADOPTED")
-        return ("damage-taken increase ('takes more'): product", "ADOPTED")
+        # G02 / G03 / G05 (2026-10-08, GAME_RULES s.6v): Gwen S1 L2 (+10 %) as the only joiner moved the clock by
+        # the full 10 % (19 -> 18 turns) and Aisling's S3 burst by 1.10 and 1.155 (with Hervor): the row is PERMANENT,
+        # covers the whole struck stack and multiplies bursts (MEASURED).  Own factor vs adding into the damage-dealt
+        # pile is not separated by those rows (< 1 % apart): the product form stays ADOPTED.
+        return ("damage-taken increase ('takes more'): permanent whole-stack factor that multiplies bursts too "
+                "(MEASURED G02 / G03 / G05); own factor rather than the damage-dealt pile", "ADOPTED")
     if row.attribute in (SkillAttribute.DAMAGE_DEALT, SkillAttribute.CRIT_RATE):
         if amount < 0:
             return ("damage-dealt cut: its own pooled divisor", "ADOPTED")
@@ -602,8 +614,9 @@ class Channels:
                                "ASSUMED", NORMAL_CHANNEL_ROWS.get(key, "the catalog puts the row on the NORMAL "
                                                                        "channel; no report checked"))
                 if any(deals_damage(o.skill) and o.skill.side == b.skill.side for o in self.built):
+                    normal_only_status = "MEASURED" if key in NORMAL_ONLY_MEASURED else "ASSUMED"
                     self.prov.rule(f"{b.skill.side}: a NORMAL-channel increase does not lift a burst fired on the "
-                                   "same turn (the burst is on the SKILLS channel)", "ASSUMED",
+                                   "same turn (the burst is on the SKILLS channel)", normal_only_status,
                                    "L01-L12: Aisling S3's row is 24 % of a normal Marksman event to within ~15 % "
                                    "(GAME_RULES s.6v); S2 lifting the burst (x 1.30) is not separable while the "
                                    "Gatot shield's share of the burst is unknown")

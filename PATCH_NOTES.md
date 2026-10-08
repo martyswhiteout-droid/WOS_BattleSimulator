@@ -2,6 +2,17 @@
 
 Newest first. Engine changes carry their gate results (`py -m wos_sim.backtest` = G12, `py -m pytest wos_sim`, `py -m wos_sim.regression`).
 
+## 2026-10-08 -- Gwen / Reina / Jessie-Jasser rungs (G01-G05): labels only in lab_engine, five Type-1 reports
+
+Reports: `wos_sim/data/experiments/Gwen_TargetDT_2026-10-08/` (G01 baseline = L11 replicated; G02 Gwen L2; G03 Gwen L2 +
+Hervor L1; G04 two Reina copies L1 + L2; G05 Jessie L1 + Jasser L1 + Gwen L2), corpus rows 298-302. Measured (GAME_RULES
+6v): Gwen's "target damage taken" is permanent, covers the whole struck stack and multiplies bursts; Reina's normal-attack
+damage does not reach bursts; copies of Reina, Jessie / Jasser add in one pile; a joiner's skill covers the whole side
+whatever troop the joiner brings. Engine replay matched every ratio (burst x1.100 / x1.155 / x1.000 / x1.206; clocks the
+law's), so `lab_engine/heroes.py` changes only provenance labels: `NORMAL_ONLY_MEASURED` (Reina S1: the "does not lift a
+burst" rule is MEASURED), the damage-taken-increase rule text (MEASURED permanent / whole-stack / bursts; own factor
+ADOPTED). No arithmetic moved; gates unchanged.
+
 ## 2026-10-08 (latest) — Own-event bursts measured (ladder L01-L12); Aisling S2 is not a packet; R07 corpus correction; lab engine only
 
 **Lab engine, one catalog channel and the corpus; no router, app, gate or baseline change, and the army engine's

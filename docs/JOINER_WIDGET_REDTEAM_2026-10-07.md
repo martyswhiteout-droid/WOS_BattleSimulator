@@ -336,3 +336,69 @@ Enemy change vs section 4: Gisela enters S1 and S2 because the owner's S3 garris
 
 Still outside the model: the Gatot shield, T12 skills, panels other than the owner's own, healing / reinforcement between
 rallies, the real proc variance (about one skill level). OPEN rows used only in the OPEN tier.
+
+## 12. Owner constraint (2026-10-08): no Defense / Health flags on rallies; "conventional" fours
+
+The owner will not field Gisela / Gatot or Eleonora / Patrick on rallies (rarely done, frowned upon), finds Gregory odd,
+and asks for Hank in S1. Re-read of the single-flag tables (`final/singles_*_proc.csv`, procs on, robust divisor / signed):
+- A rally's total damage before it dies is rate x lifetime, so a +25 % Health flag and a +25 % Lethality flag are worth the
+  same to a suicide rally in principle; the model's defensive edge (0.01-0.03 in ln B, under one or two skill levels under
+  the divisor reading) comes from the game's points (Gisela +30 vs +25) and from the enemy garrison's Ligeia cutting our
+  Defense (the signed-sum reading makes a Defense buff worth +0.28 there: Test E decides whether that is real).
+- Hank in S1: +0.119 against Gregory +0.139, Mia +0.125, Seo-yoon / Fred +0.122: within one skill level. Ursar S2 (Lancer +
+  Marksman Lethality +30 %, modelled as permanent) dilutes him; if the buff is really on half the time he is +0.13-0.14.
+Conventional fours (offensive buffs, enemy cuts, Nora and Mia allowed; one flag per pile), with the loss against the model
+optimum:
+
+| Set | Conventional four | Sum of gains div / signed | Model optimum (section 11) | Loss div / signed |
+|---|---|---|---|---|
+| S1 5-1-4 | Reina (or Jessie), Nora, Ligeia, Hank | +0.540 / +0.568 | Gisela, Gregory, Ligeia, Nora +0.559 / +0.770 | 0.02 / 0.20 |
+| S1 alt | Reina (or Jessie), Nora, Ligeia, Mia | +0.546 / +0.574 | | 0.01 / 0.20 |
+| S2 5-1-4 | Hank, Ligeia, Mia, Seo-yoon | +0.546 / +0.579 | Gisela, Hank, Ligeia, Gregory +0.580 / +0.755 | 0.03 / 0.18 |
+| S3 garrison | unchanged (defensive flags are normal in a garrison) | | Hank, Seo-yoon, Gisela, Nora +0.546 / +0.727 | - |
+| S4 softener | Mia + Ligeia, Elif, Seo-yoon (or Hervor) | +0.620 / +0.642 | Mia + Gisela, Eleonora, Ligeia +0.665 / +0.840 | 0.045 / 0.20 (about 4-5 % fewer Infantry kills) |
+| S4 without Elif | Mia + Ligeia, Seo-yoon, Hervor | +0.581 / +0.625 | | 0.08 (about 8 % fewer kills) |
+
+Sums of single-flag gains (different piles: no dilution); greedy totals differ by < 0.02. Verdict: the conventional fours
+cost about one skill level under the divisor reading and are a legitimate choice; the 0.2 loss under the signed reading is
+the Test-E question, the one lab test that would justify Gisela on a rally.
+
+**Addendum (owner, 2026-10-08): Reina vs Jessie, and one four for S1 and S2.**
+- Reina's +30 % is NORMAL-attack damage; Jessie's +25 % is all damage dealt (the ladder showed a damage-dealt flag moves a
+  burst one-for-one; a Reina rung has not been fought, and the game credits bursts to the skill's Kills row, so the natural
+  reading is that Reina does not reach them). Break-even: Reina wins while skill-credited damage is under about one sixth of
+  the side's damage (0.30 x (1 - b) = 0.25 -> b = 1/6; the same 1/6 with Dominic's +20 in the pile). The real reports put
+  skill-credited kills at 7-20 % of casualties, so S1 / S2 sit on the line and Aisling's S3 is clearly above it: Jessie-type
+  for burst-heavy captains, Reina for normal-hit captains, Jessie if one rule is wanted (never worse by more than 5 points).
+  One-battle test: the Lethality-ladder instrument with Reina as the joiner, reading the S3 Kills row.
+- One conventional four for both rallies (max-min over S1 and S2, one flag per pile): **Hank, Ligeia, Mia, Nora** = S1
+  +0.522 / +0.550, S2 +0.545 / +0.538 (vs each set's own conventional best +0.546 / +0.546): S1 gives up one skill level, S2
+  nothing. Same 5-1-4 shape in both, so the rally differs only by its captain.
+
+**Addendum 2 (owner, 2026-10-08): Jessie vs Gwen; Sergey / Walis Bokan / Karol / Fred for S3; the owner's shared four.**
+- Jessie (+25 % own damage dealt, all damage) and Gwen (+25 % damage taken by the target, row OPEN) are the same size but
+  in different piles: Jessie sits in the own damage-dealt pile beside Dominic S1 / S3 and Viveca S3 (diluted in S2 / S4),
+  Gwen in the enemy damage-taken pile (empty, multiplies everything) IF her row is all-enemy and permanent; if it is the one
+  struck unit she is worth nothing at army scale. Test: a three-rung damage-flag ladder on the Lethality instrument (Jessie,
+  Gwen, Reina as the joiner), reading the clock AND the Aisling S3 Kills row: Jessie moves both; Gwen moves both (all-enemy)
+  or neither (one unit); Reina moves the clock and, if normal-only, not the Kills row.
+- S3 candidates by pile (procs on, robust divisor / signed): Fred enemy Lethality -20 % (enemy-stat pile, empty) +0.121 /
+  +0.114; Walis Bokan enemy damage dealt -20 % (enemy damage-dealt pile, empty; the catalog row reads "Lumak Bokan")
+  +0.114; Karol = Sergey own damage taken -20 % (own damage-taken pile, filled by Seigel S3 + Estrella S3 on the Infantry)
+  +0.089. Fred + Walis may be run together (different piles). Conventional S3 four without Gisela / Nora: Hank, Seo-yoon,
+  Fred, Walis Bokan +0.515 (model optimum +0.546).
+- Owner's shared four Hendrik, Mia, Hank, Jessie: S1 +0.518 (best conventional +0.546), S2 +0.533 (+0.546): one skill level
+  or less. In S4 Hank is a captain (use Hervor) and Jessie is diluted by Dominic's two damage rows (+0.156): Mia + Hendrik,
+  Hervor, Elif (+0.219) or Seo-yoon (+0.180) is better than Jessie there. Nora withdrawn from the shared four at the owner's
+  request (her rows duplicate Dominic S3 in S2 / S4; S1 +0.143 -> Jessie +0.139 is a wash).
+
+**Addendum 3 (2026-10-08, G01 / G02):** Gwen's row is MEASURED permanent and whole-stack (the clock moved by her full
+10 %), so she leaves the OPEN tier: at level 5 a side-wide x1.25 in a pile nobody else fills, better than Jessie where
+Dominic's rows dilute the damage-dealt pile (S2, S4) and equal in S1. Burst reach suggested (52 vs 48), confirmation rung
+named in GAME_RULES 6v. Shared conventional four for S1 / S2: Hendrik, Mia, Hank, Gwen; S4: Mia, Hendrik, Hervor, Gwen or
+Elif.
+
+**Addendum 4 (2026-10-08, G04 / G05):** Reina is normal-attack only (burst x1.000 under +25 %; copies add) and Jessie /
+Jasser / Gwen all reach the burst (x1.206 in one battle) -- the Reina-vs-Jessie rule in Addendum 2 is MEASURED. Gwen's
+own-pile reading is consistent (57 vs 56.6 for the same-pile reading: not separable). Shared conventional four for S1 / S2
+stays Hendrik, Mia, Hank, Gwen; Reina only for captains whose skill-credited damage is under one sixth of output.
