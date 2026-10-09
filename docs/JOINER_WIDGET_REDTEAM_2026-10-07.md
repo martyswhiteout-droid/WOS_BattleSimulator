@@ -402,3 +402,10 @@ Elif.
 Jasser / Gwen all reach the burst (x1.206 in one battle) -- the Reina-vs-Jessie rule in Addendum 2 is MEASURED. Gwen's
 own-pile reading is consistent (57 vs 56.6 for the same-pile reading: not separable). Shared conventional four for S1 / S2
 stays Hendrik, Mia, Hank, Gwen; Reina only for captains whose skill-credited damage is under one sixth of output.
+
+**Addendum 5 (2026-10-09, the 1033-turn instrument, GAME_RULES 6v):** Gwen and Jasser are separate piles (product,
+MEASURED): the shared four Hendrik, Mia, Hank, Gwen keeps Gwen at her full x1.25 beside any damage-dealt flag. Sonya's
+"Damage +20 %" adds into the captain's extra-damage rows (x1.14-1.17 beside Aisling; ~x1.20 beside a captain with no
+bursts): below Jasser / Jessie beside burst captains. Wayne L3 is a separate x1.13-1.15 (level 5 would be ~x1.25 by the
+text, 100 % every 4 turns: OPEN until fought). All damage multipliers over-deliver ~1.5 % on the clock (open structural
+item; ratios between flags unaffected).

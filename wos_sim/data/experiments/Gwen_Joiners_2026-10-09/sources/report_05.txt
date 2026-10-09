@@ -1,0 +1,110 @@
+1x Level 5 Jasser + 1x Leve 5 Sonya
+Skill Details
+X:767Y:489
+2026-10-0900:20:19
+Gatot
+Gatot
+Battle Overview
+Triggered
+Kills
+Kills
+Triggered
+VICTORY!
+659
+659
+[RTS]Mr Garvey
+[Lab]Colonel Muller
+X:770Y:488
+X768Y:487
+5.250
+255
+14
+Troops
+5,000
+L.80
+Marksman Hero:
+0
+Losses
+Aisling
+Sh
+O
+Injured
+1,750
+Kills
+Kills
+Triggered
+0
+Lightly Injured
+3,250
+14
+Survivors
+D
+219
+219
+195
+Lv.L0
+.5.0
+Lv.1.0
+10
+5,000
+[RTS]Mr Garvey
+Stat Bonuses
+1
++1228.9%
+Infantry Attack
++491.0%
+口
++1173.1%
+Infantry Defense
++491.7%
+[RTS]minimart
+10
++417.4%
+Infantry Lethality
++122.0%
+1,750
+口
++370.4%
+Infantry Health
++110.7%
+[RTS]AA Ron
++631.7%
+Lancer Attack
++189.1%
+2
++539.9%
+Lancer Defense
++179.2%
++442.5%
+Lancer Lethality
++115.3%
+08.7
++410.2%
+Lancer Health
++104.6%
+***章
++1689.9%
+Marksman Attack
++189.1%
+Lightly
+Kills
+Losses
+Injured
+Survivors
+Injured
++1590.1%
+Marksman Defense
++184.2%
++525.4%
+Marksman Lethality
++131.2%
+口
+0
+0
+0
+2
++442.5%
+Marksman Health
++122.6%
+[RTS]TaMouThee
+21

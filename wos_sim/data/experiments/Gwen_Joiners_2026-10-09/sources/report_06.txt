@@ -1,0 +1,130 @@
+1x Level 5 Sonya +
+1 Level 4 Hendrik
+X:767Y:489
+2026-10-0900:22:22
+Skill Details
+Gatot
+Gatot
+BattleOverview
+Triggered
+Kills
+Kills
+Triggered
+VICTORY!
+717
+717
+[RTS]Mr Garvey
+[LablColonel Muller
+X:770Y:488
+X:768Y:487
+282
+-5,250
+Marksman Hero:
+13
+Troops
+5,000
+Aisling
+0
+Losses
+0
+Triggered
+Kills
+Kills
+Triggered
+O
+Injured
+1,750
+0
+Lightly Injured
+3,250
+239
+13
+Survivors
+0
+239
+196
+[RTS]Mr Garvey
+LV.1.O
+Lv.1.0
+5,000
+81
+3
+10
+Stat Bonuses
+[RTS]minimart
+10
+-1228.9%
+Infantry Attack
++491.0%
+1,750
+-1173.1%
+Infantry Defense
+491.7%
++417.4%
+Infantry Lethality
++122.0%
+370.4%
+Infantry Health
++110.7%
+Lightly
+Kills
+Losses
+Injured
+Survivors
+Injured
++631.7%
+Lancer Attack
++189.1%
+1,750
+0
+0
+0
+10
+%6655+
+Lancer Defense
++179.2%
+[RTS]TaMouThee
++442.5%
+Lancer Lethality
++115.3%
++410.2%
+Lancer Health
++104.6%
+口
+口
+-1689.9%
+Marksman Attack
++189.1%
+肉.8D
+P
+-1590.1%
+Marksman Defense
++184.2%
++525.4%
+Marksman Lethality
++131.2%
+Lightly
+Kills
+Losses
+Injured
+Survivors
+Injured
++442.5%
+Marksman Health
++122.6%
+0
+0
+0
+[RTS]AA Ron
+Lv.00
+S
+Lightly
+Kills
+Losses
+Injured
+Survivors
+Injured
+口
+0
+0
+0

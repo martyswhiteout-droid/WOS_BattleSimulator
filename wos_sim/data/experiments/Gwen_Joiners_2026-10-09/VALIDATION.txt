@@ -1,0 +1,10 @@
+G01: PASS schema, arithmetic, participant sums, troop tiers, role mapping, fixed captain skills, joiner levels, cadence cross-checks. Type 2.
+G02: PASS schema, arithmetic, participant sums, troop tiers, role mapping, fixed captain skills, joiner levels, cadence cross-checks. Type 2.
+G03: PASS schema, arithmetic, participant sums, troop tiers, role mapping, fixed captain skills, joiner levels, cadence cross-checks. Type 2.
+G04: PASS schema, arithmetic, participant sums, troop tiers, role mapping, fixed captain skills, joiner levels, cadence cross-checks. Type 2.
+G05: PASS schema, arithmetic, participant sums, troop tiers, role mapping, fixed captain skills, joiner levels, cadence cross-checks. Type 2.
+DATA REVIEW: G05 has an additional Infantry (A A Ron sends two): exact extra FC level pending user confirmation. Troop count differs from the stated fixed control.
+G06: PASS schema, arithmetic, participant sums, troop tiers, role mapping, fixed captain skills, joiner levels, cadence cross-checks. Type 2.
+G07: PASS schema, arithmetic, participant sums, troop tiers, role mapping, fixed captain skills, joiner levels, cadence cross-checks. Type 2.
+G08: PASS schema, arithmetic, participant sums, troop tiers, role mapping, fixed captain skills, joiner levels, cadence cross-checks. Type 2.
+OPEN: confirm FC6/FC8 player ownership, and G05 extra Infantry FC. Counts are internally consistent and retained as printed.

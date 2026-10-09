@@ -1,0 +1,176 @@
+Baseline - No joiners
+X:767Y:489-
+2026-10-0900:13:16
+Golden Guard Lv.5
+Skill Details
+Golden Guard Lv.2
+Gatot commands his troops with
+imperial guard tactics, increasing his
+Gatot commands his troops with
+Gatot
+Gatot
+Infantry's Defense by 30%.
+imperial guard tactics, increasing his
+Battle Overview
+Infantry's Defense by 12%.
+King's Bestowal Lv.5
+Triggered
+Kills
+Kills
+Triggered
+King'sBestowal Lv.2
+The great kings blesses Gatot's Infantry
+The great kings blesses Gatot's Infantry,
+VICTORY!
+granting Infantry a Shield with
+granting Infantry a Shield with
+1,03
+1,03
+protection equal toAttack30%each
+protection equal to Attack12%each
+[RTS]Mr Garvey
+[Lab]Colonel Muller
+E
+E
+time they attack,for 1 turn.
+time they attack, for 1 turn.
+X:770Y:488
+X768Y:487
+Royal Legion Lv. 2
+Royal Legion Lv. 5
+5.250
+Gatot's formidable legion instills fear in
+Gatot'sformidablelegion instillsfear in
+13
+Troops
+5,000
+enemies,reducing their Attackby 10%.
+enemies,reducing their Attack by 25%.
+80
+Marksman Hero:
+Aisling
+Losses
+0
+Crystal Shield
+Sd
+0
+Injured
+1,750
+The Fire Crystal energy attached to the
+Triggered
+Kills
+Kills
+Triggered
+surface makes the shield impregnable
+0
+Lightly Injured
+3,250
+and grants it a 37.5% chance of
+13
+Survivors
+offsetting 36 damage.
+344
+Songs of the Ancestors Lv.1
+344
+206
+LV.1.0
+Lv.1.0
+E
+10
+5,000
+Aisling's knowledge of the tribal
+harmonies of nature enthrall her
+Stat Bonuses
+[RTS]MrGarvey
+troops,increasing their damage dealt by
+-1228.9%
++491.0%
+4%.
+Infantry Attack
+0
+-1173.1%
+InfantryDefense
+491.7%
+RockStorm Lv.1
++417.4%
+Infantry Lethality
++122.0%
+An expert in the use of long-range
+Forest warfare, Aisling's Marksmen deal
++370.4%
+InfantryHealth
++110.7%
+Lightiy
+30% extra damage every 3 turns while
+Kills
+LOsses-
+Injured
+Survivors
+Injured
++631.7%
+Lancer Attack
++189.1%
+exhausted enemies are forced to reduce
+their damage by 6% for 1 turn.
+0
+%6655
+Lancer Defense
++179.2%
+Forest Fury Lv.4
+[RTS]AA Ron
++442.5%
+Lancer Lethality
++115.3%
+温
+Aisling embodies the fury of the forest
++410.2%
+Lancer Health
++104.6%
+at a distance, granting Marksman
+attacks 32% extra damage against all
++1689.9%
+Marksman Attack
++189.1%
+enemy troops every 3 turns.
+-1590.1%
+Marksman Defense
++184.2%
+Lightiy
+Kills
+Losses
+injured
+Survivorl
+Injured
++525.4%
+Marksman Lethality
++131.2%
+0
+0
++122.6%
+0
++442.5%
+Marksman Health
+[RTS]TaMouThee
+1
+Lightly
+Kills
+Losses
+Injured
+Survivors
+Injured
+0
+0
+[RTS]minimart
+10
+1,750
+0
+Lightly
+Kills
+LosseS
+Injured
+Survivors
+Injured
+1,750
+0
+0
+10

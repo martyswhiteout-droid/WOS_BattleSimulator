@@ -1,0 +1,112 @@
+1x Level 3 Wayne +
+1x Level 5 Jasser
+Skill Details
+X:767Y:489
+2026-10-0900:25:2
+Gatot
+Gatot
+Battle Overview
+Triggered
+Kills
+Kills
+Triggered
+VICTORY!
+712
+712
+[RTS]Mr Garvey
+[Lab]Colonel Muller
+X:770Y:488
+X:768Y:487
+275
+-5.250
+DB
+Marksman Hero:
+Aisling
+Troops
+Sd
+5,000
+13
+D
+Losses
+Triggered
+Kills
+Kills
+Triggered
+O
+Injured
+1,750
+D
+Lightly Injured①
+3,250
+237
+13
+Survivors
+0
+237
+176
+[RTS]Mr Garvey
+81
+LV.1.O
+LV.5.0
+Lv.1.0
+3
+10
+5,000
+0
+[RTS]minimart
+Stat Bonuses
+10
+1,750
+-1228.9%
+Infantry Attack
++491.0%
+0
+[RTS]TaMouThee
+-1173.1%
+Infantry Defense
++491.7%
+1
++417.4%
+InfantryLethality
++122.0%
++370.4%
+Infantry Health
++110.7%
+L.80
+TSH
++631.7%
+Lancer Attack
++189.1%
+%6655+
+Lancer Defense
++179.2%
+Lightly
+Kills
+Losses
+Injured
+Survivors
+Injured
++442.5%
+Lancer Lethality
++115.3%
++410.2%
+Lancer Health
++104.6%
+中
+0
+0
+0
++1689.9%
+Marksman Attack
++189.1%
+[RTS]AA Ron
+1
+-1590.1%
+Marksman Defense
++184.2%
++525.4%
+Marksman Lethality
++131.2%
++442.5%
+Marksman Health
++122.6%

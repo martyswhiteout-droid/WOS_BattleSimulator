@@ -1,0 +1,92 @@
+﻿Report,Side,Source type,Hero or troop,Slot/owner,Skill,Level,Effect,Triggers,Kills
+G01,attacker,captain,Gatot,Skill 1,Golden Guard,2,Increases his Infantry Defense by 12%.,1,0
+G01,attacker,captain,Gatot,Skill 2,King's Bestowal,2,"Each time his Infantry attacks, grants a shield with protection equal to Attack x 12% for 1 turn.",1033,0
+G01,attacker,captain,Gatot,Skill 3,Royal Legion,2,Reduces enemy Attack by 10%.,1,0
+G01,defender,captain,Gatot,Skill 1,Golden Guard,5,Increases his Infantry Defense by 30%.,1,0
+G01,defender,captain,Gatot,Skill 2,King's Bestowal,5,"Each time his Infantry attacks, grants a shield with protection equal to Attack x 30% for 1 turn.",1033,0
+G01,defender,captain,Gatot,Skill 3,Royal Legion,5,Reduces enemy Attack by 25%.,1,0
+G01,defender,captain,Aisling,Skill 1,Songs of the Ancestors,1,Increases damage dealt by 4% for all troops.,1,0
+G01,defender,captain,Aisling,Skill 2,Rock Storm,1,Her Marksmen deal 30% extra damage every 3 turns; enemies' damage is reduced by 6% for 1 turn.,344,0
+G01,defender,captain,Aisling,Skill 3,Forest Fury,4,Marksman attacks deal 32% extra damage against all enemy troops every 3 turns.,344,206
+G01,defender,troop,Infantry,Troop skill,Crystal Shield,FC5 upgraded version,37.5% chance of offsetting 36 damage.,383,0
+G02,attacker,captain,Gatot,Skill 1,Golden Guard,2,Increases his Infantry Defense by 12%.,1,0
+G02,attacker,captain,Gatot,Skill 2,King's Bestowal,2,"Each time his Infantry attacks, grants a shield with protection equal to Attack x 12% for 1 turn.",850,0
+G02,attacker,captain,Gatot,Skill 3,Royal Legion,2,Reduces enemy Attack by 10%.,1,0
+G02,defender,captain,Gatot,Skill 1,Golden Guard,5,Increases his Infantry Defense by 30%.,1,0
+G02,defender,captain,Gatot,Skill 2,King's Bestowal,5,"Each time his Infantry attacks, grants a shield with protection equal to Attack x 30% for 1 turn.",850,0
+G02,defender,captain,Gatot,Skill 3,Royal Legion,5,Reduces enemy Attack by 25%.,1,0
+G02,defender,captain,Aisling,Skill 1,Songs of the Ancestors,1,Increases damage dealt by 4% for all troops.,1,0
+G02,defender,captain,Aisling,Skill 2,Rock Storm,1,Her Marksmen deal 30% extra damage every 3 turns; enemies' damage is reduced by 6% for 1 turn.,283,0
+G02,defender,captain,Aisling,Skill 3,Forest Fury,4,Marksman attacks deal 32% extra damage against all enemy troops every 3 turns.,283,203
+G02,defender,joiner,Gwen,Joiner [RTS]A A Ron Skill 1,Eagle Vision,4,Increases the target's Damage Taken by 20%.,,
+G02,defender,troop,Infantry,Troop skill,Crystal Shield,FC5 upgraded version,37.5% chance of offsetting 36 damage.,345,0
+G03,attacker,captain,Gatot,Skill 1,Golden Guard,2,Increases his Infantry Defense by 12%.,1,0
+G03,attacker,captain,Gatot,Skill 2,King's Bestowal,2,"Each time his Infantry attacks, grants a shield with protection equal to Attack x 12% for 1 turn.",671,0
+G03,attacker,captain,Gatot,Skill 3,Royal Legion,2,Reduces enemy Attack by 10%.,1,0
+G03,defender,captain,Gatot,Skill 1,Golden Guard,5,Increases his Infantry Defense by 30%.,1,0
+G03,defender,captain,Gatot,Skill 2,King's Bestowal,5,"Each time his Infantry attacks, grants a shield with protection equal to Attack x 30% for 1 turn.",671,0
+G03,defender,captain,Gatot,Skill 3,Royal Legion,5,Reduces enemy Attack by 25%.,1,0
+G03,defender,captain,Aisling,Skill 1,Songs of the Ancestors,1,Increases damage dealt by 4% for all troops.,1,0
+G03,defender,captain,Aisling,Skill 2,Rock Storm,1,Her Marksmen deal 30% extra damage every 3 turns; enemies' damage is reduced by 6% for 1 turn.,223,0
+G03,defender,captain,Aisling,Skill 3,Forest Fury,4,Marksman attacks deal 32% extra damage against all enemy troops every 3 turns.,223,200
+G03,defender,joiner,Gwen,Joiner [RTS]A A Ron Skill 1,Eagle Vision,4,Increases the target's Damage Taken by 20%.,,
+G03,defender,joiner,Jasser,Joiner [RTS]TaMouThee Skill 1,Tactical Genius,5,Increases damage dealt by 25% for all troops.,,
+G03,defender,troop,Infantry,Troop skill,Crystal Shield,FC5 upgraded version,37.5% chance of offsetting 36 damage.,284,0
+G04,attacker,captain,Gatot,Skill 1,Golden Guard,2,Increases his Infantry Defense by 12%.,1,0
+G04,attacker,captain,Gatot,Skill 2,King's Bestowal,2,"Each time his Infantry attacks, grants a shield with protection equal to Attack x 12% for 1 turn.",813,0
+G04,attacker,captain,Gatot,Skill 3,Royal Legion,2,Reduces enemy Attack by 10%.,1,0
+G04,defender,captain,Gatot,Skill 1,Golden Guard,5,Increases his Infantry Defense by 30%.,1,0
+G04,defender,captain,Gatot,Skill 2,King's Bestowal,5,"Each time his Infantry attacks, grants a shield with protection equal to Attack x 30% for 1 turn.",813,0
+G04,defender,captain,Gatot,Skill 3,Royal Legion,5,Reduces enemy Attack by 25%.,1,0
+G04,defender,captain,Aisling,Skill 1,Songs of the Ancestors,1,Increases damage dealt by 4% for all troops.,1,0
+G04,defender,captain,Aisling,Skill 2,Rock Storm,1,Her Marksmen deal 30% extra damage every 3 turns; enemies' damage is reduced by 6% for 1 turn.,271,0
+G04,defender,captain,Aisling,Skill 3,Forest Fury,4,Marksman attacks deal 32% extra damage against all enemy troops every 3 turns.,271,201
+G04,defender,joiner,Jasser,Joiner [RTS]TaMouThee Skill 1,Tactical Genius,5,Increases damage dealt by 25% for all troops.,,
+G04,defender,troop,Infantry,Troop skill,Crystal Shield,FC5 upgraded version,37.5% chance of offsetting 36 damage.,314,0
+G05,attacker,captain,Gatot,Skill 1,Golden Guard,2,Increases his Infantry Defense by 12%.,1,0
+G05,attacker,captain,Gatot,Skill 2,King's Bestowal,2,"Each time his Infantry attacks, grants a shield with protection equal to Attack x 12% for 1 turn.",659,0
+G05,attacker,captain,Gatot,Skill 3,Royal Legion,2,Reduces enemy Attack by 10%.,1,0
+G05,defender,captain,Gatot,Skill 1,Golden Guard,5,Increases his Infantry Defense by 30%.,1,0
+G05,defender,captain,Gatot,Skill 2,King's Bestowal,5,"Each time his Infantry attacks, grants a shield with protection equal to Attack x 30% for 1 turn.",659,0
+G05,defender,captain,Gatot,Skill 3,Royal Legion,5,Reduces enemy Attack by 25%.,1,0
+G05,defender,captain,Aisling,Skill 1,Songs of the Ancestors,1,Increases damage dealt by 4% for all troops.,1,0
+G05,defender,captain,Aisling,Skill 2,Rock Storm,1,Her Marksmen deal 30% extra damage every 3 turns; enemies' damage is reduced by 6% for 1 turn.,219,0
+G05,defender,captain,Aisling,Skill 3,Forest Fury,4,Marksman attacks deal 32% extra damage against all enemy troops every 3 turns.,219,195
+G05,defender,joiner,Sonya,Joiner [RTS]A A Ron Skill 1,Treasure Hunter,5,Increases Damage by 20% for all troops.,,
+G05,defender,joiner,Jasser,Joiner [RTS]TaMouThee Skill 1,Tactical Genius,5,Increases damage dealt by 25% for all troops.,,
+G05,defender,troop,Infantry,Troop skill,Crystal Shield,FC5 upgraded version,37.5% chance of offsetting 36 damage.,255,0
+G06,attacker,captain,Gatot,Skill 1,Golden Guard,2,Increases his Infantry Defense by 12%.,1,0
+G06,attacker,captain,Gatot,Skill 2,King's Bestowal,2,"Each time his Infantry attacks, grants a shield with protection equal to Attack x 12% for 1 turn.",717,0
+G06,attacker,captain,Gatot,Skill 3,Royal Legion,2,Reduces enemy Attack by 10%.,1,0
+G06,defender,captain,Gatot,Skill 1,Golden Guard,5,Increases his Infantry Defense by 30%.,1,0
+G06,defender,captain,Gatot,Skill 2,King's Bestowal,5,"Each time his Infantry attacks, grants a shield with protection equal to Attack x 30% for 1 turn.",717,0
+G06,defender,captain,Gatot,Skill 3,Royal Legion,5,Reduces enemy Attack by 25%.,1,0
+G06,defender,captain,Aisling,Skill 1,Songs of the Ancestors,1,Increases damage dealt by 4% for all troops.,1,0
+G06,defender,captain,Aisling,Skill 2,Rock Storm,1,Her Marksmen deal 30% extra damage every 3 turns; enemies' damage is reduced by 6% for 1 turn.,239,0
+G06,defender,captain,Aisling,Skill 3,Forest Fury,4,Marksman attacks deal 32% extra damage against all enemy troops every 3 turns.,239,196
+G06,defender,joiner,Hendrik,Joiner [RTS]TaMouThee Skill 1,Worm's Ravage,4,Reduces all enemy troops' Defense by 20%.,,
+G06,defender,joiner,Sonya,Joiner [RTS]A A Ron Skill 1,Treasure Hunter,5,Increases Damage by 20% for all troops.,,
+G06,defender,troop,Infantry,Troop skill,Crystal Shield,FC5 upgraded version,37.5% chance of offsetting 36 damage.,282,0
+G07,attacker,captain,Gatot,Skill 1,Golden Guard,2,Increases his Infantry Defense by 12%.,1,0
+G07,attacker,captain,Gatot,Skill 2,King's Bestowal,2,"Each time his Infantry attacks, grants a shield with protection equal to Attack x 12% for 1 turn.",903,0
+G07,attacker,captain,Gatot,Skill 3,Royal Legion,2,Reduces enemy Attack by 10%.,1,0
+G07,defender,captain,Gatot,Skill 1,Golden Guard,5,Increases his Infantry Defense by 30%.,1,0
+G07,defender,captain,Gatot,Skill 2,King's Bestowal,5,"Each time his Infantry attacks, grants a shield with protection equal to Attack x 30% for 1 turn.",903,0
+G07,defender,captain,Gatot,Skill 3,Royal Legion,5,Reduces enemy Attack by 25%.,1,0
+G07,defender,captain,Aisling,Skill 1,Songs of the Ancestors,1,Increases damage dealt by 4% for all troops.,1,0
+G07,defender,captain,Aisling,Skill 2,Rock Storm,1,Her Marksmen deal 30% extra damage every 3 turns; enemies' damage is reduced by 6% for 1 turn.,301,0
+G07,defender,captain,Aisling,Skill 3,Forest Fury,4,Marksman attacks deal 32% extra damage against all enemy troops every 3 turns.,301,178
+G07,defender,joiner,Wayne,Joiner [RTS]TaMouThee Skill 1,Thunder Strike,3,"All troops launch an extra attack every 4 turns, dealing 60% damage.",,
+G07,defender,troop,Infantry,Troop skill,Crystal Shield,FC5 upgraded version,37.5% chance of offsetting 36 damage.,341,0
+G08,attacker,captain,Gatot,Skill 1,Golden Guard,2,Increases his Infantry Defense by 12%.,1,0
+G08,attacker,captain,Gatot,Skill 2,King's Bestowal,2,"Each time his Infantry attacks, grants a shield with protection equal to Attack x 12% for 1 turn.",712,0
+G08,attacker,captain,Gatot,Skill 3,Royal Legion,2,Reduces enemy Attack by 10%.,1,0
+G08,defender,captain,Gatot,Skill 1,Golden Guard,5,Increases his Infantry Defense by 30%.,1,0
+G08,defender,captain,Gatot,Skill 2,King's Bestowal,5,"Each time his Infantry attacks, grants a shield with protection equal to Attack x 30% for 1 turn.",712,0
+G08,defender,captain,Gatot,Skill 3,Royal Legion,5,Reduces enemy Attack by 25%.,1,0
+G08,defender,captain,Aisling,Skill 1,Songs of the Ancestors,1,Increases damage dealt by 4% for all troops.,1,0
+G08,defender,captain,Aisling,Skill 2,Rock Storm,1,Her Marksmen deal 30% extra damage every 3 turns; enemies' damage is reduced by 6% for 1 turn.,237,0
+G08,defender,captain,Aisling,Skill 3,Forest Fury,4,Marksman attacks deal 32% extra damage against all enemy troops every 3 turns.,237,176
+G08,defender,joiner,Wayne,Joiner [RTS]TaMouThee Skill 1,Thunder Strike,3,"All troops launch an extra attack every 4 turns, dealing 60% damage.",,
+G08,defender,joiner,Jasser,Joiner [RTS]A A Ron Skill 1,Tactical Genius,5,Increases damage dealt by 25% for all troops.,,
+G08,defender,troop,Infantry,Troop skill,Crystal Shield,FC5 upgraded version,37.5% chance of offsetting 36 damage.,275,0

@@ -1,0 +1,33 @@
+GoldenGuard Lv.5
+Gatot commands his troops with
+imperial guard tactics, increasing his
+Infantry's Defense by 30%.
+King's Bestowal Lv.5
+The great kings blesses Gatot's Infantry,
+granting Infantry a Shield with
+protection equal toAttack30%each
+time they attack,for 1 turn.
+Royal LegionLv.5
+Gatot's formidable legion instills fear in
+enemies,reducing theirAttackby 25%
+Crystal Shield
+The Fire Crystal energy attached to the
+surface makes the shield impregnable
+and grants it a 37.5% chance of
+offsetting 36 damage.
+Songs of the Ancestors Lv.1
+Aisling's knowledge of the tribal
+harmonies of nature enthrallher
+troops,increasing their damage dealt by
+4%
+RockStormLv.1
+An expert in the use of long-range
+forest warfare, Aisling's Marksmen deal
+30% extra damage every 3 turns while
+exhausted enemies are forced to reduce
+their damage by 6% for 1 turn.
+Forest Fury Lv.4
+Aisling embodies the fury of the forest
+at a distance, granting Marksman
+attacks 32% extra damage against all
+enemy troops every 3 turns.

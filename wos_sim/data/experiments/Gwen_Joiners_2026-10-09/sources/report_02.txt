@@ -1,0 +1,137 @@
+1x Level 4 Gwen
+X:767Y:489-
+Skill Details
+2026-10-0900:14:58
+Gatot
+Gatot
+Triggered
+Kills
+Kills
+Triggered
+Battle Overview
+850
+850
+VICTORY!
+[RTS]Mr Garvey
+[LabiColonel Muller
+345
+X:770Y:488
+X:768Y:487
+Aisling
+Marksman Hero:
+-5.250
+SN
+Vacant
+13
+Troops
+5,000
+Triggered
+Kills
+Kills
+Triggered
+0
+Losses
+0
+0
+Injured
+1.750
+283
+0
+Lightly Injured
+3,250
+283
+203
+13
+Survivors
+Defender
+[RTS]Mr Garvey
+LV.1.0
+5.0
+Lv.1.0
+3
+10
+5,000
+Stat Bonuses
+B0
+-1228.9%
+Infantry Attack
++491.0%
+Lightly
+Kills
+Losses
+Injured
+Survivors
+-1173.1%
+491.7%
+Injured
+Infantry Defense
+0
+0
+0
+Infantry Lethality
+0
++417.4%
++122.0%
+[RTS]TaMouThee
++370.4%
+Infantry Health
++110.7%
++631.7%
+Lancer Attack
++189.1%
+%6655
+Lancer Defense
++179.2%
++442.5%
+Lancer Lethality
++115.3%
+Lightly
+Kills
+Losses
+Injured
+Survivors
++410.2%
+Lancer Health
++104.6%
+Injured
+-1689.9%
+Marksman Attack
++189.1%
+0
+0
+0
+0
+[RTS]minimart
+-1590.1%
+Marksman Defense
++184.2%
+10
+1,750
++525.4%
+Marksman Lethality
++131.2%
++442.5%
+Marksman Health
++122.6%
+Lightly
+Kills
+Losses
+Injured
+Suruivors
+Injured
+1,750
+0
+0
+0
+10
+[RTS]AA Ron
+81
+Lightly
+Kills
+Losses
+Injured
+Survivors
+Injured
+0
+0
+0

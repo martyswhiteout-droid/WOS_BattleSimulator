@@ -1,0 +1,42 @@
+﻿Report,Side,Class,Tier,FC (0=no FC; blank=unknown),Count,Owner,Evidence
+G01,attacker,Infantry,1,0,5000,Colonel Müller,No FC badge; fixed by user
+G01,defender,Infantry,1,8,1,Unconfirmed,Fixed FC distribution supplied by user
+G01,defender,Infantry,1,6,1,Unconfirmed,Fixed FC distribution supplied by user
+G01,defender,Infantry,1,5,1,TaMouThee,Fixed FC distribution supplied by user
+G01,defender,Marksman,5,0,10,minimart,Visible icons/count; no FC badge
+G02,attacker,Infantry,1,0,5000,Colonel Müller,No FC badge; fixed by user
+G02,defender,Infantry,1,8,1,Unconfirmed,Fixed FC distribution supplied by user
+G02,defender,Infantry,1,6,1,Unconfirmed,Fixed FC distribution supplied by user
+G02,defender,Infantry,1,5,1,TaMouThee,Fixed FC distribution supplied by user
+G02,defender,Marksman,5,0,10,minimart,Visible icons/count; no FC badge
+G03,attacker,Infantry,1,0,5000,Colonel Müller,No FC badge; fixed by user
+G03,defender,Infantry,1,8,1,Unconfirmed,Fixed FC distribution supplied by user
+G03,defender,Infantry,1,6,1,Unconfirmed,Fixed FC distribution supplied by user
+G03,defender,Infantry,1,5,1,TaMouThee,Fixed FC distribution supplied by user
+G03,defender,Marksman,5,0,10,minimart,Visible icons/count; no FC badge
+G04,attacker,Infantry,1,0,5000,Colonel Müller,No FC badge; fixed by user
+G04,defender,Infantry,1,8,1,Unconfirmed,Fixed FC distribution supplied by user
+G04,defender,Infantry,1,6,1,Unconfirmed,Fixed FC distribution supplied by user
+G04,defender,Infantry,1,5,1,TaMouThee,Fixed FC distribution supplied by user
+G04,defender,Marksman,5,0,10,minimart,Visible icons/count; no FC badge
+G05,attacker,Infantry,1,0,5000,Colonel Müller,No FC badge; fixed by user
+G05,defender,Infantry,1,8,1,Unconfirmed,Fixed FC distribution supplied by user
+G05,defender,Infantry,1,6,1,Unconfirmed,Fixed FC distribution supplied by user
+G05,defender,Infantry,1,5,1,TaMouThee,Fixed FC distribution supplied by user
+G05,defender,Infantry,1,,1,A A Ron,Extra observed troop; FC unconfirmed
+G05,defender,Marksman,5,0,10,minimart,Visible icons/count; no FC badge
+G06,attacker,Infantry,1,0,5000,Colonel Müller,No FC badge; fixed by user
+G06,defender,Infantry,1,8,1,Unconfirmed,Fixed FC distribution supplied by user
+G06,defender,Infantry,1,6,1,Unconfirmed,Fixed FC distribution supplied by user
+G06,defender,Infantry,1,5,1,TaMouThee,Fixed FC distribution supplied by user
+G06,defender,Marksman,5,0,10,minimart,Visible icons/count; no FC badge
+G07,attacker,Infantry,1,0,5000,Colonel Müller,No FC badge; fixed by user
+G07,defender,Infantry,1,8,1,Unconfirmed,Fixed FC distribution supplied by user
+G07,defender,Infantry,1,6,1,Unconfirmed,Fixed FC distribution supplied by user
+G07,defender,Infantry,1,5,1,TaMouThee,Fixed FC distribution supplied by user
+G07,defender,Marksman,5,0,10,minimart,Visible icons/count; no FC badge
+G08,attacker,Infantry,1,0,5000,Colonel Müller,No FC badge; fixed by user
+G08,defender,Infantry,1,8,1,Unconfirmed,Fixed FC distribution supplied by user
+G08,defender,Infantry,1,6,1,Unconfirmed,Fixed FC distribution supplied by user
+G08,defender,Infantry,1,5,1,TaMouThee,Fixed FC distribution supplied by user
+G08,defender,Marksman,5,0,10,minimart,Visible icons/count; no FC badge

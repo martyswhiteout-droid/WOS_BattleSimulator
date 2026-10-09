@@ -1379,6 +1379,41 @@ single Infantry while the captain held every Marksman: 18 turns, 6 / 6 firings, 
 - Rule for flags: Reina (+30 %) beats Jessie (+25 %) only while skill-credited damage is under one sixth of the side's
   output; Jessie / Jasser and Gwen reach every burst; Gwen sits in a pile no captain fills.
 
+**The 1033-turn instrument (2026-10-09, `wos_sim/data/experiments/Gwen_Joiners_2026-10-09/`, G01-G08, Codex OCR,
+analysis `joiners_0909_fit.py` in the folder).** Attacker Colonel Mueller 5,000 T1 Infantry + Gatot 2/2/2; defender
+Mr Garvey, Gatot 5/5/5 + Aisling 1/1/4 (S3 +32 % every 3 turns), 3 T1 Infantry (FC8 / FC6 / FC5: Crystal Shield, so the
+files declare Type 2, but the defender takes no damage, so the clock and the burst are deterministic) + 10 T5 Marksmen
+that make every kill. Clock = Gatot S2 count: 1,033 turns at baseline, so one turn is 0.1 %. Joiners (level in the
+heading): G02 Gwen 4 (+20 % target damage taken) 850 turns; G03 Gwen 4 + Jasser 5 (+25 % damage dealt) 671; G04 Jasser 5
+813; G05 Jasser 5 + Sonya 5 ("Increases Damage by 20 %") 659 with FOUR defender Infantry (flagged); G06 Sonya 5 +
+Hendrik 4 (-20 % enemy Defense) 717; G07 Wayne 3 (extra attack every 4 turns dealing 60 %) 903; G08 Wayne 3 + Jasser 5
+712. Aisling S3 kills per firing (the burst stick): x1.198 / x1.498 / x1.239 / x1.487 / x1.370 / x0.988 / x1.240.
+- **Gwen and Jasser are DIFFERENT piles (product).** G03 = G02 x G04 on the clock (1.5395 observed; product 1.538-1.544
+  under either clock model; one pile 1.484, off by 3.6 %) and on the burst (1.498 observed; product 1.49-1.50; one pile
+  1.433). MEASURED. A level-5 Gwen beside a level-5 Jessie is worth the full x1.25, not x1.20.
+- **Jasser +25 % reads x1.24 on the burst** (G04 1.239, G08 1.240; x1.2404 = adding beside Aisling S1's +4 %, x1.25 if
+  not): captain and joiner "damage dealt" rows add in one pile, as ADOPTED. The clock reads x1.27, see the next point.
+- **Every damage multiplier over-delivers on the clock by ~1.5 % at x1.2** (Gwen x1.215 for +20 %, Jasser x1.271 for +25 %),
+  an exponent of 1.07-1.09 - the same excess the Lethality instrument showed (burst exponents 1.08-1.10) and July's beast
+  ladder (x1.0909 -> x1.0997). A flat absorb of ~8 % of the baseline damage per turn (the attacker's Gatot shield) fits
+  both instruments with one number, but so does an exponent, and the beast ladder had no Gatot: STRUCTURAL, OPEN. One
+  Gatot-free rung (the same garrison against 5,000 T1 Infantry with no Gatot) decides. Ratios between flags are
+  unaffected; absolute predictions carry the 1.5 %.
+- **Sonya "Increases Damage by 20 %" is NOT a whole-event multiplier.** Burst x1.14 beside Hendrik (1.370 / 1.20) and the
+  clock x1.17: neither "all damage" (x1.20 / x1.20) nor "normal only" (x1.00 on the burst). Consistent with her 20 %
+  ADDING into Aisling's own extra-damage percentages (S2 +30 / S3 +32 / S1 +4): burst (1.34 + 0.20) / 1.34 = x1.149,
+  clock x1.42-1.44 beside Hendrik against 1.441 observed. SUPPORTED on one battle; G05 (with Jasser, four Infantry) runs
+  5 % faster than any reading and is flagged. A Sonya-alone and a Hendrik-alone rung would separate the two.
+- **Hendrik -20 % enemy Defense:** x1.20 (divisor) to x1.22 (signed beside the attacker's Gatot +12 % Defense), not
+  separable from Sonya here.
+- **Wayne level 3, "extra attack every 4 turns dealing 60 %":** a separate multiplicative factor x1.13-1.14 on the clock
+  (0.6 of a normal event every 4 turns = +15 % before the shield; predicted 1.134-1.162), bursts untouched (x0.988), and
+  it multiplies with Jasser (G08 1.451 against 1.436-1.471 predicted). MEASURED as a separate factor; the exact size
+  sits between "extra attack carries the bursts" and "does not".
+- Rule for flags: Gwen multiplies on top of every damage-dealt pile; Jasser / Jessie add with the captain's damage-dealt
+  rows; Sonya adds with the captain's extra-damage rows (weaker beside a burst captain like Aisling, full x1.20 beside a
+  captain with none); Wayne is its own x1.13-1.15; Reina is normal-only.
+
 ## 7. Open items
 
 - Encoding consistency (flagged in audit, not yet resolved): "X deals +N% to
