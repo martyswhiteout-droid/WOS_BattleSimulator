@@ -1,0 +1,45 @@
+﻿Report,Side,Player,Captain,Troops,Kills,Power loss,Flag hero,Joiner S1 level,Troop class,Troop tier,FC (blank=unknown or no FC),Class row visible
+M01,defender,[RTS]Mr Garvey,True,1,0,0,Gatot,,Infantry,1,,False
+M01,defender,[RTS]minimart,False,10,1750,0,,,Marksman,5,,False
+M01,defender,[RTS]A A Ron,False,1,0,0,,,Infantry,1,,False
+M01,defender,[RTS]TaMouThee,False,1,0,0,Sonya,4,Infantry,1,5,True
+M02,defender,[RTS]Mr Garvey,True,1,0,0,Gatot,,Infantry,1,,False
+M02,defender,[RTS]minimart,False,10,1750,0,,,Marksman,5,,False
+M02,defender,[RTS]TaMouThee,False,1,0,0,,,Infantry,1,5,False
+M02,defender,[RTS]A A Ron,False,1,0,0,Hendrik,4,Infantry,1,,True
+M03,defender,[RTS]Mr Garvey,True,1,0,0,Gatot,,Infantry,1,,False
+M03,defender,[RTS]minimart,False,10,1750,0,,,Marksman,5,,False
+M03,defender,[RTS]A A Ron,False,2,0,0,,,Infantry,1,,False
+M03,defender,[RTS]TaMouThee,False,1,0,0,Dominic,5,Infantry,1,5,True
+M04,defender,[RTS]Mr Garvey,True,1,0,0,Gatot,,Infantry,1,,False
+M04,defender,[RTS]minimart,False,10,1750,0,,,Marksman,5,,False
+M04,defender,[RTS]A A Ron,False,1,0,0,,,Infantry,1,,False
+M04,defender,[RTS]TaMouThee,False,1,0,0,,,Infantry,1,5,False
+M05,defender,[RTS]Mr Garvey,True,1,17,0,Gatot,,Infantry,1,,False
+M05,defender,[RTS]minimart,False,10,1707,0,,,Marksman,5,,False
+M05,defender,[RTS]A A Ron,False,1,13,0,,,Infantry,1,,False
+M05,defender,[RTS]TaMouThee,False,1,13,0,,,Infantry,1,5,False
+M06,defender,[RTS]Mr Garvey,True,1,0,0,Gatot,,Infantry,1,,False
+M06,defender,[RTS]minimart,False,10,1750,0,,,Marksman,5,,False
+M06,defender,[RTS]TaMouThee,False,1,0,0,Mia,3,Infantry,1,5,True
+M06,defender,[RTS]A A Ron,False,1,0,0,Gwen,4,Infantry,1,,False
+M07,defender,[RTS]Mr Garvey,True,1,0,0,Gatot,,Infantry,1,,False
+M07,defender,[RTS]minimart,False,10,1750,0,,,Marksman,5,,False
+M07,defender,[RTS]TaMouThee,False,1,0,0,Mia,3,Infantry,1,5,True
+M07,defender,[RTS]A A Ron,False,1,0,0,Wayne,4,Infantry,1,,False
+M08,defender,[RTS]Mr Garvey,True,1,0,0,Gatot,,Infantry,1,,False
+M08,defender,[RTS]minimart,False,10,1750,0,,,Marksman,5,,False
+M08,defender,[RTS]A A Ron,False,1,0,0,Wayne,4,Infantry,1,,True
+M08,defender,[RTS]TaMouThee,False,1,0,0,Wayne,4,Infantry,1,5,False
+M09,defender,[RTS]Mr Garvey,True,1,0,0,Gatot,,Infantry,1,,False
+M09,defender,[RTS]minimart,False,10,1750,0,,,Marksman,5,,False
+M09,defender,[RTS]A A Ron,False,1,0,0,Wayne,4,Infantry,1,,True
+M09,defender,[RTS]TaMouThee,False,1,0,0,,,Infantry,1,5,False
+M10,defender,[RTS]Mr Garvey,True,1,0,0,Gatot,,Infantry,1,,False
+M10,defender,[RTS]minimart,False,10,1750,0,,,Marksman,5,,False
+M10,defender,[RTS]A A Ron,False,1,0,0,Wayne,4,Infantry,1,,True
+M10,defender,[RTS]TaMouThee,False,1,0,0,Rufus,5,Infantry,1,5,False
+M11,defender,[RTS]Mr Garvey,True,1,0,0,Gatot,,Infantry,1,,False
+M11,defender,[RTS]minimart,False,10,1750,0,,,Marksman,5,,False
+M11,defender,[RTS]TaMouThee,False,1,0,0,Rufus,5,Infantry,1,5,True
+M11,defender,[RTS]A A Ron,False,1,0,0,Rufus,5,Infantry,1,,False

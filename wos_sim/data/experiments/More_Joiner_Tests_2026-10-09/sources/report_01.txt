@@ -1,0 +1,114 @@
+1x Level 4 Sonya
+X:767Y:489
+2026-10-0923:09:04
+Skill Details
+Gatot
+Gatot
+++：
+Battle Overview
+Triggered
+Kills
+Kills
+Triggered
+VICTORY!
+894
+894
+[RTS]Mr Garvey
+[Lab]Colonel Muller
+X:770Y:488
+X:768Y:487
+-5.250
+354
+13
+Troops
+5,000
+L80
+Marksman Hero:
+Aisling
+S
+0
+Losses
+0
+本市章市
+0
+Injured
+1,750
+Triggered
+Kills
+Kills
+Triggered
+0
+Lightly Injured
+3,250
+13
+Survivors
+0
+298
+Infantry
+298
+207
+Marksman
+Defender
+[RTS]Mr Garvey
+81
+Lu.L0
+5.0
+Lv.1.0
+3
+10
+5,000
+0
+[RTS]minimart
+Stat Bonuses
+10
+1,750
++1243.0%
+Infantry Attack
++491.0%
+0
++1186.2%
+Infantry Defense
++491.7%
+[RTS]AA Ron
+1
++417.5%
+Infantry Lethality
++122.0%
++373.3%
+Infantry Health
++110.7%
+[RTS]TaMouThee
++640.7%
+Lancer Attack
++189.1%
+1
++547.9%
+Lancer Defense
++179.2%
++442.5%
+Lancer Lethality
++115.3%
++410.3%
+Lancer Health
++104.6%
+Lightly
++1699.0%
+Marksman Attack
++189.1%
+Kills
+Losses
+Injured
+Survivors
+Injured
++1598.2%
+Marksman Defense
++184.2%
+电
+0
+0
++525.4%
+Marksman Lethality
++131.2%
++442.4%
+Marksman Health
++123.6%

@@ -1,0 +1,109 @@
+No joiners + No Gatot attacker
+X:767Y:489
+2026-10-0923:18:44
+Skill Details
+Infantry Hero:
+Gatot
+Vacant
+Battle Overview
+Kills
+Kills
+Triggered
+VICTORY!
+[RTS]Mr Garvey
+[LabjColonel Muller
+X:770Y:488
+X:768Y:487
+378
+5,250
+13
+Troops
+5,000
+144
+0
+Losses
+0
+Injured
+1,750
+180
+Marksman Hero:
+Aisling
+0
+Lightly Injured
+3,250
+13
+Survivors
+0
+Kills
+Kills
+Infantry
+Marksman
+126
+126
+189
+Lu.L0
+LT.5.0
+Lv.1.0
+3
+10
+5,000
+Defender
+Stat Bonuses
+[RTS]MrGarvey
++1243.0%
+Infantry Attack
++189.1%
+21
+17
+Infantry Defense
++1186.2%
++189.7%
+0
+口
+[RTS]minimart
++417.5%
+Infantry Lethality
++122.0%
+10
+1,707
++373.3%
+Infantry Health
++110.7%
+0
++640.7%
+Lancer Attack
++189.1%
+[RTS]AARon
+1
+13
++547.9%
+Lancer Defense
++179.2%
+0
+口
++442.5%
+Lancer Lethality
++115.3%
+[RTS]TaMouThee
+81
++410.3%
+Lancer Health
++104.6%
+电.
+13
++1699.0%
+Marksman Attack
++189.1%
+XAttacker
++1598.2%
+Marksman Defense
++184.2%
+[Lab]Colonel Muller
++525.4%
+Marksman Lethality
++131.2%
+5,000
++442.4%
+Marksman Health
++123.6%
+-5,250

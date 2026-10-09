@@ -1,0 +1,113 @@
+1x Level 4 Wayne
+X:767Y:489-
+Skill Details
+2026-10-0923:30:39
+Gatot
+Gatot
+#*：
+BattleOverview
+Triggered
+Kills
+Kills
+Triggered
+VICTORY!
+861
+861
+[RTS]Mr Garvey
+[Lab]Colonel Muller
+X:770Y:488
+X:768Y:487
+0
+5,250
+330
+13
+Troops
+5,000
+80
+Marksman Hero:
+0
+Losses
+Aisling
+0
+Sn
+本章章
+O
+Injured
+1,750
+Kills
+Kills
+Triggered
+0
+Lightly Injured
+3,250
+13
+Survivors
+0
+Infantry
+287
+Marksman
+287
+172
+Defender
+Lu.LO
+0.5.0
+Lv.1.0
+[RTS]Mr Garvey
+3
+10
+5,000
+1
+21
+Stat Bonuses
+[RTS]minimart
++1243.0%
+Infantry Attack
++491.0%
+10
+1,750
++1186.2%
+Infantry Defense
++491.7%
++417.5%
+Infantry Lethality
++122.0%
+[RTS]A A Ron
++373.3%
+Infantry Health
++110.7%
++640.7%
+Lancer Attack
++189.1%
+L.8D
++547.9%
+Lancer Defense
++179.2%
+S
++442.5%
+Lancer Lethality
++115.3%
+Lightly
+Kills
++410.3%
+Lancer Health
++104.6%
+Losses
+Injured
+Survivors
+Injured
++1699.0%
+Marksman Attack
++189.1%
+0
+0
+0
++1598.2%
+Marksman Defense
++184.2%
+[RTS]TaMouThee
++525.4%
+Marksman Lethality
++131.2%
++442.4%
+Marksman Health
++123.6%

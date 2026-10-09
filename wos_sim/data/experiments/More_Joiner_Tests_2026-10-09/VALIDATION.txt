@@ -1,0 +1,13 @@
+M01: PASS canonical schema, role mapping, casualties, participant sums, tiers, fixed captain definitions/levels, joiner contributions, and clock cross-checks. Type 2.
+M02: PASS canonical schema, role mapping, casualties, participant sums, tiers, fixed captain definitions/levels, joiner contributions, and clock cross-checks. Type 2.
+M03: PASS canonical schema, role mapping, casualties, participant sums, tiers, fixed captain definitions/levels, joiner contributions, and clock cross-checks. Type 2.
+SOURCE REVIEW: M03 is not a strict joiner-only intervention: 14 defenders, four Infantry, A A Ron sends two. Extra Infantry FC unknown.
+M04: PASS canonical schema, role mapping, casualties, participant sums, tiers, fixed captain definitions/levels, joiner contributions, and clock cross-checks. Type 2.
+M05: PASS canonical schema, role mapping, casualties, participant sums, tiers, fixed captain definitions/levels, joiner contributions, and clock cross-checks. Type 2.
+M06: PASS canonical schema, role mapping, casualties, participant sums, tiers, fixed captain definitions/levels, joiner contributions, and clock cross-checks. Type 2.
+M07: PASS canonical schema, role mapping, casualties, participant sums, tiers, fixed captain definitions/levels, joiner contributions, and clock cross-checks. Type 2.
+M08: PASS canonical schema, role mapping, casualties, participant sums, tiers, fixed captain definitions/levels, joiner contributions, and clock cross-checks. Type 2.
+M09: PASS canonical schema, role mapping, casualties, participant sums, tiers, fixed captain definitions/levels, joiner contributions, and clock cross-checks. Type 2.
+SOURCE REVIEW: Crystal Shield trigger count 330 also occurs in M03. Both screenshots independently checked: genuine duplicate observed counter, not a copied field; different Gatot counters 861 versus 831.
+M10: PASS canonical schema, role mapping, casualties, participant sums, tiers, fixed captain definitions/levels, joiner contributions, and clock cross-checks. Type 2.
+M11: PASS canonical schema, role mapping, casualties, participant sums, tiers, fixed captain definitions/levels, joiner contributions, and clock cross-checks. Type 2.

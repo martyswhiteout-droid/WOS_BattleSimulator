@@ -1,0 +1,112 @@
+1 Level 4 Wayne +
+1 level 3 Mia
+X:767Y:489
+2026-10-0923:26:33
+Skill Details
+Gatot
+Gatot
+++：
+BattleOverview
+Triggered
+Kills
+Kills
+Triggered
+VICTORY!
+696
+696
+[RTS]Mr Garvey
+[Lab]Colonel Muller
+X:770Y:488
+X:768Y:487
+5.250
+269
+13
+Troops
+5,000
+Losses
+80
+Marksman Hero:
+0
+0
+Aisling
+N
+0
+Injured
+1,750
+Triggered
+Lightly Injured
+Kills
+Kills
+Triggered
+0
+3,250
+13
+Survivors
+Infantry
+232
+Marksman
+232
+165
+[RTS]Mr Garvey
+1
+Lv.10
+5.0
+Lv.1.0
+0
+3
+10
+5,000
+[RTS]minimart
+Stat Bonuses
+10
+1,750
++1243.0%
+Infantry Attack
++491.0%
+[RTS]TaMouThee
++1186.2%
+Infantry Defense
++491.7%
+21
++417.5%
+Infantry Lethality
++122.0%
++373.3%
+Infantry Health
++110.7%
++640.7%
+Lancer Attack
++189.1%
++547.9%
+Lancer Defense
++179.2%
+Lightly
+Kills
+Losses
+Injured
+Survivors
+Injured
++442.5%
+Lancer Lethality
++115.3%
+0
+0
+0
+0
++410.3%
+Lancer Health
++104.6%
+[RTS]A A Ron
++1699.0%
+Marksman Attack
++189.1%
++1598.2%
+Marksman Defense
++184.2%
++525.4%
+Marksman Lethality
++131.2%
+Lv.80
++442.4%
+Marksman Health
++123.6%

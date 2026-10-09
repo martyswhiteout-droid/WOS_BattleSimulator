@@ -1,0 +1,15 @@
+Saved-batch verification, 2026-10-10
+
+11 canonical JSON files present; all pass the canonical validator with no warnings.
+All source-image paths referenced by the JSONs exist.
+Saved JSON files exactly match the validated working copies.
+All 264 OCR stat percentages match the visually verified transcription.
+11 new records registered in non_type1_records, each type=2.
+302 existing Type-1 rows are unchanged, confirmed by a normalized JSON SHA256 comparison before and after the index refresh.
+All 12 pre-existing non-Type-1 records are unchanged; new total is 23.
+
+The corpus builder also reported this unrelated correction-registry ambiguity:
+corrections: match_basename_prefix matched 0 rows: NanoMart_1v1_T1LanvT1Inf_SeoYoonlvl3_Vulcanus
+No correction registry, simulator mechanics or production files were modified for this batch.
+
+Remaining source gaps: FC6/FC8 player ownership, M03 extra Infantry FC, unshown state numbers/star counts/stats-source selector/special-bonus popup, cropped participant rows and unreported joiner counters. These remain explicitly flagged rather than guessed.

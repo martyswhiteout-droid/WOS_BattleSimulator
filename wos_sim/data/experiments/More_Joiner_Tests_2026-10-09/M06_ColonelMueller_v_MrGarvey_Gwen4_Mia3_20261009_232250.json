@@ -1,0 +1,422 @@
+{
+  "schema_version": 2,
+  "_type": "experiment_count",
+  "type": 2,
+  "battle_date": "2026-10-09 23:22:50",
+  "recommended_filename": "M06_ColonelMueller_v_MrGarvey_Gwen4_Mia3_20261009_232250.json",
+  "setup": "5000 ordinary T1 Infantry attacker with Gatot 2/2/2 vs 13 defenders (3 mixed-FC T1 Infantry and ten ordinary T5 Marksmen), captain Gatot 5/5/5 and Aisling 1/1/4; 1 Level 4 Gwen + 1 level 3 Mia.",
+  "outcome": {
+    "winner": "defender",
+    "attacker_result": "defeat",
+    "defender_result": "victory"
+  },
+  "turn_inference": {
+    "turns": 702,
+    "turns_range": [
+      702,
+      702
+    ],
+    "method": "gatot_kings_bestowal_trigger_count",
+    "clock_hero": "Gatot",
+    "cadence": "One defender Gatot S2 trigger per Infantry attack cycle under the established turn-clock convention.",
+    "trigger_count": 702,
+    "assumptions": [
+      "Use defender Gatot S2; no multiplication by troop count.",
+      "Both observed Gatot S2 counters match.",
+      "Aisling S2/S3=234, matching floor(702/3).",
+      "Inferred gauge, not a printed duration; random Crystal Shield activations are not a clock."
+    ]
+  },
+  "attacker": {
+    "name": "[Lab]Colonel Müller",
+    "state": null,
+    "alliance": "Lab",
+    "coords": "X:768 Y:487",
+    "role": "attacker",
+    "power_loss": -5250,
+    "troops": 5000,
+    "losses": 0,
+    "injured": 1750,
+    "lightly_injured": 3250,
+    "survivors": 0,
+    "kills": null,
+    "deployed_class": "Infantry",
+    "tier_display": "Lv. 1.0",
+    "t12_skill_levels": null,
+    "stats_pct": {
+      "Infantry": {
+        "Attack": 491.0,
+        "Defense": 491.7,
+        "Lethality": 122.0,
+        "Health": 110.7
+      },
+      "Lancer": {
+        "Attack": 189.1,
+        "Defense": 179.2,
+        "Lethality": 115.3,
+        "Health": 104.6
+      },
+      "Marksman": {
+        "Attack": 189.1,
+        "Defense": 184.2,
+        "Lethality": 131.2,
+        "Health": 123.6
+      }
+    },
+    "stats_capture": {
+      "attack_defense": "visible",
+      "lethality_health": "visible",
+      "notes": "All 12 percentages captured from this report. Blue LEFT is defender; red RIGHT is attacker. The new batch differs from the prior Gwen batch. Within M01-M11, only M05 attacker Infantry Attack/Defense differ. Stat-source selector and special-bonus popup are not shown."
+    },
+    "lead_heroes": {
+      "Infantry": {
+        "name": "Gatot",
+        "level": 51,
+        "stars": null
+      }
+    },
+    "hero_skills": [
+      {
+        "hero": "Gatot",
+        "slot": "Skill 1",
+        "name": "Golden Guard",
+        "level": 2,
+        "effect": "Increases his Infantry Defense by 12%.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Gatot",
+        "slot": "Skill 2",
+        "name": "King's Bestowal",
+        "level": 2,
+        "effect": "Each time his Infantry attacks, grants a shield with protection equal to Attack x 12% for 1 turn.",
+        "triggers": 702,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Gatot",
+        "slot": "Skill 3",
+        "name": "Royal Legion",
+        "level": 2,
+        "effect": "Reduces enemy Attack by 10%.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "identified"
+      }
+    ],
+    "troop_passives_active": [
+      {
+        "class": "Infantry",
+        "skill": "Master Brawler",
+        "unlock": "T1",
+        "effect": "+10% attack damage to Lancers",
+        "applies_in_this_battle": false,
+        "reason": "Opponent has no Lancers."
+      }
+    ],
+    "specials": []
+  },
+  "defender": {
+    "name": "[RTS]Mr Garvey",
+    "state": null,
+    "alliance": "RTS",
+    "coords": "X:770 Y:488",
+    "role": "garrison",
+    "power_loss": 0,
+    "troops": 13,
+    "losses": 0,
+    "injured": 0,
+    "lightly_injured": 0,
+    "survivors": 13,
+    "kills": 1750,
+    "composition": {
+      "Infantry": {
+        "count": 3,
+        "share": 0.23076923076923078,
+        "fc_badge": null,
+        "tier_level": 1.0
+      },
+      "Marksman": {
+        "count": 10,
+        "share": 0.7692307692307693,
+        "fc_badge": null,
+        "tier_level": 5.0
+      }
+    },
+    "tier_display": "Infantry Lv. 1.0 (mixed FC8/FC6/FC5); Marksman Lv. 5.0",
+    "t12_skill_levels": null,
+    "stats_pct": {
+      "Infantry": {
+        "Attack": 1243.0,
+        "Defense": 1186.2,
+        "Lethality": 417.5,
+        "Health": 373.3
+      },
+      "Lancer": {
+        "Attack": 640.7,
+        "Defense": 547.9,
+        "Lethality": 442.5,
+        "Health": 410.3
+      },
+      "Marksman": {
+        "Attack": 1699.0,
+        "Defense": 1598.2,
+        "Lethality": 525.4,
+        "Health": 442.4
+      }
+    },
+    "stats_capture": {
+      "attack_defense": "visible",
+      "lethality_health": "visible",
+      "notes": "All 12 percentages captured from this report. Blue LEFT is defender; red RIGHT is attacker. The new batch differs from the prior Gwen batch. Within M01-M11, only M05 attacker Infantry Attack/Defense differ. Stat-source selector and special-bonus popup are not shown."
+    },
+    "lead_heroes": {
+      "Infantry": {
+        "name": "Gatot",
+        "level": 80,
+        "stars": null
+      },
+      "Marksman": {
+        "name": "Aisling",
+        "level": 80,
+        "stars": null
+      }
+    },
+    "hero_skills": [
+      {
+        "hero": "Gatot",
+        "slot": "Skill 1",
+        "name": "Golden Guard",
+        "level": 5,
+        "effect": "Increases his Infantry Defense by 30%.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Gatot",
+        "slot": "Skill 2",
+        "name": "King's Bestowal",
+        "level": 5,
+        "effect": "Each time his Infantry attacks, grants a shield with protection equal to Attack x 30% for 1 turn.",
+        "triggers": 702,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Gatot",
+        "slot": "Skill 3",
+        "name": "Royal Legion",
+        "level": 5,
+        "effect": "Reduces enemy Attack by 25%.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Aisling",
+        "slot": "Skill 1",
+        "name": "Songs of the Ancestors",
+        "level": 1,
+        "effect": "Increases damage dealt by 4% for all troops.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Aisling",
+        "slot": "Skill 2",
+        "name": "Rock Storm",
+        "level": 1,
+        "effect": "Her Marksmen deal 30% extra damage every 3 turns; enemies' damage is reduced by 6% for 1 turn.",
+        "triggers": 234,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Aisling",
+        "slot": "Skill 3",
+        "name": "Forest Fury",
+        "level": 4,
+        "effect": "Marksman attacks deal 32% extra damage against all enemy troops every 3 turns.",
+        "triggers": 234,
+        "kills": 200,
+        "status": "identified"
+      },
+      {
+        "hero": "Mia",
+        "slot": "Joiner [RTS]TaMouThee Skill 1",
+        "name": "Bad Luck Streak",
+        "level": 3,
+        "effect": "Grants all troops' attacks a 50% chance of cursing the target, increasing the target's damage taken by 30%.",
+        "triggers": null,
+        "kills": null,
+        "status": "identified"
+      },
+      {
+        "hero": "Gwen",
+        "slot": "Joiner [RTS]A A Ron Skill 1",
+        "name": "Eagle Vision",
+        "level": 4,
+        "effect": "Increases the target's Damage Taken by 20%.",
+        "triggers": null,
+        "kills": null,
+        "status": "identified"
+      }
+    ],
+    "troop_passives_active": [
+      {
+        "class": "Infantry",
+        "skill": "Master Brawler",
+        "unlock": "T1",
+        "effect": "+10% attack damage to Lancers",
+        "applies_in_this_battle": false,
+        "reason": "Opponent has no Lancers."
+      },
+      {
+        "class": "Infantry",
+        "skill": "Crystal Shield II",
+        "unlock": "FC5",
+        "effect": "37.5% chance of offsetting 36 damage.",
+        "applies_in_this_battle": true,
+        "reason": "FC5, FC6 and FC8 Infantry unlock this upgraded shield; chance/offset confirmed in previous Gwen Battle 1 tooltip, carried forward by user. Supersedes Crystal Shield I."
+      },
+      {
+        "class": "Infantry",
+        "skill": "Body of Light I",
+        "unlock": "FC8",
+        "effect": "Infantry Defense +4%; extra 10% damage reduction while Crystal Shield is active.",
+        "applies_in_this_battle": true,
+        "reason": "Only the FC8 Infantry subgroup; derived from the local troop catalog. No separate activation count is printed."
+      },
+      {
+        "class": "Marksman",
+        "skill": "Ranged Strike",
+        "unlock": "T1",
+        "effect": "+10% attack damage to Infantry",
+        "applies_in_this_battle": true,
+        "reason": "Attacker fields Infantry only."
+      }
+    ],
+    "specials": [],
+    "participants": [
+      {
+        "player": "[RTS]Mr Garvey",
+        "is_captain": true,
+        "flag_hero": "Gatot",
+        "troops": 1,
+        "kills": 0,
+        "power_loss": 0,
+        "rows": []
+      },
+      {
+        "player": "[RTS]minimart",
+        "is_captain": false,
+        "flag_hero": null,
+        "troops": 10,
+        "kills": 1750,
+        "power_loss": 0,
+        "rows": []
+      },
+      {
+        "player": "[RTS]TaMouThee",
+        "is_captain": false,
+        "flag_hero": "Mia",
+        "troops": 1,
+        "kills": 0,
+        "power_loss": 0,
+        "rows": [
+          {
+            "troop_type": "Infantry",
+            "fc_badge": 5,
+            "kills": 0,
+            "losses": 0,
+            "injured": 0,
+            "lightly_injured": 0,
+            "survivors": 1
+          }
+        ]
+      },
+      {
+        "player": "[RTS]A A Ron",
+        "is_captain": false,
+        "flag_hero": "Gwen",
+        "troops": 1,
+        "kills": 0,
+        "power_loss": 0,
+        "rows": []
+      }
+    ],
+    "joiner_flags": [
+      "Mia",
+      "Gwen"
+    ]
+  },
+  "notes": [
+    "Continuation of the Gwen_Joiners_2026-10-09 tests. User confirms the same captain kits in every report, except M05 has no attacker Gatot. Attacker Gatot S1/S2/S3=2/2/2; defender Gatot=5/5/5 and Aisling=1/1/4. Definitions/levels are inherited from Battle 1 tooltips in GwenTests.pdf, not newly observed tooltips in MoreTests.pdf. The prior fixed troop context is 5000 ordinary T1 Infantry attacking; defense has one FC8, one FC6 and one FC5 T1 Infantry plus ten ordinary T5 Marksmen. New troop panels agree except M03 visibly has four Infantry (A A Ron sends two). The extra Infantry FC and per-player FC6/FC8 ownership are unconfirmed. All displayed percentages are extracted anew from this PDF, not copied from the prior batch. Heading levels are JOINER SKILL 1 levels, not hero experience levels.",
+    "MoreTests batch M06; PDF heading: 1 Level 4 Gwen + 1 level 3 Mia. Page 3, column 1 left-to-right. Local time 2026-10-09 23:22:50; timezone not printed. Tile X:767 Y:489. PDF SHA256 6e161835497d5a7016d519e044fb1d2ebbf265423b3b98d9daed8f95180b2c8e.",
+    "Change versus previous report: Restore attacker Gatot 2/2/2 and its normal displayed stats; add A A Ron Gwen S1 L4 and TaMouThee Mia S1 L3. Relative to baseline M04, only joiner heroes change; relative to M05, the attacker captain and stats also change.",
+    "Joiner roster for this battle: [RTS]minimart: no joiner hero; [RTS]TaMouThee: Mia S1 L3; [RTS]A A Ron: Gwen S1 L4.",
+    "Captain skill definitions and levels are copied without alteration from Gwen batch G01. Tooltip provenance is retained in sources/prior_batch_tooltips. No captain skill is inferred from a hero experience badge.",
+    "Roles: left/blue [RTS]Mr Garvey is DEFENDER (shield icon); right/red [Lab]Colonel Müller is ATTACKER (swords icon). VICTORY is defender victory. Troop classes are independent of the class of a participant's joiner hero.",
+    "Defender captain Gatot S1/S2/S3=5/5/5: Golden Guard Infantry Defense +30%; King's Bestowal shield Attack x30% per Infantry attack for one turn; Royal Legion enemy Attack -25%.",
+    "Defender captain Aisling S1/S2/S3=1/1/4: Songs of the Ancestors all-troop damage +4%; Rock Storm Marksman extra damage +30% every three turns with enemy damage -6% for one turn; Forest Fury Marksman attacks +32% extra damage to all enemies every three turns.",
+    "Attacker captain Gatot S1/S2/S3=2/2/2: Golden Guard Infantry Defense +12%; King's Bestowal shield Attack x12% per Infantry attack for one turn; Royal Legion enemy Attack -10%. Attacker Marksman hero is vacant.",
+    "Defender Gatot triggers=1/702/1; kills=dash/dash/dash. Attacker Gatot triggers=1/702/1; kills=dash/dash/dash. Defender Aisling S1/S2/S3 triggers=1/234/234; kills=dash/dash/200. Printed kill dashes are normalized to zero; missing joiner counters remain null.",
+    "OBSERVED TROOP SKILL: defender Crystal Shield triggers=276, kills=dash (0). Fourth Infantry skill row, NOT Gatot Skill 4. Inherited tooltip: 37.5% chance of offsetting 36 damage. Canonical v2 has no troop-skill trigger field; numeric observation is retained here and in SKILLS.csv/REPORT_INDEX.csv, not misplaced under hero skills.",
+    "Defender Gatot S2=702 is used as the established attack-cycle turn gauge; Aisling S2/S3=234=floor(702/3). Attacker Gatot S2 independently matches the defender counter. This is an inferred convention, not a printed turn total.",
+    "Type 2: defender FC5/FC6/FC8 Infantry carry chance-based Crystal Shield. Do not use these single observed trials as deterministic exact-fit calibration. Mia S1 also has a 50% chance-based curse in this report.",
+    "Defense troop context: one FC8, one FC6, one FC5 T1 Infantry is inherited from the user's previous fixed setup. Mixed-FC aggregate composition.Infantry.fc_badge=null means heterogeneous, not ordinary Infantry. TaMouThee FC5 is visually identified; FC6/FC8 ownership between the other Infantry participants is left unassigned. T5 Marksmen and attacker T1 Infantry show no FC badge. No average FC is invented.",
+    "Defender has 3 T1 Infantry and ten ordinary T5 Marksmen; minimart supplies the Marksmen. All remaining participant troops are Infantry even when the hero class is Lancer or Marksman. No Lancer troops are deployed.",
+    "Participant kill credits: [RTS]Mr Garvey=0; [RTS]minimart=1750; [RTS]TaMouThee=0; [RTS]A A Ron=0. They sum to 1750. Aisling S3 skill kills are a subset, not additional casualties.",
+    "Attacker 5000=0 losses+1750 injured+3250 lightly injured+0 survivors; power loss -5250. Defender has no casualties and all troops survive. Garrison captain identification does not establish the garrison stats-source player, whose selector is not supplied.",
+    "Only each joiner's first expedition skill contribution is recorded, with levels from this report's title and owner from its participant icon. Descriptions are resolved at that level from the local hero catalog. Other joiner skill levels, individual trigger counts, and combination/stacking formulas are not shown and are not invented. Duplicate hero entries are retained separately by owner.",
+    "All 24 displayed percentages are observations from this battle, not recalculated using joiner effects. New-batch defender percentages differ from the earlier Gwen batch; attacker Marksman Health is now 123.6% (previously 122.6%). All new-batch panels are identical except M05 attacker Infantry Attack/Defense."
+  ],
+  "source_images": [
+    "sources/MoreTests.pdf",
+    "pdf_page_3_column_1",
+    "sources/report_06.png",
+    "sources/embedded/p3_00.png",
+    "sources/embedded/p3_01.png",
+    "sources/embedded/p3_02.png",
+    "sources/embedded/p3_03.png",
+    "sources/prior_batch_tooltips/defender_tooltips.png",
+    "sources/prior_batch_tooltips/attacker_tooltips.png"
+  ],
+  "_extraction": {
+    "extracted_by": "Codex: local RapidOCR ONNX plus per-report visual verification and original embedded-image extraction",
+    "timestamp": "2026-10-10",
+    "ocr_confidence": "high",
+    "manual_overrides": [
+      "Captain definitions/levels carried forward from Gwen Battle 1 at user request, except attacker Gatot absent in M05.",
+      "Role mapping follows shield/sword icons, not left/right position. All timestamps, troop totals, stats and captain/troop counters verified visually.",
+      "M04 wrapped Gatot counter 1,02 + 7 read as 1027. Printed dashes normalized to zero; missing counters remain null.",
+      "Joiner ownership identified from participant icons; Mia belongs to TaMouThee in M06/M07, Gwen or Wayne to A A Ron. Heading levels are skill levels.",
+      "M03 fourteen defenders and M05 changed attacker stats/kill allocation preserved as observed. FC6/FC8 ownership and M03 extra troop FC remain unconfirmed."
+    ]
+  },
+  "_validation": {
+    "arithmetic_checks": "pass",
+    "missing": [
+      "attacker.state",
+      "defender.state",
+      "defender.lead_heroes.Infantry.stars",
+      "defender.lead_heroes.Marksman.stars",
+      "garrison_stats_source_player (selector not supplied)",
+      "special_bonus_popup",
+      "defender participant FC6 versus FC8 ownership (not resolved in source)",
+      "attacker.lead_heroes.Infantry.stars",
+      "attacker.kills and participant card (not printed)",
+      "defender.participants[[RTS]Mr Garvey].rows (collapsed/cropped)",
+      "defender.participants[[RTS]minimart].rows (collapsed/cropped)",
+      "defender.hero_skills[Joiner [RTS]TaMouThee].triggers/kills (not reported)",
+      "defender.participants[[RTS]A A Ron].rows (collapsed/cropped)",
+      "defender.hero_skills[Joiner [RTS]A A Ron].triggers/kills (not reported)"
+    ],
+    "suspicions": []
+  }
+}

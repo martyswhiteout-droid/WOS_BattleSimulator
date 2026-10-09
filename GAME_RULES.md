@@ -1414,6 +1414,46 @@ Hendrik 4 (-20 % enemy Defense) 717; G07 Wayne 3 (extra attack every 4 turns dea
   rows; Sonya adds with the captain's extra-damage rows (weaker beside a burst captain like Aisling, full x1.20 beside a
   captain with none); Wayne is its own x1.13-1.15; Reina is normal-only.
 
+**The second 1,027-turn batch (2026-10-09 evening, `wos_sim/data/experiments/More_Joiner_Tests_2026-10-09/`, M01-M11,
+Codex OCR, Type-2 records; analysis `more_joiners_fit.py` in the folder).** Same instrument (defender Gatot 5/5/5 +
+Aisling 1/1/4, 10 T5 Marksmen make every kill; attacker 5,000 T1 Infantry + Gatot 2/2/2), within-batch baseline M04
+1,027 turns / 342 firings / 206 S3 kills. Clock ratio / burst-per-firing ratio to M04:
+- M02 Hendrik L4 (-20 % enemy Defense) alone: 1.2154 / 1.1994. The divisor reading x1.20 on everything, the same clock
+  pattern as Gwen's +20 % (1.2153); the signed reading (x1.2174) would read 1.234. MEASURED.
+- M11 two Rufus L5 (+25 % Attack each): 1.5420 / 1.4957; M10 Wayne L4 + Rufus: 1.5103 / 1.2415. Attack copies ADD to
+  +50 % and Attack multiplies the burst fully (exponent 1), as the Lethality ladder said. MEASURED.
+- M09 Wayne L4 ("extra attack every 4 turns dealing 80 %"): 1.1928 / 0.9950. The burst is untouched; the implied extra
+  damage per turn is 0.216 of a normal event: 0.8 / 4 = 0.200 as a plain extra normal attack, 0.220 if the extra attack
+  also carries Aisling S2's +30 % kill-dash extra on the burst turns it lands on (every third). L3 (G07) gave 0.161
+  against 0.150 / 0.165 the same way. MEASURED: the extra attack carries the kill-dash extras, never fires S3 again.
+- M08 two Wayne L4: 1.3372 / 1.0052: the second copy adds 0.75 of the first (additive would be 2.0, a shared status 1.0).
+  MEASURED, mechanism open (test: three copies).
+- M06 Gwen L4 + Mia L3 (50 % chance per attack, target takes +30 %): 1.4630 / 1.4190 = 1.20 x 1.18: Gwen and Mia
+  MULTIPLY (the same-pile reading would read 1.35). M07 Wayne L4 + Mia L3: 1.4756 / 1.1807: Mia's own factor is x1.18 on
+  the burst in both battles and ~x1.19 on the clock, ABOVE the face expectation 1 + 0.5 x 0.30 = 1.15 (candidates: the
+  three defender Infantry also attack and can curse; or the curse persists; open). M07's clock is 2-3 % above "Wayne x
+  Mia independent": the extra attack probably re-rolls Mia's curse. SUPPORTED.
+- M01 Sonya L4 (+16 % "Damage") alone: 1.1488 / 1.1532. The burst equals the damage-dealt-pile reading beside Aisling S1
+  ((1.04 + 0.16) / 1.04 = 1.1538) and rejects the extra-damage-pile reading (1.123); the clock sits 1.5 % under the
+  damage-dealt prediction. G06 (Sonya L5 beside Hendrik) read the other way (burst 1.142 against 1.192 for the
+  damage-dealt reading). The two Sonya battles disagree at the 3 % level: OPEN. The engine keeps her in the extra-damage
+  pile for now; a Sonya L5 alone at 13 troops decides.
+- M03 Dominic L5 (+20 % damage dealt) with a FOURTH defender Infantry (A A Ron sent two): 1.2359 / 1.1807. The burst
+  matches the damage-dealt pile beside Aisling S1 (1.192, within 1 %), i.e. Dominic = Jessie / Jasser as his wording
+  says; the clock is 2.4 % above that reading, the size of the extra troop's effect in G05. Whether a 14th troop lifts
+  the clock only (shield share) or the burst too (rule C's side-total term) is OPEN: G05's burst wants it, M03's does
+  not. Test: a 14-troop baseline with no flags.
+- **M05, the attacker without Gatot** (panel Infantry Defense 491.7 -> 189.7 %, Golden Guard +12 % and Royal Legion
+  -10 % enemy Attack gone, no shield): clock x2.7169, burst x2.4903. The burst equals the panel arithmetic:
+  (1 + 4.917) / (1 + 1.897) x 1.12 x 1.10 = 2.516 (Defense exponent -1, Golden Guard in the skill pile, Royal Legion a
+  divisor on the defender's Attack). The clock exceeds the burst by x1.091: the flat-shield model predicts the shield's
+  removal adds x1.077, an exponent reading (clock = burst^1.09) x1.086. Both fit: the structural 1.5 % over-delivery is
+  either the attacker's Gatot shield or a true exponent; a FLAG on the Gatot-free attacker (M05 state + Gwen L4 or
+  two Rufus) separates them (shield: clock = burst exactly; exponent: clock = burst^1.09).
+- Aisling's own rows: S1 (+4 % damage dealt) sits in the joiners' damage-dealt pile (Jasser 1.2404, Dominic 1.19);
+  S2 (+30 % kill dash) lifts S3's credit x1.30 and rides Wayne's extra attack; every damage-dealt, Attack and
+  damage-taken flag multiplies her bursts; Wayne, Reina do not.
+
 ## 7. Open items
 
 - Encoding consistency (flagged in audit, not yet resolved): "X deals +N% to

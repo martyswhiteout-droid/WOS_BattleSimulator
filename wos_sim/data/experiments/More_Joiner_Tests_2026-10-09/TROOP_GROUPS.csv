@@ -1,0 +1,57 @@
+﻿Report,Side,Class,Tier,FC (0=no FC; blank=unknown),Count,Owner,Evidence
+M01,attacker,Infantry,1,0,5000,Colonel Mueller,No FC badge; fixed user context
+M01,defender,Infantry,1,8,1,Unconfirmed,Fixed distribution inherited from user; per-player FC6/FC8 mapping unresolved
+M01,defender,Infantry,1,6,1,Unconfirmed,Fixed distribution inherited from user; per-player FC6/FC8 mapping unresolved
+M01,defender,Infantry,1,5,1,TaMouThee,Fixed distribution inherited from user; per-player FC6/FC8 mapping unresolved
+M01,defender,Marksman,5,0,10,minimart,Visible troop icon; no FC badge
+M02,attacker,Infantry,1,0,5000,Colonel Mueller,No FC badge; fixed user context
+M02,defender,Infantry,1,8,1,Unconfirmed,Fixed distribution inherited from user; per-player FC6/FC8 mapping unresolved
+M02,defender,Infantry,1,6,1,Unconfirmed,Fixed distribution inherited from user; per-player FC6/FC8 mapping unresolved
+M02,defender,Infantry,1,5,1,TaMouThee,Fixed distribution inherited from user; per-player FC6/FC8 mapping unresolved
+M02,defender,Marksman,5,0,10,minimart,Visible troop icon; no FC badge
+M03,attacker,Infantry,1,0,5000,Colonel Mueller,No FC badge; fixed user context
+M03,defender,Infantry,1,8,1,Unconfirmed,Fixed distribution inherited from user; per-player FC6/FC8 mapping unresolved
+M03,defender,Infantry,1,6,1,Unconfirmed,Fixed distribution inherited from user; per-player FC6/FC8 mapping unresolved
+M03,defender,Infantry,1,5,1,TaMouThee,Fixed distribution inherited from user; per-player FC6/FC8 mapping unresolved
+M03,defender,Infantry,1,,1,A A Ron,Extra observed Infantry; FC unconfirmed
+M03,defender,Marksman,5,0,10,minimart,Visible troop icon; no FC badge
+M04,attacker,Infantry,1,0,5000,Colonel Mueller,No FC badge; fixed user context
+M04,defender,Infantry,1,8,1,Unconfirmed,Fixed distribution inherited from user; per-player FC6/FC8 mapping unresolved
+M04,defender,Infantry,1,6,1,Unconfirmed,Fixed distribution inherited from user; per-player FC6/FC8 mapping unresolved
+M04,defender,Infantry,1,5,1,TaMouThee,Fixed distribution inherited from user; per-player FC6/FC8 mapping unresolved
+M04,defender,Marksman,5,0,10,minimart,Visible troop icon; no FC badge
+M05,attacker,Infantry,1,0,5000,Colonel Mueller,No FC badge; fixed user context
+M05,defender,Infantry,1,8,1,Unconfirmed,Fixed distribution inherited from user; per-player FC6/FC8 mapping unresolved
+M05,defender,Infantry,1,6,1,Unconfirmed,Fixed distribution inherited from user; per-player FC6/FC8 mapping unresolved
+M05,defender,Infantry,1,5,1,TaMouThee,Fixed distribution inherited from user; per-player FC6/FC8 mapping unresolved
+M05,defender,Marksman,5,0,10,minimart,Visible troop icon; no FC badge
+M06,attacker,Infantry,1,0,5000,Colonel Mueller,No FC badge; fixed user context
+M06,defender,Infantry,1,8,1,Unconfirmed,Fixed distribution inherited from user; per-player FC6/FC8 mapping unresolved
+M06,defender,Infantry,1,6,1,Unconfirmed,Fixed distribution inherited from user; per-player FC6/FC8 mapping unresolved
+M06,defender,Infantry,1,5,1,TaMouThee,Fixed distribution inherited from user; per-player FC6/FC8 mapping unresolved
+M06,defender,Marksman,5,0,10,minimart,Visible troop icon; no FC badge
+M07,attacker,Infantry,1,0,5000,Colonel Mueller,No FC badge; fixed user context
+M07,defender,Infantry,1,8,1,Unconfirmed,Fixed distribution inherited from user; per-player FC6/FC8 mapping unresolved
+M07,defender,Infantry,1,6,1,Unconfirmed,Fixed distribution inherited from user; per-player FC6/FC8 mapping unresolved
+M07,defender,Infantry,1,5,1,TaMouThee,Fixed distribution inherited from user; per-player FC6/FC8 mapping unresolved
+M07,defender,Marksman,5,0,10,minimart,Visible troop icon; no FC badge
+M08,attacker,Infantry,1,0,5000,Colonel Mueller,No FC badge; fixed user context
+M08,defender,Infantry,1,8,1,Unconfirmed,Fixed distribution inherited from user; per-player FC6/FC8 mapping unresolved
+M08,defender,Infantry,1,6,1,Unconfirmed,Fixed distribution inherited from user; per-player FC6/FC8 mapping unresolved
+M08,defender,Infantry,1,5,1,TaMouThee,Fixed distribution inherited from user; per-player FC6/FC8 mapping unresolved
+M08,defender,Marksman,5,0,10,minimart,Visible troop icon; no FC badge
+M09,attacker,Infantry,1,0,5000,Colonel Mueller,No FC badge; fixed user context
+M09,defender,Infantry,1,8,1,Unconfirmed,Fixed distribution inherited from user; per-player FC6/FC8 mapping unresolved
+M09,defender,Infantry,1,6,1,Unconfirmed,Fixed distribution inherited from user; per-player FC6/FC8 mapping unresolved
+M09,defender,Infantry,1,5,1,TaMouThee,Fixed distribution inherited from user; per-player FC6/FC8 mapping unresolved
+M09,defender,Marksman,5,0,10,minimart,Visible troop icon; no FC badge
+M10,attacker,Infantry,1,0,5000,Colonel Mueller,No FC badge; fixed user context
+M10,defender,Infantry,1,8,1,Unconfirmed,Fixed distribution inherited from user; per-player FC6/FC8 mapping unresolved
+M10,defender,Infantry,1,6,1,Unconfirmed,Fixed distribution inherited from user; per-player FC6/FC8 mapping unresolved
+M10,defender,Infantry,1,5,1,TaMouThee,Fixed distribution inherited from user; per-player FC6/FC8 mapping unresolved
+M10,defender,Marksman,5,0,10,minimart,Visible troop icon; no FC badge
+M11,attacker,Infantry,1,0,5000,Colonel Mueller,No FC badge; fixed user context
+M11,defender,Infantry,1,8,1,Unconfirmed,Fixed distribution inherited from user; per-player FC6/FC8 mapping unresolved
+M11,defender,Infantry,1,6,1,Unconfirmed,Fixed distribution inherited from user; per-player FC6/FC8 mapping unresolved
+M11,defender,Infantry,1,5,1,TaMouThee,Fixed distribution inherited from user; per-player FC6/FC8 mapping unresolved
+M11,defender,Marksman,5,0,10,minimart,Visible troop icon; no FC badge

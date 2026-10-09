@@ -1,0 +1,196 @@
+{
+  "source_path": "E:\\WOS\\Battle Simulator\\wos_sim\\data\\skill_display\\hero_skills.json",
+  "source_sha256": "656983d9d70c1590efec27afb2b300b5866cc5bbae3f8d22a57d5dbe09fb65c2",
+  "description": "Local catalog reference, not PDF OCR. Only first expedition skill used for each joiner; levels come from MoreTests headings.",
+  "heroes": {
+    "Sonya": {
+      "source_url": "https://www.whiteoutsurvival.wiki/heroes/sonya/",
+      "avatar": "avatars/Sonya.jpg",
+      "skills": [
+        {
+          "slot": "skill_1",
+          "name": "Treasure Hunter",
+          "effect": "“Everyone has a share when the legendary ocean treasure is found!” Sonya’s promise inspires everyone, increasing Damage by 4%/8%/12%/16%/20% for all troops.",
+          "source_icon_url": "https://gom-s3-user-avatar.s3.us-west-2.amazonaws.com/wp-content/uploads/2024/05/hero_skill_icon_500354.png",
+          "icon": "assets/hero_skills/sonya/skill_1.png"
+        },
+        {
+          "slot": "skill_2",
+          "name": "Bounty Temptation",
+          "effect": "Sonya motivates her Troops with bounty, making her Lancers deal 15%/30%/45%/60%/75% more damage every 2 attacks and increasing Attack by 5%/10%/15%/20%/25% for all troops for 1 turn.",
+          "source_icon_url": "https://gom-s3-user-avatar.s3.us-west-2.amazonaws.com/wp-content/uploads/2024/05/hero_skill_icon_500355.png",
+          "icon": "assets/hero_skills/sonya/skill_2.png"
+        },
+        {
+          "slot": "skill_3",
+          "name": "Torrential Impact",
+          "effect": "Sonya’s Lancers will seize every chance to launch a surprise raid like underwater currents. Her Lancers deal 50%/100%/150%/200%/250% damage every 5 turns and stun the target for 1 turn.",
+          "source_icon_url": "https://gom-s3-user-avatar.s3.us-west-2.amazonaws.com/wp-content/uploads/2024/05/hero_skill_icon_500356.png",
+          "icon": "assets/hero_skills/sonya/skill_3.png"
+        }
+      ]
+    },
+    "Hendrik": {
+      "source_url": "https://www.whiteoutsurvival.wiki/heroes/hendrik/",
+      "avatar": "avatars/Hendrik.jpg",
+      "skills": [
+        {
+          "slot": "skill_1",
+          "name": "Worm's Ravage",
+          "effect": "Captain Hendrik commands a gigantic naval shipworm gnaw at the enemies’ armor reducing all enemy troops’ Defense by 5%/10%/15%/20%/25% .",
+          "source_icon_url": "https://gom-s3-user-avatar.s3.us-west-2.amazonaws.com/wp-content/uploads/2024/05/hero_skill_icon_500364.png",
+          "icon": "assets/hero_skills/hendrik/skill_1.png"
+        },
+        {
+          "slot": "skill_2",
+          "name": "Armor of Barnacles",
+          "effect": "Hendrik covers all friendly Troops with a layer of hard-shelled barnacles every 4 turns, increasing their Defense by 6%/12%/18%/24%/30% for 2 turns.",
+          "source_icon_url": "https://gom-s3-user-avatar.s3.us-west-2.amazonaws.com/wp-content/uploads/2024/05/hero_skill_icon_500365.png",
+          "icon": "assets/hero_skills/hendrik/skill_2.png"
+        },
+        {
+          "slot": "skill_3",
+          "name": "Dragon's Heir",
+          "effect": "Every 3 turns, the ancient abyssal spirit’s descendants will work together with Hendrik’s Marksmen to launch an attack, dealing 8%/16%/24%/32%/40% damage to all enemies.",
+          "source_icon_url": "https://gom-s3-user-avatar.s3.us-west-2.amazonaws.com/wp-content/uploads/2024/05/hero_skill_icon_500366.png",
+          "icon": "assets/hero_skills/hendrik/skill_3.png"
+        }
+      ]
+    },
+    "Dominic": {
+      "source_url": "https://www.whiteoutsurvival.wiki/heroes/dominic/",
+      "avatar": "avatars/Dominic.png",
+      "skills": [
+        {
+          "slot": "skill_1",
+          "name": "Mystic Mechanism",
+          "effect": "Dominic equips his troops with weapons cleverly crafted from magic props, increasing damage dealt by 4%/8%/12%/16%/20% for all troops.",
+          "source_icon_url": "https://gom-s3-user-avatar.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/01/hero_skill_icon_500544.png",
+          "icon": "assets/hero_skills/dominic/skill_1.png"
+        },
+        {
+          "slot": "skill_2",
+          "name": "Spiky Assault",
+          "effect": "Dominic equips his Lancers with secret deices that launch poisonous spikes, increasing their damage dealt per attack by 12%/24%/36%/48%/60% . Poisoned targets receive 5%/10%/15%/20%/25% more damage for 1 turn.",
+          "source_icon_url": "https://gom-s3-user-avatar.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/01/hero_skill_icon_500545.png",
+          "icon": "assets/hero_skills/dominic/skill_2.png"
+        },
+        {
+          "slot": "skill_3",
+          "name": "Mirror Maze",
+          "effect": "Dominic disrupts enemy strategies by performing optical tricks with a mirror, reducing damage take by Infantry and Marksmen by 3%/6%/9%/12%/15% and increasing their damage dealt by 3%/6%/9%/12%/15%",
+          "source_icon_url": "https://gom-s3-user-avatar.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/01/hero_skill_icon_500546.png",
+          "icon": "assets/hero_skills/dominic/skill_3.png"
+        }
+      ]
+    },
+    "Gwen": {
+      "source_url": "https://www.whiteoutsurvival.wiki/heroes/gwen-2/",
+      "avatar": "avatars/Gwen.jpg",
+      "skills": [
+        {
+          "slot": "skill_1",
+          "name": "Eagle Vision",
+          "effect": "Gwen provides unfettered vision of ennemy weakpoint during fligths, increasing target's Damage Taken by 5%/10%/15%/20%/25% .",
+          "source_icon_url": "https://gom-s3-user-avatar.s3.us-west-2.amazonaws.com/wp-content/uploads/2023/09/hero_skill_icon_500264.png",
+          "icon": "assets/hero_skills/gwen-2/skill_1.png"
+        },
+        {
+          "slot": "skill_2",
+          "name": "Air Dominance",
+          "effect": "Gwen dominates the skies, dealing 20%/40%/60%/80%/100% extra damage once every five attacks and grants 5%/7.5%/10%/12.5%/15% extra damage to the next attack from any source.",
+          "source_icon_url": "https://gom-s3-user-avatar.s3.us-west-2.amazonaws.com/wp-content/uploads/2023/09/hero_skill_icon_500265.png",
+          "icon": "assets/hero_skills/gwen-2/skill_2.png"
+        },
+        {
+          "slot": "skill_3",
+          "name": "Blastmaster",
+          "effect": "Gwen equips her troops with grenades, dealing 10%/20%/30%/40%/50% extra damage to all ennemies once every 4 attacks.",
+          "source_icon_url": "https://gom-s3-user-avatar.s3.us-west-2.amazonaws.com/wp-content/uploads/2023/09/hero_skill_icon_500266.png",
+          "icon": "assets/hero_skills/gwen-2/skill_3.png"
+        }
+      ]
+    },
+    "Mia": {
+      "source_url": "https://www.whiteoutsurvival.wiki/heroes/mia/",
+      "avatar": "avatars/Mia.png",
+      "skills": [
+        {
+          "slot": "skill_1",
+          "name": "Bad Luck Streak",
+          "effect": "Grants all troops' attack a 50% chance of cursing the target, increasing their damage taken by 10%/20%/30%/40%/50% .",
+          "source_icon_url": "https://gom-s3-user-avatar.s3.us-west-2.amazonaws.com/wp-content/uploads/2023/04/hero_skill_icon_500164.png",
+          "icon": "assets/hero_skills/mia/skill_1.png"
+        },
+        {
+          "slot": "skill_2",
+          "name": "Lucky Charm",
+          "effect": "Mia brings good luck to our troops, granting all troops' attack a 50% chance of dealing 10%/20%/30%/40%/50% . more damage.",
+          "source_icon_url": "https://gom-s3-user-avatar.s3.us-west-2.amazonaws.com/wp-content/uploads/2023/04/hero_skill_icon_500165.png",
+          "icon": "assets/hero_skills/mia/skill_2.png"
+        },
+        {
+          "slot": "skill_3",
+          "name": "Ritual Deciphering",
+          "effect": "Mia foresees potential dangers before battle, granting a 40% chance of reducing damage taken by 10%/20%/30%/40%/50% for all troops.",
+          "source_icon_url": "https://gom-s3-user-avatar.s3.us-west-2.amazonaws.com/wp-content/uploads/2023/04/hero_skill_icon_500166.png",
+          "icon": "assets/hero_skills/mia/skill_3.png"
+        }
+      ]
+    },
+    "Wayne": {
+      "source_url": "https://www.whiteoutsurvival.wiki/heroes/wayne/",
+      "avatar": "avatars/Wayne.jpg",
+      "skills": [
+        {
+          "slot": "skill_1",
+          "name": "Thunder Strike",
+          "effect": "Wayne's brilliant battle planning allows all troops to launch an extra attack every 4 turns, dealing 20%/40%/60%/80%/100% damage.",
+          "source_icon_url": "https://gom-s3-user-avatar.s3.us-west-2.amazonaws.com/wp-content/uploads/2023/11/hero_skill_icon_500314.png",
+          "icon": "assets/hero_skills/wayne/skill_1.png"
+        },
+        {
+          "slot": "skill_2",
+          "name": "Roundabout Hit",
+          "effect": "Wayne's stratagems can pierce the thickest of defense. On every other attack, his Marksmen deal 8%/16%/24%/32%/40% extra damage to enemy Lancer and 4%/8%/12%/16%/20% extra damage to enemy Marksmen.",
+          "source_icon_url": "https://gom-s3-user-avatar.s3.us-west-2.amazonaws.com/wp-content/uploads/2023/11/hero_skill_icon_500315.png",
+          "icon": "assets/hero_skills/wayne/skill_2.png"
+        },
+        {
+          "slot": "skill_3",
+          "name": "Fleet",
+          "effect": "Wayne ensure no misstep goes unpunished with an eagle's eye for weakness, granting all troop's attacks a 5%/10%/15%/20%/25% Crit Rate.",
+          "source_icon_url": "https://gom-s3-user-avatar.s3.us-west-2.amazonaws.com/wp-content/uploads/2023/11/hero_skill_icon_500316.png",
+          "icon": "assets/hero_skills/wayne/skill_3.png"
+        }
+      ]
+    },
+    "Rufus": {
+      "source_url": "https://www.whiteoutsurvival.wiki/heroes/rufus/",
+      "avatar": "avatars/Rufus.jpg",
+      "skills": [
+        {
+          "slot": "skill_1",
+          "name": "Inferno Regiment",
+          "effect": "Rufus uses his bold leadership to transform all troops into blazing flames on the battlefield, increasing their Attack by 5%/10%/15%/20%/25% .",
+          "source_icon_url": "https://gom-s3-user-avatar.s3.us-west-2.amazonaws.com/wp-content/uploads/2025/03/hero_skill_icon_500464.png",
+          "icon": "assets/hero_skills/rufus/skill_1.png"
+        },
+        {
+          "slot": "skill_2",
+          "name": "Armor Crush",
+          "effect": "Rufus equips his Marksmen with armor-piercing rounds, dealing 12%/24%/36%/48%/60% extra damage for each attack and increases the target's damage taken by 5%/10%/15%/20%/25% for 1 turn.",
+          "source_icon_url": "https://gom-s3-user-avatar.s3.us-west-2.amazonaws.com/wp-content/uploads/2025/03/hero_skill_icon_500465.png",
+          "icon": "assets/hero_skills/rufus/skill_2.png"
+        },
+        {
+          "slot": "skill_3",
+          "name": "Wrathful Quake",
+          "effect": "Rufus' aggressive combat style grants all troops a 20% chance to intimidate enemies, reducing their Lethality by 10%/20%/30%/40%/50% for 2 turns.",
+          "source_icon_url": "https://gom-s3-user-avatar.s3.us-west-2.amazonaws.com/wp-content/uploads/2025/03/hero_skill_icon_500466.png",
+          "icon": "assets/hero_skills/rufus/skill_3.png"
+        }
+      ]
+    }
+  }
+}

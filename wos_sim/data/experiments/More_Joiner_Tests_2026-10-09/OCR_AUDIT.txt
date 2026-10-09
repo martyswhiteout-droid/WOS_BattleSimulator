@@ -1,0 +1,11 @@
+M01: paired OCR stat values match independently visually verified table: True (12 paired rows).
+M02: paired OCR stat values match independently visually verified table: True (12 paired rows).
+M03: paired OCR stat values match independently visually verified table: True (12 paired rows).
+M04: paired OCR stat values match independently visually verified table: True (12 paired rows).
+M05: paired OCR stat values match independently visually verified table: True (12 paired rows).
+M06: paired OCR stat values match independently visually verified table: True (12 paired rows).
+M07: paired OCR stat values match independently visually verified table: True (12 paired rows).
+M08: paired OCR stat values match independently visually verified table: True (12 paired rows).
+M09: paired OCR stat values match independently visually verified table: True (12 paired rows).
+M10: paired OCR stat values match independently visually verified table: True (12 paired rows).
+M11: paired OCR stat values match independently visually verified table: True (12 paired rows).

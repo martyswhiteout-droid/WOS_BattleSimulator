@@ -1,0 +1,106 @@
+1x Level 4 Hendrik
+Skill Details
+X:767Y:489
+2026-10-0923:11:36
+Gatot
+Gatot
+BattleOverview
+Triggered
+Kills
+Kills
+VICTORY!
+845
+845
+[RTS]Mr Garvey
+[Lab]Colonel Muller
+X:770Y:488
+X:768Y:487
+296
+-5,250
+80
+Marksman Hero:
+Aisling
+Troops
+5,000
+13
+0
+Losses
+0
+Kills
+Kills
+0
+Injured
+1,750
+0
+Lightly Injured①
+3,250
+281
+13
+Survivors
+0
+281
+203
+Infantry
+Defender
+[RTS]Mr Garvey
+Marksman
+口
+[RTS]minimart
+Lu.LO
+.5.0
+Lv.1.0
+10
+1,750
+3
+10
+5,000
+Stat Bonuses
+[RTS]TaMouThee
+81
++1243.0%
+Infantry Attack
++491.0%
+0
++1186.2%
+Infantry Defense
++491.7%
+[RTS]A A Ron
+81
++417.5%
+Infantry Lethality
++122.0%
++373.3%
+Infantry Health
++110.7%
+LHOO
++640.7%
+Lancer Attack
++189.1%
++547.9%
+Lancer Defense
++179.2%
+Lightly
+Kills
+Losses
+Injured
+Survivors
+Injured
++442.5%
+Lancer Lethality
++115.3%
+0
++410.3%
+Lancer Health
++104.6%
++1699.0%
+Marksman Attack
++189.1%
++1598.2%
+Marksman Defense
++184.2%
++525.4%
+Marksman Lethality
++131.2%
++442.4%
+Marksman Health
++123.6%
