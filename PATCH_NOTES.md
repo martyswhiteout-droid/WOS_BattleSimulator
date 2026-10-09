@@ -2,6 +2,70 @@
 
 Newest first. Engine changes carry their gate results (`py -m wos_sim.backtest` = G12, `py -m pytest wos_sim`, `py -m wos_sim.regression`).
 
+## 2026-10-10 -- Wayne's extra attack carries the kill-dash pile; Wayne copies and Mia S1 labelled (More_Joiner_Tests M01-M11); lab_engine only
+
+**lab_engine only (`heroes.py`, `engine.py`); the army engine, the catalog, the router, the gate and its baseline are
+unchanged.** Reports: `wos_sim/data/experiments/More_Joiner_Tests_2026-10-09/` (M01-M11: the 1,027-turn Mr Garvey
+instrument of the Gwen_Joiners G-series; Type 2 by the defender's Crystal Shield and Mia's chance, never in the corpus,
+never fitted; analysis `more_joiners_fit.py`). Design: `STAGE8R_DESIGN.md` v2.5 (§4.7.1).
+
+- **Wayne S1's extra attack carries the extra-damage pile's KILL-DASH members** (`heroes.Channels.event_weight`,
+  `engine._Direction._troop_inc`): X × the normal event × (1 + P), P = the members active that turn (Aisling S2 on its
+  turns, a Sonya row), so a class's turn is (1 + P)(1 + X) normal events -- it was (1 + P) + X. Still no Kills-row
+  burst of its own (S3's credit does not move). MEASURED on two battles: M09 (Wayne L4 alone) 0.216 of a normal
+  Marksman event per turn against 0.200 for a plain normal attack and 0.220 carrying S2's +30 % on every third Wayne
+  turn; G07 (Wayne L3) 0.161 against 0.150 / 0.165; bursts ×0.995 / ×0.988. Level 4 joins level 3 as MEASURED
+  (`EXTRA_ATTACK_SKILLS["measured_levels"] = (3, 4)`, data). The rule "an extra attack does not carry the extra-damage
+  pile" (ADOPTED) is replaced by "... carries the kill-dash members ..." (MEASURED). M10 (Wayne + Rufus L5, clock
+  ×1.5103, burst ×1.2415): the extra attack carries the Attack buff -- already so.
+- **Wayne copies: additive, ASSUMED** (was ADOPTED; `EXTRA_ATTACK_SKILLS[...]["copies"]`): M08 (two L4 copies)
+  measured 1.75 × one copy (additive 2.00, one shared status 1.00), NOT fitted; mechanism open, deciding test three
+  copies. The generic "copies share ONE status" rule no longer fires for an extra attack (it contradicted the
+  arithmetic).
+- **Mia S1, labels only (the chance arithmetic is unchanged):** the engine keeps the army engine's per-attack guardrail
+  -- rolled per attacking class each turn (p = 0.5), the curse credited to the rolling class's NORMAL attack against
+  the struck class, in the damage-dealt pile (×(1.04 + 0.30) / 1.04 when rolled, EV ×1.144 beside Aisling S1),
+  ×1.000 on every burst. Measured: ×1.18 on the burst (M07 ×1.181 beside Wayne, who leaves the burst alone; M06 ×1.419
+  = Gwen's ×1.20 × 1.18, the product, one pile ×1.35 rejected) and ~×1.19 on the clock, against the face EV ×1.15.
+  New `heroes.CHANCE_FACE_VALUE_OPEN` ("Mia measured x1.18 at L3 against the face EV x1.15 (M06, M07, 2026-10-09);
+  extra proc opportunities (the defender's Infantry also attack) or curse persistence are candidate mechanisms,
+  open") behind an ASSUMED rule; the per-row label of a per-attack FOE damage-taken curse (Mia S1, Flora S1) now says
+  what the engine does (it said "its own factor ... bursts included"): ADOPTED, ASSUMED for Mia. The extra attack does
+  not re-roll the curse (it rides on the turn's roll through the channel factor): ASSUMED -- M07's clock ×1.4756 is
+  2-3 % above Wayne × Mia independent (1.4255-1.4383).
+- **Replays (engine shield-free, the defender's side dealing; every report abstains `gatot_shield_mechanism_unknown`),
+  ratios to M04, clock engine / observed, burst engine / observed:** M01 Sonya L4 1.143 / 1.149, 1.123 / 1.153; M02
+  Hendrik L4 1.199 / 1.215, 1.200 / 1.199; M03 Dominic L5 (14 troops) 1.240 / 1.236, 1.237 / 1.181; M05 (no attacker
+  Gatot) 2.042 / 2.717, 2.0425 / 2.490; M06 Gwen + Mia 1.350 / 1.463, 1.200 / 1.419; M07 Wayne + Mia 1.338 / 1.476,
+  1.000 / 1.181; M08 2 × Wayne 1.353 / 1.337, 1.000 / 1.005; M09 Wayne 1.176 / 1.193, 1.000 / 0.995; M10 Wayne + Rufus
+  1.470 / 1.510, 1.250 / 1.241; M11 2 × Rufus 1.500 / 1.542, 1.500 / 1.496 (M04: 729 engine turns, 2.264 troops per S3
+  firing; 1,027 observed). M01 under the damage-dealt-pile reading gives ×1.154 (the observed ×1.153; G06 read the
+  extra-damage pile: the two Sonya battles disagree by ~3 %, Sonya stays SUPPORTED). M03: both channels, 13 troops
+  ×1.192; normal-only ×1.038 (14) / ×1.000 (13); the 14th troop's C factor √(14/13) = ×1.038. M05: the engine reads
+  the panel only (the frozen Gatot kit absorbs Golden Guard and Royal Legion in the cells): burst ×2.0425 against
+  ×2.490 (×2.516 with the two rows dropped), and with no shield its clock sits at its burst (×2.042) against the
+  observed ×2.717. Wayne battles of the G-series: G07 / G08 clock ×1.121 → ×1.133 / ×1.388 → ×1.404 (observed ×1.144
+  / ×1.451); bursts unchanged.
+- **Tests:** new `test_lab_engine_more_joiners.py` (10: the Wayne L4 packet exactly under Fractions on the channel and
+  troop-layer paths, beside S2 and beside a Sonya row; two copies add exactly, ASSUMED provenance pinned; M01-M11 built
+  from the folder with `build_corpus.parse_v2_file` (skipped without it): burst ratios ASSERTED for M02 1.20, M11 1.50,
+  M10 1.25, M09 / M08 1.00 (the engine's reading exactly, the observed within 1 %), Mia's engine encoding pinned
+  (×1.000 / ×1.20 on the M07 / M06 bursts, ASSUMED provenance); everything else printed).
+  `test_lab_engine_extra_damage.py`: the Wayne L3 test follows the new packet (×(1 + e2) on turns 12 / 24; the
+  "carries" rule MEASURED). No other test changed.
+- **Gates (against a clean archive of 62de0b3):** `py -m wos_sim.backtest` PASS, ratchet 39/39 (SOURCE 4/4, EVIDENCE
+  35/35, 0 IMPROVED, 0 DROPPED), output byte-identical; `py -m wos_sim.regression` ALL GREEN, byte-identical;
+  `py -m wos_sim.formula_research.stage6_validate` byte-identical (exit 1, the standing D6 / W6 FAILs);
+  `stage8r_scoreboard.py --rows` byte-identical, [1]-[11] (no corpus row and none of the 13 real battles carries
+  Wayne; the Mia / Flora label change moves no number or roll-up); `py -m pytest wos_sim` 937 passed, 8 skipped, 21
+  xfailed (927 / 8 / 21 before: +10 new tests, with the More_Joiner_Tests folder present).
+- **Literal audit:** no new numeric constant; the one new non-structural literal is the level M09 fought
+  (`measured_levels` 3 → (3, 4), data); the measured ratios live in evidence strings only.
+- **Open:** Wayne copies (three copies), Mia's x1.18 (a re-roll on the extra attack, the defender Infantry's own rolls,
+  curse persistence) and whether the curse reaches bursts at all in the engine's reading, Sonya alone vs G06 (M01
+  reads the damage-dealt pile), M03's fourth troop, the clock's structural excess (T9d; M05's observed clock / burst
+  ×1.091 without the attacker's Gatot fits the flat shield and the exponent reading alike, `more_joiners_fit.py` [7]).
+
 ## 2026-10-09 -- The extra-damage pile, Sonya S1, Wayne's extra attack, Dominic / Hervor damage-dealt rows (the 1,033-turn instrument G01-G08); lab_engine only
 
 **lab_engine only (`heroes.py`, `engine.py`); the army engine, the catalog, the router, the gate and its baseline are

@@ -804,7 +804,8 @@ class _Direction:
         R3: `struck_cls` = the class the turn strikes (default: the target's own); a packet aimed at another
         class is left to `_redirects` when `redirect` (the "front" regime), else flagged and not applied (R2).
         2026-10-09: the normal term is x (1 + the class's extra-damage pile) and, on an extra attack's turn, + X of
-        the same term without the pile (`heroes.Channels.event_weight`: exact; 1 when neither applies)."""
+        the same term; 2026-10-10 (M09 / G07, MEASURED) the extra attack carries the pile's kill-dash members too, so
+        the term is x (1 + P) x (1 + X) (`heroes.Channels.event_weight`: exact; 1 when neither applies)."""
         chan, X, Y = self.chan, self.X, self.Y
         struck_cls = target.cls if struck_cls is None else struck_cls
         parts = self.rate_parts(target)
@@ -952,10 +953,10 @@ class _Direction:
                         self._record_sources(hit, m, tags, ambush, e, struck_cls)
             x = chan.extra_attack(X.name, d_cls) if (chan is not None and not ambush) else 0.0
             if x:
-                # 2026-10-09 (heroes.EXTRA_ATTACK_SKILLS): the class's extra attack, X of its normal event WITHOUT the
-                # extra-damage pile -- law rate x fold plan x channel factor x the lab-kit damage-taken schedule; no
-                # troop proc of its own (no Crystal Lance / Gunpowder, no received-hit roll: ASSUMED), credited to the
-                # normal attack
+                # 2026-10-09 (heroes.EXTRA_ATTACK_SKILLS): the class's extra attack, X of its normal event -- law rate x
+                # fold plan x channel factor x the lab-kit damage-taken schedule x (2026-10-10, MEASURED on M09 / G07)
+                # the extra-damage pile's kill-dash members active that turn; no troop proc of its own (no Crystal
+                # Lance / Gunpowder, no received-hit roll: ASSUMED), credited to the normal attack
                 for s, r in members:
                     w = Fraction(r)
                     if mult != 1.0:
@@ -963,6 +964,9 @@ class _Direction:
                     f = chan.factor(X.name, s.cls, target.cls)
                     if f != 1.0:
                         w *= Fraction(f)
+                    p = chan.pile(X.name, s.cls)
+                    if p != 1.0:
+                        w *= Fraction(p)
                     w *= Fraction(x)
                     if sched_pass is not None:
                         w *= sched_pass
@@ -1397,8 +1401,9 @@ def _troop_layer(att: _Side, dfn: _Side, att_kit, def_kit, opt: Options, prov: P
     if chan is not None and chan.has_pile() and any(troops.family(sk.name) in ("Volley", "Ambusher")
                                                     for sks in layer.skills.values() for sk in sks):
         prov.rule("the extra-damage pile rides on Volley's second event and the Ambusher strike as on the normal "
-                  "attack (2026-10-09)", "ASSUMED", "measured on the normal attack only (heroes.EXTRA_DAMAGE_ROWS); "
-                                                    "a Wayne extra attack does not carry it (EXTRA_ATTACK_SKILLS)")
+                  "attack (2026-10-09)", "ASSUMED", "measured on the normal attack (heroes.EXTRA_DAMAGE_ROWS) and, "
+                                                    "2026-10-10, on a Wayne extra attack (M09 / G07, "
+                                                    "EXTRA_ATTACK_SKILLS); Volley / Ambusher unmeasured")
     return layer
 
 

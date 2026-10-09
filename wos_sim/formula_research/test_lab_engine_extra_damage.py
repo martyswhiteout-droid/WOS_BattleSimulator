@@ -236,21 +236,26 @@ def test_wayne_adds_x_of_a_normal_event_every_4_turns_and_leaves_the_credit_alon
     way = turns_of(burst, inc, res)
     normal = base[1][0]
     x = Fraction(e.wayne3)
+    lift = Fraction(1.0 + e.e2)
     for k in way:
         assert way[k][1] == base[k][1]                                 # the credit is untouched, exactly
         if k % 4:
             assert way[k][0] == base[k][0]
-        else:                                                          # X of the normal event WITHOUT the pile
-            assert way[k][0] == base[k][0] + x * normal
-    # on average: X / 4 of a normal event per turn (two whole 12-turn cycles)
+        else:                                                          # X of the normal event, x (1 + e2) on an S2
+            assert way[k][0] == base[k][0] + x * normal * (lift if k % 3 == 0 else 1)     # turn (2026-10-10)
+    # on average: X / 4 x (2 + (1 + e2)) / 3 of a normal event per turn (two whole 12-turn cycles: Wayne on 4, 8, 12,
+    # 16, 20, 24, S2 on 12 and 24)
     added = sum((way[k][0] - base[k][0] for k in way), Fraction(0))
-    assert added / HORIZON == x / 4 * normal
+    assert added / HORIZON == x / 4 * normal * (2 + lift) / 3
     rules = res.provenance.rules
     key = next(k for k in rules if k.startswith("attacker Wayne skill_1: an EXTRA ATTACK"))
     assert rules[key]["status"] == "MEASURED" and "level 3" in key and "60%" in key
     assert rules["an extra attack leaves the extra-damage bursts alone (no burst of its own, no lift)"][
         "status"] == "MEASURED"
-    assert rules["an extra attack does not carry the extra-damage pile"]["status"] == "ADOPTED"
+    # 2026-10-10 (M09 / G07): the extra attack carries the kill-dash members (was "does not carry", ADOPTED)
+    carry = next(k for k in rules if k.startswith("an extra attack carries the extra-damage pile's kill-dash"))
+    assert rules[carry]["status"] == "MEASURED"
+    assert "an extra attack does not carry the extra-damage pile" not in rules
     assert res.hero_triggers[("attacker", "joiner", "Wayne", "skill_1")] > 0
     # another level is the text's ladder, ADOPTED
     burst.clear()
