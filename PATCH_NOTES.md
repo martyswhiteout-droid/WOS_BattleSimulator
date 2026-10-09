@@ -2,6 +2,78 @@
 
 Newest first. Engine changes carry their gate results (`py -m wos_sim.backtest` = G12, `py -m pytest wos_sim`, `py -m wos_sim.regression`).
 
+## 2026-10-09 -- The extra-damage pile, Sonya S1, Wayne's extra attack, Dominic / Hervor damage-dealt rows (the 1,033-turn instrument G01-G08); lab_engine only
+
+**lab_engine only (`heroes.py`, `engine.py`); the army engine, the catalog, the router, the gate and its baseline are
+unchanged.** Measurement: `GAME_RULES.md` §6v "The 1033-turn instrument"; design: `STAGE8R_DESIGN.md` v2.4 (§4.7.1).
+Reports: `wos_sim/data/experiments/Gwen_Joiners_2026-10-09/` (G01-G08; the files declare Type 2 for the defender's
+Crystal Shield and stay out of the Type-1 corpus; the defender takes no damage, so clock and burst are deterministic).
+
+- **The EXTRA-DAMAGE pile** (`heroes.EXTRA_DAMAGE_ROWS`, `LabMods.extra_inc`): rows worded "X % extra damage every N
+  turns / attacks" or "increasing Damage by X %" (not "damage dealt"). Per (side, class, turn) the members credited
+  to the normal attack -- Aisling S2 on its turns (a kill dash), Sonya S1 -- ADD into P; the class's normal attack is
+  × (1 + P), its own factor multiplying the damage-dealt pile; a Kills-row member (Aisling S3) is credited
+  e × (1 + P). The turn's total is the normal attack plus the credits, so the credits sum to the damage.
+  - Aisling S2 lifting S3 ×1.30: MEASURED on two instruments (L01: 24 % × 1.30 = 31.2 % of the normal-turn kills;
+    G01: 44 % against 32 % × 1.30). It reverses v2.3's "S2 does not lift the burst" (ASSUMED) and takes S2 out of the
+    damage-dealt pile.
+  - The pile as its own factor: MEASURED on the burst (Jasser x1.239 / x1.240 = (1.04 + 0.25) / 1.04 on the S2-lifted
+    burst; ×1.187 if S2 sat in the damage-dealt pile), ADOPTED on the normal attack.
+  - Sonya S1 → the pile: SUPPORTED (G06: burst ×1.370 = Hendrik's ×1.20 × 1.14, against (1.34 + 0.20) / 1.34 =
+    ×1.149); G05 (four defender Infantry) FLAGGED, never fitted. No other "increasing Damage by" text exists.
+  - Members by wording, ADOPTED (each its own Kills-row burst, lifted only by a pile row on its class, in practice a
+    Sonya joiner): Gordon S1, Gwen S2 / S3, Ligeia S2, Ursar S3, Blanchette S2, Vulcanus S2 (frozen kit). Not members:
+    Blanchette S3, Cara S3, Wayne S2 (target-class bonuses), Ligeia S3, Magnus S3, Cara S2, Reina S1. A catalog sweep
+    fails on a new text of either member form.
+- **Wayne S1 = an extra attack** (`heroes.EXTRA_ATTACK_SKILLS`): every 4 turns (first at 4) each firing class adds
+  X % of its normal event without the extra-damage pile (law rate × damage-dealt pile × damage-taken factors),
+  credited to the normal attack, never a packet; the catalog's flattened row (+100 %, Skills) is no longer a packet in
+  lab_engine. Level-3 size MEASURED (G07 clock ×1.144, bursts ×0.988; G08 ×1.451 with Jasser); other levels by the
+  text (ADOPTED); "not the pile" ADOPTED; not an attack for the counters (MEASURED for King's Bestowal: both Gatot S2
+  counters 903 / 712; ADOPTED for the channels' counters); no shield or troop-proc interaction and pooling like the
+  attack ASSUMED. Copies each fire (ADOPTED).
+- **Damage-dealt rows on both channels** (`heroes.RETAGGED_BOTH`): Dominic S1 / S3 and Hervor S3 say "increasing
+  (their) damage dealt by" (Jasser / Jessie's wording) but the catalog tags them Normal: read on both channels, ADOPTED
+  by wording. Hervor S3 was found by the new catalog sweep (the joiner red team's same OPEN item); untested on a Kills
+  row (design test T9c).
+- **Gwen S1**: its damage-taken factor is its own factor beside the damage-dealt pile -- MEASURED (G03 2026-10-09: Gwen
+  + Jasser = the product on clock 1.5395 and burst 1.498; one pile off by 3.6 %); its OPEN / scope labels are cleared
+  (`heroes.DT_INCREASE_MEASURED`). No arithmetic change.
+- **Replays (shield-free diagnostic; every report abstains `gatot_shield_mechanism_unknown`):**
+  - G01-G08 2026-10-09, S3 burst per full firing against G01 (engine / observed): G02 1.200 / 1.198, G03 1.4885 /
+    1.498, G04 1.2404 / 1.239, G06 1.3846 / 1.370 (the brief's (1.34 + 0.20) / 1.34 × 1.20 = 1.379: 0.4 %), G07 1.000
+    / 0.988, G08 1.2404 / 1.240; G05 (flagged) 1.485 / 1.487 -- the C pooling rule gives the 14th defender troop
+    √(14/13) = ×1.038 on the Marksmen (reported, not used). Clock against G01 (the defender's side dealing, engine
+    shield-free wipe / observed): G02 1.200 / 1.215, G03 1.487 / 1.540, G04 1.240 / 1.271, G05 1.521 / 1.568, G06
+    1.415 / 1.441, G07 1.121 / 1.144, G08 1.388 / 1.451 -- the engine applies every multiplier at face value; the ~1.5 %
+    over-delivery per ×1.2 is STRUCTURAL and OPEN (design test T9d). G01's shield-free wipe: 733 turns (754 before).
+  - L01-L12: every S3 burst ×1.30 (L01 19.82 → 25.77 troops per full firing; the ratios between rows unchanged); L01's
+    credit per firing / the Marksmen's normal turn = 0.3120 = 0.24 × 1.30 (/ the whole side's normal turn 0.3075:
+    the engine's four T7 Infantry carry 1.4 % of the normal damage, the report's three joiner Infantry made 3 of 700
+    kills). L12's clock 15 → 14 (observed 15; S2 now multiplies the damage-dealt pile instead of adding to S1's +4 %);
+    every other clock unchanged.
+  - Gwen 2026-10-08 G01-G05: burst ratios unchanged (×1.100 / ×1.155 / ×1.000 / ×1.2058); G03's clock 16 → 15
+    (observed 17).
+- **Tests:** new `test_lab_engine_extra_damage.py` (14 tests: the synthetic credit e3 × (1 + e2) exactly, Sonya /
+  Jasser / Gwen / Reina / Wayne / Dominic, the troop-layer path, the catalog sweeps, G01-G08 2026-10-09 built from the
+  folder with `build_corpus.parse_v2_file` (skipped without the folder), L01, the 2026-10-08 G01-G05 ratios).
+  `test_lab_engine_lethality_ladder.py`: the S2 test is rewritten for the reversed reading
+  (`test_aisling_s2_is_in_the_extra_damage_pile_on_its_turns_and_lifts_s3`: pile, lift, MEASURED provenance); its
+  docstring and one comment follow. No other test changed.
+- **Gates (against a clean archive of 80ff255):** `py -m wos_sim.backtest` PASS, ratchet 39/39, output byte-identical
+  (no row moves); `py -m wos_sim.regression` ALL GREEN, identical; `py -m wos_sim.formula_research.stage6_validate`
+  byte-identical (exit 1, the standing D6 / W6 FAILs); `py -m pytest wos_sim` 927 passed, 8 skipped, 21 xfailed (913 /
+  8 / 21 before: +14 new tests); `stage8r_scoreboard.py --rows` [1]-[10] identical (no corpus row carries Aisling,
+  Sonya, Dominic, Wayne or Hervor S3; Gordon / Ursar bursts have no pile row beside them), [11c] report-only shifts on
+  the two Dominic-captained battles only: T12_01 median turns 19 → 18 (R4), 20 → 19 (redirect), 20 → 19 (R3); T12_02
+  60 → 58, 67 → 63, 38 → 37; the real-winner shares unchanged; the held-cell Ambusher lines of both move slightly.
+- **Literal audit:** no new numeric constant; the only non-structural literal is the level the G07 / G08 battles
+  fought (`EXTRA_ATTACK_SKILLS["measured_levels"] = (3,)`, data).
+- **Open:** Sonya alone and Hendrik alone (T9a / T9b), Dominic on a Kills row (T9c), the clock's structural excess
+  (T9d, a Gatot-free rung), the total on a burst turn -- (1 + P)(1 + e) here against `joiners_0909_fit.py`'s additive
+  1 + P + e (2.6 % on the baseline burst turn; the L01 "24 % × 1.30 exactly" decomposition is this reading's), the
+  target's Defense on a burst (T4d), the Gatot shield (T3).
+
 ## 2026-10-08 -- Gwen / Reina / Jessie-Jasser rungs (G01-G05): labels only in lab_engine, five Type-1 reports
 
 Reports: `wos_sim/data/experiments/Gwen_TargetDT_2026-10-08/` (G01 baseline = L11 replicated; G02 Gwen L2; G03 Gwen L2 +

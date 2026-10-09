@@ -31,7 +31,7 @@ What this module adds is only what the lab law needs and the army engine does no
     floor((t+1)/5), stage6_lab_kits.SKILLS; the army engine starts it at 5), its window is the trigger turn
     and the next (PRESUMED, the lab kit's reading).
   * MEASURED proc streams (STAGE7A_REPORT.md s.4.2) where they differ from the army's reading.
-  * the law's damage packets: skill % x that stack's LAW damage on its fire events, NO K_skill, NO other factor.
+  * the law's damage packets: skill % x that stack's LAW damage on its fire events, NO K_skill.
     The law damage is the normal hit's own -- A x L of the dealer over D x H of the target in the clock, times
     the channel factor (timed stats, damage dealt, damage taken) -- so a burst moves with every one of those
     exactly as the hit does.  For an OWN-EVENT BURST ("X % extra damage" on the class's own attack) the dealer
@@ -39,18 +39,41 @@ What this module adds is only what the lab law needs and the army engine does no
     Lethality and damage dealt with exponent 1, the +5 % twins identical: `MEASURED_BURSTS`); the target side
     (the target's Defense x Health divides the burst) is ADOPTED until design test T4d; every other packet
     (another text form, a flat amount) stays ASSUMED (T4).  Packets pool like the attack (the stack's pooled
-    clock); ASSUMED (T4).
+    clock); ASSUMED (T4).  The one factor a burst carries beyond the hit's own is the extra-damage pile's lift
+    (next item); a packet outside that pile carries none.
+  * the EXTRA-DAMAGE pile (`EXTRA_DAMAGE_ROWS`, `LabMods.extra_inc`, 2026-10-09, GAME_RULES s.6v "The 1033-turn
+    instrument"): the rows worded "X % extra damage every N turns / attacks" and "increasing Damage by X %" (not
+    "damage dealt").  Per (side, class, turn) the members that are NOT their own packet -- a kill dash in the
+    report: Aisling S2, Sonya S1 -- ADD into one pile P; the class's normal attack is x (1 + P), MULTIPLIED with
+    the damage-dealt pile and the damage-taken factors; a member that IS its own packet (a Kills row: Aisling S3)
+    is credited e x (1 + P) x its SKILLS-channel factor, i.e. lifted by "the other extra rows active that turn".
+    S2 lifting S3 by 1.30 is MEASURED on two instruments (L01: S3 per firing = 24 % x 1.30 of the normal-turn
+    kills; the 1,033-turn G01: 44 % against 32 % x 1.30, the excess the attacker's Gatot shield on the normal
+    hits), the Sonya term SUPPORTED on one battle (G06 2026-10-09), every other member ADOPTED by its wording.
+    The S3 credit is the burst's own damage: the turn's total is the normal attack x (1 + P) PLUS the credit,
+    so the credits sum to the damage (S2's +30 % stays credited to the normal attack, the report's kill dash).
   * the damage-dealt pile (`LabMods`, 2026-10-08): damage-dealt INCREASES on one (side, class, channel) ADD,
     (1 + sum) / (1 + sum of cuts), where the army engine multiplies them -- MEASURED for copies of one joiner
-    skill (R09 / R10), ADOPTED across heroes and the T12 rows.
+    skill (R09 / R10), ADOPTED across heroes and the T12 rows; across the captain's and a joiner's rows (Aisling
+    S1 + Jasser: x1.2404 on the burst, G04 / G08 2026-10-09) MEASURED.
   * which +damage rows are packets (`is_packet_row`): the army engine's rule, EXCEPT that a row the catalog
-    puts on the NORMAL damage channel is an increase on the class's normal attack on its turns, credited to
-    that attack, never a packet (`NORMAL_CHANNEL_ROWS`, 2026-10-08).
+    puts on the NORMAL damage channel is not a packet (`NORMAL_CHANNEL_ROWS`, 2026-10-08): an increase on the
+    class's normal attack on its turns, credited to that attack -- in the damage-dealt pile (Ligeia S3,
+    ASSUMED), or in the extra-damage pile when its text is an extra-damage row (Aisling S2, MEASURED).
+  * the EXTRA ATTACK (`EXTRA_ATTACK_SKILLS`, 2026-10-09): Wayne S1 ("all troops launch an extra attack every 4
+    turns, dealing 20/40/60/80/100 % damage") is X % of each firing class's NORMAL event on its turns -- the law
+    rate x the damage-dealt pile x the damage-taken factors (the counter inside the K cell), NOT the extra-damage
+    pile -- credited to the normal attack, never a packet; the catalog's flattened row (Damage Dealt +100 %,
+    every 4 turns, Skills) is read this way.  The level-3 size MEASURED (G07 / G08 2026-10-09: clock x1.14,
+    bursts x0.988); the other levels by the text's ladder.
+  * damage-dealt rows read on BOTH channels against the catalog's Normal tag (`RETAGGED_BOTH`, 2026-10-09):
+    Dominic S1 / S3 and Hervor S3 say "increasing (their) damage dealt by", Jasser's and Jessie's words, whose rows
+    reach bursts (MEASURED) -- ADOPTED by wording, untested on a Kills row.
   * a status shared by copies at different levels carries the HIGHEST level among the copies that fired --
     ADOPTED: an L2 Ahmose captain with two L1 joiners = the L2 captain alone (705 turns) fits it and "the
     captain's level wins" alike (deciding test: an L1 captain with an L2 joiner).  That copies share ONE status
     is MEASURED for Ahmose S1 and Flora S1 only (SHARED_STATUS_MEASURED), ADOPTED for every other skill.
-  * provenance: every channel application with its status (`channel_status`), the MISENCODED rows.
+  * provenance: every channel application with its status (`channel_of`), the MISENCODED rows.
 
 FROZEN KITS stay where the channel code would change an answer (see `FROZEN_CAPTAINS`): Gatot (the measured
 cells were solved on Gatot-led instruments and absorb its kit; its shield mechanism is unknown), Vulcanus
@@ -65,6 +88,7 @@ import math
 import random
 import re
 from dataclasses import dataclass, field, fields, replace
+from fractions import Fraction
 
 from wos_sim import pvp_turn_engine as pte
 from wos_sim.formula_research import stage6_lab_kits as lab
@@ -110,25 +134,128 @@ MEASURED_STREAMS = {
 #: own-event bursts whose magnitude was MEASURED on the dealer side (a Kills row read under a dealer-stat ladder): the
 #: burst is the skill % of its event's law damage and moves with the dealer's Attack x Lethality x damage dealt,
 #: exponent 1 each.  The target side (Defense x Health divides it like the normal hit) is ADOPTED: design test T4d.
+#: Beside that, an own-event burst in the EXTRA-DAMAGE pile is lifted by the pile (EXTRA_DAMAGE_ROWS, 2026-10-09).
 MEASURED_BURSTS = {
     ("aisling", "skill_3"): "L01-L12 (2026-10-07/08, GAME_RULES s.6v): +5 % / +10 % Lethality, Attack and damage-dealt "
                             "twins byte-identical (21 turns / 57 S3 kills; 21 / 53); per full firing 8.0 x m, exponent "
-                            "Attack 1.00 (R07, +25 %), Lethality 1.08-1.10, damage dealt 1.10",
+                            "Attack 1.00 (R07, +25 %), Lethality 1.08-1.10, damage dealt 1.10; and S2's +30 % lifts it "
+                            "x1.30 on its turns (L01: 8.0 per firing = 24 % x 1.30 of the normal-turn kills 644 / 25.1; "
+                            "Gwen_Joiners G01 2026-10-09: 44 % against 32 % x 1.30 = 41.6 %)",
 }
 
 #: +damage-dealt rows the catalog puts on the NORMAL damage channel that the army engine's duration rule
 #: (pvp_turn_engine._row_is_direct_damage: a row lasting one turn / one attack is a packet) would make a packet.
-#: The lab engine reads the channel instead (`is_packet_row`): an increase on the class's normal attack on its
-#: turns, credited to that attack, never a packet of its own.  The reading is ASSUMED (a kill dash says the damage
-#: is not credited to the skill, not where it goes); each row's evidence (the catalog sweep in
+#: The lab engine reads the channel instead (`is_packet_row`): never a packet of its own -- an increase on the
+#: class's normal attack on its turns, credited to that attack.  Where that increase goes is the row's own entry:
+#: an extra-damage row (EXTRA_DAMAGE_ROWS: Aisling S2) is in the EXTRA-DAMAGE pile, MEASURED (it lifts the S3
+#: burst x1.30 on two instruments); any other is in the damage-dealt pile, ASSUMED (a kill dash says the damage is
+#: not credited to the skill, not where it goes).  Each row's evidence (the catalog sweep in
 #: test_lab_engine_lethality_ladder.py fails on a new row until it is listed here with its evidence):
 NORMAL_CHANNEL_ROWS = {
     ("aisling", "skill_2"): "L01-L12 (GAME_RULES s.6v): a KILL DASH for S2 in all twelve reports while S3 has a Kills "
-                            "row, and S3's row is 24 % of a normal Marksman event to within ~15 % (S2's +30 % is not "
-                            "inside it); re-encoded Skills -> Normal 2026-10-08 (wos_sim/loader.py)",
+                            "row, re-encoded Skills -> Normal 2026-10-08 (wos_sim/loader.py); 2026-10-09: in the "
+                            "EXTRA-DAMAGE pile, MEASURED -- it lifts S3 x1.30 on two instruments (L01: 24 % x 1.30 = "
+                            "31.2 % of the normal-turn kills; the 1,033-turn G01: 44 % against 32 % x 1.30)",
     ("ligeia", "skill_3"): "coded Normal in the workbook (not re-encoded); real reports 003 / 004 / 005 show S3 "
                            "triggers with no Kills value while S2 has one (rows read by position, icons unidentified): "
                            "consistent with the reading, not decisive",
+}
+
+#: The EXTRA-DAMAGE pile (2026-10-09, GAME_RULES s.6v "The 1033-turn instrument", the eight Gwen_Joiners_2026-10-09
+#: reports; analysis wos_sim/data/experiments/Gwen_Joiners_2026-10-09/joiners_0909_fit.py).  Members: the rows whose
+#: text is an own-event "X % extra damage every N turns / attacks" or "increasing Damage by X %" (NOT "damage
+#: dealt"); a member row is a FRIEND +Damage Dealt row of the listed skill (`extra_row`; the skill's other rows --
+#: Aisling S2's "enemies' damage -6 %", Gwen S2's next-attack curse -- keep their own channels).
+#:   * a member that is NOT its own packet (`is_packet_row`: a kill dash, credited to the normal attack) ADDS into
+#:     the pile P of its (side, class) while it is active; the class's normal attack is x (1 + P) -- its own factor,
+#:     MULTIPLIED with the damage-dealt pile (1 + sum) / (1 + cuts) and the damage-taken factors;
+#:   * a member that IS its own packet (a Kills row) is credited e x (1 + P) x its SKILLS-channel factor: P holds
+#:     "the OTHER extra rows active that turn" (a packet never adds into P).  Two member packets fired on one turn do
+#:     not lift each other (ASSUMED: each is its own instance; no battle has two).
+#: (hero, slot) -> (status of the membership, evidence).  `MEASURED_LIFTS` labels the lifts a battle read.  NOT
+#: members (same words, another form): Blanchette S3 / Cara S3 / Wayne S2 ("X % extra damage to enemy Lancers and
+#: Y % to enemy Marksmen every 2 strikes": target-class bonuses, the catalog's per-target rows); Ligeia S3
+#: ("increasing Marksmen's damage by X % against the target", a NORMAL-channel row, NORMAL_CHANNEL_ROWS); Magnus S3
+#: ("boosting friendly Marksmen damage by X %"); Cara S2 / Reina S1 ("normal attack damage": normal-only, MEASURED
+#: for Reina, NORMAL_ONLY_MEASURED).  The catalog sweep in test_lab_engine_extra_damage.py fails on a new text of
+#: the member form until it is listed here.
+EXTRA_DAMAGE_ROWS = {
+    ("aisling", "skill_2"): ("MEASURED", "'Marksmen deal 30/60/90/120/150 % extra damage every 3 turns': a KILL DASH in "
+                                         "every report (L01-L12, Gwen_TargetDT G01-G05, Gwen_Joiners G01-G08), and it "
+                                         "lifts S3 x1.30 on two instruments (L01: 24 % x 1.30 = 31.2 % of the "
+                                         "normal-turn kills; the 1,033-turn G01: 44 % against 32 % x 1.30 = 41.6 %, "
+                                         "the excess the attacker's Gatot shield on the normal hits)"),
+    ("aisling", "skill_3"): ("MEASURED", "'granting Marksman attacks 8/16/24/32/40 % extra damage against all enemy "
+                                         "troops every 3 turns': the Kills row lifted by S2 (above) and by Sonya S1 "
+                                         "(SUPPORTED, G06 2026-10-09)"),
+    ("sonya", "skill_1"): ("SUPPORTED", "'increasing Damage by 4/8/12/16/20 % for all troops' (not 'damage dealt'; the "
+                                        "catalog codes it like Jasser, Damage Dealt +20 % Both): G06 2026-10-09 (Sonya "
+                                        "L5 + Hendrik L4) reads x1.370 on the S3 burst (x1.14 after Hendrik's x1.20) and "
+                                        "x1.441 on the clock -- neither all-damage (x1.20 / x1.20) nor normal-only "
+                                        "(x1.00 on the burst); the 20 % ADDING into Aisling's extra-damage percentages "
+                                        "gives (1.34 + 0.20) / 1.34 = x1.149 on the burst.  One battle; G05 (with "
+                                        "Jasser, four defender Infantry) runs 5 % faster than any reading: FLAGGED"),
+    ("gordon", "skill_1"): ("ADOPTED", "by wording: 'Every 2 attacks, Lancers deal 20/40/60/80/100 % extra damage'"),
+    ("gwen", "skill_2"): ("ADOPTED", "by wording: 'dealing 20/40/60/80/100 % extra damage once every five attacks' (its "
+                                     "'extra damage to the next attack' is a damage-taken curse, not in the pile)"),
+    ("gwen", "skill_3"): ("ADOPTED", "by wording: 'dealing 10/20/30/40/50 % extra damage to all enemies once every 4 "
+                                     "attacks'"),
+    ("ligeia", "skill_2"): ("ADOPTED", "by wording: 'dealing 20/40/60/80/100 % extra damage every 2 attacks'"),
+    ("ursar", "skill_3"): ("ADOPTED", "by wording: 'Lancers deal 20/40/60/80/100 % extra damage every 2 attacks'"),
+    ("blanchette", "skill_2"): ("ADOPTED", "by wording: 'fire a crystal blade every 3 rounds, dealing 15/30/45/60/75 % "
+                                           "extra damage to the targets'"),
+    ("vulcanus", "skill_2"): ("ADOPTED", "by wording: 'empowering all troops to deal 20/40/60/80/100 % extra damage after "
+                                         "every 5 attacks' -- reached only when Vulcanus goes through the channels "
+                                         "(FROZEN_CAPTAINS keeps its kit; VULCANUS_CATALOG_DISCREPANCIES)"),
+}
+
+#: the lifts a battle READ (lifting member, lifted burst) -> (status, evidence); every other pair is ADOPTED
+MEASURED_LIFTS = {
+    (("aisling", "skill_2"), ("aisling", "skill_3")): (
+        "MEASURED", "x1.30 on two instruments: L01 (S3 per firing = 24 % x 1.30 of the normal-turn kills) and the "
+                    "1,033-turn G01 (44 % against 32 % x 1.30; GAME_RULES s.6v)"),
+    (("sonya", "skill_1"), ("aisling", "skill_3")): (
+        "SUPPORTED", "G06 2026-10-09: burst x1.370 = Hendrik's x1.20 x 1.14, against (1.34 + 0.20) / 1.34 = x1.149 "
+                     "(one battle; G05 FLAGGED)"),
+}
+
+#: EXTRA ATTACKS (2026-10-09): a hero skill that launches an extra NORMAL attack of each firing class worth X % of that
+#: class's normal event -- the law rate x the damage-dealt pile x the damage-taken factors (the class counter is inside
+#: the K cell), NOT the extra-damage pile -- credited to the normal attack (no packet, no Kills row of its own) and
+#: not counted as an attack by the attack counters.  The catalog's flattened row (Wayne S1: Damage Dealt +100 %,
+#: every 4 turns, Skills -- a packet for the army engine) is read this way.  (hero, slot) -> {"measured_levels": the
+#: skill levels a battle fought (data, not a model value), "evidence"}.
+EXTRA_ATTACK_SKILLS = {
+    ("wayne", "skill_1"): {
+        "measured_levels": (3,),
+        "evidence": "'all troops launch an extra attack every 4 turns, dealing 20/40/60/80/100 % damage': G07 "
+                    "2026-10-09 (level 3) clock x1.144, bursts x0.988 (untouched); G08 with Jasser L5 x1.451 (it "
+                    "multiplies with the damage-dealt pile); 0.6 of a normal event every 4 turns predicts x1.134 "
+                    "('does not carry the bursts') to x1.162 ('carries them') -- GAME_RULES s.6v",
+    },
+}
+
+#: damage-TAKEN increases ("target takes more") whose form was MEASURED: a permanent factor of its OWN (the product with
+#: the damage-dealt pile), on the whole struck stack, bursts included.  Every other such row is ADOPTED by analogy.
+DT_INCREASE_MEASURED = {
+    ("gwen", "skill_1"): "G02 / G03 / G05 2026-10-08 (L2: clock x1.10 = the full 10 % -> permanent and whole-stack; "
+                         "burst x1.10 / x1.155 -> bursts) and G02 / G03 2026-10-09 (L4 + Jasser L5 = the product on the "
+                         "clock 1.5395 and the burst 1.498; one pile 1.484 / 1.433, off by 3.6 %)",
+}
+
+#: damage-dealt INCREASE rows the catalog tags Normal whose text says "increasing damage dealt by X %" -- Jasser's and
+#: Jessie's words (their rows, tagged Both, reach the burst: G05 2026-10-08, G04 / G08 2026-10-09, MEASURED): read on
+#: BOTH channels, ADOPTED by wording (untested on a Kills row).  Dominic S2's Lancer row (the inert per-attack
+#: increase) keeps its tag.  The catalog sweep in test_lab_engine_extra_damage.py fails on a new such row until it is
+#: listed here (it found Hervor S3, the joiner red team's same OPEN item: docs/joiner_redteam_2026-10-07/kits.md).
+RETAGGED_BOTH = {
+    ("dominic", "skill_1"): "'increasing damage dealt by 4/8/12/16/20 % for all troops' -- Jasser / Jessie's wording; "
+                            "deciding test: Dominic as a joiner on the Lethality instrument (L01 set-up), read the "
+                            "Aisling S3 Kills row (x(1.04 + x) / 1.04 on Both, x1.000 on Normal)",
+    ("dominic", "skill_3"): "'increasing their damage dealt by 3/6/9/12/15 %' (Infantry and Marksmen) -- the same "
+                            "wording; untested on a Kills row (the same deciding test with Dominic captaining)",
+    ("hervor", "skill_3"): "'increasing their damage dealt by 2/4/6/8/10 %' (her Infantry) -- Dominic S3's wording; "
+                           "untested on a Kills row (an Infantry burst beside Hervor S3 would read it)",
 }
 
 #: NORMAL-channel rows whose "does not lift a burst" reading was MEASURED on a Kills row (G04, 2026-10-08,
@@ -293,34 +420,97 @@ def is_packet_row(row, rows) -> bool:
     rule (`pvp_turn_engine._row_is_direct_damage_for_skill`) with one change: a row the catalog puts on the
     NORMAL damage channel is an increase on the class's normal attack on its turns, never a packet, whatever its
     duration (the army rule makes every +damage row lasting one turn a packet).  `NORMAL_CHANNEL_ROWS` lists the
-    rows this moves and their evidence."""
+    rows this moves and their evidence.  (An EXTRA ATTACK skill's rows are packets by this rule; the skill is
+    read as an extra attack instead, `is_extra_attack`.)"""
     if row.damage_category == DamageCategory.NORMAL:
         return False
     return pte._row_is_direct_damage_for_skill(row, rows)
 
 
+def is_extra_attack(skill) -> bool:
+    """True for a skill read as an EXTRA ATTACK (`EXTRA_ATTACK_SKILLS`): never a packet, never a modifier row."""
+    return (skill.owner.casefold(), skill.slot) in EXTRA_ATTACK_SKILLS
+
+
+def extra_row(skill, row) -> bool:
+    """True for a row of the EXTRA-DAMAGE pile: a FRIEND +Damage Dealt row of a member skill (`EXTRA_DAMAGE_ROWS`)."""
+    return ((skill.owner.casefold(), skill.slot) in EXTRA_DAMAGE_ROWS and row.side == AffectingSide.FRIEND
+            and row.attribute == SkillAttribute.DAMAGE_DEALT and pte._row_amount(row) > 0.0)
+
+
+def is_extra_burst(skill) -> bool:
+    """True for a member skill whose extra damage is its OWN packet (a Kills row): lifted by the pile."""
+    rows = tuple(skill.rows)
+    return any(extra_row(skill, r) and is_packet_row(r, rows) for r in rows)
+
+
 def deals_damage(skill) -> bool:
-    """`pvp_turn_engine._is_damage_bearing_rows` on the lab reading of the packet rows (`is_packet_row`)."""
+    """`pvp_turn_engine._is_damage_bearing_rows` on the lab reading of the packet rows (`is_packet_row`); an EXTRA
+    ATTACK skill deals no packet (its damage is the extra attack, `Channels.extra_attack`)."""
+    if is_extra_attack(skill):
+        return False
     rows = tuple(skill.rows)
     return any(is_packet_row(r, rows) for r in rows) or any(pte._is_next_attack_dt_row(r) for r in rows)
 
 
 def normal_channel_rows(skill) -> list:
     """The rows of `skill` that the army engine makes packets and the lab engine reads as NORMAL-channel
-    increases on the normal attack."""
+    increases on the normal attack (in the extra-damage pile when `extra_row`, else in the damage-dealt pile)."""
     rows = tuple(skill.rows)
     return [r for r in rows if pte._row_is_direct_damage_for_skill(r, rows) and not is_packet_row(r, rows)]
 
 
+def _retag_both(key, row) -> bool:
+    """A damage-dealt INCREASE row tagged Normal of a `RETAGGED_BOTH` skill (read on BOTH channels)."""
+    return (key in RETAGGED_BOTH and row.side == AffectingSide.FRIEND and row.attribute == SkillAttribute.DAMAGE_DEALT
+            and row.damage_category == DamageCategory.NORMAL and pte._row_amount(row) > 0.0)
+
+
+def _add_extra(mods, row, skill, only=None) -> None:
+    """One active extra-damage row credited to the normal attack into the pile of its (side, class): a FRIEND row,
+    so the skill's own side; `only` = the classes that rolled a per-attack chance effect (None: every receiver)."""
+    for troop in pte._receivers_for(row):
+        if troop is not None and (only is None or troop in only):
+            mods.add_extra(skill.side, troop, pte._row_amount(row))
+
+
+def _lift_status(lifter, burst) -> tuple:
+    """(status, evidence) of a lift (lifting member key, lifted burst key): the battle that read it, or ADOPTED."""
+    return MEASURED_LIFTS.get((lifter, burst), (
+        "ADOPTED", f"{lifter[0]} {lifter[1]} on {burst[0]} {burst[1]}: no battle read this pair -- by the pile's rule "
+                   "(EXTRA_DAMAGE_ROWS: the Aisling S2 / S3 lift MEASURED, the Sonya term SUPPORTED)"))
+
+
 # =========================================================================== channel statuses
-def channel_of(skill, row, level_row_=None) -> tuple:
+def channel_of(skill, row, level_row_=None, level=None) -> tuple:
     """(channel name, status) of one row as the engine applies it (design 4.7 table).  `level_row_` is the row
-    at the skill's level (the value applied; the measured range of a cut is judged on it)."""
+    at the skill's level (the value applied; the measured range of a cut is judged on it); `level` the skill's
+    level (an EXTRA ATTACK's size is MEASURED at the levels a battle fought)."""
     rows = tuple(skill.rows)
     key = (skill.owner.casefold(), skill.slot)
     if key in MISENCODED:
         return (f"{'shield proxy row' if key in SHIELDS else 'proxy row'}: {MISENCODED[key]} -- applied as coded"
                 + ("; no absorb (damage-to-HP conversion unmeasured)" if key in SHIELDS else ""), "MISENCODED")
+    if is_extra_attack(skill):
+        # 2026-10-09 (EXTRA_ATTACK_SKILLS): the catalog's flattened packet row read as an extra NORMAL attack
+        spec = EXTRA_ATTACK_SKILLS[key]
+        return ("EXTRA ATTACK on its turns: X % of the class's normal event (law rate x damage-dealt pile x "
+                "damage-taken factors, not the extra-damage pile), credited to the normal attack -- not a packet",
+                "MEASURED" if level in spec["measured_levels"] else "ADOPTED")
+    if extra_row(skill, row):
+        # 2026-10-09 (EXTRA_DAMAGE_ROWS): the EXTRA-DAMAGE pile
+        if is_packet_row(row, rows):
+            if key in MEASURED_BURSTS:
+                # design 4.11 (v2.3): the dealer side of an own-event burst is MEASURED; the target side is a rule of
+                # its own (ADOPTED, T4d), recorded by Channels._rules_static; the lift by the pile has its own rules
+                return ("damage skill packet (own-event burst) in the extra-damage pile: skill % x (1 + the class's "
+                        "other extra-damage rows active that turn) x the stack's law damage on its fire events, no "
+                        "K_skill -- moves with the dealer's Attack x Lethality x damage dealt, exponent 1", "MEASURED")
+            return ("damage skill packet in the extra-damage pile: skill % x (1 + the class's other extra-damage rows "
+                    "active that turn) x the stack's law damage on its fire events, no K_skill", "ASSUMED")
+        return ("extra-damage pile: adds with the class's other extra-damage rows while active; the class's normal "
+                "attack x (1 + the pile), its extra-damage bursts lifted by the same; credited to the normal attack",
+                EXTRA_DAMAGE_ROWS[key][0])
     if is_packet_row(row, rows):
         if key in MEASURED_BURSTS:
             # design 4.11 (v2.3): the dealer side of an own-event burst is MEASURED; the target side is a rule of its
@@ -349,12 +539,16 @@ def channel_of(skill, row, level_row_=None) -> tuple:
         if amount < 0:
             return ("damage-taken cut: one pooled divisor per (side, class, channel), per-turn schedule",
                     "MEASURED" if -amount <= lab.SKILLS[("ahmose", 1)].ladder[2] + lab.EPS else "ADOPTED")
-        # G02 / G03 / G05 (2026-10-08, GAME_RULES s.6v): Gwen S1 L2 (+10 %) as the only joiner moved the clock by
-        # the full 10 % (19 -> 18 turns) and Aisling's S3 burst by 1.10 and 1.155 (with Hervor): the row is PERMANENT,
-        # covers the whole struck stack and multiplies bursts (MEASURED).  Own factor vs adding into the damage-dealt
-        # pile is not separated by those rows (< 1 % apart): the product form stays ADOPTED.
-        return ("damage-taken increase ('takes more'): permanent whole-stack factor that multiplies bursts too "
-                "(MEASURED G02 / G03 / G05); own factor rather than the damage-dealt pile", "ADOPTED")
+        # Gwen S1 (DT_INCREASE_MEASURED): G02 / G03 / G05 (2026-10-08, GAME_RULES s.6v) -- the clock moved by the full
+        # 10 % and Aisling's S3 burst by 1.10 and 1.155: PERMANENT, the whole struck stack, bursts included; G02 / G03
+        # (2026-10-09) -- Gwen L4 + Jasser L5 = the PRODUCT on the clock (1.5395 against 1.538-1.544; one pile 1.484)
+        # and on the burst (1.498 against 1.49-1.50; one pile 1.433): its OWN factor, MEASURED.  Every other
+        # "takes more" row keeps the same form by analogy, ADOPTED.
+        if key in DT_INCREASE_MEASURED:
+            return ("damage-taken increase ('takes more'): a permanent factor of its own on everything that hits the "
+                    "struck stack, bursts included, multiplying the damage-dealt pile", "MEASURED")
+        return ("damage-taken increase ('takes more'): its own factor while active, multiplying the damage-dealt pile, "
+                "bursts included (Gwen S1's MEASURED form, generalised)", "ADOPTED")
     if row.attribute in (SkillAttribute.DAMAGE_DEALT, SkillAttribute.CRIT_RATE):
         if amount < 0:
             return ("damage-dealt cut: its own pooled divisor", "ADOPTED")
@@ -378,12 +572,32 @@ class LabMods(pte._Mods):
         and the T12 rows: by analogy with the Health ladder, where different heroes' same-stat skills add
         (GAME_RULES s.6t).  On L08-L10 it makes the Jassers x(1 + 0.04 + 0.05k) / 1.04 against the Aisling-S1 base,
         which every clock of the ladder still fits (it narrows T0 to (22.0, 22.0096]: R08 then needs T0 <= 22.0096).
+      * MEASURED across a captain's and a joiner's rows (2026-10-09, GAME_RULES s.6v): Jasser L5 (+25 %) reads x1.239
+        / x1.240 on Aisling's S3 burst (G04 / G08), = (1.04 + 0.25) / 1.04 = x1.2404 beside Aisling S1's +4 %, against
+        x1.25 if they did not add.
     Cuts stay one pooled divisor and a negation (<= -100 %) still zeroes the channel, as in the army engine.
-    Damage-TAKEN increases keep the army engine's product (unmeasured)."""
+    Damage-TAKEN increases keep the army engine's product: a factor of its own beside the damage-dealt pile is
+    MEASURED for Gwen S1 (G03 2026-10-09: Gwen + Jasser = the product; DT_INCREASE_MEASURED); two damage-taken
+    increases together (their product) are unmeasured.
+
+    2026-10-09, the EXTRA-DAMAGE pile (`EXTRA_DAMAGE_ROWS`): `extra_inc` sums, per (side, class), the active member
+    rows that are credited to the normal attack (Aisling S2 on its turns, Sonya S1); `extra_factor` = 1 + that sum is
+    a factor of its own on the class's normal attack, multiplying the damage-dealt pile, and lifts the class's
+    extra-damage bursts (`Channels.pile` / `Channels.lift`).  It is not read by `dd_factor`."""
     normal_dd_inc: dict = field(default_factory=dict)
     skill_dd_inc: dict = field(default_factory=dict)
     normal_dd_target_inc: dict = field(default_factory=dict)
     skill_dd_target_inc: dict = field(default_factory=dict)
+    extra_inc: dict = field(default_factory=dict)
+
+    def add_extra(self, side, troop, value):
+        """One active EXTRA-DAMAGE row credited to the normal attack (Aisling S2 on its turns, Sonya S1): ADDS."""
+        key = (side, troop)
+        self.extra_inc[key] = self.extra_inc.get(key, 0.0) + value
+
+    def extra_factor(self, side, troop) -> float:
+        """1 + the extra-damage pile of (side, class): the normal attack's factor, and the lift of its bursts."""
+        return 1.0 + self.extra_inc.get((side, troop), 0.0)
 
     def add_dd(self, side, troop, value, category=DamageCategory.BOTH, target_troop=None):
         super().add_dd(side, troop, value, category, target_troop)
@@ -446,6 +660,7 @@ class Channels:
         self.turn = 0
         self.triggers: dict = {}            # (side, role, hero, slot) -> fire events (a report's "Triggered" count)
         self.extra_rows = None              # R4: callable(mods, turn) adding the T12 rows (troops.TroopLayer.inject)
+        self.extra_attacks: dict = {}       # 2026-10-09: (side, TroopType) -> X of this turn's extra attacks
         for name in ("att", "def"):
             spec = specs.get(name)
             if spec is not None:
@@ -491,6 +706,12 @@ class Channels:
             if not rows:
                 return
         who = f"{side} {e.role} {e.hero} {slot}"
+        key = (e.hero.casefold(), slot)
+        if any(_retag_both(key, r) for r in rows):
+            # 2026-10-09 (RETAGGED_BOTH): "increasing damage dealt by" is Jasser / Jessie's wording -- both channels
+            rows = tuple(replace(r, damage_category=DamageCategory.BOTH) if _retag_both(key, r) else r for r in rows)
+            self.prov.rule(f"{who}: its damage-dealt increases read on BOTH channels (the catalog tags them Normal)",
+                           "ADOPTED", f"by wording: {RETAGGED_BOTH[key]}")
         if not rows:
             text = pte._display_skill_effects().get((e.hero.casefold(), slot), "").lower()
             if any(w in text for w in _BATTLE_WORDS) and not spec.only_lab_kit_rows:
@@ -534,7 +755,7 @@ class Channels:
         self.by_id[id(skill)] = built
         for r in skill.rows:
             lr = built.level_rows[id(r)]
-            name, status = channel_of(skill, r, lr)
+            name, status = channel_of(skill, r, lr, level)
             self.prov.rule(f"{who} L{level}: {r.side.value} {r.receiver.value} {r.attribute.value} "
                            f"{pte._row_amount(lr):+g} -> {name}", status,
                            "pvp_turn_engine catalog row; design 4.7 channel table")
@@ -599,16 +820,21 @@ class Channels:
                 self.prov.rule("damage packets pool like the attack (the stack's pooled clock)", "ASSUMED",
                                "design 4.11: T4 with an N > 1 rung")
                 if key in MEASURED_BURSTS:
+                    # "(no other factor)" holds while no extra-damage row on its side can lift it (2026-10-09)
+                    lifted = bool(self._lifters(b))
                     self.prov.rule(f"{b.skill.side} {b.skill.owner} {b.skill.slot}: the burst is its % of the event's "
                                    "law damage and moves with the dealer's Attack x Lethality x damage dealt, "
-                                   "exponent 1 (no other factor)", "MEASURED", MEASURED_BURSTS[key])
+                                   "exponent 1" + ("; lifted by the extra-damage pile" if lifted
+                                                   else " (no other factor)"), "MEASURED", MEASURED_BURSTS[key])
                     self.prov.rule("an own-event burst is divided by the target's Defense x Health (in the clock) and "
                                    "its damage-taken channel exactly like the normal hit", "ADOPTED",
                                    "design 4.11 (v2.3): the dealer side is MEASURED (L01-L12); the target side is "
                                    "untested on a Kills row -- test T4d")
-            if normal_channel_rows(b.skill):
-                # 2026-10-08: the catalog's NORMAL channel read as an increase on the event (is_packet_row)
-                cls = "/".join(sorted({r.receiver.value for r in normal_channel_rows(b.skill)}))
+            own_normal = [r for r in normal_channel_rows(b.skill) if not extra_row(b.skill, r)]
+            if own_normal:
+                # 2026-10-08: the catalog's NORMAL channel read as an increase on the event (is_packet_row), in the
+                # damage-dealt pile (an extra-damage row goes to the extra-damage pile instead: _rules_extra)
+                cls = "/".join(sorted({r.receiver.value for r in own_normal}))
                 self.prov.rule(f"{b.skill.side} {b.skill.owner} {b.skill.slot}: its extra damage is an increase on "
                                f"the {cls} normal attack on its turns, credited to that attack (no packet of its own)",
                                "ASSUMED", NORMAL_CHANNEL_ROWS.get(key, "the catalog puts the row on the NORMAL "
@@ -617,9 +843,110 @@ class Channels:
                     normal_only_status = "MEASURED" if key in NORMAL_ONLY_MEASURED else "ASSUMED"
                     self.prov.rule(f"{b.skill.side}: a NORMAL-channel increase does not lift a burst fired on the "
                                    "same turn (the burst is on the SKILLS channel)", normal_only_status,
-                                   "L01-L12: Aisling S3's row is 24 % of a normal Marksman event to within ~15 % "
-                                   "(GAME_RULES s.6v); S2 lifting the burst (x 1.30) is not separable while the "
-                                   "Gatot shield's share of the burst is unknown")
+                                   "G04 2026-10-08: Reina's normal-attack rows leave Aisling's S3 burst x1.000 "
+                                   "(GAME_RULES s.6v); an extra-damage row (Aisling S2, Sonya S1) is the other "
+                                   "kind: it lifts the burst (EXTRA_DAMAGE_ROWS)")
+            if any(extra_row(b.skill, r) for r in b.skill.rows):
+                self._rules_extra(b)
+            if is_extra_attack(b.skill):
+                self._rules_extra_attack(b)
+        self._rules_lifts()
+
+    # ------------------------------------------------------------------ 2026-10-09: extra damage, extra attacks
+    def _extra_classes(self, b) -> set:
+        """The classes (TroopType) a member skill's extra-damage rows name."""
+        return {pte._row_troop(r) for r in b.skill.rows if extra_row(b.skill, r)} - {None}
+
+    def _lifters(self, b) -> list:
+        """The built skills on b's side whose extra-damage rows ADD into the pile (no packet of their own) of a class
+        b's bursts come from -- what can lift b's burst."""
+        if not is_extra_burst(b.skill):
+            return []
+        mine = self._extra_classes(b)
+        out = []
+        for o in self.built:
+            if o is b or o.skill.side != b.skill.side or is_extra_burst(o.skill):
+                continue
+            if any(extra_row(o.skill, r) for r in o.skill.rows) and self._extra_classes(o) & mine:
+                out.append(o)
+        return out
+
+    def _rules_extra(self, b):
+        """Provenance of one member skill of the EXTRA-DAMAGE pile (EXTRA_DAMAGE_ROWS)."""
+        sk = b.skill
+        key = (sk.owner.casefold(), sk.slot)
+        status, why = EXTRA_DAMAGE_ROWS[key]
+        cls = "/".join(sorted(t.value for t in self._extra_classes(b)))
+        who = f"{sk.side} {sk.owner} {sk.slot}"
+        if is_extra_burst(sk):
+            self.prov.rule(f"{who}: an extra-damage BURST of the {cls}: its own Kills row, credited e x (1 + the "
+                           "class's other extra-damage rows active that turn)", status, why)
+            return
+        self.prov.rule(f"{who}: in the EXTRA-DAMAGE pile of the {cls}: adds with the class's other extra-damage rows "
+                       "while active; the normal attack x (1 + the pile), credited to it (no packet of its own)",
+                       status, why)
+        self.prov.rule("the class's normal attack is x (1 + the extra-damage pile), a factor of its own multiplying the "
+                       "damage-dealt pile", "ADOPTED",
+                       "the form MEASURED on the burst (the lift rule) carried to the normal attack: on the clock the "
+                       "pile's share is small and the attacker's Gatot shield (~1.5 % at x1.2) hides the difference "
+                       "(GAME_RULES s.6v)")
+
+    def _rules_lifts(self):
+        """One rule per lift (a pile member credited to the normal attack lifting a burst of its side and class):
+        MEASURED / SUPPORTED where a battle read the pair (MEASURED_LIFTS), ADOPTED otherwise."""
+        for b in self.built:
+            lifters = self._lifters(b)
+            for o in lifters:
+                lk, bk = (o.skill.owner.casefold(), o.skill.slot), (b.skill.owner.casefold(), b.skill.slot)
+                status, why = _lift_status(lk, bk)
+                self.prov.rule(f"{b.skill.side} {o.skill.owner} {o.skill.slot} lifts {b.skill.owner} {b.skill.slot}: "
+                               "x (1 + its value) on the turns both are active", status, why)
+            if lifters:
+                self.prov.rule("the extra-damage pile lifts a burst as a factor of its own, multiplying the "
+                               "damage-dealt pile", "MEASURED",
+                               "G04 / G08 2026-10-09: Jasser L5 reads x1.239 / x1.240 on the S2-lifted S3 burst = "
+                               "(1.04 + 0.25) / 1.04 = x1.2404; S2 inside the damage-dealt pile would give "
+                               "(1.34 + 0.25) / 1.34 = x1.187")
+            if is_extra_burst(b.skill) and len([x for x in self.built if is_extra_burst(x.skill)
+                                                and x.skill.side == b.skill.side]) > 1:
+                self.prov.rule(f"{b.skill.side}: two extra-damage bursts fired on one turn do not lift each other "
+                               "(each is its own instance)", "ASSUMED", "no battle has two")
+
+    def _rules_extra_attack(self, b):
+        """Provenance of an EXTRA ATTACK skill (EXTRA_ATTACK_SKILLS)."""
+        sk = b.skill
+        key = (sk.owner.casefold(), sk.slot)
+        spec = EXTRA_ATTACK_SKILLS[key]
+        n = int(pte._skill_frequency(sk) or 1)
+        x = sorted({pte._row_amount(b.level_rows[id(r)]) for r in sk.rows})
+        who = f"{sk.side} {sk.owner} {sk.slot}"
+        self.prov.rule(f"{who}: an EXTRA ATTACK of each firing class every {n} turns (first at turn {n}), "
+                       f"{'/'.join(f'{v:.0%}' for v in x)} of the class's normal event at level {b.level} -- the law "
+                       "rate x the damage-dealt pile x the damage-taken factors; credited to the normal attack (no "
+                       "packet)", "MEASURED" if b.level in spec["measured_levels"] else "ADOPTED",
+                       spec["evidence"] if b.level in spec["measured_levels"]
+                       else f"the text's ladder at level {b.level}; MEASURED at level(s) {spec['measured_levels']}: "
+                            + spec["evidence"])
+        self.prov.rule("an extra attack leaves the extra-damage bursts alone (no burst of its own, no lift)", "MEASURED",
+                       "G07 2026-10-09: Aisling S3 per firing x0.988 with Wayne L3")
+        self.prov.rule("an extra attack does not carry the extra-damage pile", "ADOPTED",
+                       "G07 / G08 2026-10-09: the clock x1.144 / x1.451 sits between 'does not carry the bursts' "
+                       "(x1.134 / x1.436) and 'carries them' (x1.162 / x1.471) -- GAME_RULES s.6v")
+        self.prov.rule("an extra attack is not an attack for the attack counters", "ADOPTED",
+                       "MEASURED for King's Bestowal (G07 / G08 2026-10-09: both Gatot S2 counters 903 / 712 with "
+                       "Wayne's extra attacks on the defender's Infantry); the channels' strike / attack counters "
+                       "follow it")
+        self.prov.rule("an extra attack has no shield interaction and rolls no troop procs of its own (the Gatot "
+                       "shield is paid by the normal attack that turn); a paused class (Ahmose S1) makes none",
+                       "ASSUMED", "the 2026-10-09 brief; the shield is not modelled (gatot_shield_mechanism_unknown)")
+        self.prov.rule("an extra attack pools like the attack (X % of the stack's pooled event)", "ASSUMED",
+                       "measured on one dealer stack only (ten T5 Marksmen, G07 / G08); design test T4 (N = 1 and 4)")
+        copies = [o for o in self.built if is_extra_attack(o.skill) and o.skill.side == sk.side
+                  and (o.skill.owner.casefold(), o.skill.slot) == key]
+        if len(copies) > 1:
+            self.prov.rule(f"{sk.side} {sk.owner} {sk.slot}: its {len(copies)} copies each launch their extra attack",
+                           "ADOPTED", "copies of a damage skill each fire (the army engine's packet rule); "
+                                      "unmeasured for an extra attack")
 
     def _passive_mods(self):
         mods = LabMods()
@@ -627,6 +954,9 @@ class Channels:
         for b in self.built:
             if b.skill.is_passive:
                 for row in b.skill.rows:
+                    if extra_row(b.skill, row):
+                        _add_extra(mods, b.level_rows[id(row)], b.skill)     # Sonya S1: the extra-damage pile
+                        continue
                     pte._apply_row_to_mods(mods, b.level_rows[id(row)], b.skill, a, d)
         return mods
 
@@ -659,6 +989,17 @@ class Channels:
             if pte._should_track_active_effect(sk, {}) or normal_channel_rows(sk):
                 self._add_effect(pte._ActiveEffect(sk, turn, turn + pte._skill_duration(sk) - 1,
                                                    pte._effect_procced_classes(sk, troops)))
+        # 2026-10-09 (EXTRA_ATTACK_SKILLS): this turn's extra attacks, X of each firing class (copies each fire)
+        self.extra_attacks = {}
+        for sk, troops in self.fired:
+            if not is_extra_attack(sk):
+                continue
+            lv = self.by_id[id(sk)].level_rows
+            for row in sk.rows:
+                troop = pte._row_troop(row)
+                if troop is not None and troop in troops:
+                    k = (sk.side, troop)
+                    self.extra_attacks[k] = self.extra_attacks.get(k, 0.0) + pte._row_amount(lv[id(row)])
         self.mods = self._build_mods(turn)
 
     def _triggers(self, skill, turn):
@@ -713,6 +1054,10 @@ class Channels:
                     continue
                 if is_packet_row(row, rows):
                     continue                    # a packet (packets()); a NORMAL-channel increase is applied here
+                if extra_row(effect.skill, row):
+                    # Aisling S2 on its turns: the extra-damage pile (a per-attack chance member: the classes that rolled)
+                    _add_extra(mods, lv[id(row)], effect.skill, effect.procced_classes or None)
+                    continue
                 if effect.procced_classes:
                     pte._apply_per_attack_row_to_mods(mods, lv[id(row)], effect, a, d)
                 else:
@@ -757,10 +1102,38 @@ class Channels:
             r(ys, tt, StatType.DEFENSE) * r(ys, tt, StatType.HEALTH))
         return f * (m.dd_factor(xs, td, channel, tt) * m.dt_factor(ys, tt, channel))
 
+    # 2026-10-09: the extra-damage pile and the extra attack (EXTRA_DAMAGE_ROWS, EXTRA_ATTACK_SKILLS).  Kept OUT of
+    # `factor` and applied by the turn loop as factors of their own (exact Fractions), so a battle without them
+    # runs exactly as before.
+    def pile(self, side: str, cls: str) -> float:
+        """1 + the extra-damage pile of (side, class) this turn: the factor on the class's normal attack event."""
+        return self.mods.extra_factor(SIDE[side], CLS[cls])
+
+    def has_pile(self) -> bool:
+        """True when a built skill adds into an extra-damage pile (a member credited to the normal attack)."""
+        return any(any(extra_row(b.skill, r) for r in b.skill.rows) and not is_extra_burst(b.skill)
+                   for b in self.built)
+
+    def lift(self, side: str, cls: str, skill) -> float:
+        """The lift of a packet fired by class `cls` of `skill`: 1 + the class's pile when the packet is an
+        extra-damage burst ("the other extra rows active that turn": the pile never holds a packet), else 1."""
+        return self.pile(side, cls) if is_extra_burst(skill) else 1.0
+
+    def extra_attack(self, side: str, cls: str) -> float:
+        """X of class `cls`'s extra attacks this turn (0 when none fired): each worth X of its normal event without
+        the extra-damage pile."""
+        return self.extra_attacks.get((SIDE[side], CLS[cls]), 0.0)
+
+    def event_weight(self, side: str, cls: str) -> Fraction:
+        """The class's attack this turn in units of its normal event WITHOUT the extra-damage pile: (1 + pile) for
+        the normal attack + X for an extra attack (exact; Fraction(1) when neither applies)."""
+        return Fraction(self.pile(side, cls)) + Fraction(self.extra_attack(side, cls))
+
     def packets(self, side: str):
         """[(source class, amount, target class | None, next-attack rows, skill)] fired by `side` this turn: the
         army engine's packet rows (`_skill_packets`) on the lab reading (`is_packet_row`: a NORMAL-channel row is
-        not one), amounts at the skill's level, NO K_skill."""
+        not one; an EXTRA ATTACK skill deals none, `deals_damage`), amounts at the skill's level, NO K_skill.  The
+        turn loop multiplies an extra-damage burst by its `lift` (2026-10-09)."""
         xs = SIDE[side]
         own = self.shadow[xs]
         out = []

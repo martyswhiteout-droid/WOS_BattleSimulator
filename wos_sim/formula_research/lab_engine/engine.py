@@ -785,6 +785,9 @@ class _Direction:
                 mult = self.plan.per_turn(turn, s.cls)
                 if mult != 1.0:
                     term *= Fraction(mult)
+                lift = chan.lift(X.name, src_cls, sk)    # 2026-10-09: the extra-damage pile's lift on a burst
+                if lift != 1.0:
+                    term *= Fraction(lift)
                 mult_rows[s.idx] = (r_src, term)
             self.prov.flag(f"{X.name}: {sk.owner} {sk.slot} packet REDIRECTED to {t_cls} (front {front_cls}): applied "
                            f"by the R3 redirect machinery -- the redirect rules are R4")
@@ -799,7 +802,9 @@ class _Direction:
         a paused class adding nothing; plus the damage packets of the skills that fired (skill % x that
         stack's law rate onto the target, the SKILLS channel, the 'next attack' curse), with NO K_skill.
         R3: `struck_cls` = the class the turn strikes (default: the target's own); a packet aimed at another
-        class is left to `_redirects` when `redirect` (the "front" regime), else flagged and not applied (R2)."""
+        class is left to `_redirects` when `redirect` (the "front" regime), else flagged and not applied (R2).
+        2026-10-09: the normal term is x (1 + the class's extra-damage pile) and, on an extra attack's turn, + X of
+        the same term without the pile (`heroes.Channels.event_weight`: exact; 1 when neither applies)."""
         chan, X, Y = self.chan, self.X, self.Y
         struck_cls = target.cls if struck_cls is None else struck_cls
         parts = self.rate_parts(target)
@@ -817,6 +822,9 @@ class _Direction:
             f = chan.factor(X.name, s.cls, target.cls)
             if f != 1.0:
                 term *= Fraction(f)
+            w = chan.event_weight(X.name, s.cls)     # 2026-10-09: extra-damage pile + extra attack
+            if w != 1:
+                term *= w
             inc += term
         return inc + self._channel_packets(target, struck_cls, redirect, parts, mult)
 
@@ -824,8 +832,10 @@ class _Direction:
         """R2: the damage packets of the skills that fired this turn onto `target` (exact Fractions, so the split from
         `_channel_inc` changes no sum).  A packet = the skill % x the source class's LAW rate onto the target (the
         clock: the dealer's A x L over the target's D x H) x the SKILLS-channel factor (timed stats, damage dealt,
-        damage taken) x the fold plan -- the normal hit's own terms, no other factor.  Dealer side MEASURED for
-        own-event bursts (L01-L12, heroes.MEASURED_BURSTS); target side ADOPTED until test T4d (design v2.3)."""
+        damage taken) x the fold plan -- the normal hit's own terms -- and, for an extra-damage burst, x (1 + the
+        class's other extra-damage rows active that turn) (2026-10-09, heroes.EXTRA_DAMAGE_ROWS: S2 lifting S3
+        MEASURED, the Sonya term SUPPORTED, other members ADOPTED by wording); no other factor.  Dealer side MEASURED
+        for own-event bursts (L01-L12, heroes.MEASURED_BURSTS); target side ADOPTED until test T4d (design v2.3)."""
         chan, X, Y = self.chan, self.X, self.Y
         inc = Fraction(0)
         for src_cls, amount, t_cls, nxt, sk in chan.packets(X.name):
@@ -847,6 +857,9 @@ class _Direction:
             term = Fraction(r_src) * Fraction(mag)
             if mult != 1.0:
                 term *= Fraction(mult)
+            lift = chan.lift(X.name, src_cls, sk)        # 2026-10-09: the extra-damage pile's lift on a burst
+            if lift != 1.0:
+                term *= Fraction(lift)
             inc += term
         return inc
 
@@ -891,6 +904,9 @@ class _Direction:
                         f = chan.factor(X.name, s.cls, target.cls)
                         if f != 1.0:
                             per *= Fraction(f)
+                        p = chan.pile(X.name, s.cls)     # 2026-10-09: the extra-damage pile rides on every
+                        if p != 1.0:                     # attack event of the class (Volley's, the Ambusher's:
+                            per *= Fraction(p)           # ASSUMED; the normal attack's MEASURED / SUPPORTED)
                     elif sums:
                         prod, ddc, _dtc = sums.get((X.name, s.cls), (1.0, 0.0, 0.0))
                         if prod != 1.0 or ddc:
@@ -934,6 +950,25 @@ class _Direction:
                     inc += hit
                     if record:
                         self._record_sources(hit, m, tags, ambush, e, struck_cls)
+            x = chan.extra_attack(X.name, d_cls) if (chan is not None and not ambush) else 0.0
+            if x:
+                # 2026-10-09 (heroes.EXTRA_ATTACK_SKILLS): the class's extra attack, X of its normal event WITHOUT the
+                # extra-damage pile -- law rate x fold plan x channel factor x the lab-kit damage-taken schedule; no
+                # troop proc of its own (no Crystal Lance / Gunpowder, no received-hit roll: ASSUMED), credited to the
+                # normal attack
+                for s, r in members:
+                    w = Fraction(r)
+                    if mult != 1.0:
+                        w *= Fraction(mult)
+                    f = chan.factor(X.name, s.cls, target.cls)
+                    if f != 1.0:
+                        w *= Fraction(f)
+                    w *= Fraction(x)
+                    if sched_pass is not None:
+                        w *= sched_pass
+                    inc += w
+                    if record:
+                        layer.deliver(X.name, "normal", w)
         if chan is not None and not ambush:
             pk = self._channel_packets(target, struck_cls, redirect, parts, mult)
             inc += pk
@@ -1359,6 +1394,11 @@ def _troop_layer(att: _Side, dfn: _Side, att_kit, def_kit, opt: Options, prov: P
                                 for sks in layer.skills.values() for sk in sks):
         prov.flag("hero damage packets are not rolled as received hits (Crystal Shield / Incandescent Field roll on "
                   "the troops' attack events only): simplification")
+    if chan is not None and chan.has_pile() and any(troops.family(sk.name) in ("Volley", "Ambusher")
+                                                    for sks in layer.skills.values() for sk in sks):
+        prov.rule("the extra-damage pile rides on Volley's second event and the Ambusher strike as on the normal "
+                  "attack (2026-10-09)", "ASSUMED", "measured on the normal attack only (heroes.EXTRA_DAMAGE_ROWS); "
+                                                    "a Wayne extra attack does not carry it (EXTRA_ATTACK_SKILLS)")
     return layer
 
 

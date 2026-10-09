@@ -10,8 +10,9 @@ also showed a KILL DASH for Aisling S2 in every report.  Here:
   (iii) the twelve ladder rows replayed (they abstain on the Gatot shield; the shield-free result is the diagnostic),
       built from the experiment folder's own JSON files by the corpus builder's parser + corrections.json, so the
       replay does not depend on whether TYPE1_CORPUS.json has been rebuilt;
-  (iv) Aisling S2 credits no kills: its extra damage is an increase on the Marksmen's normal attack on its turns
-      (ASSUMED reading of the kill dash; lab_engine.heroes.NORMAL_CHANNEL_ROWS);
+  (iv) Aisling S2 credits no kills (the kill dash): its extra damage is in the EXTRA-DAMAGE pile on its turns -- x 1.30
+      on the Marksmen's normal attack, credited to it, and the lift of the S3 burst fired that turn (MEASURED
+      2026-10-09 on two instruments; lab_engine.heroes.EXTRA_DAMAGE_ROWS, test_lab_engine_extra_damage.py);
   (v) damage-dealt increases ADD in one pile (heroes.LabMods): MEASURED for copies of one joiner skill (R09 / R10),
       ADOPTED across heroes (Aisling S1 beside the Jassers).
 Not wired: nothing here reaches the app.
@@ -307,7 +308,7 @@ def test_the_damage_dealt_pile_adds_increases_and_divides_by_the_cuts():
     m.add_dd("defender", MM, -0.06)
     assert m.dd_factor("defender", MM) == (1.0 + (0.05 + 0.05 + 0.04)) / (1.0 + 0.06)
     assert m.dd_factor("defender", MM, DamageCategory.SKILLS) == m.dd_factor("defender", MM)    # "Both" rows
-    m.add_dd("defender", MM, 0.30, DamageCategory.NORMAL)                                    # Aisling S2 (L1)
+    m.add_dd("defender", MM, 0.30, DamageCategory.NORMAL)        # a NORMAL-channel increase (Reina S1's kind)
     assert m.dd_factor("defender", MM) == (1.0 + (0.05 + 0.05 + 0.04 + 0.30)) / (1.0 + 0.06)
     assert m.dd_factor("defender", MM, DamageCategory.SKILLS) == (1.0 + (0.05 + 0.05 + 0.04)) / (1.0 + 0.06)
     m.add_dd("defender", MM, -1.0)                                                           # a negation still zeroes
@@ -349,7 +350,11 @@ def test_aisling_s2_credits_no_kills_in_the_ladder(ladder):
         assert res.hero_triggers[("defender", "captain", "Aisling", "skill_2")] > 0     # it still fires
 
 
-def test_aisling_s2_is_an_increase_on_the_marksmen_normal_attack_on_its_turns():
+def test_aisling_s2_is_in_the_extra_damage_pile_on_its_turns_and_lifts_s3():
+    # 2026-10-09 (GAME_RULES s.6v, heroes.EXTRA_DAMAGE_ROWS): S2's +30 % is no longer a NORMAL-channel damage-dealt
+    # increase whose burst lift was ASSUMED absent -- it is in the EXTRA-DAMAGE pile on its turns (x (1 + 0.30) on the
+    # Marksmen's normal attack, credited to it) and lifts the S3 burst fired that turn x1.30 (MEASURED on two
+    # instruments); the arithmetic is test_lab_engine_extra_damage.py's
     prov = Provenance()
     ch = heroes.Channels({"att": None, "def": heroes.SideSpec(role="garrison", entries=(aisling((1, 1, 3), (2, 3)),))},
                          {"Infantry": 1}, {"Marksman": 1}, prov)
@@ -361,21 +366,23 @@ def test_aisling_s2_is_an_increase_on_the_marksmen_normal_attack_on_its_turns():
     for t in range(1, horizon + 1):
         live = {"att": {"Infantry": 1}, "def": {"Marksman": 1}}
         ch.begin_turn(t, live)
-        normal = ch.mods.dd_factor("defender", MM, DamageCategory.NORMAL)
-        skills = ch.mods.dd_factor("defender", MM, DamageCategory.SKILLS)
-        fired = {sk.slot for *_x, sk in ch.packets("def")}
+        fired = {sk.slot: sk for *_x, sk in ch.packets("def")}
         assert "skill_2" not in fired                                   # never its own packet
-        if normal != 1.0:
+        assert ch.mods.dd_factor("defender", MM, DamageCategory.NORMAL) == 1.0      # not the damage-dealt pile
+        assert ch.mods.dd_factor("defender", MM, DamageCategory.SKILLS) == 1.0
+        pile = ch.pile("def", "Marksman")
+        if pile != 1.0:
             on.append(t)
-            assert normal == 1.0 + pte._row_amount(lv1) and "skill_3" in fired
-        assert skills == 1.0                                            # the burst is not lifted (ASSUMED)
+            assert pile == 1.0 + pte._row_amount(lv1) and "skill_3" in fired
+            assert ch.lift("def", "Marksman", fired["skill_3"]) == pile               # the burst is lifted (MEASURED)
         ch.end_turn(live)
     assert on == [t for t in range(1, horizon + 1) if t % period == 0]
-    name = ("defender Aisling skill_2: its extra damage is an increase on the Marksman normal attack on its turns, "
-            "credited to that attack (no packet of its own)")
-    assert prov.rules[name]["status"] == "ASSUMED" and "KILL DASH" in prov.rules[name]["source"]
-    assert prov.rules["defender: a NORMAL-channel increase does not lift a burst fired on the same turn (the burst is "
-                      "on the SKILLS channel)"]["status"] == "ASSUMED"
+    name = ("defender Aisling skill_2: in the EXTRA-DAMAGE pile of the Marksman: adds with the class's other "
+            "extra-damage rows while active; the normal attack x (1 + the pile), credited to it (no packet of its own)")
+    assert prov.rules[name]["status"] == "MEASURED" and "KILL DASH" in prov.rules[name]["source"]
+    assert prov.rules["defender Aisling skill_2 lifts Aisling skill_3: x (1 + its value) on the turns both are "
+                      "active"]["status"] == "MEASURED"
+    assert not any("does not lift a burst" in k for k in prov.rules)
 
 
 def test_the_normal_channel_reading_moves_exactly_the_listed_catalog_rows():
