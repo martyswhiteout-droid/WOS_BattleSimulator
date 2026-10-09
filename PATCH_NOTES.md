@@ -2,6 +2,72 @@
 
 Newest first. Engine changes carry their gate results (`py -m wos_sim.backtest` = G12, `py -m pytest wos_sim`, `py -m wos_sim.regression`).
 
+## 2026-10-10 (later) -- Mia S1 read by its text: a target curse that reaches bursts (More_Joiner_Tests M06 / M07); lab_engine only
+
+**lab_engine only (`heroes.py`, `engine.py`); the army engine (its per-attack guardrail included), the catalog, the
+router, the gate and its baseline are unchanged.** Measurement: `GAME_RULES.md` §6v "The second 1,027-turn batch"
+(`wos_sim/data/experiments/More_Joiner_Tests_2026-10-09/more_joiners_fit.py` [6]; Type 2, never fitted). Design:
+`STAGE8R_DESIGN.md` v2.6 (§4.7, §4.7.1, §4.11, new test T9e).
+
+- **Mia S1 "Bad Luck Streak" is a TARGET CURSE** (`heroes.TARGET_CURSES`, `is_target_curse`, `_add_curse`,
+  `LabMods.add_curse / curse_factor`, `Channels.curse`, applied by `engine._channel_inc / _channel_packets / _redirects
+  / _troop_inc` beside `Channels.factor` as an exact Fraction). Was (4fcce0d): the army engine's per-attack guardrail
+  -- +30 % on the rolling class's NORMAL attack, in its damage-dealt pile, ×1.000 on every burst -- which the text
+  ("cursing the target, increasing their damage taken") and M06 / M07 contradict. Now: each attacking class rolls
+  p = 0.5 on its attack event (once per turn); a class that rolled curses the struck (front) class for the rest of
+  the turn, and ITS hits on it that turn -- the normal attack, Wayne's extra attack, its bursts (the Kills-row
+  credit) -- are × (1 + x), a damage-taken factor of its own (a product with the damage-dealt pile, the extra-damage
+  pile and Gwen S1's factor); copies share one status (a class is cursed with chance 1 − (1 − p)^k, the curse applied
+  once); levels by the text (L3 +30 %).
+- **Labels:** the form MEASURED (M07 burst ×1.181 beside Wayne, who leaves the burst alone; M06 ×1.419 = Gwen's ×1.20 ×
+  1.18 -- the product, one pile ×1.35 rejected); the own-class coverage, the roll stream (the per-attack-event stream
+  MEASURED for Gregory S2 / Rufus S3, STAGE7A §4.2) and the copies (the Flora convention) ADOPTED; cross-class coverage
+  (an earlier-attacking class's curse also covering a later class's hits that turn: ×1.225 with two attacking classes)
+  OPEN, the engine's "not" ASSUMED, deciding test T9e (Mia alone on the 1,027-turn instrument with and without the
+  three defender Infantry); the face-value size ASSUMED (×1.15 against the measured ×1.18, NOT fitted). Mia's per-row
+  label is "target curse (per attack) ..." (ADOPTED; was "per-attack curse ... not the bursts", ASSUMED);
+  `CHANCE_FACE_VALUE_OPEN` rewritten for the new reading; the LabMods note "two damage-taken increases together are
+  unmeasured" now reads the product MEASURED for Gwen × Mia (M06). The extra attack still carries the class's roll of
+  the turn without re-rolling it (ASSUMED; the rule now names the curse).
+- **Rows re-encoded: Mia S1 only.** The catalog's per-attack FOE damage-taken increases are Mia S1 and Flora S1; only
+  Mia's text names the target's damage taken (a catalog sweep pins it). Flora S1 ("a 50 % chance of increasing
+  enemies' Damage Taken") keeps the army engine's reading. `loader.py`'s Mia S1 row (Foe / Target / Damage Taken +50 % /
+  Both / p = 0.5) is unchanged: only the lab engine's reading of it moved.
+- **Replays** (`test_lab_engine_mia_curse.py`: 40 CRN seeds, the shield-free one-direction run, the defender dealing):
+  every Aisling S3 firing is M04's credit (× Gwen's 1.20 in M06) or that × 1.30, exactly; burst ratio to M04 -- M06 mean
+  ×1.3806, 5-95 % [1.3505, 1.3975] (the engine's expectation 1.20 × 1.15 = ×1.380; observed ×1.419), M07 mean ×1.1514,
+  [1.1383, 1.1652] (expectation ×1.150; observed ×1.181): both observations sit above the engine's 95th percentile for
+  one battle -- the game runs ~3 points above the face value (OPEN). Clock: M06 ×1.380 [1.365, 1.394], M07 ×1.352
+  [1.340, 1.363] (observed ×1.463 / ×1.476). Seed 0 (`test_lab_engine_more_joiners.py`): M06 burst ×1.200 → ×1.368,
+  clock ×1.350 → ×1.375; M07 burst ×1.000 → ×1.165, clock ×1.338 → ×1.360; every other M row identical.
+- **Tests:** new `test_lab_engine_mia_curse.py` (6: the forced curse lifts the normal hit and S3's credit by (1 + 0.30)
+  exactly and Gwen's 1.20 multiplies on top, forced off Mia changes nothing; own-class / struck-class only, the OPEN
+  cross-class rule pinned; two copies forced = one, the four per-copy outcomes give 1 − 0.5² = 3/4 exactly, the real CRN
+  rolls 0.749 / 0.492 of 4,000 turns with two / one copies; the M06 / M07 replays above; the catalog sweep).
+  `test_lab_engine_more_joiners.py`: the test that pinned the guardrail reading (×1.000 on the burst) is replaced by
+  the target-curse check on the seed-0 runs; the M01-M11 assertions are unchanged.
+- **Gates (against a clean archive of 0e4a408):** `py -m wos_sim.backtest` PASS, ratchet 39/39 (SOURCE 4/4, EVIDENCE
+  35/35, 0 IMPROVED, 0 DROPPED), output byte-identical; `py -m wos_sim.regression` ALL GREEN, byte-identical;
+  `py -m wos_sim.formula_research.stage6_validate` byte-identical (exit 1, the standing D6 / W6 FAILs);
+  `stage8r_scoreboard.py --rows`: [1]-[10], [11a] and [11b] byte-identical (no corpus row carries Mia); [11] moves only
+  on the two real battles with a Mia (a captain at the assumed level 5 in both; the Flora battles T12_03 / T12_04 /
+  RAW_04 / RAW_05 are identical). [11c] T12_05 (the owner's Mia rally, the attacker; real winner the defender, clock
+  20-45): R4 default 0/50, turns 17 [15, 20] → 15 [13, 18]; Ambusher redirect 0/25, 17 [15, 20] → 15 [13, 19]; R3 0/25,
+  19 [18, 22] → 17 [16, 19]. RAW_02 (Mia captaining the defender; real winner the attacker): R4 default 48/50 → 47/50,
+  turns 12 [10, 14] unchanged; Ambusher redirect 25/25 → 24/25, turns 12 [10, 13] → 12 [10, 14]. The roll-up is
+  unchanged (R4 default called 5/13, median turn in band 3/13). [11e] RAW_02 kill shares: att Ambusher 7.6 % / 19,115
+  per trigger → 7.7 % / 18,879; att Volley 49,773 → 46,828 per trigger; def Ambusher 6.1 % / 10,255 → 5.8 % / 10,263;
+  def Volley 5.7 % / 23,121 → 4.7 % / 18,622; the Volley median 2.4x, range 2.3x - 3.0x → 2.1x - 2.4x; the held-cell
+  counterfactual T12_05 def 4.36x → 4.24x, RAW_02 att 4.24x → 4.36x, def 4.44x → 4.43x; the Ambusher held-cell median
+  1.9x (0.7x - 4.3x) → 1.8x (0.8x - 4.3x). `py -m pytest wos_sim` 943 passed, 8 skipped, 21 xfailed (937 / 8 / 21
+  before: +6, the new file; the More_Joiner_Tests folder present).
+- **Literal audit:** no new numeric constant -- the added engine code carries only 0 / 1 identities and copy counts;
+  the measured ratios live in evidence strings; the 40 CRN seeds are the test's sample size.
+- **Open:** cross-class coverage (T9e); Mia's ×1.18 against the face ×1.15 (other candidates: a re-roll on Wayne's extra
+  attack -- M07's clock --, curse persistence); copies at different levels (the per-attack union keeps the first copy
+  that fired that turn, the army engine's merge, not the highest level -- untouched, no battle has one); a class with
+  two attack events in a turn (Volley's second event) rolls once and carries the roll on both (ASSUMED, no battle).
+
 ## 2026-10-10 -- Wayne's extra attack carries the kill-dash pile; Wayne copies and Mia S1 labelled (More_Joiner_Tests M01-M11); lab_engine only
 
 **lab_engine only (`heroes.py`, `engine.py`); the army engine, the catalog, the router, the gate and its baseline are

@@ -1,5 +1,5 @@
 """Stage 8R -- More_Joiner_Tests_2026-10-09 (M01-M11) through lab_engine: Wayne's extra attack carries the
-extra-damage pile's kill-dash members, Wayne copies, Mia S1's measured factor, the eleven replays (2026-10-10; data
+extra-damage pile's kill-dash members, Wayne copies, Mia S1's target curse, the eleven replays (2026-10-10; data
 wos_sim/data/experiments/More_Joiner_Tests_2026-10-09/, analysis more_joiners_fit.py in that folder).
 
 The instrument is the 1,033-turn one of test_lab_engine_extra_damage.py (Gwen_Joiners G01-G08), fought again: attacker
@@ -18,9 +18,12 @@ What it measured (ratios to M04; clock = the Gatot S2 count, burst = Aisling S3 
   * two Wayne L4 copies (M08): clock x1.3372, the second copy adding 0.75 of the first; the engine ADDS copies
     (ASSUMED; the 1.75 is not fitted; the test is three copies);
   * Mia S1 L3 (M06 beside Gwen L4, M07 beside Wayne L4): x1.18 on the burst and ~x1.19 on the clock against the face
-    EV x1.15; Gwen and Mia MULTIPLY (x1.419 = 1.20 x 1.18; one pile x1.35).  The engine's per-attack guardrail credits
-    the curse to the rolling class's NORMAL attack only: x1.000 on the burst -- pinned here as the engine's current
-    behaviour, ASSUMED, open (heroes.CHANCE_FACE_VALUE_OPEN);
+    EV x1.15; Gwen and Mia MULTIPLY (x1.419 = 1.20 x 1.18; one pile x1.35).  2026-10-10: the engine reads it by its
+    text, a TARGET CURSE (heroes.TARGET_CURSES): a class that rolled it (p = 0.5 per turn) curses the struck class and
+    ITS hits on it that turn -- normal attack, extra attack, bursts -- are x (1 + 0.30), a damage-taken factor of its own
+    (was: the army guardrail's +30 % on the normal attack only, x1.000 on the burst).  Form MEASURED, own-class coverage
+    ADOPTED, cross-class coverage OPEN (ASSUMED not), the face value ASSUMED (the 1.18 is not fitted); the CRN replay of
+    M06 / M07 is test_lab_engine_mia_curse.py;
   * Hendrik L4 (M02) burst x1.1994 (the divisor's x1.20); two Rufus L5 (M11) x1.4957 (x1.50).
 
   (a) synthetic, exact under Fractions: the Wayne L4 extra attack = X x the turn's normal attack, the extra-damage pile
@@ -29,9 +32,9 @@ What it measured (ratios to M04; clock = the Gatot S2 count, burst = Aisling S3 
   (b) M01-M11 replayed from the folder's JSON files (build_corpus.parse_v2_file, as G01-G08; skipped without the
       folder; every report abstains on the Gatot shield, so the shield-free one-direction run -- the defender's side
       dealing -- gives the clock and the burst): ASSERTED the burst ratios of M02 (1.20), M11 (1.50), M10 (1.25), M09
-      (1.00) and M08 (1.00) within 1 % of the observed, and Mia's engine encoding; PRINTED every clock and burst next
-      to the observed, M01 (Sonya) and M03 (Dominic, a fourth defender Infantry) under each reading, and M05 (no
-      attacker Gatot).
+      (1.00) and M08 (1.00) within 1 % of the observed, and Mia's target curse on the seed-0 run (every S3 firing the
+      base credit or x 1.30 of it); PRINTED every clock and burst next to the observed, M01 (Sonya) and M03 (Dominic, a
+      fourth defender Infantry) under each reading, and M05 (no attacker Gatot).
 Not wired: nothing here reaches the app.
 """
 from __future__ import annotations
@@ -259,40 +262,47 @@ def test_the_m_burst_ratios_hendrik_rufus_wayne(more):
         assert len(set(more[k].full)) == 1, k                           # every full firing equal
 
 
-def test_mia_s1_in_the_engine_reaches_no_burst_open_against_the_measured_x1_18(more):
-    """Mia S1 L3 ("all troops' attacks a 50 % chance of cursing the target, increasing their damage taken by 30 %") in
-    the engine: rolled per attacking class each turn (p = 0.5, the army engine's reading, ADOPTED), the curse credited
-    to the NORMAL attack of a class that rolled it, against the struck class, in the damage-dealt pile (the per-attack
-    guardrail, pvp_turn_engine._apply_per_attack_row_to_mods): x(1.04 + 0.30) / 1.04 on the Marksmen's normal attack
-    when rolled (EV x1.144 beside Aisling S1), x1.000 on every burst.  Measured: x1.18 on the burst (M07; M06 =
-    Gwen's x1.20 x 1.18), ~x1.19 on the clock.  PINNED here as the engine's current behaviour; the chance arithmetic is
-    not changed; the provenance says ASSUMED, open."""
+def test_mia_s1_is_a_target_curse_that_reaches_the_burst(more):
+    """Mia S1 L3 ("all troops' attack a 50 % chance of cursing the target, increasing their damage taken by 30 %") read by
+    its text (2026-10-10, heroes.TARGET_CURSES): on the seed-0 run every full Aisling S3 firing is M04's credit (x Gwen's
+    x1.20 in M06) or that x (1 + 0.30) -- the curse reaches the burst, where the army guardrail's reading (4fcce0d) gave
+    x1.000 / Gwen alone.  Labels: the form MEASURED (M06 / M07), the own-class coverage ADOPTED, cross-class coverage
+    ASSUMED with the OPEN item (the defender attacks with two classes), the face value ASSUMED (the measured x1.18 is not
+    fitted); the extra attack carries the turn's roll (ASSUMED).  Mean and band over CRN seeds:
+    test_lab_engine_mia_curse.py."""
     r = _ratios(more)
     gwen = xd.value("Gwen", SkillSource.SKILL_1, 4, side="Foe", receiver="Infantry", attribute="Damage Taken")
-    assert more["M07"].burst == more["M04"].burst                       # x1.000: Mia never reaches the burst
-    assert r["M06"][1] == pytest.approx(1 + gwen, rel=1e-9)             # Gwen's x1.20 alone
-    assert len(set(more["M06"].full)) == len(set(more["M07"].full)) == 1
+    mia = xd.value("Mia", SkillSource.SKILL_1, 3, side="Foe", receiver="Target", attribute="Damage Taken")
+    p = next(r_.probability for r_ in load_skill_book().for_hero("Mia") if r_.source == SkillSource.SKILL_1)
+    assert (p, round(mia, 12)) == (0.5, 0.30)
+    c = Fraction(1.0 + mia)
+    b04 = more["M04"].burst
+    assert set(more["M07"].full) == {b04, b04 * c}                     # Wayne leaves the burst alone; Mia does not
+    plain6 = min(more["M06"].full)
+    assert set(more["M06"].full) == {plain6, plain6 * c}
+    assert float(plain6 / b04) == pytest.approx(1 + gwen, rel=1e-12)    # Gwen x Mia: the product on the cursed firings
+    for k in ("M06", "M07"):
+        assert 1.0 < r[k][1] / (1 + gwen if k == "M06" else 1.0) < 1.0 + mia
     rules = more["M07"].one.provenance.rules
     assert rules["defender Mia skill_1: chance rolled per attacking class (the army engine's reading), CRN-seeded"][
         "status"] == "ADOPTED"
+    form = next(k for k in rules if k.startswith("defender Mia skill_1: a TARGET CURSE"))
+    assert rules[form]["status"] == "MEASURED"
+    own = next(k for k in rules if k.startswith("defender Mia skill_1: a rolled curse covers the rolling class's own"))
+    assert rules[own]["status"] == "ADOPTED"
+    cross = next(k for k in rules if k.startswith("defender Mia skill_1: a curse does not cover another class's hits"))
+    assert rules[cross]["status"] == "ASSUMED" and rules[cross]["source"].startswith("OPEN:")
     face = next(k for k in rules if k.startswith("defender Mia skill_1: the chance arithmetic at face value"))
     assert rules[face]["status"] == "ASSUMED"
-    assert rules[face]["source"].startswith(
-        "Mia measured x1.18 at L3 against the face EV x1.15 (M06, M07, 2026-10-09); extra proc opportunities (the "
-        "defender's Infantry also attack) or curse persistence are candidate mechanisms, open")
-    label = [k for k in rules if k.startswith("defender joiner Mia skill_1 L3:") and "per-attack curse" in k]
-    assert label and all(rules[k]["status"] == "ASSUMED" for k in label)
+    assert rules[face]["source"].startswith("Mia measured x1.18 at L3 against the face EV x1.15 (M06, M07, 2026-10-09)")
+    label = [k for k in rules if k.startswith("defender joiner Mia skill_1 L3:")]
+    assert label and all("target curse (per attack)" in k and rules[k]["status"] == "ADOPTED" for k in label)
     reroll = rules["an extra attack does not re-roll a per-attack chance skill: it carries the class's roll of the "
-                   "turn (the channel factor)"]
+                   "turn (the channel factor, a target curse)"]
     assert reroll["status"] == "ASSUMED" and "M07" in reroll["source"]
-    s1 = xd.value("Aisling", SkillSource.SKILL_1, 1)
-    mia = xd.value("Mia", SkillSource.SKILL_1, 3, side="Foe", receiver="Target", attribute="Damage Taken")
-    p = next(r.probability for r in load_skill_book().for_hero("Mia") if r.source == SkillSource.SKILL_1)
-    ev = p * (1 + s1 + mia) / (1 + s1) + (1 - p)
-    assert (p, round(mia, 12)) == (0.5, 0.30)
-    print(f"\nMia S1 L3, the engine: burst M06 x{r['M06'][1]:.4f} (observed x{r['M06'][3]:.4f}), M07 x{r['M07'][1]:.4f} "
-          f"(observed x{r['M07'][3]:.4f}); the curse on the rolling class's normal attack, EV x{ev:.4f} beside "
-          f"Aisling S1 (face x1.15, measured ~x1.18-1.19)")
+    print(f"\nMia S1 L3, the engine (seed 0): burst M06 x{r['M06'][1]:.4f} (observed x{r['M06'][3]:.4f}; expectation "
+          f"x{(1 + gwen) * (1 + p * mia):.4f}), M07 x{r['M07'][1]:.4f} (observed x{r['M07'][3]:.4f}; expectation "
+          f"x{1 + p * mia:.4f})")
     print(f"  clock M06 x{r['M06'][0]:.4f} (observed x{r['M06'][2]:.4f}), M07 x{r['M07'][0]:.4f} (observed "
           f"x{r['M07'][2]:.4f}; Wayne x Mia independent 1.4255-1.4383; the engine's extra attack does not re-roll)")
 

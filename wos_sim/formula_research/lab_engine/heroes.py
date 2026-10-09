@@ -69,6 +69,20 @@ What this module adds is only what the lab law needs and the army engine does no
     and 4 (G07 2026-10-09: 0.161 of a normal event per turn against 0.150 plain / 0.165 carrying S2; M09
     More_Joiner_Tests 2026-10-09: 0.216 against 0.200 / 0.220; the bursts x0.988 / x0.995, untouched); the other
     levels by the text's ladder.  Copies ADD (ASSUMED: M08 reads 1.75 x one copy, mechanism open).
+  * TARGET CURSES (`TARGET_CURSES`, 2026-10-10): a per-attack chance skill whose text curses THE TARGET ("cursing the
+    target, increasing their damage taken by x %": Mia S1) is read by its text -- a target-damage-taken increase --, not
+    by the army engine's per-attack guardrail (`pvp_turn_engine._apply_per_attack_row_to_mods`: extra NORMAL damage of
+    the rolling class in its damage-dealt pile; unchanged for the army engine).  Each attacking class rolls p on its
+    attack event (once per turn: the per-attack-event stream MEASURED for Gregory S2 / Rufus S3, STAGE7A s.4.2,
+    ADOPTED); a class that rolled curses the struck class for the rest of the turn, and ITS hits on it that turn -- the
+    normal attack, an extra attack, its bursts (the Kills-row credit) -- are x (1 + x), a factor of its own
+    (`LabMods.curse_factor`, `Channels.curse`; Gwen S1's kind: it multiplies the damage-dealt pile, the extra-damage
+    pile and the other damage-taken factors), applied by the turn loop as an exact Fraction; copies share one status
+    (the classes that rolled are unioned: a class is cursed with chance 1 - (1 - p)^k), levels by the text's ladder.
+    The form is MEASURED (More_Joiner_Tests M07 2026-10-09: the burst x1.181 beside Wayne; M06: x1.419 = Gwen's x1.20 x
+    1.18, the product); the own-class coverage is ADOPTED; whether a curse also covers a later-attacking class's hits
+    that turn is OPEN (the engine: not, ASSUMED); the size is the text's face value (EV x1.15 at L3 against the measured
+    x1.18: OPEN, never fitted).
   * damage-dealt rows read on BOTH channels against the catalog's Normal tag (`RETAGGED_BOTH`, 2026-10-09):
     Dominic S1 / S3 and Hervor S3 say "increasing (their) damage dealt by", Jasser's and Jessie's words, whose rows
     reach bursts (MEASURED) -- ADOPTED by wording, untested on a Kills row.
@@ -247,17 +261,47 @@ EXTRA_ATTACK_SKILLS = {
     },
 }
 
-#: chance skills whose MEASURED factor departs from the face-value chance arithmetic the engine applies (the army
-#: engine's per-attack reading, `pvp_turn_engine._is_per_attack_effect`, unchanged): (hero, slot) -> the note.
+#: TARGET CURSES (2026-10-10; GAME_RULES s.6v "The second 1,027-turn batch", More_Joiner_Tests_2026-10-09 M06 / M07,
+#: more_joiners_fit.py [6]): the per-attack chance skills whose text curses THE TARGET ("cursing the target, increasing
+#: their damage taken by x %").  Read by the text: a TARGET-DAMAGE-TAKEN increase -- a class whose attack rolled it (p per
+#: attacking class per turn) curses the struck class for the rest of the turn, and that class's hits on it that turn
+#: (normal attack, extra attack, bursts: the Kills-row credit) are x (1 + x), a factor of its own (`LabMods.curse_factor`;
+#: Gwen S1's kind) -- NOT the army engine's per-attack guardrail (`pvp_turn_engine._apply_per_attack_row_to_mods`, which
+#: makes it extra NORMAL damage of the rolling class in its damage-dealt pile, bursts untouched; unchanged for the army
+#: engine).  (hero, slot) -> {"text", "form": the MEASURED evidence of the form, "cross_class": the OPEN coverage item}.
+#: The catalog sweep in test_lab_engine_mia_curse.py fails on a new per-attack FOE damage-taken increase whose text names
+#: "the target" / "its" / "their" damage taken until it is listed here.  NOT one: Flora S1 ("granting all troops a 50 %
+#: chance of increasing enemies' Damage Taken": no target named) keeps the army engine's per-attack reading (brief
+#: 2026-10-10: left as is).
+TARGET_CURSES = {
+    ("mia", "skill_1"): {
+        "text": "'Grants all troops' attack a 50% chance of cursing the target, increasing their damage taken by "
+                "10%/20%/30%/40%/50%'",
+        "form": "More_Joiner_Tests 2026-10-09 (more_joiners_fit.py [6]; GAME_RULES s.6v 'The second 1,027-turn batch'): "
+                "M07 (Wayne L4 + Mia L3; Wayne leaves the burst alone) Aisling S3 kills per firing x1.181 -- the curse "
+                "reaches the burst (the army guardrail's x1.000 rejected); M06 (Gwen L4 + Mia L3) x1.419 = Gwen's "
+                "x1.20 x 1.18 -- Gwen and Mia MULTIPLY (one pile would give x1.35, rejected); the clock ~x1.19",
+        "cross_class": "OPEN: whether an earlier-attacking class's curse also covers a later class's hits on the cursed "
+                       "class that turn -- on a side with two attacking classes it raises the later class's cursed "
+                       "share from p to 1 - (1 - p)^2 (x1.15 -> x1.225 at L3 on the Mr Garvey instrument, whose three "
+                       "Infantry attack before its ten Marksmen); M06 / M07 measured x1.18, between the two, NOT "
+                       "fitted; deciding test: Mia alone on the 1,027-turn instrument with and without the three "
+                       "defender Infantry",
+    },
+}
+
+#: chance skills whose MEASURED factor departs from the face-value chance arithmetic the engine applies: (hero, slot) ->
+#: the note (the measured value is never fitted).
 CHANCE_FACE_VALUE_OPEN = {
-    ("mia", "skill_1"): "Mia measured x1.18 at L3 against the face EV x1.15 (M06, M07, 2026-10-09); extra proc "
-                        "opportunities (the defender's Infantry also attack) or curse persistence are candidate "
-                        "mechanisms, open.  More_Joiner_Tests 2026-10-09 (more_joiners_fit.py [6]): M07 (Wayne L4 + "
-                        "Mia L3; Wayne leaves the burst alone) burst x1.181, M06 (Gwen L4 + Mia L3) burst x1.419 = "
-                        "Gwen's x1.20 x 1.18 -- Gwen and Mia MULTIPLY (one pile would give x1.35, rejected); the clock "
-                        "~x1.19.  The engine credits the curse to the NORMAL attack of the class that rolled it only "
-                        "(the per-attack guardrail, pvp_turn_engine._apply_per_attack_row_to_mods): x1.000 on the "
-                        "burst against the measured x1.18 -- open",
+    ("mia", "skill_1"): "Mia measured x1.18 at L3 against the face EV x1.15 (M06, M07, 2026-10-09): the engine's own-class "
+                        "coverage gives 1 + p x = x1.15 on the Marksmen's burst and normal hits (p = 0.5, x = +30 %); "
+                        "cross-class coverage (an earlier-attacking class's curse also covering a later class's hits "
+                        "that turn) would give x1.225 with the defender's two attacking classes -- the 1.18 sits between, "
+                        "OPEN; other candidate mechanisms: a re-roll on Wayne's extra attack (M07's clock), curse "
+                        "persistence beyond the turn.  More_Joiner_Tests 2026-10-09 (more_joiners_fit.py [6]): M07 "
+                        "(Wayne L4 + Mia L3; Wayne leaves the burst alone) burst x1.181, M06 (Gwen L4 + Mia L3) burst "
+                        "x1.419 = Gwen's x1.20 x 1.18, the clock ~x1.19.  Deciding test: Mia alone on the 1,027-turn "
+                        "instrument with and without the three defender Infantry",
 }
 
 #: damage-TAKEN increases ("target takes more") whose form was MEASURED: a permanent factor of its OWN (the product with
@@ -499,6 +543,31 @@ def _add_extra(mods, row, skill, only=None) -> None:
             mods.add_extra(skill.side, troop, pte._row_amount(row))
 
 
+def is_target_curse(skill, row) -> bool:
+    """True for a row of a TARGET CURSE (`TARGET_CURSES`, 2026-10-10): the FOE damage-taken increase of a per-attack
+    chance skill whose text curses the target (Mia S1) -- read as a target-damage-taken factor on the rolling class's hits
+    that turn, bursts included, instead of the army engine's per-attack guardrail."""
+    return ((skill.owner.casefold(), skill.slot) in TARGET_CURSES and row.side == AffectingSide.FOE
+            and row.attribute == SkillAttribute.DAMAGE_TAKEN and pte._row_amount(row) > 0.0
+            and pte._is_per_attack_effect(skill))
+
+
+def _add_curse(mods, row, effect, a, d) -> None:
+    """One rolled TARGET CURSE (`TARGET_CURSES`) this turn: the hits of each class that rolled it (the effect's
+    procced classes, unioned over the copies) on the row's receiver -- "the target" = the enemy FRONT class, the struck
+    class (`pvp_turn_engine._receivers_for`) -- x (1 + x) on the row's channels.  The structure of the army engine's
+    `_apply_per_attack_row_to_mods` (same receivers, same rolling classes); the factor is a damage-taken one, its own
+    product (`LabMods.add_curse`), on the normal hits AND the bursts, instead of a damage-dealt increase in the pile."""
+    skill = effect.skill
+    target_side = pte._target_side_for(row, skill)
+    front = pte._front(pte._side_stacks(target_side, a, d))
+    amount = pte._row_amount(row)
+    for target_troop in pte._receivers_for(row, front.troop if front else None):
+        for src in pte.ORDER:
+            if src in effect.procced_classes:
+                mods.add_curse(skill.side, src, target_troop, amount, row.damage_category)
+
+
 def _lift_status(lifter, burst) -> tuple:
     """(status, evidence) of a lift (lifting member key, lifted burst key): the battle that read it, or ADOPTED."""
     return MEASURED_LIFTS.get((lifter, burst), (
@@ -565,16 +634,23 @@ def channel_of(skill, row, level_row_=None, level=None) -> tuple:
         if amount < 0:
             return ("damage-taken cut: one pooled divisor per (side, class, channel), per-turn schedule",
                     "MEASURED" if -amount <= lab.SKILLS[("ahmose", 1)].ladder[2] + lab.EPS else "ADOPTED")
+        if is_target_curse(skill, row):
+            # 2026-10-10 (TARGET_CURSES): Mia S1 by its text -- a target-damage-taken curse; the label's coverage (the
+            # rolling class's own hits) is ADOPTED, the form (bursts, the product with Gwen) has its MEASURED rule and
+            # the size / cross-class coverage their ASSUMED ones (Channels._rules_curse)
+            return ("target curse (per attack): a class whose attack rolled it curses the struck class for the rest of "
+                    "the turn -- that class's hits on it (normal attack, extra attack, bursts: the Kills-row credit) "
+                    "x (1 + x), a damage-taken factor of its own multiplying the damage-dealt pile, the extra-damage "
+                    "pile and the other damage-taken factors", "ADOPTED")
         # Gwen S1 (DT_INCREASE_MEASURED): G02 / G03 / G05 (2026-10-08, GAME_RULES s.6v) -- the clock moved by the full
         # 10 % and Aisling's S3 burst by 1.10 and 1.155: PERMANENT, the whole struck stack, bursts included; G02 / G03
         # (2026-10-09) -- Gwen L4 + Jasser L5 = the PRODUCT on the clock (1.5395 against 1.538-1.544; one pile 1.484)
         # and on the burst (1.498 against 1.49-1.50; one pile 1.433): its OWN factor, MEASURED.  Every other
         # "takes more" row keeps the same form by analogy, ADOPTED.
         if row.side == AffectingSide.FOE and pte._is_per_attack_effect(skill):
-            # 2026-10-10: a per-attack chance curse (Mia S1, Flora S1) is NOT a status on the enemy here --
+            # 2026-10-10: any other per-attack chance curse (Flora S1) is NOT a status on the enemy here --
             # Channels._build_mods applies it through the army engine's per-attack guardrail (owner rule 2026-10-01,
-            # pvp_turn_engine._apply_per_attack_row_to_mods), unchanged; the label says what the engine does.  Mia's
-            # measured factor departs from it (CHANCE_FACE_VALUE_OPEN): ASSUMED there
+            # pvp_turn_engine._apply_per_attack_row_to_mods), unchanged; the label says what the engine does
             return ("per-attack curse: each class that rolled it deals +x % on its NORMAL attack against the row's "
                     "receiver (the struck class for 'the target') that turn, in the damage-dealt pile -- not the "
                     "bursts (the army engine's per-attack guardrail)",
@@ -613,7 +689,14 @@ class LabMods(pte._Mods):
     Cuts stay one pooled divisor and a negation (<= -100 %) still zeroes the channel, as in the army engine.
     Damage-TAKEN increases keep the army engine's product: a factor of its own beside the damage-dealt pile is
     MEASURED for Gwen S1 (G03 2026-10-09: Gwen + Jasser = the product; DT_INCREASE_MEASURED); two damage-taken
-    increases together (their product) are unmeasured.
+    increases together: their product MEASURED for Gwen S1 x Mia S1 (M06 2026-10-09: the burst x1.419 = 1.20 x 1.18;
+    one pile x1.35 rejected), ADOPTED for the others.
+
+    2026-10-10, TARGET CURSES (`TARGET_CURSES`): `normal_curse` / `skill_curse` hold, per (dealer side, dealer class,
+    struck class), the product of (1 + x) of the target curses that class rolled this turn -- a damage-taken factor of
+    its own on THAT class's hits on the cursed class only (`curse_factor`), read by the turn loop through
+    `Channels.curse` as an exact Fraction beside `Channels.factor` (not inside it), so a battle without a curse runs
+    exactly as before.
 
     2026-10-09, the EXTRA-DAMAGE pile (`EXTRA_DAMAGE_ROWS`): `extra_inc` sums, per (side, class), the active member
     rows that are credited to the normal attack (Aisling S2 on its turns, Sonya S1); `extra_factor` = 1 + that sum is
@@ -624,6 +707,23 @@ class LabMods(pte._Mods):
     normal_dd_target_inc: dict = field(default_factory=dict)
     skill_dd_target_inc: dict = field(default_factory=dict)
     extra_inc: dict = field(default_factory=dict)
+    normal_curse: dict = field(default_factory=dict)
+    skill_curse: dict = field(default_factory=dict)
+
+    def add_curse(self, side, troop, target_troop, value, category=DamageCategory.BOTH):
+        """One rolled TARGET CURSE (2026-10-10): the hits of (side, troop) on target_troop this turn x (1 + value), on
+        the row's channels -- a product, the damage-taken form (MEASURED: Gwen x Mia multiply, M06)."""
+        key = (side, troop, target_troop)
+        for pre, cats in (("normal", (DamageCategory.BOTH, DamageCategory.NORMAL)),
+                          ("skill", (DamageCategory.BOTH, DamageCategory.SKILLS))):
+            if category in cats:
+                d = getattr(self, f"{pre}_curse")
+                d[key] = d.get(key, 1.0) * (1.0 + value)
+
+    def curse_factor(self, side, troop, target_troop, channel=DamageCategory.NORMAL) -> float:
+        """The target curses' factor on (side, troop)'s hits on target_troop in one channel this turn (1.0: none)."""
+        pre = "skill" if channel == DamageCategory.SKILLS else "normal"
+        return getattr(self, f"{pre}_curse").get((side, troop, target_troop), 1.0)
 
     def add_extra(self, side, troop, value):
         """One active EXTRA-DAMAGE row credited to the normal attack (Aisling S2 on its turns, Sonya S1): ADDS."""
@@ -844,15 +944,20 @@ class Channels:
                                    ", CRN-seeded", "MEASURED", "STAGE7A_REPORT.md s.4.2")
                 else:
                     per_attack = pte._uses_per_attack_probability(b.skill, pte._skill_probability(b.skill))
+                    curse = any(is_target_curse(b.skill, r) for r in b.skill.rows)
                     self.prov.rule(f"{b.skill.side} {b.skill.owner} {b.skill.slot}: chance rolled "
                                    f"{'per attacking class' if per_attack else 'once per turn'} (the army "
                                    "engine's reading), CRN-seeded", "ADOPTED",
-                                   "pvp_turn_engine._uses_per_attack_probability; no measured stream")
-                if key in CHANCE_FACE_VALUE_OPEN:
-                    # 2026-10-10: a measured factor above the face-value arithmetic; the arithmetic is NOT changed
+                                   "pvp_turn_engine._uses_per_attack_probability; no measured stream"
+                                   + ("; a target curse rolls on each class's attack event, once per turn -- the "
+                                      "per-attack-event stream MEASURED for Gregory S2 / Rufus S3 (STAGE7A_REPORT.md "
+                                      "s.4.2)" if curse else ""))
+                if any(is_target_curse(b.skill, r) for r in b.skill.rows):
+                    self._rules_curse(b)                       # 2026-10-10: TARGET_CURSES (Mia S1)
+                elif key in CHANCE_FACE_VALUE_OPEN:
                     self.prov.rule(f"{b.skill.side} {b.skill.owner} {b.skill.slot}: the chance arithmetic at face "
-                                   "value (unchanged): the rolled value on the rolling class's normal attack, the "
-                                   "bursts untouched", "ASSUMED", CHANCE_FACE_VALUE_OPEN[key])
+                                   "value (the measured factor departs from it; not fitted)", "ASSUMED",
+                                   CHANCE_FACE_VALUE_OPEN[key])
             if any(r.receiver == EffectReceiver.TARGET for r in b.skill.rows):
                 self.prov.rule(f"{b.skill.side} {b.skill.owner} {b.skill.slot}: 'the target' rows act on the "
                                "struck (front) class only", "ADOPTED", "owner rule 2026-07-25 (design 4.7)")
@@ -891,6 +996,38 @@ class Channels:
             if is_extra_attack(b.skill):
                 self._rules_extra_attack(b)
         self._rules_lifts()
+
+    # ------------------------------------------------------------------ 2026-10-10: target curses
+    def _rules_curse(self, b):
+        """Provenance of a TARGET CURSE (`TARGET_CURSES`): the form MEASURED, the own-class coverage ADOPTED, the
+        cross-class coverage OPEN (the engine: not, ASSUMED), the chance arithmetic at face value ASSUMED (the measured
+        factor is never fitted), copies ADOPTED from the measured convention for chance copies."""
+        sk = b.skill
+        key = (sk.owner.casefold(), sk.slot)
+        spec = TARGET_CURSES[key]
+        who = f"{sk.side} {sk.owner} {sk.slot}"
+        x = sorted({pte._row_amount(b.level_rows[id(r)]) for r in sk.rows if is_target_curse(sk, r)})
+        self.prov.rule(f"{who}: a TARGET CURSE -- a target-damage-taken increase, its own factor on the cursed class's "
+                       "damage, normal hits and bursts (the Kills-row credit) alike, multiplying Gwen S1's factor and "
+                       "the damage-dealt pile", "MEASURED", spec["form"])
+        self.prov.rule(f"{who}: a rolled curse covers the rolling class's own hits on the struck class for the rest of "
+                       "the turn -- its normal attack, its extra attack and its bursts", "ADOPTED",
+                       f"the text ({spec['text']}): the curse rides on the attack that rolled it; brief 2026-10-10")
+        if len(self.shadow[sk.side]) > 1:
+            self.prov.rule(f"{who}: a curse does not cover another class's hits on the cursed class that turn (no "
+                           "cross-class coverage)", "ASSUMED", spec["cross_class"])
+        self.prov.rule(f"{who}: the chance arithmetic at face value -- each attacking class rolls on its attack event, "
+                       f"once per turn, a roll worth the text's {'/'.join(f'{v:.0%}' for v in x)} at level {b.level} "
+                       "(EV 1 + p x on that class's hits); the measured factor is not fitted", "ASSUMED",
+                       CHANCE_FACE_VALUE_OPEN.get(key, "no battle measured this skill's size"))
+        copies = [o for o in self.built if pte._status_key(o.skill) == pte._status_key(sk)]
+        if len(copies) > 1:
+            self.prov.rule(f"{who}: its {len(copies)} copies roll independently for each attacking class and share one "
+                           "status -- a class is cursed when any copy rolled for it (1 - (1 - p)^k), the curse "
+                           "applied once", "ADOPTED",
+                           "MEASURED for Flora S1 (Flora ladder G-series 2026-09-30: per-copy independent rolls, one "
+                           "shared status -- 52 / 44 / 41 / 39 turns; additive and multiplicative stacking rejected); "
+                           "the convention for chance copies")
 
     # ------------------------------------------------------------------ 2026-10-09: extra damage, extra attacks
     def _extra_classes(self, b) -> set:
@@ -988,9 +1125,10 @@ class Channels:
                        "shield is paid by the normal attack that turn); a paused class (Ahmose S1) makes none",
                        "ASSUMED", "the 2026-10-09 brief; the shield is not modelled (gatot_shield_mechanism_unknown)")
         if any(pte._is_per_attack_effect(o.skill) and o.skill.side == sk.side for o in self.built):
-            # 2026-10-10: the extra attack is x the turn's channel factor, which holds the class's per-attack roll
+            # 2026-10-10: the extra attack is x the turn's channel factor and the class's target curse (Channels.curse),
+            # which hold the class's per-attack roll
             self.prov.rule("an extra attack does not re-roll a per-attack chance skill: it carries the class's roll "
-                           "of the turn (the channel factor)", "ASSUMED",
+                           "of the turn (the channel factor, a target curse)", "ASSUMED",
                            "M07 More_Joiner_Tests 2026-10-09 (Wayne L4 + Mia L3): clock x1.4756, 2-3 % above Wayne "
                            "x Mia independent (x1.4255-x1.4383, more_joiners_fit.py [6]): a re-roll of the curse on "
                            "the extra attack is a candidate mechanism, open")
@@ -1115,7 +1253,10 @@ class Channels:
                     _add_extra(mods, lv[id(row)], effect.skill, effect.procced_classes or None)
                     continue
                 if effect.procced_classes:
-                    pte._apply_per_attack_row_to_mods(mods, lv[id(row)], effect, a, d)
+                    if is_target_curse(effect.skill, row):
+                        _add_curse(mods, lv[id(row)], effect, a, d)    # 2026-10-10: TARGET_CURSES (Mia S1)
+                    else:
+                        pte._apply_per_attack_row_to_mods(mods, lv[id(row)], effect, a, d)
                 else:
                     pte._apply_row_to_mods(mods, lv[id(row)], effect.skill, a, d)
         if self.extra_rows is not None:
@@ -1157,6 +1298,13 @@ class Channels:
         f = (r(xs, td, StatType.ATTACK) * r(xs, td, StatType.LETHALITY)) / (
             r(ys, tt, StatType.DEFENSE) * r(ys, tt, StatType.HEALTH))
         return f * (m.dd_factor(xs, td, channel, tt) * m.dt_factor(ys, tt, channel))
+
+    # 2026-10-10: a target curse (TARGET_CURSES), kept OUT of `factor` like the pile below.
+    def curse(self, side: str, d_cls: str, t_cls: str, channel: DamageCategory = DamageCategory.NORMAL) -> float:
+        """The factor a TARGET CURSE puts on dealer class d_cls's hits onto t_cls this turn: 1 + x when d_cls rolled it
+        and t_cls is the class it struck, else 1 (`LabMods.curse_factor`).  Applied by the turn loop beside `factor`
+        as an exact Fraction, to the normal hit, the extra attack and the packets alike."""
+        return self.mods.curse_factor(SIDE[side], CLS[d_cls], CLS[t_cls], channel)
 
     # 2026-10-09: the extra-damage pile and the extra attack (EXTRA_DAMAGE_ROWS, EXTRA_ATTACK_SKILLS).  Kept OUT of
     # `factor` and applied by the turn loop as factors of their own (exact Fractions), so a battle without them

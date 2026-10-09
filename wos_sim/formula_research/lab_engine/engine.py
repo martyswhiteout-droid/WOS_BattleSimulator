@@ -782,6 +782,9 @@ class _Direction:
                 if inst:
                     mag *= max(0.0, 1.0 + inst)
                 term = Fraction(r_src) * Fraction(mag)
+                c = chan.curse(X.name, src_cls, s.cls, DamageCategory.SKILLS)   # 2026-10-10: a target curse
+                if c != 1.0:
+                    term *= Fraction(c)
                 mult = self.plan.per_turn(turn, s.cls)
                 if mult != 1.0:
                     term *= Fraction(mult)
@@ -805,7 +808,9 @@ class _Direction:
         class is left to `_redirects` when `redirect` (the "front" regime), else flagged and not applied (R2).
         2026-10-09: the normal term is x (1 + the class's extra-damage pile) and, on an extra attack's turn, + X of
         the same term; 2026-10-10 (M09 / G07, MEASURED) the extra attack carries the pile's kill-dash members too, so
-        the term is x (1 + P) x (1 + X) (`heroes.Channels.event_weight`: exact; 1 when neither applies)."""
+        the term is x (1 + P) x (1 + X) (`heroes.Channels.event_weight`: exact; 1 when neither applies).  2026-10-10: x
+        the class's TARGET CURSE on the struck class when it rolled one (`heroes.Channels.curse`, heroes.TARGET_CURSES:
+        Mia S1; exact; 1 otherwise), on the normal term and the packets alike."""
         chan, X, Y = self.chan, self.X, self.Y
         struck_cls = target.cls if struck_cls is None else struck_cls
         parts = self.rate_parts(target)
@@ -823,6 +828,9 @@ class _Direction:
             f = chan.factor(X.name, s.cls, target.cls)
             if f != 1.0:
                 term *= Fraction(f)
+            c = chan.curse(X.name, s.cls, target.cls)    # 2026-10-10: a target curse this class rolled (Mia S1)
+            if c != 1.0:
+                term *= Fraction(c)
             w = chan.event_weight(X.name, s.cls)     # 2026-10-09: extra-damage pile + extra attack
             if w != 1:
                 term *= w
@@ -833,10 +841,12 @@ class _Direction:
         """R2: the damage packets of the skills that fired this turn onto `target` (exact Fractions, so the split from
         `_channel_inc` changes no sum).  A packet = the skill % x the source class's LAW rate onto the target (the
         clock: the dealer's A x L over the target's D x H) x the SKILLS-channel factor (timed stats, damage dealt,
-        damage taken) x the fold plan -- the normal hit's own terms -- and, for an extra-damage burst, x (1 + the
-        class's other extra-damage rows active that turn) (2026-10-09, heroes.EXTRA_DAMAGE_ROWS: S2 lifting S3
-        MEASURED, the Sonya term SUPPORTED, other members ADOPTED by wording); no other factor.  Dealer side MEASURED
-        for own-event bursts (L01-L12, heroes.MEASURED_BURSTS); target side ADOPTED until test T4d (design v2.3)."""
+        damage taken) x the fold plan -- the normal hit's own terms, a TARGET CURSE the source class rolled included
+        (2026-10-10, heroes.TARGET_CURSES: Mia S1 reaches the burst, MEASURED on M06 / M07) -- and, for an extra-damage
+        burst, x (1 + the class's other extra-damage rows active that turn) (2026-10-09, heroes.EXTRA_DAMAGE_ROWS: S2
+        lifting S3 MEASURED, the Sonya term SUPPORTED, other members ADOPTED by wording); no other factor.  Dealer side
+        MEASURED for own-event bursts (L01-L12, heroes.MEASURED_BURSTS); target side ADOPTED until test T4d (design
+        v2.3)."""
         chan, X, Y = self.chan, self.X, self.Y
         inc = Fraction(0)
         for src_cls, amount, t_cls, nxt, sk in chan.packets(X.name):
@@ -856,6 +866,9 @@ class _Direction:
             if inst:
                 mag *= max(0.0, 1.0 + inst)
             term = Fraction(r_src) * Fraction(mag)
+            c = chan.curse(X.name, src_cls, target.cls, DamageCategory.SKILLS)   # 2026-10-10: a target curse reaches
+            if c != 1.0:                                                          # the burst (MEASURED, M06 / M07)
+                term *= Fraction(c)
             if mult != 1.0:
                 term *= Fraction(mult)
             lift = chan.lift(X.name, src_cls, sk)        # 2026-10-09: the extra-damage pile's lift on a burst
@@ -905,6 +918,9 @@ class _Direction:
                         f = chan.factor(X.name, s.cls, target.cls)
                         if f != 1.0:
                             per *= Fraction(f)
+                        c = chan.curse(X.name, s.cls, target.cls)    # 2026-10-10: a target curse rides on every
+                        if c != 1.0:                                 # attack event of the class that turn
+                            per *= Fraction(c)
                         p = chan.pile(X.name, s.cls)     # 2026-10-09: the extra-damage pile rides on every
                         if p != 1.0:                     # attack event of the class (Volley's, the Ambusher's:
                             per *= Fraction(p)           # ASSUMED; the normal attack's MEASURED / SUPPORTED)
@@ -964,6 +980,9 @@ class _Direction:
                     f = chan.factor(X.name, s.cls, target.cls)
                     if f != 1.0:
                         w *= Fraction(f)
+                    c = chan.curse(X.name, s.cls, target.cls)    # 2026-10-10: the turn's roll, not re-rolled
+                    if c != 1.0:
+                        w *= Fraction(c)
                     p = chan.pile(X.name, s.cls)
                     if p != 1.0:
                         w *= Fraction(p)
