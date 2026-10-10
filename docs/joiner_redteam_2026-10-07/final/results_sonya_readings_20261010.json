@@ -21,6 +21,17 @@
    "robust_signed": 0.12155148633062185,
    "mean_signed": 0.12154171426437005,
    "worstgain_signed": 0.12151913802947378
+  },
+  "Sonya reading C: measured x1.12 beside a charmed captain (charm sub-pile, 2026-10-10)": {
+   "hero": "Sonya",
+   "tier": "primary",
+   "cat": "off",
+   "robust_divisor": 0.07555430158509369,
+   "mean_divisor": 0.07556278838059295,
+   "worstgain_divisor": 0.07554038763896354,
+   "robust_signed": 0.07557547690945432,
+   "mean_signed": 0.07555307279896505,
+   "worstgain_signed": 0.07551634848357958
   }
  },
  "S2": {
@@ -45,6 +56,17 @@
    "robust_signed": 0.12155873256128313,
    "mean_signed": 0.12153937470382198,
    "worstgain_signed": 0.12152792276665647
+  },
+  "Sonya reading C: measured x1.12 beside a charmed captain (charm sub-pile, 2026-10-10)": {
+   "hero": "Sonya",
+   "tier": "primary",
+   "cat": "off",
+   "robust_divisor": 0.07578957103985562,
+   "mean_divisor": 0.07559559308100285,
+   "worstgain_divisor": 0.07552884472722188,
+   "robust_signed": 0.07556844066856494,
+   "mean_signed": 0.07556251040345661,
+   "worstgain_signed": 0.07553428398756268
   }
  },
  "S3": {
@@ -69,6 +91,17 @@
    "robust_signed": 0.12153189500736206,
    "mean_signed": 0.12154405269068727,
    "worstgain_signed": 0.12147319989193689
+  },
+  "Sonya reading C: measured x1.12 beside a charmed captain (charm sub-pile, 2026-10-10)": {
+   "hero": "Sonya",
+   "tier": "primary",
+   "cat": "off",
+   "robust_divisor": 0.07555593234441904,
+   "mean_divisor": 0.07554880141133154,
+   "worstgain_divisor": 0.07552424220489207,
+   "robust_signed": 0.07554018826490982,
+   "mean_signed": 0.07555498498653268,
+   "worstgain_signed": 0.07551871936225463
   }
  },
  "S4": {
@@ -97,6 +130,19 @@
    "mean_signed": 0.18244291354307132,
    "worstgain_signed": 0.18085343723205893,
    "inf_killed_robust_signed": 0.09364930477467126
+  },
+  "Sonya reading C: measured x1.12 beside a charmed captain (charm sub-pile, 2026-10-10)": {
+   "hero": "Sonya",
+   "tier": "primary",
+   "cat": "off",
+   "robust_divisor": 0.11238930386537183,
+   "mean_divisor": 0.11337924095226726,
+   "worstgain_divisor": 0.11189104523661486,
+   "inf_killed_robust_divisor": 0.11970224105135219,
+   "robust_signed": 0.1128269092729326,
+   "mean_signed": 0.11337634529417333,
+   "worstgain_signed": 0.11236680589913961,
+   "inf_killed_robust_signed": 0.08744656888933255
   }
  }
 }

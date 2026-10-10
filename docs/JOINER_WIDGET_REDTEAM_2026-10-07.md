@@ -481,3 +481,18 @@ with Golden Guard" (2026-10-01, shield-amplified) is superseded. Sonya: the two 
 heading level 5, G06 at 00:22:22 on 9 October; TaMouThee's, heading level 4, M01 at 23:09:04 the same day): the owner is
 asked to read both heroes' Skill 1 level on their hero screens; if both stand, the decider battle (a level-5 Sonya alone
 against its own baseline, burst 1.19 for reading A against 1.15 for reading B) remains.
+
+**Section 13 addendum 4 (2026-10-10, afternoon): Sonya resolved as a charm-pile flag; the Sonya decider; Ahmose cell spelled out.**
+The owner fought the Sonya decider on the Gatot-free attacker against its own baseline E02 (A A Ron's Sonya L5 alone 1.122 /
+1.084 clock / burst; L5 + TaMouThee's Hendrik L4 1.346 / 1.309 = 1.119 / 1.088 after Hendrik; TaMouThee's Sonya L4 alone
+1.102 / 1.088) and sent the specials popup ("No Special Stats Bonuses"), Jasser L5 and Gwen L4 skill screens. No reading
+survives: on 9 October the same heroes delivered 1.186 (L5) and 1.149 (L4) with every hero row unchanged since; only the
+captain's chief gear and charms changed. One pile size per day fits all four clocks (0.075 on the 9th from both batches;
+0.57-0.68 today), its growth equals the +53.2 Marksman Lethality points of the charm upgrade, and the two sizes reproduce
+the garrison's 1.518 speed-up between the days (1.49; a one-pile panel gives 1.085). Reading C (GAME_RULES 6v): the panel
+sums sources, the battle composes charm Lethality as its own multiplicative sub-pile, Sonya adds into it: diluted by the
+captain's charms, full 1.20 beside a captain with none. SUPPORTED; controls (Jasser alone, a Lethality flag alone, Gwen
+alone, Sonya + Lethality flag) requested; engine mismatch (one-pile panel folding) noted for the builder. Table: Sonya's
+main cell = reading C run as an own x1.12 (8 / 8 / 8 / 12 percent); Table 3b shows A, B, C. Overlap cells no longer use
+"as X" shorthand (the owner read "Ahmose as Wu Ming" as "the same skill"); Note 11 states Ahmose's measured kit (divisor,
+5-turn cadence, one status across copies, the pause) and why he is 8 percent beside Seigel S3 and Estrella S3 in S3.

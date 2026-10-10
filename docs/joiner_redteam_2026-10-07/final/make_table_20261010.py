@@ -43,16 +43,16 @@ FACTS = [
       "Aisling S1 20 percent all, Estrella S3 25 percent Lancers", "Dominic S1 and S3 as in S2, Hank S2 25 percent one turn in five"], []),
     ("DD+20 Sonya/Dominic/Aisling", "Dominic as a joiner", "all troops deal 20 percent more damage",
      "damage-dealt pile, 20 points", "MEASURED (M03)",
-     ["as Jessie", "as Jessie", "as Jessie", "as Jessie"], []),
-    ("SONYA", "Sonya", "all troops deal 20 percent more Damage; the wording is 'increasing Damage'",
-     "two readings: Jessie's damage-dealt pile, or the captain's extra-damage pile, the lab engine's current encoding; see Table 3b",
-     "OPEN, two battles disagree",
-     ["reading A as Jessie; reading B none", "reading A as Jessie; reading B none",
-      "reading A as Jessie; reading B Aisling S2 and S3 kill-dash rows", "reading A as Jessie; reading B none"], ["5"]),
+     ["Viveca S3 gives Marksmen 10 percent", "Dominic S1 20 percent all, Dominic S3 15 percent Infantry and Marksmen, Viveca S3 Marksmen 10",
+      "Aisling S1 20 percent all, Estrella S3 25 percent Lancers", "Dominic S1 and S3 as in S2, Hank S2 25 percent one turn in five"], []),
+    ("SONYA", "Sonya", "all troops deal 20 percent more Damage; the wording is 'increasing Damage', not 'damage dealt'",
+     "the captain's charm Lethality sub-pile: diluted by the captain's charms, not by any hero row; see Table 3b",
+     "SUPPORTED (four clocks on two days, 2026-10-10); controls pending",
+     ["the captain's charms, size unknown", "the captain's charms, size unknown", "the captain's charms, size unknown", "the captain's charms, size unknown"], ["5"]),
     ("Reina normal +30 (pooled with DD)", "Reina", "all troops deal 30 percent more NORMAL attack damage",
      "normal hits only; never reaches skill bursts", "MEASURED (normal-only)",
-     ["as Jessie, and Ursar S3 bursts untouched", "as Jessie, and Dominic S2 bursts untouched",
-      "as Jessie, and Aisling S2 and S3 bursts untouched", "as Jessie, and Dominic S2 bursts untouched"], ["6"]),
+     ["Viveca S3 Marksmen 10 percent; Ursar S3 bursts untouched", "Dominic S1 and S3, Viveca S3; Dominic S2 bursts untouched",
+      "Aisling S1, Estrella S3; Aisling S2 and S3 bursts untouched", "Dominic S1 and S3, Hank S2; Dominic S2 bursts untouched"], ["6"]),
     ("Wayne L5 extra attack (own x1.25 normal-only, lab-based)", "Wayne", "all troops launch an extra attack every 4 turns dealing 100 percent",
      "own factor: a quarter of a normal attack per turn; never fires bursts", "MEASURED at levels 3 and 4; level 5 by the text",
      ["none", "none", "none", "none"], ["7"]),
@@ -70,7 +70,8 @@ FACTS = [
       "Seigel S2 cuts enemy Lancers and Marksmen 35 percent", "none"], ["9"]),
     ("en-Atk-20 Ling Xue/Vulcanus/Freya", "Ling Xue", "all enemy troops lose 20 percent Attack (catalog value)",
      "enemy Attack cut, same pile as Elif", "divisor kind SUPPORTED (M05); size by the text",
-     ["as Elif", "as Elif", "as Elif", "none"], ["9"]),
+     ["Ursar S1 cuts 25 percent, Seigel S2 cuts enemy Lancers and Marksmen 35 percent", "Seigel S2 cuts enemy Lancers and Marksmen 35 percent",
+      "Seigel S2 cuts enemy Lancers and Marksmen 35 percent", "none"], ["9"]),
     ("en-Leth-20 Cara/Lloyd/Fred", "Fred, Cara, Lloyd", "all enemy troops lose 20 percent Lethality",
      "enemy Lethality cut (one divisor per enemy stat)", "ADOPTED by wording",
      ["none", "none", "none", "none"], []),
@@ -97,12 +98,13 @@ FACTS = [
     ("Wu Ming Inf DT-25", "Wu Ming", "Infantry take 25 percent less damage from normal attacks and 30 percent less from skills",
      "own damage-taken pile, Infantry", "MEASURED kind (Wu Ming ladder 2026-09-11); Infantry only by owner ruling",
      ["Seigel S3 has the SAME wording", "Seigel S3 has the SAME wording", "Seigel S3 has the SAME wording, Estrella S3 too", "Viveca S3, Dominic S3, Hank S2"], []),
-    ("Ahmose S1 (DT 2-in-5, pause)", "Ahmose", "Infantry pause one attack in five (the text says four, the lab measured a five-turn cadence); damage taken cut 70 percent (Infantry) and 30 percent (others) for 2 turns in 5",
-     "own damage-taken pile, timed; the pause costs damage", "MEASURED (Ahmose ladder)",
-     ["as Wu Ming", "as Wu Ming", "as Wu Ming", "as Wu Ming"], []),
+    ("Ahmose S1 (DT 2-in-5, pause)", "Ahmose", "every 5 turns his Infantry skip one attack and for 2 turns the damage taken is cut 70 percent for Infantry and 30 percent for Lancers and Marksmen",
+     "own damage-taken pile, on 2 turns in 5; the cut divides, so 70 percent is a factor of 1.7, not a 70 percent reduction; the pause costs one Infantry attack in five", "MEASURED (Ahmose ladder: the divide rule, the 5-turn cadence, copies share one status)",
+     ["Seigel S3 and Viveca S3 already cut Infantry damage taken; Lancers and Marksmen free", "Seigel S3, Viveca S3, Dominic S3 on Infantry and Marksmen",
+      "Seigel S3 and Estrella S3 already cut Infantry damage taken 25 and 25; Lancers and Marksmen free", "Dominic S3, Viveca S3, Hank S2"], ["11"]),
     ("DT-50 40%/turn Hector/Molly/Natalia", "Hector", "40 percent chance each turn that all troops take 50 percent less damage",
      "own damage-taken pile, chance", "ADOPTED by wording",
-     ["as Karol", "as Karol", "as Karol", "as Karol"], []),
+     ["Seigel S3 and Viveca S3 on Infantry", "Seigel S3, Viveca S3, Dominic S3", "Seigel S3, Estrella S3 on Infantry", "Dominic S3, Viveca S3, Hank S2"], []),
     ("Renee Lancer +200% every 2t (OPEN)", "Renee", "Lancers deal 200 percent extra damage every second turn",
      "Lancer burst (Lancers are 10 percent of a 5-1-4 rally)", "OPEN",
      ["Lancer-only", "Lancer-only", "Lancer-only", "Lancer-only"], []),
@@ -129,15 +131,16 @@ NOTES = {
          "wording and value. Beside Estrella (S3) the model adds the two cuts inside one divisor, so Hendrik is worth 1.20 "
          "there, not 1.25; that two cuts from different heroes add rather than multiply is the model's assumption, taken "
          "from the measured stat copies (Rufus pair, Norah copies), not a Hendrik measurement.",
-    "5": "Sonya's wording is 'increasing Damage', not 'damage dealt'. Two lab battles disagree. G06 (2026-10-09 morning, "
-         "level 5 beside Hendrik) gave a burst factor of 1.142 after Hendrik's measured 1.20 is divided out: reading B, the "
-         "extra-damage pile, predicts 1.154 (1 percent off) and reading A, Jessie's pile, predicts 1.192 (4 percent off); the "
-         "lab engine was encoded from this battle. M01 (2026-10-09 evening, level 4 alone) gave 1.153: reading A predicts "
-         "1.154 (exact) and reading B 1.123 (3 percent off). Taken together B misses by at most 3 percent and A by 4, so B "
-         "stays the main number, but the question is open. The two battles agree with each other if one recorded Sonya "
-         "level is off by one: a level-4 Sonya in G06 makes A fit both, a level-5 Sonya in M01 makes B fit both. Please "
-         "check the Sonya level shown in those two reports before anything else; the decider battle is a level-5 Sonya alone "
-         "on the 13-troop instrument. Gwen is a third, separate pile under either reading (measured product with Jasser).",
+    "5": "Sonya's wording is 'increasing Damage', not 'damage dealt'. On 9 October she delivered 1.186 (level 5) and 1.149 "
+         "(level 4) on the clock; on 10 October, after the captain's chief-gear and charm upgrade and with no hero row changed, "
+         "1.122 and 1.102. Readings A and B and an own factor all predict the same numbers on both days, so the drop itself "
+         "rejects all three. One pile size per day explains all four clocks: she adds her points into a pile that held 7.5 "
+         "percent on the 9th and about 60 percent on the 10th, and the growth equals the 53 Marksman Lethality points the "
+         "charms added. The same two sizes reproduce the garrison's 52 percent speed-up between the days, which a single "
+         "additive panel cannot. Reading C: the panel sums every source, the battle composes the charm Lethality as its own "
+         "multiplicative sub-pile, and Sonya adds into that sub-pile. Her value therefore depends on the captain's charms, "
+         "not on Dominic or Aisling. The specials popup is empty. Controls to fight: Jasser alone, a Lethality flag alone, "
+         "Gwen alone, Sonya with the Lethality flag. The lab engine still encodes reading B until then.",
     "6": "Reina moves normal hits only (G04: the Aisling burst stayed at 1.000 under plus 25 percent). Whether she pools with "
          "Jessie's damage-dealt pile or stands alone is not measured; the table uses the pooled (lower) reading. Her own-pool "
          "reading would be 17, 17, 15 and 26 percent.",
@@ -151,6 +154,14 @@ NOTES = {
           "words read like a cut on your own damage taken (Karol's pile, filled by Seigel S3 and the other Infantry rows). "
           "No lab battle separates the two. Table 3 shows the catalog reading; the wording reading is Karol's row: 10, 9, 9 "
           "and 16 percent.",
+    "11": "Ahmose and Wu Ming are different skills in the same pile. Wu Ming cuts Infantry damage taken 25 percent from normal "
+          "attacks and 30 percent from skills, permanently, with no cost. Ahmose cuts Infantry damage taken 70 percent and "
+          "Lancer and Marksman damage taken 30 percent, but only for 2 turns in every 5, and his Infantry skip one attack in "
+          "five. The lab measured his cut as a divisor (a factor of 1.7, so 59 percent of the damage still lands), the 5-turn "
+          "cadence (first trigger turn 4) and that copies share one status. Beside Seigel S3 and Estrella S3 in S3 the Infantry "
+          "pile already holds 50 points, so during his window the Infantry take 1 over 2.2 instead of 1 over 1.5, 32 percent "
+          "less, on 40 percent of the turns, which is about 13 percent less damage taken on average, minus one Infantry attack "
+          "in five. Hence 8 percent in S3 against 15 for Gisela, whose Defense pile is empty.",
     "9": "The catalog (wiki text) has Elif at 25 percent and Ling Xue at 20 percent at level 5. If the in-game screen shows the "
          "same value for both, Ling Xue takes Elif's row. Beside Seigel S2 (enemy Lancers and Marksmen minus 35 percent) and "
          "Ursar S1 (S1 only) the cut adds inside one divisor and is diluted; S4 has no enemy Attack cut, so Elif is undiluted there.",
@@ -187,6 +198,7 @@ def overlap_table():
 SONYA = json.load(open(os.path.join(HERE, "results_sonya_readings_20261010.json"), encoding="utf-8"))
 SONYA_A = "DD+20 Sonya/Dominic/Aisling"
 SONYA_B = "Sonya reading B: own x1.20 on all damage (extra-damage pile, G06)"
+SONYA_C = "Sonya reading C: measured x1.12 beside a charmed captain (charm sub-pile, 2026-10-10)"
 
 
 def gains_table(reading="divisor"):
@@ -195,7 +207,7 @@ def gains_table(reading="divisor"):
         cells = []
         for s in SETS:
             if key == "SONYA":
-                cells.append(pct(SONYA[s][SONYA_B][f"robust_{reading}"]))
+                cells.append(pct(SONYA[s][SONYA_C][f"robust_{reading}"]))
                 continue
             if key == "FLORA":
                 k = "Mia L5 target curse (EV x1.25 all damage, lab-based)" if s != "S4" else "Gwen target +25 (all-enemy, OPEN)"
@@ -211,11 +223,13 @@ def gains_table(reading="divisor"):
 
 
 def sonya_table():
-    lines = ["| Reading | What it rests on | S1 rally | S2 rally | S3 garrison | S4 softener |", "|---|---|---|---|---|---|"]
-    lines.append("| A, Jessie's damage-dealt pile, 20 points | M01, Sonya level 4 alone, burst 1.153 | "
+    lines = ["| Reading | Status | S1 rally | S2 rally | S3 garrison | S4 softener |", "|---|---|---|---|---|---|"]
+    lines.append("| A, Jessie's damage-dealt pile, 20 points | rejected 2026-10-10: her value fell when the captain's charms rose, hero rows unchanged | "
                  + " | ".join(pct(SONYA[s][SONYA_A]["robust_divisor"]) for s in SETS) + " |")
-    lines.append("| B, the captain's extra-damage pile, a full 20 points where that pile is empty | G06, Sonya level 5 beside Hendrik, burst 1.142 | "
+    lines.append("| B, the captain's extra-damage pile | rejected 2026-10-10, same reason | "
                  + " | ".join(pct(SONYA[s][SONYA_B]["robust_divisor"]) for s in SETS) + " |")
+    lines.append("| C, the captain's charm Lethality sub-pile, measured 1.12 beside Mr Garvey's charms | SUPPORTED, shown in Table 3; smaller beside stronger charms | "
+                 + " | ".join(pct(SONYA[s][SONYA_C]["robust_divisor"]) for s in SETS) + " |")
     return "\n".join(lines)
 
 
@@ -263,10 +277,9 @@ def main():
     doc.append("## Table 3. Model gain per set (percent)\n")
     doc.append(GAIN_NOTE + "\n")
     doc.append(gains_table() + "\n")
-    doc.append("## Table 3b. Sonya under her two readings, percent\n")
-    doc.append("Sonya's row in Table 3 shows reading B, the reading the lab engine encodes (3791ac4) and the better joint fit of "
-               "the two battles. Reading B in S3 is an upper bound: beside Aisling's kill-dash rows the burst read 1.142, not 1.20 "
-               "(G06). A level-5 Sonya alone on the 13-troop instrument decides between A and B; see Note 5.\n")
+    doc.append("## Table 3b. Sonya under her three readings, percent\n")
+    doc.append("Sonya's row in Table 3 shows reading C. Readings A and B are kept here because the lab engine still encodes B "
+               "(3791ac4) until the controls of Note 5 are fought.\n")
     doc.append(sonya_table() + "\n")
     doc.append("## Table 4. The retired second reading\n")
     doc.append("Until 2026-10-10 the tables carried a second reading in which a stat cut was subtracted inside the target's "

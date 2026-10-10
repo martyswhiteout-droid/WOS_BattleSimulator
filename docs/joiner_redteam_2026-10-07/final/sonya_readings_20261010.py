@@ -1,4 +1,7 @@
-"""sonya_readings_20261010: Sonya S1 ("increasing Damage by 20 %") under her two lab readings, as single flags per set.
+"""sonya_readings_20261010: Sonya S1 ("increasing Damage by 20 %") under her lab readings, as single flags per set.
+Reading C (2026-10-10, the decider battles + the specials popup): Sonya adds into the captain's CHARM Lethality sub-pile; beside
+Mr Garvey's charms she delivered x1.12 (L5) on the clock, so reading C is run as an own x1.12 on all damage (the model has no
+charm sub-pile; the owner's own captains carry their own charm levels, unknown here).
 MODEL-BASED (fmodel docstring); same cfg and variants as update_20261010.py (shares its cache).
 
 Reading A (M01, Sonya L4 alone: burst 1.153 = (1.04 + 0.16) / 1.04): the damage-dealt pile, 20 points, diluted by the
@@ -23,6 +26,8 @@ S_B = "Sonya reading B: own x1.20 on all damage (extra-damage pile, G06)"
 F.J[W_L5] = dict(heroes=["Wayne"], rows=[F.R("ddn", cls="ILM", val=0.25)], tier="primary", cat="off", family="Wayne")
 F.J[M_L5] = dict(heroes=["Mia", "Flora"], rows=[F.R("amp", val=0.25)], tier="primary", cat="off", family="Mia")
 F.J[S_B] = dict(heroes=["Sonya"], rows=[F.R("amp", val=0.20)], tier="primary", cat="off", family="Sonya")
+S_C = "Sonya reading C: measured x1.12 beside a charmed captain (charm sub-pile, 2026-10-10)"
+F.J[S_C] = dict(heroes=["Sonya"], rows=[F.R("amp", val=0.12)], tier="primary", cat="off", family="Sonya")
 F.J["DD+20 Sonya/Dominic/Aisling"]["family"] = "Sonya"
 C.SETS["S4"]["fixed"] = [("Mia", M_L5)]
 CFG = (("ampform", "product"), ("dominic", 0.6), ("proc", True))
@@ -35,7 +40,7 @@ def main():
     out = {}
     for setkey in ("S1", "S2", "S3", "S4"):
         vs = C.variants("S4", "5-1-4") if setkey == "S4" else C.variants(setkey)
-        s = G.singles(ev, setkey, CFG, vs, ["DD+20 Sonya/Dominic/Aisling", S_B])
+        s = G.singles(ev, setkey, CFG, vs, ["DD+20 Sonya/Dominic/Aisling", S_B, S_C])
         out[setkey] = {g: {k: v for k, v in r.items() if not k.startswith("per_")} for g, r in s.items()}
         for g, r in s.items():
             print(f"{setkey} {g[:62]:62s} robust div {r['robust_divisor']:+.4f} signed {r['robust_signed']:+.4f}", flush=True)
