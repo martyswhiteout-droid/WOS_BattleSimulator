@@ -28,7 +28,8 @@ the measured x1.18 is never fitted.
       x (1 + 0.30) exactly; the mean burst ratio and its 5-95 % band, the mean asserted within the band of the engine's
       own expectation (Gwen x 1.15 for M06, 1.15 for M07), the observed 1.419 / 1.181 printed beside it;
   (d) catalog sweep: TARGET_CURSES are exactly the per-attack chance skills whose FOE damage-taken increase the text
-      words as the target's ("its" / "their" / "the target's" damage taken); Flora S1 ("enemies' Damage Taken") is not.
+      words as the target's or an enemy's ("its" / "their" / "the target's" / "enemies'" damage taken): Mia S1 and,
+      since the 2026-10-10 wording sweep, Flora S1 (its own forced-curse test: test_lab_engine_wording_families.py).
 Not wired: nothing here reaches the app.
 """
 from __future__ import annotations
@@ -294,14 +295,17 @@ def test_m06_m07_mean_burst_ratio_sits_at_the_engines_face_value_printed_against
 
 
 # =========================================================================== (d) catalog sweep
-_TARGET_DT = re.compile(r"(?:\bthe target'?s?|\bits|\btheir)\s+damage taken", re.I)
+#: the target's / an enemy's damage taken (2026-10-10 sweep: "enemies' Damage Taken" joins -- Flora S1, FAMILY 1)
+_TARGET_DT = re.compile(r"(?:\bthe target'?s?|\bits|\btheir|\benemies'?)\s+damage taken", re.I)
+FLORA = ("flora", "skill_1")
 
 
 def test_the_target_curses_are_exactly_the_listed_rows():
     """Every per-attack chance skill (pvp_turn_engine._is_per_attack_effect) with a FOE damage-taken increase whose text
-    names the target's damage taken ("cursing the target, increasing their damage taken") is in TARGET_CURSES, and
-    nothing else is.  A new such skill fails here until it is listed.  Flora S1 ("a 50 % chance of increasing enemies'
-    Damage Taken") is a per-attack FOE damage-taken increase that names no target: it keeps the army engine's reading."""
+    names the target's or an enemy's damage taken ("cursing the target, increasing their damage taken"; "a 50 % chance of
+    increasing enemies' Damage Taken") is in TARGET_CURSES, and nothing else is.  A new such skill fails here until it
+    is listed.  2026-10-10 (the wording sweep, FAMILY 1): Flora S1 is read as Mia S1 is -- until then it kept the army
+    engine's per-attack guardrail."""
     book = load_skill_book()
     texts = pte._display_skill_effects()
     found, per_attack_dt = set(), set()
@@ -326,10 +330,12 @@ def test_the_target_curses_are_exactly_the_listed_rows():
                         assert all(heroes.is_target_curse(sk, r) for r in dt), key
                     else:
                         assert not any(heroes.is_target_curse(sk, r) for r in dt), key
-    assert found == set(heroes.TARGET_CURSES) == {MIA}
-    assert per_attack_dt == {MIA, ("flora", "skill_1")}
-    assert "enemies' Damage Taken" in texts[("flora", "skill_1")]
-    # every chance text naming the target's damage taken is a listed curse (none rolled once per turn, none passive)
+    assert found == set(heroes.TARGET_CURSES) == {MIA, FLORA}
+    assert per_attack_dt == {MIA, FLORA}
+    assert "enemies' Damage Taken" in texts[FLORA]
+    # every chance text naming the target's / an enemy's damage taken is a listed curse (none rolled once per turn, none
+    # passive)
     chance_target = {k for k, t in texts.items() if "chance" in t.lower() and _TARGET_DT.search(t)}
-    assert chance_target == {MIA}
+    assert chance_target == {MIA, FLORA}
     assert set(heroes.CHANCE_FACE_VALUE_OPEN) <= set(heroes.TARGET_CURSES)
+    assert heroes.TARGET_CURSES[MIA]["status"] == "MEASURED" and heroes.TARGET_CURSES[FLORA]["status"] == "ADOPTED"

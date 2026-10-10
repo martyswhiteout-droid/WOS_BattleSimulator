@@ -164,19 +164,29 @@ def test_the_target_rows_hit_the_struck_front_class():
 
 
 def test_a_damage_packet_is_the_skill_percent_of_the_stacks_law_damage_with_no_k_skill():
-    # Gordon S2 at level 5: every 3 turns a Lancer packet of 150 % of its own law damage
+    # Sonya S3 at level 5 ("Her Lancers deal 250 % damage every 5 turns"): every 5 turns a Lancer packet of 250 % of its
+    # own law damage.  (Until 2026-10-10 this test used Gordon S2, "increasing Lancer's Damage Dealt by 150 % for 1 turn,
+    # every 3 turns": the wording sweep reads that row in the damage-dealt pile -- FAMILY 2 -- and, alone, it gives the
+    # same clock as the packet did: checked below.)
     args = ([unit("Lancer", A=1.0, L=1.0)], [unit(D=2.0, H=2.0)])
     plain = simulate(*args, None, None, Options(directions=("att",)))
-    kit = {"hero_channels": spec(captain("Gordon", cls="Lancer", slots=(2,)), role="rally")}
-    hero = simulate(*args, kit, None, Options(directions=("att",)))
-    # damage per turn with the packet: 1 on two turns of three, 1 + 1.5 on every third turn
     t_unit = plain.t_cross["def"]
-    acc, t = 0.0, 0
-    while acc < t_unit - 1e-9:
-        t += 1
-        acc += 1.0 + (1.5 if t % 3 == 0 else 0.0)
-    assert hero.wipe_turn["def"] == t and t < plain.wipe_turn["def"]
-    assert any("no K_skill" in k and v["status"] == "ASSUMED" for k, v in hero.provenance.rules.items())
+    for hero_name, slot, every, x in (("Sonya", 3, 5, 2.5), ("Gordon", 2, 3, 1.5)):
+        kit = {"hero_channels": spec(captain(hero_name, cls="Lancer", slots=(slot,)), role="rally")}
+        hero = simulate(*args, kit, None, Options(directions=("att",)))
+        # damage per turn: 1, and 1 + x on every `every`-th turn
+        acc, t = 0.0, 0
+        while acc < t_unit - 1e-9:
+            t += 1
+            acc += 1.0 + (x if t % every == 0 else 0.0)
+        assert hero.wipe_turn["def"] == t and t < plain.wipe_turn["def"], hero_name
+        rules = hero.provenance.rules
+        if hero_name == "Sonya":
+            assert any("no K_skill" in k and v["status"] == "ASSUMED" for k, v in rules.items())
+        else:
+            assert not any("no K_skill" in k for k in rules)
+            assert any("Gordon skill_2" in k and "damage-dealt increase by wording (FAMILY 2)" in k
+                       and v["status"] == "ADOPTED" for k, v in rules.items())
 
 
 def test_chance_procs_are_crn_seeded_and_give_a_distribution():

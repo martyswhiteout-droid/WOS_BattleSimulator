@@ -304,7 +304,10 @@ def test_dominic_damage_dealt_rows_read_on_both_channels(monkeypatch):
         assert ch.base.dd_factor("defender", troop, DamageCategory.SKILLS) == pytest.approx(1 + inc, rel=1e-15)
         assert ch.base.dd_factor("defender", troop, DamageCategory.NORMAL) == pytest.approx(1 + inc, rel=1e-15)
     s2 = next(b for b in ch.built if b.skill.slot == "skill_2")
-    assert {r.damage_category for r in s2.skill.rows if r.side.value == "Friend"} == {DamageCategory.NORMAL}
+    # 2026-10-10 sweep (FAMILY 2, heroes.DAMAGE_DEALT_REREAD): S2's "damage dealt per attack" Lancer row, inert before
+    # (it lasted '1 Attacks'), is a damage-dealt pile row on both channels on its fire turns
+    assert {r.damage_category for r in s2.skill.rows if r.side.value == "Friend"} == {DamageCategory.BOTH}
+    assert {r.duration_unit.value for r in s2.skill.rows if r.side.value == "Friend"} == {"Turns"}
     for slot in ("skill_1", "skill_3"):
         rule = prov.rules[f"defender captain Dominic {slot}: its damage-dealt increases read on BOTH channels (the "
                           "catalog tags them Normal)"]
@@ -328,22 +331,26 @@ def test_dominic_damage_dealt_rows_read_on_both_channels(monkeypatch):
     assert base.turns
 
 
-_FORM = re.compile(r"extra damage", re.I)
-_EVERY = re.compile(r"\bevery\b", re.I)
+#: 2026-10-10 sweep (heroes FAMILY 3): "additional" / "more" for "extra" (Fred S3, Xura S2, Sonya S2) and "for each
+#: attack" for "every N" (Rufus S2) were missed by the 2026-10-09 form
+_FORM = re.compile(r"(?:extra|additional|more) damage", re.I)
+_EVERY = re.compile(r"\bevery\b|\bfor each attack\b", re.I)
 _TARGET_CLASS = re.compile(r"extra damage to enemy (?:infantry|lancers?|marksmen)", re.I)
 _DAMAGE_BY = re.compile(r"increasing Damage by")                       # capital D: not "damage dealt"
 
 
 def test_the_extra_damage_members_are_exactly_the_listed_rows():
-    """Catalog sweep: the texts of the member form -- an own-event "X % extra damage ... every N" (not the target-class
-    bonuses "X % extra damage to enemy Lancers ...") and "increasing Damage by X %" -- are exactly EXTRA_DAMAGE_ROWS, and
-    each listed skill has a FRIEND +Damage Dealt row in the catalog.  A new text of that form fails here until listed."""
+    """Catalog sweep: the texts of the member form -- an own-event "X % extra / additional / more damage ... every N" (or
+    "for each attack"; not the target-class bonuses "X % extra damage to enemy Lancers ...") and "increasing Damage by
+    X %" -- are exactly EXTRA_DAMAGE_ROWS, and each listed skill has a FRIEND +Damage Dealt row as the lab reads its rows
+    (heroes.lab_rows: Rufus S2 / Sonya S2 rebuilt from the catalog's Attack proxies, 2026-10-10).  A new text of that form
+    fails here until listed."""
     texts = pte._display_skill_effects()
     found = set()
     for (hero, slot), text in texts.items():
         if slot not in ("skill_1", "skill_2", "skill_3"):
             continue
-        for clause in re.split(r"[.;]", text):
+        for clause in re.split(r"(?<!\d)[.;](?!\d)", text):
             if _FORM.search(clause) and _EVERY.search(clause) and not _TARGET_CLASS.search(clause):
                 found.add((hero, slot))
             if _DAMAGE_BY.search(clause):
@@ -352,16 +359,18 @@ def test_the_extra_damage_members_are_exactly_the_listed_rows():
     book = load_skill_book()
     names = {h.casefold(): h for h in book.heroes()}
     for hero, slot in heroes.EXTRA_DAMAGE_ROWS:
-        rows = [r for r in book.for_hero(names[hero]) if pte._slot_from_source(r.source) == slot]
+        raw = [r for r in book.for_hero(names[hero]) if pte._slot_from_source(r.source) == slot]
+        rows, _notes = heroes.lab_rows(names[hero], slot, raw)
         assert any(heroes.extra_row(SimpleNamespace(owner=names[hero], slot=slot), r) for r in rows), (hero, slot)
         assert heroes.EXTRA_DAMAGE_ROWS[(hero, slot)][0] in ("MEASURED", "SUPPORTED", "ADOPTED")
     # the near misses stay out, as documented
     for key in (("blanchette", "skill_3"), ("cara", "skill_3"), ("wayne", "skill_2"), ("ligeia", "skill_3"),
                 ("magnus", "skill_3"), ("cara", "skill_2"), ("reina", "skill_1")):
         assert key not in heroes.EXTRA_DAMAGE_ROWS
-    # Wayne S1 is the one extra attack; "increasing (their) damage dealt by" passive rows tagged Normal: Dominic S1 / S3
-    # (the brief) and Hervor S3 (found by this sweep: the joiner red team's same OPEN item)
-    assert set(heroes.EXTRA_ATTACK_SKILLS) == {("wayne", "skill_1")}
+    # the extra attacks: Wayne S1 and (2026-10-10 sweep, FAMILY 5) Reina S3; "increasing (their) damage dealt by" passive
+    # rows tagged Normal: Dominic S1 / S3 (the brief) and Hervor S3 (found by this sweep: the joiner red team's same OPEN
+    # item)
+    assert set(heroes.EXTRA_ATTACK_SKILLS) == {("wayne", "skill_1"), ("reina", "skill_3")}
     retag = set()
     for (hero, slot), text in texts.items():
         if hero not in names or slot not in ("skill_1", "skill_2", "skill_3") or "damage dealt by" not in text:

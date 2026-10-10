@@ -810,7 +810,9 @@ class _Direction:
         the same term; 2026-10-10 (M09 / G07, MEASURED) the extra attack carries the pile's kill-dash members too, so
         the term is x (1 + P) x (1 + X) (`heroes.Channels.event_weight`: exact; 1 when neither applies).  2026-10-10: x
         the class's TARGET CURSE on the struck class when it rolled one (`heroes.Channels.curse`, heroes.TARGET_CURSES:
-        Mia S1; exact; 1 otherwise), on the normal term and the packets alike."""
+        Mia S1, and Flora S1 since the wording sweep; exact; 1 otherwise), on the normal term and the packets alike --
+        the same factor carries a NEXT-ATTACK RIDER on the class's attack event (the wording sweep, FAMILY 1:
+        Gwen S2, Vulcanus S2, heroes.Channels._resolve_riders)."""
         chan, X, Y = self.chan, self.X, self.Y
         struck_cls = target.cls if struck_cls is None else struck_cls
         parts = self.rate_parts(target)
@@ -828,7 +830,7 @@ class _Direction:
             f = chan.factor(X.name, s.cls, target.cls)
             if f != 1.0:
                 term *= Fraction(f)
-            c = chan.curse(X.name, s.cls, target.cls)    # 2026-10-10: a target curse this class rolled (Mia S1)
+            c = chan.curse(X.name, s.cls, target.cls)    # 2026-10-10: a target curse / next-attack rider (Mia S1 ...)
             if c != 1.0:
                 term *= Fraction(c)
             w = chan.event_weight(X.name, s.cls)     # 2026-10-09: extra-damage pile + extra attack

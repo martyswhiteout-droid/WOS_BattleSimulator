@@ -390,13 +390,20 @@ def test_the_normal_channel_reading_moves_exactly_the_listed_catalog_rows():
     exactly NORMAL_CHANNEL_ROWS (Aisling S2, re-encoded 2026-10-08 on the L01-L12 kill dash; Ligeia S3, coded Normal in
     the workbook).  A new catalog row on this path fails here until it is listed with its evidence."""
     book = load_skill_book()
-    moved = set()
+    moved, reread = set(), set()
     for hero in book.heroes():
         for source in (SkillSource.SKILL_1, SkillSource.SKILL_2, SkillSource.SKILL_3):
-            rows = tuple(r for r in book.for_hero(hero) if r.source == source)
-            if any(pte._row_is_direct_damage_for_skill(r, rows) and not heroes.is_packet_row(r, rows) for r in rows):
-                moved.add((heroes.norm(hero), pte._slot_from_source(source)))
+            raw = tuple(r for r in book.for_hero(hero) if r.source == source)
+            # the rows as the lab reads them (2026-10-10, heroes.lab_rows: Sonya S2's proxy rebuilt with a NORMAL row)
+            rows, _notes = heroes.lab_rows(hero, pte._slot_from_source(source), raw)
+            for r in rows:
+                if pte._row_is_direct_damage_for_skill(r, rows) and not heroes.is_packet_row(r, rows):
+                    key = (hero.casefold(), pte._slot_from_source(source))
+                    (moved if r.damage_category == DamageCategory.NORMAL else reread).add(key)
     assert moved == set(heroes.NORMAL_CHANNEL_ROWS)
+    # 2026-10-10 (the wording sweep, FAMILY 2): "increasing ... Damage Dealt by" rows the army engine makes packets are
+    # read in the damage-dealt pile on both channels instead -- DAMAGE_DEALT_REREAD's packets
+    assert reread == {("gordon", "skill_2"), ("flint", "skill_1")} and reread <= set(heroes.DAMAGE_DEALT_REREAD)
     s2 = [r for r in book.for_hero("Aisling") if r.source == SkillSource.SKILL_2 and r.side.value == "Friend"]
     s3 = [r for r in book.for_hero("Aisling") if r.source == SkillSource.SKILL_3]
     assert [r.damage_category for r in s2] == [DamageCategory.NORMAL]

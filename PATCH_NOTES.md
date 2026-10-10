@@ -2,6 +2,104 @@
 
 Newest first. Engine changes carry their gate results (`py -m wos_sim.backtest` = G12, `py -m pytest wos_sim`, `py -m wos_sim.regression`).
 
+## 2026-10-10 (latest) -- the wording sweep: every hero row with a measured wording read the same way; lab_engine only
+
+**lab_engine only (`heroes.py`; `engine.py` docstrings); the catalog (`loader.py`, the workbook), the army engine, the
+router, the gate and its baseline are unchanged.** The owner's lab tests of 2026-10-07 .. 10-09 (`GAME_RULES.md` §6v;
+ca7b7f8, 3791ac4, 4fcce0d, 2181a8b) settled how six skill WORDINGS behave; the sweep read every hero text
+(`data/skill_display/hero_skills.json`) and every catalog row and reads each row of each family by the measured rule.
+New: `heroes.lab_rows` (a skill's catalog rows as the lab reads them, one provenance note per re-encoding) and the
+family tables `TARGET_DT_ROWS`, `DAMAGE_DEALT_REREAD`, `DAMAGE_DEALT_TO_CLASS`, `PROXY_REENCODED`, `NORMAL_ATTACK_ROWS`,
+`STAT_CUT_MEASURED`, `WORDING_LEFT` (plus members added to `TARGET_CURSES`, `EXTRA_DAMAGE_ROWS`, `EXTRA_ATTACK_SKILLS`);
+next-attack riders (`is_next_attack_rider`, `Channels._resolve_riders`, through `LabMods.add_curse`). Design:
+`STAGE8R_DESIGN.md` v2.7 (the family table).
+
+- **FAMILY 1, target damage-taken increases** -- the struck target's own product factor on every hit (normal, bursts,
+  Kills-row credits), never merged into one additive pile (MEASURED: Gwen S1, Mia S1, Gwen × Mia). Re-read: **Flora S1**
+  ("a 50% chance of increasing enemies' Damage Taken") from the army engine's per-attack guardrail (+x on the rolling
+  class's normal attack, added into its damage-dealt pile, bursts untouched) to a TARGET CURSE (Mia S1's reading; copies
+  one status, MEASURED for Flora); **Dominic S2**'s poisoned-target rider and **Flora S3** from the Normal channel to
+  both; **Ahmose S3, Xura S2, Ligeia S2** ("the target's damage taken", "make their target take", "target damage
+  received", 1 turn) from the enemy Infantry to the struck class; **Gwen S2** ("X % extra damage to the next attack from
+  any source") and **Vulcanus S2** ("in the next attack", Skills → both) from a multiplier on the skill's OWN packet to a
+  factor on the side's NEXT attack event (the next class in the attack order that turn, else the first class next turn:
+  ASSUMED). Already the rule: Gwen S1, Fred S2, Mia S1, Ursar S3, Rufus S2's rider, Hank S3, Gordon S3.
+- **FAMILY 2, damage-dealt increases** -- the damage-dealt pile, additive, both channels (MEASURED Jasser). Re-read:
+  **Gordon S2** ("increasing Lancer's Damage Dealt by", 1 turn every 3) and **Flint S1** from damage PACKETS (the army
+  duration rule) to the pile; **Dominic S2**'s Lancer "damage dealt per attack" row from INERT (it lasted "1 Attacks":
+  never an active status, never a packet) to the pile on every Lancer attack; **Bradley S2 / Karol S2** ("Damage Dealt to
+  Lancer / Infantry") from enemy damage-TAKEN factors (a product) to every friendly class's pile against that class
+  (adding).
+- **FAMILY 3, own-event extra damage** -- the extra-damage pile (3791ac4). The v2.4 sweep missed "additional", "more" and
+  "for each attack": **Fred S3, Xura S2** (packets → Kills-row bursts in the pile, lifted by a credited member on their
+  class); **Rufus S2** (the catalog's Marksman Attack +60 % proxy → a credited pile row: report_001 / 002 show it with no
+  Kills value) and **Sonya S2** (Lancer Attack +100 % proxy → Attack +25 % for all three classes plus a credited +75 %
+  Lancer pile row, the split taken from the catalog's own rows and a ladder of the text; credited, not a Kills row:
+  ASSUMED).
+- **FAMILY 4, "normal attack damage"** -- normal-only (MEASURED Reina S1): **Cara S2** from its Attack +30 % proxy (a stat:
+  every hit and burst) to Damage Dealt +30 % on the NORMAL channel.
+- **FAMILY 5, "an extra attack ... dealing X %"** -- the extra-attack packet (MEASURED Wayne S1): **Reina S3** from a
+  Skills-channel chance packet to an extra attack on its 25 % roll per Lancer attack event; extra attacks on one class
+  add (ASSUMED, M08's 1.75 × one copy flagged).
+- **FAMILY 6, enemy stat cuts** -- one divisor: every catalog row with that wording (19 skills) was already on the
+  divisor path; Hendrik S1's label ADOPTED → MEASURED (M02).
+- **MISENCODED** keeps only the shields (Gatot S2, Elif S3) and Lloyd S2: the three "damage bonus coded as Attack"
+  proxies keep their face-value size (owner, 2026-10-02) and take their wording's channel (the 2026-10-10 brief, stated
+  for Cara S2; applied to Sonya S2 and Rufus S2 as the same decision -- an interpretation to confirm).
+- **Left as they are** (`heroes.WORDING_LEFT`, a reason each): Sonya S1 (the two Sonya battles disagree; held for a
+  deciding battle); Molly S2 (the owner rule of 2026-10-01, GAME_RULES §3: a per-attack damage proc, as Mia S2); Bahiti
+  S2 (no catalog row); Wu Ming S3 (skill damage only); Hector S2 (a decaying boost); Renee S2 / S3 (marked targets);
+  Viveca S2, Nora S2 (chance bursts), Flora S2 ("joint attacks", no cadence); Hendrik S3, Freya S2 (a Kills row in
+  report_007), Hector S3, Sonya S3 (not "an extra attack"). Noted, no family: Flora S3's Marksman damage-dealt CUT stays
+  Normal (Hank S3 / Gordon S3's same cut is Both).
+- **Tests:** new `test_lab_engine_wording_families.py` (17): the catalog sweep pins each family by its wording over the
+  skill texts (FAMILY 1 = exactly `TARGET_DT_ROWS`, every row both channels and of its kind; FAMILY 2 = every "damage
+  dealt by" row read in the pile on both channels, or per target, or `WORDING_LEFT`; FAMILY 3 = exactly
+  `EXTRA_DAMAGE_ROWS`; FAMILIES 4 / 5 = exactly `NORMAL_ATTACK_ROWS` / `EXTRA_ATTACK_SKILLS`; FAMILY 6 = every cut lands in
+  the one divisor) and one synthetic test per family on exact Fractions: Flora S1 forced on lifts the normal hit and
+  Aisling S3's credit × (1 + x), multiplies Gwen (the product), two copies = one; Gwen S2's rider lands on the next
+  attack (turn 6, 11, ...) and not on its own burst, and on the next class that turn with two classes; Dominic S2 / Flora
+  S3 on the skill channel, Ahmose S3 on the struck Lancers; Gordon S2 + Jasser add (× 11/5 on the normal hit and Gordon
+  S1's burst), Flint S1 + Jasser add, Bradley S2 + Jasser add (× 1.20, not 1.25); Fred S3's burst lifted by a Sonya
+  joiner, Rufus S2 in the Marksmen's pile with its rider; Sonya S2 = × 1.25 × 1.75; Cara S2 normal-only (burst exact);
+  Reina S3 = (1 + P)(1 + X), no packet, adding with Wayne; Hendrik + Ligeia = one divisor (× 1.50). Each synthetic test
+  fails when its family's re-encoding is undone (16 mutations checked). Updated: `test_lab_engine_extra_damage.py`
+  (the member sweep reads "additional / more / for each attack" and the lab's rows; Reina S3 is an extra attack;
+  Dominic S2's Lancer row is Both), `test_lab_engine_mia_curse.py` (Flora S1 is a target curse),
+  `test_lab_engine_lethality_ladder.py` (the NORMAL-channel sweep on the lab's rows; Gordon S2 / Flint S1 listed as
+  FAMILY 2 re-reads), `test_lab_engine_r2.py` (the packet example is Sonya S3; Gordon S2 alone gives the same clock as a
+  pile row).
+- **Gates (against a clean archive of 2181a8b):** `py -m wos_sim.backtest` PASS, ratchet 39/39, output byte-identical
+  (the gate's path, `api.predict` → `lab_engine.bridge`, never reads the hero channels, so no ratchet row can move);
+  `py -m wos_sim.regression` ALL GREEN, byte-identical; `py -m wos_sim.formula_research.stage6_validate` byte-identical
+  (exit 1, the standing D6 / W6 FAILs); `stage8r_scoreboard.py --rows`: [1]-[8], [10], [11a], [11b] byte-identical.
+  [9]: one line pair moves -- Alpaca_1v1_FC1T1LanvT1Lan_Gordonlvl64_Gordonlvl51 (both sides Gordon-led Lancers at the
+  assumed level 5) R2 att t15 → t14 on both paths (observed t21: NOT REPRODUCED before and after, fails ['turns']; Gordon
+  S2's engine trigger count 5 → 4 with the shorter battle): Gordon S2's +150 % now in the Lancers' damage-dealt pile on
+  both channels, so it also lifts Gordon S1's burst on the shared turns. [9b]: "Vulcanus through the channels at LEVEL
+  1": answers changed against the frozen folds 36 → 13, REPRODUCED 20 → 19 unchanged (the same Gatot-guard loss) -- 23
+  NanoMart rows whose channel clock ran 1-5 turns behind the frozen fold now equal it (Vulcanus S2's "next attack"
+  rider moved off the S2 packet onto the next attack); the level-5 line and every other [9b] line identical. [11c] (13
+  real battles, R4 default: real winner of 50, median turn): T12_01 (Dominic S2, Cara S2) 4 → 8, t18 → t19; T12_02 (the
+  same) 4 → 10, t58 → t65; T12_03 (Flora S1 / S3, Ligeia S2, Karol S2) 45 → 47, t41 → t36; T12_04 (Karol S2, Ligeia
+  S2, Flora S1 / S3) 16 → 3, t18 → t15; T12_05 identical (no touched hero); RAW_01 (Karol S2, Rufus S2, Bradley S2) 36 →
+  34, t49; RAW_02 (Fred S3, Rufus S2) 47 → 49, t12 → t11; RAW_03 (Karol S2, Ligeia S2) 3 → 7, t13 → t14; RAW_04 (Flora,
+  Ligeia S2) 3 → 7, t32 → t28; RAW_05 (the same) 0 → 0, t27 → t22; RAW_06 (Rufus S2, Bradley S2) 47 → 47, t29 → t26;
+  RAW_07 (Fred S3, Bradley S2) 13 → 11, t42; RAW_08 (Rufus S2, Bradley S2) 42 → 44, t35 → t32. Roll-up: called 5/13 →
+  5/13 (the same five), median turn in band 3/13 → 2/13 (RAW_02 leaves its 12-14 band); Ambusher redirect 5/13, 2/13 →
+  1/13. [11d] trigger medians and [11e] kill shares move with the clocks (Ambusher sim / report median 7.1x → 6.7x,
+  Volley 2.4x → 2.5x, Gunpowder 1.6x → 1.7x; held-cell median 4.33x unchanged). Nothing is fitted to any of them.
+  `py -m pytest wos_sim` 960 passed, 8 skipped, 21 xfailed (943 / 8 / 21 before: +17, the new file).
+- **Literal audit:** no new numeric constant -- the added code carries sign checks against 0, copy counts, the
+  ladder's level-5 index the parser already uses, and a -1 index sentinel; every value comes from the catalog row or
+  the skill text (Sonya S2's split from the catalog's own rows, checked against a ladder of the text).
+- **ASSUMED / open:** which attack is "the next attack" (the attack-counter order Infantry → Lancer → Marksman, carried to
+  the next turn after the side's last attacker); Sonya S2's +75 % credited to the normal attack rather than a Kills-row
+  burst (no Sonya S2 report read); extra attacks on one class add (Reina + Wayne, Wayne copies; M08's 1.75 × flagged);
+  Flora S1's cross-class coverage (not) and face-value size, as Mia's; Rufus S2 / Sonya S2 re-read by extending the
+  brief's Cara S2 reading of the 2026-10-02 owner decision -- to confirm. Seen, not changed: Gwen S2 counts side attack
+  events (the G06 README's owner reading is two triggers per class).
+
 ## 2026-10-10 (later) -- Mia S1 read by its text: a target curse that reaches bursts (More_Joiner_Tests M06 / M07); lab_engine only
 
 **lab_engine only (`heroes.py`, `engine.py`); the army engine (its per-attack guardrail included), the catalog, the

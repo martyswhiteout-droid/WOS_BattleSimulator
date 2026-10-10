@@ -86,6 +86,16 @@ What this module adds is only what the lab law needs and the army engine does no
   * damage-dealt rows read on BOTH channels against the catalog's Normal tag (`RETAGGED_BOTH`, 2026-10-09):
     Dominic S1 / S3 and Hervor S3 say "increasing (their) damage dealt by", Jasser's and Jessie's words, whose rows
     reach bursts (MEASURED) -- ADOPTED by wording, untested on a Kills row.
+  * the WORDING FAMILIES (2026-10-10 sweep; `lab_rows` and the tables `TARGET_DT_ROWS`, `TARGET_CURSES`,
+    `DAMAGE_DEALT_REREAD`, `DAMAGE_DEALT_TO_CLASS`, `EXTRA_DAMAGE_ROWS`, `PROXY_REENCODED`, `NORMAL_ATTACK_ROWS`,
+    `EXTRA_ATTACK_SKILLS`, `STAT_CUT_MEASURED`, `WORDING_LEFT`): every hero row with one of six measured wordings is
+    read the same way -- (1) a TARGET damage-taken increase is the struck target's own product factor on every hit it
+    takes, bursts and Kills-row credits included (permanent / chance-gated / timed for its stated duration / on the
+    side's NEXT attack event for a "next attack" rider); (2) a damage-dealt increase is in the damage-dealt pile on both
+    channels; (3) "X % extra / additional / more damage every N" is in the extra-damage pile; (4) "normal attack damage"
+    is normal-only; (5) "an extra attack dealing X %" is an extra attack; (6) an enemy stat cut is one divisor.  The
+    catalog (wos_sim/loader.py, the workbook) is NOT changed: the lab reads each skill's catalog rows through `lab_rows`,
+    and `WORDING_LEFT` lists the rows of those wordings it deliberately leaves, with the reason.
   * a status shared by copies at different levels carries the HIGHEST level among the copies that fired --
     ADOPTED: an L2 Ahmose captain with two L1 joiners = the L2 captain alone (705 turns) fits it and "the
     captain's level wins" alike (deciding test: an L1 captain with an L2 joiner).  That copies share ONE status
@@ -111,7 +121,7 @@ from wos_sim import pvp_turn_engine as pte
 from wos_sim.formula_research import stage6_lab_kits as lab
 from wos_sim.loader import load_skill_book
 from wos_sim.models import (AffectingSide, CombatContext, DamageCategory, EffectReceiver, SkillAttribute,
-                            SkillSource, StatType, TriggerUnit, TroopType)
+                            SkillCategory, SkillSource, StatType, TriggerUnit, TroopType)
 
 SIDE = {"att": "attacker", "def": "defender"}
 OTHER = {"attacker": "defender", "defender": "attacker"}
@@ -131,10 +141,10 @@ MISENCODED = {
     ("elif", "skill_3"): "a SHIELD (protection = Attack x 6/12/18/24/30 % when the Infantry attacks, 1 turn) coded "
                          "as Infantry Defense +30 % (vs Infantry)",
     ("lloyd", "skill_2"): "a proxy row (QA 2026-10-02): Lancer Attack +150 % every 3 turns (x2.5 at level 5)",
-    ("sonya", "skill_2"): "a damage bonus coded as Lancer Attack +100 %",
-    ("rufus", "skill_2"): "a damage bonus coded as Attack",
-    ("cara", "skill_2"): "a damage bonus coded as Attack",
 }
+#: 2026-10-10: the three "damage bonus coded as Attack" proxies of the QA list (Sonya S2, Rufus S2, Cara S2) left this
+#: table -- the lab reads them by their wording family (`PROXY_REENCODED`); the owner's 2026-10-02 decision kept their
+#: SIZE at face value, which they keep (the brief of 2026-10-10: that decision was about size, not channel).
 #: of those, the shields: NO absorb is applied (the damage-to-HP conversion of a shield is unmeasured); the engine
 #: applies the catalog's proxy row exactly as coded and labels it
 SHIELDS = {("gatot", "skill_2"), ("elif", "skill_3")}
@@ -176,6 +186,10 @@ NORMAL_CHANNEL_ROWS = {
     ("ligeia", "skill_3"): "coded Normal in the workbook (not re-encoded); real reports 003 / 004 / 005 show S3 "
                            "triggers with no Kills value while S2 has one (rows read by position, icons unidentified): "
                            "consistent with the reading, not decisive",
+    ("sonya", "skill_2"): "2026-10-10 sweep (PROXY_REENCODED): the Lancers' 'deal 15/30/45/60/75 % more damage every 2 "
+                          "attacks' rebuilt from the catalog's Attack proxy as a NORMAL-channel row of the EXTRA-DAMAGE "
+                          "pile, credited to the normal attack like Rufus S2 (whose reports show no Kills value): "
+                          "ASSUMED, no Sonya S2 report read",
 }
 
 #: The EXTRA-DAMAGE pile (2026-10-09, GAME_RULES s.6v "The 1033-turn instrument", the eight Gwen_Joiners_2026-10-09
@@ -196,6 +210,11 @@ NORMAL_CHANNEL_ROWS = {
 #: ("boosting friendly Marksmen damage by X %"); Cara S2 / Reina S1 ("normal attack damage": normal-only, MEASURED
 #: for Reina, NORMAL_ONLY_MEASURED).  The catalog sweep in test_lab_engine_extra_damage.py fails on a new text of
 #: the member form until it is listed here.
+#: 2026-10-10 sweep (FAMILY 3): the same own-event form with "additional" or "more" for "extra" and "for each attack" for
+#: "every N" was missed by the 2026-10-09 sweep -- Fred S3 and Xura S2 (catalog packets: Kills-row bursts in the pile),
+#: Rufus S2 and Sonya S2 (the catalog's Attack proxies, rebuilt from the text by `lab_rows` / PROXY_REENCODED as rows
+#: credited to the normal attack).  Not of the form (no cadence, a chance instead): the chance bursts Viveca S2 / Nora S2 /
+#: Alonso S3 / Mia S2 / Hector S3 and Flora S2's passive "joint attacks dealing X % extra damage" (WORDING_LEFT).
 EXTRA_DAMAGE_ROWS = {
     ("aisling", "skill_2"): ("MEASURED", "'Marksmen deal 30/60/90/120/150 % extra damage every 3 turns': a KILL DASH in "
                                          "every report (L01-L12, Gwen_TargetDT G01-G05, Gwen_Joiners G01-G08), and it "
@@ -224,6 +243,19 @@ EXTRA_DAMAGE_ROWS = {
     ("vulcanus", "skill_2"): ("ADOPTED", "by wording: 'empowering all troops to deal 20/40/60/80/100 % extra damage after "
                                          "every 5 attacks' -- reached only when Vulcanus goes through the channels "
                                          "(FROZEN_CAPTAINS keeps its kit; VULCANUS_CATALOG_DISCREPANCIES)"),
+    ("fred", "skill_3"): ("ADOPTED", "by wording (2026-10-10 sweep): 'Fred's Lancers deal 40/80/120/160/200 % additional "
+                                     "damage every 4 strikes' -- a Kills-row burst (its own packet, as the catalog codes "
+                                     "it; the real reports show Kills for it: report_002 3 triggers / 51,094, report_007 10 "
+                                     "/ 32,818); membership (lifted by the Lancers' credited extra rows) by wording"),
+    ("xura", "skill_2"): ("ADOPTED", "by wording (2026-10-10 sweep): 'Xura's Marksmen deal 20/40/60/80/100 % additional "
+                                     "damage every 2 strikes' -- a Kills-row burst as the catalog codes it (no report read)"),
+    ("rufus", "skill_2"): ("ADOPTED", "by wording (2026-10-10 sweep): 'dealing 12/24/36/48/60 % extra damage for each "
+                                      "attack' -- credited to the normal attack (report_001 / report_002: 'Triggered 1', "
+                                      "no Kills value, 'displayed like stats-based'); was the catalog's Marksman Attack "
+                                      "proxy (PROXY_REENCODED)"),
+    ("sonya", "skill_2"): ("ADOPTED", "by wording (2026-10-10 sweep): 'making her Lancers deal 15/30/45/60/75 % more "
+                                      "damage every 2 attacks' -- credited to the normal attack (ASSUMED, as Rufus S2; no "
+                                      "report read); was the catalog's Lancer Attack +100 % proxy (PROXY_REENCODED)"),
 }
 
 #: the lifts a battle READ (lifting member, lifted burst) -> (status, evidence); every other pair is ADOPTED
@@ -259,6 +291,18 @@ EXTRA_ATTACK_SKILLS = {
                   "copies) -- M08 More_Joiner_Tests 2026-10-09: two Wayne L4 copies, clock x1.3372 against x1.1928 "
                   "for one (additive would be 2.00 x one copy, one shared status 1.00), bursts x1.005",
     },
+    # 2026-10-10 sweep (FAMILY 5): "her lancers have a 25% chance of performing an extra attack, dealing 120/140/160/180/
+    # 200 % damage" -- the catalog's packet (Damage Dealt +200 % per proc, Both) is read as Wayne's extra-attack packet,
+    # gated by the text's chance per Lancer attack event (the army engine's per-attack roll).  ADOPTED by wording (the
+    # form MEASURED for Wayne S1); no Reina S3 battle.
+    ("reina", "skill_3"): {
+        "measured_levels": (),
+        "evidence": "by wording: 'her lancers have a 25% chance of performing an extra attack, dealing 120%/140%/160%/"
+                    "180%/200% damage' -- Wayne S1's extra-attack form (MEASURED at levels 3 and 4, G07 / M09 2026-10-09: "
+                    "X % of the class's normal event carrying the kill-dash members, no Kills-row burst of its own); "
+                    "no Reina S3 battle",
+        "copies": "extra attacks on one class ADD (ASSUMED; Wayne's two copies read 1.75 x one on M08, not fitted)",
+    },
 }
 
 #: TARGET CURSES (2026-10-10; GAME_RULES s.6v "The second 1,027-turn batch", More_Joiner_Tests_2026-10-09 M06 / M07,
@@ -268,15 +312,22 @@ EXTRA_ATTACK_SKILLS = {
 #: (normal attack, extra attack, bursts: the Kills-row credit) are x (1 + x), a factor of its own (`LabMods.curse_factor`;
 #: Gwen S1's kind) -- NOT the army engine's per-attack guardrail (`pvp_turn_engine._apply_per_attack_row_to_mods`, which
 #: makes it extra NORMAL damage of the rolling class in its damage-dealt pile, bursts untouched; unchanged for the army
-#: engine).  (hero, slot) -> {"text", "form": the MEASURED evidence of the form, "cross_class": the OPEN coverage item}.
-#: The catalog sweep in test_lab_engine_mia_curse.py fails on a new per-attack FOE damage-taken increase whose text names
-#: "the target" / "its" / "their" damage taken until it is listed here.  NOT one: Flora S1 ("granting all troops a 50 %
-#: chance of increasing enemies' Damage Taken": no target named) keeps the army engine's per-attack reading (brief
-#: 2026-10-10: left as is).
+#: engine).  (hero, slot) -> {"text", "status": the status of the form for this skill, "form": its evidence,
+#: "cross_class": the OPEN coverage item, "size": the note on its size}.
+#: 2026-10-10 sweep (FAMILY 1, chance rows): Flora S1 ("granting all troops a 50% chance of increasing enemies' Damage Taken
+#: by 10/20/30/40/50 %") is the same kind of row -- a damage-taken increase of the enemy, rolled per attacking class (the
+#: per-attack effect) -- and joins: its rows name the three enemy classes, so a rolling class's hits on ANY enemy class
+#: that turn are x (1 + x) (ADOPTED by wording, Mia's MEASURED form); its copies share one status (MEASURED for Flora: the
+#: G-series 52 / 44 / 41 / 39).  Until 2026-10-10 it kept the army engine's per-attack guardrail (+x % on the rolling
+#: class's NORMAL attack, added into its damage-dealt pile, bursts untouched).
+#: The catalog sweeps (test_lab_engine_mia_curse.py, test_lab_engine_wording_families.py) fail on a new per-attack FOE
+#: damage-taken increase until it is listed here.
 TARGET_CURSES = {
     ("mia", "skill_1"): {
         "text": "'Grants all troops' attack a 50% chance of cursing the target, increasing their damage taken by "
                 "10%/20%/30%/40%/50%'",
+        "status": "MEASURED",
+        "size": "the text's face value; the measured x1.18 at L3 is not fitted (CHANCE_FACE_VALUE_OPEN)",
         "form": "More_Joiner_Tests 2026-10-09 (more_joiners_fit.py [6]; GAME_RULES s.6v 'The second 1,027-turn batch'): "
                 "M07 (Wayne L4 + Mia L3; Wayne leaves the burst alone) Aisling S3 kills per firing x1.181 -- the curse "
                 "reaches the burst (the army guardrail's x1.000 rejected); M06 (Gwen L4 + Mia L3) x1.419 = Gwen's "
@@ -287,6 +338,19 @@ TARGET_CURSES = {
                        "Infantry attack before its ten Marksmen); M06 / M07 measured x1.18, between the two, NOT "
                        "fitted; deciding test: Mia alone on the 1,027-turn instrument with and without the three "
                        "defender Infantry",
+    },
+    ("flora", "skill_1"): {
+        "text": "'granting all troops a 50% chance of increasing enemies' Damage Taken by 10%/20%/30%/40%/50%'",
+        "status": "ADOPTED",
+        "form": "by wording (2026-10-10 sweep): an enemy damage-TAKEN increase on a per-attack roll, Mia S1's kind -- "
+                "Mia's form MEASURED (M06 / M07 2026-10-09: it reaches the burst and multiplies Gwen); no Flora battle "
+                "reads the burst or the product (the Flora ladders F01-F04 / G01-G04, 2026-09-30, have no Kills row and "
+                "no damage-dealt row beside it)",
+        "cross_class": "OPEN, as Mia S1's: whether an earlier-attacking class's roll also covers a later class's hits "
+                       "that turn (the engine: not, ASSUMED); Flora's G-series is one attacking class (30 T6 Infantry), "
+                       "so it does not separate the two",
+        "size": "the text's face value; the Flora ladders are Gatot-shield clocks (the victim is one T1 Infantry behind a "
+                "Gatot shield, GAME_RULES s.3), so no battle reads its size",
     },
 }
 
@@ -332,6 +396,198 @@ RETAGGED_BOTH = {
 #: 19 -> 16 turns and left Aisling's S3 burst at 5 x 9.5 = 47 kills (x1.000; x1.24 would have given 59).
 NORMAL_ONLY_MEASURED = {
     ("reina", "skill_1"): "G04 (2026-10-08): +25 % normal-attack damage from two adding copies, burst x1.000, clock x1.24",
+}
+
+# =========================================================================== the wording families (2026-10-10 sweep)
+#: The owner's lab tests of 2026-10-07 .. 2026-10-09 (GAME_RULES s.6v; commits ca7b7f8, 3791ac4, 4fcce0d, 2181a8b) settled
+#: how six skill WORDINGS behave.  Every hero row with the same wording is read the same way: the tables below list each
+#: family's members by wording and what the lab reads; `lab_rows` applies the re-encodings to a skill's catalog rows (the
+#: catalog itself -- wos_sim/loader.py, the workbook -- is unchanged, so is the army engine).  The catalog sweep in
+#: test_lab_engine_wording_families.py pins each family by wording: a new hero row with a family's wording fails there
+#: until it is listed here (or in WORDING_LEFT, with the reason it is left).
+
+#: FAMILY 1 -- TARGET DAMAGE-TAKEN increases ("increasing target's / enemies' Damage Taken by X %", "cursing the target,
+#: increasing their damage taken", "the target takes / receives X % more damage for 1 turn", "X % extra damage to the next
+#: attack"): the struck target's OWN product factor on every hit it takes -- normal hits, bursts and the Kills-row credits
+#: (MEASURED: Gwen S1 permanent, G02-G05 2026-10-08 and G03 2026-10-09; Mia S1 chance-gated, M06 / M07 2026-10-09).
+#: Different heroes' factors stay separate factors and MULTIPLY (MEASURED Gwen x Mia, M06; the army engine's product of
+#: (1 + x), `pvp_turn_engine._Mods.add_dt`, and `LabMods.add_curse`): they are never merged into one additive pile.
+#: (hero, slot) -> {"kind", "status" (of the reading for this row), "text", "note", "retag", "retarget"}:
+#:   kind  permanent    a passive status on its receiver classes
+#:         chance       rolled per attacking class per attack event, the rolling class's hits that turn (TARGET_CURSES)
+#:         timed        a status from its fire turn for its stated duration ("for 1 turn", "lasts for 2 turns")
+#:         next_attack  the side's NEXT attack event after the one that fired it (`is_next_attack_rider`)
+#:   retag     the catalog puts the row on ONE damage channel; the wording names none -> both (every hit, bursts too)
+#:   retarget  the text names "the target" but the catalog row names the enemy Infantry -> the struck (front) class (the
+#:             owner rule 2026-07-25 for "the target", design 4.7)
+TARGET_DT_ROWS = {
+    ("gwen", "skill_1"): {"kind": "permanent", "status": "MEASURED",
+                          "text": "'increasing target's Damage Taken by 5/10/15/20/25 %'",
+                          "note": "DT_INCREASE_MEASURED; the three enemy classes (the whole struck stack): as coded"},
+    ("fred", "skill_2"): {"kind": "permanent", "status": "ADOPTED",
+                          "text": "'coats enemy Infantry shields ..., amplifying their damage taken by 4/8/12/16/20 %'",
+                          "note": "the enemy Infantry, both channels, a factor of its own: as coded"},
+    ("mia", "skill_1"): {"kind": "chance", "status": "MEASURED",
+                         "text": "'a 50% chance of cursing the target, increasing their damage taken by 10/20/30/40/50 %'",
+                         "note": "TARGET_CURSES (2181a8b)"},
+    ("flora", "skill_1"): {"kind": "chance", "status": "ADOPTED",
+                           "text": "'a 50% chance of increasing enemies' Damage Taken by 10/20/30/40/50 %'",
+                           "note": "TARGET_CURSES (this sweep); was the army engine's per-attack guardrail (+x % on the "
+                                   "rolling class's NORMAL attack, added into its damage-dealt pile, bursts untouched)"},
+    ("ursar", "skill_3"): {"kind": "timed", "status": "ADOPTED",
+                           "text": "'increase damage received by targets by 5/10/15/20/25 % for 1 turn'",
+                           "note": "the struck target, both channels, its fire turn: as coded"},
+    ("dominic", "skill_2"): {"kind": "timed", "status": "ADOPTED", "retag": True,
+                             "text": "'Poisoned targets receive 5/10/15/20/25 % more damage for 1 turn'",
+                             "note": "the catalog tags the row Normal: read on both channels"},
+    ("ahmose", "skill_3"): {"kind": "timed", "status": "ADOPTED", "retarget": True,
+                            "text": "'the target's damage taken by 5/10/15/20/25 % for 1 turn'",
+                            "note": "the catalog names the enemy Infantry: read on the struck class"},
+    ("xura", "skill_2"): {"kind": "timed", "status": "ADOPTED", "retarget": True,
+                          "text": "'make their target take 5/10/15/20/25 % more damage for 1 turn'",
+                          "note": "the catalog names the enemy Infantry: read on the struck class"},
+    ("ligeia", "skill_2"): {"kind": "timed", "status": "ADOPTED", "retarget": True,
+                            "text": "'amplifying target damage received by 5/10/15/20/25 % for 1 turn'",
+                            "note": "the catalog names the enemy Infantry: read on the struck class"},
+    ("rufus", "skill_2"): {"kind": "timed", "status": "ADOPTED",
+                           "text": "'increases the target's damage taken by 5/10/15/20/25 % for 1 turn'",
+                           "note": "the struck target, both channels, its fire turn: as coded"},
+    ("hank", "skill_3"): {"kind": "timed", "status": "ADOPTED",
+                          "text": "'Every 4 turns, the damage taken by enemy Infantry is increased by 6/12/18/24/30 % ... "
+                                  "This effect lasts for 2 turns'",
+                          "note": "the enemy Infantry, both channels, 2 turns every 4: as coded"},
+    ("gordon", "skill_3"): {"kind": "timed", "status": "ADOPTED",
+                            "text": "'confusing enemy frontline Infantry, increasing their Damage Taken by 6/12/18/24/30 % "
+                                    "... for 2 turns every 4 turns'",
+                            "note": "the enemy Infantry, both channels, 2 turns every 4: as coded"},
+    ("flora", "skill_3"): {"kind": "timed", "status": "ADOPTED", "retag": True,
+                           "text": "'increases enemy Infantry's Damage Taken by 6/12/18/24/30 % ... for 2 turns every 4 "
+                                   "turns'",
+                           "note": "the catalog tags the row Normal (Hank S3 / Gordon S3, the same words, Both): read on "
+                                   "both channels"},
+    ("gwen", "skill_2"): {"kind": "next_attack", "status": "ADOPTED",
+                          "text": "'grants 5/7.5/10/12.5/15 % extra damage to the next attack from any source'",
+                          "note": "was a multiplier on S2's OWN packet only (pvp_turn_engine._instant_target_dt's reading)"},
+    ("vulcanus", "skill_2"): {"kind": "next_attack", "status": "ADOPTED", "retag": True,
+                              "text": "'increasing damage taken for the target by 5/7.5/10/12.5/15 % in the next attack'",
+                              "note": "was a multiplier on S2's own packet on the Skills channel; reached only when Vulcanus "
+                                      "goes through the channels (FROZEN_CAPTAINS); VULCANUS_CATALOG_DISCREPANCIES (3): "
+                                      "the measured +20 % fold carries no rider on the S2 packet -- as this reading"},
+}
+
+#: FAMILY 2 -- DAMAGE-DEALT increases ("increasing (their / all troops') damage dealt by X %", "increasing Damage Dealt by
+#: X % for all troops"): the damage-dealt pile -- (1 + sum of the increases) / (1 + sum of the cuts) per (side, class,
+#: channel), additive across sources (`LabMods`) -- on BOTH channels, normal hits and bursts (MEASURED Jasser: R09 / R10,
+#: G04 / G08; ADOPTED by wording for every other row).  Most rows already read so (Friend Damage Dealt rows tagged Both,
+#: passive or timed); RETAGGED_BOTH (2026-10-09) holds the passive rows the catalog tags Normal.  The rows it encodes
+#: another way, re-read by the lab: (hero, slot) -> {"text", "old", "new"}.
+DAMAGE_DEALT_REREAD = {
+    ("gordon", "skill_2"): {
+        "text": "'increasing Lancer's Damage Dealt by 30/60/90/120/150 % ... for 1 turn, every 3 turns'",
+        "old": "a damage PACKET (the army engine's duration rule: a +damage row lasting one turn is a packet), +150 % of the "
+               "Lancers' law damage on the Skills channel every 3 turns",
+        "new": "the Lancers' damage-dealt pile, both channels, on its turns (every 3 turns, for 1 turn)"},
+    ("flint", "skill_1"): {
+        "text": "'Flint increases his infantry's Damage Dealt by 20/40/60/80/100 %'",
+        "old": "a damage PACKET every turn, +100 % of the Infantry's law damage on the Skills channel",
+        "new": "the Infantry's damage-dealt pile, both channels, every turn the Infantry attack"},
+    ("dominic", "skill_2"): {
+        "text": "'equips his Lancers with ... spikes, increasing their damage dealt per attack by 12/24/36/48/60 %'",
+        "old": "INERT: the row lasts '1 Attacks', so it is never an active status (pvp_turn_engine._row_active_for_effect) "
+               "and, paired with the skill's damage-taken row, never a packet (tagged Normal)",
+        "new": "the Lancers' damage-dealt pile, both channels, on every Lancer attack (its fire turns) -- Ahmose S3's "
+               "'damage per attack' row, the same words, already reads so"},
+}
+
+#: FAMILY 2 with a target class -- "increasing Damage Dealt to Lancer by X %, and to Infantry by Y % for all troops"
+#: (Bradley S2) / "increasing all troops' Damage Dealt to Lancers by X % and Y % to Infantry" (Karol S2).  The catalog codes
+#: them as enemy damage-TAKEN increases on the enemy Lancers / Infantry (FAMILY 1's arithmetic: a product with every other
+#: factor); the lab reads the wording -- every friendly class's damage dealt AGAINST that enemy class, in the damage-dealt
+#: pile (`LabMods` per-target part), both channels, ADDING with the other damage-dealt rows (ADOPTED by wording; Bradley's
+#: tooltip reads "DD to Lancers +6 %/lv, to Infantry +5 %/lv", GAME_RULES s.6h; no battle separates the two readings).
+DAMAGE_DEALT_TO_CLASS = {
+    ("bradley", "skill_2"): "'increasing Damage Dealt to Lancer by 6/12/18/24/30 %, and to infantry by 5/10/15/20/25 % for "
+                            "all troops' (tooltip 'DD to Lancers +6 %/lv, to Infantry +5 %/lv', GAME_RULES s.6h)",
+    ("karol", "skill_2"): "'increasing all troops' Damage Dealt to Lancers by 6/12/18/24/30 % and 5/10/15/20/25 % to "
+                          "Infantry'",
+}
+
+#: FAMILIES 3 and 4 -- the three "damage bonus coded as Attack" proxies of the QA list (2026-10-02; MISENCODED until this
+#: sweep), rebuilt from the text by `lab_rows` at the catalog's face-value size (the owner's 2026-10-02 decision on these
+#: rows was about their size, not their channel -- the 2026-10-10 brief, for Cara S2): (hero, slot) -> {"family", "text",
+#: "old", "new"}.  Sonya S2's split takes the Attack share from the catalog's own Infantry / Marksman Attack rows and the
+#: rest from the Lancer row; the rest must be a ladder of the text (else the proxy stays, flagged).
+PROXY_REENCODED = {
+    ("rufus", "skill_2"): {
+        "family": 3, "text": "'dealing 12/24/36/48/60 % extra damage for each attack'",
+        "old": "Marksman Attack +60 % on every Marksman strike (a stat: it multiplies every hit, bursts included, and ADDS "
+               "with the other Attack rows)",
+        "new": "a Friend Marksman Damage Dealt +60 % row on the NORMAL channel, in the EXTRA-DAMAGE pile (credited to the "
+               "normal attack, x (1 + P), lifting the Marksmen's extra-damage bursts), on every Marksman strike"},
+    ("sonya", "skill_2"): {
+        "family": 3, "text": "'making her Lancers deal 15/30/45/60/75 % more damage every 2 attacks and increasing Attack "
+                             "by 5/10/15/20/25 % for all troops for 1 turn'",
+        "old": "Attack +25 % (Infantry, Marksmen) and Lancer Attack +100 % (the 75 % folded into Attack) for 1 turn every 2 "
+               "Lancer strikes; the +100 % has no ladder in the text, so a level below 5 kept it",
+        "new": "Attack +25 % for all three classes for 1 turn, plus a Friend Lancer Damage Dealt +75 % row on the NORMAL "
+               "channel in the EXTRA-DAMAGE pile (credited to the Lancers' normal attack), every 2 Lancer strikes"},
+    ("cara", "skill_2"): {
+        "family": 4, "text": "'increasing normal attack damage by 10/15/20/25/30 % for all troops'",
+        "old": "Attack +30 % for all troops (a stat: it reaches every hit and every burst)",
+        "new": "Damage Dealt +30 % on the NORMAL channel for all troops -- Reina S1's encoding: never a burst"},
+}
+
+#: FAMILY 4 -- "increasing normal attack damage by X %": a NORMAL-channel damage increase (the normal channel of the
+#: damage-dealt pile) that never reaches a burst.  (hero, slot) -> (status, evidence).
+NORMAL_ATTACK_ROWS = {
+    ("reina", "skill_1"): ("MEASURED", NORMAL_ONLY_MEASURED[("reina", "skill_1")]),
+    ("cara", "skill_2"): ("ADOPTED", "by wording (2026-10-10 sweep): 'increasing normal attack damage by 10/15/20/25/30 % "
+                                     "for all troops' -- Reina S1's words; rebuilt from the Attack proxy (PROXY_REENCODED)"),
+}
+
+#: FAMILY 6 -- enemy stat cuts ("reducing (all) enemy troops' Defense / Attack / Lethality by X %"): ONE divisor
+#: 1 / (1 + sum of the cuts) per (side, class, stat) (`pvp_turn_engine._Mods.add_cut_stat`); every such catalog row is on
+#: that path (the sweep found none off it).  MEASURED on: (hero, slot) -> evidence; every other cut ADOPTED (Test E).
+#: (Damage-taken cuts: one pooled divisor, MEASURED on the Ahmose ladder, design 4.7.)
+STAT_CUT_MEASURED = {
+    ("hendrik", "skill_1"): "M02 More_Joiner_Tests 2026-10-09: Hendrik L4 (-20 % enemy Defense) alone reads clock x1.2154 / "
+                            "burst x1.1994 -- the divisor x1.20 on everything (the signed reading beside the attacker's "
+                            "Gatot +12 % Defense would read x1.234); GAME_RULES s.6v",
+}
+
+#: Rows whose text carries one of the six wordings and that the lab deliberately LEAVES as they are:
+#: (hero, slot) -> (family, reason).
+WORDING_LEFT = {
+    ("sonya", "skill_1"): (3, "'increasing Damage by 4/8/12/16/20 %' stays in the extra-damage pile exactly as 3791ac4 read "
+                              "it: the two Sonya battles disagree at the 3 % level (G06 2026-10-09 reads the extra-damage "
+                              "pile, M01 the damage-dealt pile); held until a deciding battle (Sonya L5 alone)"),
+    ("molly", "skill_2"): (2, "'all troops' attack a 50% chance of increasing damage dealt by + 10..50 %' stays a "
+                              "direct-damage proc (a packet): the owner rule of 2026-10-01 (GAME_RULES s.3) lists it with "
+                              "Mia S2, Alonso S3, Philly S2 and Gregory S2 as procs that deal damage directly (Mia S2: 23 "
+                              "triggers / 32,814 direct kills in T12_05)"),
+    ("bahiti", "skill_2"): (2, "Molly S2's words; the catalog has no row for it (UNMODELLED)"),
+    ("wu ming", "skill_3"): (2, "'increasing troops' SKILL damage dealt by 5..25 %': the text names the skill channel, the "
+                                "catalog row is on it"),
+    ("hector", "skill_2"): (2, "'Infantry's Damage Dealt by 100..200 % ... effective for 10 attacks, each attack's boost 85 % "
+                               "of the previous': a decaying boost the catalog folds into a passive average -- a mechanism "
+                               "of its own, not this family's arithmetic"),
+    ("renee", "skill_2"): (2, "damage dealt to MARKED targets: Renee's mark mechanics "
+                              "(pvp_turn_engine._is_mark_companion_skill), not a pile row"),
+    ("renee", "skill_3"): (2, "damage dealt to MARKED targets, coded as a received-hit damage-taken row: the mark "
+                              "mechanics"),
+    ("flora", "skill_2"): (3, "'joint attacks dealing 5..25 % extra damage': no cadence ('every N'); the passive Lancer "
+                              "Damage Dealt row on the Normal channel stays as coded"),
+    ("viveca", "skill_2"): (3, "'Attacks have a 20% chance to deal 20..100 % extra damage': a chance burst, not the "
+                               "'every N' form; a packet as coded"),
+    ("nora", "skill_2"): (3, "'a 20% chance of dealing 20..100 % extra damage to all enemies on attack': a chance burst"),
+    ("hendrik", "skill_3"): (5, "'launch an attack, dealing 8..40 % damage to all enemies' every 3 turns: not 'an extra "
+                                "attack'; a packet of its own (design T4: its size and pooling unmeasured)"),
+    ("freya", "skill_2"): (5, "'After launching a normal attack, she has a 50% chance of performing Reap, dealing 20..100 % "
+                              "damage': not 'an extra attack', and report_007 credits it Kills (20 procs / 84,335 direct "
+                              "kills): a packet"),
+    ("hector", "skill_3"): (5, "'a 25% chance of dealing 120..200 % damage on attack': not 'an extra attack'; a chance "
+                               "packet as coded"),
+    ("sonya", "skill_3"): (5, "'Her Lancers deal 50..250 % damage every 5 turns and stun the target': a packet as coded"),
 }
 
 #: eval-R2 condition 1 -- the only skills on which "copies of a timed / chance skill share ONE status" was MEASURED
@@ -490,10 +746,177 @@ def is_packet_row(row, rows) -> bool:
     NORMAL damage channel is an increase on the class's normal attack on its turns, never a packet, whatever its
     duration (the army rule makes every +damage row lasting one turn a packet).  `NORMAL_CHANNEL_ROWS` lists the
     rows this moves and their evidence.  (An EXTRA ATTACK skill's rows are packets by this rule; the skill is
-    read as an extra attack instead, `is_extra_attack`.)"""
+    read as an extra attack instead, `is_extra_attack`.)  2026-10-10 (FAMILY 2, `DAMAGE_DEALT_REREAD`): a row worded
+    "increasing ... Damage Dealt by X %" is a damage-dealt increase, never a packet (Gordon S2, Flint S1)."""
     if row.damage_category == DamageCategory.NORMAL:
         return False
+    if _dd_reread(row):
+        return False
     return pte._row_is_direct_damage_for_skill(row, rows)
+
+
+def _row_key(row) -> tuple:
+    """(normalized hero, slot) of a catalog row (SkillEffect.hero / .source)."""
+    return (str(row.hero).casefold(), pte._slot_from_source(row.source))
+
+
+def _is_dd_increase(row) -> bool:
+    return (row.side == AffectingSide.FRIEND and row.attribute == SkillAttribute.DAMAGE_DEALT
+            and pte._row_amount(row) > 0.0)
+
+
+def _is_foe_dt_increase(row) -> bool:
+    return (row.side == AffectingSide.FOE and row.attribute == SkillAttribute.DAMAGE_TAKEN
+            and pte._row_amount(row) > 0.0)
+
+
+def _dd_reread(row) -> bool:
+    """2026-10-10 (FAMILY 2): a damage-dealt increase of a `DAMAGE_DEALT_REREAD` skill -- the damage-dealt pile on both
+    channels while active, never a packet."""
+    return _row_key(row) in DAMAGE_DEALT_REREAD and _is_dd_increase(row)
+
+
+def reread_rows(skill) -> list:
+    """2026-10-10 (FAMILY 2): the rows of `skill` the army engine makes packets that the lab reads as damage-dealt
+    increases in the pile (Gordon S2, Flint S1) -- status rows, so the skill keeps a window."""
+    rows = tuple(skill.rows)
+    return [r for r in rows if pte._row_is_direct_damage_for_skill(r, rows) and _dd_reread(r)]
+
+
+def dd_to_class(skill, row) -> bool:
+    """2026-10-10 (`DAMAGE_DEALT_TO_CLASS`): an enemy damage-taken row of Bradley S2 / Karol S2, read as its wording --
+    every friendly class's damage dealt against that enemy class."""
+    return ((skill.owner.casefold(), skill.slot) in DAMAGE_DEALT_TO_CLASS and _is_foe_dt_increase(row)
+            and row.receiver != EffectReceiver.TARGET)
+
+
+def _add_dd_to_class(mods, row, skill) -> None:
+    """One `DAMAGE_DEALT_TO_CLASS` row: every friendly class's damage-dealt pile against the row's enemy class (the
+    per-target part of `LabMods`: it ADDS with the class's other damage-dealt rows when that class is hit), both
+    channels -- "for all troops"."""
+    target = TroopType(row.receiver.value)
+    for dealer in pte.ORDER:
+        mods.add_dd(skill.side, dealer, pte._row_amount(row), DamageCategory.BOTH, target_troop=target)
+
+
+def is_next_attack_rider(skill, row) -> bool:
+    """2026-10-10 (FAMILY 1, kind "next_attack"): a "next attack" damage-taken row of Gwen S2 / Vulcanus S2 -- a target
+    damage-taken factor on the side's NEXT attack event after the one that fired it (`Channels._resolve_riders`), never a
+    multiplier on the firing skill's own packet (the army engine's `_instant_target_dt` reading)."""
+    spec = TARGET_DT_ROWS.get((skill.owner.casefold(), skill.slot))
+    return bool(spec) and spec["kind"] == "next_attack" and pte._is_next_attack_dt_row(row)
+
+
+def _add_rider(mods, row, skill, dealer, a, d) -> None:
+    """One NEXT-ATTACK RIDER on the attack event of class `dealer` this turn: that class's hits on the row's receiver --
+    "the target" = the struck front class, a class row its class -- x (1 + x) on the row's channels, a damage-taken
+    factor of its own (`LabMods.add_curse`, the product)."""
+    target_side = pte._target_side_for(row, skill)
+    front = pte._front(pte._side_stacks(target_side, a, d))
+    for target_troop in pte._receivers_for(row, front.troop if front else None):
+        if target_troop is not None:
+            mods.add_curse(skill.side, dealer, target_troop, pte._row_amount(row), row.damage_category)
+
+
+def lab_rows(hero: str, slot: str, rows) -> tuple:
+    """(rows, notes): a skill's catalog rows as the lab engine reads them, and one (rule, status, source) per re-encoding
+    applied -- RETAGGED_BOTH (2026-10-09) and the wording families of the 2026-10-10 sweep (FAMILY 1 `TARGET_DT_ROWS`
+    retags / retargets, FAMILY 2 `DAMAGE_DEALT_REREAD`, FAMILIES 3 / 4 `PROXY_REENCODED`).  Pure: the catalog rows are not
+    changed.  `Channels._build_skill` and the catalog sweeps read every skill through it."""
+    key = (hero.casefold(), slot)
+    rows = tuple(rows)
+    notes = []
+    if any(_retag_both(key, r) for r in rows):
+        # 2026-10-09 (RETAGGED_BOTH): "increasing damage dealt by" is Jasser / Jessie's wording -- both channels
+        rows = tuple(replace(r, damage_category=DamageCategory.BOTH) if _retag_both(key, r) else r for r in rows)
+        notes.append(("its damage-dealt increases read on BOTH channels (the catalog tags them Normal)", "ADOPTED",
+                      f"by wording: {RETAGGED_BOTH[key]}"))
+    if key in DAMAGE_DEALT_REREAD:
+        spec = DAMAGE_DEALT_REREAD[key]
+
+        def fix_dd(r):
+            if not _is_dd_increase(r):
+                return r
+            if r.duration_unit in (TriggerUnit.ATTACKS, TriggerUnit.STRIKES):
+                r = replace(r, duration_unit=TriggerUnit.TURNS)       # "per attack": a status on its fire turn
+            if r.damage_category != DamageCategory.BOTH:
+                r = replace(r, damage_category=DamageCategory.BOTH)
+            return r
+        rows = tuple(fix_dd(r) for r in rows)
+        notes.append((f"its damage-dealt increase read in the damage-dealt pile on BOTH channels while active (FAMILY 2; "
+                      f"the catalog: {spec['old']})", "ADOPTED",
+                      f"by wording: {spec['text']} -- 'increasing damage dealt by' (MEASURED for Jasser: R09 / R10, G04 / "
+                      "G08); brief 2026-10-10"))
+    spec = TARGET_DT_ROWS.get(key)
+    if spec and (spec.get("retag") or spec.get("retarget")):
+        def fix_dt(r):
+            if not _is_foe_dt_increase(r):
+                return r
+            if spec.get("retag") and r.damage_category != DamageCategory.BOTH:
+                r = replace(r, damage_category=DamageCategory.BOTH)
+            if spec.get("retarget") and r.receiver != EffectReceiver.TARGET:
+                r = replace(r, receiver=EffectReceiver.TARGET, specific_target="Target")
+            return r
+        rows = tuple(fix_dt(r) for r in rows)
+        what = " and ".join(w for w, on in (("read on BOTH channels", spec.get("retag")),
+                                            ("read on the struck (front) class", spec.get("retarget"))) if on)
+        notes.append((f"its target damage-taken increase {what} (FAMILY 1; {spec['note']})", "ADOPTED",
+                      f"by wording: {spec['text']} -- a target damage-taken increase is the struck target's own factor "
+                      "on every hit (MEASURED Gwen S1 / Mia S1); 'the target' = the struck class (owner rule "
+                      "2026-07-25); brief 2026-10-10"))
+    if key in PROXY_REENCODED:
+        rebuilt, ok = _rebuild_proxy(hero, slot, key, rows)
+        spec = PROXY_REENCODED[key]
+        if ok:
+            rows = rebuilt
+            notes.append((f"rebuilt from the text (FAMILY {spec['family']}): {spec['new']} -- the catalog's proxy: "
+                          f"{spec['old']}", "ADOPTED",
+                          f"by wording: {spec['text']}; size at face value (owner 2026-10-02), channel by wording "
+                          "(brief 2026-10-10)"))
+        else:                                                                 # pragma: no cover -- the catalog's values
+            notes.append((f"NOT rebuilt (the text's ladders do not split the catalog's proxy value): the proxy is "
+                          f"applied as coded: {spec['old']}", "MISENCODED", spec["text"]))
+    return rows, notes
+
+
+def _rebuild_proxy(hero: str, slot: str, key, rows) -> tuple:
+    """(rows, ok): a `PROXY_REENCODED` skill's Attack proxy rebuilt from its text, at the catalog's own values."""
+    def as_damage(r, value=None):
+        r = replace(r, attribute=SkillAttribute.DAMAGE_DEALT, category=SkillCategory.DAMAGE_DEALT,
+                    damage_category=DamageCategory.NORMAL)
+        if value is None:
+            return r
+        whole = pte._row_amount(r)
+        return replace(r, amount=r.amount * value / whole, amount_per_proc=value)
+
+    def is_attack_up(r):
+        return (r.side == AffectingSide.FRIEND and r.attribute == SkillAttribute.ATTACK and pte._row_amount(r) > 0.0)
+    if key in (("cara", "skill_2"), ("rufus", "skill_2")):
+        # the whole Attack row is the text's damage row: "normal attack damage +x" (FAMILY 4) / "x extra damage for
+        # each attack" (FAMILY 3); the same value, another channel
+        return tuple(as_damage(r) if is_attack_up(r) else r for r in rows), True
+    if key == ("sonya", "skill_2"):
+        # "Lancers deal x more damage every 2 attacks and Attack +y for all troops": the catalog folds x into the Lancer
+        # row (x + y) and codes y alone on the Infantry / Marksmen.  y from those rows, x = the Lancer row - y, which
+        # must be a ladder of the text
+        lancer = [r for r in rows if is_attack_up(r) and r.receiver == EffectReceiver.LANCER]
+        others = {pte._row_amount(r) for r in rows if is_attack_up(r) and r.receiver != EffectReceiver.LANCER}
+        if len(lancer) != 1 or len(others) != 1:
+            return rows, False
+        y = next(iter(others))
+        whole = pte._row_amount(lancer[0])
+        x = whole - y
+        if not any(abs(l[0][4] - x) < lab.EPS for l in ladders(hero, slot)):
+            return rows, False
+        out = []
+        for r in rows:
+            if r is lancer[0]:
+                out.append(replace(r, amount=r.amount * y / whole, amount_per_proc=y))     # Attack +y, as the others
+                out.append(as_damage(r, x))                                                # the Lancers' x
+            else:
+                out.append(r)
+        return tuple(out), True
+    return rows, False                                                         # pragma: no cover
 
 
 def is_extra_attack(skill) -> bool:
@@ -524,9 +947,11 @@ def deals_damage(skill) -> bool:
 
 def normal_channel_rows(skill) -> list:
     """The rows of `skill` that the army engine makes packets and the lab engine reads as NORMAL-channel
-    increases on the normal attack (in the extra-damage pile when `extra_row`, else in the damage-dealt pile)."""
+    increases on the normal attack (in the extra-damage pile when `extra_row`, else in the damage-dealt pile).
+    (A FAMILY 2 re-read row is not one: `reread_rows`.)"""
     rows = tuple(skill.rows)
-    return [r for r in rows if pte._row_is_direct_damage_for_skill(r, rows) and not is_packet_row(r, rows)]
+    return [r for r in rows if pte._row_is_direct_damage_for_skill(r, rows)
+            and r.damage_category == DamageCategory.NORMAL]
 
 
 def _retag_both(key, row) -> bool:
@@ -545,8 +970,9 @@ def _add_extra(mods, row, skill, only=None) -> None:
 
 def is_target_curse(skill, row) -> bool:
     """True for a row of a TARGET CURSE (`TARGET_CURSES`, 2026-10-10): the FOE damage-taken increase of a per-attack
-    chance skill whose text curses the target (Mia S1) -- read as a target-damage-taken factor on the rolling class's hits
-    that turn, bursts included, instead of the army engine's per-attack guardrail."""
+    chance skill (Mia S1 "cursing the target, increasing their damage taken"; Flora S1 "increasing enemies' Damage
+    Taken", the 2026-10-10 sweep) -- read as a target-damage-taken factor on the rolling class's hits that turn, bursts
+    included, instead of the army engine's per-attack guardrail."""
     return ((skill.owner.casefold(), skill.slot) in TARGET_CURSES and row.side == AffectingSide.FOE
             and row.attribute == SkillAttribute.DAMAGE_TAKEN and pte._row_amount(row) > 0.0
             and pte._is_per_attack_effect(skill))
@@ -592,6 +1018,10 @@ def channel_of(skill, row, level_row_=None, level=None) -> tuple:
                 "damage-taken factors x (1 + the extra-damage pile's kill-dash members active that turn)), credited "
                 "to the normal attack -- not a packet, no Kills-row burst of its own",
                 "MEASURED" if level in spec["measured_levels"] else "ADOPTED")
+    if _dd_reread(row):
+        # 2026-10-10 (FAMILY 2, DAMAGE_DEALT_REREAD): "increasing ... Damage Dealt by" -- the pile, never a packet
+        return ("damage-dealt increase by wording (FAMILY 2): one pile per (side, class, channel), 1 + sum, on BOTH "
+                "channels while active -- not a packet", "ADOPTED")
     if extra_row(skill, row):
         # 2026-10-09 (EXTRA_DAMAGE_ROWS): the EXTRA-DAMAGE pile
         if is_packet_row(row, rows):
@@ -629,11 +1059,18 @@ def channel_of(skill, row, level_row_=None, level=None) -> tuple:
             measured = (row.attribute == SkillAttribute.HEALTH and skill.role == "captain" and not timed)
             return ("stat increase: one pile per (side, class, stat), face value, multiplying the panel",
                     "MEASURED" if measured else "ADOPTED")
-        return ("stat cut / self-penalty: one divisor 1/(1 + sum)", "ADOPTED")
+        # FAMILY 6 (2026-10-10 sweep): every enemy stat cut is on this path; MEASURED for Hendrik S1 (M02 2026-10-09)
+        return ("stat cut / self-penalty: one divisor 1/(1 + sum)",
+                "MEASURED" if key in STAT_CUT_MEASURED and row.side == AffectingSide.FOE else "ADOPTED")
     if row.attribute == SkillAttribute.DAMAGE_TAKEN:
         if amount < 0:
             return ("damage-taken cut: one pooled divisor per (side, class, channel), per-turn schedule",
                     "MEASURED" if -amount <= lab.SKILLS[("ahmose", 1)].ladder[2] + lab.EPS else "ADOPTED")
+        if dd_to_class(skill, row):
+            # 2026-10-10 (DAMAGE_DEALT_TO_CLASS): "increasing Damage Dealt to Lancer / Infantry by" -- FAMILY 2's pile
+            return ("damage dealt to a class by wording (FAMILY 2): every friendly class's damage-dealt pile against "
+                    "this enemy class, on both channels, adding with the other damage-dealt rows -- not an enemy "
+                    "damage-taken factor", "ADOPTED")
         if is_target_curse(skill, row):
             # 2026-10-10 (TARGET_CURSES): Mia S1 by its text -- a target-damage-taken curse; the label's coverage (the
             # rolling class's own hits) is ADOPTED, the form (bursts, the product with Gwen) has its MEASURED rule and
@@ -642,13 +1079,20 @@ def channel_of(skill, row, level_row_=None, level=None) -> tuple:
                     "the turn -- that class's hits on it (normal attack, extra attack, bursts: the Kills-row credit) "
                     "x (1 + x), a damage-taken factor of its own multiplying the damage-dealt pile, the extra-damage "
                     "pile and the other damage-taken factors", "ADOPTED")
+        if is_next_attack_rider(skill, row):
+            # 2026-10-10 (FAMILY 1, "next attack"): Gwen S2 / Vulcanus S2 -- the factor path on the next attack event
+            return ("next-attack rider: a target damage-taken factor of its own on the side's NEXT attack event after "
+                    "the one that fired it (the next class in the attack order this turn, else the first class next "
+                    "turn) -- that class's hits on the target, normal and bursts; not the firing skill's own packet",
+                    "ADOPTED")
         # Gwen S1 (DT_INCREASE_MEASURED): G02 / G03 / G05 (2026-10-08, GAME_RULES s.6v) -- the clock moved by the full
         # 10 % and Aisling's S3 burst by 1.10 and 1.155: PERMANENT, the whole struck stack, bursts included; G02 / G03
         # (2026-10-09) -- Gwen L4 + Jasser L5 = the PRODUCT on the clock (1.5395 against 1.538-1.544; one pile 1.484)
         # and on the burst (1.498 against 1.49-1.50; one pile 1.433): its OWN factor, MEASURED.  Every other
         # "takes more" row keeps the same form by analogy, ADOPTED.
         if row.side == AffectingSide.FOE and pte._is_per_attack_effect(skill):
-            # 2026-10-10: any other per-attack chance curse (Flora S1) is NOT a status on the enemy here --
+            # a per-attack chance curse outside TARGET_CURSES (none in the catalog since the 2026-10-10 sweep moved
+            # Flora S1 in; the wording-family sweep fails on a new one) is NOT a status on the enemy here --
             # Channels._build_mods applies it through the army engine's per-attack guardrail (owner rule 2026-10-01,
             # pvp_turn_engine._apply_per_attack_row_to_mods), unchanged; the label says what the engine does
             return ("per-attack curse: each class that rolled it deals +x % on its NORMAL attack against the row's "
@@ -663,6 +1107,10 @@ def channel_of(skill, row, level_row_=None, level=None) -> tuple:
     if row.attribute in (SkillAttribute.DAMAGE_DEALT, SkillAttribute.CRIT_RATE):
         if amount < 0:
             return ("damage-dealt cut: its own pooled divisor", "ADOPTED")
+        if key in NORMAL_ATTACK_ROWS and row.damage_category == DamageCategory.NORMAL:
+            # FAMILY 4 (2026-10-10 sweep): "normal attack damage +x" -- MEASURED normal-only for Reina S1 (G04)
+            return ("normal-attack damage increase (FAMILY 4): the NORMAL channel of the damage-dealt pile, 1 + sum -- "
+                    "never a burst", NORMAL_ATTACK_ROWS[key][0])
         # LabMods (2026-10-08): one added pile per (side, class, channel); MEASURED for copies of one joiner skill
         # (R09 / R10), ADOPTED across sources -- the row's own status stays ADOPTED
         return ("damage-dealt increase: one pile per (side, class, channel), 1 + sum", "ADOPTED")
@@ -711,8 +1159,9 @@ class LabMods(pte._Mods):
     skill_curse: dict = field(default_factory=dict)
 
     def add_curse(self, side, troop, target_troop, value, category=DamageCategory.BOTH):
-        """One rolled TARGET CURSE (2026-10-10): the hits of (side, troop) on target_troop this turn x (1 + value), on
-        the row's channels -- a product, the damage-taken form (MEASURED: Gwen x Mia multiply, M06)."""
+        """One rolled TARGET CURSE (2026-10-10: Mia S1, Flora S1) or one NEXT-ATTACK RIDER (the 2026-10-10 sweep: Gwen
+        S2, Vulcanus S2) this turn: the hits of (side, troop) on target_troop x (1 + value), on the row's channels -- a
+        product, the damage-taken form (MEASURED: Gwen x Mia multiply, M06)."""
         key = (side, troop, target_troop)
         for pre, cats in (("normal", (DamageCategory.BOTH, DamageCategory.NORMAL)),
                           ("skill", (DamageCategory.BOTH, DamageCategory.SKILLS))):
@@ -796,6 +1245,8 @@ class Channels:
         self.triggers: dict = {}            # (side, role, hero, slot) -> fire events (a report's "Triggered" count)
         self.extra_rows = None              # R4: callable(mods, turn) adding the T12 rows (troops.TroopLayer.inject)
         self.extra_attacks: dict = {}       # 2026-10-09: (side, TroopType) -> X of this turn's extra attacks
+        self.riders: list = []              # 2026-10-10: this turn's next-attack riders [(skill, dealer class, rows)]
+        self.pending_riders: list = []      # riders fired by a side's last attacker: its next attack is next turn
         for name in ("att", "def"):
             spec = specs.get(name)
             if spec is not None:
@@ -841,12 +1292,10 @@ class Channels:
             if not rows:
                 return
         who = f"{side} {e.role} {e.hero} {slot}"
-        key = (e.hero.casefold(), slot)
-        if any(_retag_both(key, r) for r in rows):
-            # 2026-10-09 (RETAGGED_BOTH): "increasing damage dealt by" is Jasser / Jessie's wording -- both channels
-            rows = tuple(replace(r, damage_category=DamageCategory.BOTH) if _retag_both(key, r) else r for r in rows)
-            self.prov.rule(f"{who}: its damage-dealt increases read on BOTH channels (the catalog tags them Normal)",
-                           "ADOPTED", f"by wording: {RETAGGED_BOTH[key]}")
+        # 2026-10-09 RETAGGED_BOTH and the 2026-10-10 wording families: the catalog rows as the lab reads them
+        rows, notes = lab_rows(e.hero, slot, rows)
+        for rule, status, evidence in notes:
+            self.prov.rule(f"{who}: {rule}", status, evidence)
         if not rows:
             text = pte._display_skill_effects().get((e.hero.casefold(), slot), "").lower()
             if any(w in text for w in _BATTLE_WORDS) and not spec.only_lab_kit_rows:
@@ -995,13 +1444,20 @@ class Channels:
                 self._rules_extra(b)
             if is_extra_attack(b.skill):
                 self._rules_extra_attack(b)
+            if any(is_next_attack_rider(b.skill, r) for r in b.skill.rows):
+                self._rules_rider(b)                           # 2026-10-10: FAMILY 1, "next attack" riders
+            if key in NORMAL_ATTACK_ROWS and not b.skill.is_widget:
+                status, why = NORMAL_ATTACK_ROWS[key]
+                self.prov.rule(f"{b.skill.side} {b.skill.owner} {b.skill.slot}: 'normal attack damage' -- the NORMAL "
+                               "channel of the damage-dealt pile, never a burst (FAMILY 4)", status, why)
         self._rules_lifts()
 
     # ------------------------------------------------------------------ 2026-10-10: target curses
     def _rules_curse(self, b):
-        """Provenance of a TARGET CURSE (`TARGET_CURSES`): the form MEASURED, the own-class coverage ADOPTED, the
-        cross-class coverage OPEN (the engine: not, ASSUMED), the chance arithmetic at face value ASSUMED (the measured
-        factor is never fitted), copies ADOPTED from the measured convention for chance copies."""
+        """Provenance of a TARGET CURSE (`TARGET_CURSES`): the form MEASURED for Mia S1 (ADOPTED by wording for Flora
+        S1), the own-class coverage ADOPTED, the cross-class coverage OPEN (the engine: not, ASSUMED), the chance
+        arithmetic at face value ASSUMED (the measured factor is never fitted), copies: one shared status, MEASURED for
+        Flora S1 (the G-series), ADOPTED for the others."""
         sk = b.skill
         key = (sk.owner.casefold(), sk.slot)
         spec = TARGET_CURSES[key]
@@ -1009,7 +1465,7 @@ class Channels:
         x = sorted({pte._row_amount(b.level_rows[id(r)]) for r in sk.rows if is_target_curse(sk, r)})
         self.prov.rule(f"{who}: a TARGET CURSE -- a target-damage-taken increase, its own factor on the cursed class's "
                        "damage, normal hits and bursts (the Kills-row credit) alike, multiplying Gwen S1's factor and "
-                       "the damage-dealt pile", "MEASURED", spec["form"])
+                       "the damage-dealt pile", spec.get("status", "MEASURED"), spec["form"])
         self.prov.rule(f"{who}: a rolled curse covers the rolling class's own hits on the struck class for the rest of "
                        "the turn -- its normal attack, its extra attack and its bursts", "ADOPTED",
                        f"the text ({spec['text']}): the curse rides on the attack that rolled it; brief 2026-10-10")
@@ -1019,15 +1475,33 @@ class Channels:
         self.prov.rule(f"{who}: the chance arithmetic at face value -- each attacking class rolls on its attack event, "
                        f"once per turn, a roll worth the text's {'/'.join(f'{v:.0%}' for v in x)} at level {b.level} "
                        "(EV 1 + p x on that class's hits); the measured factor is not fitted", "ASSUMED",
-                       CHANCE_FACE_VALUE_OPEN.get(key, "no battle measured this skill's size"))
+                       CHANCE_FACE_VALUE_OPEN.get(key, spec.get("size", "no battle measured this skill's size")))
         copies = [o for o in self.built if pte._status_key(o.skill) == pte._status_key(sk)]
         if len(copies) > 1:
             self.prov.rule(f"{who}: its {len(copies)} copies roll independently for each attacking class and share one "
                            "status -- a class is cursed when any copy rolled for it (1 - (1 - p)^k), the curse "
-                           "applied once", "ADOPTED",
+                           "applied once", "MEASURED" if key in SHARED_STATUS_MEASURED else "ADOPTED",
                            "MEASURED for Flora S1 (Flora ladder G-series 2026-09-30: per-copy independent rolls, one "
                            "shared status -- 52 / 44 / 41 / 39 turns; additive and multiplicative stacking rejected); "
                            "the convention for chance copies")
+
+    # ------------------------------------------------------------------ 2026-10-10: next-attack riders
+    def _rules_rider(self, b):
+        """Provenance of a NEXT-ATTACK RIDER (FAMILY 1, kind "next_attack": Gwen S2, Vulcanus S2)."""
+        sk = b.skill
+        spec = TARGET_DT_ROWS[(sk.owner.casefold(), sk.slot)]
+        who = f"{sk.side} {sk.owner} {sk.slot}"
+        x = sorted({pte._row_amount(b.level_rows[id(r)]) for r in sk.rows if is_next_attack_rider(sk, r)})
+        self.prov.rule(f"{who}: its 'next attack' rider ({'/'.join(f'{v:.1%}' for v in x)} at level {b.level}) is a "
+                       "target damage-taken factor of its own on the side's NEXT attack event after the one that fired "
+                       "it -- that class's hits on the target, the normal hit and the bursts on its event, both "
+                       "channels; not the firing skill's own packet", spec["status"],
+                       f"by wording: {spec['text']} -- FAMILY 1's factor path (MEASURED Gwen S1 / Mia S1) with the "
+                       f"stated duration, one attack; {spec['note']}; brief 2026-10-10")
+        self.prov.rule("the next attack event is the next class in the side's attack order (Infantry, Lancer, Marksman) "
+                       "that attacks this turn, else the first class that attacks next turn", "ASSUMED",
+                       "the order of pvp_turn_engine's attack counter (_trigger_count_for_skill, TriggerUnit.ATTACKS); "
+                       "no battle reads which attack carries the rider")
 
     # ------------------------------------------------------------------ 2026-10-09: extra damage, extra attacks
     def _extra_classes(self, b) -> set:
@@ -1095,28 +1569,40 @@ class Channels:
         key = (sk.owner.casefold(), sk.slot)
         spec = EXTRA_ATTACK_SKILLS[key]
         n = int(pte._skill_frequency(sk) or 1)
+        prob = pte._skill_probability(sk)
         x = sorted({pte._row_amount(b.level_rows[id(r)]) for r in sk.rows})
         who = f"{sk.side} {sk.owner} {sk.slot}"
-        self.prov.rule(f"{who}: an EXTRA ATTACK of each firing class every {n} turns (first at turn {n}), "
+        # 2026-10-10 sweep (FAMILY 5): Reina S3 is gated by the text's chance on each Lancer attack event
+        when = (f"on a {prob:.0%} chance per its attack event (the army engine's per-attack roll)" if prob < 1.0
+                else f"every {n} turns (first at turn {n})")
+        self.prov.rule(f"{who}: an EXTRA ATTACK of each firing class {when}, "
                        f"{'/'.join(f'{v:.0%}' for v in x)} of the class's normal event at level {b.level} -- the law "
                        "rate x the damage-dealt pile x the damage-taken factors x (1 + the extra-damage pile's "
                        "kill-dash members active that turn); credited to the normal attack (no packet)",
                        "MEASURED" if b.level in spec["measured_levels"] else "ADOPTED",
-                       spec["evidence"] if b.level in spec["measured_levels"]
+                       spec["evidence"] if b.level in spec["measured_levels"] or not spec["measured_levels"]
                        else f"the text's ladder at level {b.level}; MEASURED at level(s) {spec['measured_levels']}: "
                             + spec["evidence"])
-        self.prov.rule("an extra attack leaves the extra-damage bursts alone (no burst of its own, no lift)", "MEASURED",
-                       "Aisling S3 per firing x0.988 with Wayne L3 (G07 2026-10-09), x0.995 with Wayne L4 and x1.005 "
-                       "with two Wayne L4 copies (M09 / M08 More_Joiner_Tests 2026-10-09)")
-        # 2026-10-10 (M09 + G07): replaces "an extra attack does not carry the extra-damage pile" (ADOPTED, 2026-10-09)
-        self.prov.rule("an extra attack carries the extra-damage pile's kill-dash members active that turn, x (1 + P) "
-                       "(Aisling S2 on the burst turns it lands on, a Sonya row), and fires no Kills-row burst of its "
-                       "own", "MEASURED",
-                       "two battles, levels 4 and 3 (more_joiners_fit.py [4]): M09 More_Joiner_Tests 2026-10-09 (Wayne "
-                       "L4 alone) -> 0.216 of a normal Marksman event per turn against 0.8 / 4 = 0.200 (a plain normal "
-                       "attack) and 0.8 / 4 x (1 + 0.30 / 3) = 0.220 (S2's +30 % carried on every third Wayne turn); "
-                       "G07 Gwen_Joiners 2026-10-09 (Wayne L3) -> 0.161 against 0.150 / 0.165; the S3 credit per "
-                       "firing x0.995 / x0.988 (no burst)")
+        if key != ("wayne", "skill_1"):
+            # 2026-10-10 sweep (FAMILY 5): the extra-attack form below is Wayne S1's MEASURED one, by wording here
+            self.prov.rule(f"{who}: its extra attack carries the extra-damage pile's kill-dash members active that "
+                           "turn, x (1 + P), and fires no Kills-row burst of its own (Wayne S1's extra-attack form)",
+                           "ADOPTED", "by wording ('an extra attack, dealing X % damage'); the form MEASURED for Wayne "
+                                      "S1 (G07 / M09 / M08 2026-10-09)")
+        else:
+            self.prov.rule("an extra attack leaves the extra-damage bursts alone (no burst of its own, no lift)",
+                           "MEASURED",
+                           "Aisling S3 per firing x0.988 with Wayne L3 (G07 2026-10-09), x0.995 with Wayne L4 and "
+                           "x1.005 with two Wayne L4 copies (M09 / M08 More_Joiner_Tests 2026-10-09)")
+            # 2026-10-10 (M09 + G07): replaces "an extra attack does not carry the extra-damage pile" (ADOPTED)
+            self.prov.rule("an extra attack carries the extra-damage pile's kill-dash members active that turn, x (1 + "
+                           "P) (Aisling S2 on the burst turns it lands on, a Sonya row), and fires no Kills-row burst "
+                           "of its own", "MEASURED",
+                           "two battles, levels 4 and 3 (more_joiners_fit.py [4]): M09 More_Joiner_Tests 2026-10-09 "
+                           "(Wayne L4 alone) -> 0.216 of a normal Marksman event per turn against 0.8 / 4 = 0.200 (a "
+                           "plain normal attack) and 0.8 / 4 x (1 + 0.30 / 3) = 0.220 (S2's +30 % carried on every "
+                           "third Wayne turn); G07 Gwen_Joiners 2026-10-09 (Wayne L3) -> 0.161 against 0.150 / 0.165; "
+                           "the S3 credit per firing x0.995 / x0.988 (no burst)")
         self.prov.rule("an extra attack is not an attack for the attack counters", "ADOPTED",
                        "MEASURED for King's Bestowal (G07 / G08 2026-10-09: both Gatot S2 counters 903 / 712 with "
                        "Wayne's extra attacks on the defender's Infantry; M07-M10 More_Joiner_Tests 2026-10-09: 696 / "
@@ -1151,6 +1637,10 @@ class Channels:
                     if extra_row(b.skill, row):
                         _add_extra(mods, b.level_rows[id(row)], b.skill)     # Sonya S1: the extra-damage pile
                         continue
+                    if dd_to_class(b.skill, row):
+                        # 2026-10-10 (DAMAGE_DEALT_TO_CLASS): Bradley S2 / Karol S2 -- the damage-dealt pile vs a class
+                        _add_dd_to_class(mods, b.level_rows[id(row)], b.skill)
+                        continue
                     pte._apply_row_to_mods(mods, b.level_rows[id(row)], b.skill, a, d)
         return mods
 
@@ -1179,8 +1669,9 @@ class Channels:
             self.triggers[tk] = self.triggers.get(tk, 0) + len(troops)
             if self.pause_on.get(id(sk)) and pte._skill_pauses_attack(sk):
                 self.paused[sk.side].add(sk.troop or TroopType.INFANTRY)
-            # a NORMAL-channel increase (is_packet_row) is a status row here, so its skill keeps a window
-            if pte._should_track_active_effect(sk, {}) or normal_channel_rows(sk):
+            # a NORMAL-channel increase (is_packet_row) is a status row here, so its skill keeps a window; so is a
+            # FAMILY 2 re-read row (2026-10-10: Gordon S2, Flint S1 -- the army engine's packets)
+            if pte._should_track_active_effect(sk, {}) or normal_channel_rows(sk) or reread_rows(sk):
                 self._add_effect(pte._ActiveEffect(sk, turn, turn + pte._skill_duration(sk) - 1,
                                                    pte._effect_procced_classes(sk, troops)))
         # 2026-10-09 (EXTRA_ATTACK_SKILLS): this turn's extra attacks, X of each firing class (copies each fire)
@@ -1194,7 +1685,43 @@ class Channels:
                 if troop is not None and troop in troops:
                     k = (sk.side, troop)
                     self.extra_attacks[k] = self.extra_attacks.get(k, 0.0) + pte._row_amount(lv[id(row)])
+        # 2026-10-10 (FAMILY 1, "next attack"): which attack event each fired rider lands on
+        self.riders = self._resolve_riders()
         self.mods = self._build_mods(turn)
+
+    def _attackers(self, side: str) -> list:
+        """The classes of `side` that attack this turn, in the attack order (alive at the start of the turn, not
+        paused) -- the order of pvp_turn_engine's attack counter."""
+        own = self.shadow[side]
+        return [t for t in pte.ORDER if own.get(t) is not None and own[t].n > pte.EPS and t not in self.paused[side]]
+
+    def _resolve_riders(self) -> list:
+        """2026-10-10 (FAMILY 1, kind "next_attack": Gwen S2, Vulcanus S2): [(skill, dealer class, level rows)] -- the
+        riders landing on this turn's attack events.  A rider fired on class c's attack event lands on the side's NEXT
+        attack event: the next class after c in the attack order that attacks this turn, else (c was the side's last
+        attacker) the first class that attacks next turn (carried in `pending_riders`).  ASSUMED: the order inside a
+        turn is the army engine's attack-counter order; no battle reads which attack carries the rider."""
+        out, carried, self.pending_riders = [], self.pending_riders, []
+        for sk, rows in carried:
+            nxt = self._attackers(sk.side)
+            if nxt:
+                out.append((sk, nxt[0], rows))
+            else:
+                self.pending_riders.append((sk, rows))     # no class of the side attacks this turn: it waits
+        for sk, troops in self.fired:
+            lv = self.by_id[id(sk)].level_rows
+            rows = [lv[id(r)] for r in sk.rows if is_next_attack_rider(sk, r)]
+            if not rows:
+                continue
+            order = self._attackers(sk.side)
+            for c in troops:
+                at = pte.ORDER.index(c) if c is not None else -1
+                later = [t for t in order if pte.ORDER.index(t) > at]
+                if later:
+                    out.append((sk, later[0], rows))
+                else:
+                    self.pending_riders.append((sk, rows))
+        return out
 
     def _triggers(self, skill, turn):
         own = self.shadow[skill.side]
@@ -1254,11 +1781,16 @@ class Channels:
                     continue
                 if effect.procced_classes:
                     if is_target_curse(effect.skill, row):
-                        _add_curse(mods, lv[id(row)], effect, a, d)    # 2026-10-10: TARGET_CURSES (Mia S1)
+                        _add_curse(mods, lv[id(row)], effect, a, d)    # 2026-10-10: TARGET_CURSES (Mia S1, Flora S1)
                     else:
                         pte._apply_per_attack_row_to_mods(mods, lv[id(row)], effect, a, d)
+                elif dd_to_class(effect.skill, row):
+                    _add_dd_to_class(mods, lv[id(row)], effect.skill)   # 2026-10-10: DAMAGE_DEALT_TO_CLASS
                 else:
                     pte._apply_row_to_mods(mods, lv[id(row)], effect.skill, a, d)
+        for sk, dealer, rows in self.riders:
+            for row in rows:
+                _add_rider(mods, row, sk, dealer, a, d)        # 2026-10-10: FAMILY 1 next-attack riders
         if self.extra_rows is not None:
             self.extra_rows(mods, turn)                 # R4: the T12 rows, pooled with the hero rows
         return mods
@@ -1350,9 +1882,12 @@ class Channels:
             lv = self.by_id[id(sk)].level_rows
             skill_rows = tuple(sk.rows)
             rows = [r for r in skill_rows if is_packet_row(r, skill_rows)]
-            dt_rows = [] if rows else [r for r in skill_rows if pte._is_next_attack_dt_row(r)]
+            # 2026-10-10 (FAMILY 1): a "next attack" rider (Gwen S2, Vulcanus S2) lands on the side's next attack event
+            # (Channels._resolve_riders), never on the firing skill's own packet
+            dt_rows = [] if rows else [r for r in skill_rows if pte._is_next_attack_dt_row(r)
+                                       and not is_next_attack_rider(sk, r)]
             nxt = [lv[id(r)] for r in skill_rows if not is_packet_row(r, skill_rows)
-                   and pte._is_next_attack_dt_row(r)]
+                   and pte._is_next_attack_dt_row(r) and not is_next_attack_rider(sk, r)]
             for troop in troops or [sk.troop]:
                 srcs = ([troop] if troop is not None and own.get(troop) is not None
                         else [t for t, st in own.items() if st.n > pte.EPS])
