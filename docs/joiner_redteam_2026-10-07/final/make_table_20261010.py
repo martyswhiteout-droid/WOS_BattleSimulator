@@ -46,9 +46,9 @@ FACTS = [
      ["Viveca S3 gives Marksmen 10 percent", "Dominic S1 20 percent all, Dominic S3 15 percent Infantry and Marksmen, Viveca S3 Marksmen 10",
       "Aisling S1 20 percent all, Estrella S3 25 percent Lancers", "Dominic S1 and S3 as in S2, Hank S2 25 percent one turn in five"], []),
     ("SONYA", "Sonya", "all troops deal 20 percent more Damage; the wording is 'increasing Damage', not 'damage dealt'",
-     "the captain's charm Lethality sub-pile: diluted by the captain's charms, not by any hero row; see Table 3b",
-     "SUPPORTED (four clocks on two days, 2026-10-10); controls pending",
-     ["the captain's charms, size unknown", "the captain's charms, size unknown", "the captain's charms, size unknown", "the captain's charms, size unknown"], ["5"]),
+     "a pile fed by the captain's pet Lethality bonus, not any hero row; her extra multiplier shrinks as that pile grows; see Table 3b",
+     "SUPPORTED (four clocks on two days, 2026-10-10); which pet component is OPEN",
+     ["the captain's pet component, size unknown", "the captain's pet component, size unknown", "the captain's pet component, size unknown", "the captain's pet component, size unknown"], ["5"]),
     ("Reina normal +30 (pooled with DD)", "Reina", "all troops deal 30 percent more NORMAL attack damage",
      "normal hits only; never reaches skill bursts", "MEASURED (normal-only)",
      ["Viveca S3 Marksmen 10 percent; Ursar S3 bursts untouched", "Dominic S1 and S3, Viveca S3; Dominic S2 bursts untouched",
@@ -132,15 +132,17 @@ NOTES = {
          "there, not 1.25; that two cuts from different heroes add rather than multiply is the model's assumption, taken "
          "from the measured stat copies (Rufus pair, Norah copies), not a Hendrik measurement.",
     "5": "Sonya's wording is 'increasing Damage', not 'damage dealt'. On 9 October she delivered 1.186 (level 5) and 1.149 "
-         "(level 4) on the clock; on 10 October, after the captain's chief-gear and charm upgrade and with no hero row changed, "
-         "1.122 and 1.102. Readings A and B and an own factor all predict the same numbers on both days, so the drop itself "
-         "rejects all three. One pile size per day explains all four clocks: she adds her points into a pile that held 7.5 "
-         "percent on the 9th and about 60 percent on the 10th, and the growth equals the 53 Marksman Lethality points the "
-         "charms added. The same two sizes reproduce the garrison's 52 percent speed-up between the days, which a single "
-         "additive panel cannot. Reading C: the panel sums every source, the battle composes the charm Lethality as its own "
-         "multiplicative sub-pile, and Sonya adds into that sub-pile. Her value therefore depends on the captain's charms, "
-         "not on Dominic or Aisling. The specials popup is empty. Controls to fight: Jasser alone, a Lethality flag alone, "
-         "Gwen alone, Sonya with the Lethality flag. The lab engine still encodes reading B until then.",
+         "(level 4) on the clock; on 10 October, after the captain's PET upgrade and with no hero row and no charm changed, "
+         "1.122 and 1.102. Readings A and B and an own factor all predict the same numbers on both days, so the drop rejects "
+         "all three. One pile size per day explains all four clocks: she adds her 20 points into a pile that held 7.5 percent "
+         "on the 9th and about 60 percent on the 10th, and the growth equals the 53 Marksman Lethality points the pet upgrade "
+         "added. The same two sizes reproduce the garrison's 52 percent speed-up between the days, which one additive panel "
+         "pile cannot (it gives 8.5). The pile is not the whole pet Lethality bonus (0.58 then, 1.11 now); which component it "
+         "is stays open. Nothing gets weaker: her 20 points are fixed and the pile around them grew, so the extra multiplier "
+         "she adds on top fell while the side got stronger, exactly as a second Lethality flag beside Hank is worth 1.20 and "
+         "not 1.25. Gwen (1.20 both days) and Blanchette (1.25 beside Gwen on 10 October) are not touched by the pets: own "
+         "factor and hero Lethality pile respectively. Forward formula for any captain: (1 + pet component + 0.20) over "
+         "(1 + pet component). The lab engine still encodes reading B.",
     "6": "Reina moves normal hits only (G04: the Aisling burst stayed at 1.000 under plus 25 percent). Whether she pools with "
          "Jessie's damage-dealt pile or stands alone is not measured; the table uses the pooled (lower) reading. Her own-pool "
          "reading would be 17, 17, 15 and 26 percent.",
@@ -224,11 +226,11 @@ def gains_table(reading="divisor"):
 
 def sonya_table():
     lines = ["| Reading | Status | S1 rally | S2 rally | S3 garrison | S4 softener |", "|---|---|---|---|---|---|"]
-    lines.append("| A, Jessie's damage-dealt pile, 20 points | rejected 2026-10-10: her value fell when the captain's charms rose, hero rows unchanged | "
+    lines.append("| A, Jessie's damage-dealt pile, 20 points | rejected 2026-10-10: her multiplier fell when the captain's pets rose, hero rows unchanged | "
                  + " | ".join(pct(SONYA[s][SONYA_A]["robust_divisor"]) for s in SETS) + " |")
     lines.append("| B, the captain's extra-damage pile | rejected 2026-10-10, same reason | "
                  + " | ".join(pct(SONYA[s][SONYA_B]["robust_divisor"]) for s in SETS) + " |")
-    lines.append("| C, the captain's charm Lethality sub-pile, measured 1.12 beside Mr Garvey's charms | SUPPORTED, shown in Table 3; smaller beside stronger charms | "
+    lines.append("| C, a pile fed by the captain's pet Lethality bonus, measured 1.12 beside Mr Garvey's pets | SUPPORTED, shown in Table 3; smaller beside a bigger pet component | "
                  + " | ".join(pct(SONYA[s][SONYA_C]["robust_divisor"]) for s in SETS) + " |")
     return "\n".join(lines)
 

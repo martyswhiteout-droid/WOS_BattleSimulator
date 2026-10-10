@@ -1536,6 +1536,25 @@ on the 9th (1.198 burst, G02) and today. MEASURED.
   setup (any level, level stated), and the owner's charm screen (Marksman Lethality from charms, today and if known
   on the 9th: the sub-pile says about 60 % and 7.5 %).
 
+**Correction and two more rungs (2026-10-10 afternoon, owner screens).** (1) The upgrade between the 9th and the 10th was
+PETS, not charms (owner; the chief-gear / charm screens of 00:16 on the 9th and of today are identical). Pet Stat Bonuses
+today: Marksman Lethality +110.82 %, Marksman Health +105.58 %, Infantry Lethality / Health +108.87 / +104.47, Lancer
++108.49 / +109.02, Troops' Attack / Defense +230.22 each. Bonus Overview (city): Marksman Lethality 443.57 %, Attack
+337.50 %, Health 382.08 %, Defense 271.75 %; the battle panel (578.6) exceeds the city overview by 135 points (hero block
+and the rest). Everything written above as "charm sub-pile" reads "a pile fed by the pet Lethality upgrade". It is NOT the
+whole pet Lethality bonus: Sonya's pile is 0.075 on the 9th and ~0.60 today against pet Lethality 0.576 and 1.108 on those
+days (a constant 0.50-0.51 of the pet bonus sits elsewhere, in the big pile); if the whole pet bonus were her pile she would
+read 1.127 on the 9th (observed 1.186). Which component of the pet bonus she shares is OPEN.
+(2) Blanchette L5 added beside A A Ron's Gwen L4 (14:25:48, panels identical to E02; TaMouThee's Blanchette): 166 turns /
+55 firings / 238 kills -> x1.500 on the clock, x1.522 on the burst; Gwen's measured 1.2029 divided out: Blanchette =
+x1.247 on the clock, x1.265 on the burst, against 1.25 for an own hero Lethality pile and 1.156 if hero Lethality rows
+shared Sonya's pile. MEASURED: hero Lethality rows have their own pile and are NOT diluted by the captain's pets
+(Mr Garvey's pet Marksman Lethality is +110 %); Gwen x Blanchette is the product (1.504 predicted, 1.500 observed). The
+joiner table's stat flags stand. Sonya is therefore not a Lethality skill either.
+(3) Joiner verdict: Sonya is strictly inferior to Gwen (1.20 at L4 on any captain, both days) and to Jessie / Jasser
+(1.24 beside Aisling) and to a Lethality flag (1.25): at best 1.20 beside a captain whose pet component is empty, 1.19 on
+Mr Garvey on the 9th, 1.12 today.
+
 ## 7. Open items
 
 - Encoding consistency (flagged in audit, not yet resolved): "X deals +N% to

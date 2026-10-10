@@ -496,3 +496,11 @@ alone, Sonya + Lethality flag) requested; engine mismatch (one-pile panel foldin
 main cell = reading C run as an own x1.12 (8 / 8 / 8 / 12 percent); Table 3b shows A, B, C. Overlap cells no longer use
 "as X" shorthand (the owner read "Ahmose as Wu Ming" as "the same skill"); Note 11 states Ahmose's measured kit (divisor,
 5-turn cadence, one status across copies, the pause) and why he is 8 percent beside Seigel S3 and Estrella S3 in S3.
+
+**Section 13 addendum 5 (2026-10-10, later): pets, not charms; Blanchette full value; Sonya inferior to Gwen.** The owner's
+upgrade was pets (charm screens identical on both days; Pet Stat Bonuses: Marksman Lethality +110.82 %). Sonya's pile
+(0.075 -> 0.60) is one component of the pet Lethality bonus, not the whole of it (0.576 -> 1.108): identity OPEN. Blanchette
+L5 beside Gwen L4 on the E02 setup: 166 / 55 / 238 -> Blanchette = 1.247 clock / 1.265 burst after Gwen, i.e. the full
+1.25: hero Lethality rows have their own pile, undiluted by pets; the table's stat flags stand. Verdict: Sonya at best
+equals a level-4 Gwen and is below Gwen L5 (1.25), Jessie (1.24 beside Aisling) and any Lethality flag (1.25); she stays
+out of every four. Table: Sonya's row reads "pet component" instead of "charm"; numbers unchanged (8 / 8 / 8 / 12).
