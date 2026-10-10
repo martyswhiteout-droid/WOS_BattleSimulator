@@ -1,0 +1,546 @@
+[
+ {
+  "dominic_s2": 0.6,
+  "own": "5-1-4",
+  "pair": "beside Seigel and Viveca",
+  "joiners": "captains only",
+  "ursar_divisor": -0.7825650339421989,
+  "dominic_divisor": -0.7976754693417242,
+  "diff_divisor": 0.01511043539952528,
+  "diff_mean_divisor": 0.01699363321459646,
+  "joiners_u": [],
+  "joiners_d": [],
+  "ursar_signed": -0.9509073101528787,
+  "dominic_signed": -1.0228348196292285,
+  "diff_signed": 0.07192750947634985,
+  "diff_mean_signed": 0.07287257303771455
+ },
+ {
+  "dominic_s2": 0.6,
+  "own": "5-1-4",
+  "pair": "beside Seigel and Viveca",
+  "joiners": "plus Gwen, Mia, Hendrik, Hank-type",
+  "ursar_divisor": -0.23124369861817862,
+  "dominic_divisor": -0.2026218238594898,
+  "diff_divisor": -0.028621874758688826,
+  "diff_mean_divisor": -0.026662917012272053,
+  "joiners_u": [
+   "Gwen",
+   "Mia",
+   "Ligeia",
+   "Hank"
+  ],
+  "joiners_d": [
+   "Gwen",
+   "Mia",
+   "Ligeia",
+   "Hank"
+  ],
+  "ursar_signed": -0.37104030103967145,
+  "dominic_signed": -0.4341926538479912,
+  "diff_signed": 0.06315235280831977,
+  "diff_mean_signed": 0.06420313759140922
+ },
+ {
+  "dominic_s2": 0.6,
+  "own": "5-1-4",
+  "pair": "beside Seigel and Viveca",
+  "joiners": "plus Gwen, Mia, Hendrik, Jessie",
+  "ursar_divisor": -0.21091075719207877,
+  "dominic_divisor": -0.24141417162431716,
+  "diff_divisor": 0.03050341443223839,
+  "diff_mean_divisor": 0.03196487735286735,
+  "joiners_u": [
+   "Gwen",
+   "Mia",
+   "Ligeia",
+   "Jessie"
+  ],
+  "joiners_d": [
+   "Gwen",
+   "Mia",
+   "Ligeia",
+   "Jessie"
+  ],
+  "ursar_signed": -0.3507602741593597,
+  "dominic_signed": -0.4732129884378918,
+  "diff_signed": 0.1224527142785321,
+  "diff_mean_signed": 0.12281081928494203
+ },
+ {
+  "dominic_s2": 0.6,
+  "own": "5-1-4",
+  "pair": "beside Hank and Viveca",
+  "joiners": "captains only",
+  "ursar_divisor": -0.9073017473021678,
+  "dominic_divisor": -0.9224412204388444,
+  "diff_divisor": 0.015139473136676518,
+  "diff_mean_divisor": 0.016298400728529283,
+  "joiners_u": [],
+  "joiners_d": [],
+  "ursar_signed": -1.1386682896034823,
+  "dominic_signed": -1.1324401902201031,
+  "diff_signed": -0.006228099383379204,
+  "diff_mean_signed": -0.004321554819284312
+ },
+ {
+  "dominic_s2": 0.6,
+  "own": "5-1-4",
+  "pair": "beside Hank and Viveca",
+  "joiners": "plus Gwen, Mia, Hendrik, Hank-type",
+  "ursar_divisor": -0.373845923559196,
+  "dominic_divisor": -0.3546409424712258,
+  "diff_divisor": -0.019204981087970197,
+  "diff_mean_divisor": -0.018019851096235495,
+  "joiners_u": [
+   "Gwen",
+   "Mia",
+   "Ligeia",
+   "Hervor"
+  ],
+  "joiners_d": [
+   "Gwen",
+   "Mia",
+   "Ligeia",
+   "Hervor"
+  ],
+  "ursar_signed": -0.5768817037918631,
+  "dominic_signed": -0.57100001387152,
+  "diff_signed": -0.005881689920343103,
+  "diff_mean_signed": -0.0038114668604778412
+ },
+ {
+  "dominic_s2": 0.6,
+  "own": "5-1-4",
+  "pair": "beside Hank and Viveca",
+  "joiners": "plus Gwen, Mia, Hendrik, Jessie",
+  "ursar_divisor": -0.3411849174461083,
+  "dominic_divisor": -0.3702248779335066,
+  "diff_divisor": 0.02903996048739832,
+  "diff_mean_divisor": 0.0293907090443008,
+  "joiners_u": [
+   "Gwen",
+   "Mia",
+   "Ligeia",
+   "Jessie"
+  ],
+  "joiners_d": [
+   "Gwen",
+   "Mia",
+   "Ligeia",
+   "Jessie"
+  ],
+  "ursar_signed": -0.5441765511923236,
+  "dominic_signed": -0.586606156802808,
+  "diff_signed": 0.04242960561048448,
+  "diff_mean_signed": 0.04360273993789515
+ },
+ {
+  "dominic_s2": 0.6,
+  "own": "5-2-3",
+  "pair": "beside Seigel and Viveca",
+  "joiners": "captains only",
+  "ursar_divisor": -0.7716959761013363,
+  "dominic_divisor": -0.7982522447946061,
+  "diff_divisor": 0.02655626869326977,
+  "diff_mean_divisor": 0.02856885158603384,
+  "joiners_u": [],
+  "joiners_d": [],
+  "ursar_signed": -0.9403835634752148,
+  "dominic_signed": -1.0234760162476488,
+  "diff_signed": 0.08309245277243404,
+  "diff_mean_signed": 0.08427852101583544
+ },
+ {
+  "dominic_s2": 0.6,
+  "own": "5-2-3",
+  "pair": "beside Seigel and Viveca",
+  "joiners": "plus Gwen, Mia, Hendrik, Hank-type",
+  "ursar_divisor": -0.22067160383045575,
+  "dominic_divisor": -0.20323668676566842,
+  "diff_divisor": -0.017434917064787336,
+  "diff_mean_divisor": -0.015189929896880214,
+  "joiners_u": [
+   "Gwen",
+   "Mia",
+   "Ligeia",
+   "Hank"
+  ],
+  "joiners_d": [
+   "Gwen",
+   "Mia",
+   "Ligeia",
+   "Hank"
+  ],
+  "ursar_signed": -0.3606298862782443,
+  "dominic_signed": -0.4347982321427027,
+  "diff_signed": 0.07416834586445836,
+  "diff_mean_signed": 0.07550005427882944
+ },
+ {
+  "dominic_s2": 0.6,
+  "own": "5-2-3",
+  "pair": "beside Seigel and Viveca",
+  "joiners": "plus Gwen, Mia, Hendrik, Jessie",
+  "ursar_divisor": -0.19784031535854504,
+  "dominic_divisor": -0.23865981839064027,
+  "diff_divisor": 0.04081950303209522,
+  "diff_mean_divisor": 0.042415241512133814,
+  "joiners_u": [
+   "Gwen",
+   "Mia",
+   "Ligeia",
+   "Jessie"
+  ],
+  "joiners_d": [
+   "Gwen",
+   "Mia",
+   "Ligeia",
+   "Jessie"
+  ],
+  "ursar_signed": -0.33798059629299027,
+  "dominic_signed": -0.4705752705039639,
+  "diff_signed": 0.13259467421097365,
+  "diff_mean_signed": 0.13309330828934512
+ },
+ {
+  "dominic_s2": 0.6,
+  "own": "5-2-3",
+  "pair": "beside Hank and Viveca",
+  "joiners": "captains only",
+  "ursar_divisor": -0.8954397210547358,
+  "dominic_divisor": -0.9225924158833352,
+  "diff_divisor": 0.02715269482859939,
+  "diff_mean_divisor": 0.02761987373990582,
+  "joiners_u": [],
+  "joiners_d": [],
+  "ursar_signed": -1.1270009127343246,
+  "dominic_signed": -1.1325481419391183,
+  "diff_signed": 0.00554722920479378,
+  "diff_mean_signed": 0.0070598680608906506
+ },
+ {
+  "dominic_s2": 0.6,
+  "own": "5-2-3",
+  "pair": "beside Hank and Viveca",
+  "joiners": "plus Gwen, Mia, Hendrik, Hank-type",
+  "ursar_divisor": -0.3622442796037538,
+  "dominic_divisor": -0.3547079208116737,
+  "diff_divisor": -0.0075363587920801445,
+  "diff_mean_divisor": -0.006922238985450413,
+  "joiners_u": [
+   "Gwen",
+   "Mia",
+   "Ligeia",
+   "Hervor"
+  ],
+  "joiners_d": [
+   "Gwen",
+   "Mia",
+   "Ligeia",
+   "Hervor"
+  ],
+  "ursar_signed": -0.5650251513304946,
+  "dominic_signed": -0.5710558419296629,
+  "diff_signed": 0.006030690599168276,
+  "diff_mean_signed": 0.007548194283039711
+ },
+ {
+  "dominic_s2": 0.6,
+  "own": "5-2-3",
+  "pair": "beside Hank and Viveca",
+  "joiners": "plus Gwen, Mia, Hendrik, Jessie",
+  "ursar_divisor": -0.3276073043573933,
+  "dominic_divisor": -0.3669986551379263,
+  "diff_divisor": 0.03939135078053296,
+  "diff_mean_divisor": 0.03952199443502091,
+  "joiners_u": [
+   "Gwen",
+   "Mia",
+   "Ligeia",
+   "Jessie"
+  ],
+  "joiners_d": [
+   "Gwen",
+   "Mia",
+   "Ligeia",
+   "Jessie"
+  ],
+  "ursar_signed": -0.530434907535274,
+  "dominic_signed": -0.5833423597930155,
+  "diff_signed": 0.052907452257741516,
+  "diff_mean_signed": 0.053994216107608406
+ },
+ {
+  "dominic_s2": 0.0,
+  "own": "5-1-4",
+  "pair": "beside Seigel and Viveca",
+  "joiners": "captains only",
+  "ursar_divisor": -0.7825650339421989,
+  "dominic_divisor": -0.825010627090891,
+  "diff_divisor": 0.04244559314869212,
+  "diff_mean_divisor": 0.057536981742262516,
+  "joiners_u": [],
+  "joiners_d": [],
+  "ursar_signed": -0.9509073101528787,
+  "dominic_signed": -1.0501121276780292,
+  "diff_signed": 0.09920481752515053,
+  "diff_mean_signed": 0.1132998210173164
+ },
+ {
+  "dominic_s2": 0.0,
+  "own": "5-1-4",
+  "pair": "beside Seigel and Viveca",
+  "joiners": "plus Gwen, Mia, Hendrik, Hank-type",
+  "ursar_divisor": -0.23124369861817862,
+  "dominic_divisor": -0.23000359817265037,
+  "diff_divisor": -0.0012401004455282472,
+  "diff_mean_divisor": 0.01387981521270712,
+  "joiners_u": [
+   "Gwen",
+   "Mia",
+   "Ligeia",
+   "Hank"
+  ],
+  "joiners_d": [
+   "Gwen",
+   "Mia",
+   "Ligeia",
+   "Hank"
+  ],
+  "ursar_signed": -0.37104030103967145,
+  "dominic_signed": -0.4614653082116586,
+  "diff_signed": 0.09042500717198715,
+  "diff_mean_signed": 0.10463872060757418
+ },
+ {
+  "dominic_s2": 0.0,
+  "own": "5-1-4",
+  "pair": "beside Seigel and Viveca",
+  "joiners": "plus Gwen, Mia, Hendrik, Jessie",
+  "ursar_divisor": -0.21091075719207877,
+  "dominic_divisor": -0.2697024656706643,
+  "diff_divisor": 0.05879170847858553,
+  "diff_mean_divisor": 0.07352875880375703,
+  "joiners_u": [
+   "Gwen",
+   "Mia",
+   "Ligeia",
+   "Jessie"
+  ],
+  "joiners_d": [
+   "Gwen",
+   "Mia",
+   "Ligeia",
+   "Jessie"
+  ],
+  "ursar_signed": -0.3507602741593597,
+  "dominic_signed": -0.501340612869275,
+  "diff_signed": 0.15058033870991533,
+  "diff_mean_signed": 0.16416956391986193
+ },
+ {
+  "dominic_s2": 0.0,
+  "own": "5-1-4",
+  "pair": "beside Hank and Viveca",
+  "joiners": "captains only",
+  "ursar_divisor": -0.9073017473021678,
+  "dominic_divisor": -0.9494449498106659,
+  "diff_divisor": 0.04214320250849801,
+  "diff_mean_divisor": 0.05602144641985363,
+  "joiners_u": [],
+  "joiners_d": [],
+  "ursar_signed": -1.1386682896034823,
+  "dominic_signed": -1.1592118128163427,
+  "diff_signed": 0.02054352321286035,
+  "diff_mean_signed": 0.035314331844789715
+ },
+ {
+  "dominic_s2": 0.0,
+  "own": "5-1-4",
+  "pair": "beside Hank and Viveca",
+  "joiners": "plus Gwen, Mia, Hendrik, Hank-type",
+  "ursar_divisor": -0.373845923559196,
+  "dominic_divisor": -0.38157884376437357,
+  "diff_divisor": 0.007732920205177574,
+  "diff_mean_divisor": 0.02169083277183409,
+  "joiners_u": [
+   "Gwen",
+   "Mia",
+   "Ligeia",
+   "Hervor"
+  ],
+  "joiners_d": [
+   "Gwen",
+   "Mia",
+   "Ligeia",
+   "Hervor"
+  ],
+  "ursar_signed": -0.5768817037918631,
+  "dominic_signed": -0.5978197252770907,
+  "diff_signed": 0.02093802148522761,
+  "diff_mean_signed": 0.03583929410755671
+ },
+ {
+  "dominic_s2": 0.0,
+  "own": "5-1-4",
+  "pair": "beside Hank and Viveca",
+  "joiners": "plus Gwen, Mia, Hendrik, Jessie",
+  "ursar_divisor": -0.3411849174461083,
+  "dominic_divisor": -0.3976948255018968,
+  "diff_divisor": 0.05650990805578848,
+  "diff_mean_divisor": 0.0699843038187421,
+  "joiners_u": [
+   "Gwen",
+   "Mia",
+   "Ligeia",
+   "Jessie"
+  ],
+  "joiners_d": [
+   "Gwen",
+   "Mia",
+   "Ligeia",
+   "Jessie"
+  ],
+  "ursar_signed": -0.5441765511923236,
+  "dominic_signed": -0.6139443465222589,
+  "diff_signed": 0.06976779532993538,
+  "diff_mean_signed": 0.08411604188588356
+ },
+ {
+  "dominic_s2": 0.0,
+  "own": "5-2-3",
+  "pair": "beside Seigel and Viveca",
+  "joiners": "captains only",
+  "ursar_divisor": -0.7716959761013363,
+  "dominic_divisor": -0.8560656648018002,
+  "diff_divisor": 0.08436968870046391,
+  "diff_mean_divisor": 0.09514985012030497,
+  "joiners_u": [],
+  "joiners_d": [],
+  "ursar_signed": -0.9403835634752148,
+  "dominic_signed": -1.0812044002991454,
+  "diff_signed": 0.14082083682393065,
+  "diff_mean_signed": 0.15074841612824386
+ },
+ {
+  "dominic_s2": 0.0,
+  "own": "5-2-3",
+  "pair": "beside Seigel and Viveca",
+  "joiners": "plus Gwen, Mia, Hendrik, Hank-type",
+  "ursar_divisor": -0.22067160383045575,
+  "dominic_divisor": -0.2610338403791453,
+  "diff_divisor": 0.040362236548689534,
+  "diff_mean_divisor": 0.05139774434261493,
+  "joiners_u": [
+   "Gwen",
+   "Mia",
+   "Ligeia",
+   "Hank"
+  ],
+  "joiners_d": [
+   "Gwen",
+   "Mia",
+   "Ligeia",
+   "Hank"
+  ],
+  "ursar_signed": -0.3606298862782443,
+  "dominic_signed": -0.4925125431558565,
+  "diff_signed": 0.1318826568776122,
+  "diff_mean_signed": 0.14197349422533767
+ },
+ {
+  "dominic_s2": 0.0,
+  "own": "5-2-3",
+  "pair": "beside Seigel and Viveca",
+  "joiners": "plus Gwen, Mia, Hendrik, Jessie",
+  "ursar_divisor": -0.19784031535854504,
+  "dominic_divisor": -0.2978391723665123,
+  "diff_divisor": 0.09999885700796726,
+  "diff_mean_divisor": 0.11020289492403913,
+  "joiners_u": [
+   "Gwen",
+   "Mia",
+   "Ligeia",
+   "Jessie"
+  ],
+  "joiners_d": [
+   "Gwen",
+   "Mia",
+   "Ligeia",
+   "Jessie"
+  ],
+  "ursar_signed": -0.33798059629299027,
+  "dominic_signed": -0.5294392253120024,
+  "diff_signed": 0.19145862901901212,
+  "diff_mean_signed": 0.20073114358822647
+ },
+ {
+  "dominic_s2": 0.0,
+  "own": "5-2-3",
+  "pair": "beside Hank and Viveca",
+  "joiners": "captains only",
+  "ursar_divisor": -0.8954397210547358,
+  "dominic_divisor": -0.9792055158738424,
+  "diff_divisor": 0.08376579481910662,
+  "diff_mean_divisor": 0.09369975176773604,
+  "joiners_u": [],
+  "joiners_d": [],
+  "ursar_signed": -1.1270009127343246,
+  "dominic_signed": -1.1893563476108016,
+  "diff_signed": 0.06235543487647699,
+  "diff_mean_signed": 0.07305880555458089
+ },
+ {
+  "dominic_s2": 0.0,
+  "own": "5-2-3",
+  "pair": "beside Hank and Viveca",
+  "joiners": "plus Gwen, Mia, Hendrik, Hank-type",
+  "ursar_divisor": -0.3622442796037538,
+  "dominic_divisor": -0.4113862733815948,
+  "diff_divisor": 0.04914199377784095,
+  "diff_mean_divisor": 0.059164178385177124,
+  "joiners_u": [
+   "Gwen",
+   "Mia",
+   "Ligeia",
+   "Hervor"
+  ],
+  "joiners_d": [
+   "Gwen",
+   "Mia",
+   "Ligeia",
+   "Hervor"
+  ],
+  "ursar_signed": -0.5650251513304946,
+  "dominic_signed": -0.6278629387503849,
+  "diff_signed": 0.06283778741989032,
+  "diff_mean_signed": 0.07354419373459203
+ },
+ {
+  "dominic_s2": 0.0,
+  "own": "5-2-3",
+  "pair": "beside Hank and Viveca",
+  "joiners": "plus Gwen, Mia, Hendrik, Jessie",
+  "ursar_divisor": -0.3276073043573933,
+  "dominic_divisor": -0.42486957486352644,
+  "diff_divisor": 0.09726227050613312,
+  "diff_mean_divisor": 0.10672562945182196,
+  "joiners_u": [
+   "Gwen",
+   "Mia",
+   "Ligeia",
+   "Jessie"
+  ],
+  "joiners_d": [
+   "Gwen",
+   "Mia",
+   "Ligeia",
+   "Jessie"
+  ],
+  "ursar_signed": -0.530434907535274,
+  "dominic_signed": -0.6414011106310782,
+  "diff_signed": 0.11096620309580418,
+  "diff_mean_signed": 0.12113562458277699
+ }
+]

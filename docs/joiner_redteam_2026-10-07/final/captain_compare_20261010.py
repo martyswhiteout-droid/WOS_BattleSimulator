@@ -38,10 +38,15 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 URSAR_WIDGET = os.environ.get("URSAR_WIDGET")  # e.g. 0.075 = a level-4 Typhoon Drums (+7.5 % rally Attack) instead of the full 0.15
 if URSAR_WIDGET:
     F.CAPTAINS["Ursar"]["widget"] = {"rally": ("A", float(URSAR_WIDGET))}
+BLOCKS = os.environ.get("BLOCKS")              # "uA,uL,dA,dL": the two captains' own stat blocks (Attack = Defense, Lethality = Health, as 1.0 = 100 %)
+if BLOCKS:
+    uA, uL, dA, dL = (float(x) for x in BLOCKS.split(","))
+    F.GEN[1601] = (uA, uL); F.GEN[1401] = (dA, dL)
+    F.CAPTAINS["Ursar"]["gen"] = 1601; F.CAPTAINS["Dominic"]["gen"] = 1401
 SAME_GEN = os.environ.get("SAME_GEN")          # "stats aside": put both Lancer captains on one generation block
 if SAME_GEN:
     F.CAPTAINS["Ursar"]["gen"] = F.CAPTAINS["Dominic"]["gen"] = int(SAME_GEN)
-OUT = os.path.join(HERE, "results_captain_compare_20261010" + (f"_gen{SAME_GEN}" if SAME_GEN else "") + (f"_ursarwidget{URSAR_WIDGET}" if URSAR_WIDGET else "") + ".json")
+OUT = os.path.join(HERE, "results_captain_compare_20261010" + (f"_gen{SAME_GEN}" if SAME_GEN else "") + (f"_ursarwidget{URSAR_WIDGET}" if URSAR_WIDGET else "") + ("_ownerblocks" if BLOCKS else "") + ".json")
 
 
 def variants(own):
