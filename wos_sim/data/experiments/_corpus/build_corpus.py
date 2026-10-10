@@ -70,6 +70,7 @@ FOLDER_PREFIXES = {
     "Lethality_Attack_Joiners_2026-10-07": None,
     "Gwen_Joiners_2026-10-09": None,  # Type-2: FC5/FC6/FC8 Infantry Crystal Shield; listed outside calibration rows.
     "More_Joiner_Tests_2026-10-09": ("M",),  # Type-2: Crystal Shield; captain/no-captain controls and joiner variations.
+    "TestE_Hendrik_2026-10-10": ("E",),  # Type-2: Crystal Shield; Test E, the Hendrik L4 pair E02 / E03 (+ E01) on the Gatot-free attacker; declared Type-2 records.
     "Gwen_TargetDT_2026-10-08": None,  # Gwen S1 level-2 target-damage-taken joiner vs baseline (G01-G05: baseline, +1 Gwen, +Gwen+Hervor, +2 Reina L1/L2, +Jessie+Jasser+Gwen L2; Type-1, Gatot S2 clock)
     "Ahmose_ViperFormation_2026-10-02": None,  # Viper Formation level 1/2/3 ladder (AV01-AV03, Type-1)
     "ArmyScale_FullPanel_2026-07": None,       # Stage 8R R4b: exp1/2/3a/4/4b/4c/5/7 + X1/X2, full panels (see below)

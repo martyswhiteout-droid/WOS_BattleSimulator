@@ -1,0 +1,15 @@
+﻿Report,Side,Class,Tier,FC (0=no FC; blank=unknown),Count,Owner,Evidence
+E01,attacker,Infantry,1,0,5000,Colonel Mueller,No FC badge; fixed user context
+E01,defender,Infantry,1,8,1,Mr Garvey,Owner statement (FC8); participant row collapsed
+E01,defender,Infantry,1,6,2,A A Ron,FC6 badge visible on A A Ron's expanded class row (E01_4_defender_participants.png)
+E01,defender,Marksman,5,0,10,minimart,Visible troop icon; no FC badge
+E02,attacker,Infantry,1,0,5000,Colonel Mueller,No FC badge; fixed user context
+E02,defender,Infantry,1,8,1,Mr Garvey,Owner statement; participants screen not captured
+E02,defender,Infantry,1,6,1,A A Ron,Owner statement; participants screen not captured
+E02,defender,Infantry,1,5,1,TaMouThee,Owner statement; participants screen not captured
+E02,defender,Marksman,5,0,10,minimart,Visible troop icon; no FC badge
+E03,attacker,Infantry,1,0,5000,Colonel Mueller,No FC badge; fixed user context
+E03,defender,Infantry,1,8,1,Mr Garvey,Owner statement; participants screen not captured
+E03,defender,Infantry,1,6,1,A A Ron,Owner statement; participants screen not captured
+E03,defender,Infantry,1,5,1,TaMouThee,Owner statement; participants screen not captured
+E03,defender,Marksman,5,0,10,minimart,Visible troop icon; no FC badge

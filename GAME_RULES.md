@@ -1472,10 +1472,13 @@ with its OWN baseline. E02 no joiner: 249 turns, Aisling S3 83 firings, 236 kill
   shield's share. Ratios between flags are unaffected; absolute clock predictions behind a shield need the absorb.
 - The S3 Kills row reads 236 in all three battles (13.5 % of the 1,750 kills): a uniform multiplier leaves the credited
   share unchanged, as the credit rule says.
-- OPEN: Gatot shows a fourth skill row on Mr Garvey (101 / 78 / 85 triggers, about 40 % of the turns) that the 9 October
-  OCR did not record; the owner reports no hero or hero-gear change. It cancels in the pair. The new baseline is x1.52
-  faster than M05 while the 12-row panel explains x1.085 (Marksman Lethality): the "Notes on Special Bonuses" popup was
-  not captured; requested.
+- The fourth row under the Gatot card (101 / 78 / 85 triggers, about 40 % of the turns) is the Infantry troop skill
+  Crystal Shield II of the defender's FC Infantry (37.5 % chance of offsetting 36 damage), exactly as the 9 October
+  records carry it (M01-M11: 0.35-0.40 of the turns); not a Gatot skill, not new (an earlier reading of these screens
+  called it new: corrected 2026-10-10). It cancels in the pair. E01 (11:32) is E03 with A A Ron holding TWO FC6 Infantry
+  and TaMouThee absent (FC8 + 2 x FC6 against FC8 + FC6 + FC5), same 207 / 69 / 236. The new baseline is x1.52 faster
+  than M05 while the 12-row panel explains x1.085 (Marksman Lethality; Infantry Defense +1.0 and Lancer Defense +2.5
+  points also moved): the "Notes on Special Bonuses" popup was not captured; OPEN, requested.
 
 ## 7. Open items
 

@@ -1,0 +1,9 @@
+﻿Report,Owner,Hero,Contributing S1 level,Skill,Effect at this level,Triggers (unreported),Kills (unreported),Evidence,Test heading
+E01,[RTS]minimart,,,,,,,fixed setup / no added hero,1x Level 4 Hendrik (A A Ron holds two Infantry)
+E01,[RTS]A A Ron,Hendrik,4,Worm's Ravage,Reduces all enemy troops' Defense by 20%.,,,owner statement (level) + visible hero flag on the participants screen,1x Level 4 Hendrik (A A Ron holds two Infantry)
+E02,[RTS]minimart,,,,,,,fixed setup / no added hero,No joiners (baseline of the Hendrik pair)
+E02,[RTS]A A Ron,,,,,,,fixed setup / no added hero,No joiners (baseline of the Hendrik pair)
+E02,[RTS]TaMouThee,,,,,,,fixed setup / no added hero,No joiners (baseline of the Hendrik pair)
+E03,[RTS]minimart,,,,,,,fixed setup / no added hero,1x Level 4 Hendrik
+E03,[RTS]TaMouThee,,,,,,,fixed setup / no added hero,1x Level 4 Hendrik
+E03,[RTS]A A Ron,Hendrik,4,Worm's Ravage,Reduces all enemy troops' Defense by 20%.,,,owner statement (hero and level); participants screen not captured,1x Level 4 Hendrik

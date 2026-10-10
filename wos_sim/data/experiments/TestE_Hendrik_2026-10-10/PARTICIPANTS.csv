@@ -1,0 +1,12 @@
+﻿Report,Side,Player,Captain,Troops,Kills,Power loss,Flag hero,Joiner S1 level,Troop class,Troop tier,FC (blank=unknown or no FC),Class row visible
+E01,defender,[RTS]Mr Garvey,True,1,12,0,Gatot,,Infantry,1,8,False
+E01,defender,[RTS]minimart,False,10,1719,0,,,Marksman,5,,False
+E01,defender,[RTS]A A Ron,False,2,19,0,Hendrik,4,Infantry,1,6,True
+E02,defender,[RTS]Mr Garvey,True,1,,,Gatot,,Infantry,1,8,False
+E02,defender,[RTS]minimart,False,10,,,,,Marksman,5,,False
+E02,defender,[RTS]A A Ron,False,1,,,,,Infantry,1,6,False
+E02,defender,[RTS]TaMouThee,False,1,,,,,Infantry,1,5,False
+E03,defender,[RTS]Mr Garvey,True,1,,,Gatot,,Infantry,1,8,False
+E03,defender,[RTS]minimart,False,10,,,,,Marksman,5,,False
+E03,defender,[RTS]A A Ron,False,1,,,Hendrik,4,Infantry,1,6,False
+E03,defender,[RTS]TaMouThee,False,1,,,,,Infantry,1,5,False

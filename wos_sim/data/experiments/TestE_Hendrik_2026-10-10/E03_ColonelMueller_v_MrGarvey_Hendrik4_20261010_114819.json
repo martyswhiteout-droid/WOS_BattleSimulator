@@ -1,0 +1,363 @@
+{
+  "schema_version": 2,
+  "_type": "experiment_count",
+  "type": 2,
+  "battle_date": "2026-10-10 11:48:19",
+  "recommended_filename": "E03_ColonelMueller_v_MrGarvey_Hendrik4_20261010_114819.json",
+  "setup": "5000 ordinary T1 Infantry attacker without heroes vs 13 defenders (3 mixed-FC T1 Infantry and ten ordinary T5 Marksmen), captain Gatot 5/5/5 and Aisling 1/1/4; 1x Level 4 Hendrik (A A Ron).",
+  "outcome": {
+    "winner": "defender",
+    "attacker_result": "defeat",
+    "defender_result": "victory"
+  },
+  "turn_inference": {
+    "turns": 207,
+    "turns_range": [
+      207,
+      207
+    ],
+    "method": "gatot_kings_bestowal_trigger_count",
+    "clock_hero": "Gatot",
+    "cadence": "One defender Gatot S2 trigger per Infantry attack cycle under the established turn-clock convention.",
+    "trigger_count": 207,
+    "assumptions": [
+      "Use defender Gatot S2; no multiplication by troop count.",
+      "Attacker Gatot absent: no two-sided clock comparison.",
+      "Aisling S2/S3=69, matching floor(207/3).",
+      "Inferred gauge, not a printed duration; the fourth Skill Details row under Gatot (78 triggers, a chance-like count) is not a clock."
+    ]
+  },
+  "attacker": {
+    "name": "[Lab]Colonel Müller",
+    "state": null,
+    "alliance": "Lab",
+    "coords": "X:768 Y:487",
+    "role": "attacker",
+    "power_loss": -5250,
+    "troops": 5000,
+    "losses": 0,
+    "injured": 1750,
+    "lightly_injured": 3250,
+    "survivors": 0,
+    "kills": null,
+    "deployed_class": "Infantry",
+    "tier_display": "Lv. 1.0",
+    "t12_skill_levels": null,
+    "stats_pct": {
+      "Infantry": {
+        "Attack": 189.1,
+        "Defense": 189.7,
+        "Lethality": 122.0,
+        "Health": 110.7
+      },
+      "Lancer": {
+        "Attack": 189.1,
+        "Defense": 179.2,
+        "Lethality": 115.3,
+        "Health": 104.6
+      },
+      "Marksman": {
+        "Attack": 189.1,
+        "Defense": 184.2,
+        "Lethality": 131.2,
+        "Health": 123.6
+      }
+    },
+    "stats_capture": {
+      "attack_defense": "visible",
+      "lethality_health": "visible",
+      "notes": "All 12 percentages of each side read from this report's Stat Bonuses screen (blue LEFT = defender, red RIGHT = attacker); the screenshot is small (about 220-230 px wide) and was read at 4x-7x upscale, and all 24 values equal E01's high-resolution read. Attacker panel equals the More_Joiner_Tests M05 panel. Defender panel differs from M05 in Marksman Lethality (525.4 -> 578.6), Marksman Health (442.4 -> 495.6), Infantry Defense (1186.2 -> 1187.2) and Lancer Defense (547.9 -> 550.4). Stat-source selector and the Notes on Special Bonuses popup are not shown."
+    },
+    "lead_heroes": null,
+    "hero_skills": [],
+    "troop_passives_active": [
+      {
+        "class": "Infantry",
+        "skill": "Master Brawler",
+        "unlock": "T1",
+        "effect": "+10% attack damage to Lancers",
+        "applies_in_this_battle": false,
+        "reason": "Opponent has no Lancers."
+      }
+    ],
+    "specials": []
+  },
+  "defender": {
+    "name": "[RTS]Mr Garvey",
+    "state": null,
+    "alliance": "RTS",
+    "coords": "X:770 Y:488",
+    "role": "garrison",
+    "power_loss": 0,
+    "troops": 13,
+    "losses": 0,
+    "injured": 0,
+    "lightly_injured": 0,
+    "survivors": 13,
+    "kills": null,
+    "composition": {
+      "Infantry": {
+        "count": 3,
+        "share": 0.23076923076923078,
+        "fc_badge": null,
+        "tier_level": 1.0
+      },
+      "Marksman": {
+        "count": 10,
+        "share": 0.7692307692307693,
+        "fc_badge": null,
+        "tier_level": 5.0
+      }
+    },
+    "tier_display": "Infantry Lv. 1.0 (mixed FC8/FC6/FC5); Marksman Lv. 5.0",
+    "t12_skill_levels": null,
+    "stats_pct": {
+      "Infantry": {
+        "Attack": 1243.0,
+        "Defense": 1187.2,
+        "Lethality": 417.5,
+        "Health": 373.3
+      },
+      "Lancer": {
+        "Attack": 640.7,
+        "Defense": 550.4,
+        "Lethality": 442.5,
+        "Health": 410.3
+      },
+      "Marksman": {
+        "Attack": 1699.0,
+        "Defense": 1598.2,
+        "Lethality": 578.6,
+        "Health": 495.6
+      }
+    },
+    "stats_capture": {
+      "attack_defense": "visible",
+      "lethality_health": "visible",
+      "notes": "All 12 percentages of each side read from this report's Stat Bonuses screen (blue LEFT = defender, red RIGHT = attacker); the screenshot is small (about 220-230 px wide) and was read at 4x-7x upscale, and all 24 values equal E01's high-resolution read. Attacker panel equals the More_Joiner_Tests M05 panel. Defender panel differs from M05 in Marksman Lethality (525.4 -> 578.6), Marksman Health (442.4 -> 495.6), Infantry Defense (1186.2 -> 1187.2) and Lancer Defense (547.9 -> 550.4). Stat-source selector and the Notes on Special Bonuses popup are not shown."
+    },
+    "lead_heroes": {
+      "Infantry": {
+        "name": "Gatot",
+        "level": 80,
+        "stars": null
+      },
+      "Marksman": {
+        "name": "Aisling",
+        "level": 80,
+        "stars": null
+      }
+    },
+    "hero_skills": [
+      {
+        "hero": "Gatot",
+        "slot": "Skill 1",
+        "name": "Golden Guard",
+        "level": 5,
+        "effect": "Increases his Infantry Defense by 30%.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Gatot",
+        "slot": "Skill 2",
+        "name": "King's Bestowal",
+        "level": 5,
+        "effect": "Each time his Infantry attacks, grants a shield with protection equal to Attack x 30% for 1 turn.",
+        "triggers": 207,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Gatot",
+        "slot": "Skill 3",
+        "name": "Royal Legion",
+        "level": 5,
+        "effect": "Reduces enemy Attack by 25%.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Aisling",
+        "slot": "Skill 1",
+        "name": "Songs of the Ancestors",
+        "level": 1,
+        "effect": "Increases damage dealt by 4% for all troops.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Aisling",
+        "slot": "Skill 2",
+        "name": "Rock Storm",
+        "level": 1,
+        "effect": "Her Marksmen deal 30% extra damage every 3 turns; enemies' damage is reduced by 6% for 1 turn.",
+        "triggers": 69,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Aisling",
+        "slot": "Skill 3",
+        "name": "Forest Fury",
+        "level": 4,
+        "effect": "Marksman attacks deal 32% extra damage against all enemy troops every 3 turns.",
+        "triggers": 69,
+        "kills": 236,
+        "status": "identified"
+      },
+      {
+        "hero": "Hendrik",
+        "slot": "Joiner [RTS]A A Ron Skill 1",
+        "name": "Worm's Ravage",
+        "level": 4,
+        "effect": "Reduces all enemy troops' Defense by 20%.",
+        "triggers": null,
+        "kills": null,
+        "status": "identified"
+      }
+    ],
+    "troop_passives_active": [
+      {
+        "class": "Infantry",
+        "skill": "Master Brawler",
+        "unlock": "T1",
+        "effect": "+10% attack damage to Lancers",
+        "applies_in_this_battle": false,
+        "reason": "Opponent has no Lancers."
+      },
+      {
+        "class": "Infantry",
+        "skill": "Crystal Shield II",
+        "unlock": "FC5",
+        "effect": "37.5% chance of offsetting 36 damage.",
+        "applies_in_this_battle": true,
+        "reason": "FC5, FC6 and FC8 Infantry unlock this upgraded shield; chance/offset from the Gwen Battle 1 tooltip carried through the M-series. Supersedes Crystal Shield I."
+      },
+      {
+        "class": "Infantry",
+        "skill": "Body of Light I",
+        "unlock": "FC8",
+        "effect": "Infantry Defense +4%; extra 10% damage reduction while Crystal Shield is active.",
+        "applies_in_this_battle": true,
+        "reason": "Only the FC8 Infantry subgroup (Mr Garvey's one troop, owner statement); derived from the local troop catalog. No separate activation count is printed."
+      },
+      {
+        "class": "Marksman",
+        "skill": "Ranged Strike",
+        "unlock": "T1",
+        "effect": "+10% attack damage to Infantry",
+        "applies_in_this_battle": true,
+        "reason": "Attacker fields Infantry only."
+      }
+    ],
+    "specials": [],
+    "participants": [
+      {
+        "player": "[RTS]Mr Garvey",
+        "is_captain": true,
+        "flag_hero": "Gatot",
+        "troops": 1,
+        "kills": null,
+        "power_loss": null,
+        "rows": []
+      },
+      {
+        "player": "[RTS]minimart",
+        "is_captain": false,
+        "flag_hero": null,
+        "troops": 10,
+        "kills": null,
+        "power_loss": null,
+        "rows": []
+      },
+      {
+        "player": "[RTS]A A Ron",
+        "is_captain": false,
+        "flag_hero": "Hendrik",
+        "troops": 1,
+        "kills": null,
+        "power_loss": null,
+        "rows": []
+      },
+      {
+        "player": "[RTS]TaMouThee",
+        "is_captain": false,
+        "flag_hero": null,
+        "troops": 1,
+        "kills": null,
+        "power_loss": null,
+        "rows": []
+      }
+    ],
+    "joiner_flags": [
+      "Hendrik"
+    ]
+  },
+  "notes": [
+    "Test E of the joiner series (the Hendrik pair): the Mr Garvey instrument of Gwen_Joiners_2026-10-09 and More_Joiner_Tests_2026-10-09, fought on 2026-10-10 with the ATTACKER hero-free (Infantry Hero: Vacant, the More_Joiner_Tests M05 state: Infantry Attack 189.1%, Defense 189.7%, no Golden Guard row, no Gatot shield). Question: does an enemy Defense cut (Hendrik Skill 1, -20%) divide the target's damage factor, or is it subtracted inside the target's own Defense pile? (Readings and result: README.md of this folder and GAME_RULES section 6v.)",
+    "Owner statements carried into this record (the captured screens print no skill levels): attacker [Lab]Colonel Müller = 5,000 ordinary T1 Infantry with NO hero (the More_Joiner_Tests M05 state); defender captain Gatot S1/S2/S3 = 5/5/5 and Aisling S1/S2/S3 = 1/1/4 exactly as in M05; no hero or hero gear changed since 9 October; Mr Garvey's chief gear and charms were upgraded between 9 and 10 October (Marksman Lethality 525.4 -> 578.6, Marksman Health 442.4 -> 495.6). The E-series therefore has its own baseline (E02); never compare E01-E03 with M04 / M05 without that note.",
+    "E03 screens: battle overview, troop comparison with Stat Bonuses and Skill Details (PNG; original names 8.png-10.png; copies in sources/E03_*.png). The Defender participants screen was NOT captured. Local time 2026-10-10 11:48:19; timezone not printed. Tile X:767 Y:489. Third of the three battles: E02 plus A A Ron's Hendrik.",
+    "Roles: left/blue [RTS]Mr Garvey is DEFENDER (shield icon); right/red [Lab]Colonel Müller is ATTACKER (swords icon). VICTORY is defender victory. Troop classes are independent of the class of a participant's joiner hero.",
+    "Joiner roster for this battle (owner statement): [RTS]minimart: no joiner hero; [RTS]TaMouThee: no joiner hero; [RTS]A A Ron: Hendrik S1 L4 (Worm's Ravage, all enemy troops' Defense -20%). The hero flag is not visible because the participants screen was not captured.",
+    "Change versus E02 (two minutes earlier): add [RTS]A A Ron's Hendrik Skill 1 level 4 and nothing else. Troop counts, FC mix and all 24 displayed percentages are identical. E01 (11:32:51) differs in the Infantry FC mix (FC8 + 2 x FC6, no TaMouThee; see E01).",
+    "Defender captain Gatot S1/S2/S3=5/5/5: Golden Guard Infantry Defense +30%; King's Bestowal shield Attack x30% per Infantry attack for one turn; Royal Legion enemy Attack -25%. Defender captain Aisling S1/S2/S3=1/1/4: Songs of the Ancestors all-troop damage +4%; Rock Storm Marksman extra damage +30% every three turns with enemy damage -6% for one turn; Forest Fury Marksman attacks +32% extra damage to all enemies every three turns. Descriptions are the catalog texts used in the M-series for these levels; skill identities follow the icons, which match the More_Joiner_Tests screens.",
+    "Attacker Infantry and Marksman hero slots explicitly VACANT. No attacker hero or skills are recorded; attacker lead_heroes=null and hero_skills=[]. Do not treat the empty skill cells as observed zero counters.",
+    "Defender Gatot triggers=1/207/1 with kills=dash/dash/dash; Aisling S1/S2/S3 triggers=1/69/69 with kills=dash/dash/236. Printed kill dashes are normalized to zero; missing joiner counters remain null.",
+    "Defender Gatot S2=207 is used as the established attack-cycle turn gauge; Aisling S2/S3=69=floor(207/3). No attacker clock is available (no attacker hero). This is an inferred convention, not a printed turn total.",
+    "Type 2 by declaration: the defender's FC Infantry carry chance-based Crystal Shield (the fourth-row counter is chance-like), so this is a single observed trial of a stochastic setup and not a deterministic exact-fit calibration target. The defender takes no damage (0 losses, 0 injured, 13 survivors), so the clock and the Aisling burst are deterministic. No joiner chance mechanic is involved.",
+    "Defender troops (OWNER STATEMENT; the participants screen was not captured): 13 = Mr Garvey 1 FC8 T1 Infantry + [RTS]A A Ron 1 FC6 T1 Infantry + [RTS]TaMouThee 1 FC5 T1 Infantry (written 'Timothee' in the owner's message) + [RTS]minimart 10 ordinary T5 Marksmen. The overview (13 troops) and the troop comparison (3 Infantry, 10 Marksmen) agree. The FC badge digit on the Infantry icon is too small to read at this resolution. composition.Infantry.fc_badge=null means mixed FC, not ordinary Infantry; no average FC is invented. Attacker troops are ordinary T1 Infantry with no FC badge.",
+    "Per-participant kills, per-participant power loss and the defender's kill total are not in the captured screens and stay null. The attacker's casualties (injured 1750 + losses 0) imply 1750 kills by the identity that held in E01 and in every More_Joiner_Tests report; that is not recorded as an observation here. Aisling S3 skill kills (236) are a subset, not additional casualties. Participant order, Mr Garvey's is_captain and his flag_hero (Gatot) follow the M-series convention (he is the garrison owner named on the overview, Gatot the captain hero on Skill Details), not the missing participants screen.",
+    "Attacker 5000=0 losses+1750 injured+3250 lightly injured+0 survivors; power loss -5250. Defender has no casualties and all 13 troops survive; power loss -0. The attacker's participant card and kills figure are not in the captured screens.",
+    "All 24 displayed percentages are read from this report's Stat Bonuses screen (about 220-230 px wide, read at 4x-7x upscale; every digit legible). Attacker = the More_Joiner_Tests M05 panel exactly. Defender differs from M05 in four cells: Marksman Lethality 525.4 -> 578.6 and Marksman Health 442.4 -> 495.6 (the upgrade the owner stated) and, NOT covered by that statement, Infantry Defense 1186.2 -> 1187.2 and Lancer Defense 547.9 -> 550.4; every other defender cell equals M05. No cause is asserted.",
+    "Hero portraits on the Skill Details screen are too small to read the level and badge digits (a snowflake row is visible under each). lead_heroes level 80 is carried from E01 (owner: no hero changed); lead_heroes.stars stays null.",
+    "Not captured in this screen set: the Notes on Special Bonuses popup (specials are therefore not itemised and none is inferred), the stat-source selector (garrison stats-source player unknown), any skill tooltip, state numbers and the attacker participant card; for E02 / E03 also the Defender participants screen.",
+    "OBSERVED TROOP SKILL: defender Crystal Shield triggers=78, kills=dash (0). Fourth Infantry skill row under the Gatot card, NOT Gatot Skill 4: the same red-framed icon and the same ~0.35-0.41 ratio to Gatot S2 as the 9 October M-series, which carries it as Crystal Shield II (inherited tooltip: 37.5% chance of offsetting 36 damage) in its notes, SKILLS.csv and REPORT_INDEX.csv. Canonical v2 has no troop-skill trigger field; the numeric observation is retained here and in SKILLS.csv/REPORT_INDEX.csv, not under hero skills (aligned with the M-series on 2026-10-10 after ingestion)."
+  ],
+  "source_images": [
+    "sources/E03_1_overview.png",
+    "sources/E03_2_troops_stat_bonuses.png",
+    "sources/E03_3_skill_details.png"
+  ],
+  "_extraction": {
+    "extracted_by": "Claude (Sonnet 5.5 ingestion subagent): visual read of the owner-supplied PNG screens at 3x-10x upscale, no OCR engine; digits cross-checked against the arithmetic identities and floor(Gatot S2 / 3) = Aisling count",
+    "timestamp": "2026-10-10",
+    "ocr_confidence": "high",
+    "manual_overrides": [
+      "Captain skill levels (Gatot 5/5/5, Aisling 1/1/4) and the hero-free attacker are the owner's statements; the captured screens print no skill level and no skill tooltip was captured.",
+      "A A Ron's Hendrik Skill 1 level 4 is the owner's statement (no skill level is printed on the captured screens).",
+      "Participant troop counts and FC (Mr Garvey FC8, A A Ron FC6, [RTS]TaMouThee FC5, minimart 10 T5 Marksmen) are the owner's statement; the participants screen was not captured.",
+      "Role mapping follows the shield / sword icons, not left/right position.",
+      "Printed kill dashes normalized to zero; missing joiner counters remain null (M-series convention).",
+      "The fourth Gatot row is recorded with name null because its identity is not shown on these screens."
+    ]
+  },
+  "_validation": {
+    "arithmetic_checks": "pass",
+    "missing": [
+      "attacker.state",
+      "defender.state",
+      "defender.lead_heroes.Infantry.stars (snowflake row visible, not converted to an integer)",
+      "defender.lead_heroes.Marksman.stars (snowflake row visible, not converted to an integer)",
+      "garrison_stats_source_player (selector not supplied)",
+      "special_bonus_popup (Notes on Special Bonuses not captured)",
+      "skill tooltips / skill levels (owner statement only)",
+      "attacker.kills and participant card (not printed)",
+      "defender participants screen (not captured; troop counts and FC are the owner's statement)",
+      "defender.participants[*].kills / power_loss / rows (screen not captured)",
+      "defender.kills (participants screen not captured; the casualty identity would give 1750)",
+      "defender.composition.Infantry FC badge digit (too small to read)",
+      "defender.lead_heroes levels (portrait text too small to read; 80 carried from E01)",
+      "defender.hero_skills[Joiner [RTS]A A Ron].triggers/kills (not reported)",
+      "defender.hero_skills[Joiner [RTS]A A Ron].level source: owner statement (hero flag not visible)"
+    ],
+    "suspicions": [
+      "E01 and E03 read identical Gatot S2 (207), Aisling S2/S3 (69 / 69) and S3 kills (236), and S3 kills are 236 in E02 as well. The screens are distinct images (E01 11:32:51, screens 502-532 px wide; E03 11:48:19, screens 220-230 px wide) with different fourth-row counters (85 against 78) and different participants, so this is not a copied screenshot; flagged for owner confirmation per the duplicate-value rule.",
+      "Infantry Defense (1186.2 -> 1187.2) and Lancer Defense (547.9 -> 550.4) differ from M05 although the owner's upgrade statement names only Marksman Lethality and Health.",
+      "The fourth Gatot row is recorded unnamed here, but the 9 October records carry the same-position row (same icon) as the Infantry troop skill Crystal Shield, so it was visible in the earlier OCR source (see notes)."
+    ]
+  }
+}
