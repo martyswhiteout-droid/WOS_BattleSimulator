@@ -31,6 +31,7 @@ JOINER_SETS = {
     "captains only": [],
     "plus Gwen, Mia, Hendrik, Hank-type": [("Gwen", G_GWEN), ("Mia", M_L5), ("Hendrik", F.G_LIG), ("Hank", F.G_HANK)],
     "plus Gwen, Mia, Hendrik, Jessie": [("Gwen", G_GWEN), ("Mia", M_L5), ("Hendrik", F.G_LIG), ("Jessie", F.G_JES)],
+    "plus Gwen, Hank-type, Hendrik, Jessie": [("Gwen", G_GWEN), ("Hank", F.G_HANK), ("Hendrik", F.G_LIG), ("Jessie", F.G_JES)],
 }
 OWN_SHAPES = ["5-1-4", "5-2-3"]
 CFGS = [(("ampform", "product"), ("dominic", 0.6), ("proc", True)), (("ampform", "product"), ("dominic", 0.0), ("proc", True))]
