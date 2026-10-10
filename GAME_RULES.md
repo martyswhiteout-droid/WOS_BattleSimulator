@@ -1517,6 +1517,25 @@ Hendrik's measured 1.2029 (the product holds); TaMouThee's Sonya L4 alone 226 / 
   Sonya L5 + the Lethality flag together (1.406 separate piles, 1.281 one pile). Engine: not yet encoded (needs a
   charm sub-pile in the panel composition and Sonya in it): ENGINE MISMATCH, builder item.
 
+**Gwen control (2026-10-10 14:04:45, same setup, panels identical to E02 on both sides; screens: overview, stats, skills,
+participants).** A A Ron's Gwen L4 alone: 207 turns / 69 firings / 236 kills -> x1.2029 on the clock and x1.2029 on the
+burst, the same digits as Hendrik L4 (E03). Gwen's own factor is NOT diluted by the captain's charms: 1.20 for 20 points
+on the 9th (1.198 burst, G02) and today. MEASURED.
+- The owner's objection to "Sonya is diluted by charms" (charms only ever grow; a skill should grow with the city):
+  the lab's wording is about additive stacking, not about the skill shrinking. Sonya's 20 points are fixed; the pile
+  they are added to grew from 0.075 to 0.60, so the extra multiplier she adds ON TOP fell from 1.186 to 1.122 while the
+  side's total damage rose. That is how every flag that shares a pile behaves (Hank beside another Lethality flag is
+  worth 1.20, not 1.25). Forward prediction for any captain: Sonya = (1 + charm pile + 0.20) / (1 + charm pile).
+- What is established without Sonya: the +53.2 Marksman Lethality points of the charm upgrade sit in a SMALL separate
+  multiplier (the garrison sped up x1.518; one additive panel pile predicts x1.085; a sub-pile 0.075 -> 0.60 predicts
+  x1.49). OPEN and now the most important question for the joiner table: whether hero LETHALITY rows share that
+  sub-pile (then Hank / Hervor / Blanchette are diluted on a charmed captain: (1.60 + 0.25) / 1.60 = 1.156 on Mr
+  Garvey today, not 1.25) or have their own pile (1.25). The Lethality ladder (L01-L12) was fought on the Alpaca lab
+  account, which may carry no charms, so it cannot answer. Attack is already answered for Mr Garvey: two Rufus L5 gave
+  x1.4957 on the burst (M11, 9 October), undiluted by his chief gear. Decider: one Lethality flag alone on the E02
+  setup (any level, level stated), and the owner's charm screen (Marksman Lethality from charms, today and if known
+  on the 9th: the sub-pile says about 60 % and 7.5 %).
+
 ## 7. Open items
 
 - Encoding consistency (flagged in audit, not yet resolved): "X deals +N% to
