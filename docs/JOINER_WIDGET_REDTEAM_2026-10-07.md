@@ -467,3 +467,17 @@ third pile under either reading (product with Jasser, G03). Decider: a level-5 S
 - Garrison verdict nuance: under the second reading the owner's Gisela, Nora, Elif, Hendrik (99) beats Hank, Gwen, Gisela,
   Mia (92); on the robust rule (worse of the two readings) Hank, Gwen, Gisela, Mia (79 / 92) and Hank, Gwen, Gisela,
   Seo-yoon (76 / 111) both beat it (65 / 99).
+
+**Section 13 addendum 3 (2026-10-10, Test E fought): the second reading is retired.** The owner fought the pair on the
+Gatot-free attacker with its own baseline (`wos_sim/data/experiments/TestE_Hendrik_2026-10-10/`, E02 no joiner 249 turns,
+E03 Hendrik L4 207 turns; Aisling S3 236 kills in both, 83 -> 69 firings): Hendrik = x1.2029 on the clock and on the burst.
+The divisor predicts 1.20, the signed subtraction 1.25 (no hero Defense row on the target). With M02 (Golden Guard +12 on the
+target: 1.199 against 1.20 / 1.217) the divide rule is MEASURED on two pile states and the signed reading is REJECTED. The
+joiner tables now show one reading; the "Test E question" behind Gisela on a rally is closed in favour of the owner's rule
+(a Defense flag on a rally is worth what Table 3 says, 17 percent in S1 / S2, not 32). Shield vs exponent is settled the
+same day: with no shield the clock ratio equals the burst ratio exactly, so the 1.5 percent clock over-delivery of the
+earlier rungs was the attacker's Gatot shield (flat absorb), not an exponent. The Vulcanus True Strike reading "additive
+with Golden Guard" (2026-10-01, shield-amplified) is superseded. Sonya: the two Sonyas were different heroes (A A Ron's,
+heading level 5, G06 at 00:22:22 on 9 October; TaMouThee's, heading level 4, M01 at 23:09:04 the same day): the owner is
+asked to read both heroes' Skill 1 level on their hero screens; if both stand, the decider battle (a level-5 Sonya alone
+against its own baseline, burst 1.19 for reading A against 1.15 for reading B) remains.

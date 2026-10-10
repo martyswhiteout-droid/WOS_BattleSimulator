@@ -1454,6 +1454,29 @@ Aisling 1/1/4, 10 T5 Marksmen make every kill; attacker 5,000 T1 Infantry + Gato
   S2 (+30 % kill dash) lifts S3's credit x1.30 and rides Wayne's extra attack; every damage-dealt, Attack and
   damage-taken flag multiplies her bursts; Wayne, Reina do not.
 
+**Test E settled: an enemy stat cut DIVIDES, whatever sits in the target's own pile (2026-10-10 11:46 / 11:48, the pair
+E02 / E03 in `wos_sim/data/experiments/TestE_Hendrik_2026-10-10/`; E01 11:32 = E03 with A A Ron holding two Infantry).**
+Same Mr Garvey instrument, attacker Colonel Mueller WITHOUT Gatot (the M05 state: Infantry Defense +189.7 %, no hero
+Defense row, no shield); defender Gatot 5/5/5 + Aisling 1/1/4, 10 T5 Marksmen + 3 FC T1 Infantry (FC8 own, FC6 A A Ron,
+FC5 Timothee), fought after a chief-gear / charm upgrade (Marksman Lethality 525.4 -> 578.6, Health 442.4 -> 495.6), so
+with its OWN baseline. E02 no joiner: 249 turns, Aisling S3 83 firings, 236 kills. E03 Hendrik L4 (-20 % enemy Defense):
+207 turns, 69 firings, 236 kills. Hendrik = x1.2029 on the clock and x1.2029 on the burst per firing.
+- The DIVIDE rule for enemy stat cuts is MEASURED on two Defense-pile states of the target: x1.2029 with no hero Defense
+  row (E03) and x1.1994 beside Golden Guard +12 % (M02, burst). The signed form (the cut subtracted inside the target's
+  hero pile, 1 + b - x) predicts 1.25 and 1.217: REJECTED; the whole-panel form predicts 1.07: rejected. The joiner
+  model's "second reading" (docs/joiner_redteam_2026-10-07) is retired; the Vulcanus True Strike reading "additive with
+  Golden Guard" (2026-10-01, shield-amplified, 5 % residual) is superseded by these two shield-free rungs.
+- Shield vs exponent SETTLED: with no shield on the dying side the clock ratio equals the burst ratio exactly (1.2029 =
+  1.2029). The ~1.5 % clock over-delivery of every earlier rung at x1.2 (Gwen 1.215, Hendrik 1.215, Jasser 1.271 for
+  +25) was the attacker's Gatot shield, a flat per-turn absorb (T9d closed: flat shield); M05's clock / burst 1.091 is the
+  shield's share. Ratios between flags are unaffected; absolute clock predictions behind a shield need the absorb.
+- The S3 Kills row reads 236 in all three battles (13.5 % of the 1,750 kills): a uniform multiplier leaves the credited
+  share unchanged, as the credit rule says.
+- OPEN: Gatot shows a fourth skill row on Mr Garvey (101 / 78 / 85 triggers, about 40 % of the turns) that the 9 October
+  OCR did not record; the owner reports no hero or hero-gear change. It cancels in the pair. The new baseline is x1.52
+  faster than M05 while the 12-row panel explains x1.085 (Marksman Lethality): the "Notes on Special Bonuses" popup was
+  not captured; requested.
+
 ## 7. Open items
 
 - Encoding consistency (flagged in audit, not yet resolved): "X deals +N% to

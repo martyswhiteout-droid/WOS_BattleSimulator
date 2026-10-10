@@ -52,8 +52,10 @@ Reference output accepted by the owner: `docs/joiner_redteam_2026-10-07/final/JO
   the table (how much stronger an enemy the side can still beat with that one flag added; for the softener, percent
   more enemy Infantry killed before it dies). State the robustness rule (worst case over enemy formations and both
   pooling scopes), that procs are on, that flags are level 5, and that about 2.5 points equal one skill level.
-- The main reading is the divisor reading (measured on Hendrik). The second (signed) reading goes in its OWN table,
-  listing only the flags where it differs by 3 points or more, with "main" and "second" as separate columns.
+- Stat cuts divide the stat they hit: MEASURED on two pile states (M02 and the Test E pair E02 / E03, 2026-10-10). The
+  former "second reading" (the cut subtracted inside the target's hero pile, cfg reading "signed") is RETIRED: do not show
+  it; `robust_signed` stays in the result files for history only. If a future question needs an alternative reading,
+  it goes in its OWN table with "main" and "alternative" as separate columns, never in one cell.
 - Caveats go into numbered notes ("Note 1", "Note 2") in a Notes section, referenced from a dedicated Notes column.
   Lab status (MEASURED, ADOPTED, ASSUMED, OPEN) gets its own column. Spell "percent" in words inside cells.
 - Tables, in this order: (1) what each joiner does and where it lands, (2) overlap with what the captains already bring
@@ -65,7 +67,8 @@ Reference output accepted by the owner: `docs/joiner_redteam_2026-10-07/final/JO
   (20 points per the catalog) are the same pile at different points unless the owner confirms equal in-game values.
 - Always put a socially conventional four beside the model optimum (no Defense or Health flags on rallies: Gisela,
   Gatot, Eleonora, Patrick, Zinman belong to garrisons; Gregory is "weird" on a rally). Give the cost of the
-  conventional choice in skill levels.
+  conventional choice in skill levels. The shield question is settled too (2026-10-10: a Gatot shield is a flat
+  per-turn absorb, no exponent), so clock ratios between flags carry no structural excess once the shield is absent.
 - Evaluate the owner's own proposal explicitly in the fours table and say in plain words which members are diluted by
   which captain rows.
 

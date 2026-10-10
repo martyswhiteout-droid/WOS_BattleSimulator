@@ -144,7 +144,8 @@ NOTES = {
     "7": "Wayne's extra attack carries the damage-dealt pile, the damage-taken factors and Aisling's kill-dash extra, and never "
          "fires a Kills-row burst (M09, M10). Level 5 (100 percent) is taken from the text; levels 3 and 4 were fought. A second "
          "Wayne adds 75 percent of the first (M08), so two Waynes are not two flags.",
-    "8": "Defense and Health flags are allowed on the garrison only (owner rule 2026-10-08: not fielded on rallies).",
+    "8": "Defense and Health flags are allowed on the garrison only (owner rule 2026-10-08: not fielded on rallies). With the "
+         "second reading retired, that rule costs exactly what Table 3 shows and nothing more.",
     "10": "Xura's text says 'reducing damage dealt to friendly troops by 20 percent'. The catalog files that as a cut on the "
           "enemy's damage dealt (Walis Bokan's pile, empty in your sets) and the production engine reads it that way; the "
           "words read like a cut on your own damage taken (Karol's pile, filled by Seigel S3 and the other Infantry rows). "
@@ -159,7 +160,9 @@ GAIN_NOTE = ("Gain = how much stronger an enemy your side could still beat with 
              "unchanged, in percent (for S4: percent more enemy Infantry killed before the softener dies). Robust worst case "
              "over three enemy formations and two pooling scopes, troop procs on both sides, all flags level 5. MODEL numbers "
              "(the red-team army model carrying the lab-measured piles), not engine output and not measured at army scale. "
-             "Main reading = enemy stat cuts divide the enemy stat (measured on Hendrik). About 2.5 points = one skill level.")
+             "Enemy stat cuts divide the stat they hit (MEASURED: Hendrik on two Defense-pile states, M02 and the Test E pair "
+             "E02 / E03 of 2026-10-10); the earlier 'second reading' is retired and no longer shown. About 2.5 points = one "
+             "skill level.")
 
 SIGNED_NOTE = ("Second reading: an enemy stat cut is subtracted inside the enemy's own skill pile, and the enemy's cuts on your "
                "stats likewise. It is kept because the one lab test that separates the two for cuts on YOUR stats (Test E) has "
@@ -237,11 +240,11 @@ def second_reading_table(th=0.03):
 
 
 def fours_table(setkey, labels_keep=None):
-    lines = ["| Four | Gain, main reading | Gain, second reading |", "|---|---|---|"]
+    lines = ["| Four | Gain, percent |", "|---|---|"]
     for rec in sorted(R["fours"][setkey], key=lambda r: -r["gain_divisor"]):
         if labels_keep and rec["label"] not in labels_keep:
             continue
-        lines.append(f"| {rec['label']} | {pct(rec['gain_divisor'])} | {pct(rec['gain_signed'])} |")
+        lines.append(f"| {rec['label']} | {pct(rec['gain_divisor'])} |")
     return "\n".join(lines)
 
 
@@ -257,17 +260,20 @@ def main():
     doc.append("'none' = the pile is empty in that set, the joiner is worth its full value. Target-damage-taken riders of the "
                "captains are separate factors (Note 1), so Gwen and Mia show 'none'.\n")
     doc.append(overlap_table() + "\n")
-    doc.append("## Table 3. Model gain per set, main reading (percent)\n")
+    doc.append("## Table 3. Model gain per set (percent)\n")
     doc.append(GAIN_NOTE + "\n")
     doc.append(gains_table() + "\n")
-    doc.append("## Table 3b. Sonya under her two readings, main reading, percent\n")
+    doc.append("## Table 3b. Sonya under her two readings, percent\n")
     doc.append("Sonya's row in Table 3 shows reading B, the reading the lab engine encodes (3791ac4) and the better joint fit of "
                "the two battles. Reading B in S3 is an upper bound: beside Aisling's kill-dash rows the burst read 1.142, not 1.20 "
                "(G06). A level-5 Sonya alone on the 13-troop instrument decides between A and B; see Note 5.\n")
     doc.append(sonya_table() + "\n")
-    doc.append("## Table 4. Joiners whose second reading differs by 3 points or more\n")
-    doc.append(SIGNED_NOTE + "\n")
-    doc.append(second_reading_table() + "\n")
+    doc.append("## Table 4. The retired second reading\n")
+    doc.append("Until 2026-10-10 the tables carried a second reading in which a stat cut was subtracted inside the target's "
+               "own hero pile. The Hendrik pair E02 / E03 (no hero Defense row on the attacker: 1.2029 observed against 1.20 "
+               "for the divisor and 1.25 for the subtraction) and M02 (Golden Guard plus 12 on the attacker: 1.199 against 1.20 "
+               "and 1.217) measured the divisor on two pile states, so the second reading is retired. Its numbers stay in "
+               "results_update_20261010.json as robust_signed for history and are not shown.\n")
     doc.append("## Table 5. Candidate fours (gain of the whole four over the captains alone, percent)\n")
     for s, title in (("S1", "S1 rally lead Seigel, Ursar, Viveca"), ("S2", "S2 rally lead Seigel, Dominic, Viveca"),
                      ("S3", "S3 garrison Seigel, Estrella, Aisling"), ("S4", "S4 softener Hank, Dominic, Viveca plus Mia (percent more enemy Infantry killed)")):
