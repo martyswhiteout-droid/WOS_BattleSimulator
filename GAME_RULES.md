@@ -1555,6 +1555,26 @@ joiner table's stat flags stand. Sonya is therefore not a Lethality skill either
 (1.24 beside Aisling) and to a Lethality flag (1.25): at best 1.20 beside a captain whose pet component is empty, 1.19 on
 Mr Garvey on the 9th, 1.12 today.
 
+**Sonya as CAPTAIN with her widget (2026-10-10 14:42:14, attacker's mail; same setup as the Gwen + Blanchette rung with
+Sonya L5 added as Mr Garvey's Lancer captain, no Lancers; screens: overview, Bonus Source, stats, specials popup, skills,
+participants).** 141 turns / 47 firings / 227 kills -> x1.766 on the clock vs E02, x1.177 vs the Gwen + Blanchette rung
+(burst x1.699 / x1.116). Four piles, four different behaviours, one product: Gwen L4 1.2029 (own factor) x Blanchette L5
+1.25 (hero Lethality pile) x Sonya S1 1.125 (the pet-fed pile, the same 1.125 she gave as a JOINER today) x her garrison
+widget "Defender Troops' Lethality +5 %" 1.05 = 1.776 against 1.766 observed (0.6 %). MEASURED:
+- A captain's Skill 1 lands in the same pile as the same skill brought by a joiner (Sonya 1.125 both ways); her S2 / S3
+  (Lancer-based) show 0 triggers with no Lancers.
+- The widget is side-wide, role-gated (garrison widget active while defending) and a FACTOR on the whole stat: the
+  panel lists it under "Notes on Special Bonuses" (Defender Troops' Lethality +5.00 %) and every Lethality row is
+  (1 + row) x 1.05: Infantry 417.5 -> 443.3, Marksman 578.6 -> 612.6, Lancer (1 + 4.425 + 0.440) x 1.05 = 515.8. It
+  delivered x1.05 on the clock and diluted nothing (Sonya's own S1 unchanged beside it): "widgets never dilute skills"
+  holds for Lethality as it did for Health.
+- Lethality exponent 1 on the clock once more (5 % special -> 5 % damage).
+- Sonya's hero block in the Lancer slot (Lv 80, S8 badge): Attack = Defense +576.4 %, Lethality = Health +44.0 %
+  (hero_stats data point for an S8 hero; the three-panel law reproduces all 12 rows).
+- Open as before: Sonya's credited burst lags her clock (1.116 against 1.177 here, 1.084 against 1.122 alone); which
+  component of the pet bonus her pile is (the pet upgraded on the 10th and its own Marksman Lethality contribution,
+  ~60 % if it is the pile, would identify it).
+
 ## 7. Open items
 
 - Encoding consistency (flagged in audit, not yet resolved): "X deals +N% to
