@@ -1480,6 +1480,26 @@ with its OWN baseline. E02 no joiner: 249 turns, Aisling S3 83 firings, 236 kill
   than M05 while the 12-row panel explains x1.085 (Marksman Lethality; Infantry Defense +1.0 and Lancer Defense +2.5
   points also moved): the "Notes on Special Bonuses" popup was not captured; OPEN, requested.
 
+**Sonya decider fought (2026-10-10 12:24 / 12:25 / 12:27, same setup as E02 / E03, screens: overview + Skill Details only;
+not yet ingested).** Against E02 (249 turns, 83 firings, 236 kills): A A Ron's Sonya L5 alone 222 / 74 / 228 = clock x1.122,
+burst x1.084; A A Ron's Sonya L5 + TaMouThee's Hendrik L4 185 / 61 / 227 = x1.346 / x1.309, i.e. x1.119 / x1.088 after
+Hendrik's measured 1.2029 (the product holds); TaMouThee's Sonya L4 alone 226 / 75 / 232 = x1.102 / x1.088.
+- NONE of the three readings fits: reading A (Jessie's pile) predicts 1.154 / 1.192, reading B (Aisling's extra-damage
+  pile) 1.123 / 1.154, an own factor 1.16 / 1.20. Sonya delivers 10-12 % on the clock and 8-9 % on the burst for 16-20
+  nominal points, with almost no level dependence (L4 1.102 vs L5 1.122 on the clock; bursts equal within noise), and
+  the clock exceeds the burst by 1-3 % although the attacker carries no shield (so the normal hits gain more than the
+  credited burst).
+- On 9 October, before Mr Garvey's chief-gear / charm upgrade, the same two heroes read 1.19 (L5, clock, G06) and 1.15
+  (L4, M01): Sonya's delivered value FELL with the city upgrade while every hero row stayed the same. A flag that loses
+  value when the captain's city gains bonuses is a flag that ADDS into a pile the city fills: if her points simply add,
+  the clock implies a pile already holding +57-64 % today (the 12-row panel cannot hold it: Marksman Attack is unchanged
+  and Lethality moved 53 points on a +525 base). HYPOTHESIS, not fitted: "increasing Damage" = the special-bonus damage
+  pile of the "Notes on Special Bonuses" popup, which the city upgrade enlarged (the same unexplained x1.40 sits in the
+  E02-vs-M05 baseline shift beyond the Lethality change). OPEN. Decider: the specials popup (both days if any 9 October
+  screenshot exists) and a Jasser L5 control on the same setup (unchanged 1.2404 -> Sonya's pile is not Jessie's; a drop
+  to ~1.13 -> the specials fold into the hero damage-dealt pile too), plus a Gwen L4 control (own factor, 1.20 expected).
+- Until then Sonya's planning value is her measured 8-12 % on a city like the owner's main, below every Jessie-type flag.
+
 ## 7. Open items
 
 - Encoding consistency (flagged in audit, not yet resolved): "X deals +N% to
