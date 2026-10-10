@@ -1498,7 +1498,24 @@ Hendrik's measured 1.2029 (the product holds); TaMouThee's Sonya L4 alone 226 / 
   E02-vs-M05 baseline shift beyond the Lethality change). OPEN. Decider: the specials popup (both days if any 9 October
   screenshot exists) and a Jasser L5 control on the same setup (unchanged 1.2404 -> Sonya's pile is not Jessie's; a drop
   to ~1.13 -> the specials fold into the hero damage-dealt pile too), plus a Gwen L4 control (own factor, 1.20 expected).
-- Until then Sonya's planning value is her measured 8-12 % on a city like the owner's main, below every Jessie-type flag.
+- RESOLVED THE SAME DAY (owner's specials popup: "No Special Stats Bonuses"; Jasser L5 and Gwen L4 confirmed on their
+  skill screens). One sub-pile size per day explains all four Sonya CLOCKS to 0.3 %: Sonya adds her points into a pile
+  that held +7.5 % on 9 October (G06 L5: 0.075; M01 L4: 0.075, two batches, two heroes) and +0.57-0.68 today (mean
+  0.63), i.e. the pile GREW BY 0.53-0.56 = the Marksman Lethality panel change +53.2 points of the charm upgrade. The
+  same two sizes predict the E02-vs-M05 baseline speed-up: (1 + 0.60) / (1 + 0.074) = 1.49 against 1.518 observed,
+  where the 12-row panel (one additive pile) predicts only 1.085. Reading: the Stat Bonuses panel is a plain SUM of
+  sources, but the battle composes the charm Lethality as its own multiplicative sub-pile (as the three-pile law does
+  for widgets and items), the big standard pile stays at +518-519 % on both days, and Sonya's "increasing Damage" adds
+  into that charm sub-pile: her value is diluted by the captain's charms (full 1.20 beside a captain with none, 1.12
+  beside Mr Garvey today). SUPPORTED (four clocks + the baseline shift; owner statement that the upgrade was chief
+  gear + charms and Marksman Attack unchanged, so the +53 points are the charms). Bursts: Sonya's credited burst runs
+  3 % under her clock today (1.084-1.088) and the S3 share rose from 10.8 % (M05) to 13.5 % (E02) with the charm
+  change: a sub-pile change does not move the Kills row like a uniform multiplier; OPEN for the credit rule.
+  Controls to confirm the pile identity, same setup, own baseline: Jasser L5 alone (1.2404 if the hero damage-dealt
+  pile is untouched by charms), a Lethality flag alone (Hank / Hervor / Blanchette: x1.25 at L5 if hero Lethality
+  rows have their own sub-pile, (1.60 + 0.25) / 1.60 = 1.156 if they share the charm pile), Gwen L4 alone (1.20),
+  Sonya L5 + the Lethality flag together (1.406 separate piles, 1.281 one pile). Engine: not yet encoded (needs a
+  charm sub-pile in the panel composition and Sonya in it): ENGINE MISMATCH, builder item.
 
 ## 7. Open items
 
