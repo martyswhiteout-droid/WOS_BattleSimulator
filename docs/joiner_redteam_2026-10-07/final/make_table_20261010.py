@@ -37,9 +37,14 @@ FACTS = [
      "damage-dealt pile (adds with captain damage-dealt rows), bursts included", "MEASURED (Jasser)",
      ["Viveca S3 gives Marksmen 10 percent", "Dominic S1 20 percent all, Dominic S3 15 percent Infantry and Marksmen",
       "Aisling S1 20 percent all, Estrella S3 25 percent Lancers", "Dominic S1 and S3 as in S2, Hank S2 25 percent one turn in five"], []),
-    ("DD+20 Sonya/Dominic/Aisling", "Dominic (as a joiner), Sonya", "all troops deal 20 percent more damage",
-     "damage-dealt pile, 20 points (Sonya: pile undecided, planned as this)", "MEASURED (Dominic); Sonya OPEN",
-     ["as Jessie", "as Jessie", "as Jessie", "as Jessie"], ["5"]),
+    ("DD+20 Sonya/Dominic/Aisling", "Dominic as a joiner", "all troops deal 20 percent more damage",
+     "damage-dealt pile, 20 points", "MEASURED (M03)",
+     ["as Jessie", "as Jessie", "as Jessie", "as Jessie"], []),
+    ("SONYA", "Sonya", "all troops deal 20 percent more Damage; the wording is 'increasing Damage'",
+     "two readings: Jessie's damage-dealt pile, or the captain's extra-damage pile, the lab engine's current encoding; see Table 3b",
+     "OPEN, two battles disagree",
+     ["reading A as Jessie; reading B none", "reading A as Jessie; reading B none",
+      "reading A as Jessie; reading B Aisling S2 and S3 kill-dash rows", "reading A as Jessie; reading B none"], ["5"]),
     ("Reina normal +30 (pooled with DD)", "Reina", "all troops deal 30 percent more NORMAL attack damage",
      "normal hits only; never reaches skill bursts", "MEASURED (normal-only)",
      ["as Jessie, and Ursar S3 bursts untouched", "as Jessie, and Dominic S2 bursts untouched",
@@ -111,9 +116,12 @@ NOTES = {
          "numbers by wording. A Flora beside a Mia is assumed to be a second separate factor (not measured).",
     "4": "Hendrik level 4 alone read 1.20 on both the clock and the bursts (M02): the divisor reading. Ligeia has the same "
          "wording and value. Beside Estrella (S3) the two cuts add inside one divisor: Hendrik is then worth 1.20, not 1.25.",
-    "5": "Sonya's wording is 'increasing Damage'. Two lab battles disagree on her pile (M01 says the damage-dealt pile, G06 says "
-         "the captain's extra-damage pile). The table uses the damage-dealt reading at 20 points as the planning value. A Sonya "
-         "level 5 alone on the 13-troop instrument decides.",
+    "5": "Sonya's wording is 'increasing Damage', not 'damage dealt'. Two lab battles disagree on her pile. M01 (level 4 "
+         "alone, 13 troops) matched the damage-dealt pile beside Aisling S1 exactly: reading A, she shares Jessie's pile "
+         "and Dominic dilutes her. G06 (level 5 beside Hendrik) matched the extra-damage pile beside Aisling S2 and S3: "
+         "reading B, separate from Jessie, so Dominic does not dilute her and she is a full 1.20 beside captains without "
+         "kill-dash rows. The lab engine encodes reading B. Table 3 shows the lower of the two; Table 3b shows both. "
+         "Gwen is a third, separate pile under either reading (measured product with Jasser).",
     "6": "Reina moves normal hits only (G04: the Aisling burst stayed at 1.000 under plus 25 percent). Whether she pools with "
          "Jessie's damage-dealt pile or stands alone is not measured; the table uses the pooled (lower) reading. Her own-pool "
          "reading would be 17, 17, 15 and 26 percent.",
@@ -152,20 +160,41 @@ def overlap_table():
     return "\n".join(lines)
 
 
+SONYA = json.load(open(os.path.join(HERE, "results_sonya_readings_20261010.json"), encoding="utf-8"))
+SONYA_A = "DD+20 Sonya/Dominic/Aisling"
+SONYA_B = "Sonya reading B: own x1.20 on all damage (extra-damage pile, G06)"
+
+
 def gains_table(reading="divisor"):
     lines = ["| Joiners | S1 rally | S2 rally | S3 garrison | S4 softener |", "|---|---|---|---|---|"]
     for key, heroes, *_ in FACTS:
         cells = []
         for s in SETS:
+            if key == "SONYA":
+                a = SONYA[s][SONYA_A][f"robust_{reading}"]
+                b = SONYA[s][SONYA_B][f"robust_{reading}"]
+                cells.append(pct(min(a, b)))
+                continue
             r = R["singles"][s].get(key)
             cells.append(pct(r[f"robust_{reading}"]) if r else "fixed")
         lines.append(f"| {heroes} | " + " | ".join(cells) + " |")
     return "\n".join(lines)
 
 
+def sonya_table():
+    lines = ["| Reading | What it rests on | S1 rally | S2 rally | S3 garrison | S4 softener |", "|---|---|---|---|---|---|"]
+    lines.append("| A, Jessie's damage-dealt pile, 20 points | M01, Sonya level 4 alone, burst 1.153 | "
+                 + " | ".join(pct(SONYA[s][SONYA_A]["robust_divisor"]) for s in SETS) + " |")
+    lines.append("| B, the captain's extra-damage pile, a full 20 points where that pile is empty | G06, Sonya level 5 beside Hendrik, burst 1.142 | "
+                 + " | ".join(pct(SONYA[s][SONYA_B]["robust_divisor"]) for s in SETS) + " |")
+    return "\n".join(lines)
+
+
 def second_reading_table(th=0.03):
     lines = ["| Joiners | S1 main | S1 second | S2 main | S2 second | S3 main | S3 second | S4 main | S4 second |", "|---|---|---|---|---|---|---|---|---|"]
     for key, heroes, *_ in FACTS:
+        if key == "SONYA":
+            continue
         diff = False
         cells = []
         for s in SETS:
@@ -205,6 +234,11 @@ def main():
     doc.append("## Table 3. Model gain per set, main reading (percent)\n")
     doc.append(GAIN_NOTE + "\n")
     doc.append(gains_table() + "\n")
+    doc.append("## Table 3b. Sonya under her two readings, main reading, percent\n")
+    doc.append("Sonya's row in Table 3 shows the lower of the two. The lab engine currently encodes reading B (3791ac4). "
+               "Reading B in S3 is an upper bound: beside Aisling's kill-dash rows the burst read 1.142, not 1.20 (G06). "
+               "A level-5 Sonya alone on the 13-troop instrument decides between A and B.\n")
+    doc.append(sonya_table() + "\n")
     doc.append("## Table 4. Joiners whose second reading differs by 3 points or more\n")
     doc.append(SIGNED_NOTE + "\n")
     doc.append(second_reading_table() + "\n")

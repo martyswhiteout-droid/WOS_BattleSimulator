@@ -436,3 +436,11 @@ Fours (gain over the captains alone, main / second reading, percent):
   Mia + Hendrik, Gwen, Hervor 86 / 85; the defensive Mia + Gisela, Eleonora, Ligeia 95 / 132 (rally rule excludes it).
 Elif vs Ling Xue: the catalog has 25 vs 20 points at level 5 (the owner says they are equal in game: to confirm on the
 screen; if equal, Ling Xue takes Elif's row).
+
+**Section 13 addendum (2026-10-10, owner question): Sonya's pile.** The table's first cut put Sonya "as Jessie". The evidence
+is split and the two readings are now both in the table (`final/sonya_readings_20261010.py`, Table 3b): reading A (M01,
+level 4 alone, burst 1.153 = (1.04 + 0.16) / 1.04) = Jessie's damage-dealt pile at 20 points, diluted by Dominic: 12 / 9 /
+10 / 14 percent; reading B (G06, level 5 beside Hendrik, burst 1.142 = (1.34 + 0.20) / 1.34) = the captain's extra-damage
+pile, the lab engine's current encoding (3791ac4), separate from Jessie and undiluted beside captains without kill-dash
+rows: 13 / 13 / 13 / 20 percent (S3 an upper bound: beside Aisling's kill-dash rows she read 1.142 on the burst). Gwen is a
+third pile under either reading (product with Jasser, G03). Decider: a level-5 Sonya alone on the 13-troop instrument.

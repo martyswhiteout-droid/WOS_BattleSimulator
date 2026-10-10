@@ -1,0 +1,102 @@
+{
+ "S1": {
+  "DD+20 Sonya/Dominic/Aisling": {
+   "hero": "Sonya",
+   "tier": "primary",
+   "cat": "off",
+   "robust_divisor": 0.11320425108126064,
+   "mean_divisor": 0.11428126622096912,
+   "worstgain_divisor": 0.11320425108126064,
+   "robust_signed": 0.11334072218907265,
+   "mean_signed": 0.11428637215257592,
+   "worstgain_signed": 0.11334072218907265
+  },
+  "Sonya reading B: own x1.20 on all damage (extra-damage pile, G06)": {
+   "hero": "Sonya",
+   "tier": "primary",
+   "cat": "off",
+   "robust_divisor": 0.12153789311242003,
+   "mean_divisor": 0.12154004316476054,
+   "worstgain_divisor": 0.12150955797629248,
+   "robust_signed": 0.12155148633062185,
+   "mean_signed": 0.12154171426437005,
+   "worstgain_signed": 0.12151913802947378
+  }
+ },
+ "S2": {
+  "DD+20 Sonya/Dominic/Aisling": {
+   "hero": "Sonya",
+   "tier": "primary",
+   "cat": "off",
+   "robust_divisor": 0.08875918740413846,
+   "mean_divisor": 0.0898740843204038,
+   "worstgain_divisor": 0.08875918740413846,
+   "robust_signed": 0.08873524023004198,
+   "mean_signed": 0.0898308599556854,
+   "worstgain_signed": 0.08873524023004198
+  },
+  "Sonya reading B: own x1.20 on all damage (extra-damage pile, G06)": {
+   "hero": "Sonya",
+   "tier": "primary",
+   "cat": "off",
+   "robust_divisor": 0.12178459880006942,
+   "mean_divisor": 0.12158059406673542,
+   "worstgain_divisor": 0.12151492373831807,
+   "robust_signed": 0.12155873256128313,
+   "mean_signed": 0.12153937470382198,
+   "worstgain_signed": 0.12152792276665647
+  }
+ },
+ "S3": {
+  "DD+20 Sonya/Dominic/Aisling": {
+   "hero": "Sonya",
+   "tier": "primary",
+   "cat": "off",
+   "robust_divisor": 0.09925368575991242,
+   "mean_divisor": 0.10097140106263362,
+   "worstgain_divisor": 0.09906325095986196,
+   "robust_signed": 0.09936051426408343,
+   "mean_signed": 0.10099049880803765,
+   "worstgain_signed": 0.09905964175336646
+  },
+  "Sonya reading B: own x1.20 on all damage (extra-damage pile, G06)": {
+   "hero": "Sonya",
+   "tier": "primary",
+   "cat": "off",
+   "robust_divisor": 0.12150363503798253,
+   "mean_divisor": 0.12152960955193945,
+   "worstgain_divisor": 0.12149471412238527,
+   "robust_signed": 0.12153189500736206,
+   "mean_signed": 0.12154405269068727,
+   "worstgain_signed": 0.12147319989193689
+  }
+ },
+ "S4": {
+  "DD+20 Sonya/Dominic/Aisling": {
+   "hero": "Sonya",
+   "tier": "primary",
+   "cat": "off",
+   "robust_divisor": 0.12666947782691507,
+   "mean_divisor": 0.12935686366078678,
+   "worstgain_divisor": 0.1265659318495127,
+   "inf_killed_robust_divisor": 0.1214238732239602,
+   "robust_signed": 0.12752175560157353,
+   "mean_signed": 0.12946400758406829,
+   "worstgain_signed": 0.12705873771621112,
+   "inf_killed_robust_signed": 0.08874107073969373
+  },
+  "Sonya reading B: own x1.20 on all damage (extra-damage pile, G06)": {
+   "hero": "Sonya",
+   "tier": "primary",
+   "cat": "off",
+   "robust_divisor": 0.1804830544420164,
+   "mean_divisor": 0.18229445431946253,
+   "worstgain_divisor": 0.18028881864450175,
+   "inf_killed_robust_divisor": 0.12813713853606656,
+   "robust_signed": 0.1813559488985823,
+   "mean_signed": 0.18244291354307132,
+   "worstgain_signed": 0.18085343723205893,
+   "inf_killed_robust_signed": 0.09364930477467126
+  }
+ }
+}
