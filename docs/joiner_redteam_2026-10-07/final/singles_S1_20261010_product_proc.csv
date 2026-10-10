@@ -1,0 +1,34 @@
+flag,hero,tier,cat,robust_div,robust_signed,mean_div,mean_signed,worst_div,worst_signed
+Inf Def+30 Gisela/Gatot,Gisela,primary,def,0.15508,0.27790,0.14934,0.26767,0.13544,0.23997
+"Reina normal +30 (own pool, OPEN)",Reina,OPEN,off,0.15342,0.15353,0.15274,0.15280,0.15165,0.15163
+"Gwen target +25 (all-enemy, OPEN)",Gwen,primary,off,0.14876,0.14881,0.14878,0.14876,0.14875,0.14870
+"Mia L5 target curse (EV x1.25 all damage, lab-based)",Mia,primary,off,0.14876,0.14881,0.14878,0.14876,0.14875,0.14870
+Reina normal +30 (pooled with DD),Reina,primary,off,0.14318,0.14332,0.14371,0.14379,0.14281,0.14295
+"Nora (I+M DT-15, DD+15)",Nora,primary,mixed,0.14286,0.14290,0.13742,0.13747,0.13203,0.13217
+Atk+15 Def+10 Gregory/Philly,Gregory,primary,mixed,0.13905,0.22355,0.13908,0.22344,0.13905,0.22336
+DD+25 Jessie/Jasser/Jeronimo,Jessie,primary,off,0.13881,0.13896,0.14004,0.14007,0.13881,0.13896
+en-Def-25 Ligeia/Hendrik/Estrella,Ligeia,primary,off,0.13489,0.16345,0.13489,0.16340,0.13486,0.16332
+"Wayne L5 extra attack (own x1.25 normal-only, lab-based)",Wayne,primary,off,0.13035,0.13028,0.12962,0.12966,0.12856,0.12885
+Mia/Flora per-attack +50% p0.5,Mia,primary,off,0.12498,0.12492,0.12028,0.12034,0.11597,0.11608
+Atk+25 Seo-yoon/Rufus/Magnus/Bradley/Viveca,Seo-yoon,primary,off,0.12154,0.16227,0.12154,0.16216,0.12151,0.16202
+HP+25 Eleonora/Patrick/Seigel,Eleonora,primary,def,0.12154,0.12155,0.12154,0.12154,0.12151,0.12152
+en-Leth-20 Cara/Lloyd/Fred,Cara,primary,def,0.12154,0.11623,0.12154,0.11623,0.12151,0.11618
+en-DD-20 Lumak Bokan/Xura (catalog),Lumak Bokan,primary,def,0.12154,0.12155,0.12154,0.12154,0.12151,0.12152
+Leth+25 Hank/Hervor/Blanchette,Hank,primary,off,0.11878,0.11873,0.11905,0.11914,0.11878,0.11873
+Zinman Def+10 HP+10,Zinman,primary,def,0.11483,0.17286,0.11486,0.17285,0.11483,0.17281
+Lynn DD+50 40%/turn,Lynn,primary,off,0.11320,0.11334,0.11428,0.11429,0.11320,0.11334
+DD+20 Sonya/Dominic/Aisling,Sonya,primary,off,0.11320,0.11334,0.11428,0.11429,0.11320,0.11334
+Greg DD+40 3t on 20%/turn,Greg,primary,off,0.11075,0.11068,0.11176,0.11174,0.11075,0.11068
+Wu Ming Inf DT-25,Wu Ming,primary,def,0.09969,0.09989,0.09662,0.09674,0.08806,0.08814
+Wayne extra attack every 4t (OPEN),Wayne,OPEN,off,0.09875,0.09871,0.09585,0.09596,0.09334,0.09349
+en-Atk-25 Elif/Ursar,Elif,primary,def,0.09681,0.23048,0.09724,0.22949,0.09681,0.22903
+Alonso Leth+50 40%/turn,Alonso,primary,off,0.09674,0.09687,0.09688,0.09699,0.09674,0.09682
+DT-20 Karol/Sergey/Bahiti (= Xura wording),Karol,primary,def,0.09599,0.09591,0.09649,0.09646,0.09476,0.09486
+"Ahmose S1 (DT 2-in-5, pause)",Ahmose,primary,def,0.08666,0.08637,0.08515,0.08491,0.08275,0.08253
+DT-50 40%/turn Hector/Molly/Natalia,Hector,primary,def,0.07869,0.07863,0.07907,0.07903,0.07790,0.07786
+en-Atk-20 Ling Xue/Vulcanus/Freya,Ling Xue,primary,def,0.07851,0.17763,0.07887,0.17686,0.07851,0.17649
+Logan en-Atk-20 (OPEN),Logan,OPEN,def,0.07851,0.17763,0.07887,0.17686,0.07851,0.17649
+Renee Lancer +200% every 2t (OPEN),Renee,OPEN,off,0.04311,0.04291,0.06238,0.06226,0.04311,0.04291
+Flint Inf DD+100 (OPEN),Flint,OPEN,off,0.03329,0.03465,0.03725,0.03852,0.03329,0.03465
+"Edith (Lan DD+20, MM DT-20)",Edith,primary,mixed,0.03005,0.02997,0.04328,0.04310,0.03005,0.02997
+Gordon Lancer +100%/2 + poison (OPEN),Gordon,OPEN,mixed,0.02386,0.02388,0.03529,0.03540,0.02386,0.02388

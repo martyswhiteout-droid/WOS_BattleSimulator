@@ -69,6 +69,7 @@ def apply_cfg(cfg):
     F.set_dominic(cfg.get("dominic", 0.6))
     F.set_hank_s2_duty(cfg.get("hank_duty", 0.2))
     F.AMBUSH_NO_MM = cfg.get("amb", "rearmost")
+    F.AMP_FORM = cfg.get("ampform", "X1")
 
 
 def sides(setkey, joiners, v, reading):

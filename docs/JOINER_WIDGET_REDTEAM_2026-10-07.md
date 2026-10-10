@@ -409,3 +409,30 @@ MEASURED): the shared four Hendrik, Mia, Hank, Gwen keeps Gwen at her full x1.25
 bursts): below Jasser / Jessie beside burst captains. Wayne L3 is a separate x1.13-1.15 (level 5 would be ~x1.25 by the
 text, 100 % every 4 turns: OPEN until fought). All damage multipliers over-deliver ~1.5 % on the clock (open structural
 item; ratios between flags unaffected).
+
+## 13. The owner's table, redone (2026-10-10): one factor per hero for target damage taken, Wayne and Mia as the lab reads them
+
+MODEL-BASED (`final/update_20261010.py`, `final/make_table_20261010.py` -> `final/JOINER_TABLE_2026-10-10.md`, singles in
+`final/singles_S*_20261010_product_proc.csv`). Changes against section 11: (1) target-damage-taken rows are one factor per
+hero (`fmodel.AMP_FORM = "product"`, cfg key `ampform`): Gwen x Mia is a MEASURED product (M06), the captains' riders (Ursar
+S3, Dominic S2, Hank S3) are ASSUMED to behave the same; the 2026-10-08 additive pile under-credited Gwen beside those
+captains (S2 0.122 -> 0.149, S4 0.163 -> 0.221). (2) Wayne level 5 = an own-pool x1.25 on normal damage, bursts untouched
+(MEASURED at levels 3 / 4, level 5 by the text): 0.130 / 0.130 / 0.117 / 0.193 against the old flattened row's 0.099 /
+0.100 / 0.087 / 0.153. (3) Mia level 5 = the target curse at its face average x1.25 on all damage, bursts included
+(MEASURED M06 / M07): 0.149 in S1-S3 against the per-attack row's 0.125 / 0.126 / 0.108; the fixed softener Mia uses the
+same encoding. Every undiluted 25-point flag reads 0.149 (x1.25 on the side); the table shows gains as percent
+(e^gain - 1) and keeps the signed reading in a separate table.
+
+Fours (gain over the captains alone, main / second reading, percent):
+- S1 rally: Gwen, Mia, Hendrik + Reina 78 / 83 = Nora 78 / 83 = Jessie 77 / 82 > Wayne L5 76 / 81 > Hank 74 / 79 (Ursar S2
+  dilutes Lethality). The 2026-10-08 defensive optimum Gisela, Gregory, Ligeia, Nora is 75 / 116 (Test E question).
+- S2 rally: Gwen, Mia, Hendrik, Hank 81 / 80 (Dominic dilutes Jessie: 74 / 73); Wayne L5 78 / 77.
+- One shared rally four for S1 and S2: **Gwen, Mia, Hendrik, Hank** (S1 gives up 4 points, under two skill levels; S2 best).
+  Blanchette and Hervor are Hank's skill; Jessie is the S1-only alternative.
+- S3 garrison: Hank, Gwen, Gisela, Mia 79 / 92; Hank, Gwen, Mia, Seo-yoon 78 / 100; Hank, Gwen, Gisela, Seo-yoon 76 / 111
+  (best under the second reading); the owner's Gisela, Nora, Elif, Hendrik 65 / 99 (Elif diluted by Seigel S2, Hendrik by
+  Estrella S1, Nora by Aisling S1 and Seigel S3: about three skill levels under the main reading), with Ling Xue 62 / 93.
+- S4 softener (percent more enemy Infantry killed): Mia + Hendrik, Gwen, Elif 94 / 87; Mia + Hendrik, Gwen, Wayne L5 89 / 87;
+  Mia + Hendrik, Gwen, Hervor 86 / 85; the defensive Mia + Gisela, Eleonora, Ligeia 95 / 132 (rally rule excludes it).
+Elif vs Ling Xue: the catalog has 25 vs 20 points at level 5 (the owner says they are equal in game: to confirm on the
+screen; if equal, Ling Xue takes Elif's row).

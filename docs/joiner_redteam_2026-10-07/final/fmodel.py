@@ -54,6 +54,7 @@ def R(kind, **kw):
 # ------------------------------------------------------------------ runtime settings (set per task)
 AMBUSH = "extra"
 AMBUSH_NO_MM = "rearmost"            # F1
+AMP_FORM = "X1"                      # target damage-taken rows: "X1" = one additive pile (2026-10-08 runs); "product" = one factor per hero (Gwen x Mia MEASURED 2026-10-09, M06)
 PROC = False                         # F7
 PROC_OFF_N = {"I": 1.0, "L": 1.15, "M": 1.15 * 1.10 * 1.06}
 PROC_TOUGH = {"I": 1.06, "L": 1 / 0.925, "M": 1.0}
@@ -299,11 +300,11 @@ def mults(own_rows, opp_rows, own_shape, opp_shape, role, captains, reading):
         tough[c] = st["D"] * st["H"] / inc_dt * (PROC_TOUGH[c] if PROC else 1.0)   # F7
 
     def famp(on):
-        if dd_form == "X1":
+        if dd_form == "X1" and AMP_FORM == "X1":
             return 1 + sum(r["val"] for r in on)
-        pools = {}
+        pools = {}                                                 # one factor per hero (copies of one hero add)
         for r in on:
-            pools[r["skill"]] = pools.get(r["skill"], 0.0) + r["val"]
+            pools[r.get("skill")] = pools.get(r.get("skill"), 0.0) + r["val"]
         return math.prod(1 + v for v in pools.values())
     amp = {}
     for t in CL:                                                   # F4

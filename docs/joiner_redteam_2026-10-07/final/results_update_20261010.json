@@ -1,0 +1,2485 @@
+{
+ "cfg": {
+  "ampform": "product",
+  "dominic": 0.6,
+  "proc": true
+ },
+ "singles": {
+  "S1": {
+   "DD+25 Jessie/Jasser/Jeronimo": {
+    "hero": "Jessie",
+    "tier": "primary",
+    "cat": "off",
+    "robust_divisor": 0.13881181729029246,
+    "mean_divisor": 0.14004107971073057,
+    "worstgain_divisor": 0.13881181729029246,
+    "robust_signed": 0.13895521179721637,
+    "mean_signed": 0.140068517374797,
+    "worstgain_signed": 0.13895521179721637
+   },
+   "DD+20 Sonya/Dominic/Aisling": {
+    "hero": "Sonya",
+    "tier": "primary",
+    "cat": "off",
+    "robust_divisor": 0.11320425108126064,
+    "mean_divisor": 0.11428126622096912,
+    "worstgain_divisor": 0.11320425108126064,
+    "robust_signed": 0.11334072218907265,
+    "mean_signed": 0.11428637215257592,
+    "worstgain_signed": 0.11334072218907265
+   },
+   "Reina normal +30 (pooled with DD)": {
+    "hero": "Reina",
+    "tier": "primary",
+    "cat": "off",
+    "robust_divisor": 0.14318226840802473,
+    "mean_divisor": 0.1437141581502119,
+    "worstgain_divisor": 0.14280959391174047,
+    "robust_signed": 0.14331612716945563,
+    "mean_signed": 0.143794878230008,
+    "worstgain_signed": 0.14295170004126811
+   },
+   "Reina normal +30 (own pool, OPEN)": {
+    "hero": "Reina",
+    "tier": "OPEN",
+    "cat": "off",
+    "robust_divisor": 0.1534233072023159,
+    "mean_divisor": 0.15274482066280845,
+    "worstgain_divisor": 0.1516505371622237,
+    "robust_signed": 0.1535295881703006,
+    "mean_signed": 0.15279691550419136,
+    "worstgain_signed": 0.15163238147638125
+   },
+   "Leth+25 Hank/Hervor/Blanchette": {
+    "hero": "Hank",
+    "tier": "primary",
+    "cat": "off",
+    "robust_divisor": 0.11878263674927392,
+    "mean_divisor": 0.11905148676303494,
+    "worstgain_divisor": 0.11878263674927392,
+    "robust_signed": 0.11872873699194764,
+    "mean_signed": 0.1191413152210291,
+    "worstgain_signed": 0.11872873699194764
+   },
+   "Atk+25 Seo-yoon/Rufus/Magnus/Bradley/Viveca": {
+    "hero": "Seo-yoon",
+    "tier": "primary",
+    "cat": "off",
+    "robust_divisor": 0.12153789311242025,
+    "mean_divisor": 0.12154004316476058,
+    "worstgain_divisor": 0.12150955797629248,
+    "robust_signed": 0.16226911661113963,
+    "mean_signed": 0.1621554179045739,
+    "worstgain_signed": 0.16202432019808044
+   },
+   "Atk+15 Def+10 Gregory/Philly": {
+    "hero": "Gregory",
+    "tier": "primary",
+    "cat": "mixed",
+    "robust_divisor": 0.13905137828812886,
+    "mean_divisor": 0.1390789344404959,
+    "worstgain_divisor": 0.13905137828812886,
+    "robust_signed": 0.22354832995667717,
+    "mean_signed": 0.22343958239282524,
+    "worstgain_signed": 0.22336298089970097
+   },
+   "Inf Def+30 Gisela/Gatot": {
+    "hero": "Gisela",
+    "tier": "primary",
+    "cat": "def",
+    "robust_divisor": 0.1550795829576478,
+    "mean_divisor": 0.1493382714689272,
+    "worstgain_divisor": 0.13544038844403705,
+    "robust_signed": 0.2779005583462424,
+    "mean_signed": 0.26766604868511906,
+    "worstgain_signed": 0.23996699974016267
+   },
+   "HP+25 Eleonora/Patrick/Seigel": {
+    "hero": "Eleonora",
+    "tier": "primary",
+    "cat": "def",
+    "robust_divisor": 0.12153789311242025,
+    "mean_divisor": 0.12154004316476047,
+    "worstgain_divisor": 0.1215095579762927,
+    "robust_signed": 0.12155148633062185,
+    "mean_signed": 0.12154171426437006,
+    "worstgain_signed": 0.12151913802947378
+   },
+   "Zinman Def+10 HP+10": {
+    "hero": "Zinman",
+    "tier": "primary",
+    "cat": "def",
+    "robust_divisor": 0.11483250334938477,
+    "mean_divisor": 0.11486405410503259,
+    "worstgain_divisor": 0.11483044349024751,
+    "robust_signed": 0.17286298727669436,
+    "mean_signed": 0.17285031291417866,
+    "worstgain_signed": 0.1728117862339401
+   },
+   "DT-20 Karol/Sergey/Bahiti (= Xura wording)": {
+    "hero": "Karol",
+    "tier": "primary",
+    "cat": "def",
+    "robust_divisor": 0.0959930308484328,
+    "mean_divisor": 0.0964916195255882,
+    "worstgain_divisor": 0.09475727727179312,
+    "robust_signed": 0.09590520623148391,
+    "mean_signed": 0.09645612413131731,
+    "worstgain_signed": 0.09486034818931743
+   },
+   "Wu Ming Inf DT-25": {
+    "hero": "Wu Ming",
+    "tier": "primary",
+    "cat": "def",
+    "robust_divisor": 0.09968845730458908,
+    "mean_divisor": 0.09662263158907035,
+    "worstgain_divisor": 0.0880559543471574,
+    "robust_signed": 0.0998876898488733,
+    "mean_signed": 0.09674370847425591,
+    "worstgain_signed": 0.08813664161903256
+   },
+   "DT-50 40%/turn Hector/Molly/Natalia": {
+    "hero": "Hector",
+    "tier": "primary",
+    "cat": "def",
+    "robust_divisor": 0.07868742109519944,
+    "mean_divisor": 0.07906824584273735,
+    "worstgain_divisor": 0.077900491923104,
+    "robust_signed": 0.07863130283892505,
+    "mean_signed": 0.0790297676929383,
+    "worstgain_signed": 0.07786294210920008
+   },
+   "Ahmose S1 (DT 2-in-5, pause)": {
+    "hero": "Ahmose",
+    "tier": "primary",
+    "cat": "def",
+    "robust_divisor": 0.08666423524762634,
+    "mean_divisor": 0.08515421601313389,
+    "worstgain_divisor": 0.08274506602856135,
+    "robust_signed": 0.08637068774468526,
+    "mean_signed": 0.08490938405977072,
+    "worstgain_signed": 0.08253244120743308
+   },
+   "Edith (Lan DD+20, MM DT-20)": {
+    "hero": "Edith",
+    "tier": "primary",
+    "cat": "mixed",
+    "robust_divisor": 0.030053948694830246,
+    "mean_divisor": 0.043275004187563894,
+    "worstgain_divisor": 0.030053948694830246,
+    "robust_signed": 0.029971369638252865,
+    "mean_signed": 0.04309558433012153,
+    "worstgain_signed": 0.029971369638252865
+   },
+   "Nora (I+M DT-15, DD+15)": {
+    "hero": "Nora",
+    "tier": "primary",
+    "cat": "mixed",
+    "robust_divisor": 0.14285513785114756,
+    "mean_divisor": 0.13741732002079607,
+    "worstgain_divisor": 0.13203265398711572,
+    "robust_signed": 0.1429034127651886,
+    "mean_signed": 0.13746814577902228,
+    "worstgain_signed": 0.13216500673193698
+   },
+   "en-Leth-20 Cara/Lloyd/Fred": {
+    "hero": "Cara",
+    "tier": "primary",
+    "cat": "def",
+    "robust_divisor": 0.12153789311242025,
+    "mean_divisor": 0.12154004316476048,
+    "worstgain_divisor": 0.1215095579762927,
+    "robust_signed": 0.11623384979712348,
+    "mean_signed": 0.11622887911376283,
+    "worstgain_signed": 0.11618135330932544
+   },
+   "en-Atk-25 Elif/Ursar": {
+    "hero": "Elif",
+    "tier": "primary",
+    "cat": "def",
+    "robust_divisor": 0.09681136912111143,
+    "mean_divisor": 0.09724441934421464,
+    "worstgain_divisor": 0.09681136912111143,
+    "robust_signed": 0.23048407076206956,
+    "mean_signed": 0.22948920551003651,
+    "worstgain_signed": 0.22903308686651036
+   },
+   "en-Atk-20 Ling Xue/Vulcanus/Freya": {
+    "hero": "Ling Xue",
+    "tier": "primary",
+    "cat": "def",
+    "robust_divisor": 0.07851430346387511,
+    "mean_divisor": 0.07886931735436799,
+    "worstgain_divisor": 0.07851430346387511,
+    "robust_signed": 0.17762643807327416,
+    "mean_signed": 0.17686169854016512,
+    "worstgain_signed": 0.17649483693358692
+   },
+   "en-Def-25 Ligeia/Hendrik/Estrella": {
+    "hero": "Ligeia",
+    "tier": "primary",
+    "cat": "off",
+    "robust_divisor": 0.13489145565138805,
+    "mean_divisor": 0.13489396436092574,
+    "worstgain_divisor": 0.13485632639825307,
+    "robust_signed": 0.1634501913131724,
+    "mean_signed": 0.16340080293478912,
+    "worstgain_signed": 0.16331932366632262
+   },
+   "en-DD-20 Lumak Bokan/Xura (catalog)": {
+    "hero": "Lumak Bokan",
+    "tier": "primary",
+    "cat": "def",
+    "robust_divisor": 0.12153789311242025,
+    "mean_divisor": 0.12154004316476047,
+    "worstgain_divisor": 0.1215095579762927,
+    "robust_signed": 0.12155148633062185,
+    "mean_signed": 0.12154171426436994,
+    "worstgain_signed": 0.12151913802947345
+   },
+   "Mia/Flora per-attack +50% p0.5": {
+    "hero": "Mia",
+    "tier": "primary",
+    "cat": "off",
+    "robust_divisor": 0.12498004916186944,
+    "mean_divisor": 0.12027780691190426,
+    "worstgain_divisor": 0.11596837661032611,
+    "robust_signed": 0.12492063902894546,
+    "mean_signed": 0.1203414479006995,
+    "worstgain_signed": 0.11608048038451824
+   },
+   "Lynn DD+50 40%/turn": {
+    "hero": "Lynn",
+    "tier": "primary",
+    "cat": "off",
+    "robust_divisor": 0.11320425108126086,
+    "mean_divisor": 0.11428126622096929,
+    "worstgain_divisor": 0.11320425108126086,
+    "robust_signed": 0.11334072218907254,
+    "mean_signed": 0.11428637215257605,
+    "worstgain_signed": 0.11334072218907254
+   },
+   "Greg DD+40 3t on 20%/turn": {
+    "hero": "Greg",
+    "tier": "primary",
+    "cat": "off",
+    "robust_divisor": 0.11074839139325154,
+    "mean_divisor": 0.11175956731392996,
+    "worstgain_divisor": 0.11074839139325154,
+    "robust_signed": 0.11067845839083923,
+    "mean_signed": 0.11173579738463775,
+    "worstgain_signed": 0.11067845839083923
+   },
+   "Alonso Leth+50 40%/turn": {
+    "hero": "Alonso",
+    "tier": "primary",
+    "cat": "off",
+    "robust_divisor": 0.09674140570547551,
+    "mean_divisor": 0.09688060406100212,
+    "worstgain_divisor": 0.09674140570547551,
+    "robust_signed": 0.09686744942433756,
+    "mean_signed": 0.09698713015037703,
+    "worstgain_signed": 0.09682497644558796
+   },
+   "Gwen target +25 (all-enemy, OPEN)": {
+    "hero": "Gwen",
+    "tier": "primary",
+    "cat": "off",
+    "robust_divisor": 0.14876020772970322,
+    "mean_divisor": 0.14878070149373954,
+    "worstgain_divisor": 0.14874628233148424,
+    "robust_signed": 0.1488080827134085,
+    "mean_signed": 0.14876182748282019,
+    "worstgain_signed": 0.14869577947440948
+   },
+   "Logan en-Atk-20 (OPEN)": {
+    "hero": "Logan",
+    "tier": "OPEN",
+    "cat": "def",
+    "robust_divisor": 0.07851430346387511,
+    "mean_divisor": 0.07886931735436799,
+    "worstgain_divisor": 0.07851430346387511,
+    "robust_signed": 0.17762643807327416,
+    "mean_signed": 0.17686169854016512,
+    "worstgain_signed": 0.17649483693358692
+   },
+   "Wayne extra attack every 4t (OPEN)": {
+    "hero": "Wayne",
+    "tier": "OPEN",
+    "cat": "off",
+    "robust_divisor": 0.09875204946847949,
+    "mean_divisor": 0.0958494326590628,
+    "worstgain_divisor": 0.09334023470185304,
+    "robust_signed": 0.0987061690770682,
+    "mean_signed": 0.09596346512005187,
+    "worstgain_signed": 0.09348852826535281
+   },
+   "Renee Lancer +200% every 2t (OPEN)": {
+    "hero": "Renee",
+    "tier": "OPEN",
+    "cat": "off",
+    "robust_divisor": 0.043105470759081665,
+    "mean_divisor": 0.06237889707170393,
+    "worstgain_divisor": 0.043105470759081665,
+    "robust_signed": 0.042907589200051666,
+    "mean_signed": 0.06225541643268081,
+    "worstgain_signed": 0.042907589200051666
+   },
+   "Gordon Lancer +100%/2 + poison (OPEN)": {
+    "hero": "Gordon",
+    "tier": "OPEN",
+    "cat": "mixed",
+    "robust_divisor": 0.023859023198672835,
+    "mean_divisor": 0.03529188360726099,
+    "worstgain_divisor": 0.023859023198672835,
+    "robust_signed": 0.023882019048621084,
+    "mean_signed": 0.03540253088759043,
+    "worstgain_signed": 0.023882019048621084
+   },
+   "Flint Inf DD+100 (OPEN)": {
+    "hero": "Flint",
+    "tier": "OPEN",
+    "cat": "off",
+    "robust_divisor": 0.03328979217690775,
+    "mean_divisor": 0.037252661408172884,
+    "worstgain_divisor": 0.03328979217690775,
+    "robust_signed": 0.03465276408503004,
+    "mean_signed": 0.03851983587439382,
+    "worstgain_signed": 0.03465276408503004
+   },
+   "Wayne L5 extra attack (own x1.25 normal-only, lab-based)": {
+    "hero": "Wayne",
+    "tier": "primary",
+    "cat": "off",
+    "robust_divisor": 0.13034808572451062,
+    "mean_divisor": 0.12961916081602698,
+    "worstgain_divisor": 0.12855990112285903,
+    "robust_signed": 0.13027775248729734,
+    "mean_signed": 0.12965691820842024,
+    "worstgain_signed": 0.12884682730573083
+   },
+   "Mia L5 target curse (EV x1.25 all damage, lab-based)": {
+    "hero": "Mia",
+    "tier": "primary",
+    "cat": "off",
+    "robust_divisor": 0.14876020772970322,
+    "mean_divisor": 0.14878070149373954,
+    "worstgain_divisor": 0.14874628233148424,
+    "robust_signed": 0.1488080827134085,
+    "mean_signed": 0.14876182748282019,
+    "worstgain_signed": 0.14869577947440948
+   }
+  },
+  "S2": {
+   "DD+25 Jessie/Jasser/Jeronimo": {
+    "hero": "Jessie",
+    "tier": "primary",
+    "cat": "off",
+    "robust_divisor": 0.10933631315190384,
+    "mean_divisor": 0.11055337614230624,
+    "worstgain_divisor": 0.10933631315190384,
+    "robust_signed": 0.10912775387324136,
+    "mean_signed": 0.11058650014643494,
+    "worstgain_signed": 0.10912775387324136
+   },
+   "DD+20 Sonya/Dominic/Aisling": {
+    "hero": "Sonya",
+    "tier": "primary",
+    "cat": "off",
+    "robust_divisor": 0.08875918740413846,
+    "mean_divisor": 0.0898740843204038,
+    "worstgain_divisor": 0.08875918740413846,
+    "robust_signed": 0.08873524023004198,
+    "mean_signed": 0.0898308599556854,
+    "worstgain_signed": 0.08873524023004198
+   },
+   "Reina normal +30 (pooled with DD)": {
+    "hero": "Reina",
+    "tier": "primary",
+    "cat": "off",
+    "robust_divisor": 0.11242246880522688,
+    "mean_divisor": 0.11305849014628795,
+    "worstgain_divisor": 0.11231632801446312,
+    "robust_signed": 0.11242308208522467,
+    "mean_signed": 0.11311927214570837,
+    "worstgain_signed": 0.11242308208522467
+   },
+   "Reina normal +30 (own pool, OPEN)": {
+    "hero": "Reina",
+    "tier": "OPEN",
+    "cat": "off",
+    "robust_divisor": 0.15366118848554888,
+    "mean_divisor": 0.15260799250825344,
+    "worstgain_divisor": 0.15144500867903354,
+    "robust_signed": 0.15364602962559704,
+    "mean_signed": 0.1526209540031215,
+    "worstgain_signed": 0.15145994265264517
+   },
+   "Leth+25 Hank/Hervor/Blanchette": {
+    "hero": "Hank",
+    "tier": "primary",
+    "cat": "off",
+    "robust_divisor": 0.14878613670832863,
+    "mean_divisor": 0.1487549805741487,
+    "worstgain_divisor": 0.1487140106178756,
+    "robust_signed": 0.1488147333551766,
+    "mean_signed": 0.14877989904867447,
+    "worstgain_signed": 0.14875927416078638
+   },
+   "Atk+25 Seo-yoon/Rufus/Magnus/Bradley/Viveca": {
+    "hero": "Seo-yoon",
+    "tier": "primary",
+    "cat": "off",
+    "robust_divisor": 0.12178459880006942,
+    "mean_divisor": 0.12158059406673542,
+    "worstgain_divisor": 0.12151492373831807,
+    "robust_signed": 0.16198840416389904,
+    "mean_signed": 0.16170672474604805,
+    "worstgain_signed": 0.16149162778917336
+   },
+   "Atk+15 Def+10 Gregory/Philly": {
+    "hero": "Gregory",
+    "tier": "primary",
+    "cat": "mixed",
+    "robust_divisor": 0.1393349700919696,
+    "mean_divisor": 0.13914714756541322,
+    "worstgain_divisor": 0.13909338550367356,
+    "robust_signed": 0.22339646359217447,
+    "mean_signed": 0.22323596258935466,
+    "worstgain_signed": 0.2231110598919669
+   },
+   "Inf Def+30 Gisela/Gatot": {
+    "hero": "Gisela",
+    "tier": "primary",
+    "cat": "def",
+    "robust_divisor": 0.15580731684233073,
+    "mean_divisor": 0.15032801074562485,
+    "worstgain_divisor": 0.1369715121616839,
+    "robust_signed": 0.27798122700684413,
+    "mean_signed": 0.2693683242780553,
+    "worstgain_signed": 0.24267015228503852
+   },
+   "HP+25 Eleonora/Patrick/Seigel": {
+    "hero": "Eleonora",
+    "tier": "primary",
+    "cat": "def",
+    "robust_divisor": 0.12178459880006942,
+    "mean_divisor": 0.12158059406673545,
+    "worstgain_divisor": 0.12151492373831851,
+    "robust_signed": 0.12155873256128324,
+    "mean_signed": 0.12153937470382202,
+    "worstgain_signed": 0.12152792276665614
+   },
+   "Zinman Def+10 HP+10": {
+    "hero": "Zinman",
+    "tier": "primary",
+    "cat": "def",
+    "robust_divisor": 0.11508995038390646,
+    "mean_divisor": 0.1148905510577729,
+    "worstgain_divisor": 0.11483248440907612,
+    "robust_signed": 0.17290482952580788,
+    "mean_signed": 0.1728621458232099,
+    "worstgain_signed": 0.17282079683272367
+   },
+   "DT-20 Karol/Sergey/Bahiti (= Xura wording)": {
+    "hero": "Karol",
+    "tier": "primary",
+    "cat": "def",
+    "robust_divisor": 0.08697206210496022,
+    "mean_divisor": 0.08731762541083048,
+    "worstgain_divisor": 0.08588764976758623,
+    "robust_signed": 0.08697648186876872,
+    "mean_signed": 0.08723186782570254,
+    "worstgain_signed": 0.0858585407072725
+   },
+   "Wu Ming Inf DT-25": {
+    "hero": "Wu Ming",
+    "tier": "primary",
+    "cat": "def",
+    "robust_divisor": 0.09105480239204444,
+    "mean_divisor": 0.08823449328129672,
+    "worstgain_divisor": 0.08067249780488472,
+    "robust_signed": 0.09101733125971323,
+    "mean_signed": 0.08825979549621676,
+    "worstgain_signed": 0.08089421529312824
+   },
+   "DT-50 40%/turn Hector/Molly/Natalia": {
+    "hero": "Hector",
+    "tier": "primary",
+    "cat": "def",
+    "robust_divisor": 0.07273280015079586,
+    "mean_divisor": 0.07284605257679945,
+    "worstgain_divisor": 0.07180429682307443,
+    "robust_signed": 0.0725398062264141,
+    "mean_signed": 0.07284090525826298,
+    "worstgain_signed": 0.0719459731360691
+   },
+   "Ahmose S1 (DT 2-in-5, pause)": {
+    "hero": "Ahmose",
+    "tier": "primary",
+    "cat": "def",
+    "robust_divisor": 0.07762467889402147,
+    "mean_divisor": 0.07556920169930409,
+    "worstgain_divisor": 0.07328561715131299,
+    "robust_signed": 0.07740421320565682,
+    "mean_signed": 0.07526212441115354,
+    "worstgain_signed": 0.07291212637583977
+   },
+   "Edith (Lan DD+20, MM DT-20)": {
+    "hero": "Edith",
+    "tier": "primary",
+    "cat": "mixed",
+    "robust_divisor": 0.023671933368922593,
+    "mean_divisor": 0.03330705379757872,
+    "worstgain_divisor": 0.023671933368922593,
+    "robust_signed": 0.023528354059314527,
+    "mean_signed": 0.0331782580762666,
+    "worstgain_signed": 0.023528354059314527
+   },
+   "Nora (I+M DT-15, DD+15)": {
+    "hero": "Nora",
+    "tier": "primary",
+    "cat": "mixed",
+    "robust_divisor": 0.12127848565813393,
+    "mean_divisor": 0.11762235125526556,
+    "worstgain_divisor": 0.11416753428691795,
+    "robust_signed": 0.12104388110604536,
+    "mean_signed": 0.11757645033204282,
+    "worstgain_signed": 0.1140692285749747
+   },
+   "en-Leth-20 Cara/Lloyd/Fred": {
+    "hero": "Cara",
+    "tier": "primary",
+    "cat": "def",
+    "robust_divisor": 0.12178459880006931,
+    "mean_divisor": 0.12158059406673542,
+    "worstgain_divisor": 0.12151492373831829,
+    "robust_signed": 0.11623844148723805,
+    "mean_signed": 0.1162417401018918,
+    "worstgain_signed": 0.11621427173230792
+   },
+   "en-Atk-25 Elif/Ursar": {
+    "hero": "Elif",
+    "tier": "primary",
+    "cat": "def",
+    "robust_divisor": 0.11382269000313805,
+    "mean_divisor": 0.11406177750172407,
+    "worstgain_divisor": 0.11382269000313805,
+    "robust_signed": 0.171027757447753,
+    "mean_signed": 0.17043211454735396,
+    "worstgain_signed": 0.170097350940281
+   },
+   "en-Atk-20 Ling Xue/Vulcanus/Freya": {
+    "hero": "Ling Xue",
+    "tier": "primary",
+    "cat": "def",
+    "robust_divisor": 0.09253112707434796,
+    "mean_divisor": 0.09272432081724342,
+    "worstgain_divisor": 0.09253112707434796,
+    "robust_signed": 0.13301859988087106,
+    "mean_signed": 0.13270279582515745,
+    "worstgain_signed": 0.13248722500351895
+   },
+   "en-Def-25 Ligeia/Hendrik/Estrella": {
+    "hero": "Ligeia",
+    "tier": "primary",
+    "cat": "off",
+    "robust_divisor": 0.14878613670832863,
+    "mean_divisor": 0.14875498057414874,
+    "worstgain_divisor": 0.1487140106178757,
+    "robust_signed": 0.14237643886421525,
+    "mean_signed": 0.1423810530834322,
+    "worstgain_signed": 0.14236402843947937
+   },
+   "en-DD-20 Lumak Bokan/Xura (catalog)": {
+    "hero": "Lumak Bokan",
+    "tier": "primary",
+    "cat": "def",
+    "robust_divisor": 0.12178459880006942,
+    "mean_divisor": 0.12158059406673545,
+    "worstgain_divisor": 0.12151492373831829,
+    "robust_signed": 0.12155873256128324,
+    "mean_signed": 0.12153937470382205,
+    "worstgain_signed": 0.12152792276665614
+   },
+   "Mia/Flora per-attack +50% p0.5": {
+    "hero": "Mia",
+    "tier": "primary",
+    "cat": "off",
+    "robust_divisor": 0.12632555916836619,
+    "mean_divisor": 0.12216412491754595,
+    "worstgain_divisor": 0.11843770870287706,
+    "robust_signed": 0.12609687382339052,
+    "mean_signed": 0.1222258637029184,
+    "worstgain_signed": 0.11859569088347488
+   },
+   "Lynn DD+50 40%/turn": {
+    "hero": "Lynn",
+    "tier": "primary",
+    "cat": "off",
+    "robust_divisor": 0.08875918740413846,
+    "mean_divisor": 0.0898740843204038,
+    "worstgain_divisor": 0.08875918740413846,
+    "robust_signed": 0.08873524023004198,
+    "mean_signed": 0.0898308599556854,
+    "worstgain_signed": 0.08873524023004198
+   },
+   "Greg DD+40 3t on 20%/turn": {
+    "hero": "Greg",
+    "tier": "primary",
+    "cat": "off",
+    "robust_divisor": 0.08682961143026025,
+    "mean_divisor": 0.0878547906904854,
+    "worstgain_divisor": 0.08682961143026025,
+    "robust_signed": 0.0866057425716682,
+    "mean_signed": 0.08780421784456433,
+    "worstgain_signed": 0.0866057425716682
+   },
+   "Alonso Leth+50 40%/turn": {
+    "hero": "Alonso",
+    "tier": "primary",
+    "cat": "off",
+    "robust_divisor": 0.12178459880006942,
+    "mean_divisor": 0.12158059406673555,
+    "worstgain_divisor": 0.12151492373831829,
+    "robust_signed": 0.12155873256128358,
+    "mean_signed": 0.12153937470382221,
+    "worstgain_signed": 0.12152792276665625
+   },
+   "Gwen target +25 (all-enemy, OPEN)": {
+    "hero": "Gwen",
+    "tier": "primary",
+    "cat": "off",
+    "robust_divisor": 0.14878613670832863,
+    "mean_divisor": 0.1487549805741487,
+    "worstgain_divisor": 0.1487140106178756,
+    "robust_signed": 0.14881473335517625,
+    "mean_signed": 0.14877989904867414,
+    "worstgain_signed": 0.14875927416078605
+   },
+   "Logan en-Atk-20 (OPEN)": {
+    "hero": "Logan",
+    "tier": "OPEN",
+    "cat": "def",
+    "robust_divisor": 0.09253112707434796,
+    "mean_divisor": 0.09272432081724342,
+    "worstgain_divisor": 0.09253112707434796,
+    "robust_signed": 0.13301859988087106,
+    "mean_signed": 0.13270279582515745,
+    "worstgain_signed": 0.13248722500351895
+   },
+   "Wayne extra attack every 4t (OPEN)": {
+    "hero": "Wayne",
+    "tier": "OPEN",
+    "cat": "off",
+    "robust_divisor": 0.09999190233429811,
+    "mean_divisor": 0.09764426959394279,
+    "worstgain_divisor": 0.095489820727513,
+    "robust_signed": 0.10011473865530907,
+    "mean_signed": 0.09785435876052523,
+    "worstgain_signed": 0.09587496598848233
+   },
+   "Renee Lancer +200% every 2t (OPEN)": {
+    "hero": "Renee",
+    "tier": "OPEN",
+    "cat": "off",
+    "robust_divisor": 0.03542110374573271,
+    "mean_divisor": 0.05156622642080955,
+    "worstgain_divisor": 0.03542110374573271,
+    "robust_signed": 0.03516944378334386,
+    "mean_signed": 0.051409434134747155,
+    "worstgain_signed": 0.03516944378334386
+   },
+   "Gordon Lancer +100%/2 + poison (OPEN)": {
+    "hero": "Gordon",
+    "tier": "OPEN",
+    "cat": "mixed",
+    "robust_divisor": 0.019913288625598935,
+    "mean_divisor": 0.029600768380757148,
+    "worstgain_divisor": 0.019913288625598935,
+    "robust_signed": 0.02006258705463715,
+    "mean_signed": 0.029637728658822454,
+    "worstgain_signed": 0.02006258705463715
+   },
+   "Flint Inf DD+100 (OPEN)": {
+    "hero": "Flint",
+    "tier": "OPEN",
+    "cat": "off",
+    "robust_divisor": 0.03352325140035317,
+    "mean_divisor": 0.037683127761454716,
+    "worstgain_divisor": 0.03352325140035317,
+    "robust_signed": 0.03471028251961972,
+    "mean_signed": 0.03894624504750297,
+    "worstgain_signed": 0.03471028251961972
+   },
+   "Wayne L5 extra attack (own x1.25 normal-only, lab-based)": {
+    "hero": "Wayne",
+    "tier": "primary",
+    "cat": "off",
+    "robust_divisor": 0.13043139692495143,
+    "mean_divisor": 0.12947736976181393,
+    "worstgain_divisor": 0.12842546189446236,
+    "robust_signed": 0.13024839993070036,
+    "mean_signed": 0.12951383027347718,
+    "worstgain_signed": 0.12855358875583411
+   },
+   "Mia L5 target curse (EV x1.25 all damage, lab-based)": {
+    "hero": "Mia",
+    "tier": "primary",
+    "cat": "off",
+    "robust_divisor": 0.14878613670832863,
+    "mean_divisor": 0.1487549805741487,
+    "worstgain_divisor": 0.1487140106178756,
+    "robust_signed": 0.14881473335517625,
+    "mean_signed": 0.14877989904867414,
+    "worstgain_signed": 0.14875927416078605
+   }
+  },
+  "S3": {
+   "DD+25 Jessie/Jasser/Jeronimo": {
+    "hero": "Jessie",
+    "tier": "primary",
+    "cat": "off",
+    "robust_divisor": 0.12188942665635152,
+    "mean_divisor": 0.12398865941014717,
+    "worstgain_divisor": 0.12170086491956678,
+    "robust_signed": 0.12185806012784728,
+    "mean_signed": 0.12398609361385365,
+    "worstgain_signed": 0.12177390280663558
+   },
+   "DD+20 Sonya/Dominic/Aisling": {
+    "hero": "Sonya",
+    "tier": "primary",
+    "cat": "off",
+    "robust_divisor": 0.09925368575991242,
+    "mean_divisor": 0.10097140106263362,
+    "worstgain_divisor": 0.09906325095986196,
+    "robust_signed": 0.09936051426408343,
+    "mean_signed": 0.10099049880803765,
+    "worstgain_signed": 0.09905964175336646
+   },
+   "Reina normal +30 (pooled with DD)": {
+    "hero": "Reina",
+    "tier": "primary",
+    "cat": "off",
+    "robust_divisor": 0.11219283272588715,
+    "mean_divisor": 0.10933687906922221,
+    "worstgain_divisor": 0.10614803345573029,
+    "robust_signed": 0.11280360513423682,
+    "mean_signed": 0.10961414294853354,
+    "worstgain_signed": 0.1063949626846451
+   },
+   "Reina normal +30 (own pool, OPEN)": {
+    "hero": "Reina",
+    "tier": "OPEN",
+    "cat": "off",
+    "robust_divisor": 0.13866022589284502,
+    "mean_divisor": 0.13234525486459872,
+    "worstgain_divisor": 0.12554893782806767,
+    "robust_signed": 0.13893904499815157,
+    "mean_signed": 0.13260664211132767,
+    "worstgain_signed": 0.12583750521398518
+   },
+   "Leth+25 Hank/Hervor/Blanchette": {
+    "hero": "Hank",
+    "tier": "primary",
+    "cat": "off",
+    "robust_divisor": 0.1487463327368537,
+    "mean_divisor": 0.14875486935002488,
+    "worstgain_divisor": 0.14872585332533067,
+    "robust_signed": 0.14878328712540517,
+    "mean_signed": 0.1487327247748692,
+    "worstgain_signed": 0.14850988510212965
+   },
+   "Atk+25 Seo-yoon/Rufus/Magnus/Bradley/Viveca": {
+    "hero": "Seo-yoon",
+    "tier": "primary",
+    "cat": "off",
+    "robust_divisor": 0.1311629690620899,
+    "mean_divisor": 0.1311538756665374,
+    "worstgain_divisor": 0.1311087934391088,
+    "robust_signed": 0.24626161906716348,
+    "mean_signed": 0.2134434784513088,
+    "worstgain_signed": 0.17934165012956113
+   },
+   "Atk+15 Def+10 Gregory/Philly": {
+    "hero": "Gregory",
+    "tier": "primary",
+    "cat": "mixed",
+    "robust_divisor": 0.13971092376760666,
+    "mean_divisor": 0.13973328086258685,
+    "worstgain_divisor": 0.13970786154060086,
+    "robust_signed": 0.2472716909240919,
+    "mean_signed": 0.21782815601578875,
+    "worstgain_signed": 0.1874287229909188
+   },
+   "Inf Def+30 Gisela/Gatot": {
+    "hero": "Gisela",
+    "tier": "primary",
+    "cat": "def",
+    "robust_divisor": 0.13806325976751757,
+    "mean_divisor": 0.1338899183848595,
+    "worstgain_divisor": 0.12533314459069478,
+    "robust_signed": 0.2041456561312362,
+    "mean_signed": 0.18282619054674815,
+    "worstgain_signed": 0.1656671599126871
+   },
+   "HP+25 Eleonora/Patrick/Seigel": {
+    "hero": "Eleonora",
+    "tier": "primary",
+    "cat": "def",
+    "robust_divisor": 0.12150363503798253,
+    "mean_divisor": 0.12152960955193945,
+    "worstgain_divisor": 0.12149471412238527,
+    "robust_signed": 0.12153189500736228,
+    "mean_signed": 0.12154405269068733,
+    "worstgain_signed": 0.12147319989193689
+   },
+   "Zinman Def+10 HP+10": {
+    "hero": "Zinman",
+    "tier": "primary",
+    "cat": "def",
+    "robust_divisor": 0.10933454985185206,
+    "mean_divisor": 0.10931202113816937,
+    "worstgain_divisor": 0.10926326439273704,
+    "robust_signed": 0.14031739737541582,
+    "mean_signed": 0.13289338003175077,
+    "worstgain_signed": 0.12542240543260186
+   },
+   "DT-20 Karol/Sergey/Bahiti (= Xura wording)": {
+    "hero": "Karol",
+    "tier": "primary",
+    "cat": "def",
+    "robust_divisor": 0.08878330468393458,
+    "mean_divisor": 0.08987530664586843,
+    "worstgain_divisor": 0.08820727769984699,
+    "robust_signed": 0.08884127040090573,
+    "mean_signed": 0.08993980079834257,
+    "worstgain_signed": 0.08829430635418595
+   },
+   "Wu Ming Inf DT-25": {
+    "hero": "Wu Ming",
+    "tier": "primary",
+    "cat": "def",
+    "robust_divisor": 0.08825114235633397,
+    "mean_divisor": 0.08555399990653438,
+    "worstgain_divisor": 0.0800258056634599,
+    "robust_signed": 0.08844024578264276,
+    "mean_signed": 0.08571687626830574,
+    "worstgain_signed": 0.0804393973888356
+   },
+   "DT-50 40%/turn Hector/Molly/Natalia": {
+    "hero": "Hector",
+    "tier": "primary",
+    "cat": "def",
+    "robust_divisor": 0.07381453325014048,
+    "mean_divisor": 0.07444756593108974,
+    "worstgain_divisor": 0.07342007067235973,
+    "robust_signed": 0.07379808467081717,
+    "mean_signed": 0.07455670959399614,
+    "worstgain_signed": 0.07340851302137341
+   },
+   "Ahmose S1 (DT 2-in-5, pause)": {
+    "hero": "Ahmose",
+    "tier": "primary",
+    "cat": "def",
+    "robust_divisor": 0.07751906657253865,
+    "mean_divisor": 0.07888100740597132,
+    "worstgain_divisor": 0.0758363683944468,
+    "robust_signed": 0.07630809806982264,
+    "mean_signed": 0.07825229491987494,
+    "worstgain_signed": 0.07436106379353502
+   },
+   "Edith (Lan DD+20, MM DT-20)": {
+    "hero": "Edith",
+    "tier": "primary",
+    "cat": "mixed",
+    "robust_divisor": 0.03285770901956703,
+    "mean_divisor": 0.029006652872845696,
+    "worstgain_divisor": 0.021882177424157545,
+    "robust_signed": 0.03248982236283615,
+    "mean_signed": 0.028879956336569035,
+    "worstgain_signed": 0.02153567348720653
+   },
+   "Nora (I+M DT-15, DD+15)": {
+    "hero": "Nora",
+    "tier": "primary",
+    "cat": "mixed",
+    "robust_divisor": 0.12769086936104795,
+    "mean_divisor": 0.137723403115524,
+    "worstgain_divisor": 0.12740248854637792,
+    "robust_signed": 0.12797251556980538,
+    "mean_signed": 0.13785161878014707,
+    "worstgain_signed": 0.127475931542176
+   },
+   "en-Leth-20 Cara/Lloyd/Fred": {
+    "hero": "Cara",
+    "tier": "primary",
+    "cat": "def",
+    "robust_divisor": 0.12150363503798253,
+    "mean_divisor": 0.12152960955193945,
+    "worstgain_divisor": 0.12149471412238527,
+    "robust_signed": 0.11373190973260439,
+    "mean_signed": 0.11470630099263396,
+    "worstgain_signed": 0.11273091563695342
+   },
+   "en-Atk-25 Elif/Ursar": {
+    "hero": "Elif",
+    "tier": "primary",
+    "cat": "def",
+    "robust_divisor": 0.11414970469397259,
+    "mean_divisor": 0.11405447106107784,
+    "worstgain_divisor": 0.11370846366179332,
+    "robust_signed": 0.15454264023665742,
+    "mean_signed": 0.1545277106106202,
+    "worstgain_signed": 0.15393542557067424
+   },
+   "en-Atk-20 Ling Xue/Vulcanus/Freya": {
+    "hero": "Ling Xue",
+    "tier": "primary",
+    "cat": "def",
+    "robust_divisor": 0.0928526218843424,
+    "mean_divisor": 0.0927217875816997,
+    "worstgain_divisor": 0.09229042451121652,
+    "robust_signed": 0.12070670891349689,
+    "mean_signed": 0.12064680538130033,
+    "worstgain_signed": 0.12015608037310943
+   },
+   "en-Def-25 Ligeia/Hendrik/Estrella": {
+    "hero": "Ligeia",
+    "tier": "primary",
+    "cat": "off",
+    "robust_divisor": 0.12150363503798253,
+    "mean_divisor": 0.12152960955193948,
+    "worstgain_divisor": 0.12149471412238527,
+    "robust_signed": 0.20359635053587266,
+    "mean_signed": 0.20357174464770678,
+    "worstgain_signed": 0.20351530972325665
+   },
+   "en-DD-20 Lumak Bokan/Xura (catalog)": {
+    "hero": "Lumak Bokan",
+    "tier": "primary",
+    "cat": "def",
+    "robust_divisor": 0.11417143389951528,
+    "mean_divisor": 0.11420375588153618,
+    "worstgain_divisor": 0.11413692532861094,
+    "robust_signed": 0.11418736245193706,
+    "mean_signed": 0.11415550958168329,
+    "worstgain_signed": 0.11397127292784548
+   },
+   "Mia/Flora per-attack +50% p0.5": {
+    "hero": "Mia",
+    "tier": "primary",
+    "cat": "off",
+    "robust_divisor": 0.10796093797893314,
+    "mean_divisor": 0.10708650957139672,
+    "worstgain_divisor": 0.10614803345573029,
+    "robust_signed": 0.10838344116769538,
+    "mean_signed": 0.10739595828297195,
+    "worstgain_signed": 0.1063949626846451
+   },
+   "Lynn DD+50 40%/turn": {
+    "hero": "Lynn",
+    "tier": "primary",
+    "cat": "off",
+    "robust_divisor": 0.09925368575991242,
+    "mean_divisor": 0.10097140106263362,
+    "worstgain_divisor": 0.09906325095986196,
+    "robust_signed": 0.09936051426408343,
+    "mean_signed": 0.10099049880803765,
+    "worstgain_signed": 0.09905964175336646
+   },
+   "Greg DD+40 3t on 20%/turn": {
+    "hero": "Greg",
+    "tier": "primary",
+    "cat": "off",
+    "robust_divisor": 0.09705903895503576,
+    "mean_divisor": 0.09872858216116544,
+    "worstgain_divisor": 0.0968646838054738,
+    "robust_signed": 0.0971084433599041,
+    "mean_signed": 0.09875324184061478,
+    "worstgain_signed": 0.09680452499522307
+   },
+   "Alonso Leth+50 40%/turn": {
+    "hero": "Alonso",
+    "tier": "primary",
+    "cat": "off",
+    "robust_divisor": 0.12150363503798253,
+    "mean_divisor": 0.1215296095519395,
+    "worstgain_divisor": 0.12149471412238527,
+    "robust_signed": 0.12153189500736206,
+    "mean_signed": 0.12154405269068738,
+    "worstgain_signed": 0.12147319989193689
+   },
+   "Gwen target +25 (all-enemy, OPEN)": {
+    "hero": "Gwen",
+    "tier": "primary",
+    "cat": "off",
+    "robust_divisor": 0.1487463327368537,
+    "mean_divisor": 0.1487548693500249,
+    "worstgain_divisor": 0.1487258533253308,
+    "robust_signed": 0.14878328712540517,
+    "mean_signed": 0.1487327247748692,
+    "worstgain_signed": 0.14850988510212965
+   },
+   "Logan en-Atk-20 (OPEN)": {
+    "hero": "Logan",
+    "tier": "OPEN",
+    "cat": "def",
+    "robust_divisor": 0.0928526218843424,
+    "mean_divisor": 0.0927217875816997,
+    "worstgain_divisor": 0.09229042451121652,
+    "robust_signed": 0.12070670891349689,
+    "mean_signed": 0.12064680538130033,
+    "worstgain_signed": 0.12015608037310943
+   },
+   "Wayne extra attack every 4t (OPEN)": {
+    "hero": "Wayne",
+    "tier": "OPEN",
+    "cat": "off",
+    "robust_divisor": 0.08727008131139696,
+    "mean_divisor": 0.0848513968507544,
+    "worstgain_divisor": 0.08203208912039989,
+    "robust_signed": 0.08816022384956079,
+    "mean_signed": 0.08531976912549305,
+    "worstgain_signed": 0.08248387720666472
+   },
+   "Renee Lancer +200% every 2t (OPEN)": {
+    "hero": "Renee",
+    "tier": "OPEN",
+    "cat": "off",
+    "robust_divisor": 0.03739913744774531,
+    "mean_divisor": 0.04056092891715362,
+    "worstgain_divisor": 0.0,
+    "robust_signed": 0.0339528778348166,
+    "mean_signed": 0.04027548840918098,
+    "worstgain_signed": 0.0
+   },
+   "Gordon Lancer +100%/2 + poison (OPEN)": {
+    "hero": "Gordon",
+    "tier": "OPEN",
+    "cat": "mixed",
+    "robust_divisor": 0.03739913744774531,
+    "mean_divisor": 0.02269267145712057,
+    "worstgain_divisor": 0.0,
+    "robust_signed": 0.0339528778348166,
+    "mean_signed": 0.022535135826411964,
+    "worstgain_signed": 0.0
+   },
+   "Flint Inf DD+100 (OPEN)": {
+    "hero": "Flint",
+    "tier": "OPEN",
+    "cat": "off",
+    "robust_divisor": 0.037886952177074606,
+    "mean_divisor": 0.029782540063922936,
+    "worstgain_divisor": 0.01991636552540782,
+    "robust_signed": 0.04306343552457703,
+    "mean_signed": 0.03267315477188083,
+    "worstgain_signed": 0.021371704421396354
+   },
+   "Wayne L5 extra attack (own x1.25 normal-only, lab-based)": {
+    "hero": "Wayne",
+    "tier": "primary",
+    "cat": "off",
+    "robust_divisor": 0.11743537445865862,
+    "mean_divisor": 0.11199127104480436,
+    "worstgain_divisor": 0.10614803345573029,
+    "robust_signed": 0.11773201920769272,
+    "mean_signed": 0.11221339905090084,
+    "worstgain_signed": 0.1063949626846451
+   },
+   "Mia L5 target curse (EV x1.25 all damage, lab-based)": {
+    "hero": "Mia",
+    "tier": "primary",
+    "cat": "off",
+    "robust_divisor": 0.1487463327368537,
+    "mean_divisor": 0.1487548693500249,
+    "worstgain_divisor": 0.1487258533253308,
+    "robust_signed": 0.14878328712540517,
+    "mean_signed": 0.1487327247748692,
+    "worstgain_signed": 0.14850988510212965
+   }
+  },
+  "S4": {
+   "DD+25 Jessie/Jasser/Jeronimo": {
+    "hero": "Jessie",
+    "tier": "primary",
+    "cat": "off",
+    "robust_divisor": 0.15622938010634568,
+    "mean_divisor": 0.15932054009345417,
+    "worstgain_divisor": 0.1561077958038668,
+    "inf_killed_robust_divisor": 0.12506672699874133,
+    "robust_signed": 0.15669377302047316,
+    "mean_signed": 0.15930953465375766,
+    "worstgain_signed": 0.1566204173584338,
+    "inf_killed_robust_signed": 0.09136795628779781
+   },
+   "DD+20 Sonya/Dominic/Aisling": {
+    "hero": "Sonya",
+    "tier": "primary",
+    "cat": "off",
+    "robust_divisor": 0.12666947782691507,
+    "mean_divisor": 0.12935686366078678,
+    "worstgain_divisor": 0.1265659318495127,
+    "inf_killed_robust_divisor": 0.1214238732239602,
+    "robust_signed": 0.12752175560157353,
+    "mean_signed": 0.12946400758406829,
+    "worstgain_signed": 0.12705873771621112,
+    "inf_killed_robust_signed": 0.08874107073969373
+   },
+   "Reina normal +30 (pooled with DD)": {
+    "hero": "Reina",
+    "tier": "primary",
+    "cat": "off",
+    "robust_divisor": 0.16045754100448173,
+    "mean_divisor": 0.1618978662566579,
+    "worstgain_divisor": 0.16033980876659348,
+    "inf_killed_robust_divisor": 0.12559664875124588,
+    "robust_signed": 0.16097847544378086,
+    "mean_signed": 0.16199028361825826,
+    "worstgain_signed": 0.16090777098428477,
+    "inf_killed_robust_signed": 0.09176028068795805
+   },
+   "Reina normal +30 (own pool, OPEN)": {
+    "hero": "Reina",
+    "tier": "OPEN",
+    "cat": "off",
+    "robust_divisor": 0.22774499647860758,
+    "mean_divisor": 0.22769072150650319,
+    "worstgain_divisor": 0.2267489892722674,
+    "inf_killed_robust_divisor": 0.1343385393824137,
+    "robust_signed": 0.22870692300984574,
+    "mean_signed": 0.2279093362085185,
+    "worstgain_signed": 0.22698161886102097,
+    "inf_killed_robust_signed": 0.09819035369448881
+   },
+   "Leth+25 Hank/Hervor/Blanchette": {
+    "hero": "Hervor",
+    "tier": "primary",
+    "cat": "off",
+    "robust_divisor": 0.1804830544420164,
+    "mean_divisor": 0.18229445431946245,
+    "worstgain_divisor": 0.18028881864450175,
+    "inf_killed_robust_divisor": 0.12813713853606656,
+    "robust_signed": 0.18135594889858098,
+    "mean_signed": 0.18244291354307107,
+    "worstgain_signed": 0.18085343723205805,
+    "inf_killed_robust_signed": 0.09364930477467115
+   },
+   "Atk+25 Seo-yoon/Rufus/Magnus/Bradley/Viveca": {
+    "hero": "Seo-yoon",
+    "tier": "primary",
+    "cat": "off",
+    "robust_divisor": 0.1804830544420164,
+    "mean_divisor": 0.18229445431946245,
+    "worstgain_divisor": 0.18028881864450175,
+    "inf_killed_robust_divisor": 0.12813713853606656,
+    "robust_signed": 0.23878800559786661,
+    "mean_signed": 0.2396354579485116,
+    "worstgain_signed": 0.23795097151431577,
+    "inf_killed_robust_signed": 0.09918522502387817
+   },
+   "Atk+15 Def+10 Gregory/Philly": {
+    "hero": "Gregory",
+    "tier": "primary",
+    "cat": "mixed",
+    "robust_divisor": 0.20676633989791737,
+    "mean_divisor": 0.2086059963483102,
+    "worstgain_divisor": 0.205778156462886,
+    "inf_killed_robust_divisor": 0.13154965312526445,
+    "robust_signed": 0.3309150471595892,
+    "mean_signed": 0.33287864728943894,
+    "worstgain_signed": 0.33030226788103834,
+    "inf_killed_robust_signed": 0.10875700736880656
+   },
+   "Inf Def+30 Gisela/Gatot": {
+    "hero": "Gisela",
+    "tier": "primary",
+    "cat": "def",
+    "robust_divisor": 0.22389067510238547,
+    "mean_divisor": 0.22145586857702812,
+    "worstgain_divisor": 0.20237882469437896,
+    "inf_killed_robust_divisor": 0.13382175205042557,
+    "robust_signed": 0.4077483202008345,
+    "mean_signed": 0.39900256589753885,
+    "worstgain_signed": 0.3631668293805437,
+    "inf_killed_robust_signed": 0.11744256158731159
+   },
+   "HP+25 Eleonora/Patrick/Seigel": {
+    "hero": "Eleonora",
+    "tier": "primary",
+    "cat": "def",
+    "robust_divisor": 0.22125159082604418,
+    "mean_divisor": 0.22315457431840668,
+    "worstgain_divisor": 0.22025127933797672,
+    "inf_killed_robust_divisor": 0.13346905077765525,
+    "robust_signed": 0.22214035577246571,
+    "mean_signed": 0.2233211385299724,
+    "worstgain_signed": 0.22120351003184435,
+    "inf_killed_robust_signed": 0.09754769248320305
+   },
+   "Zinman Def+10 HP+10": {
+    "hero": "Zinman",
+    "tier": "primary",
+    "cat": "def",
+    "robust_divisor": 0.18877129213851873,
+    "mean_divisor": 0.1906284602743554,
+    "worstgain_divisor": 0.1883023989561059,
+    "inf_killed_robust_divisor": 0.12920358296553114,
+    "robust_signed": 0.2757683749754922,
+    "mean_signed": 0.2777089798307972,
+    "worstgain_signed": 0.27519939341056876,
+    "inf_killed_robust_signed": 0.10292179533881096
+   },
+   "DT-20 Karol/Sergey/Bahiti (= Xura wording)": {
+    "hero": "Karol",
+    "tier": "primary",
+    "cat": "def",
+    "robust_divisor": 0.1458478022891896,
+    "mean_divisor": 0.14702090971252493,
+    "worstgain_divisor": 0.14528600319737217,
+    "inf_killed_robust_divisor": 0.12377505344587314,
+    "robust_signed": 0.14629489107555393,
+    "mean_signed": 0.14705840780771365,
+    "worstgain_signed": 0.1457844627390963,
+    "inf_killed_robust_signed": 0.0904227547340678
+   },
+   "Wu Ming Inf DT-25": {
+    "hero": "Wu Ming",
+    "tier": "primary",
+    "cat": "def",
+    "robust_divisor": 0.15055792971970128,
+    "mean_divisor": 0.14940814464996385,
+    "worstgain_divisor": 0.13700555102799483,
+    "inf_killed_robust_divisor": 0.12435942487189233,
+    "robust_signed": 0.1511022607241923,
+    "mean_signed": 0.14958502289053058,
+    "worstgain_signed": 0.13758025272930796,
+    "inf_killed_robust_signed": 0.09085849688833059
+   },
+   "DT-50 40%/turn Hector/Molly/Natalia": {
+    "hero": "Hector",
+    "tier": "primary",
+    "cat": "def",
+    "robust_divisor": 0.11925833216163806,
+    "mean_divisor": 0.12037231830441868,
+    "worstgain_divisor": 0.11872792804413712,
+    "inf_killed_robust_divisor": 0.12052730959772007,
+    "robust_signed": 0.11969397436173157,
+    "mean_signed": 0.12042336472250655,
+    "worstgain_signed": 0.11961197402966395,
+    "inf_killed_robust_signed": 0.08804913673808845
+   },
+   "Ahmose S1 (DT 2-in-5, pause)": {
+    "hero": "Ahmose",
+    "tier": "primary",
+    "cat": "def",
+    "robust_divisor": 0.12529723925696468,
+    "mean_divisor": 0.12283715538923635,
+    "worstgain_divisor": 0.11761523304749177,
+    "inf_killed_robust_divisor": 0.12125736497246042,
+    "robust_signed": 0.12497884738309217,
+    "mean_signed": 0.12240496319302159,
+    "worstgain_signed": 0.11773511995321329,
+    "inf_killed_robust_signed": 0.08851569701538686
+   },
+   "Edith (Lan DD+20, MM DT-20)": {
+    "hero": "Edith",
+    "tier": "primary",
+    "cat": "mixed",
+    "robust_divisor": 0.03293350746586565,
+    "mean_divisor": 0.0429797106179593,
+    "worstgain_divisor": 0.03293350746586565,
+    "inf_killed_robust_divisor": 0.11055924578473175,
+    "robust_signed": 0.03284624391366897,
+    "mean_signed": 0.04278421748832543,
+    "worstgain_signed": 0.03284624391366897,
+    "inf_killed_robust_signed": 0.08072491794936643
+   },
+   "Nora (I+M DT-15, DD+15)": {
+    "hero": "Nora",
+    "tier": "primary",
+    "cat": "mixed",
+    "robust_divisor": 0.19186234352946707,
+    "mean_divisor": 0.18983572611699864,
+    "worstgain_divisor": 0.18776481070668227,
+    "inf_killed_robust_divisor": 0.12960357576103487,
+    "robust_signed": 0.19279493947321535,
+    "mean_signed": 0.1901569785159404,
+    "worstgain_signed": 0.18738542015719473,
+    "inf_killed_robust_signed": 0.09472670874804567
+   },
+   "en-Leth-20 Cara/Lloyd/Fred": {
+    "hero": "Cara",
+    "tier": "primary",
+    "cat": "def",
+    "robust_divisor": 0.1804830544420155,
+    "mean_divisor": 0.18229445431946237,
+    "worstgain_divisor": 0.18028881864450175,
+    "inf_killed_robust_divisor": 0.12813713853606645,
+    "robust_signed": 0.17339483418544566,
+    "mean_signed": 0.17443773086412442,
+    "worstgain_signed": 0.17289785155859771,
+    "inf_killed_robust_signed": 0.09290671177267584
+   },
+   "en-Atk-25 Elif/Ursar": {
+    "hero": "Elif",
+    "tier": "primary",
+    "cat": "def",
+    "robust_divisor": 0.21875108359180828,
+    "mean_divisor": 0.22022121110065687,
+    "worstgain_divisor": 0.2173336270587194,
+    "inf_killed_robust_divisor": 0.13313572736312018,
+    "robust_signed": 0.19036962176305483,
+    "mean_signed": 0.19238613887155423,
+    "worstgain_signed": 0.1898509225761349,
+    "inf_killed_robust_signed": 0.09449724475771237
+   },
+   "en-Atk-20 Ling Xue/Vulcanus/Freya": {
+    "hero": "Ling Xue",
+    "tier": "primary",
+    "cat": "def",
+    "robust_divisor": 0.17880855463583245,
+    "mean_divisor": 0.17989960075719433,
+    "worstgain_divisor": 0.17741545049052676,
+    "inf_killed_robust_divisor": 0.12792275246723228,
+    "robust_signed": 0.14916413489497815,
+    "mean_signed": 0.15084814226060717,
+    "worstgain_signed": 0.149078982726484,
+    "inf_killed_robust_signed": 0.0906825722258432
+   },
+   "en-Def-25 Ligeia/Hendrik/Estrella": {
+    "hero": "Ligeia",
+    "tier": "primary",
+    "cat": "off",
+    "robust_divisor": 0.22125159082604418,
+    "mean_divisor": 0.22315457431840666,
+    "worstgain_divisor": 0.22025127933797672,
+    "inf_killed_robust_divisor": 0.13346905077765525,
+    "robust_signed": 0.21257994625211518,
+    "mean_signed": 0.2137982155738509,
+    "worstgain_signed": 0.21205484800843344,
+    "inf_killed_robust_signed": 0.0966195404217256
+   },
+   "en-DD-20 Lumak Bokan/Xura (catalog)": {
+    "hero": "Lumak Bokan",
+    "tier": "primary",
+    "cat": "def",
+    "robust_divisor": 0.1649156925782691,
+    "mean_divisor": 0.1694092163480354,
+    "worstgain_divisor": 0.164370287952454,
+    "inf_killed_robust_divisor": 0.12615782762933025,
+    "robust_signed": 0.16538492160472584,
+    "mean_signed": 0.1695472215571824,
+    "worstgain_signed": 0.16488692634189306,
+    "inf_killed_robust_signed": 0.09216550957848113
+   },
+   "Lynn DD+50 40%/turn": {
+    "hero": "Lynn",
+    "tier": "primary",
+    "cat": "off",
+    "robust_divisor": 0.12666947782691507,
+    "mean_divisor": 0.12935686366078678,
+    "worstgain_divisor": 0.1265659318495127,
+    "inf_killed_robust_divisor": 0.1214238732239602,
+    "robust_signed": 0.12752175560157353,
+    "mean_signed": 0.12946400758406829,
+    "worstgain_signed": 0.12705873771621112,
+    "inf_killed_robust_signed": 0.08874107073969373
+   },
+   "Greg DD+40 3t on 20%/turn": {
+    "hero": "Greg",
+    "tier": "primary",
+    "cat": "off",
+    "robust_divisor": 0.12378489944225413,
+    "mean_divisor": 0.12644247230808173,
+    "worstgain_divisor": 0.12368318308782889,
+    "inf_killed_robust_divisor": 0.12107412122991534,
+    "robust_signed": 0.12463566671563076,
+    "mean_signed": 0.1265492076258102,
+    "worstgain_signed": 0.12417411192444483,
+    "inf_killed_robust_signed": 0.08848532535118636
+   },
+   "Alonso Leth+50 40%/turn": {
+    "hero": "Alonso",
+    "tier": "primary",
+    "cat": "off",
+    "robust_divisor": 0.14703369355708862,
+    "mean_divisor": 0.1484536278409543,
+    "worstgain_divisor": 0.14674544521127153,
+    "inf_killed_robust_divisor": 0.12392192427013982,
+    "robust_signed": 0.14748383489596995,
+    "mean_signed": 0.14851757968781065,
+    "worstgain_signed": 0.14738385390691988,
+    "inf_killed_robust_signed": 0.09053032624510371
+   },
+   "Gwen target +25 (all-enemy, OPEN)": {
+    "hero": "Gwen",
+    "tier": "primary",
+    "cat": "off",
+    "robust_divisor": 0.22125159082604418,
+    "mean_divisor": 0.22315457431840668,
+    "worstgain_divisor": 0.22025127933797672,
+    "inf_killed_robust_divisor": 0.13346905077765525,
+    "robust_signed": 0.22214035577246571,
+    "mean_signed": 0.2233211385299723,
+    "worstgain_signed": 0.22120351003184435,
+    "inf_killed_robust_signed": 0.09754769248320305
+   },
+   "Logan en-Atk-20 (OPEN)": {
+    "hero": "Logan",
+    "tier": "OPEN",
+    "cat": "def",
+    "robust_divisor": 0.17880855463583245,
+    "mean_divisor": 0.17989960075719433,
+    "worstgain_divisor": 0.17741545049052676,
+    "inf_killed_robust_divisor": 0.12792275246723228,
+    "robust_signed": 0.14916413489497815,
+    "mean_signed": 0.15084814226060717,
+    "worstgain_signed": 0.149078982726484,
+    "inf_killed_robust_signed": 0.0906825722258432
+   },
+   "Wayne extra attack every 4t (OPEN)": {
+    "hero": "Wayne",
+    "tier": "OPEN",
+    "cat": "off",
+    "robust_divisor": 0.15285188357263646,
+    "mean_divisor": 0.15402998006449728,
+    "worstgain_divisor": 0.1521459960643139,
+    "inf_killed_robust_divisor": 0.12464502710765868,
+    "robust_signed": 0.1538792646145004,
+    "mean_signed": 0.15452995614278064,
+    "worstgain_signed": 0.1533754360691164,
+    "inf_killed_robust_signed": 0.09111116195121416
+   },
+   "Renee Lancer +200% every 2t (OPEN)": {
+    "hero": "Renee",
+    "tier": "OPEN",
+    "cat": "off",
+    "robust_divisor": 0.051581381473364996,
+    "mean_divisor": 0.07792117412704676,
+    "worstgain_divisor": 0.05114892653907521,
+    "inf_killed_robust_divisor": 0.1126402838329329,
+    "robust_signed": 0.05147707104909882,
+    "mean_signed": 0.07777816782453702,
+    "worstgain_signed": 0.0514654515354529,
+    "inf_killed_robust_signed": 0.08224298747578229
+   },
+   "Gordon Lancer +100%/2 + poison (OPEN)": {
+    "hero": "Gordon",
+    "tier": "OPEN",
+    "cat": "mixed",
+    "robust_divisor": 0.03134714856444054,
+    "mean_divisor": 0.04706649066142086,
+    "worstgain_divisor": 0.03091219389734423,
+    "inf_killed_robust_divisor": 0.11038399818059608,
+    "robust_signed": 0.03173029432981922,
+    "mean_signed": 0.047365273908631766,
+    "worstgain_signed": 0.03169420210106555,
+    "inf_killed_robust_signed": 0.0806348832572068
+   },
+   "Flint Inf DD+100 (OPEN)": {
+    "hero": "Flint",
+    "tier": "OPEN",
+    "cat": "off",
+    "robust_divisor": 0.053626047038545455,
+    "mean_divisor": 0.062339927310972966,
+    "worstgain_divisor": 0.053626047038545455,
+    "inf_killed_robust_divisor": 0.11287083115830698,
+    "robust_signed": 0.05539299960582511,
+    "mean_signed": 0.06399950847032372,
+    "worstgain_signed": 0.055040699099895285,
+    "inf_killed_robust_signed": 0.08256567654033453
+   },
+   "Wayne L5 extra attack (own x1.25 normal-only, lab-based)": {
+    "hero": "Wayne",
+    "tier": "primary",
+    "cat": "off",
+    "robust_divisor": 0.1929952646995332,
+    "mean_divisor": 0.19316499358293138,
+    "worstgain_divisor": 0.19262248731192666,
+    "inf_killed_robust_divisor": 0.12975048960091673,
+    "robust_signed": 0.1939337804464616,
+    "mean_signed": 0.19338951900944337,
+    "worstgain_signed": 0.19271817287042925,
+    "inf_killed_robust_signed": 0.09483464885687187
+   }
+  }
+ },
+ "fours": {
+  "S1": [
+   {
+    "label": "Gwen, Mia, Hendrik, Hank (recommended rally four)",
+    "joiners": [
+     [
+      "Gwen",
+      "Gwen target +25 (all-enemy, OPEN)"
+     ],
+     [
+      "Mia",
+      "Mia L5 target curse (EV x1.25 all damage, lab-based)"
+     ],
+     [
+      "Hendrik",
+      "en-Def-25 Ligeia/Hendrik/Estrella"
+     ],
+     [
+      "Hank",
+      "Leth+25 Hank/Hervor/Blanchette"
+     ]
+    ],
+    "gain_divisor": 0.5512072825621541,
+    "gain_signed": 0.5796611004603168
+   },
+   {
+    "label": "Gwen, Mia, Hendrik, Jessie",
+    "joiners": [
+     [
+      "Gwen",
+      "Gwen target +25 (all-enemy, OPEN)"
+     ],
+     [
+      "Mia",
+      "Mia L5 target curse (EV x1.25 all damage, lab-based)"
+     ],
+     [
+      "Hendrik",
+      "en-Def-25 Ligeia/Hendrik/Estrella"
+     ],
+     [
+      "Jessie",
+      "DD+25 Jessie/Jasser/Jeronimo"
+     ]
+    ],
+    "gain_divisor": 0.5712424048990665,
+    "gain_signed": 0.5998262551652933
+   },
+   {
+    "label": "Gwen, Mia, Hendrik, Blanchette (= Hank-type)",
+    "joiners": [
+     [
+      "Gwen",
+      "Gwen target +25 (all-enemy, OPEN)"
+     ],
+     [
+      "Mia",
+      "Mia L5 target curse (EV x1.25 all damage, lab-based)"
+     ],
+     [
+      "Hendrik",
+      "en-Def-25 Ligeia/Hendrik/Estrella"
+     ],
+     [
+      "Blanchette",
+      "Leth+25 Hank/Hervor/Blanchette"
+     ]
+    ],
+    "gain_divisor": 0.5512072825621541,
+    "gain_signed": 0.5796611004603168
+   },
+   {
+    "label": "Gwen, Mia, Hendrik, Wayne L5",
+    "joiners": [
+     [
+      "Gwen",
+      "Gwen target +25 (all-enemy, OPEN)"
+     ],
+     [
+      "Mia",
+      "Mia L5 target curse (EV x1.25 all damage, lab-based)"
+     ],
+     [
+      "Hendrik",
+      "en-Def-25 Ligeia/Hendrik/Estrella"
+     ],
+     [
+      "Wayne",
+      "Wayne L5 extra attack (own x1.25 normal-only, lab-based)"
+     ]
+    ],
+    "gain_divisor": 0.5627310499207507,
+    "gain_signed": 0.591177769356036
+   },
+   {
+    "label": "Gwen, Mia, Hendrik, Reina",
+    "joiners": [
+     [
+      "Gwen",
+      "Gwen target +25 (all-enemy, OPEN)"
+     ],
+     [
+      "Mia",
+      "Mia L5 target curse (EV x1.25 all damage, lab-based)"
+     ],
+     [
+      "Hendrik",
+      "en-Def-25 Ligeia/Hendrik/Estrella"
+     ],
+     [
+      "Reina",
+      "Reina normal +30 (pooled with DD)"
+     ]
+    ],
+    "gain_divisor": 0.5755888094050319,
+    "gain_signed": 0.6042238517702424
+   },
+   {
+    "label": "Gwen, Mia, Hendrik, Seo-yoon",
+    "joiners": [
+     [
+      "Gwen",
+      "Gwen target +25 (all-enemy, OPEN)"
+     ],
+     [
+      "Mia",
+      "Mia L5 target curse (EV x1.25 all damage, lab-based)"
+     ],
+     [
+      "Hendrik",
+      "en-Def-25 Ligeia/Hendrik/Estrella"
+     ],
+     [
+      "Seo-yoon",
+      "Atk+25 Seo-yoon/Rufus/Magnus/Bradley/Viveca"
+     ]
+    ],
+    "gain_divisor": 0.5539837581849916,
+    "gain_signed": 0.6232778384159898
+   },
+   {
+    "label": "Hendrik, Mia, Hank, Jessie (owner's earlier shared four)",
+    "joiners": [
+     [
+      "Hendrik",
+      "en-Def-25 Ligeia/Hendrik/Estrella"
+     ],
+     [
+      "Mia",
+      "Mia L5 target curse (EV x1.25 all damage, lab-based)"
+     ],
+     [
+      "Hank",
+      "Leth+25 Hank/Hervor/Blanchette"
+     ],
+     [
+      "Jessie",
+      "DD+25 Jessie/Jasser/Jeronimo"
+     ]
+    ],
+    "gain_divisor": 0.5415475556721718,
+    "gain_signed": 0.5700192165354616
+   },
+   {
+    "label": "Gwen, Hendrik, Hank, Jessie (without Mia)",
+    "joiners": [
+     [
+      "Gwen",
+      "Gwen target +25 (all-enemy, OPEN)"
+     ],
+     [
+      "Hendrik",
+      "en-Def-25 Ligeia/Hendrik/Estrella"
+     ],
+     [
+      "Hank",
+      "Leth+25 Hank/Hervor/Blanchette"
+     ],
+     [
+      "Jessie",
+      "DD+25 Jessie/Jasser/Jeronimo"
+     ]
+    ],
+    "gain_divisor": 0.5415475556721718,
+    "gain_signed": 0.5700192165354616
+   },
+   {
+    "label": "Gwen, Mia, Hendrik, Nora",
+    "joiners": [
+     [
+      "Gwen",
+      "Gwen target +25 (all-enemy, OPEN)"
+     ],
+     [
+      "Mia",
+      "Mia L5 target curse (EV x1.25 all damage, lab-based)"
+     ],
+     [
+      "Hendrik",
+      "en-Def-25 Ligeia/Hendrik/Estrella"
+     ],
+     [
+      "Nora",
+      "Nora (I+M DT-15, DD+15)"
+     ]
+    ],
+    "gain_divisor": 0.5752630364483631,
+    "gain_signed": 0.6038753722760803
+   },
+   {
+    "label": "Gwen, Mia (old per-attack encoding), Hendrik, Hank",
+    "joiners": [
+     [
+      "Gwen",
+      "Gwen target +25 (all-enemy, OPEN)"
+     ],
+     [
+      "Mia",
+      "Mia/Flora per-attack +50% p0.5"
+     ],
+     [
+      "Hendrik",
+      "en-Def-25 Ligeia/Hendrik/Estrella"
+     ],
+     [
+      "Hank",
+      "Leth+25 Hank/Hervor/Blanchette"
+     ]
+    ],
+    "gain_divisor": 0.5275454782989283,
+    "gain_signed": 0.5562235942114069
+   },
+   {
+    "label": "Gisela, Gregory, Ligeia, Nora (model optimum 2026-10-08)",
+    "joiners": [
+     [
+      "Gisela",
+      "Inf Def+30 Gisela/Gatot"
+     ],
+     [
+      "Gregory",
+      "Atk+15 Def+10 Gregory/Philly"
+     ],
+     [
+      "Ligeia",
+      "en-Def-25 Ligeia/Hendrik/Estrella"
+     ],
+     [
+      "Nora",
+      "Nora (I+M DT-15, DD+15)"
+     ]
+    ],
+    "gain_divisor": 0.5592266023418545,
+    "gain_signed": 0.7696053814082853
+   }
+  ],
+  "S2": [
+   {
+    "label": "Gwen, Mia, Hendrik, Hank (recommended rally four)",
+    "joiners": [
+     [
+      "Gwen",
+      "Gwen target +25 (all-enemy, OPEN)"
+     ],
+     [
+      "Mia",
+      "Mia L5 target curse (EV x1.25 all damage, lab-based)"
+     ],
+     [
+      "Hendrik",
+      "en-Def-25 Ligeia/Hendrik/Estrella"
+     ],
+     [
+      "Hank",
+      "Leth+25 Hank/Hervor/Blanchette"
+     ]
+    ],
+    "gain_divisor": 0.5952467783141142,
+    "gain_signed": 0.5886867198922894
+   },
+   {
+    "label": "Gwen, Mia, Hendrik, Jessie",
+    "joiners": [
+     [
+      "Gwen",
+      "Gwen target +25 (all-enemy, OPEN)"
+     ],
+     [
+      "Mia",
+      "Mia L5 target curse (EV x1.25 all damage, lab-based)"
+     ],
+     [
+      "Hendrik",
+      "en-Def-25 Ligeia/Hendrik/Estrella"
+     ],
+     [
+      "Jessie",
+      "DD+25 Jessie/Jasser/Jeronimo"
+     ]
+    ],
+    "gain_divisor": 0.5555959819665033,
+    "gain_signed": 0.5490225865107142
+   },
+   {
+    "label": "Gwen, Mia, Hendrik, Blanchette (= Hank-type)",
+    "joiners": [
+     [
+      "Gwen",
+      "Gwen target +25 (all-enemy, OPEN)"
+     ],
+     [
+      "Mia",
+      "Mia L5 target curse (EV x1.25 all damage, lab-based)"
+     ],
+     [
+      "Hendrik",
+      "en-Def-25 Ligeia/Hendrik/Estrella"
+     ],
+     [
+      "Blanchette",
+      "Leth+25 Hank/Hervor/Blanchette"
+     ]
+    ],
+    "gain_divisor": 0.5952467783141142,
+    "gain_signed": 0.5886867198922894
+   },
+   {
+    "label": "Gwen, Mia, Hendrik, Wayne L5",
+    "joiners": [
+     [
+      "Gwen",
+      "Gwen target +25 (all-enemy, OPEN)"
+     ],
+     [
+      "Mia",
+      "Mia L5 target curse (EV x1.25 all damage, lab-based)"
+     ],
+     [
+      "Hendrik",
+      "en-Def-25 Ligeia/Hendrik/Estrella"
+     ],
+     [
+      "Wayne",
+      "Wayne L5 extra attack (own x1.25 normal-only, lab-based)"
+     ]
+    ],
+    "gain_divisor": 0.5767155103476108,
+    "gain_signed": 0.5701067694006268
+   },
+   {
+    "label": "Gwen, Mia, Hendrik, Seo-yoon",
+    "joiners": [
+     [
+      "Gwen",
+      "Gwen target +25 (all-enemy, OPEN)"
+     ],
+     [
+      "Mia",
+      "Mia L5 target curse (EV x1.25 all damage, lab-based)"
+     ],
+     [
+      "Hendrik",
+      "en-Def-25 Ligeia/Hendrik/Estrella"
+     ],
+     [
+      "Seo-yoon",
+      "Atk+25 Seo-yoon/Rufus/Magnus/Bradley/Viveca"
+     ]
+    ],
+    "gain_divisor": 0.5680191056540258,
+    "gain_signed": 0.6018598450642849
+   },
+   {
+    "label": "Hendrik, Mia, Hank, Jessie (owner's earlier shared four)",
+    "joiners": [
+     [
+      "Hendrik",
+      "en-Def-25 Ligeia/Hendrik/Estrella"
+     ],
+     [
+      "Mia",
+      "Mia L5 target curse (EV x1.25 all damage, lab-based)"
+     ],
+     [
+      "Hank",
+      "Leth+25 Hank/Hervor/Blanchette"
+     ],
+     [
+      "Jessie",
+      "DD+25 Jessie/Jasser/Jeronimo"
+     ]
+    ],
+    "gain_divisor": 0.5555959819665034,
+    "gain_signed": 0.5490225865107142
+   },
+   {
+    "label": "Gwen, Hendrik, Hank, Jessie (without Mia)",
+    "joiners": [
+     [
+      "Gwen",
+      "Gwen target +25 (all-enemy, OPEN)"
+     ],
+     [
+      "Hendrik",
+      "en-Def-25 Ligeia/Hendrik/Estrella"
+     ],
+     [
+      "Hank",
+      "Leth+25 Hank/Hervor/Blanchette"
+     ],
+     [
+      "Jessie",
+      "DD+25 Jessie/Jasser/Jeronimo"
+     ]
+    ],
+    "gain_divisor": 0.5555959819665034,
+    "gain_signed": 0.5490225865107142
+   },
+   {
+    "label": "Gwen, Mia, Hendrik, Nora",
+    "joiners": [
+     [
+      "Gwen",
+      "Gwen target +25 (all-enemy, OPEN)"
+     ],
+     [
+      "Mia",
+      "Mia L5 target curse (EV x1.25 all damage, lab-based)"
+     ],
+     [
+      "Hendrik",
+      "en-Def-25 Ligeia/Hendrik/Estrella"
+     ],
+     [
+      "Nora",
+      "Nora (I+M DT-15, DD+15)"
+     ]
+    ],
+    "gain_divisor": 0.5675746344852912,
+    "gain_signed": 0.5610043940454945
+   },
+   {
+    "label": "Gwen, Mia (old per-attack encoding), Hendrik, Hank",
+    "joiners": [
+     [
+      "Gwen",
+      "Gwen target +25 (all-enemy, OPEN)"
+     ],
+     [
+      "Mia",
+      "Mia/Flora per-attack +50% p0.5"
+     ],
+     [
+      "Hendrik",
+      "en-Def-25 Ligeia/Hendrik/Estrella"
+     ],
+     [
+      "Hank",
+      "Leth+25 Hank/Hervor/Blanchette"
+     ]
+    ],
+    "gain_divisor": 0.5725594380995149,
+    "gain_signed": 0.5659785717443975
+   },
+   {
+    "label": "Gisela, Hank, Ligeia, Gregory (model optimum 2026-10-08)",
+    "joiners": [
+     [
+      "Gisela",
+      "Inf Def+30 Gisela/Gatot"
+     ],
+     [
+      "Hank",
+      "Leth+25 Hank/Hervor/Blanchette"
+     ],
+     [
+      "Ligeia",
+      "en-Def-25 Ligeia/Hendrik/Estrella"
+     ],
+     [
+      "Gregory",
+      "Atk+15 Def+10 Gregory/Philly"
+     ]
+    ],
+    "gain_divisor": 0.5798281640056964,
+    "gain_signed": 0.7554441844238147
+   }
+  ],
+  "S3": [
+   {
+    "label": "Gisela, Nora, Elif, Hendrik (owner's proposal)",
+    "joiners": [
+     [
+      "Gisela",
+      "Inf Def+30 Gisela/Gatot"
+     ],
+     [
+      "Nora",
+      "Nora (I+M DT-15, DD+15)"
+     ],
+     [
+      "Elif",
+      "en-Atk-25 Elif/Ursar"
+     ],
+     [
+      "Hendrik",
+      "en-Def-25 Ligeia/Hendrik/Estrella"
+     ]
+    ],
+    "gain_divisor": 0.5016016031709805,
+    "gain_signed": 0.690594131658574
+   },
+   {
+    "label": "Gisela, Nora, Ling Xue, Hendrik (owner's proposal with Ling Xue)",
+    "joiners": [
+     [
+      "Gisela",
+      "Inf Def+30 Gisela/Gatot"
+     ],
+     [
+      "Nora",
+      "Nora (I+M DT-15, DD+15)"
+     ],
+     [
+      "Ling Xue",
+      "en-Atk-20 Ling Xue/Vulcanus/Freya"
+     ],
+     [
+      "Hendrik",
+      "en-Def-25 Ligeia/Hendrik/Estrella"
+     ]
+    ],
+    "gain_divisor": 0.4802648586948398,
+    "gain_signed": 0.6565936200934152
+   },
+   {
+    "label": "Hank, Gwen, Gisela, Seo-yoon (model-led garrison four)",
+    "joiners": [
+     [
+      "Hank",
+      "Leth+25 Hank/Hervor/Blanchette"
+     ],
+     [
+      "Gwen",
+      "Gwen target +25 (all-enemy, OPEN)"
+     ],
+     [
+      "Gisela",
+      "Inf Def+30 Gisela/Gatot"
+     ],
+     [
+      "Seo-yoon",
+      "Atk+25 Seo-yoon/Rufus/Magnus/Bradley/Viveca"
+     ]
+    ],
+    "gain_divisor": 0.5667287262178249,
+    "gain_signed": 0.7477415355862584
+   },
+   {
+    "label": "Hank, Gwen, Gisela, Hendrik",
+    "joiners": [
+     [
+      "Hank",
+      "Leth+25 Hank/Hervor/Blanchette"
+     ],
+     [
+      "Gwen",
+      "Gwen target +25 (all-enemy, OPEN)"
+     ],
+     [
+      "Gisela",
+      "Inf Def+30 Gisela/Gatot"
+     ],
+     [
+      "Hendrik",
+      "en-Def-25 Ligeia/Hendrik/Estrella"
+     ]
+    ],
+    "gain_divisor": 0.5571086918765394,
+    "gain_signed": 0.7052430773398335
+   },
+   {
+    "label": "Hank, Gwen, Gisela, Nora",
+    "joiners": [
+     [
+      "Hank",
+      "Leth+25 Hank/Hervor/Blanchette"
+     ],
+     [
+      "Gwen",
+      "Gwen target +25 (all-enemy, OPEN)"
+     ],
+     [
+      "Gisela",
+      "Inf Def+30 Gisela/Gatot"
+     ],
+     [
+      "Nora",
+      "Nora (I+M DT-15, DD+15)"
+     ]
+    ],
+    "gain_divisor": 0.5634733833598224,
+    "gain_signed": 0.6298401940637368
+   },
+   {
+    "label": "Hank, Gwen, Gisela, Elif",
+    "joiners": [
+     [
+      "Hank",
+      "Leth+25 Hank/Hervor/Blanchette"
+     ],
+     [
+      "Gwen",
+      "Gwen target +25 (all-enemy, OPEN)"
+     ],
+     [
+      "Gisela",
+      "Inf Def+30 Gisela/Gatot"
+     ],
+     [
+      "Elif",
+      "en-Atk-25 Elif/Ursar"
+     ]
+    ],
+    "gain_divisor": 0.5495712785247762,
+    "gain_signed": 0.656297628001137
+   },
+   {
+    "label": "Hank, Gwen, Gisela, Mia",
+    "joiners": [
+     [
+      "Hank",
+      "Leth+25 Hank/Hervor/Blanchette"
+     ],
+     [
+      "Gwen",
+      "Gwen target +25 (all-enemy, OPEN)"
+     ],
+     [
+      "Gisela",
+      "Inf Def+30 Gisela/Gatot"
+     ],
+     [
+      "Mia",
+      "Mia L5 target curse (EV x1.25 all damage, lab-based)"
+     ]
+    ],
+    "gain_divisor": 0.5843718712264137,
+    "gain_signed": 0.6503951025223349
+   },
+   {
+    "label": "Hank, Gwen, Mia, Seo-yoon (no defensive flag)",
+    "joiners": [
+     [
+      "Hank",
+      "Leth+25 Hank/Hervor/Blanchette"
+     ],
+     [
+      "Gwen",
+      "Gwen target +25 (all-enemy, OPEN)"
+     ],
+     [
+      "Mia",
+      "Mia L5 target curse (EV x1.25 all damage, lab-based)"
+     ],
+     [
+      "Seo-yoon",
+      "Atk+25 Seo-yoon/Rufus/Magnus/Bradley/Viveca"
+     ]
+    ],
+    "gain_divisor": 0.5774056583793779,
+    "gain_signed": 0.692565328103337
+   },
+   {
+    "label": "Gisela, Hank, Elif, Hendrik (owner's proposal, Hank for Nora)",
+    "joiners": [
+     [
+      "Gisela",
+      "Inf Def+30 Gisela/Gatot"
+     ],
+     [
+      "Hank",
+      "Leth+25 Hank/Hervor/Blanchette"
+     ],
+     [
+      "Elif",
+      "en-Atk-25 Elif/Ursar"
+     ],
+     [
+      "Hendrik",
+      "en-Def-25 Ligeia/Hendrik/Estrella"
+     ]
+    ],
+    "gain_divisor": 0.5223870015559814,
+    "gain_signed": 0.7111186785817921
+   },
+   {
+    "label": "Gisela, Hank, Gwen, Fred",
+    "joiners": [
+     [
+      "Gisela",
+      "Inf Def+30 Gisela/Gatot"
+     ],
+     [
+      "Hank",
+      "Leth+25 Hank/Hervor/Blanchette"
+     ],
+     [
+      "Gwen",
+      "Gwen target +25 (all-enemy, OPEN)"
+     ],
+     [
+      "Fred",
+      "en-Leth-20 Cara/Lloyd/Fred"
+     ]
+    ],
+    "gain_divisor": 0.5571086918765394,
+    "gain_signed": 0.6151951830890622
+   },
+   {
+    "label": "Hank, Seo-yoon, Gisela, Nora (model optimum 2026-10-08)",
+    "joiners": [
+     [
+      "Hank",
+      "Leth+25 Hank/Hervor/Blanchette"
+     ],
+     [
+      "Seo-yoon",
+      "Atk+25 Seo-yoon/Rufus/Magnus/Bradley/Viveca"
+     ],
+     [
+      "Gisela",
+      "Inf Def+30 Gisela/Gatot"
+     ],
+     [
+      "Nora",
+      "Nora (I+M DT-15, DD+15)"
+     ]
+    ],
+    "gain_divisor": 0.5458514868454107,
+    "gain_signed": 0.7271248136650232
+   }
+  ],
+  "S4": [
+   {
+    "label": "Mia + Hendrik, Gwen, Elif",
+    "joiners": [
+     [
+      "Mia",
+      "Mia L5 target curse (EV x1.25 all damage, lab-based)"
+     ],
+     [
+      "Hendrik",
+      "en-Def-25 Ligeia/Hendrik/Estrella"
+     ],
+     [
+      "Gwen",
+      "Gwen target +25 (all-enemy, OPEN)"
+     ],
+     [
+      "Elif",
+      "en-Atk-25 Elif/Ursar"
+     ]
+    ],
+    "gain_divisor": 0.6601596261877725,
+    "gain_signed": 0.623713123875637
+   },
+   {
+    "label": "Mia + Hendrik, Gwen, Hervor (= Hank-type)",
+    "joiners": [
+     [
+      "Mia",
+      "Mia L5 target curse (EV x1.25 all damage, lab-based)"
+     ],
+     [
+      "Hendrik",
+      "en-Def-25 Ligeia/Hendrik/Estrella"
+     ],
+     [
+      "Gwen",
+      "Gwen target +25 (all-enemy, OPEN)"
+     ],
+     [
+      "Hervor",
+      "Leth+25 Hank/Hervor/Blanchette"
+     ]
+    ],
+    "gain_divisor": 0.6223234050902828,
+    "gain_signed": 0.6147146857358188
+   },
+   {
+    "label": "Mia + Hendrik, Gwen, Wayne L5",
+    "joiners": [
+     [
+      "Mia",
+      "Mia L5 target curse (EV x1.25 all damage, lab-based)"
+     ],
+     [
+      "Hendrik",
+      "en-Def-25 Ligeia/Hendrik/Estrella"
+     ],
+     [
+      "Gwen",
+      "Gwen target +25 (all-enemy, OPEN)"
+     ],
+     [
+      "Wayne",
+      "Wayne L5 extra attack (own x1.25 normal-only, lab-based)"
+     ]
+    ],
+    "gain_divisor": 0.6344287280025844,
+    "gain_signed": 0.6272902330449348
+   },
+   {
+    "label": "Mia + Hendrik, Gwen, Jessie",
+    "joiners": [
+     [
+      "Mia",
+      "Mia L5 target curse (EV x1.25 all damage, lab-based)"
+     ],
+     [
+      "Hendrik",
+      "en-Def-25 Ligeia/Hendrik/Estrella"
+     ],
+     [
+      "Gwen",
+      "Gwen target +25 (all-enemy, OPEN)"
+     ],
+     [
+      "Jessie",
+      "DD+25 Jessie/Jasser/Jeronimo"
+     ]
+    ],
+    "gain_divisor": 0.5981024871560017,
+    "gain_signed": 0.5904826605865736
+   },
+   {
+    "label": "Mia + Hendrik, Gwen, Seo-yoon",
+    "joiners": [
+     [
+      "Mia",
+      "Mia L5 target curse (EV x1.25 all damage, lab-based)"
+     ],
+     [
+      "Hendrik",
+      "en-Def-25 Ligeia/Hendrik/Estrella"
+     ],
+     [
+      "Gwen",
+      "Gwen target +25 (all-enemy, OPEN)"
+     ],
+     [
+      "Seo-yoon",
+      "Atk+25 Seo-yoon/Rufus/Magnus/Bradley/Viveca"
+     ]
+    ],
+    "gain_divisor": 0.6223234050902828,
+    "gain_signed": 0.6721021582086304
+   },
+   {
+    "label": "Mia + Hendrik, Elif, Hervor",
+    "joiners": [
+     [
+      "Mia",
+      "Mia L5 target curse (EV x1.25 all damage, lab-based)"
+     ],
+     [
+      "Hendrik",
+      "en-Def-25 Ligeia/Hendrik/Estrella"
+     ],
+     [
+      "Elif",
+      "en-Atk-25 Elif/Ursar"
+     ],
+     [
+      "Hervor",
+      "Leth+25 Hank/Hervor/Blanchette"
+     ]
+    ],
+    "gain_divisor": 0.6198416759509593,
+    "gain_signed": 0.5833636651749112
+   },
+   {
+    "label": "Mia + Hendrik, Elif, Seo-yoon (conventional 2026-10-08)",
+    "joiners": [
+     [
+      "Mia",
+      "Mia L5 target curse (EV x1.25 all damage, lab-based)"
+     ],
+     [
+      "Hendrik",
+      "en-Def-25 Ligeia/Hendrik/Estrella"
+     ],
+     [
+      "Elif",
+      "en-Atk-25 Elif/Ursar"
+     ],
+     [
+      "Seo-yoon",
+      "Atk+25 Seo-yoon/Rufus/Magnus/Bradley/Viveca"
+     ]
+    ],
+    "gain_divisor": 0.6198416759509593,
+    "gain_signed": 0.6407506114899484
+   },
+   {
+    "label": "Mia + Hendrik, Gwen, Hank-type Blanchette",
+    "joiners": [
+     [
+      "Mia",
+      "Mia L5 target curse (EV x1.25 all damage, lab-based)"
+     ],
+     [
+      "Hendrik",
+      "en-Def-25 Ligeia/Hendrik/Estrella"
+     ],
+     [
+      "Gwen",
+      "Gwen target +25 (all-enemy, OPEN)"
+     ],
+     [
+      "Blanchette",
+      "Leth+25 Hank/Hervor/Blanchette"
+     ]
+    ],
+    "gain_divisor": 0.6223234050902828,
+    "gain_signed": 0.6147146857358188
+   },
+   {
+    "label": "Mia + Hendrik, Elif, Gisela (defensive but allowed?)",
+    "joiners": [
+     [
+      "Mia",
+      "Mia L5 target curse (EV x1.25 all damage, lab-based)"
+     ],
+     [
+      "Hendrik",
+      "en-Def-25 Ligeia/Hendrik/Estrella"
+     ],
+     [
+      "Elif",
+      "en-Atk-25 Elif/Ursar"
+     ],
+     [
+      "Gisela",
+      "Inf Def+30 Gisela/Gatot"
+     ]
+    ],
+    "gain_divisor": 0.6630888428458099,
+    "gain_signed": 0.8091187585499906
+   },
+   {
+    "label": "Mia + Gisela, Eleonora, Ligeia (model optimum 2026-10-08)",
+    "joiners": [
+     [
+      "Mia",
+      "Mia L5 target curse (EV x1.25 all damage, lab-based)"
+     ],
+     [
+      "Gisela",
+      "Inf Def+30 Gisela/Gatot"
+     ],
+     [
+      "Eleonora",
+      "HP+25 Eleonora/Patrick/Seigel"
+     ],
+     [
+      "Ligeia",
+      "en-Def-25 Ligeia/Hendrik/Estrella"
+     ]
+    ],
+    "gain_divisor": 0.6653597903558486,
+    "gain_signed": 0.8403227452824997
+   }
+  ]
+ }
+}
