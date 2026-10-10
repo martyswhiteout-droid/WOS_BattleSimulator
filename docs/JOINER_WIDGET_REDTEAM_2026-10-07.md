@@ -444,3 +444,26 @@ level 4 alone, burst 1.153 = (1.04 + 0.16) / 1.04) = Jessie's damage-dealt pile 
 pile, the lab engine's current encoding (3791ac4), separate from Jessie and undiluted beside captains without kill-dash
 rows: 13 / 13 / 13 / 20 percent (S3 an upper bound: beside Aisling's kill-dash rows she read 1.142 on the burst). Gwen is a
 third pile under either reading (product with Jasser, G03). Decider: a level-5 Sonya alone on the 13-troop instrument.
+
+**Section 13 addendum 2 (2026-10-10, owner review): corrections from the audit of the table against the lab record.**
+- Ursar vs Dominic (section 13 / `final/captain_compare_20261010.py`): the first run let each captain's own generation block
+  (Ursar Gen 16, Dominic Gen 14) onto the Lancer class, against the owner's "stats aside". Re-run with both on one block
+  (`SAME_GEN=15`, `results_captain_compare_20261010_gen15.json`): Ursar still ahead, by less. Main reading, 5-1-4, Dominic's
+  Lancer row active: captains only +4.8 percent (was 6.4); with Gwen, Mia, Hendrik, Hank-type +0.3 (was 1.8: a tie); with
+  Jessie +6.5 (was 8.0); beside Hank and Viveca +4.8 / +1.3 / +6.3. With the Lancer row off: +7.3 / +2.7 / +9.0. About
+  1.5 points of the earlier lead were Ursar's Gen-16 Lancers. Ursar S2's two-turn cadence is corroborated (Lab Rat report:
+  139 triggers against 138 predicted), so the always-on Lethality is supported, not merely assumed.
+- Sonya: the main table now shows reading B (the engine's encoding and the better joint fit; max miss 3 percent against 4
+  for A). The two battles reconcile if one recorded Sonya level is off by one (G06 at level 4 -> A fits both; M01 at level
+  5 -> B fits both): the owner is asked to check both reports' Sonya levels (OCR rule) before the decider battle.
+- Xura: the catalog's enemy damage-dealt reading (Walis Bokan's pile) and the wording's own damage-taken reading (Karol's
+  pile) were shown as one row; now two readings (13 / 13 / 12 / 18 against 10 / 9 / 9 / 16), catalog reading main, Note 10.
+- Flora: shown as "fixed" in S4 although she is not in the softener; now her own row (16 / 16 / 16 / 25, the S4 value under
+  the ASSUMED separate-factor reading beside Mia; zero if the two curses share one status).
+- Ahmose: "one attack in four" corrected to the measured five-turn cadence. Labels upgraded where the lab had measured the
+  kind on another hero (Nora copies, Gatot S1 in the skill pile and Royal Legion as a divisor from M05, Wu Ming ladder);
+  Hendrik's note now says that adding two heroes' cuts inside one divisor is the model's assumption. Jessie's S2 overlap
+  adds Viveca S3. Numbers in Table 3 unchanged except Sonya's main row.
+- Garrison verdict nuance: under the second reading the owner's Gisela, Nora, Elif, Hendrik (99) beats Hank, Gwen, Gisela,
+  Mia (92); on the robust rule (worse of the two readings) Hank, Gwen, Gisela, Mia (79 / 92) and Hank, Gwen, Gisela,
+  Seo-yoon (76 / 111) both beat it (65 / 99).

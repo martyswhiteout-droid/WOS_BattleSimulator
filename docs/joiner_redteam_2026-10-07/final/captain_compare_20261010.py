@@ -35,7 +35,10 @@ JOINER_SETS = {
 OWN_SHAPES = ["5-1-4", "5-2-3"]
 CFGS = [(("ampform", "product"), ("dominic", 0.6), ("proc", True)), (("ampform", "product"), ("dominic", 0.0), ("proc", True))]
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "results_captain_compare_20261010.json")
+SAME_GEN = os.environ.get("SAME_GEN")          # "stats aside": put both Lancer captains on one generation block
+if SAME_GEN:
+    F.CAPTAINS["Ursar"]["gen"] = F.CAPTAINS["Dominic"]["gen"] = int(SAME_GEN)
+OUT = os.path.join(HERE, "results_captain_compare_20261010" + (f"_gen{SAME_GEN}" if SAME_GEN else "") + ".json")
 
 
 def variants(own):
