@@ -35,10 +35,13 @@ JOINER_SETS = {
 OWN_SHAPES = ["5-1-4", "5-2-3"]
 CFGS = [(("ampform", "product"), ("dominic", 0.6), ("proc", True)), (("ampform", "product"), ("dominic", 0.0), ("proc", True))]
 HERE = os.path.dirname(os.path.abspath(__file__))
+URSAR_WIDGET = os.environ.get("URSAR_WIDGET")  # e.g. 0.075 = a level-4 Typhoon Drums (+7.5 % rally Attack) instead of the full 0.15
+if URSAR_WIDGET:
+    F.CAPTAINS["Ursar"]["widget"] = {"rally": ("A", float(URSAR_WIDGET))}
 SAME_GEN = os.environ.get("SAME_GEN")          # "stats aside": put both Lancer captains on one generation block
 if SAME_GEN:
     F.CAPTAINS["Ursar"]["gen"] = F.CAPTAINS["Dominic"]["gen"] = int(SAME_GEN)
-OUT = os.path.join(HERE, "results_captain_compare_20261010" + (f"_gen{SAME_GEN}" if SAME_GEN else "") + ".json")
+OUT = os.path.join(HERE, "results_captain_compare_20261010" + (f"_gen{SAME_GEN}" if SAME_GEN else "") + (f"_ursarwidget{URSAR_WIDGET}" if URSAR_WIDGET else "") + ".json")
 
 
 def variants(own):
