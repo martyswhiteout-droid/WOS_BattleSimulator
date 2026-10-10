@@ -27,6 +27,7 @@ Last audited: 2026-09-10 (rows for the 2026-10-02 hero stat-skill pile change ad
 | What must pass before something ships to WOSTests.com? | `PRODUCTION_CRITERIA.md` |
 | How do we turn the prototype into the paid SaaS? (shell, Supabase, Stripe, OCR, gate pipeline) | `PRODUCTION_PLAN.md` (Stage-2 DRAFT — not yet red-teamed or approved for execution) |
 | How do I ingest a battle report screenshot? | `.claude/skills/wos-battlereport-ingestion/SKILL.md` |
+| Which joiners / captains / formation are optimal for a rally or garrison, and how do I present the figures? | `.claude/skills/WOS-optimal-joiner-analysis/SKILL.md` (model in `docs/joiner_redteam_2026-10-07/final/`, accepted table format `JOINER_TABLE_2026-10-10.md`) |
 | How will users OCR their stat-panel screenshots (architecture, engines, costs)? | `docs/OCR_SERVICE_PLAN.md` (proposal 2026-08-05, awaiting Martin) |
 | Where is the clickable OCR-flow UX mock (screenshot → scan → review → fill)? | `prototype/mocks/ocr_flow_mock.html` — self-contained; serve `prototype/` statically (e.g. `py -m http.server 8790 --directory prototype`) → `/mocks/ocr_flow_mock.html`; evaluator-approved 2026-08-06, NOT wired to the API |
 | What are the BINDING owner decisions for the OCR feature's flow (per-side OCR, S5 layout, hero defaulting, tiering)? | `docs/OCR_UX_FLOW_SPEC.md` (build spec / PRD, 2026-08-06) |
