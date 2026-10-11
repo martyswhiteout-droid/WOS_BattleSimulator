@@ -1,0 +1,19 @@
+﻿Report,Owner,Hero,Contributing S1 level,Skill,Effect at this level,Triggers (unreported),Kills (unreported),Evidence,Test heading
+C01,[RTS]minimart,,,,,,,fixed setup / no added hero,1x Level 5 Sonya
+C01,[RTS]TaMouThee,,,,,,,fixed setup / no added hero,1x Level 5 Sonya
+C01,[RTS]A A Ron,Sonya,5,Treasure Hunter,Increases Damage by 20% for all troops.,,,owner statement (hero and level); participants screen not captured,1x Level 5 Sonya
+C02,[RTS]minimart,,,,,,,fixed setup / no added hero,1x Level 5 Sonya + 1x Level 4 Hendrik
+C02,[RTS]A A Ron,Sonya,5,Treasure Hunter,Increases Damage by 20% for all troops.,,,owner statement (hero and level); participants screen not captured,1x Level 5 Sonya + 1x Level 4 Hendrik
+C02,[RTS]TaMouThee,Hendrik,4,Worm's Ravage,Reduces all enemy troops' Defense by 20%.,,,owner statement (hero and level); participants screen not captured,1x Level 5 Sonya + 1x Level 4 Hendrik
+C03,[RTS]minimart,,,,,,,fixed setup / no added hero,1x Level 4 Sonya
+C03,[RTS]A A Ron,,,,,,,fixed setup / no added hero,1x Level 4 Sonya
+C03,[RTS]TaMouThee,Sonya,4,Treasure Hunter,Increases Damage by 16% for all troops.,,,owner statement (hero and level); participants screen not captured,1x Level 4 Sonya
+C04,[RTS]minimart,,,,,,,fixed setup / no added hero,1x Level 4 Gwen
+C04,[RTS]TaMouThee,,,,,,,fixed setup / no added hero,1x Level 4 Gwen
+C04,[RTS]A A Ron,Gwen,4,Eagle Vision,Increases the target's Damage Taken by 20%.,,,owner statement (level) + visible hero flag on the participants screen,1x Level 4 Gwen
+C05,[RTS]minimart,,,,,,,fixed setup / no added hero,1x Level 4 Gwen + 1x Level 5 Blanchette
+C05,[RTS]A A Ron,Gwen,4,Eagle Vision,Increases the target's Damage Taken by 20%.,,,owner statement (level) + visible hero flag on the participants screen,1x Level 4 Gwen + 1x Level 5 Blanchette
+C05,[RTS]TaMouThee,Blanchette,5,Armed to the Teeth,Increases all troops' Lethality by 25%.,,,owner statement (level) + visible hero flag on the participants screen,1x Level 4 Gwen + 1x Level 5 Blanchette
+C06,[RTS]minimart,,,,,,,fixed setup / no added hero,"1x Level 4 Gwen + 1x Level 5 Blanchette + Sonya (Lancer captain, Skill 1 level 5) with her garrison widget"
+C06,[RTS]A A Ron,Gwen,4,Eagle Vision,Increases the target's Damage Taken by 20%.,,,owner statement (level) + visible hero flag on the participants screen,"1x Level 4 Gwen + 1x Level 5 Blanchette + Sonya (Lancer captain, Skill 1 level 5) with her garrison widget"
+C06,[RTS]TaMouThee,Blanchette,5,Armed to the Teeth,Increases all troops' Lethality by 25%.,,,owner statement (level) + visible hero flag on the participants screen,"1x Level 4 Gwen + 1x Level 5 Blanchette + Sonya (Lancer captain, Skill 1 level 5) with her garrison widget"

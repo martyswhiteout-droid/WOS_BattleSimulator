@@ -1,0 +1,376 @@
+{
+  "schema_version": 2,
+  "_type": "experiment_count",
+  "type": 2,
+  "battle_date": "2026-10-10 12:25:40",
+  "recommended_filename": "C02_ColonelMueller_v_MrGarvey_Sonya5_Hendrik4_20261010_122540.json",
+  "setup": "5000 ordinary T1 Infantry attacker without heroes vs 13 defenders (3 mixed-FC T1 Infantry and ten ordinary T5 Marksmen), captain Gatot 5/5/5 and Aisling 1/1/4; 1x Level 5 Sonya (A A Ron) + 1x Level 4 Hendrik (TaMouThee).",
+  "outcome": {
+    "winner": "defender",
+    "attacker_result": "defeat",
+    "defender_result": "victory"
+  },
+  "turn_inference": {
+    "turns": 185,
+    "turns_range": [
+      185,
+      185
+    ],
+    "method": "gatot_kings_bestowal_trigger_count",
+    "clock_hero": "Gatot",
+    "cadence": "One defender Gatot S2 trigger per Infantry attack cycle under the established turn-clock convention.",
+    "trigger_count": 185,
+    "assumptions": [
+      "Use defender Gatot S2; no multiplication by troop count.",
+      "Attacker Gatot absent: no two-sided clock comparison.",
+      "Aisling S2/S3=61, matching floor(185/3).",
+      "Inferred gauge, not a printed duration; the fourth Skill Details row under Gatot (70 triggers, a chance-like count) is not a clock."
+    ]
+  },
+  "attacker": {
+    "name": "[Lab]Colonel Müller",
+    "state": null,
+    "alliance": "Lab",
+    "coords": "X:768 Y:487",
+    "role": "attacker",
+    "power_loss": -5250,
+    "troops": 5000,
+    "losses": 0,
+    "injured": 1750,
+    "lightly_injured": 3250,
+    "survivors": 0,
+    "kills": null,
+    "deployed_class": "Infantry",
+    "tier_display": "Lv. 1.0",
+    "t12_skill_levels": null,
+    "stats_pct": {
+      "Infantry": {
+        "Attack": 189.1,
+        "Defense": 189.7,
+        "Lethality": 122.0,
+        "Health": 110.7
+      },
+      "Lancer": {
+        "Attack": 189.1,
+        "Defense": 179.2,
+        "Lethality": 115.3,
+        "Health": 104.6
+      },
+      "Marksman": {
+        "Attack": 189.1,
+        "Defense": 184.2,
+        "Lethality": 131.2,
+        "Health": 123.6
+      }
+    },
+    "stats_capture": {
+      "attack_defense": "missing",
+      "lethality_health": "missing",
+      "notes": "NO Stat Bonuses screen was captured for this battle (only the overview and Skill Details). stats_pct carries the E02 panel (TestE_Hendrik_2026-10-10) on the owner's statement that nothing changed; these 24 values are NOT read from a screen of this battle. E02 / E03 (11:46:11 / 11:48:19, before) and C04 (14:04:45, after) read the identical 24 percentages. Stat-source selector and the Notes on Special Bonuses popup are not shown."
+    },
+    "lead_heroes": null,
+    "hero_skills": [],
+    "troop_passives_active": [
+      {
+        "class": "Infantry",
+        "skill": "Master Brawler",
+        "unlock": "T1",
+        "effect": "+10% attack damage to Lancers",
+        "applies_in_this_battle": false,
+        "reason": "Opponent has no Lancers."
+      }
+    ],
+    "specials": []
+  },
+  "defender": {
+    "name": "[RTS]Mr Garvey",
+    "state": null,
+    "alliance": "RTS",
+    "coords": "X:770 Y:488",
+    "role": "garrison",
+    "power_loss": 0,
+    "troops": 13,
+    "losses": 0,
+    "injured": 0,
+    "lightly_injured": 0,
+    "survivors": 13,
+    "kills": null,
+    "composition": {
+      "Infantry": {
+        "count": 3,
+        "share": 0.23076923076923078,
+        "fc_badge": null,
+        "tier_level": 1.0
+      },
+      "Marksman": {
+        "count": 10,
+        "share": 0.7692307692307693,
+        "fc_badge": null,
+        "tier_level": 5.0
+      }
+    },
+    "tier_display": "Infantry Lv. 1.0 (mixed FC8/FC6/FC5); Marksman Lv. 5.0",
+    "t12_skill_levels": null,
+    "stats_pct": {
+      "Infantry": {
+        "Attack": 1243.0,
+        "Defense": 1187.2,
+        "Lethality": 417.5,
+        "Health": 373.3
+      },
+      "Lancer": {
+        "Attack": 640.7,
+        "Defense": 550.4,
+        "Lethality": 442.5,
+        "Health": 410.3
+      },
+      "Marksman": {
+        "Attack": 1699.0,
+        "Defense": 1598.2,
+        "Lethality": 578.6,
+        "Health": 495.6
+      }
+    },
+    "stats_capture": {
+      "attack_defense": "missing",
+      "lethality_health": "missing",
+      "notes": "NO Stat Bonuses screen was captured for this battle (only the overview and Skill Details). stats_pct carries the E02 panel (TestE_Hendrik_2026-10-10) on the owner's statement that nothing changed; these 24 values are NOT read from a screen of this battle. E02 / E03 (11:46:11 / 11:48:19, before) and C04 (14:04:45, after) read the identical 24 percentages. Stat-source selector and the Notes on Special Bonuses popup are not shown."
+    },
+    "lead_heroes": {
+      "Infantry": {
+        "name": "Gatot",
+        "level": 80,
+        "stars": null
+      },
+      "Marksman": {
+        "name": "Aisling",
+        "level": 80,
+        "stars": null
+      }
+    },
+    "hero_skills": [
+      {
+        "hero": "Gatot",
+        "slot": "Skill 1",
+        "name": "Golden Guard",
+        "level": 5,
+        "effect": "Increases his Infantry Defense by 30%.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Gatot",
+        "slot": "Skill 2",
+        "name": "King's Bestowal",
+        "level": 5,
+        "effect": "Each time his Infantry attacks, grants a shield with protection equal to Attack x 30% for 1 turn.",
+        "triggers": 185,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Gatot",
+        "slot": "Skill 3",
+        "name": "Royal Legion",
+        "level": 5,
+        "effect": "Reduces enemy Attack by 25%.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Aisling",
+        "slot": "Skill 1",
+        "name": "Songs of the Ancestors",
+        "level": 1,
+        "effect": "Increases damage dealt by 4% for all troops.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Aisling",
+        "slot": "Skill 2",
+        "name": "Rock Storm",
+        "level": 1,
+        "effect": "Her Marksmen deal 30% extra damage every 3 turns; enemies' damage is reduced by 6% for 1 turn.",
+        "triggers": 61,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Aisling",
+        "slot": "Skill 3",
+        "name": "Forest Fury",
+        "level": 4,
+        "effect": "Marksman attacks deal 32% extra damage against all enemy troops every 3 turns.",
+        "triggers": 61,
+        "kills": 227,
+        "status": "identified"
+      },
+      {
+        "hero": "Sonya",
+        "slot": "Joiner [RTS]A A Ron Skill 1",
+        "name": "Treasure Hunter",
+        "level": 5,
+        "effect": "Increases Damage by 20% for all troops.",
+        "triggers": null,
+        "kills": null,
+        "status": "identified"
+      },
+      {
+        "hero": "Hendrik",
+        "slot": "Joiner [RTS]TaMouThee Skill 1",
+        "name": "Worm's Ravage",
+        "level": 4,
+        "effect": "Reduces all enemy troops' Defense by 20%.",
+        "triggers": null,
+        "kills": null,
+        "status": "identified"
+      }
+    ],
+    "troop_passives_active": [
+      {
+        "class": "Infantry",
+        "skill": "Master Brawler",
+        "unlock": "T1",
+        "effect": "+10% attack damage to Lancers",
+        "applies_in_this_battle": false,
+        "reason": "Opponent has no Lancers."
+      },
+      {
+        "class": "Infantry",
+        "skill": "Crystal Shield II",
+        "unlock": "FC5",
+        "effect": "37.5% chance of offsetting 36 damage.",
+        "applies_in_this_battle": true,
+        "reason": "FC5, FC6 and FC8 Infantry unlock this upgraded shield; chance/offset from the Gwen Battle 1 tooltip carried through the M-series. Supersedes Crystal Shield I."
+      },
+      {
+        "class": "Infantry",
+        "skill": "Body of Light I",
+        "unlock": "FC8",
+        "effect": "Infantry Defense +4%; extra 10% damage reduction while Crystal Shield is active.",
+        "applies_in_this_battle": true,
+        "reason": "Only the FC8 Infantry subgroup (Mr Garvey's one troop, owner statement); derived from the local troop catalog. No separate activation count is printed."
+      },
+      {
+        "class": "Marksman",
+        "skill": "Ranged Strike",
+        "unlock": "T1",
+        "effect": "+10% attack damage to Infantry",
+        "applies_in_this_battle": true,
+        "reason": "Attacker fields Infantry only."
+      }
+    ],
+    "specials": [],
+    "participants": [
+      {
+        "player": "[RTS]Mr Garvey",
+        "is_captain": true,
+        "flag_hero": "Gatot",
+        "troops": 1,
+        "kills": null,
+        "power_loss": null,
+        "rows": []
+      },
+      {
+        "player": "[RTS]minimart",
+        "is_captain": false,
+        "flag_hero": null,
+        "troops": 10,
+        "kills": null,
+        "power_loss": null,
+        "rows": []
+      },
+      {
+        "player": "[RTS]A A Ron",
+        "is_captain": false,
+        "flag_hero": "Sonya",
+        "troops": 1,
+        "kills": null,
+        "power_loss": null,
+        "rows": []
+      },
+      {
+        "player": "[RTS]TaMouThee",
+        "is_captain": false,
+        "flag_hero": "Hendrik",
+        "troops": 1,
+        "kills": null,
+        "power_loss": null,
+        "rows": []
+      }
+    ],
+    "joiner_flags": [
+      "Sonya",
+      "Hendrik"
+    ]
+  },
+  "notes": [
+    "Joiner controls (the C-series of this folder): the Mr Garvey instrument of TestE_Hendrik_2026-10-10, Gwen_Joiners_2026-10-09 and More_Joiner_Tests_2026-10-09, fought on 2026-10-10 with the ATTACKER hero-free (Infantry Hero: Vacant, the E02 state: Infantry Attack 189.1%, Defense 189.7%, no Golden Guard row, no Gatot shield). This instrument's no-joiner baseline is E02 of TestE_Hendrik_2026-10-10 (11:46:11: Gatot S2 249, Aisling S3 83 firings and 236 kills). C02 fields [RTS]A A Ron's Sonya Skill 1 level 5 together with [RTS]TaMouThee's Hendrik Skill 1 level 4 (Worm's Ravage, enemy Defense -20%): two joiner heroes in one battle. (Ratios to E02: README.md of this folder.)",
+    "Owner statements carried into this record (relayed to the ingestion agent; the captured screens print no skill levels): attacker [Lab]Colonel Müller = 5,000 ordinary T1 Infantry with NO hero (the E02 state); defender captain Gatot S1/S2/S3 = 5/5/5 and Aisling S1/S2/S3 = 1/1/4 exactly as in E02; joiner heroes: [RTS]A A Ron's Sonya Skill 1 level 5; [RTS]TaMouThee's Hendrik Skill 1 level 4. For C01-C03 the Stat Bonuses, participants and special-bonus screens were not captured and the panels are the E02 panels (the owner states nothing changed; E02 / E03 before and C04 at 14:04:45 after read panels identical to each other, so C01-C03 sit between two identical reads).",
+    "C02 screens: battle overview and Skill Details (PNG, about 210-235 px wide; original names Screenshot 2026-10-10 122736.png and Screenshot 2026-10-10 122742.png from the owner's Windows Snipping Tool folder, not among the chat-cached images; copies in sources/C02_*.png). The troop comparison with the Stat Bonuses, the Notes on Special Bonuses popup and the Defender participants screens were NOT captured. Local time 2026-10-10 12:25:40; timezone not printed. Tile X:767 Y:489. Second of the six battles (12:25:40): C01 plus TaMouThee's Hendrik; C03 (12:27:08) follows.",
+    "Roles: left/blue [RTS]Mr Garvey is DEFENDER (shield icon); right/red [Lab]Colonel Müller is ATTACKER (swords icon). VICTORY is defender victory. Troop classes are independent of the class of a participant's joiner hero.",
+    "Joiner roster for this battle (owner statement): [RTS]minimart: no joiner hero; [RTS]A A Ron: Sonya S1 L5 (Treasure Hunter, increases Damage by 20% for all troops); [RTS]TaMouThee: Hendrik S1 L4 (Worm's Ravage, reduces all enemy troops' Defense by 20%). The hero flags are not visible because the participants screen was not captured.",
+    "Change versus C01 (90 seconds earlier): add [RTS]TaMouThee's Hendrik Skill 1 level 4 to A A Ron's Sonya Skill 1 level 5 (owner statement). Against E02: two joiner heroes. Troop counts and FC mix as E02 (owner statement); the 24 percentages are E02's on the owner's statement.",
+    "Defender captain Gatot S1/S2/S3=5/5/5: Golden Guard Infantry Defense +30%; King's Bestowal shield Attack x30% per Infantry attack for one turn; Royal Legion enemy Attack -25%. Defender captain Aisling S1/S2/S3=1/1/4: Songs of the Ancestors all-troop damage +4%; Rock Storm Marksman extra damage +30% every three turns with enemy damage -6% for one turn; Forest Fury Marksman attacks +32% extra damage to all enemies every three turns. Descriptions are the catalog texts used in the M-series for these levels; skill identities follow the icons, which match the More_Joiner_Tests and E-series screens.",
+    "Attacker Infantry and Marksman hero slots explicitly VACANT. No attacker hero or skills are recorded; attacker lead_heroes=null and hero_skills=[]. Do not treat the empty skill cells as observed zero counters.",
+    "Defender Gatot triggers=1/185/1 with kills=dash/dash/dash; Aisling S1/S2/S3 triggers=1/61/61 with kills=dash/dash/227. Printed kill dashes are normalized to zero; missing joiner counters remain null.",
+    "Defender Gatot S2=185 is used as the established attack-cycle turn gauge; Aisling S2/S3=61=floor(185/3). No attacker clock is available (no attacker hero). This is an inferred convention, not a printed turn total.",
+    "Type 2 by declaration: the defender's FC Infantry carry chance-based Crystal Shield (the fourth-row counter is chance-like), so this is a single observed trial of a stochastic setup and not a deterministic exact-fit calibration target. The defender takes no damage (0 losses, 0 injured, 13 survivors), so the clock and the Aisling burst are deterministic. No joiner chance mechanic is involved.",
+    "Defender troops (OWNER STATEMENT; the participants screen was not captured): 13 = Mr Garvey 1 FC8 T1 Infantry + [RTS]A A Ron 1 FC6 T1 Infantry + [RTS]TaMouThee 1 FC5 T1 Infantry + [RTS]minimart 10 ordinary T5 Marksmen. The overview says 13 troops (the troop comparison was not captured). The FC badge digits are not captured for this battle. composition.Infantry.fc_badge=null means mixed FC, not ordinary Infantry; no average FC is invented. Attacker troops are ordinary T1 Infantry with no FC badge.",
+    "Per-participant kills, per-participant power loss and the defender's kill total are not in the captured screens and stay null. The attacker's casualties (injured 1750 + losses 0) imply 1750 kills by the identity that held in E01 and in every More_Joiner_Tests report; that is not recorded as an observation here. Aisling S3 skill kills (227) are a subset, not additional casualties. Participant order, Mr Garvey's is_captain and his flag_hero (Gatot) follow the M-series convention (he is the garrison owner named on the overview, Gatot the captain hero on Skill Details), not the missing participants screen.",
+    "Attacker 5000=0 losses+1750 injured+3250 lightly injured+0 survivors; power loss -5250. Defender has no casualties and all 13 troops survive; power loss -0. The attacker's participant card and kills figure are not in the captured screens.",
+    "Stat panels: NOT read for this battle (no Stat Bonuses screen). The 24 percentages recorded in stats_pct are the E02 panel carried on the owner's statement that nothing changed, and are flagged in stats_capture (declared missing) and in _validation.missing. E02 / E03 (before) and C04 (after) read these 24 percentages cell for cell; no stat value is inferred beyond that statement.",
+    "Hero portraits on the Skill Details screen are too small to read the level and badge digits (a snowflake row is visible under each). lead_heroes level 80 is carried from C05 / C06, where it is legible (owner: no hero changed); lead_heroes.stars stays null.",
+    "Not captured in this screen set: the troop comparison with Stat Bonuses, the Notes on Special Bonuses popup (specials are therefore not itemised and none is inferred; an unattributed popup reading 'No Special Stats Bonuses' exists as CTX_Special_Bonuses_popup_none.png but carries no battle date-time and is not used), the stat-source selector (garrison stats-source player unknown), any skill tooltip, state numbers, the attacker participant card and the Defender participants screen.",
+    "OBSERVED TROOP SKILL: defender Crystal Shield triggers=70, kills=dash (0). Fourth Infantry skill row under the Gatot card, NOT Gatot Skill 4: the same red-framed icon and a ratio to Gatot S2 of 0.378 (0.350-0.399 across the 9 October M-series, which carries it as Crystal Shield II with the inherited tooltip '37.5% chance of offsetting 36 damage' in its notes, SKILLS.csv and REPORT_INDEX.csv; 0.377-0.411 in E01-E03). Canonical v2 has no troop-skill trigger field; the numeric observation is retained here and in SKILLS.csv/REPORT_INDEX.csv, not under hero skills (E-series convention)."
+  ],
+  "source_images": [
+    "sources/C02_1_overview.png",
+    "sources/C02_3_skill_details.png"
+  ],
+  "_extraction": {
+    "extracted_by": "Claude (Sonnet 5.5 ingestion subagent): visual read of the owner-supplied PNG screens at 4x-10x upscale, no OCR engine; digits cross-checked against the arithmetic identities and floor(Gatot S2 / 3) = Aisling count",
+    "timestamp": "2026-10-11",
+    "ocr_confidence": "high",
+    "manual_overrides": [
+      "Captain skill levels (Gatot 5/5/5, Aisling 1/1/4) and the hero-free attacker are the owner's statements; the captured screens print no skill level and no skill tooltip was captured.",
+      "Joiner skill levels ([RTS]A A Ron's Sonya S1 L5; [RTS]TaMouThee's Hendrik S1 L4) are the owner's statements (no skill level is printed on the captured battle screens).",
+      "The Stat Bonuses panels are NOT read from this battle: the E02 panels are carried on the owner's statement that nothing changed.",
+      "Participant troop counts and FC (Mr Garvey FC8, A A Ron FC6, [RTS]TaMouThee FC5, minimart 10 T5 Marksmen) are the owner's statement; the participants screen was not captured.",
+      "Role mapping follows the shield / sword icons, not left/right position.",
+      "Printed kill dashes normalized to zero; missing joiner counters remain null (M-series convention).",
+      "The fourth Gatot row (the Infantry troop skill Crystal Shield, not a Gatot skill) is kept in notes and the CSVs, not under hero_skills (E-series convention)."
+    ]
+  },
+  "_validation": {
+    "arithmetic_checks": "pass",
+    "missing": [
+      "attacker.state",
+      "defender.state",
+      "defender.lead_heroes.Infantry.stars (snowflake row visible, not converted to an integer)",
+      "defender.lead_heroes.Marksman.stars (snowflake row visible, not converted to an integer)",
+      "attacker.stats_pct / defender.stats_pct (Stat Bonuses screen not captured; the E02 panel is carried on the owner's statement, not read from this battle)",
+      "garrison_stats_source_player (selector not supplied)",
+      "special_bonus_popup (Notes on Special Bonuses not captured for this battle)",
+      "skill tooltips / skill levels (owner statement only)",
+      "attacker.kills and participant card (not printed)",
+      "defender participants screen (not captured; troop counts and FC are the owner's statement)",
+      "defender.participants[*].kills / power_loss / rows (screen not captured)",
+      "defender.kills (participants screen not captured; the casualty identity would give 1750)",
+      "defender.composition.Infantry FC badge digit (troop comparison not captured)",
+      "defender.lead_heroes levels (portrait text too small to read; 80 carried from C05 / C06 where legible)",
+      "defender.hero_skills[Joiner [RTS]A A Ron].triggers/kills (not reported)",
+      "defender.hero_skills[Joiner [RTS]A A Ron].level source: owner statement (hero flag not visible)",
+      "defender.hero_skills[Joiner [RTS]TaMouThee].triggers/kills (not reported)",
+      "defender.hero_skills[Joiner [RTS]TaMouThee].level source: owner statement (hero flag not visible)"
+    ],
+    "suspicions": [
+      "Any comparison of this battle with E02 rests on the E02 panel being unchanged: the screens that would confirm it (Stat Bonuses, both sides) were not captured. E02 / E03 (11:46 / 11:48) and C04 (14:04) read the identical 24 percentages, so the carry is bracketed on both sides.",
+      "Aisling S3 kills read 227 in C02 and in C06 although the clocks differ (185 / 141); each value is read from its own screen. Flagged for owner confirmation per the duplicate-value rule."
+    ]
+  }
+}

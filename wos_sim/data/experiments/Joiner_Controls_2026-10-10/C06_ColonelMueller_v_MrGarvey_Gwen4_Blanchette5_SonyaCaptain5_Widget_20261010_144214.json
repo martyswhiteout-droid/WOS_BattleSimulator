@@ -1,0 +1,443 @@
+{
+  "schema_version": 2,
+  "_type": "experiment_count",
+  "type": 2,
+  "battle_date": "2026-10-10 14:42:14",
+  "recommended_filename": "C06_ColonelMueller_v_MrGarvey_Gwen4_Blanchette5_SonyaCaptain5_Widget_20261010_144214.json",
+  "setup": "5000 ordinary T1 Infantry attacker without heroes vs 13 defenders (3 mixed-FC T1 Infantry and ten ordinary T5 Marksmen), captain Gatot 5/5/5 and Aisling 1/1/4; 1x Level 4 Gwen (A A Ron) + 1x Level 5 Blanchette (TaMouThee); Sonya (Skill 1 level 5, no Lancer troops) as Mr Garvey's third captain hero with her garrison widget (Defender Troops' Lethality +5%); the attacker's mail.",
+  "outcome": {
+    "winner": "defender",
+    "attacker_result": "defeat",
+    "defender_result": "victory"
+  },
+  "turn_inference": {
+    "turns": 141,
+    "turns_range": [
+      141,
+      141
+    ],
+    "method": "gatot_kings_bestowal_trigger_count",
+    "clock_hero": "Gatot",
+    "cadence": "One defender Gatot S2 trigger per Infantry attack cycle under the established turn-clock convention.",
+    "trigger_count": 141,
+    "assumptions": [
+      "Use defender Gatot S2; no multiplication by troop count.",
+      "Attacker Gatot absent: no two-sided clock comparison.",
+      "Aisling S2/S3=47, matching floor(141/3).",
+      "Inferred gauge, not a printed duration; the fourth Skill Details row under Gatot (61 triggers, a chance-like count) is not a clock."
+    ]
+  },
+  "attacker": {
+    "name": "[Lab]Colonel Müller",
+    "state": null,
+    "alliance": "Lab",
+    "coords": "X:768 Y:487",
+    "role": "attacker",
+    "power_loss": -5250,
+    "troops": 5000,
+    "losses": 0,
+    "injured": 1750,
+    "lightly_injured": 3250,
+    "survivors": 0,
+    "kills": 0,
+    "deployed_class": "Infantry",
+    "tier_display": "Lv. 1.0",
+    "t12_skill_levels": null,
+    "stats_pct": {
+      "Infantry": {
+        "Attack": 189.1,
+        "Defense": 189.7,
+        "Lethality": 122.0,
+        "Health": 110.7
+      },
+      "Lancer": {
+        "Attack": 189.1,
+        "Defense": 179.2,
+        "Lethality": 115.3,
+        "Health": 104.6
+      },
+      "Marksman": {
+        "Attack": 189.1,
+        "Defense": 184.2,
+        "Lethality": 131.2,
+        "Health": 123.6
+      }
+    },
+    "stats_capture": {
+      "attack_defense": "visible",
+      "lethality_health": "visible",
+      "notes": "All 12 percentages of each side read from this report's Stat Bonuses screen (phone screenshot, 1206 x 2622 px, legible at native size). This is the ATTACKER's mail: the attacker's column is on the LEFT in red and the defender's on the RIGHT in green. Attacker panel equals E02's (and M05's). Defender panel: Infantry Attack / Defense / Health and Marksman Attack / Defense / Health equal E02's; Lethality is raised on all three classes and the Lancer rows carry Sonya's hero block (arithmetic in notes). The Notes on Special Bonuses popup is captured (see specials); the stat-source selector is not shown, but the Bonus Source screen names [RTS]Mr Garvey as the enemy bonus source."
+    },
+    "lead_heroes": null,
+    "hero_skills": [],
+    "troop_passives_active": [
+      {
+        "class": "Infantry",
+        "skill": "Master Brawler",
+        "unlock": "T1",
+        "effect": "+10% attack damage to Lancers",
+        "applies_in_this_battle": false,
+        "reason": "Opponent has no Lancers."
+      }
+    ],
+    "specials": []
+  },
+  "defender": {
+    "name": "[RTS]Mr Garvey",
+    "state": null,
+    "alliance": "RTS",
+    "coords": null,
+    "role": "garrison",
+    "power_loss": 0,
+    "troops": 13,
+    "losses": 0,
+    "injured": 0,
+    "lightly_injured": 0,
+    "survivors": 13,
+    "kills": 1750,
+    "composition": {
+      "Infantry": {
+        "count": 3,
+        "share": 0.23076923076923078,
+        "fc_badge": null,
+        "tier_level": 1.0
+      },
+      "Marksman": {
+        "count": 10,
+        "share": 0.7692307692307693,
+        "fc_badge": null,
+        "tier_level": 5.0
+      }
+    },
+    "tier_display": "Infantry Lv. 1.0 (mixed FC8/FC6/FC5); Marksman Lv. 5.0",
+    "t12_skill_levels": null,
+    "stats_pct": {
+      "Infantry": {
+        "Attack": 1243.0,
+        "Defense": 1187.2,
+        "Lethality": 443.3,
+        "Health": 373.3
+      },
+      "Lancer": {
+        "Attack": 1217.1,
+        "Defense": 1126.8,
+        "Lethality": 515.8,
+        "Health": 454.3
+      },
+      "Marksman": {
+        "Attack": 1699.0,
+        "Defense": 1598.2,
+        "Lethality": 612.6,
+        "Health": 495.6
+      }
+    },
+    "stats_capture": {
+      "attack_defense": "visible",
+      "lethality_health": "visible",
+      "notes": "All 12 percentages of each side read from this report's Stat Bonuses screen (phone screenshot, 1206 x 2622 px, legible at native size). This is the ATTACKER's mail: the attacker's column is on the LEFT in red and the defender's on the RIGHT in green. Attacker panel equals E02's (and M05's). Defender panel: Infantry Attack / Defense / Health and Marksman Attack / Defense / Health equal E02's; Lethality is raised on all three classes and the Lancer rows carry Sonya's hero block (arithmetic in notes). The Notes on Special Bonuses popup is captured (see specials); the stat-source selector is not shown, but the Bonus Source screen names [RTS]Mr Garvey as the enemy bonus source."
+    },
+    "lead_heroes": {
+      "Infantry": {
+        "name": "Gatot",
+        "level": 80,
+        "stars": null
+      },
+      "Lancer": {
+        "name": "Sonya",
+        "level": 80,
+        "stars": null
+      },
+      "Marksman": {
+        "name": "Aisling",
+        "level": 80,
+        "stars": null
+      }
+    },
+    "hero_skills": [
+      {
+        "hero": "Gatot",
+        "slot": "Skill 1",
+        "name": "Golden Guard",
+        "level": 5,
+        "effect": "Increases his Infantry Defense by 30%.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Gatot",
+        "slot": "Skill 2",
+        "name": "King's Bestowal",
+        "level": 5,
+        "effect": "Each time his Infantry attacks, grants a shield with protection equal to Attack x 30% for 1 turn.",
+        "triggers": 141,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Gatot",
+        "slot": "Skill 3",
+        "name": "Royal Legion",
+        "level": 5,
+        "effect": "Reduces enemy Attack by 25%.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Sonya",
+        "slot": "Skill 1",
+        "name": "Treasure Hunter",
+        "level": 5,
+        "effect": "Increases Damage by 20% for all troops.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Sonya",
+        "slot": "Skill 2",
+        "name": "Bounty Temptation",
+        "level": null,
+        "effect": "Her Lancers deal 15%/30%/45%/60%/75% more damage every 2 attacks and all troops' Attack rises by 5%/10%/15%/20%/25% for 1 turn (catalog ladder by level; level not stated).",
+        "triggers": 0,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Sonya",
+        "slot": "Skill 3",
+        "name": "Torrential Impact",
+        "level": null,
+        "effect": "Her Lancers deal 50%/100%/150%/200%/250% damage every 5 turns and stun the target for 1 turn (catalog ladder by level; level not stated).",
+        "triggers": 0,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Aisling",
+        "slot": "Skill 1",
+        "name": "Songs of the Ancestors",
+        "level": 1,
+        "effect": "Increases damage dealt by 4% for all troops.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Aisling",
+        "slot": "Skill 2",
+        "name": "Rock Storm",
+        "level": 1,
+        "effect": "Her Marksmen deal 30% extra damage every 3 turns; enemies' damage is reduced by 6% for 1 turn.",
+        "triggers": 47,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Aisling",
+        "slot": "Skill 3",
+        "name": "Forest Fury",
+        "level": 4,
+        "effect": "Marksman attacks deal 32% extra damage against all enemy troops every 3 turns.",
+        "triggers": 47,
+        "kills": 227,
+        "status": "identified"
+      },
+      {
+        "hero": "Gwen",
+        "slot": "Joiner [RTS]A A Ron Skill 1",
+        "name": "Eagle Vision",
+        "level": 4,
+        "effect": "Increases the target's Damage Taken by 20%.",
+        "triggers": null,
+        "kills": null,
+        "status": "identified"
+      },
+      {
+        "hero": "Blanchette",
+        "slot": "Joiner [RTS]TaMouThee Skill 1",
+        "name": "Armed to the Teeth",
+        "level": 5,
+        "effect": "Increases all troops' Lethality by 25%.",
+        "triggers": null,
+        "kills": null,
+        "status": "identified"
+      }
+    ],
+    "troop_passives_active": [
+      {
+        "class": "Infantry",
+        "skill": "Master Brawler",
+        "unlock": "T1",
+        "effect": "+10% attack damage to Lancers",
+        "applies_in_this_battle": false,
+        "reason": "Opponent has no Lancers."
+      },
+      {
+        "class": "Infantry",
+        "skill": "Crystal Shield II",
+        "unlock": "FC5",
+        "effect": "37.5% chance of offsetting 36 damage.",
+        "applies_in_this_battle": true,
+        "reason": "FC5, FC6 and FC8 Infantry unlock this upgraded shield; chance/offset from the Gwen Battle 1 tooltip carried through the M-series. Supersedes Crystal Shield I."
+      },
+      {
+        "class": "Infantry",
+        "skill": "Body of Light I",
+        "unlock": "FC8",
+        "effect": "Infantry Defense +4%; extra 10% damage reduction while Crystal Shield is active.",
+        "applies_in_this_battle": true,
+        "reason": "Only the FC8 Infantry subgroup (Mr Garvey's one troop, owner statement); derived from the local troop catalog. No separate activation count is printed."
+      },
+      {
+        "class": "Marksman",
+        "skill": "Ranged Strike",
+        "unlock": "T1",
+        "effect": "+10% attack damage to Infantry",
+        "applies_in_this_battle": true,
+        "reason": "Attacker fields Infantry only."
+      }
+    ],
+    "specials": [
+      {
+        "label": "Defender Troops' Lethality",
+        "value": 5.0,
+        "source": "widget",
+        "stat": "Lethality",
+        "applies_to": "own"
+      }
+    ],
+    "participants": [
+      {
+        "player": "[RTS]minimart",
+        "is_captain": false,
+        "flag_hero": null,
+        "troops": 10,
+        "kills": 1721,
+        "power_loss": 0,
+        "rows": []
+      },
+      {
+        "player": "[RTS]A A Ron",
+        "is_captain": false,
+        "flag_hero": "Gwen",
+        "troops": 1,
+        "kills": 10,
+        "power_loss": 0,
+        "rows": [
+          {
+            "troop_type": "Infantry",
+            "fc_badge": 6,
+            "kills": 10,
+            "losses": 0,
+            "injured": 0,
+            "lightly_injured": 0,
+            "survivors": 1
+          }
+        ]
+      },
+      {
+        "player": "[RTS]TaMouThee",
+        "is_captain": false,
+        "flag_hero": "Blanchette",
+        "troops": 1,
+        "kills": 8,
+        "power_loss": 0,
+        "rows": [
+          {
+            "troop_type": "Infantry",
+            "fc_badge": 5,
+            "kills": 8,
+            "losses": 0,
+            "injured": 0,
+            "lightly_injured": 0,
+            "survivors": 1
+          }
+        ]
+      },
+      {
+        "player": "[RTS]Mr Garvey",
+        "is_captain": true,
+        "flag_hero": "Gatot",
+        "troops": 1,
+        "kills": 11,
+        "power_loss": 0,
+        "rows": []
+      }
+    ],
+    "joiner_flags": [
+      "Gwen",
+      "Blanchette"
+    ]
+  },
+  "notes": [
+    "Joiner controls (the C-series of this folder): the Mr Garvey instrument of TestE_Hendrik_2026-10-10, Gwen_Joiners_2026-10-09 and More_Joiner_Tests_2026-10-09, fought on 2026-10-10 with the ATTACKER hero-free (Infantry Hero: Vacant, the E02 state: Infantry Attack 189.1%, Defense 189.7%, no Golden Guard row, no Gatot shield). This instrument's no-joiner baseline is E02 of TestE_Hendrik_2026-10-10 (11:46:11: Gatot S2 249, Aisling S3 83 firings and 236 kills). C06 (the attacker's mail) fields the C05 joiners and, in addition, Sonya as Mr Garvey's Lancer captain (Skill 1 level 5; the garrison fields no Lancer troops) with her garrison widget (Defender Troops' Lethality +5%): four effects in one battle, the four-pile product. (Ratios to E02: README.md of this folder.)",
+    "Owner statements carried into this record (relayed to the ingestion agent; the captured screens print no skill levels): attacker [Lab]Colonel Müller = 5,000 ordinary T1 Infantry with NO hero (the E02 state); defender captain Gatot S1/S2/S3 = 5/5/5 and Aisling S1/S2/S3 = 1/1/4 exactly as in E02; joiner heroes: [RTS]A A Ron's Gwen Skill 1 level 4; [RTS]TaMouThee's Blanchette Skill 1 level 5. Sonya as Mr Garvey's Lancer captain: Skill 1 level 5 (her Skill 2 and Skill 3 levels are not stated), and the 'Defender Troops' Lethality +5.00%' row of the special-bonus popup is her garrison widget (the popup prints only the row's label).",
+    "C06 screens: six phone screenshots (1206 x 2622 px; original names 85caf3a0-image.png, 058ce8c6-image.png, 0391e702-image.png, 5ae80533-image.png, 7123087d-image.png, c5b55519-image.png; copies in sources/C06_*.png): the overview with the Bonus Source header, the troop comparison with Stat Bonuses, the Notes on Special Bonuses popup, Skill Details (Gatot and Sonya; then Aisling) and the Battle Details participants list (two scroll positions). Local time 2026-10-10 14:42:14; timezone not printed. Tile X:767 Y:489. Sixth and last of the six battles (14:42:14), the only one captured from the attacker's mail.",
+    "Roles: this is the ATTACKER's mail, so the layout is mirrored against C01-C05: left/red [Lab]Colonel Müller is ATTACKER (swords icon) and shows DEFEAT; right/blue is the DEFENDER (shield icon). The overview's defender card prints [RTS]minimart X:767 Y:492, not [RTS]Mr Garvey X:770 Y:488; the Bonus Source screen names [RTS]Mr Garvey as the enemy bonus source ('Our Bonus Source: [Lab]Colonel Müller'). The defender is recorded as [RTS]Mr Garvey (the garrison owner and captain of Gatot, Aisling and Sonya, as in C01-C05); defender.coords is null because his tile is not printed on these screens. DEFEAT for the attacker is defender victory. Troop classes are independent of the class of a participant's joiner hero.",
+    "Joiner roster for this battle: [RTS]minimart: no joiner hero; [RTS]A A Ron: Gwen S1 L4 (Eagle Vision, increases the target's Damage Taken by 20%); [RTS]TaMouThee: Blanchette S1 L5 (Armed to the Teeth, increases all troops' Lethality by 25%). The levels are the owner's statement; both hero flags (A A Ron, TaMouThee) are visible on the participants screen (rows expanded); [RTS]minimart's no-hero statement is the owner's (collapsed row). Mr Garvey's expanded row shows three captain heroes (Gatot, Aisling, Sonya).",
+    "Change versus C05 (17 minutes earlier): add Sonya as Mr Garvey's Lancer captain hero (Skill 1 level 5, owner statement) and her garrison widget (Defender Troops' Lethality +5%). Troop counts and FC mix as E02. Defender panel: every Lethality row raised, the Lancer rows carry Sonya's hero block (see notes).",
+    "Defender captain Gatot S1/S2/S3=5/5/5: Golden Guard Infantry Defense +30%; King's Bestowal shield Attack x30% per Infantry attack for one turn; Royal Legion enemy Attack -25%. Defender captain Aisling S1/S2/S3=1/1/4: Songs of the Ancestors all-troop damage +4%; Rock Storm Marksman extra damage +30% every three turns with enemy damage -6% for one turn; Forest Fury Marksman attacks +32% extra damage to all enemies every three turns. Descriptions are the catalog texts used in the M-series for these levels; skill identities follow the icons, which match the More_Joiner_Tests and E-series screens. Defender captain Sonya (Lancer hero, Lv 80, badge S8): Skill 1 Treasure Hunter level 5 (owner statement), Damage +20% for all troops, triggers 1; Skill 2 (Bounty Temptation) and Skill 3 (Torrential Impact) are identified by the icons (they match Sonya's expedition icons on sources/CTX_Sonya_expedition_L5_skill_page.png), levels not stated, Triggered and Kills cells print dashes, stored as 0 (the garrison fields no Lancer troops).",
+    "Attacker Infantry, Lancer and Marksman hero slots explicitly VACANT (the Lancer slot appears because the defender fields Sonya). No attacker hero or skills are recorded; attacker lead_heroes=null and hero_skills=[]. Do not treat the empty skill cells as observed zero counters.",
+    "Defender Gatot triggers=1/141/1 with kills=dash/dash/dash; Sonya S1/S2/S3 triggers=1/dash/dash with kills=dash/dash/dash; Aisling S1/S2/S3 triggers=1/47/47 with kills=dash/dash/227. Printed dashes (kills, and Sonya's two Triggered cells) are normalized to zero; missing joiner counters remain null.",
+    "Defender Gatot S2=141 is used as the established attack-cycle turn gauge; Aisling S2/S3=47=floor(141/3). No attacker clock is available (no attacker hero). This is an inferred convention, not a printed turn total.",
+    "Type 2 by declaration: the defender's FC Infantry carry chance-based Crystal Shield (the fourth-row counter is chance-like), so this is a single observed trial of a stochastic setup and not a deterministic exact-fit calibration target. The defender takes no damage (0 losses, 0 injured, 13 survivors), so the clock and the Aisling burst are deterministic. No joiner chance mechanic is involved.",
+    "Defender troops: 13 = Mr Garvey 1 FC8 T1 Infantry (owner statement; his class row is below the visible area) + [RTS]A A Ron 1 FC6 T1 Infantry (badge 6 visible on his expanded row) + [RTS]TaMouThee 1 FC5 T1 Infantry (badge 5 visible on his expanded row) + [RTS]minimart 10 ordinary T5 Marksmen (no FC badge; row collapsed). The overview (13 troops) and the troop comparison (3 Infantry, 10 Marksmen) agree; the group badge on the Infantry icon of the troop comparison reads 6. composition.Infantry.fc_badge=null means mixed FC, not ordinary Infantry; no average FC is invented. Attacker troops are ordinary T1 Infantry with no FC badge. No Lancer troops are fielded although Sonya (a Lancer hero) is a captain.",
+    "Participant kill credits: [RTS]Mr Garvey=11; [RTS]minimart=1721; [RTS]TaMouThee=8; [RTS]A A Ron=10. They sum to 1750 = attacker injured 1750 + losses 0 (defender.kills=1750 is that sum; the overview prints no defender kill total). Aisling S3 skill kills (227) are a subset, not additional casualties. Participant order is the order printed on the screen. Every participant's power loss reads 0 and every broken-shield figure reads 0 (the schema has no field for the broken-shield figure). The attacker's own card is visible in this mail: [Lab]Colonel Müller 5,000 troops, kills 0, power loss -5,250, broken-shield figure 0 (attacker.kills=0, equal to the defender's losses + injured of 0).",
+    "Participants screen (two scroll positions, expanded rows): A A Ron's flag hero tile (Marksman icon, Lv. 1, badge S5, three lit snowflakes; Gwen) with Infantry FC6 kills 10, losses 0, injured 0, lightly injured 0, survivors 1; TaMouThee's tile (Marksman icon, Lv. 80, badge S10, five snowflakes; Blanchette) with Infantry FC5 kills 8, same zeros, survivors 1; Mr Garvey's three captain tiles Gatot (Infantry icon, Lv. 80, S8), Aisling (Marksman icon, Lv. 80, S16) and Sonya (Lancer icon, Lv. 80, S8); his Infantry class row and minimart's rows are not visible. The badge numbers equal the generation numbers of wos_sim/data/hero_generations.json (Gwen 5, Blanchette 10, Gatot 8, Aisling 16, Sonya 8).",
+    "Attacker 5000=0 losses+1750 injured+3250 lightly injured+0 survivors; power loss -5250. Defender has no casualties and all 13 troops survive; power loss -0.",
+    "All 24 displayed percentages are read from this report's Stat Bonuses screen at native phone resolution. Attacker (left, red) = E02's panel cell for cell. Defender (right, green) against E02: six cells equal (Infantry Attack 1243.0, Defense 1187.2, Health 373.3; Marksman Attack 1699.0, Defense 1598.2, Health 495.6) and six differ: Infantry Lethality 417.5 -> 443.3, Marksman Lethality 578.6 -> 612.6, Lancer Attack 640.7 -> 1217.1, Lancer Defense 550.4 -> 1126.8, Lancer Health 410.3 -> 454.3, Lancer Lethality 442.5 -> 515.8. Arithmetic on the printed values (computed, not printed): Lancer Attack and Defense both rise by 576.4 points and Lancer Health by 44.0 points, which the owner statement relayed to the ingestion agent attributes to Sonya's captain hero block (Attack = Defense +576.4; Lethality = Health +44.0 before the widget). Every Lethality row carries the widget factor 1.05 on the pile (1 + x): Infantry (1 + 4.175) x 1.05 - 1 = 4.434, i.e. 443.4 computed against 443.3 printed (within the rounding of E02's 417.5); Marksman (1 + 5.786) x 1.05 - 1 = 6.125, i.e. 612.5 computed against 612.6 printed (same rounding); Lancer (1 + 4.425 + 0.440) x 1.05 - 1 = 5.158, i.e. 515.8 computed, equal to the printed value. Only the Lancer rows carry the hero block; no Lancer troops are fielded.",
+    "Notes on Special Bonuses popup (captured): header 'Stats Bonuses include the following Special Bonuses:' and one row, 'Defender Troops' Lethality', +0.00% in the attacker's column (red, left) and +5.00% in the defender's column (green, right). The owner statement relayed to the ingestion agent attributes the row to Sonya's garrison widget (the popup prints only the label), so specials[].source='widget' is that attribution; the attacker's column reads 0.00%, so the attacker's specials stay []. The Stat Bonuses panel already includes this special (the popup header says so), consistent with every defender Lethality row carrying x1.05.",
+    "Hero portraits on the Skill Details screen: Gatot Lv 80 (gold badge S8; snowflake row of four full stars and a partly drawn fifth), Aisling Lv 80 (gold badge S16; three full snowflakes, two unlit). Sonya Lv 80 (badge S8; four full snowflakes and a partly drawn fifth). The badge meaning is not established by the screen and the schema has no field for it; lead_heroes.stars stays null. Level 80 is read from this screen.",
+    "Not captured in this screen set: any skill tooltip, state numbers, the Chief Gear Comparison (only its header and the top edge of its icons at the bottom of the overview, and a strip of its charm row at the top of the troop-comparison screen, are visible), Mr Garvey's tile coordinates and the class rows of Mr Garvey and minimart on the participants list. The stat-source selector is not shown, but the Bonus Source screen names [RTS]Mr Garvey as the enemy bonus source.",
+    "OBSERVED TROOP SKILL: defender Crystal Shield triggers=61, kills=dash (0). Fourth Infantry skill row under the Gatot card, NOT Gatot Skill 4: the same red-framed icon and a ratio to Gatot S2 of 0.433 (0.350-0.399 across the 9 October M-series, which carries it as Crystal Shield II with the inherited tooltip '37.5% chance of offsetting 36 damage' in its notes, SKILLS.csv and REPORT_INDEX.csv; 0.377-0.411 in E01-E03). Canonical v2 has no troop-skill trigger field; the numeric observation is retained here and in SKILLS.csv/REPORT_INDEX.csv, not under hero skills (E-series convention)."
+  ],
+  "source_images": [
+    "sources/C06_1_overview_bonus_source.png",
+    "sources/C06_2_troops_stat_bonuses.png",
+    "sources/C06_3a_skill_details_gatot_sonya.png",
+    "sources/C06_3b_skill_details_aisling_participants.png",
+    "sources/C06_4_defender_participants_lower.png",
+    "sources/C06_5_special_bonuses_popup.png"
+  ],
+  "_extraction": {
+    "extracted_by": "Claude (Sonnet 5.5 ingestion subagent): visual read of the owner-supplied PNG screens at native phone resolution and 1x-4x crops, no OCR engine; digits cross-checked against the arithmetic identities and floor(Gatot S2 / 3) = Aisling count",
+    "timestamp": "2026-10-11",
+    "ocr_confidence": "high",
+    "manual_overrides": [
+      "Captain skill levels (Gatot 5/5/5, Aisling 1/1/4) and the hero-free attacker are the owner's statements; the captured screens print no skill level and no skill tooltip was captured.",
+      "Joiner skill levels ([RTS]A A Ron's Gwen S1 L4; [RTS]TaMouThee's Blanchette S1 L5) are the owner's statements (no skill level is printed on the captured battle screens).",
+      "Sonya's Skill 1 level 5 as Mr Garvey's Lancer captain, and the attribution of the 'Defender Troops' Lethality +5.00%' special-bonus row to her garrison widget, are the owner's statements (the popup prints only the row).",
+      "The defender is recorded as [RTS]Mr Garvey (named as the enemy bonus source on the Bonus Source screen; the garrison owner and captain) although the overview card prints [RTS]minimart X:767 Y:492.",
+      "Mr Garvey's one Infantry at FC8 is the owner's statement (his class row is below the visible area); A A Ron's FC6 and TaMouThee's FC5 are read from the visible badges.",
+      "Role mapping follows the shield / sword icons, not left/right position.",
+      "Printed dashes normalized to zero (kills cells, and Sonya's Skill 2 / Skill 3 Triggered cells); missing joiner counters remain null (M-series convention).",
+      "The fourth Gatot row (the Infantry troop skill Crystal Shield, not a Gatot skill) is kept in notes and the CSVs, not under hero_skills (E-series convention)."
+    ]
+  },
+  "_validation": {
+    "arithmetic_checks": "pass",
+    "missing": [
+      "attacker.state",
+      "defender.state",
+      "defender.lead_heroes.Infantry.stars (snowflake row visible, not converted to an integer)",
+      "defender.lead_heroes.Marksman.stars (snowflake row visible, not converted to an integer)",
+      "defender.lead_heroes.Lancer.stars (snowflake row visible, not converted to an integer)",
+      "skill tooltips / skill levels (owner statement only)",
+      "defender.coords (the overview card prints [RTS]minimart X:767 Y:492; Mr Garvey's tile X:770 Y:488, read on C01-C05, is not printed on this mail)",
+      "defender Infantry FC ownership: Mr Garvey FC8 is an owner statement only (his class row is below the visible area)",
+      "defender.participants[[RTS]Mr Garvey].rows (below the visible area)",
+      "defender.participants[[RTS]minimart].rows (collapsed)",
+      "defender.hero_skills[Sonya Skill 2 / Skill 3].level (not stated)",
+      "defender.hero_skills[Joiner [RTS]A A Ron].triggers/kills (not reported)",
+      "defender.hero_skills[Joiner [RTS]TaMouThee].triggers/kills (not reported)"
+    ],
+    "suspicions": [
+      "The overview card of this attacker's mail prints [RTS]minimart X:767 Y:492 as the defender, where C01-C05 (defender's mails) print [RTS]Mr Garvey X:770 Y:488; the Bonus Source screen names [RTS]Mr Garvey. Flagged because defender.name follows the garrison owner named on the Bonus Source screen (and the owner statement), not the card, and defender.coords is null.",
+      "Aisling S3 kills read 227 in C06 and in C02 although the clocks differ (141 / 185); each value is read from its own screen. Flagged for owner confirmation per the duplicate-value rule.",
+      "The statement relayed to the ingestion agent that 'every Lethality row equals the E02 row x 1.05' holds for Infantry and Marksman within display rounding (443.4 computed against 443.3 printed; 612.5 against 612.6) and for Lancer only after adding the +44.0 hero block before the x1.05 (515.8 computed = printed).",
+      "A A Ron's flag hero tile (Gwen) reads Lv. 1 (badge S5, three lit snowflakes); recorded as printed, for the owner's level check."
+    ]
+  }
+}

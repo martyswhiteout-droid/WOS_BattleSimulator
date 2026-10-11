@@ -1,0 +1,37 @@
+﻿Report,Side,Class,Attack,Defense,Lethality,Health,Source
+C01,attacker,Infantry,189.1,189.7,122.0,110.7,owner statement: E02 panel (screen not captured)
+C01,attacker,Lancer,189.1,179.2,115.3,104.6,owner statement: E02 panel (screen not captured)
+C01,attacker,Marksman,189.1,184.2,131.2,123.6,owner statement: E02 panel (screen not captured)
+C01,defender,Infantry,1243.0,1187.2,417.5,373.3,owner statement: E02 panel (screen not captured)
+C01,defender,Lancer,640.7,550.4,442.5,410.3,owner statement: E02 panel (screen not captured)
+C01,defender,Marksman,1699.0,1598.2,578.6,495.6,owner statement: E02 panel (screen not captured)
+C02,attacker,Infantry,189.1,189.7,122.0,110.7,owner statement: E02 panel (screen not captured)
+C02,attacker,Lancer,189.1,179.2,115.3,104.6,owner statement: E02 panel (screen not captured)
+C02,attacker,Marksman,189.1,184.2,131.2,123.6,owner statement: E02 panel (screen not captured)
+C02,defender,Infantry,1243.0,1187.2,417.5,373.3,owner statement: E02 panel (screen not captured)
+C02,defender,Lancer,640.7,550.4,442.5,410.3,owner statement: E02 panel (screen not captured)
+C02,defender,Marksman,1699.0,1598.2,578.6,495.6,owner statement: E02 panel (screen not captured)
+C03,attacker,Infantry,189.1,189.7,122.0,110.7,owner statement: E02 panel (screen not captured)
+C03,attacker,Lancer,189.1,179.2,115.3,104.6,owner statement: E02 panel (screen not captured)
+C03,attacker,Marksman,189.1,184.2,131.2,123.6,owner statement: E02 panel (screen not captured)
+C03,defender,Infantry,1243.0,1187.2,417.5,373.3,owner statement: E02 panel (screen not captured)
+C03,defender,Lancer,640.7,550.4,442.5,410.3,owner statement: E02 panel (screen not captured)
+C03,defender,Marksman,1699.0,1598.2,578.6,495.6,owner statement: E02 panel (screen not captured)
+C04,attacker,Infantry,189.1,189.7,122.0,110.7,Stat Bonuses screen
+C04,attacker,Lancer,189.1,179.2,115.3,104.6,Stat Bonuses screen
+C04,attacker,Marksman,189.1,184.2,131.2,123.6,Stat Bonuses screen
+C04,defender,Infantry,1243.0,1187.2,417.5,373.3,Stat Bonuses screen
+C04,defender,Lancer,640.7,550.4,442.5,410.3,Stat Bonuses screen
+C04,defender,Marksman,1699.0,1598.2,578.6,495.6,Stat Bonuses screen
+C05,attacker,Infantry,189.1,189.7,122.0,110.7,Stat Bonuses screen
+C05,attacker,Lancer,189.1,179.2,115.3,104.6,Stat Bonuses screen
+C05,attacker,Marksman,189.1,184.2,131.2,123.6,Stat Bonuses screen
+C05,defender,Infantry,1243.0,1187.2,417.5,373.3,Stat Bonuses screen
+C05,defender,Lancer,640.7,550.4,442.5,410.3,Stat Bonuses screen
+C05,defender,Marksman,1699.0,1598.2,578.6,495.6,Stat Bonuses screen
+C06,attacker,Infantry,189.1,189.7,122.0,110.7,Stat Bonuses screen
+C06,attacker,Lancer,189.1,179.2,115.3,104.6,Stat Bonuses screen
+C06,attacker,Marksman,189.1,184.2,131.2,123.6,Stat Bonuses screen
+C06,defender,Infantry,1243.0,1187.2,443.3,373.3,Stat Bonuses screen
+C06,defender,Lancer,1217.1,1126.8,515.8,454.3,Stat Bonuses screen
+C06,defender,Marksman,1699.0,1598.2,612.6,495.6,Stat Bonuses screen

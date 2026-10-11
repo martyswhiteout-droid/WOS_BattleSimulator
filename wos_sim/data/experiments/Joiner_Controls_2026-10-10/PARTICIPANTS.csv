@@ -1,0 +1,25 @@
+﻿Report,Side,Player,Captain,Troops,Kills,Power loss,Flag hero,Joiner S1 level,Troop class,Troop tier,FC (blank=unknown or no FC),Class row visible
+C01,defender,[RTS]Mr Garvey,True,1,,,Gatot,,Infantry,1,8,False
+C01,defender,[RTS]minimart,False,10,,,,,Marksman,5,,False
+C01,defender,[RTS]A A Ron,False,1,,,Sonya,5,Infantry,1,6,False
+C01,defender,[RTS]TaMouThee,False,1,,,,,Infantry,1,5,False
+C02,defender,[RTS]Mr Garvey,True,1,,,Gatot,,Infantry,1,8,False
+C02,defender,[RTS]minimart,False,10,,,,,Marksman,5,,False
+C02,defender,[RTS]A A Ron,False,1,,,Sonya,5,Infantry,1,6,False
+C02,defender,[RTS]TaMouThee,False,1,,,Hendrik,4,Infantry,1,5,False
+C03,defender,[RTS]Mr Garvey,True,1,,,Gatot,,Infantry,1,8,False
+C03,defender,[RTS]minimart,False,10,,,,,Marksman,5,,False
+C03,defender,[RTS]A A Ron,False,1,,,,,Infantry,1,6,False
+C03,defender,[RTS]TaMouThee,False,1,,,Sonya,4,Infantry,1,5,False
+C04,defender,[RTS]Mr Garvey,True,1,12,0,Gatot,,Infantry,1,8,False
+C04,defender,[RTS]minimart,False,10,1720,0,,,Marksman,5,,False
+C04,defender,[RTS]TaMouThee,False,1,9,0,,,Infantry,1,5,False
+C04,defender,[RTS]A A Ron,False,1,9,0,Gwen,4,Infantry,1,6,True
+C05,defender,[RTS]Mr Garvey,True,1,12,0,Gatot,,Infantry,1,8,False
+C05,defender,[RTS]minimart,False,10,1722,0,,,Marksman,5,,False
+C05,defender,[RTS]A A Ron,False,1,8,0,Gwen,4,Infantry,1,6,True
+C05,defender,[RTS]TaMouThee,False,1,8,0,Blanchette,5,Infantry,1,5,False
+C06,defender,[RTS]minimart,False,10,1721,0,,,Marksman,5,,False
+C06,defender,[RTS]A A Ron,False,1,10,0,Gwen,4,Infantry,1,6,True
+C06,defender,[RTS]TaMouThee,False,1,8,0,Blanchette,5,Infantry,1,5,True
+C06,defender,[RTS]Mr Garvey,True,1,11,0,Gatot,,Infantry,1,8,False
