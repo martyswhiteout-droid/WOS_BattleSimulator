@@ -13,7 +13,9 @@ read the same way (`heroes.lab_rows` and the family tables; the catalog and the 
       (packets) and Rufus S2 / Sonya S2 (Attack proxies, rebuilt) join;
   (4) "normal attack damage +X %" is normal-only (MEASURED Reina): Cara S2's Attack proxy rebuilt;
   (5) "an extra attack ... dealing X %" is the extra-attack packet (MEASURED Wayne S1): Reina S3 joins;
-  (6) an enemy stat cut is one divisor (MEASURED Hendrik S1): every such row already was.
+  (6) an enemy stat cut is one divisor (MEASURED Hendrik S1): every such row already was;
+  (7) (2026-10-11) "increasing Damage by X %" (capital D, not "damage dealt": Sonya S1, left as it was on 2026-10-10) is
+      the PET-FED pile (heroes.PET_FED_DAMAGE_ROWS, SUPPORTED; the pile itself: test_lab_engine_joiner_controls.py).
 
   (a) the catalog sweep: each family's membership is pinned by its wording over data/skill_display/hero_skills.json --
       a new hero row with a family's wording fails here until it is listed (heroes.WORDING_LEFT: the deliberate
@@ -60,16 +62,17 @@ F2 = tuple(re.compile(p, re.I) for p in (
     r"damage dealt by all allied troops is increased",
 ))
 #: FAMILY 3: an own-event "X % extra / additional / more damage every N (attacks / strikes / turns)" or "for each attack"
-#: -- not the target-class bonuses ("extra damage to enemy Lancers") -- and Sonya S1's "increasing Damage by"
+#: -- not the target-class bonuses ("extra damage to enemy Lancers")
 F3_FORM = re.compile(r"(?:extra|additional|more) damage", re.I)
 F3_EVERY = re.compile(r"\bevery\b|\bfor each attack\b", re.I)
 F3_TARGET_CLASS = re.compile(r"extra damage to enemy (?:infantry|lancers?|marksmen)", re.I)
-F3_DAMAGE_BY = re.compile(r"increasing Damage by")                # capital D: not "damage dealt"
 #: FAMILY 4 / 5
 F4 = re.compile(r"normal attack damage", re.I)
 F5 = re.compile(r"extra attack", re.I)
 #: FAMILY 6: a cut of an enemy's (or the hero's own troops') Defense / Attack / Lethality
 F6 = re.compile(r"(?:reduc\w*|decreas\w*)\s+(?:\S+\s+){0,4}(?:defense|attack|lethality)\b", re.I)
+#: FAMILY 7 (2026-10-11): Sonya S1's "increasing Damage by" -- capital D: not "damage dealt" (in FAMILY 3 until 2026-10-10)
+F7 = re.compile(r"increasing Damage by")
 
 
 def _clauses(text: str) -> list:
@@ -78,12 +81,12 @@ def _clauses(text: str) -> list:
 
 
 def _f3(clause: str) -> bool:
-    return bool((F3_FORM.search(clause) and F3_EVERY.search(clause) and not F3_TARGET_CLASS.search(clause))
-                or F3_DAMAGE_BY.search(clause))
+    return bool(F3_FORM.search(clause) and F3_EVERY.search(clause) and not F3_TARGET_CLASS.search(clause))
 
 
 WORDING = {1: lambda c: any(p.search(c) for p in F1), 2: lambda c: any(p.search(c) for p in F2), 3: _f3,
-           4: lambda c: bool(F4.search(c)), 5: lambda c: bool(F5.search(c)), 6: lambda c: bool(F6.search(c))}
+           4: lambda c: bool(F4.search(c)), 5: lambda c: bool(F5.search(c)), 6: lambda c: bool(F6.search(c)),
+           7: lambda c: bool(F7.search(c))}
 
 
 def by_wording(family: int) -> set:
@@ -186,9 +189,11 @@ def test_family_2_damage_dealt_increases_are_the_pile_on_both_channels():
 
 
 def test_family_3_the_extra_damage_form_is_exactly_the_pile():
-    """The own-event "X % extra / additional / more damage every N" texts (and Sonya S1's "increasing Damage by") are
-    exactly EXTRA_DAMAGE_ROWS; every member's lab rows carry a Friend Damage Dealt row of the pile (`extra_row`)."""
+    """The own-event "X % extra / additional / more damage every N" texts are exactly EXTRA_DAMAGE_ROWS (Sonya S1's
+    "increasing Damage by" left on 2026-10-11: FAMILY 7); every member's lab rows carry a Friend Damage Dealt row of the
+    pile (`extra_row`)."""
     assert by_wording(3) == set(heroes.EXTRA_DAMAGE_ROWS)
+    assert ("sonya", "skill_1") not in heroes.EXTRA_DAMAGE_ROWS
     for key in heroes.EXTRA_DAMAGE_ROWS:
         sk, _n = lab_skill(key)
         assert any(heroes.extra_row(sk, r) for r in sk.rows), key
@@ -248,20 +253,38 @@ def test_family_6_every_enemy_stat_cut_is_one_divisor():
     assert set(heroes.STAT_CUT_MEASURED) <= cut_keys
 
 
+def test_family_7_increasing_damage_by_is_exactly_the_pet_fed_pile():
+    """(2026-10-11) "increasing Damage by X %" (Sonya S1) is exactly PET_FED_DAMAGE_ROWS: its lab rows are pet-fed rows on
+    the three classes -- never the damage-dealt pile, never the extra-damage pile, never a packet -- passive, SUPPORTED
+    (the Sonya battles of 2026-10-09 / 10; readings A and B REJECTED)."""
+    assert by_wording(7) == set(heroes.PET_FED_DAMAGE_ROWS) == {("sonya", "skill_1")}
+    assert not set(heroes.PET_FED_DAMAGE_ROWS) & (set(heroes.EXTRA_DAMAGE_ROWS) | set(heroes.WORDING_LEFT)
+                                                  | set(heroes.RETAGGED_BOTH))
+    for key in heroes.PET_FED_DAMAGE_ROWS:
+        sk, notes = lab_skill(key)
+        rows = [r for r in sk.rows if heroes.pet_fed_row(sk, r)]
+        assert {r.receiver for r in rows} == {EffectReceiver.INFANTRY, EffectReceiver.LANCER, EffectReceiver.MARKSMAN}
+        assert sk.is_passive and not notes, key                            # the catalog's rows, re-read only by family
+        for r in rows:
+            assert not heroes.extra_row(sk, r) and not heroes.is_packet_row(r, tuple(sk.rows)), key
+            name, status = heroes.channel_of(sk, r)
+            assert name.startswith("pet-fed pile (FAMILY 7)") and status == "SUPPORTED", key
+
+
 def test_the_lists_hold_together():
     """Each table names catalog skills with text; the proxies left MISENCODED; WORDING_LEFT has a reason each."""
     texts = pte._display_skill_effects()
     for table in (heroes.TARGET_DT_ROWS, heroes.DAMAGE_DEALT_REREAD, heroes.DAMAGE_DEALT_TO_CLASS, heroes.PROXY_REENCODED,
                   heroes.NORMAL_ATTACK_ROWS, heroes.STAT_CUT_MEASURED, heroes.WORDING_LEFT, heroes.EXTRA_DAMAGE_ROWS,
-                  heroes.EXTRA_ATTACK_SKILLS, heroes.TARGET_CURSES):
+                  heroes.EXTRA_ATTACK_SKILLS, heroes.TARGET_CURSES, heroes.PET_FED_DAMAGE_ROWS):
         assert all(k in texts for k in table), [k for k in table if k not in texts]
     assert not set(heroes.PROXY_REENCODED) & set(heroes.MISENCODED)
     assert set(heroes.MISENCODED) == {("gatot", "skill_2"), ("elif", "skill_3"), ("lloyd", "skill_2")}
     assert all(f in (1, 2, 3, 4, 5, 6) and why for f, why in heroes.WORDING_LEFT.values())
-    # a left row is not re-encoded by the sweep; Sonya S1 stays in the extra-damage pile exactly as 3791ac4 read it
-    assert set(heroes.WORDING_LEFT) & (set(heroes.TARGET_DT_ROWS) | set(heroes.DAMAGE_DEALT_REREAD)
-                                       | set(heroes.EXTRA_DAMAGE_ROWS) | set(heroes.EXTRA_ATTACK_SKILLS)
-                                       | set(heroes.PROXY_REENCODED)) == {("sonya", "skill_1")}
+    # a left row is not re-encoded by any family (2026-10-11: Sonya S1, the one exception on 2026-10-10, is FAMILY 7)
+    assert not set(heroes.WORDING_LEFT) & (set(heroes.TARGET_DT_ROWS) | set(heroes.DAMAGE_DEALT_REREAD)
+                                           | set(heroes.EXTRA_DAMAGE_ROWS) | set(heroes.EXTRA_ATTACK_SKILLS)
+                                           | set(heroes.PROXY_REENCODED) | set(heroes.PET_FED_DAMAGE_ROWS))
 
 
 # =========================================================================== (b) synthetic, exact
@@ -317,7 +340,6 @@ def v():
         bradley_inf=xd.value("Bradley", SkillSource.SKILL_2, 5, side="Foe", receiver="Infantry",
                              attribute="Damage Taken"),
         fred3=xd.value("Fred", SkillSource.SKILL_3, 5, receiver="Lancer"),
-        sonya1=xd.value("Sonya", SkillSource.SKILL_1, 5),
         e2=xd.value("Aisling", SkillSource.SKILL_2, 1),
         e3=xd.value("Aisling", SkillSource.SKILL_3, 4),
         reina3=xd.value("Reina", SkillSource.SKILL_3, 5, receiver="Lancer"),
@@ -481,19 +503,24 @@ def test_f2_flint_s1_and_bradley_s2_add_in_the_pile(monkeypatch, v):
 
 # --------------------------------------------------------------------------- FAMILY 3
 def test_f3_fred_s3_is_lifted_by_the_lancers_pile_and_rufus_s2_is_credited_to_the_normal_attack(monkeypatch, v):
-    """Fred S3 (a Kills-row burst every 4 Lancer strikes) beside a Sonya joiner: its credit is e x (1 + Sonya) -- the
-    pile's lift (x1.000 before, as a plain packet); Rufus S2 (60 % extra damage for each attack, rebuilt from the Attack
-    proxy) puts +60 % into the Marksmen's pile: their normal hit x (1 + 0.60) and Aisling S3's credit lifted by the same,
-    with its own rider (the target x 1.25 for the turn) on both."""
+    """Fred S3 (a Kills-row burst every 4 Lancer strikes) beside Sonya S2 (the Lancers' credited +75 % every 2 attacks, a
+    pile member rebuilt from the Attack proxy, with its Attack +25 % for all troops on those turns; Sonya in the
+    Infantry slot, Fred holding the Lancers'): its credit is e x 1.25 x (1 + 0.75) on the shared turns -- the pile's lift
+    (x1.000 before, as a plain packet).  (Until 2026-10-10 the lifter here was a Sonya S1 joiner, which left the pile
+    for the pet-fed pile on 2026-10-11.)  Rufus S2 (60 % extra damage for each attack, rebuilt from the Attack proxy)
+    puts +60 % into the Marksmen's pile: their normal hit x (1 + 0.60) and Aisling S3's credit lifted by the same, with
+    its own rider (the target x 1.25 for the turn) on both."""
     f, _ = turns(monkeypatch, "Lancer", (captain("Fred", "Lancer", (3,)),))
-    fs, _ = turns(monkeypatch, "Lancer", (captain("Fred", "Lancer", (3,)), xd.joiner("Sonya", 5)))
-    lift = Fraction(1.0 + v.sonya1)
+    fs, _ = turns(monkeypatch, "Lancer", (captain("Fred", "Lancer", (3,)), captain("Sonya", "Infantry", (2,))))
+    att = Fraction(1.0 + xd.value("Sonya", SkillSource.SKILL_2, 5, receiver="Infantry", attribute="Attack"))
+    lift = Fraction(1.0 + lab_value("Sonya", SkillSource.SKILL_2, 5, receiver="Lancer", attribute="Damage Dealt"))
     normal = f[1][0]
     for k in f:
         if k % 4 == 0:
             assert f[k][1] == Fraction(v.fred3) * normal                    # e x the normal event
-            assert fs[k][1] == f[k][1] * lift                               # lifted by the pile
-        assert fs[k][0] - fs[k][1] == (f[k][0] - f[k][1]) * lift            # the normal hit x (1 + Sonya)
+            assert fs[k][1] == f[k][1] * att * lift                         # lifted by the pile (and the Attack row)
+        on = att * lift if k % 2 == 0 else 1                                # Sonya S2's turns
+        assert fs[k][0] - fs[k][1] == (f[k][0] - f[k][1]) * on              # the normal hit x 1.25 x (1 + 0.75)
     burst, inc = xd.stepped(monkeypatch)
 
     def go(extra):
@@ -549,8 +576,10 @@ def test_f4_cara_s2_is_normal_only_and_leaves_the_burst_alone(monkeypatch):
 # --------------------------------------------------------------------------- FAMILY 5
 def test_f5_reina_s3_is_an_extra_attack_carrying_the_pile_and_copies_add(monkeypatch, v):
     """Reina S3 forced on every turn (25 % chance at L5: 200 %): the Lancers' turn is (1 + P)(1 + X) of the normal event
-    beside a Sonya joiner (P = +20 %), no packet of its own; beside Wayne S1 (L1, 20 %, every 4 turns) the two extra
-    attacks ADD on the shared turns: (1 + P)(1 + X_reina + X_wayne)."""
+    beside Sonya S2 (P = +75 %, with Attack +25 %, on its turns: every 2 Lancer attacks; Sonya in the Infantry slot), no
+    packet of its own; beside Wayne S1 (L1, 20 %, every 4 turns) the two extra attacks ADD on the shared turns:
+    (1 + P)(1 + X_reina + X_wayne).  (Until 2026-10-10 P was a Sonya S1 joiner's +20 %, which left the pile for the
+    pet-fed pile on 2026-10-11.)"""
     orig = heroes.Channels._triggers
 
     def forced(self, skill, turn):
@@ -558,14 +587,17 @@ def test_f5_reina_s3_is_an_extra_attack_carrying_the_pile_and_copies_add(monkeyp
             return [LAN]
         return orig(self, skill, turn)
     monkeypatch.setattr(heroes.Channels, "_triggers", forced)
-    t, res = turns(monkeypatch, "Lancer", (captain("Reina", "Lancer", (3,)), xd.joiner("Sonya", 5)))
-    t0, _ = turns(monkeypatch, "Lancer", (xd.joiner("Sonya", 5),))
-    x, p = Fraction(v.reina3), Fraction(1.0 + v.sonya1)
+    sonya2 = captain("Sonya", "Infantry", (2,))
+    t, res = turns(monkeypatch, "Lancer", (captain("Reina", "Lancer", (3,)), sonya2))
+    t0, _ = turns(monkeypatch, "Lancer", (sonya2,))
+    x = Fraction(v.reina3)
+    att = Fraction(1.0 + xd.value("Sonya", SkillSource.SKILL_2, 5, receiver="Infantry", attribute="Attack"))
+    p = Fraction(1.0 + lab_value("Sonya", SkillSource.SKILL_2, 5, receiver="Lancer", attribute="Damage Dealt"))
     for k in t:
         assert t[k][1] == 0 and t0[k][1] == 0                                # never a packet of its own
         assert t[k][0] == t0[k][0] * (1 + x)                               # t0 already carries (1 + P)
-        assert t0[k][0] == t0[1][0] and float(t0[1][0] / p) > 0
-    w, _ = turns(monkeypatch, "Lancer", (captain("Reina", "Lancer", (3,)), xd.joiner("Sonya", 5), xd.joiner("Wayne", 1)))
+        assert t0[k][0] == t0[1][0] * (att * p if k % 2 == 0 else 1)       # P (and the Attack row) on S2's turns
+    w, _ = turns(monkeypatch, "Lancer", (captain("Reina", "Lancer", (3,)), sonya2, xd.joiner("Wayne", 1)))
     for k in w:
         # the two extra attacks ADD (summed in build order, Reina's then Wayne's, as the engine sums them)
         assert w[k][0] == t0[k][0] * (1 + (Fraction(v.reina3 + v.wayne1) if k % 4 == 0 else x))

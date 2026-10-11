@@ -6,20 +6,25 @@ What the 1,033-turn instrument measured (defender Gatot 5/5/5 + Aisling 1/1/4, 1
 turn is 0.1 % of the baseline clock):
   * Aisling S2's +30 % (a kill dash) LIFTS S3's credited kills x1.30 on two instruments (L01: S3 per firing = 24 % x
     1.30 of the normal-turn kills; G01: 44 % against 32 % x 1.30) -> the EXTRA-DAMAGE pile (heroes.EXTRA_DAMAGE_ROWS):
-    the members credited to the normal attack (S2, Sonya S1) ADD into P, the normal attack is x (1 + P), a Kills-row
-    member (S3) is credited e x (1 + P);
+    the members credited to the normal attack (S2) ADD into P, the normal attack is x (1 + P), a Kills-row member (S3)
+    is credited e x (1 + P);
   * Jasser L5 reads x1.24 on the burst (= (1.04 + 0.25) / 1.04: the damage-dealt pile multiplies the credit);
   * Gwen L4 reads x1.20 (a factor of its own: Gwen + Jasser = the PRODUCT, one pile off by 3.6 %);
-  * Sonya L5 ("increasing Damage by 20 %") reads x1.14 on the burst after Hendrik's x1.20 -- her 20 % ADDING into the
-    extra-damage pile (SUPPORTED, G06; G05 FLAGGED: four defender Infantry, 5 % faster than any reading);
+  * Sonya L5 ("increasing Damage by 20 %") reads x1.14 on the burst after Hendrik's x1.20 -- read on 2026-10-09 as her
+    20 % ADDING into the extra-damage pile (reading B); 2026-10-11: REJECTED -- Sonya S1 is the PET-FED pile
+    (heroes.PET_FED_DAMAGE_ROWS, test_lab_engine_joiner_controls.py), (1 + p + 0.20) / (1 + p) with the captain's pet
+    component p = 0.075 on 2026-10-09 (G06 printed with it, information only: its attacker carries Gatot L2's shield);
   * Wayne L3 (an extra attack every 4 turns dealing 60 %) moves the clock x1.14 and leaves the burst alone (x0.988).
-Every damage multiplier over-delivers on the CLOCK by ~1.5 % at x1.2 (shield vs exponent: STRUCTURAL, OPEN): the
-clock ratios are printed next to the observed ones, never asserted; the burst ratios are what the tests hit.
+Every damage multiplier over-delivers on the CLOCK by ~1.5 % at x1.2: STRUCTURAL, settled 2026-10-10 (Test E, E02 / E03:
+with no shield on the dying side the clock ratio equals the burst ratio) -- the attacker's Gatot L2 shield, a flat
+per-turn absorb of unmeasured magnitude, which the engine does not model; the clock ratios are printed next to the
+observed ones, never asserted; the burst ratios are what the tests hit.
 
   (a) synthetic, exact under Fractions where the arithmetic allows: S3's credit per firing = e3 x (1 + e2) x the normal
-      event; Sonya, Jasser, Gwen, Reina, Wayne each move it (or not) as measured, on the channel path and on the troop
-      layer's per-event path; Dominic's (and Hervor S3's) rows on both channels; the pile's members, the extra
-      attacks and the re-tagged rows are exactly the listed ones (catalog sweeps);
+      event; Sonya (outside the pile since 2026-10-11), Jasser, Gwen, Reina, Wayne each move it (or not) as measured, on
+      the channel path and on the troop layer's per-event path; Dominic's (and Hervor S3's) rows on both channels; the
+      pile's members, the pet-fed pile's, the extra attacks and the re-tagged rows are exactly the listed ones (catalog
+      sweeps);
   (b) G01-G08 (2026-10-09) replayed (built from the folder's own JSON files with build_corpus.parse_v2_file -- the
       files declare type 2 and are never in the corpus): they abstain on the Gatot shield; the shield-free diagnostic
       (the defender's side dealing, as in the reports where the defender takes no damage) gives the burst ratios;
@@ -155,7 +160,12 @@ def test_s3_is_credited_e3_times_one_plus_e2_of_the_normal_event(monkeypatch, e)
                for k, v in rules.items())
 
 
-def test_sonya_adds_into_the_extra_damage_pile_beside_s2(monkeypatch, e):
+def test_sonya_is_outside_the_extra_damage_pile_and_multiplies_beside_s2(monkeypatch, e):
+    """2026-10-11 (heroes.PET_FED_DAMAGE_ROWS; reading B -- Sonya adding into the extra-damage pile, 3791ac4 -- REJECTED by
+    the Sonya battles of 2026-10-10): Sonya's row is the PET-FED pile, a factor of its own on the class's whole event.
+    With no pet component declared it is read at p = 0, the upper bound x(1 + e_sonya): the normal turns AND the S2 / S3
+    turns move by that one factor (reading B moved the S3 credit by (1 + e2 + e_sonya) / (1 + e2) instead).  The pile
+    itself: test_lab_engine_joiner_controls.py."""
     burst, inc = stepped(monkeypatch)
     base = turns_of(burst, inc, run_dealer())
     burst.clear()
@@ -163,22 +173,21 @@ def test_sonya_adds_into_the_extra_damage_pile_beside_s2(monkeypatch, e):
     res = run_dealer((joiner("Sonya", 5),))
     son = turns_of(burst, inc, res)
     normal = base[1][0]
+    f = 1 + Fraction(e.sonya)                                          # p unknown: 0, the upper bound
     for k in son:
-        if k % 3:
-            assert son[k][0] == normal * Fraction(1.0 + e.sonya)       # the normal turns x (1 + e_sonya), exactly
-        else:
-            # the pile is summed in the engine's order: Sonya's passive row, then S2's on its turn
-            pile = Fraction(1.0 + (e.sonya + e.e2))
-            assert son[k][1] == Fraction(e.e3) * pile * normal         # S3 lifted by (1 + e2 + e_sonya)
-            assert son[k][1] / base[k][1] == pile / Fraction(1.0 + e.e2)
-            assert son[k][0] == normal * pile + son[k][1]
+        assert son[k][0] == base[k][0] * f and son[k][1] == base[k][1] * f
+        if k % 3 == 0:
+            assert son[k][1] == Fraction(e.e3) * Fraction(1.0 + e.e2) * normal * f   # S2's lift untouched
+            assert son[k][1] / base[k][1] != Fraction(1.0 + (e.sonya + e.e2)) / Fraction(1.0 + e.e2)   # not reading B
     rules = res.provenance.rules
-    assert any(k.startswith("attacker Sonya skill_1: in the EXTRA-DAMAGE pile") and v["status"] == "SUPPORTED"
+    assert any(k.startswith("attacker Sonya skill_1: in the PET-FED pile") and v["status"] == "SUPPORTED"
                for k, v in rules.items())
-    assert rules["attacker Sonya skill_1 lifts Aisling skill_3: x (1 + its value) on the turns both are active"][
-        "status"] == "SUPPORTED"
-    # Sonya's row is no longer in the damage-dealt pile
-    assert not any("Sonya skill_1" in k and "damage-dealt increase" in k for k in rules)
+    assert not any(k.startswith("attacker Sonya skill_1: in the EXTRA-DAMAGE pile") for k in rules)
+    assert "attacker Sonya skill_1 lifts Aisling skill_3: x (1 + its value) on the turns both are active" not in rules
+    # Sonya's row is in neither the damage-dealt pile nor the extra-damage pile
+    assert not any("Sonya skill_1" in k and ("damage-dealt increase" in k or "extra-damage pile:" in k) for k in rules)
+    assert "pet component unknown: Sonya S1 upper bound x(1 + 0.2); unvalidated (attacker Marksman)" in \
+        res.provenance.flags
 
 
 def test_jasser_multiplies_the_normal_event_and_the_credit_by_the_damage_dealt_pile(monkeypatch, e):
@@ -341,12 +350,13 @@ _DAMAGE_BY = re.compile(r"increasing Damage by")                       # capital
 
 def test_the_extra_damage_members_are_exactly_the_listed_rows():
     """Catalog sweep: the texts of the member form -- an own-event "X % extra / additional / more damage ... every N" (or
-    "for each attack"; not the target-class bonuses "X % extra damage to enemy Lancers ...") and "increasing Damage by
-    X %" -- are exactly EXTRA_DAMAGE_ROWS, and each listed skill has a FRIEND +Damage Dealt row as the lab reads its rows
-    (heroes.lab_rows: Rufus S2 / Sonya S2 rebuilt from the catalog's Attack proxies, 2026-10-10).  A new text of that form
-    fails here until listed."""
+    "for each attack"; not the target-class bonuses "X % extra damage to enemy Lancers ...") -- are exactly
+    EXTRA_DAMAGE_ROWS, and each listed skill has a FRIEND +Damage Dealt row as the lab reads its rows (heroes.lab_rows:
+    Rufus S2 / Sonya S2 rebuilt from the catalog's Attack proxies, 2026-10-10); "increasing Damage by X %" is exactly
+    PET_FED_DAMAGE_ROWS (2026-10-11: Sonya S1 left the extra-damage pile), each with a FRIEND +Damage Dealt row the pet-fed
+    pile reads.  A new text of either form fails here until listed."""
     texts = pte._display_skill_effects()
-    found = set()
+    found, pet = set(), set()
     for (hero, slot), text in texts.items():
         if slot not in ("skill_1", "skill_2", "skill_3"):
             continue
@@ -354,8 +364,10 @@ def test_the_extra_damage_members_are_exactly_the_listed_rows():
             if _FORM.search(clause) and _EVERY.search(clause) and not _TARGET_CLASS.search(clause):
                 found.add((hero, slot))
             if _DAMAGE_BY.search(clause):
-                found.add((hero, slot))
+                pet.add((hero, slot))
     assert found == set(heroes.EXTRA_DAMAGE_ROWS)
+    assert pet == set(heroes.PET_FED_DAMAGE_ROWS) == {("sonya", "skill_1")}
+    assert not set(heroes.PET_FED_DAMAGE_ROWS) & set(heroes.EXTRA_DAMAGE_ROWS)
     book = load_skill_book()
     names = {h.casefold(): h for h in book.heroes()}
     for hero, slot in heroes.EXTRA_DAMAGE_ROWS:
@@ -363,6 +375,12 @@ def test_the_extra_damage_members_are_exactly_the_listed_rows():
         rows, _notes = heroes.lab_rows(names[hero], slot, raw)
         assert any(heroes.extra_row(SimpleNamespace(owner=names[hero], slot=slot), r) for r in rows), (hero, slot)
         assert heroes.EXTRA_DAMAGE_ROWS[(hero, slot)][0] in ("MEASURED", "SUPPORTED", "ADOPTED")
+    for hero, slot in heroes.PET_FED_DAMAGE_ROWS:
+        raw = [r for r in book.for_hero(names[hero]) if pte._slot_from_source(r.source) == slot]
+        rows, _notes = heroes.lab_rows(names[hero], slot, raw)
+        sk = SimpleNamespace(owner=names[hero], slot=slot)
+        assert any(heroes.pet_fed_row(sk, r) for r in rows) and not any(heroes.extra_row(sk, r) for r in rows)
+        assert heroes.PET_FED_DAMAGE_ROWS[(hero, slot)][0] == "SUPPORTED"
     # the near misses stay out, as documented
     for key in (("blanchette", "skill_3"), ("cara", "skill_3"), ("wayne", "skill_2"), ("ligeia", "skill_3"),
                 ("magnus", "skill_3"), ("cara", "skill_2"), ("reina", "skill_1")):
@@ -463,11 +481,11 @@ def test_the_1033_turn_burst_ratios(joiners0909):
     assert float(q["G04"]) == pytest.approx((1 + s1 + jas) / (1 + s1), rel=1e-9)
     assert float(q["G04"]) == pytest.approx(1.2404, abs=5e-5)
     assert float(q["G03"]) == pytest.approx(float(q["G02"] * q["G04"]), rel=1e-9)
-    # Sonya + Hendrik: the divisor x Sonya in the extra-damage pile -- the brief's (1.34 + 0.20) / 1.34 within 1 % (the
-    # engine keeps Aisling S1 in the damage-dealt pile: (1 + e2 + 0.20) / (1 + e2), 0.4 % from it)
-    brief = (1 + hen) * (1 + e2 + s1 + son) / (1 + e2 + s1)
-    assert float(q["G06"]) == pytest.approx(brief, rel=0.01)
-    assert float(q["G06"]) == pytest.approx((1 + hen) * (1 + e2 + son) / (1 + e2), rel=1e-9)
+    # Sonya + Hendrik (2026-10-11): the divisor x Sonya's PET-FED factor (1 + p + 0.20) / (1 + p) on the burst too.  The
+    # default run declares no pet component: p = 0, the upper bound x1.20 (reading B's (1 + e2 + 0.20) / (1 + e2) is
+    # REJECTED); with the 9 October p = 0.075 (one pile size per day, GAME_RULES s.6v) see the print below
+    assert float(q["G06"]) == pytest.approx((1 + hen) * (1 + son), rel=1e-9)
+    assert float(q["G06"]) != pytest.approx((1 + hen) * (1 + e2 + son) / (1 + e2), rel=1e-6)
     assert q["G07"] == 1                                               # Wayne leaves the burst alone, exactly
     assert burst["G08"] == burst["G04"]                                # ... beside Jasser too
     obs = {"G02": 1.1978, "G03": 1.4977, "G04": 1.2386, "G05": 1.4869, "G06": 1.3695, "G07": 0.9875, "G08": 1.2401}

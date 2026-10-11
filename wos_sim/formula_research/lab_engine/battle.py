@@ -2,8 +2,9 @@
 side by side.  The default answer never takes a branch's number.
 
 Default reading (2026-10-02 review + eval-R0 applied): HP mode; P(N) measured where measured and the C rule
-beyond (exponent SUPPORTED, normalisation ASSUMED); NO Gatot budget (shield mechanism unknown: a naive
-lower-bound clock under the monotonicity guard); the FITTED hero-led S-curve OFF; stage-6.7 averaged folds;
+beyond (exponent SUPPORTED, normalisation ASSUMED); NO Gatot budget (the shield is a flat per-turn absorb of
+unmeasured magnitude, design v2.8: a naive lower-bound clock under the monotonicity guard); the FITTED hero-led
+S-curve OFF; stage-6.7 averaged folds;
 R3's composition (front-class absorption, HP-limited overflow, the stage-5 tanking / mop-up only in the measured
 duo regime; engine.py "TARGET-SIDE REGIMES"); the stage-6 cells.
 

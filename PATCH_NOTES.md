@@ -2,6 +2,82 @@
 
 Newest first. Engine changes carry their gate results (`py -m wos_sim.backtest` = G12, `py -m pytest wos_sim`, `py -m wos_sim.regression`).
 
+## 2026-10-11 -- Sonya S1 is a pet-fed pile; the Gatot shield is a flat absorb; widgets confirmed; class-tied skills need troops of that class (the joiner controls of 2026-10-10); lab_engine only
+
+**lab_engine only (`heroes.py`, `engine.py`, `battle.py` docstring); the catalog, the army engine, the router, the gate and
+its baseline are unchanged.** Measurements: `GAME_RULES.md` §6v, the blocks dated 2026-10-10; data
+`TestE_Hendrik_2026-10-10/` (E02 / E03) and `Joiner_Controls_2026-10-10/` (C01-C06, cfe4dcf); register
+`ENGINE_REBUILD/LAB_FINDINGS_REGISTER_2026-10.md` rows 10, 13, 15, 22. Design: `STAGE8R_DESIGN.md` v2.8.
+
+- **Sonya S1 "increasing Damage by X %" is the PET-FED pile** (`heroes.PET_FED_DAMAGE_ROWS`, FAMILY 7; register row 13):
+  her points add into a per-(side, class) pile that holds one component p of the captain's pet Lethality bonus, so the
+  class's damage is × (1 + p + Σ) / (1 + p) on the normal hit, an extra attack and every packet of the class (the
+  Kills-row bursts, through the credit rule) -- `LabMods.pet_inc` / `add_pet`, `Channels.pet_fed` / `pet_component` /
+  `has_pet_fed`, applied in `engine._Direction._channel_inc`, `_channel_packets`, `_redirects` and `_troop_inc` (an exact
+  Fraction, exactly 1 without a row, so every other battle runs as before). p is a declared input,
+  `SideSpec.pet_component` ({class name: Fraction}, default None); a deployed class without one is read at p = 0 (the
+  face value, an UPPER bound), ASSUMED and flagged "pet component unknown: Sonya S1 upper bound x(1 + 0.2);
+  unvalidated". A captain's and a joiner's rows land in one pile. Readings A (the damage-dealt pile) and B (the
+  extra-damage pile, 3791ac4 .. 2026-10-10) REJECTED: Sonya S1 leaves `EXTRA_DAMAGE_ROWS`, `MEASURED_LIFTS` and
+  `WORDING_LEFT`. Labels: the reading SUPPORTED (one p per day fits every Sonya clock: 0.075 on 10-09, about 0.60 on
+  10-10), captain = joiner MEASURED (C06 = C01), on the bursts / extra attacks / Volley / Ambusher ASSUMED; OPEN: which
+  component of the pet bonus the pile is, and the burst's ~4 % lag under the clock (never fitted).
+- **The Gatot shield is a flat per-turn absorb** (register row 10; design 4.4, 4.11, the v2.4 row, T9d closed): Test E
+  gives clock = burst = ×1.2029 with no shield on the dying side. The engine keeps the abstain and the flag's name
+  (`gatot_shield_mechanism_unknown`); its wording in `engine.py` (docstrings, `Options.gatot_budget`, the two naive-race
+  rule sources), `battle.py` and `heroes.FROZEN_CAPTAINS["gatot"]` now reads "flat per-turn absorb, magnitude
+  unmeasured"; no absorb is applied (the magnitude: the Gatot shield ladder, c41b128).
+- **Widgets** (register row 15): no code change -- a Lethality widget on a side whose panel is not final equals, exactly,
+  the panel that carries it (×(1 + w) on normal hits and bursts) and a hero Lethality row beside it multiplies (new
+  exact test).
+- **Class-tied skills need troops of that class** (register row 22; design 4.7 and the v2.8 change log): a non-passive
+  skill whose own damage packet (`is_packet_row`: "her Lancers deal X % damage every 5 turns") or attack / strike counter
+  ("every 2 attacks, Lancers ...") belongs to a class does not trigger and is not counted when its side deployed none of
+  that class -- `heroes.tied_classes`, `CLASS_TIED_MEASURED`, `Channels.untied` checked first in `Channels._triggers`
+  (the army engine's fallback to the captain's class slot is not taken; `pvp_turn_engine` unchanged). MEASURED: C06's
+  Sonya S2 / S3 (0 and 0; the engine counted S3 37 times) and Gordon S1 (0 in seven Gordon-led reports with no
+  Lancers); ADOPTED for the other tied skills. The reports delimit it: Gordon S2 ("increasing Lancer's Damage Dealt ...
+  every 3 turns", no packet of its own) fires with no Lancers in 15 reports (2 to 95 triggers), so a turn-cadenced or
+  chance buff is not tied; passive rows never trigger. The Type-1 corpus rows with a class-tied captain skill and none of
+  its class are the seven Gordon S1 rows, which the army engine's strike counter already counted 0: nothing moves there.
+  OPEN: a class wiped mid-battle (the engine keeps its reading).
+- **Replays** (`test_lab_engine_joiner_controls.py`, from the folders' JSON; the shield-free one-direction run, p = 0.60
+  declared on the Marksmen; ratios to E02, clock engine / observed, burst engine / observed): E03 1.2000 / 1.2029, 1.2000
+  / 1.2029; C01 1.1263 / 1.1216, 1.1250 / 1.0836; C02 1.3525 / 1.3459, 1.3500 / 1.3088; C03 1.1000 / 1.1018, 1.1000 /
+  1.0879; C04 1.2000 / 1.2029, 1.2000 / 1.2029; C05 1.5000 / 1.5000, 1.5000 / 1.5219; C06 1.7742 / 1.7660, 1.7720 /
+  1.6986 -- every clock within 0.5 % (the brief's acceptance); the bursts are printed, never fitted. The 9 October Sonya
+  battles at p = 0.075, information only (Gatot L2 attacker, its shield not modelled): G06 clock 1.4233 / 1.4407, burst
+  1.4233 / 1.3695; M01 1.1480 / 1.1488, 1.1488 / 1.1532.
+- **Tests:** new `test_lab_engine_joiner_controls.py` (14: the pet-fed pile synthetic and exact, the widget, the C01-C06
+  replays, C06's Sonya S2 / S3 at 0 triggers -- a strict xfail until the class-tie rule --, a Lancer-tied cadence skill
+  on a 5-0-5 side counting 0 and dealing nothing and, with one Lancer, floor(turns / 5), Gordon S2 not tied and Gordon S1
+  at 0; the two class-tie tests fail when the rule is undone). Updated: `test_lab_engine_extra_damage.py`
+  (Sonya outside the extra-damage pile; the member sweep splits "increasing Damage by" into FAMILY 7; G06 at the upper
+  bound), `test_lab_engine_more_joiners.py` (the extra attack carries the pet-fed factor; M01 under p = 0.075, p unknown
+  and the rejected readings A / B, printed), `test_lab_engine_wording_families.py` (FAMILY 7 pinned; the Fred S3 and Reina
+  S3 lifts now use Sonya S2, the Lancers' remaining credited pile member), `test_lab_engine.py` (a docstring).
+- **Gates** (baseline: the same commands on the unchanged worktree at 9da56a9; cfe4dcf, merged before the change, adds
+  data and one `build_corpus` registration line only -- the Type-1 corpus and the collected test count, 989, unchanged):
+  `py -m wos_sim.backtest` PASS, ratchet 39/39, output byte-identical; `py -m wos_sim.regression` ALL GREEN,
+  byte-identical; `py -m wos_sim.formula_research.stage6_validate` byte-identical (exit 1, the standing D6 / W6 FAILs);
+  `stage8r_scoreboard.py --rows` [1]-[9], [10], [11] byte-identical, [9b] one printed line differs -- the
+  `heroes.FROZEN_CAPTAINS["gatot"]` reason now reads "the Gatot shield is a flat per-turn absorb of unmeasured
+  magnitude" (was "the Gatot shield mechanism is unknown"); no number moves (no Sonya in the corpus or the 13 real
+  battles; the class-tie rule moves no line either -- rerun of every gate after it: identical to the above).
+  `py -m pytest wos_sim` 975 passed, 8 skipped, 21 xfailed (960 / 8 / 21 before on this machine: + 14 the new file, + 1
+  FAMILY 7's sweep; every edited test still passes).
+- **Literal audit:** no new numeric constant in lab_engine -- the added code tokens are the Fraction identities of the
+  pile's factor ((1 + p + Σ) / (1 + p), `Fraction(0)` / `Fraction(1)`), five `!= 1` skip checks in `engine.py`, a `> 0.0`
+  sign check (as `extra_row`), tuple indices and a `slot[-1]` digit; the class-tie rule adds none (it reads the catalog's
+  rows, cadence units and the deployed classes); the measured p values 0.075 and 0.60 live in the test file as declared
+  inputs (`PET`), and C06's widget enters through its record's own panel.
+- **ASSUMED / OPEN:** the pet-fed factor on bursts, extra attacks, Volley and the Ambusher (ASSUMED); the burst's ~4 % lag
+  and the pile's identity inside the pet bonus (OPEN); p has no screen (an input; unknown = the upper bound, flagged);
+  the class-tie rule ADOPTED for the tied skills no report read (Aisling S3, Hendrik S3, Reina S3, Nora S2, Viveca S2,
+  Freya S2 ... when their class is absent) and OPEN for a class wiped mid-battle; Sonya S2 / S3 at level 5 in C06 (their
+  levels unrecorded; they deal nothing); the Gatot shield's magnitude (OPEN); the Infantry's p in the C replays
+  (undeclared: their share runs at the upper bound -- with p = 0.60 on them too C01 / C02 come within 0.07 %).
+
 ## 2026-10-10 (latest) -- the wording sweep: every hero row with a measured wording read the same way; lab_engine only
 
 **lab_engine only (`heroes.py`; `engine.py` docstrings); the catalog (`loader.py`, the workbook), the army engine, the

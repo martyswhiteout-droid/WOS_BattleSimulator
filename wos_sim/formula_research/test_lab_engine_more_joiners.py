@@ -27,7 +27,8 @@ What it measured (ratios to M04; clock = the Gatot S2 count, burst = Aisling S3 
   * Hendrik L4 (M02) burst x1.1994 (the divisor's x1.20); two Rufus L5 (M11) x1.4957 (x1.50).
 
   (a) synthetic, exact under Fractions: the Wayne L4 extra attack = X x the turn's normal attack, the extra-damage pile
-      included (x (1 + e2) on the turns it shares with S2, x (1 + Sonya) on every turn beside a Sonya row), on the
+      included (x (1 + e2) on the turns it shares with S2) and, beside a Sonya row, her PET-FED factor on every turn
+      (2026-10-11: (1 + p + x) / (1 + p), ASSUMED to ride on the extra attack; was the extra-damage pile), on the
       channel path and on the troop layer's per-event path; two copies add fully;
   (b) M01-M11 replayed from the folder's JSON files (build_corpus.parse_v2_file, as G01-G08; skipped without the
       folder; every report abstains on the Gatot shield, so the shield-free one-direction run -- the defender's side
@@ -40,6 +41,7 @@ Not wired: nothing here reaches the app.
 from __future__ import annotations
 
 import math
+from dataclasses import replace
 from fractions import Fraction
 from types import SimpleNamespace
 
@@ -108,22 +110,28 @@ def test_the_wayne_l4_extra_attack_carries_s2_on_the_turns_it_shares_with_it(mon
 
 
 def test_the_extra_attack_carries_a_sonya_row_on_every_turn(monkeypatch, e):
+    """2026-10-11: Sonya's row is the PET-FED pile (heroes.PET_FED_DAMAGE_ROWS), a factor of its own on the class's whole
+    event; the extra attack carries it (ASSUMED: no battle has Sonya beside an extra attack) beside the kill-dash members
+    of the extra-damage pile (S2 on its turns).  No pet component declared: p = 0, the upper bound x(1 + 0.16)."""
     burst, inc = xd.stepped(monkeypatch)
     son = xd.turns_of(burst, inc, xd.run_dealer((xd.joiner("Sonya", 4),)))
     burst.clear()
     inc.clear()
-    both = xd.turns_of(burst, inc, xd.run_dealer((xd.joiner("Sonya", 4), xd.joiner("Wayne", 4))))
-    base = son[1][0] / Fraction(1.0 + e.sonya4)                       # the normal event without the pile
+    res = xd.run_dealer((xd.joiner("Sonya", 4), xd.joiner("Wayne", 4)))
+    both = xd.turns_of(burst, inc, res)
+    f = 1 + Fraction(e.sonya4)                                         # the pet-fed factor at p = 0
+    base = son[1][0] / f                                               # the normal event without it
     x = Fraction(e.wayne4)
     for k, (extra, credit) in _diff(both, son).items():
         assert credit == 0
         if k % 4:
             assert extra == 0
             continue
-        assert extra == x * (son[k][0] - son[k][1])                    # X x the turn's normal attack, pile included
-        # the pile in the engine's order: Sonya's passive row, then S2's on its turn
-        pile = Fraction(1.0 + (e.sonya4 + e.e2)) if k % 3 == 0 else Fraction(1.0 + e.sonya4)
-        assert extra == x * base * pile
+        assert extra == x * (son[k][0] - son[k][1])                    # X x the turn's normal attack, factors included
+        pile = Fraction(1.0 + e.e2) if k % 3 == 0 else Fraction(1)     # S2's kill dash on its turns
+        assert extra == x * base * pile * f
+    rules = res.provenance.rules
+    assert rules["the pet-fed factor rides on an extra attack (a factor on the class's damage)"]["status"] == "ASSUMED"
 
 
 def test_the_troop_layer_extra_attack_carries_the_pile(monkeypatch, e):
@@ -339,34 +347,60 @@ def test_m05_without_the_attacker_gatot_printed(more):
 
 
 def test_m01_sonya_and_m03_dominic_under_each_reading_printed(monkeypatch, more):
-    """NOT asserted: the two Sonya battles disagree at the 3 % level (G06 2026-10-09, Sonya L5 + Hendrik L4, reads the
-    extra-damage pile, SUPPORTED; M01, Sonya L4 alone, reads the damage-dealt pile), and M03 has a fourth defender
-    Infantry (the C pooling gives the Marksmen sqrt(14 / 13) = x1.038).  Printed: the engine under each reading."""
+    """NOT asserted: M01 (Sonya L4 alone, 2026-10-09) under the engine's reading since 2026-10-11 -- the PET-FED pile
+    (heroes.PET_FED_DAMAGE_ROWS) at the 9 October pet component p = 0.075 (GAME_RULES s.6v: one pile size per day), and
+    at p unknown (the default run: p = 0, the upper bound) -- beside the two REJECTED readings (A: the damage-dealt
+    pile; B: the extra-damage pile, this engine 3791ac4 .. 2026-10-10); information only: the M-series attacker carries
+    Gatot L2's shield (a flat per-turn absorb, not modelled).  M03 has a fourth defender Infantry (the C pooling gives
+    the Marksmen sqrt(14 / 13) = x1.038).  Printed: the engine under each reading."""
     r = _ratios(more)
     b04 = more["M04"].burst
 
-    def burst_of(key, edit=None):
+    def run_of(key, edit=None):
         res, burst = _run(more[key].row, Options(directions=("def",)), edit)
-        return float(_full(res, burst)[0] / b04)
+        return res, float(_full(res, burst)[0] / b04)
+
+    def burst_of(key, edit=None):
+        return run_of(key, edit)[1]
 
     def thirteen(b):
         for u in b["def_army"]:
             if u["cls"] == "Infantry":
                 u["count"] = 3                                         # the fixed three-Infantry set-up
 
-    sonya_dd, dom_13 = None, burst_of("M03", thirteen)
-    with monkeypatch.context() as mp:
-        mp.delitem(heroes.EXTRA_DAMAGE_ROWS, ("sonya", "skill_1"))
-        sonya_dd = burst_of("M01")
+    def pet(p):
+        def edit(b):
+            spec = b["def_kit"]["hero_channels"]
+            b["def_kit"]["hero_channels"] = replace(spec, pet_component={"Marksman": p})
+        return edit
+
+    dom_13 = burst_of("M03", thirteen)
+    p09 = Fraction(3, 40)          # Mr Garvey's Marksman pet component on 2026-10-09 (measured input, GAME_RULES s.6v)
+    res09, son09 = run_of("M01", pet(p09))
+    clock09 = more["M04"].one.wipe_turn["att"] / res09.wipe_turn["att"]
+    with monkeypatch.context() as mp:                                  # reading B (rejected): the extra-damage pile
+        mp.setitem(heroes.EXTRA_DAMAGE_ROWS, ("sonya", "skill_1"), ("ASSUMED", "reading B (REJECTED), printed only"))
+        mp.delitem(heroes.PET_FED_DAMAGE_ROWS, ("sonya", "skill_1"))
+        sonya_b = burst_of("M01")
+    with monkeypatch.context() as mp:                                  # reading A (rejected): the damage-dealt pile
+        mp.delitem(heroes.PET_FED_DAMAGE_ROWS, ("sonya", "skill_1"))
+        sonya_a = burst_of("M01")
     with monkeypatch.context() as mp:
         mp.delitem(heroes.RETAGGED_BOTH, ("dominic", "skill_1"))
         dom_normal, dom_normal_13 = burst_of("M03"), burst_of("M03", thirteen)
-    print(f"\nM01 Sonya L4 burst (observed x{r['M01'][3]:.4f}): engine as coded, the extra-damage pile (SUPPORTED, G06) "
-          f"x{r['M01'][1]:.4f}; Sonya in the damage-dealt pile x{sonya_dd:.4f}; all-damage x1.16 (no engine reading)")
-    print(f"  clock: engine x{r['M01'][0]:.4f} / observed x{r['M01'][2]:.4f}")
+    print(f"\nM01 Sonya L4 burst (observed x{r['M01'][3]:.4f}): engine, the pet-fed pile at p = 0.075 x{son09:.4f}, at p "
+          f"unknown (the upper bound) x{r['M01'][1]:.4f}; rejected readings: A (damage-dealt pile) x{sonya_a:.4f}, B "
+          f"(extra-damage pile) x{sonya_b:.4f}")
+    print(f"  clock: engine at p = 0.075 x{clock09:.4f}, at p unknown x{r['M01'][0]:.4f} / observed x{r['M01'][2]:.4f} "
+          f"(the attacker's Gatot shield: not modelled)")
     print(f"M03 Dominic L5 burst (observed x{r['M03'][3]:.4f}): engine as coded (both channels, ADOPTED; 14 troops) "
           f"x{r['M03'][1]:.4f}; both channels, 13 troops x{dom_13:.4f}; normal-only, 14 troops x{dom_normal:.4f}; "
           f"normal-only, 13 troops x{dom_normal_13:.4f}; the 14th troop's C factor {r['M03'][1] / dom_13:.4f} "
           f"(sqrt(14 / 13) = {math.sqrt(14 / 13):.4f})")
     print(f"  clock: engine x{r['M03'][0]:.4f} / observed x{r['M03'][2]:.4f}")
-    assert ("sonya", "skill_1") in heroes.EXTRA_DAMAGE_ROWS and ("dominic", "skill_1") in heroes.RETAGGED_BOTH
+    assert ("sonya", "skill_1") in heroes.PET_FED_DAMAGE_ROWS and ("sonya", "skill_1") not in heroes.EXTRA_DAMAGE_ROWS
+    assert ("dominic", "skill_1") in heroes.RETAGGED_BOTH
+    # the default run (no pet component declared) is the upper bound x(1 + 0.16), flagged; p = 0.075 reads less
+    assert r["M01"][1] > son09 > 1.0
+    assert any(f.startswith("pet component unknown: Sonya S1 upper bound x(1 + 0.16); unvalidated")
+               for f in more["M01"].one.provenance.flags)

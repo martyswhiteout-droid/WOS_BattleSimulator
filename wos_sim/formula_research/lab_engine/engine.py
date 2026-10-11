@@ -17,8 +17,11 @@ GATOT TARGETS (design 4.4, applied after eval-R0).  The budget model (linear vol
 copy budget B) was solved with the dealer volley held at its STARTING count; under HP mode it is
 contradicted by its own solve rows (F_MM_33, F_Lan_67, 205v1).  By default a hero-less dealer therefore
 races the plain law into the Gatot unit (a lower bound on its clock) and the answer abstains
-"gatot_shield_mechanism_unknown" whenever that clock decides the battle or kills a unit of the winner;
-the budget survives only as the branches gatot_budget="start" (replication) and "live".  A capped gate
+"gatot_shield_mechanism_unknown" whenever that clock decides the battle or kills a unit of the winner.  The
+shield's MECHANISM is a flat per-turn absorb (MEASURED 2026-10-10: with no shield on the dying side the clock ratio
+equals the burst ratio, E02 / E03 x1.2029; design v2.8, test T9d closed); its MAGNITUDE is unmeasured (the Gatot
+shield ladder, c41b128), so the flag keeps its name and the abstain stays: "flat per-turn absorb, magnitude
+unmeasured".  The budget survives only as the branches gatot_budget="start" (replication) and "live".  A capped gate
 adds ZERO damage: stage5_composition's 1/(CAP+1) is a clock marker, counted as damage only in the closed-
 form replication (`cap_sentinel_as_damage`).
 
@@ -134,7 +137,8 @@ class Options:
     cells_mode: str = "stage6"               # | "derived_r6" (disabled R6 candidates, branch only)
     gatot_s_curve: bool = False              # the FITTED hero-led S-curve: OFF by default (review 2026-10-02)
     gatot_budget: str = "off"                # the Gatot budget absorb for hero-less dealers: "off" (DEFAULT,
-                                             #   design 4.4: shield mechanism unknown -> naive lower-bound
+                                             #   design 4.4: the shield is a flat per-turn absorb of
+                                             #   unmeasured magnitude -> naive lower-bound
                                              #   clock + monotonicity guard) | "start" (replication: the
                                              #   volley at its STARTING count, the convention B was solved
                                              #   in) | "live" (the volley at its live count)
@@ -420,7 +424,9 @@ class _Direction:
         solve rows, so by DEFAULT a hero-less dealer races the plain law into the Gatot unit -- a LOWER
         bound on its clock (any Gatot effect, shield or Royal Legion, can only lengthen it) -- and the
         answer abstains "gatot_shield_mechanism_unknown" whenever that clock decides the battle or kills a
-        unit of the winning side (the closed form's own monotonicity guard, stage5_composition part (i)).
+        unit of the winning side (the closed form's own monotonicity guard, stage5_composition part (i)).  The flag
+        keeps its name; its meaning since design v2.8 (2026-10-11): the shield is a flat per-turn absorb (MEASURED,
+        E02 / E03 2026-10-10), its magnitude unmeasured -- so no absorb is applied and the abstain stays.
         A Vulcanus-led dealer does the same with "needs_fitted_piece" (the S-curve is FITTED, off).
         Branches: gatot_budget="start" / "live" and gatot_s_curve=True reproduce the frozen kit exactly
         (stage5_composition._gatot_gate_rate and its abstains)."""
@@ -504,8 +510,9 @@ class _Direction:
                 # stacks can only lengthen the side's clock -- the hero-less dealer's lower-bound rule
                 return naive("gatot_shield_mechanism_unknown",
                              "R3: a Gatot-led dealer side of several stacks races the plain law with every stack "
-                             "(a lower bound: the shield's effect on the stacks without the Gatot lead is unknown "
-                             "and can only lengthen the clock); the router's frozen rule is unchanged")
+                             "(a lower bound: the shield -- a flat per-turn absorb, its magnitude unmeasured -- on the "
+                             "stacks without the Gatot lead can only lengthen the clock); the router's frozen rule is "
+                             "unchanged")
             if not resolved:
                 return frozen_unresolved()
             if len(X.stacks) > 1:                          # the frozen kit's mixed-stack abstain
@@ -522,7 +529,8 @@ class _Direction:
             return naive("gatot_shield_mechanism_unknown",
                          "design 4.4: the budget model (linear volley pooling against B) is model-conditional "
                          "and contradicted under HP mode on F_MM_33, F_Lan_67, 205v1 (eval-R0 M2); no shield "
-                         "is assumed, and the shield can only lengthen the dealer's clock")
+                         "is applied -- the shield is a flat per-turn absorb (MEASURED, E02 / E03 2026-10-10) of "
+                         "unmeasured magnitude -- and it can only lengthen the dealer's clock")
         if not resolved:
             return frozen_unresolved()
         if frozen_gate("budget") == "stop":
@@ -791,6 +799,9 @@ class _Direction:
                 lift = chan.lift(X.name, src_cls, sk)    # 2026-10-09: the extra-damage pile's lift on a burst
                 if lift != 1.0:
                     term *= Fraction(lift)
+                pf = chan.pet_fed(X.name, src_cls)       # 2026-10-11: the pet-fed factor (Sonya S1) on the packet
+                if pf != 1:
+                    term *= pf
                 mult_rows[s.idx] = (r_src, term)
             self.prov.flag(f"{X.name}: {sk.owner} {sk.slot} packet REDIRECTED to {t_cls} (front {front_cls}): applied "
                            f"by the R3 redirect machinery -- the redirect rules are R4")
@@ -812,7 +823,9 @@ class _Direction:
         the class's TARGET CURSE on the struck class when it rolled one (`heroes.Channels.curse`, heroes.TARGET_CURSES:
         Mia S1, and Flora S1 since the wording sweep; exact; 1 otherwise), on the normal term and the packets alike --
         the same factor carries a NEXT-ATTACK RIDER on the class's attack event (the wording sweep, FAMILY 1:
-        Gwen S2, Vulcanus S2, heroes.Channels._resolve_riders)."""
+        Gwen S2, Vulcanus S2, heroes.Channels._resolve_riders).  2026-10-11: x the class's PET-FED factor (1 + p + the
+        pile) / (1 + p) (`heroes.Channels.pet_fed`, heroes.PET_FED_DAMAGE_ROWS: Sonya S1; exact; 1 otherwise), on the
+        normal term, the extra attack and the packets alike."""
         chan, X, Y = self.chan, self.X, self.Y
         struck_cls = target.cls if struck_cls is None else struck_cls
         parts = self.rate_parts(target)
@@ -836,6 +849,9 @@ class _Direction:
             w = chan.event_weight(X.name, s.cls)     # 2026-10-09: extra-damage pile + extra attack
             if w != 1:
                 term *= w
+            pf = chan.pet_fed(X.name, s.cls)         # 2026-10-11: the pet-fed pile (Sonya S1), the whole event
+            if pf != 1:
+                term *= pf
             inc += term
         return inc + self._channel_packets(target, struck_cls, redirect, parts, mult)
 
@@ -844,11 +860,12 @@ class _Direction:
         `_channel_inc` changes no sum).  A packet = the skill % x the source class's LAW rate onto the target (the
         clock: the dealer's A x L over the target's D x H) x the SKILLS-channel factor (timed stats, damage dealt,
         damage taken) x the fold plan -- the normal hit's own terms, a TARGET CURSE the source class rolled included
-        (2026-10-10, heroes.TARGET_CURSES: Mia S1 reaches the burst, MEASURED on M06 / M07) -- and, for an extra-damage
-        burst, x (1 + the class's other extra-damage rows active that turn) (2026-10-09, heroes.EXTRA_DAMAGE_ROWS: S2
-        lifting S3 MEASURED, the Sonya term SUPPORTED, other members ADOPTED by wording); no other factor.  Dealer side
-        MEASURED for own-event bursts (L01-L12, heroes.MEASURED_BURSTS); target side ADOPTED until test T4d (design
-        v2.3)."""
+        (2026-10-10, heroes.TARGET_CURSES: Mia S1 reaches the burst, MEASURED on M06 / M07) and the source class's
+        PET-FED factor (2026-10-11, heroes.PET_FED_DAMAGE_ROWS: Sonya S1 through the credit rule, ASSUMED; her burst's
+        ~4 % lag under her clock OPEN) -- and, for an extra-damage burst, x (1 + the class's other extra-damage rows
+        active that turn) (2026-10-09, heroes.EXTRA_DAMAGE_ROWS: S2 lifting S3 MEASURED, other members ADOPTED by
+        wording); no other factor.  Dealer side MEASURED for own-event bursts (L01-L12, heroes.MEASURED_BURSTS); target
+        side ADOPTED until test T4d (design v2.3)."""
         chan, X, Y = self.chan, self.X, self.Y
         inc = Fraction(0)
         for src_cls, amount, t_cls, nxt, sk in chan.packets(X.name):
@@ -876,6 +893,9 @@ class _Direction:
             lift = chan.lift(X.name, src_cls, sk)        # 2026-10-09: the extra-damage pile's lift on a burst
             if lift != 1.0:
                 term *= Fraction(lift)
+            pf = chan.pet_fed(X.name, src_cls)           # 2026-10-11: the pet-fed factor reaches the burst (credit
+            if pf != 1:                                  # rule; ASSUMED, the ~4 % lag OPEN)
+                term *= pf
             inc += term
         return inc
 
@@ -925,7 +945,10 @@ class _Direction:
                             per *= Fraction(c)
                         p = chan.pile(X.name, s.cls)     # 2026-10-09: the extra-damage pile rides on every
                         if p != 1.0:                     # attack event of the class (Volley's, the Ambusher's:
-                            per *= Fraction(p)           # ASSUMED; the normal attack's MEASURED / SUPPORTED)
+                            per *= Fraction(p)           # ASSUMED; the normal attack's MEASURED)
+                        pf = chan.pet_fed(X.name, s.cls)     # 2026-10-11: the pet-fed factor on every attack event
+                        if pf != 1:                          # of the class (Volley's, the Ambusher's: ASSUMED)
+                            per *= pf
                     elif sums:
                         prod, ddc, _dtc = sums.get((X.name, s.cls), (1.0, 0.0, 0.0))
                         if prod != 1.0 or ddc:
@@ -988,6 +1011,9 @@ class _Direction:
                     p = chan.pile(X.name, s.cls)
                     if p != 1.0:
                         w *= Fraction(p)
+                    pf = chan.pet_fed(X.name, s.cls)             # 2026-10-11: the pet-fed factor rides on it (ASSUMED)
+                    if pf != 1:
+                        w *= pf
                     w *= Fraction(x)
                     if sched_pass is not None:
                         w *= sched_pass
@@ -1425,6 +1451,11 @@ def _troop_layer(att: _Side, dfn: _Side, att_kit, def_kit, opt: Options, prov: P
                   "attack (2026-10-09)", "ASSUMED", "measured on the normal attack (heroes.EXTRA_DAMAGE_ROWS) and, "
                                                     "2026-10-10, on a Wayne extra attack (M09 / G07, "
                                                     "EXTRA_ATTACK_SKILLS); Volley / Ambusher unmeasured")
+    if chan is not None and chan.has_pet_fed() and any(troops.family(sk.name) in ("Volley", "Ambusher")
+                                                       for sks in layer.skills.values() for sk in sks):
+        prov.rule("the pet-fed factor (Sonya S1) rides on Volley's second event and the Ambusher strike as on the "
+                  "normal attack (2026-10-11)", "ASSUMED", "a factor on the class's damage (heroes.PET_FED_DAMAGE_ROWS, "
+                                                           "SUPPORTED on the normal hits); Volley / Ambusher unmeasured")
     return layer
 
 

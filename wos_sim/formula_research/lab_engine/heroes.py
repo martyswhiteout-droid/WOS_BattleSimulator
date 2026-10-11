@@ -40,18 +40,34 @@ What this module adds is only what the lab law needs and the army engine does no
     (the target's Defense x Health divides the burst) is ADOPTED until design test T4d; every other packet
     (another text form, a flat amount) stays ASSUMED (T4).  Packets pool like the attack (the stack's pooled
     clock); ASSUMED (T4).  The one factor a burst carries beyond the hit's own is the extra-damage pile's lift
-    (next item); a packet outside that pile carries none.
+    (next item); a packet outside that pile carries none.  (A factor on the dealer class's damage -- a stat, the
+    damage-dealt pile, a damage-taken factor, the pet-fed pile below -- is part of "the hit's own".)
   * the EXTRA-DAMAGE pile (`EXTRA_DAMAGE_ROWS`, `LabMods.extra_inc`, 2026-10-09, GAME_RULES s.6v "The 1033-turn
-    instrument"): the rows worded "X % extra damage every N turns / attacks" and "increasing Damage by X %" (not
-    "damage dealt").  Per (side, class, turn) the members that are NOT their own packet -- a kill dash in the
-    report: Aisling S2, Sonya S1 -- ADD into one pile P; the class's normal attack is x (1 + P), MULTIPLIED with
-    the damage-dealt pile and the damage-taken factors; a member that IS its own packet (a Kills row: Aisling S3)
-    is credited e x (1 + P) x its SKILLS-channel factor, i.e. lifted by "the other extra rows active that turn".
-    S2 lifting S3 by 1.30 is MEASURED on two instruments (L01: S3 per firing = 24 % x 1.30 of the normal-turn
-    kills; the 1,033-turn G01: 44 % against 32 % x 1.30, the excess the attacker's Gatot shield on the normal
-    hits), the Sonya term SUPPORTED on one battle (G06 2026-10-09), every other member ADOPTED by its wording.
-    The S3 credit is the burst's own damage: the turn's total is the normal attack x (1 + P) PLUS the credit,
-    so the credits sum to the damage (S2's +30 % stays credited to the normal attack, the report's kill dash).
+    instrument"): the rows worded "X % extra damage every N turns / attacks".  Per (side, class, turn) the members
+    that are NOT their own packet -- a kill dash in the report: Aisling S2 -- ADD into one pile P; the class's
+    normal attack is x (1 + P), MULTIPLIED with the damage-dealt pile and the damage-taken factors; a member that IS
+    its own packet (a Kills row: Aisling S3) is credited e x (1 + P) x its SKILLS-channel factor, i.e. lifted by
+    "the other extra rows active that turn".  S2 lifting S3 by 1.30 is MEASURED on two instruments (L01: S3 per
+    firing = 24 % x 1.30 of the normal-turn kills; the 1,033-turn G01: 44 % against 32 % x 1.30, the excess the
+    attacker's Gatot shield on the normal hits), every other member ADOPTED by its wording.  The S3 credit is the
+    burst's own damage: the turn's total is the normal attack x (1 + P) PLUS the credit, so the credits sum to the
+    damage (S2's +30 % stays credited to the normal attack, the report's kill dash).  Sonya S1 ("increasing Damage
+    by X %") was a member from 3791ac4 to 2026-10-10 (reading B); since 2026-10-11 it is the PET-FED pile (next).
+  * the PET-FED pile (`PET_FED_DAMAGE_ROWS`, `LabMods.pet_inc`, `Channels.pet_fed`, 2026-10-11; GAME_RULES s.6v,
+    the blocks dated 2026-10-10; ENGINE_REBUILD/LAB_FINDINGS_REGISTER_2026-10.md row 13): "increasing Damage by
+    X %" (Sonya S1) adds its points into a per-(side, class) pile that holds ONE component p of the side's PET
+    Lethality bonus, so the class's damage is x (1 + p + the pile's rows) / (1 + p) -- the normal hits, an extra
+    attack and, through the credit rule, every packet of the class (the Kills-row bursts).  p is a declared input
+    (`SideSpec.pet_component`, a Fraction per class); a class without one is read at p = 0 (the rows at face value,
+    an UPPER bound) and the battle is flagged unvalidated.  A captain's and a joiner's rows land in the same pile.
+    SUPPORTED (one pile size per day explains every Sonya clock: 0.075 on 2026-10-09, about 0.60 on 2026-10-10);
+    which component of the pet bonus the pile is stays OPEN; the burst's ~4 % lag under the clock is OPEN, not
+    fitted.
+  * CLASS-TIED skills (`CLASS_TIED_MEASURED`, `tied_classes`, `Channels.untied`, 2026-10-11; register row 22): a skill
+    whose own damage packet or attack / strike counter belongs to a class never triggers -- and is not counted -- when
+    its side deployed none of that class (MEASURED: C06's Sonya S2 / S3, seven Gordon-led reports' Gordon S1; ADOPTED
+    for the others); the army engine's fallback to the captain's class slot is not taken.  A turn-cadenced or chance
+    buff without a packet of its own is not tied (Gordon S2 fires with no Lancers in 15 reports).
   * the damage-dealt pile (`LabMods`, 2026-10-08): damage-dealt INCREASES on one (side, class, channel) ADD,
     (1 + sum) / (1 + sum of cuts), where the army engine multiplies them -- MEASURED for copies of one joiner
     skill (R09 / R10), ADOPTED across heroes and the T12 rows; across the captain's and a joiner's rows (Aisling
@@ -63,8 +79,9 @@ What this module adds is only what the lab law needs and the army engine does no
   * the EXTRA ATTACK (`EXTRA_ATTACK_SKILLS`, 2026-10-09): Wayne S1 ("all troops launch an extra attack every 4
     turns, dealing 20/40/60/80/100 % damage") is X % of each firing class's NORMAL event on its turns -- the law
     rate x the damage-dealt pile x the damage-taken factors (the counter inside the K cell) x (1 + P), P the
-    extra-damage pile's kill-dash members active that turn (2026-10-10: Aisling S2 on the burst turns it lands on,
-    a Sonya row) -- credited to the normal attack, never a packet and never a Kills-row burst of its own; the
+    extra-damage pile's kill-dash members active that turn (2026-10-10: Aisling S2 on the burst turns it lands on;
+    the pet-fed factor rides on it too, 2026-10-11, ASSUMED) -- credited to the normal attack, never a packet and
+    never a Kills-row burst of its own; the
     catalog's flattened row (Damage Dealt +100 %, every 4 turns, Skills) is read this way.  MEASURED at levels 3
     and 4 (G07 2026-10-09: 0.161 of a normal event per turn against 0.150 plain / 0.165 carrying S2; M09
     More_Joiner_Tests 2026-10-09: 0.216 against 0.200 / 0.220; the bursts x0.988 / x0.995, untouched); the other
@@ -103,7 +120,8 @@ What this module adds is only what the lab law needs and the army engine does no
   * provenance: every channel application with its status (`channel_of`), the MISENCODED rows.
 
 FROZEN KITS stay where the channel code would change an answer (see `FROZEN_CAPTAINS`): Gatot (the measured
-cells were solved on Gatot-led instruments and absorb its kit; its shield mechanism is unknown), Vulcanus
+cells were solved on Gatot-led instruments and absorb its kit; its shield is a flat per-turn absorb, MEASURED
+2026-10-10 on E02 / E03, of unmeasured magnitude), Vulcanus
 (no Vulcanus level is recorded, so the channels take level 5 against the folds' level 1; at level 1 they give
 all but one of the frozen kit's rows -- 19 of 20 at R2, 20 of 21 with V01-V06 --, and four catalog rows disagree with the measured mechanics: VULCANUS_CATALOG_DISCREPANCIES).  Seo-yoon and
 the lab kits (Eleonora, Patrick, Ahmose) go through this module: the channel code gives their frozen
@@ -194,9 +212,11 @@ NORMAL_CHANNEL_ROWS = {
 
 #: The EXTRA-DAMAGE pile (2026-10-09, GAME_RULES s.6v "The 1033-turn instrument", the eight Gwen_Joiners_2026-10-09
 #: reports; analysis wos_sim/data/experiments/Gwen_Joiners_2026-10-09/joiners_0909_fit.py).  Members: the rows whose
-#: text is an own-event "X % extra damage every N turns / attacks" or "increasing Damage by X %" (NOT "damage
-#: dealt"); a member row is a FRIEND +Damage Dealt row of the listed skill (`extra_row`; the skill's other rows --
-#: Aisling S2's "enemies' damage -6 %", Gwen S2's next-attack curse -- keep their own channels).
+#: text is an own-event "X % extra damage every N turns / attacks"; a member row is a FRIEND +Damage Dealt row of the
+#: listed skill (`extra_row`; the skill's other rows -- Aisling S2's "enemies' damage -6 %", Gwen S2's next-attack
+#: curse -- keep their own channels).  2026-10-11: Sonya S1's "increasing Damage by X %" (a member from 3791ac4 to
+#: 2026-10-10, reading B) left for the PET-FED pile (`PET_FED_DAMAGE_ROWS`, below): reading B REJECTED (it predicts the
+#: same factor on both days, the clocks read 1.186 on 2026-10-09 and 1.122 on 2026-10-10 for L5).
 #:   * a member that is NOT its own packet (`is_packet_row`: a kill dash, credited to the normal attack) ADDS into
 #:     the pile P of its (side, class) while it is active; the class's normal attack is x (1 + P) -- its own factor,
 #:     MULTIPLIED with the damage-dealt pile (1 + sum) / (1 + cuts) and the damage-taken factors;
@@ -222,15 +242,7 @@ EXTRA_DAMAGE_ROWS = {
                                          "normal-turn kills; the 1,033-turn G01: 44 % against 32 % x 1.30 = 41.6 %, "
                                          "the excess the attacker's Gatot shield on the normal hits)"),
     ("aisling", "skill_3"): ("MEASURED", "'granting Marksman attacks 8/16/24/32/40 % extra damage against all enemy "
-                                         "troops every 3 turns': the Kills row lifted by S2 (above) and by Sonya S1 "
-                                         "(SUPPORTED, G06 2026-10-09)"),
-    ("sonya", "skill_1"): ("SUPPORTED", "'increasing Damage by 4/8/12/16/20 % for all troops' (not 'damage dealt'; the "
-                                        "catalog codes it like Jasser, Damage Dealt +20 % Both): G06 2026-10-09 (Sonya "
-                                        "L5 + Hendrik L4) reads x1.370 on the S3 burst (x1.14 after Hendrik's x1.20) and "
-                                        "x1.441 on the clock -- neither all-damage (x1.20 / x1.20) nor normal-only "
-                                        "(x1.00 on the burst); the 20 % ADDING into Aisling's extra-damage percentages "
-                                        "gives (1.34 + 0.20) / 1.34 = x1.149 on the burst.  One battle; G05 (with "
-                                        "Jasser, four defender Infantry) runs 5 % faster than any reading: FLAGGED"),
+                                         "troops every 3 turns': the Kills row lifted by S2 (above)"),
     ("gordon", "skill_1"): ("ADOPTED", "by wording: 'Every 2 attacks, Lancers deal 20/40/60/80/100 % extra damage'"),
     ("gwen", "skill_2"): ("ADOPTED", "by wording: 'dealing 20/40/60/80/100 % extra damage once every five attacks' (its "
                                      "'extra damage to the next attack' is a damage-taken curse, not in the pile)"),
@@ -263,19 +275,46 @@ MEASURED_LIFTS = {
     (("aisling", "skill_2"), ("aisling", "skill_3")): (
         "MEASURED", "x1.30 on two instruments: L01 (S3 per firing = 24 % x 1.30 of the normal-turn kills) and the "
                     "1,033-turn G01 (44 % against 32 % x 1.30; GAME_RULES s.6v)"),
-    (("sonya", "skill_1"), ("aisling", "skill_3")): (
-        "SUPPORTED", "G06 2026-10-09: burst x1.370 = Hendrik's x1.20 x 1.14, against (1.34 + 0.20) / 1.34 = x1.149 "
-                     "(one battle; G05 FLAGGED)"),
+}
+
+#: FAMILY 7 -- the PET-FED pile (2026-10-11; ENGINE_REBUILD/LAB_FINDINGS_REGISTER_2026-10.md row 13; GAME_RULES s.6v, the
+#: blocks dated 2026-10-10 "Sonya decider fought", "Correction and two more rungs", "Sonya as CAPTAIN with her widget").
+#: "increasing Damage by X %" (capital D, not "damage dealt": Sonya S1, the only such text) ADDS its points into a
+#: per-(side, class) pile that holds ONE component p of the side's (its captain's) PET Lethality bonus: the class's damage
+#: is x (1 + p + the sum of the pile's rows) / (1 + p) -- the normal hits, an extra attack and, through the credit rule (a
+#: burst is its % of the event's law damage), every packet of the class (the Kills-row bursts).  p is a declared INPUT,
+#: `SideSpec.pet_component` ({class: Fraction}); a class it does not name is read at p = 0 -- the rows at full face value,
+#: an UPPER bound -- and the battle is flagged unvalidated.  A captain's row and a joiner's row land in the same pile (C06
+#: as captain = C01 as a joiner, 1.125: one rule, no captain special case).  Evidence (Type 2 records, never fitted): one
+#: pile size per day explains every Sonya CLOCK -- p = 0.075 on 2026-10-09 (G06 L5 beside Hendrik L4, M01 L4 alone) and
+#: about 0.60 on 2026-10-10 (C01 L5 alone 1.122, C02 L5 + Hendrik L4 1.346, C03 L4 alone 1.102, C06 as captain 1.125
+#: inside a four-pile product); the growth 0.53 is the +53.2 Marksman Lethality points of the owner's pet upgrade, and the
+#: same two sizes reproduce the garrison's 1.518 speed-up between the days.  Readings A (Jessie's damage-dealt pile) and B
+#: (the extra-damage pile, this engine from 3791ac4 to 2026-10-10) are REJECTED: each predicts the same factor on both
+#: days.  SUPPORTED, not MEASURED: which component of the pet bonus the pile is stays OPEN (the Pet Stat Bonuses screen's
+#: Marksman Lethality +110.82 % is the WHOLE pet bonus, far above the pile's 0.60, so no screen gives p).  OPEN, not
+#: fitted: Sonya's credited burst runs about 4 % under her clock (C01 1.084 against 1.122).  (hero, slot) -> (status,
+#: evidence).  The catalog sweeps (test_lab_engine_extra_damage.py, test_lab_engine_wording_families.py) fail on a new
+#: "increasing Damage by" text until it is listed here.
+PET_FED_DAMAGE_ROWS = {
+    ("sonya", "skill_1"): ("SUPPORTED", "'increasing Damage by 4/8/12/16/20 % for all troops' (not 'damage dealt'; the "
+                                        "catalog codes it like Jasser, Damage Dealt +20 % Both): one pile size per day "
+                                        "explains all four Sonya clocks to 0.3 % -- p = 0.075 on 2026-10-09 (G06 L5 + "
+                                        "Hendrik L4, M01 L4 alone), about 0.60 on 2026-10-10 (C01 L5 alone 1.122, C02 L5 + "
+                                        "Hendrik L4 1.346, C03 L4 alone 1.102, C06 as captain 1.125); the growth 0.53 = "
+                                        "the +53.2 Marksman Lethality points of the pet upgrade; readings A (the "
+                                        "damage-dealt pile) and B (the extra-damage pile) REJECTED (GAME_RULES s.6v, the "
+                                        "2026-10-10 blocks; register row 13)"),
 }
 
 #: EXTRA ATTACKS (2026-10-09): a hero skill that launches an extra NORMAL attack of each firing class worth X % of that
 #: class's normal event -- the law rate x the damage-dealt pile x the damage-taken factors (the class counter is inside
 #: the K cell) x (1 + P), P the extra-damage pile's KILL-DASH members active that turn (2026-10-10: Aisling S2 on the
-#: burst turns the extra attack lands on, a Sonya row; `Channels.event_weight`) -- credited to the normal attack (no
-#: packet, no Kills-row burst of its own: S3's credit does not move) and not counted as an attack by the attack
-#: counters.  The catalog's flattened row (Wayne S1: Damage Dealt +100 %, every 4 turns, Skills -- a packet for the
-#: army engine) is read this way.  (hero, slot) -> {"measured_levels": the skill levels a battle fought (data, not a
-#: model value), "evidence", "copies": the reading of several copies and its evidence}.
+#: burst turns the extra attack lands on; `Channels.event_weight`; 2026-10-11: x the PET-FED factor, ASSUMED) --
+#: credited to the normal attack (no packet, no Kills-row burst of its own: S3's credit does not move) and not counted
+#: as an attack by the attack counters.  The catalog's flattened row (Wayne S1: Damage Dealt +100 %, every 4 turns,
+#: Skills -- a packet for the army engine) is read this way.  (hero, slot) -> {"measured_levels": the skill levels a
+#: battle fought (data, not a model value), "evidence", "copies": the reading of several copies and its evidence}.
 EXTRA_ATTACK_SKILLS = {
     ("wayne", "skill_1"): {
         "measured_levels": (3, 4),
@@ -556,11 +595,9 @@ STAT_CUT_MEASURED = {
 }
 
 #: Rows whose text carries one of the six wordings and that the lab deliberately LEAVES as they are:
-#: (hero, slot) -> (family, reason).
+#: (hero, slot) -> (family, reason).  (Sonya S1, left here on 2026-10-10 while its two battles disagreed, is FAMILY 7
+#: since 2026-10-11: `PET_FED_DAMAGE_ROWS`, decided by the Sonya battles of 2026-10-10.)
 WORDING_LEFT = {
-    ("sonya", "skill_1"): (3, "'increasing Damage by 4/8/12/16/20 %' stays in the extra-damage pile exactly as 3791ac4 read "
-                              "it: the two Sonya battles disagree at the 3 % level (G06 2026-10-09 reads the extra-damage "
-                              "pile, M01 the damage-dealt pile); held until a deciding battle (Sonya L5 alone)"),
     ("molly", "skill_2"): (2, "'all troops' attack a 50% chance of increasing damage dealt by + 10..50 %' stays a "
                               "direct-damage proc (a packet): the owner rule of 2026-10-01 (GAME_RULES s.3) lists it with "
                               "Mia S2, Alonso S3, Philly S2 and Gregory S2 as procs that deal damage directly (Mia S2: 23 "
@@ -590,6 +627,28 @@ WORDING_LEFT = {
     ("sonya", "skill_3"): (5, "'Her Lancers deal 50..250 % damage every 5 turns and stun the target': a packet as coded"),
 }
 
+#: CLASS-TIED SKILLS (2026-10-11; ENGINE_REBUILD/LAB_FINDINGS_REGISTER_2026-10.md row 22): a non-passive skill whose trigger
+#: NEEDS troops of a class -- its own damage packet dealt by that class ("her Lancers deal X % damage every 5 turns": the
+#: rows `is_packet_row` reads as packets) or a counter of that class's attacks / strikes ("every 2 attacks, Lancers ...")
+#: -- does not trigger and is not counted when its side deployed no troops of that class (`tied_classes`,
+#: `Channels._triggers`).  The army engine's trigger function falls back to the captain's class slot when no candidate
+#: class stands (`pvp_turn_engine._trigger_count_for_skill`; unchanged for the army engine): it counted C06's Sonya S3 37
+#: times.  NOT tied, by the reports: a turn-cadenced or chance BUFF without a damage packet of its own -- Gordon S2
+#: ("increasing Lancer's Damage Dealt ... for 1 turn, every 3 turns") fires with no Lancers deployed in 15 recorded
+#: reports (2 to 95 triggers: LabRat 1v1 x5, FarSeer 1v1, MuellerAlpaca 1v1, ENIF1b R01-R04, ENIF3 R08-R10, exp4c) --
+#: and a passive row never triggers.  (hero, slot) -> the reports that read the zero; every other tied skill ADOPTED by
+#: analogy.  "Deployed" = the side's troops of that class at the start of the battle (a class wiped mid-battle keeps the
+#: engine's reading, unmeasured).
+CLASS_TIED_MEASURED = {
+    ("sonya", "skill_2"): "C06 2026-10-10 (Joiner_Controls; Sonya L5 as Mr Garvey's Lancer captain, no Lancers deployed): "
+                          "0 triggers -- 'making her Lancers deal 15..75 % more damage every 2 attacks'",
+    ("sonya", "skill_3"): "C06 2026-10-10: 0 triggers -- 'Her Lancers deal 50..250 % damage every 5 turns' (the engine "
+                          "counted 37 in the C06 replay before 2026-10-11)",
+    ("gordon", "skill_1"): "seven Gordon-led reports with no Lancers deployed record 0 triggers -- 'Every 2 attacks, "
+                           "Lancers deal 20..100 % extra damage': LabRat 1v1 x5 and FarSeer 1v1 (2026-07-11), "
+                           "MuellerAlpaca 1v1 (Gordon lvl 51)",
+}
+
 #: eval-R2 condition 1 -- the only skills on which "copies of a timed / chance skill share ONE status" was MEASURED
 SHARED_STATUS_MEASURED = {
     ("ahmose", "skill_1"): "Norah_Ahmose ladder A01-A06 (1, 2, 3 copies: 673 / 673 / 673)",
@@ -613,8 +672,8 @@ VULCANUS_CATALOG_DISCREPANCIES = (
 #: captains whose FROZEN kit stays (the channel code would change an answer), with the reason
 FROZEN_CAPTAINS = {
     "gatot": "frozen kit: the measured cells were solved on Gatot-led instruments (K(Inf->Inf) is the Lab-Rat "
-             "Gatot mirror battery; Royal Legion is absorbed in the cells) and the Gatot shield mechanism is "
-             "unknown (budget off, naive lower-bound clock + monotonicity guard)",
+             "Gatot mirror battery; Royal Legion is absorbed in the cells) and the Gatot shield is a flat per-turn "
+             "absorb of unmeasured magnitude (budget off, naive lower-bound clock + monotonicity guard)",
     "vulcanus": "frozen kit: the corpus records no Vulcanus level (all null; the True Strike ladder V01-V06 records "
                 "S3 only), so the channels take level 5 (S1 20 %, S2 +100 %, S3 60 %) while the frozen folds are "
                 "level 1; at level 1 the channels reproduce all but one of the frozen kit's rows (19 of 20 at R2; "
@@ -717,13 +776,18 @@ class SideSpec:
     """A side's heroes for the channel code.  `role` gives the battle context of the rows (rally / garrison);
     `widgets_in_panel` (a final panel carries the widgets) keeps the widget rows out, as the army engine does;
     `only_lab_kit_rows` keeps only the rows the frozen lab kits model (the identity test); `pause` applies the
-    Ahmose S1 attack pause (game text)."""
+    Ahmose S1 attack pause (game text).  `pet_component` (2026-10-11, `PET_FED_DAMAGE_ROWS`): {class name: Fraction}
+    -- the component p of the side's pet Lethality bonus that the pet-fed pile (Sonya S1) holds on that class, a
+    measured INPUT (no screen gives it; the lab read 0.075 on 2026-10-09 and about 0.60 on 2026-10-10 for Mr Garvey's
+    Marksmen); None, or a class the mapping does not name, = unknown: p = 0 (the rows at face value, an upper bound)
+    and the battle is flagged unvalidated."""
     role: str = "rally"
     entries: tuple = ()
     widgets_in_panel: bool = True
     only_lab_kit_rows: bool = False
     pause: bool = True
     seoyoon_via_channels: bool = True
+    pet_component: dict | None = None
 
 
 def _lab_kit_row(hero_n: str, slot_no: int, row) -> bool:
@@ -968,6 +1032,39 @@ def _add_extra(mods, row, skill, only=None) -> None:
             mods.add_extra(skill.side, troop, pte._row_amount(row))
 
 
+def pet_fed_row(skill, row) -> bool:
+    """True for a row of the PET-FED pile (`PET_FED_DAMAGE_ROWS`, 2026-10-11): a FRIEND +Damage Dealt row of a member
+    skill (Sonya S1's "increasing Damage by X %") -- never in the damage-dealt pile, never in the extra-damage pile."""
+    return ((skill.owner.casefold(), skill.slot) in PET_FED_DAMAGE_ROWS and row.side == AffectingSide.FRIEND
+            and row.attribute == SkillAttribute.DAMAGE_DEALT and pte._row_amount(row) > 0.0)
+
+
+def tied_classes(skill) -> list:
+    """2026-10-11 (`CLASS_TIED_MEASURED`, register row 22): the own classes whose troops a non-passive skill's trigger
+    needs -- the classes of its own damage packet (`is_packet_row`: "her Lancers deal X % damage"), else, for a skill
+    counted on attacks / strikes, the counted classes (`pvp_turn_engine._trigger_candidate_troops`: "every 2 attacks,
+    Lancers ..."; a joiner's side-wide counter names none); [] for a side-wide trigger (passive, or a turn cadence /
+    chance without a packet of its own: Gordon S2 fires with no Lancers)."""
+    if skill.is_passive:
+        return []
+    rows = tuple(skill.rows)
+    packets = pte._unique_troops(pte._row_troop(r) for r in rows if is_packet_row(r, rows))
+    if packets:
+        return packets
+    if pte._skill_trigger_unit(skill) in (TriggerUnit.ATTACKS, TriggerUnit.STRIKES):
+        return [t for t in pte._trigger_candidate_troops(skill) if t is not None]
+    return []
+
+
+def _add_pet(mods, row, skill, only=None) -> None:
+    """One active pet-fed row into the pile of its (side, class): a FRIEND row, so the skill's own side -- a captain's
+    and a joiner's rows alike (one rule); `only` = the classes that rolled a per-attack chance effect (None: every
+    receiver)."""
+    for troop in pte._receivers_for(row):
+        if troop is not None and (only is None or troop in only):
+            mods.add_pet(skill.side, troop, pte._row_amount(row))
+
+
 def is_target_curse(skill, row) -> bool:
     """True for a row of a TARGET CURSE (`TARGET_CURSES`, 2026-10-10): the FOE damage-taken increase of a per-attack
     chance skill (Mia S1 "cursing the target, increasing their damage taken"; Flora S1 "increasing enemies' Damage
@@ -998,7 +1095,7 @@ def _lift_status(lifter, burst) -> tuple:
     """(status, evidence) of a lift (lifting member key, lifted burst key): the battle that read it, or ADOPTED."""
     return MEASURED_LIFTS.get((lifter, burst), (
         "ADOPTED", f"{lifter[0]} {lifter[1]} on {burst[0]} {burst[1]}: no battle read this pair -- by the pile's rule "
-                   "(EXTRA_DAMAGE_ROWS: the Aisling S2 / S3 lift MEASURED, the Sonya term SUPPORTED)"))
+                   "(EXTRA_DAMAGE_ROWS: the Aisling S2 / S3 lift MEASURED)"))
 
 
 # =========================================================================== channel statuses
@@ -1022,6 +1119,11 @@ def channel_of(skill, row, level_row_=None, level=None) -> tuple:
         # 2026-10-10 (FAMILY 2, DAMAGE_DEALT_REREAD): "increasing ... Damage Dealt by" -- the pile, never a packet
         return ("damage-dealt increase by wording (FAMILY 2): one pile per (side, class, channel), 1 + sum, on BOTH "
                 "channels while active -- not a packet", "ADOPTED")
+    if pet_fed_row(skill, row):
+        # 2026-10-11 (FAMILY 7, PET_FED_DAMAGE_ROWS): Sonya S1 -- the pile that holds the side's pet component p
+        return ("pet-fed pile (FAMILY 7): adds with the class's other pet-fed rows into the pile that holds the side's "
+                "pet component p; the class's damage x (1 + p + the pile) / (1 + p) -- normal hits, extra attacks and, "
+                "through the credit rule, its bursts", PET_FED_DAMAGE_ROWS[key][0])
     if extra_row(skill, row):
         # 2026-10-09 (EXTRA_DAMAGE_ROWS): the EXTRA-DAMAGE pile
         if is_packet_row(row, rows):
@@ -1147,9 +1249,14 @@ class LabMods(pte._Mods):
     exactly as before.
 
     2026-10-09, the EXTRA-DAMAGE pile (`EXTRA_DAMAGE_ROWS`): `extra_inc` sums, per (side, class), the active member
-    rows that are credited to the normal attack (Aisling S2 on its turns, Sonya S1); `extra_factor` = 1 + that sum is
-    a factor of its own on the class's normal attack, multiplying the damage-dealt pile, and lifts the class's
-    extra-damage bursts (`Channels.pile` / `Channels.lift`).  It is not read by `dd_factor`."""
+    rows that are credited to the normal attack (Aisling S2 on its turns); `extra_factor` = 1 + that sum is a factor of
+    its own on the class's normal attack, multiplying the damage-dealt pile, and lifts the class's extra-damage bursts
+    (`Channels.pile` / `Channels.lift`).  It is not read by `dd_factor`.
+
+    2026-10-11, the PET-FED pile (`PET_FED_DAMAGE_ROWS`): `pet_inc` sums, per (side, class), the active pet-fed rows
+    (Sonya S1, a captain's and a joiner's alike) as an exact Fraction; `Channels.pet_fed` turns it into the factor
+    (1 + p + sum) / (1 + p) with the side's declared pet component p.  It is read by neither `dd_factor` nor
+    `extra_factor`."""
     normal_dd_inc: dict = field(default_factory=dict)
     skill_dd_inc: dict = field(default_factory=dict)
     normal_dd_target_inc: dict = field(default_factory=dict)
@@ -1157,6 +1264,7 @@ class LabMods(pte._Mods):
     extra_inc: dict = field(default_factory=dict)
     normal_curse: dict = field(default_factory=dict)
     skill_curse: dict = field(default_factory=dict)
+    pet_inc: dict = field(default_factory=dict)
 
     def add_curse(self, side, troop, target_troop, value, category=DamageCategory.BOTH):
         """One rolled TARGET CURSE (2026-10-10: Mia S1, Flora S1) or one NEXT-ATTACK RIDER (the 2026-10-10 sweep: Gwen
@@ -1175,13 +1283,18 @@ class LabMods(pte._Mods):
         return getattr(self, f"{pre}_curse").get((side, troop, target_troop), 1.0)
 
     def add_extra(self, side, troop, value):
-        """One active EXTRA-DAMAGE row credited to the normal attack (Aisling S2 on its turns, Sonya S1): ADDS."""
+        """One active EXTRA-DAMAGE row credited to the normal attack (Aisling S2 on its turns): ADDS."""
         key = (side, troop)
         self.extra_inc[key] = self.extra_inc.get(key, 0.0) + value
 
     def extra_factor(self, side, troop) -> float:
         """1 + the extra-damage pile of (side, class): the normal attack's factor, and the lift of its bursts."""
         return 1.0 + self.extra_inc.get((side, troop), 0.0)
+
+    def add_pet(self, side, troop, value):
+        """One active PET-FED row (2026-10-11: Sonya S1): ADDS into the pile of (side, class), exactly."""
+        key = (side, troop)
+        self.pet_inc[key] = self.pet_inc.get(key, Fraction(0)) + Fraction(value)
 
     def add_dd(self, side, troop, value, category=DamageCategory.BOTH, target_troop=None):
         super().add_dd(side, troop, value, category, target_troop)
@@ -1247,10 +1360,18 @@ class Channels:
         self.extra_attacks: dict = {}       # 2026-10-09: (side, TroopType) -> X of this turn's extra attacks
         self.riders: list = []              # 2026-10-10: this turn's next-attack riders [(skill, dealer class, rows)]
         self.pending_riders: list = []      # riders fired by a side's last attacker: its next attack is next turn
+        self.pets: dict = {}                # 2026-10-11: side -> {class name: p} declared (SideSpec.pet_component)
         for name in ("att", "def"):
             spec = specs.get(name)
             if spec is not None:
+                self.pets[SIDE[name]] = dict(spec.pet_component or {})
                 self._build_side(SIDE[name], spec)
+        # 2026-10-11 (CLASS_TIED_MEASURED): the skills tied to classes their side deployed none of -- never triggered
+        self.untied: dict = {}
+        for b in self.built:
+            tied = tied_classes(b.skill)
+            if tied and not any(t in self.shadow[b.skill.side] for t in tied):
+                self.untied[id(b.skill)] = tied
         self.base = self._passive_mods()
         self.mods = self.base
         self._rules_static()
@@ -1438,10 +1559,12 @@ class Channels:
                     self.prov.rule(f"{b.skill.side}: a NORMAL-channel increase does not lift a burst fired on the "
                                    "same turn (the burst is on the SKILLS channel)", normal_only_status,
                                    "G04 2026-10-08: Reina's normal-attack rows leave Aisling's S3 burst x1.000 "
-                                   "(GAME_RULES s.6v); an extra-damage row (Aisling S2, Sonya S1) is the other "
-                                   "kind: it lifts the burst (EXTRA_DAMAGE_ROWS)")
+                                   "(GAME_RULES s.6v); an extra-damage row (Aisling S2) is the other kind: it lifts "
+                                   "the burst (EXTRA_DAMAGE_ROWS)")
             if any(extra_row(b.skill, r) for r in b.skill.rows):
                 self._rules_extra(b)
+            if any(pet_fed_row(b.skill, r) for r in b.skill.rows):
+                self._rules_pet(b)                             # 2026-10-11: FAMILY 7, the pet-fed pile (Sonya S1)
             if is_extra_attack(b.skill):
                 self._rules_extra_attack(b)
             if any(is_next_attack_rider(b.skill, r) for r in b.skill.rows):
@@ -1451,6 +1574,84 @@ class Channels:
                 self.prov.rule(f"{b.skill.side} {b.skill.owner} {b.skill.slot}: 'normal attack damage' -- the NORMAL "
                                "channel of the damage-dealt pile, never a burst (FAMILY 4)", status, why)
         self._rules_lifts()
+        self._rules_pet_components()
+        self._rules_class_tied()
+
+    # ------------------------------------------------------------------ 2026-10-11: class-tied skills
+    def _rules_class_tied(self):
+        """One rule per skill tied to classes its side deployed none of (`CLASS_TIED_MEASURED`): it never triggers and
+        is not counted -- MEASURED where a report read the zero, ADOPTED by analogy otherwise."""
+        for b in self.built:
+            tied = self.untied.get(id(b.skill))
+            if not tied:
+                continue
+            sk = b.skill
+            key = (sk.owner.casefold(), sk.slot)
+            cls = "/".join(t.value for t in tied)
+            self.prov.rule(f"{sk.side} {sk.owner} {sk.slot}: tied to the {cls} (its own damage packet or its "
+                           f"attack / strike counter) and the side deploys no {cls}: it never triggers and is not "
+                           "counted", "MEASURED" if key in CLASS_TIED_MEASURED else "ADOPTED",
+                           CLASS_TIED_MEASURED.get(key, "by analogy with Sonya S2 / S3 (C06 2026-10-10) and Gordon S1 "
+                                                        "(seven reports): CLASS_TIED_MEASURED; a turn-cadenced buff "
+                                                        "without a packet of its own is not tied (Gordon S2)"))
+
+    # ------------------------------------------------------------------ 2026-10-11: the pet-fed pile
+    def _rules_pet(self, b):
+        """Provenance of one member of the PET-FED pile (`PET_FED_DAMAGE_ROWS`: Sonya S1) -- the reading SUPPORTED, a
+        captain's and a joiner's rows in one pile MEASURED (C06 = C01), the factor on bursts (the credit rule) and on
+        the other paths ASSUMED with the burst's lag OPEN."""
+        sk = b.skill
+        key = (sk.owner.casefold(), sk.slot)
+        status, why = PET_FED_DAMAGE_ROWS[key]
+        who = f"{sk.side} {sk.owner} {sk.slot}"
+        cls = "/".join(t.value for t in pte.ORDER
+                       if any(pet_fed_row(sk, r) and pte._row_troop(r) == t for r in sk.rows))
+        self.prov.rule(f"{who}: in the PET-FED pile of the {cls}: its points add into the pile that holds the side's "
+                       "pet component p; the class's damage x (1 + p + the pile) / (1 + p) (FAMILY 7) -- not the "
+                       "damage-dealt pile, not the extra-damage pile", status, why)
+        self.prov.rule("a captain's and a joiner's pet-fed rows land in the same pile (one rule, no captain special "
+                       "case)", "MEASURED",
+                       "C06 2026-10-10 (Sonya L5 as Mr Garvey's Lancer captain, no Lancers: 1.125 inside the four-pile "
+                       "product, 1.2029 x 1.25 x 1.125 x 1.05 = 1.776 against 1.766 observed) = C01 (Sonya L5 as a "
+                       "joiner: 1.122 on the clock); GAME_RULES s.6v 'Sonya as CAPTAIN with her widget'")
+        self.prov.rule("the pet-fed factor is on the class's normal hits (the clock)", "SUPPORTED",
+                       "one pile size per day explains every Sonya clock to 0.3 % (G06 / M01 2026-10-09 at p = 0.075; "
+                       "C01 / C02 / C03 / C06 2026-10-10 at p about 0.60); which component of the pet bonus the pile "
+                       "is: OPEN")
+        if any(deals_damage(o.skill) and o.skill.side == sk.side for o in self.built):
+            self.prov.rule("the pet-fed factor reaches the class's Kills-row bursts through the credit rule (a burst is "
+                           "its % of the event's law damage)", "ASSUMED",
+                           "the credit rule MEASURED for the stats and the piles (L01-L12, G04 / G08); Sonya's credited "
+                           "burst runs about 4 % under her clock (C01 2026-10-10: 1.084 against 1.122; C03 1.088 against "
+                           "1.102): OPEN, not fitted")
+        if any(is_extra_attack(o.skill) and o.skill.side == sk.side for o in self.built):
+            self.prov.rule("the pet-fed factor rides on an extra attack (a factor on the class's damage)", "ASSUMED",
+                           "no battle has Sonya beside an extra attack")
+
+    def _rules_pet_components(self):
+        """One rule per deployed (side, class) whose pet-fed pile holds rows: the declared pet component p (SUPPORTED,
+        an input), or unknown -- p = 0, the rows at face value, an UPPER bound -- ASSUMED and flagged unvalidated."""
+        for (side, troop), total in sorted(self.base.pet_inc.items(), key=lambda kv: (kv[0][0],
+                                                                                      pte.ORDER.index(kv[0][1]))):
+            if troop not in self.shadow[side]:
+                continue                                    # a class the side does not deploy deals nothing
+            names = " + ".join(sorted({f"{b.skill.owner} S{b.skill.slot[-1]}" for b in self.built
+                                        if b.skill.side == side and any(pet_fed_row(b.skill, r)
+                                                                        and pte._row_troop(r) == troop
+                                                                        for r in b.skill.rows)}))
+            p = self.pets.get(side, {}).get(troop.value)
+            if p is None:
+                self.prov.rule(f"{side} {troop.value}: pet component unknown -- p = 0, {names} at full face value "
+                               f"(an UPPER bound, x(1 + {float(total):g}))", "ASSUMED",
+                               "SideSpec.pet_component names no p for this class; no screen gives it (the Pet Stat "
+                               "Bonuses screen shows the WHOLE pet bonus, not the pile's component)")
+                self.prov.flag(f"pet component unknown: {names} upper bound x(1 + {float(total):g}); unvalidated "
+                               f"({side} {troop.value})")
+            else:
+                self.prov.rule(f"{side} {troop.value}: the pet-fed pile holds the declared pet component p = "
+                               f"{float(p):g}", "SUPPORTED",
+                               "a measured INPUT (SideSpec.pet_component), not a cell of this battle; which component of "
+                               "the pet bonus it is: OPEN")
 
     # ------------------------------------------------------------------ 2026-10-10: target curses
     def _rules_curse(self, b):
@@ -1596,8 +1797,8 @@ class Channels:
                            "x1.005 with two Wayne L4 copies (M09 / M08 More_Joiner_Tests 2026-10-09)")
             # 2026-10-10 (M09 + G07): replaces "an extra attack does not carry the extra-damage pile" (ADOPTED)
             self.prov.rule("an extra attack carries the extra-damage pile's kill-dash members active that turn, x (1 + "
-                           "P) (Aisling S2 on the burst turns it lands on, a Sonya row), and fires no Kills-row burst "
-                           "of its own", "MEASURED",
+                           "P) (Aisling S2 on the burst turns it lands on), and fires no Kills-row burst of its own",
+                           "MEASURED",
                            "two battles, levels 4 and 3 (more_joiners_fit.py [4]): M09 More_Joiner_Tests 2026-10-09 "
                            "(Wayne L4 alone) -> 0.216 of a normal Marksman event per turn against 0.8 / 4 = 0.200 (a "
                            "plain normal attack) and 0.8 / 4 x (1 + 0.30 / 3) = 0.220 (S2's +30 % carried on every "
@@ -1609,7 +1810,8 @@ class Channels:
                        "768 / 861 / 680, both counters equal); the channels' strike / attack counters follow it")
         self.prov.rule("an extra attack has no shield interaction and rolls no troop procs of its own (the Gatot "
                        "shield is paid by the normal attack that turn); a paused class (Ahmose S1) makes none",
-                       "ASSUMED", "the 2026-10-09 brief; the shield is not modelled (gatot_shield_mechanism_unknown)")
+                       "ASSUMED", "the 2026-10-09 brief; the Gatot shield -- a flat per-turn absorb, its magnitude "
+                                  "unmeasured -- is not modelled (gatot_shield_mechanism_unknown)")
         if any(pte._is_per_attack_effect(o.skill) and o.skill.side == sk.side for o in self.built):
             # 2026-10-10: the extra attack is x the turn's channel factor and the class's target curse (Channels.curse),
             # which hold the class's per-attack roll
@@ -1634,8 +1836,11 @@ class Channels:
         for b in self.built:
             if b.skill.is_passive:
                 for row in b.skill.rows:
+                    if pet_fed_row(b.skill, row):
+                        _add_pet(mods, b.level_rows[id(row)], b.skill)       # 2026-10-11: Sonya S1, the pet-fed pile
+                        continue
                     if extra_row(b.skill, row):
-                        _add_extra(mods, b.level_rows[id(row)], b.skill)     # Sonya S1: the extra-damage pile
+                        _add_extra(mods, b.level_rows[id(row)], b.skill)     # a passive extra-damage pile member
                         continue
                     if dd_to_class(b.skill, row):
                         # 2026-10-10 (DAMAGE_DEALT_TO_CLASS): Bradley S2 / Karol S2 -- the damage-dealt pile vs a class
@@ -1724,6 +1929,8 @@ class Channels:
         return out
 
     def _triggers(self, skill, turn):
+        if id(skill) in self.untied:
+            return []           # 2026-10-11: tied to a class its side deployed none of -- no trigger, no count
         own = self.shadow[skill.side]
         stream = MEASURED_STREAMS.get((skill.owner.casefold(), skill.slot))
         if (stream and not skill.is_passive and pte._skill_frequency(skill) is None
@@ -1775,6 +1982,11 @@ class Channels:
                     continue
                 if is_packet_row(row, rows):
                     continue                    # a packet (packets()); a NORMAL-channel increase is applied here
+                if pet_fed_row(effect.skill, row):
+                    # 2026-10-11 (PET_FED_DAMAGE_ROWS): a timed pet-fed row while active (none in the catalog: Sonya S1
+                    # is passive, `_passive_mods`)
+                    _add_pet(mods, lv[id(row)], effect.skill, effect.procced_classes or None)
+                    continue
                 if extra_row(effect.skill, row):
                     # Aisling S2 on its turns: the extra-damage pile (a per-attack chance member: the classes that rolled)
                     _add_extra(mods, lv[id(row)], effect.skill, effect.procced_classes or None)
@@ -1863,16 +2075,39 @@ class Channels:
     def event_weight(self, side: str, cls: str) -> Fraction:
         """The class's attack this turn in units of its normal event WITHOUT the extra-damage pile: (1 + P) for the
         normal attack and X x (1 + P) for an extra attack, i.e. (1 + P) x (1 + X) -- 2026-10-10, MEASURED on M09 /
-        G07: the extra attack carries the kill-dash members active that turn (Aisling S2 on its turns, a Sonya row);
-        it was (1 + P) + X on 2026-10-09 (exact; Fraction(1) when neither applies, and (1 + P) unchanged without an
-        extra attack)."""
+        G07: the extra attack carries the kill-dash members active that turn (Aisling S2 on its turns); it was (1 + P)
+        + X on 2026-10-09 (exact; Fraction(1) when neither applies, and (1 + P) unchanged without an extra attack).  The
+        pet-fed factor (`pet_fed`) multiplies the whole event, beside this weight."""
         return Fraction(self.pile(side, cls)) * (1 + Fraction(self.extra_attack(side, cls)))
+
+    # 2026-10-11: the PET-FED pile (PET_FED_DAMAGE_ROWS, Sonya S1).  Kept OUT of `factor` like the piles above and
+    # applied by the turn loop as a factor of its own (an exact Fraction), so a battle without a pet-fed row runs exactly
+    # as before.
+    def pet_component(self, side: str, cls: str) -> Fraction:
+        """p of (side, class): the declared input (`SideSpec.pet_component`), 0 when unknown (the upper bound)."""
+        p = self.pets.get(SIDE[side], {}).get(cls)
+        return Fraction(0) if p is None else Fraction(p)
+
+    def pet_fed(self, side: str, cls: str) -> Fraction:
+        """(1 + p + the class's pet-fed rows) / (1 + p): the factor Sonya S1 puts on class `cls`'s damage this turn --
+        the normal hit, an extra attack and every packet of the class (the Kills-row bursts, through the credit rule);
+        exactly Fraction(1) when the class's pile holds no row."""
+        total = self.mods.pet_inc.get((SIDE[side], CLS[cls]))
+        if not total:
+            return Fraction(1)
+        p = self.pet_component(side, cls)
+        return (1 + p + total) / (1 + p)
+
+    def has_pet_fed(self) -> bool:
+        """True when a built skill adds into a pet-fed pile (Sonya S1)."""
+        return any(any(pet_fed_row(b.skill, r) for r in b.skill.rows) for b in self.built)
 
     def packets(self, side: str):
         """[(source class, amount, target class | None, next-attack rows, skill)] fired by `side` this turn: the
         army engine's packet rows (`_skill_packets`) on the lab reading (`is_packet_row`: a NORMAL-channel row is
         not one; an EXTRA ATTACK skill deals none, `deals_damage`), amounts at the skill's level, NO K_skill.  The
-        turn loop multiplies an extra-damage burst by its `lift` (2026-10-09)."""
+        turn loop multiplies an extra-damage burst by its `lift` (2026-10-09) and every packet by its class's
+        `pet_fed` factor (2026-10-11)."""
         xs = SIDE[side]
         own = self.shadow[xs]
         out = []
