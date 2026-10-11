@@ -1,0 +1,143 @@
+{
+  "collector_schema_version": 1,
+  "kind": "screenshot_collection_metadata_not_canonical_battle_json",
+  "report_id": "B00021",
+  "title": "Mari vs Solchani",
+  "created_at": "2026-10-11T14:13:23.280Z",
+  "saved_at": "2026-10-11T14:14:32.894Z",
+  "next_image_serial": 14,
+  "user_authored_comments": "",
+  "user_authored_processing_instructions": "",
+  "screenshots": [
+    {
+      "id": "S0001",
+      "file": "S0001.png",
+      "extension": "png",
+      "order": 1,
+      "width": 419,
+      "height": 651,
+      "sha256": "28acb8ce9c84f6c15c0646c5482bdaeabec22a0182d536ac48000c3822667f17",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0002",
+      "file": "S0002.png",
+      "extension": "png",
+      "order": 2,
+      "width": 419,
+      "height": 651,
+      "sha256": "83c8e7ad3be4e29f45c0e329906847afb986eb2abeeee60e2d9b1acc208f37d8",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0003",
+      "file": "S0003.png",
+      "extension": "png",
+      "order": 3,
+      "width": 419,
+      "height": 651,
+      "sha256": "36b5bdfce5b5fba87bf6944899a411b04dbbe216478929ee696e2f1a7df68c8f",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0004",
+      "file": "S0004.png",
+      "extension": "png",
+      "order": 4,
+      "width": 419,
+      "height": 651,
+      "sha256": "a2a814c6fdec2067ad02f1df2c1a6288e4c98e4f395a343f52a99fb6fe3e1b28",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0005",
+      "file": "S0005.png",
+      "extension": "png",
+      "order": 5,
+      "width": 419,
+      "height": 651,
+      "sha256": "697aab6c68ebae06c8f596ac10a5ec212cad2d3b7407aa60b028ce46915acc1b",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0006",
+      "file": "S0006.png",
+      "extension": "png",
+      "order": 6,
+      "width": 419,
+      "height": 651,
+      "sha256": "203875dc59b330ee0763389c1b766497e8cfd4fc3f4d4e08be3b023c1f8756a4",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0007",
+      "file": "S0007.png",
+      "extension": "png",
+      "order": 7,
+      "width": 419,
+      "height": 651,
+      "sha256": "577b9fbd3daab1d93f87f0798b4a74ffe4d7e3b9cd62d9f1e81e484d55bd17cf",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0008",
+      "file": "S0008.png",
+      "extension": "png",
+      "order": 8,
+      "width": 419,
+      "height": 651,
+      "sha256": "9281a954b6dd6ee7eb1aa34e4db6f283264b6f9e6066aab134236d4514dcbd5c",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0009",
+      "file": "S0009.png",
+      "extension": "png",
+      "order": 9,
+      "width": 419,
+      "height": 651,
+      "sha256": "03fda14e7311a8e663fd0fcf6a31e29db41338f7db649a1f4a9c37828e1a722b",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0010",
+      "file": "S0010.png",
+      "extension": "png",
+      "order": 10,
+      "width": 419,
+      "height": 651,
+      "sha256": "af833fd5f15662ecc17e600389c835cb4b90f45abc3c25c41c123ef9c0852bc4",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0011",
+      "file": "S0011.png",
+      "extension": "png",
+      "order": 11,
+      "width": 419,
+      "height": 651,
+      "sha256": "cf30f60537137fdd33ee16a4804e14eb38658a34eb400b81ffe9e0a1c453fd35",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0012",
+      "file": "S0012.png",
+      "extension": "png",
+      "order": 12,
+      "width": 419,
+      "height": 651,
+      "sha256": "c7552c02aee84fbbe7f6f762e429ff3ad84395aae4dab93bd0095f0fe73ece4e",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0013",
+      "file": "S0013.png",
+      "extension": "png",
+      "order": 13,
+      "width": 419,
+      "height": 651,
+      "sha256": "14ae83373615ddfa478b115e99b454326ddf100734b48c494ae5659de046e39a",
+      "user_authored_anecdote": ""
+    }
+  ]
+}

@@ -66,3 +66,11 @@ factors call 7 of 13. Neither number is a calibration target.
 - The 14th-troop effect (G05 against M03).
 - Elif 25 against Ling Xue 20 points at level 5 (catalog values; owner to confirm in game).
 - Engine contradictions left after the 2026-10-11 builder round (lab_engine): (1) Sonya's credited burst lag -- the engine puts one pet-fed factor on her clock and her bursts (C01 burst x1.125 against 1.084 observed); (2) the absolute clock after the pet upgrade -- the engine's E02 runs 330 turns against 249 observed, because the panel is folded as one pile (row 14), so only ratios are compared; (3) [closed the same day by row 22: Sonya S3 as a captain with no Lancers was counted 37 times in C06's 186 turns where the report shows 0]; (4) a widget below its catalog level has no input -- the channels apply the catalog's row (Sonya's +15 %), so C06's +5 % widget enters only through the panel that carries it; (5) p has no screen: every battle with a Sonya row and no declared pet component runs at the upper bound and is flagged unvalidated.
+- Army-scale class spread (2026-10-12, SvS 191 v 182, `docs/svs_191v182_2026-10-10/SVS_191v182_ANALYSIS.md`): in seven
+  winning rallies facing an Aisling the thin Lancer group (2-12 percent) was wiped while the Infantry kept 8-60 percent;
+  strict Infantry-first absorption forbids that, and the lab engine (bursts start on the front class, `engine.py`) misses
+  every one of the nine rally wins of that batch (0-2 percent) while calling all 16 garrison wins. Leading hypothesis:
+  "extra damage against all enemy troops" bursts (Aisling S3, Viveca S2) spread over the classes. OPEN; lab test: an
+  Aisling killer side against a thick Infantry front with a thin Lancer group, per-class casualty rows. Also OPEN: on
+  the losing garrison of B00022-B00026 Aisling S3 fired 6-9 times against S2 14-23 (equal in every lab battle).
+  The production engine makes 7 of the 16 garrison wins impossible (its defender factor 0.45).

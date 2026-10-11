@@ -1,0 +1,143 @@
+{
+  "collector_schema_version": 1,
+  "kind": "screenshot_collection_metadata_not_canonical_battle_json",
+  "report_id": "B00006",
+  "title": "JAMac vs Solchani",
+  "created_at": "2026-10-11T11:24:30.699Z",
+  "saved_at": "2026-10-11T16:16:00.338Z",
+  "next_image_serial": 14,
+  "user_authored_comments": "",
+  "user_authored_processing_instructions": "",
+  "screenshots": [
+    {
+      "id": "S0001",
+      "file": "S0001.png",
+      "extension": "png",
+      "order": 1,
+      "width": 419,
+      "height": 651,
+      "sha256": "1ce47e76e72a7e1243be4696059470a0bf5f035f0e7ae24bc04b3777067aa47a",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0002",
+      "file": "S0002.png",
+      "extension": "png",
+      "order": 2,
+      "width": 419,
+      "height": 651,
+      "sha256": "a7d2f80a20ae864480f6690eadeb66edf1b965981f52c67437470bc6c0ff1673",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0003",
+      "file": "S0003.png",
+      "extension": "png",
+      "order": 3,
+      "width": 419,
+      "height": 651,
+      "sha256": "a09f539591a83433853b69c76c206147feed1879babfbd20cfebebca2990b02d",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0004",
+      "file": "S0004.png",
+      "extension": "png",
+      "order": 4,
+      "width": 419,
+      "height": 651,
+      "sha256": "266c6330fb2e17826139ecc165f5e784f7a89f32653a414955a6b8a94112b528",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0005",
+      "file": "S0005.png",
+      "extension": "png",
+      "order": 5,
+      "width": 419,
+      "height": 651,
+      "sha256": "83321cae51b582359da8a880be4e68bd794e566dc666cb499ce7a94b643710e1",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0006",
+      "file": "S0006.png",
+      "extension": "png",
+      "order": 6,
+      "width": 419,
+      "height": 651,
+      "sha256": "854b3a32739f9f7b66bcf4cdc422614c20182b09b7a82ef114006ed606acdd44",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0007",
+      "file": "S0007.png",
+      "extension": "png",
+      "order": 7,
+      "width": 419,
+      "height": 651,
+      "sha256": "cfdf22e6bc49055b61c5b707b9dec4838ef9bd878a8203fb6bdc8a168f4fecbc",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0008",
+      "file": "S0008.png",
+      "extension": "png",
+      "order": 8,
+      "width": 419,
+      "height": 651,
+      "sha256": "dadfc8f4000c69c5afff653ff142f045673edaf537b6f11cd0503f9516526582",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0009",
+      "file": "S0009.png",
+      "extension": "png",
+      "order": 9,
+      "width": 419,
+      "height": 651,
+      "sha256": "42069196433569591bf0d51e154dc5cab52639f66e3ccae23c6c1942d7305e2f",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0010",
+      "file": "S0010.png",
+      "extension": "png",
+      "order": 10,
+      "width": 419,
+      "height": 651,
+      "sha256": "ae57eb1f3d76a4c375079f53ecc4b394656cbad95150aa778b44b79b3be3bbff",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0011",
+      "file": "S0011.png",
+      "extension": "png",
+      "order": 11,
+      "width": 419,
+      "height": 651,
+      "sha256": "9bcf7f25879a50e0635761902dbfc323365712fe429551d1a3d0768e404104b4",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0012",
+      "file": "S0012.png",
+      "extension": "png",
+      "order": 12,
+      "width": 419,
+      "height": 651,
+      "sha256": "803878bcddf5b9a30f25bb87861c6aacfcd73da542823a21088a0c323a39e876",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0013",
+      "file": "S0013.png",
+      "extension": "png",
+      "order": 13,
+      "width": 529,
+      "height": 840,
+      "sha256": "368f605314cab4be19ed859040248dbd2c3b265044f34952ba8add37f20e617a",
+      "user_authored_anecdote": ""
+    }
+  ]
+}

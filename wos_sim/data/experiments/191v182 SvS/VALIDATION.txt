@@ -1,0 +1,70 @@
+[PASS] B00002 PvP_NSR_vs_Solchani_2026-10-10_B00002.json
+  WARNING: attacker: participants troops sum 1527438 != side troops 1607662
+  WARNING: defender: participants troops sum 749179 != side troops 1476648
+[PASS] B00003 PvP_choppie_vs_Solchani_2026-10-10_B00003.json
+  WARNING: defender: participants troops sum 832494 != side troops 1827412
+[PASS] B00004 PvP_NSR_vs_Hachuling_2026-10-10_B00004.json
+  WARNING: attacker: participants troops sum 1189588 != side troops 1779812
+  WARNING: defender: participants troops sum 346959 != side troops 1660844
+[PASS] B00005 PvP_Marty_vs_Solchani_2026-10-10_B00005.json
+  WARNING: attacker: participants troops sum 935460 != side troops 1681516
+  WARNING: defender: participants troops sum 1662845 != side troops 1827412
+[PASS] B00006 PvP_JAMac8_vs_Solchani_2026-10-10_B00006.json
+  WARNING: attacker: participants troops sum 1532479 != side troops 1809100
+  WARNING: defender: participants troops sum 1285313 != side troops 1414698
+[PASS] B00007 PvP_choppie_vs_Solchani_2026-10-10_B00007.json
+  WARNING: attacker: participants troops sum 1141056 != side troops 1611288
+  WARNING: defender: participants troops sum 1279014 != side troops 1827412
+[PASS] B00008 PvP_NSR_vs_0821_2026-10-10_B00008.json
+  WARNING: attacker: participants troops sum 1071251 != side troops 1779812
+  WARNING: defender: participants troops sum 628687 != side troops 939170
+[PASS] B00009 PvP_choppie_vs_KRS_Unknown_2026-10-10_B00009.json
+  WARNING: attacker: participants troops sum 1753320 != side troops 1779288
+[PASS] B00010 PvP_NSR_vs_KRS_Unknown_2026-10-10_B00010.json
+  WARNING: attacker: participants troops sum 1589886 != side troops 1611812
+  WARNING: defender: participants troops sum 755414 != side troops 1855468
+[PASS] B00011 PvP_UNI_Unknown_vs_choppie_2026-10-10_B00011.json
+  WARNING: attacker: participants troops sum 904804 != side troops 1729980
+  WARNING: defender: participants troops sum 1018935 != side troops 1483169
+[PASS] B00012 PvP_Hachuling_vs_DeDe_2026-10-10_B00012.json
+  WARNING: attacker: participants troops sum 1380632 != side troops 1715172
+  WARNING: defender: participants troops sum 1549155 != side troops 1786452
+[PASS] B00013 PvP_choppie_vs_KRS_Unknown_2026-10-10_B00013.json
+  WARNING: attacker: participants troops sum 1000872 != side troops 1779288
+[PASS] B00014 PvP_HeroBoy_vs_choppie_2026-10-10_B00014.json
+  WARNING: attacker: participants troops sum 1268552 != side troops 1855468
+  WARNING: defender: participants troops sum 686110 != side troops 1779288
+[PASS] B00015 PvP_Ajeossi_vs_choppie_2026-10-10_B00015.json
+  WARNING: attacker: participants troops sum 1101469 != side troops 1729980
+  WARNING: defender: participants troops sum 1030161 != side troops 1779288
+[PASS] B00016 PvP_Kuhmuk_Jin_vs_choppie_2026-10-10_B00016.json
+  WARNING: attacker: participants troops sum 646972 != side troops 1549530
+  WARNING: defender: participants troops sum 519428 != side troops 1526560
+[PASS] B00017 PvP_Ajeossi_vs_choppie_2026-10-10_B00017.json
+  WARNING: attacker: participants troops sum 1559558 != side troops 1729980
+  WARNING: defender: participants troops sum 695968 != side troops 1483169
+[PASS] B00018 PvP_Cafe_vs_HeroBoy_2026-10-10_B00018.json
+  WARNING: defender: participants troops sum 775937 != side troops 1544270
+[PASS] B00019 PvP_Cafe_vs_HeroBoy_2026-10-10_B00019.json
+  WARNING: attacker: participants troops sum 1130312 != side troops 1596680
+  WARNING: defender: participants troops sum 344376 != side troops 1235340
+[PASS] B00020 PvP_Zeus666_vs_Solchani_2026-10-10_B00020.json
+  WARNING: attacker: participants troops sum 1514152 != side troops 1742720
+  WARNING: defender: participants troops sum 608382 != side troops 1385685
+[PASS] B00021 PvP_Mari_vs_Solchani_2026-10-10_B00021.json
+  WARNING: attacker: participants troops sum 865490 != side troops 1584820
+  WARNING: defender: participants troops sum 518581 != side troops 834307
+[PASS] B00022 PvP_HeroBoy_vs_Marty_2026-10-10_B00022.json
+  WARNING: attacker: participants troops sum 1702350 != side troops 1855468
+  WARNING: defender: participants troops sum 1298943 != side troops 1498672
+[PASS] B00023 PvP_HeroBoy_vs_Marty_2026-10-10_B00023.json
+  WARNING: defender: participants troops sum 1518201 != side troops 1849516
+[PASS] B00024 PvP_HeroBoy_vs_Marty_2026-10-10_B00024.json
+  WARNING: attacker: participants troops sum 1754644 != side troops 1855468
+  WARNING: defender: participants troops sum 862517 != side troops 1808407
+[PASS] B00025 PvP_HeroBoy_vs_Marty_2026-10-10_B00025.json
+  WARNING: attacker: participants troops sum 1543696 != side troops 1855468
+  WARNING: defender: participants troops sum 1548497 != side troops 1849516
+[PASS] B00026 PvP_HeroBoy_vs_Marty_2026-10-11_B00026.json
+  WARNING: attacker: participants troops sum 1807548 != side troops 1855468
+  WARNING: defender: participants troops sum 1047091 != side troops 1849516

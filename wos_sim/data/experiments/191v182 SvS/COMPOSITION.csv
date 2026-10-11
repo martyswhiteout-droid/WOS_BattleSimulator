@@ -1,0 +1,151 @@
+﻿report_id,side,class,count,share,fc_badge,tier_level,tier_display
+B00002,attacker,Infantry,,,,,Lv. 11.6 / Lv. 11.2 / Lv. 11.6
+B00002,attacker,Lancer,,,,,Lv. 11.6 / Lv. 11.2 / Lv. 11.6
+B00002,attacker,Marksman,667799,,10,,Lv. 11.6 / Lv. 11.2 / Lv. 11.6
+B00002,defender,Infantry,,,,,Lv. 11.9 / Lv. 11.9
+B00002,defender,Lancer,,,,,Lv. 11.9 / Lv. 11.9
+B00002,defender,Marksman,524991,,10,,Lv. 11.9 / Lv. 11.9
+B00003,attacker,Infantry,,,,,Lv. 11.5 / Lv. 11.3 / Lv. 11.3
+B00003,attacker,Lancer,,,,,Lv. 11.5 / Lv. 11.3 / Lv. 11.3
+B00003,attacker,Marksman,601617,,10,,Lv. 11.5 / Lv. 11.3 / Lv. 11.3
+B00003,defender,Infantry,,,,,Lv. 11.9 / Lv. 12.0 / Lv. 11.9
+B00003,defender,Lancer,,,,,Lv. 11.9 / Lv. 12.0 / Lv. 11.9
+B00003,defender,Marksman,504619,,10,,Lv. 11.9 / Lv. 12.0 / Lv. 11.9
+B00004,attacker,Infantry,,,,,Lv. 12.0 / Lv. 11.5 / Lv. 11.9
+B00004,attacker,Lancer,,,,,Lv. 12.0 / Lv. 11.5 / Lv. 11.9
+B00004,attacker,Marksman,736660,,10,,Lv. 12.0 / Lv. 11.5 / Lv. 11.9
+B00004,defender,Infantry,,,,,Lv. 11.6 / Lv. 10.9 / Lv. 11.7
+B00004,defender,Lancer,,,,,Lv. 11.6 / Lv. 10.9 / Lv. 11.7
+B00004,defender,Marksman,671857,,9,,Lv. 11.6 / Lv. 10.9 / Lv. 11.7
+B00005,attacker,Infantry,,,,,Lv. 11.7 / Lv. 11.4 / Lv. 11.7
+B00005,attacker,Lancer,,,,,Lv. 11.7 / Lv. 11.4 / Lv. 11.7
+B00005,attacker,Marksman,672609,,10,,Lv. 11.7 / Lv. 11.4 / Lv. 11.7
+B00005,defender,Infantry,,,,,Lv. 12.0 / Lv. 12.0 / Lv. 12.0
+B00005,defender,Lancer,,,,,Lv. 12.0 / Lv. 12.0 / Lv. 12.0
+B00005,defender,Marksman,651646,,10,,Lv. 12.0 / Lv. 12.0 / Lv. 12.0
+B00006,attacker,Infantry,,,,,Lv. 11.7 / Lv. 11.2 / Lv. 11.5
+B00006,attacker,Lancer,,,,,Lv. 11.7 / Lv. 11.2 / Lv. 11.5
+B00006,attacker,Marksman,723643,,10,,Lv. 11.7 / Lv. 11.2 / Lv. 11.5
+B00006,defender,Infantry,,,,,Lv. 12.0 / Lv. 12.0 / Lv. 12.0
+B00006,defender,Lancer,,,,,Lv. 12.0 / Lv. 12.0 / Lv. 12.0
+B00006,defender,Marksman,551007,,10,,Lv. 12.0 / Lv. 12.0 / Lv. 12.0
+B00007,attacker,Infantry,,,,,Lv. 11.8 / Lv. 11.5 / Lv. 11.7
+B00007,attacker,Lancer,,,,,Lv. 11.8 / Lv. 11.5 / Lv. 11.7
+B00007,attacker,Marksman,644517,,10,,Lv. 11.8 / Lv. 11.5 / Lv. 11.7
+B00007,defender,Infantry,,,,,Lv. 12.0 / Lv. 12.0 / Lv. 12.0
+B00007,defender,Lancer,,,,,Lv. 12.0 / Lv. 12.0 / Lv. 12.0
+B00007,defender,Marksman,578906,,10,,Lv. 12.0 / Lv. 12.0 / Lv. 12.0
+B00008,attacker,Infantry,,,,,"Lv.11.4, Lv.10.9, Lv.11.1"
+B00008,attacker,Lancer,,,,,"Lv.11.4, Lv.10.9, Lv.11.1"
+B00008,attacker,Marksman,,,,,"Lv.11.4, Lv.10.9, Lv.11.1"
+B00008,defender,Infantry,,,,,"Lv.12.0, Lv.12.0"
+B00008,defender,Lancer,,,,,"Lv.12.0, Lv.12.0"
+B00008,defender,Marksman,,,,,"Lv.12.0, Lv.12.0"
+B00009,attacker,Infantry,,,,,"Lv.12.0, Lv.11.9, Lv.11.8"
+B00009,attacker,Lancer,,,,,"Lv.12.0, Lv.11.9, Lv.11.8"
+B00009,attacker,Marksman,,,,,"Lv.12.0, Lv.11.9, Lv.11.8"
+B00009,defender,Infantry,,,,,"Lv.12.0, Lv.12.0, Lv.12.0"
+B00009,defender,Lancer,,,,,"Lv.12.0, Lv.12.0, Lv.12.0"
+B00009,defender,Marksman,,,,,"Lv.12.0, Lv.12.0, Lv.12.0"
+B00010,attacker,Infantry,,,,,"Lv.11.4, Lv.11.3, Lv.11.6"
+B00010,attacker,Lancer,,,,,"Lv.11.4, Lv.11.3, Lv.11.6"
+B00010,attacker,Marksman,,,,,"Lv.11.4, Lv.11.3, Lv.11.6"
+B00010,defender,Infantry,,,,,"Lv.12.0, Lv.12.0, Lv.12.0"
+B00010,defender,Lancer,,,,,"Lv.12.0, Lv.12.0, Lv.12.0"
+B00010,defender,Marksman,,,,,"Lv.12.0, Lv.12.0, Lv.12.0"
+B00011,attacker,Infantry,,,,,"Lv.11.6, Lv.11.3, Lv.11.6"
+B00011,attacker,Lancer,,,,,"Lv.11.6, Lv.11.3, Lv.11.6"
+B00011,attacker,Marksman,,,,,"Lv.11.6, Lv.11.3, Lv.11.6"
+B00011,defender,Infantry,,,,,"Lv.12.0, Lv.12.0, Lv.11.9"
+B00011,defender,Lancer,,,,,"Lv.12.0, Lv.12.0, Lv.11.9"
+B00011,defender,Marksman,,,,,"Lv.12.0, Lv.12.0, Lv.11.9"
+B00012,attacker,Infantry,,,,,"Lv.11.6, Lv.11.4, Lv.11.4"
+B00012,attacker,Lancer,,,,,"Lv.11.6, Lv.11.4, Lv.11.4"
+B00012,attacker,Marksman,,,,,"Lv.11.6, Lv.11.4, Lv.11.4"
+B00012,defender,Infantry,,,,,"Lv.11.9, Lv.11.8, Lv.11.8"
+B00012,defender,Lancer,,,,,"Lv.11.9, Lv.11.8, Lv.11.8"
+B00012,defender,Marksman,,,,,"Lv.11.9, Lv.11.8, Lv.11.8"
+B00013,attacker,Infantry,,,,,"Lv.12.0, Lv.11.9, Lv.11.8"
+B00013,attacker,Lancer,,,,,"Lv.12.0, Lv.11.9, Lv.11.8"
+B00013,attacker,Marksman,,,,,"Lv.12.0, Lv.11.9, Lv.11.8"
+B00013,defender,Infantry,,,,,"Lv.12.0, Lv.12.0, Lv.12.0"
+B00013,defender,Lancer,,,,,"Lv.12.0, Lv.12.0, Lv.12.0"
+B00013,defender,Marksman,,,,,"Lv.12.0, Lv.12.0, Lv.12.0"
+B00014,attacker,Infantry,1015635,0.5473740317806612,10,,Infantry Lv.12.0; Lancer Lv.11.6; Marksman Lv.12.0
+B00014,attacker,Lancer,125558,0.0676691810368058,10,,Infantry Lv.12.0; Lancer Lv.11.6; Marksman Lv.12.0
+B00014,attacker,Marksman,714275,0.3849567871825329,10,,Infantry Lv.12.0; Lancer Lv.11.6; Marksman Lv.12.0
+B00014,defender,Infantry,929939,0.5226466991290898,10,,Infantry Lv.12.0; Lancer Lv.12.0; Marksman Lv.12.0
+B00014,defender,Lancer,221528,0.12450373407790083,10,,Infantry Lv.12.0; Lancer Lv.12.0; Marksman Lv.12.0
+B00014,defender,Marksman,627821,0.35284956679300933,10,,Infantry Lv.12.0; Lancer Lv.12.0; Marksman Lv.12.0
+B00015,attacker,Infantry,872647,0.5044260627290489,9,,Infantry: Lv.11.5 (displayed average); Lancer: Lv.11.1 (displayed average); Marksman: Lv.11.4 (displayed average)
+B00015,attacker,Lancer,232272,0.13426282384767455,9,,Infantry: Lv.11.5 (displayed average); Lancer: Lv.11.1 (displayed average); Marksman: Lv.11.4 (displayed average)
+B00015,attacker,Marksman,625061,0.36131111342327654,9,,Infantry: Lv.11.5 (displayed average); Lancer: Lv.11.1 (displayed average); Marksman: Lv.11.4 (displayed average)
+B00015,defender,Infantry,799681,0.4494387642697528,10,,Infantry: Lv.11.9 (displayed average); Lancer: Lv.12.0 (displayed average); Marksman: Lv.12.0 (displayed average)
+B00015,defender,Lancer,355392,0.1997383222952102,10,,Infantry: Lv.11.9 (displayed average); Lancer: Lv.12.0 (displayed average); Marksman: Lv.12.0 (displayed average)
+B00015,defender,Marksman,624215,0.3508229134350369,10,,Infantry: Lv.11.9 (displayed average); Lancer: Lv.12.0 (displayed average); Marksman: Lv.12.0 (displayed average)
+B00016,attacker,Infantry,795033,0.5130800952546901,10,,Infantry: Lv.11.8 (displayed average); Lancer: Lv.11.6 (displayed average); Marksman: Lv.11.5 (displayed average)
+B00016,attacker,Lancer,112078,0.0723303195162404,10,,Infantry: Lv.11.8 (displayed average); Lancer: Lv.11.6 (displayed average); Marksman: Lv.11.5 (displayed average)
+B00016,attacker,Marksman,642419,0.41458958522906947,9,,Infantry: Lv.11.8 (displayed average); Lancer: Lv.11.6 (displayed average); Marksman: Lv.11.5 (displayed average)
+B00016,defender,Infantry,1048791,0.6870290063934598,10,,Infantry: Lv.11.9 (displayed average); Lancer: Lv.11.9 (displayed average); Marksman: Lv.11.8 (displayed average)
+B00016,defender,Lancer,268395,0.17581686930091187,10,,Infantry: Lv.11.9 (displayed average); Lancer: Lv.11.9 (displayed average); Marksman: Lv.11.8 (displayed average)
+B00016,defender,Marksman,209374,0.13715412430562834,10,,Infantry: Lv.11.9 (displayed average); Lancer: Lv.11.9 (displayed average); Marksman: Lv.11.8 (displayed average)
+B00017,attacker,Infantry,778194,0.4498283217147019,9,,Infantry: Lv.11.6 (displayed average); Lancer: Lv.11.3 (displayed average); Marksman: Lv.11.6 (displayed average)
+B00017,attacker,Lancer,245339,0.14181609035942613,9,,Infantry: Lv.11.6 (displayed average); Lancer: Lv.11.3 (displayed average); Marksman: Lv.11.6 (displayed average)
+B00017,attacker,Marksman,706447,0.40835558792587195,9,,Infantry: Lv.11.6 (displayed average); Lancer: Lv.11.3 (displayed average); Marksman: Lv.11.6 (displayed average)
+B00017,defender,Infantry,899557,0.6065101144913357,10,,Infantry: Lv.12.0 (displayed average); Lancer: Lv.12.0 (displayed average); Marksman: Lv.11.9 (displayed average)
+B00017,defender,Lancer,81804,0.05515487446137291,10,,Infantry: Lv.12.0 (displayed average); Lancer: Lv.12.0 (displayed average); Marksman: Lv.11.9 (displayed average)
+B00017,defender,Marksman,501808,0.3383350110472913,10,,Infantry: Lv.12.0 (displayed average); Lancer: Lv.12.0 (displayed average); Marksman: Lv.11.9 (displayed average)
+B00018,attacker,Infantry,735292,0.5,10,,Infantry: Lv.11.6 (displayed average); Lancer: Lv.11.4 (displayed average); Marksman: Lv.11.4 (displayed average)
+B00018,attacker,Lancer,147057,0.09999904799725823,10,,Infantry: Lv.11.6 (displayed average); Lancer: Lv.11.4 (displayed average); Marksman: Lv.11.4 (displayed average)
+B00018,attacker,Marksman,588235,0.40000095200274177,10,,Infantry: Lv.11.6 (displayed average); Lancer: Lv.11.4 (displayed average); Marksman: Lv.11.4 (displayed average)
+B00018,defender,Infantry,948505,0.6142093027773641,10,,Infantry: Lv.12.0 (displayed average); Marksman: Lv.12.0 (displayed average)
+B00018,defender,Lancer,,,,,Infantry: Lv.12.0 (displayed average); Marksman: Lv.12.0 (displayed average)
+B00018,defender,Marksman,595765,0.3857906972226359,10,,Infantry: Lv.12.0 (displayed average); Marksman: Lv.12.0 (displayed average)
+B00019,attacker,Infantry,798339,0.4999993737004284,10,,Infantry: Lv.11.7 (displayed average); Lancer: Lv.11.6 (displayed average); Marksman: Lv.11.8 (displayed average)
+B00019,attacker,Lancer,170385,0.10671205250895609,10,,Infantry: Lv.11.7 (displayed average); Lancer: Lv.11.6 (displayed average); Marksman: Lv.11.8 (displayed average)
+B00019,attacker,Marksman,627956,0.39328857379061555,10,,Infantry: Lv.11.7 (displayed average); Lancer: Lv.11.6 (displayed average); Marksman: Lv.11.8 (displayed average)
+B00019,defender,Infantry,706079,0.5715665322907054,10,,Infantry: Lv.12.0 (displayed average); Marksman: Lv.12.0 (displayed average)
+B00019,defender,Lancer,,,,,Infantry: Lv.12.0 (displayed average); Marksman: Lv.12.0 (displayed average)
+B00019,defender,Marksman,529261,0.4284334677092946,10,,Infantry: Lv.12.0 (displayed average); Marksman: Lv.12.0 (displayed average)
+B00020,attacker,Infantry,872695,0.5007660439,10,,"Infantry: Lv.11.5 (displayed average), FC10 badge; Lancer: Lv.11.2 (displayed average), FC10 badge; Marksman: Lv.11.4 (displayed average), FC10 badge"
+B00020,attacker,Lancer,198991,0.1141841489,10,,"Infantry: Lv.11.5 (displayed average), FC10 badge; Lancer: Lv.11.2 (displayed average), FC10 badge; Marksman: Lv.11.4 (displayed average), FC10 badge"
+B00020,attacker,Marksman,671034,0.3850498072,10,,"Infantry: Lv.11.5 (displayed average), FC10 badge; Lancer: Lv.11.2 (displayed average), FC10 badge; Marksman: Lv.11.4 (displayed average), FC10 badge"
+B00020,defender,Infantry,729428,0.5264024652,10,,"Infantry: Lv.11.8 (displayed average), FC10 badge; Lancer: Lv.11.4 (displayed average), FC10 badge; Marksman: Lv.11.8 (displayed average), FC10 badge"
+B00020,defender,Lancer,71289,0.0514467574,10,,"Infantry: Lv.11.8 (displayed average), FC10 badge; Lancer: Lv.11.4 (displayed average), FC10 badge; Marksman: Lv.11.8 (displayed average), FC10 badge"
+B00020,defender,Marksman,584968,0.4221507774,10,,"Infantry: Lv.11.8 (displayed average), FC10 badge; Lancer: Lv.11.4 (displayed average), FC10 badge; Marksman: Lv.11.8 (displayed average), FC10 badge"
+B00021,attacker,Infantry,792410,0.5,10,,"Infantry: Lv.11.4 (displayed average), FC10 badge; Lancer: Lv.11.0 (displayed average), FC10 badge; Marksman: Lv.11.4 (displayed average), FC10 badge"
+B00021,attacker,Lancer,158482,0.1,10,,"Infantry: Lv.11.4 (displayed average), FC10 badge; Lancer: Lv.11.0 (displayed average), FC10 badge; Marksman: Lv.11.4 (displayed average), FC10 badge"
+B00021,attacker,Marksman,633928,0.4,10,,"Infantry: Lv.11.4 (displayed average), FC10 badge; Lancer: Lv.11.0 (displayed average), FC10 badge; Marksman: Lv.11.4 (displayed average), FC10 badge"
+B00021,defender,Infantry,587491,0.7041664519,10,,"Infantry: Lv.11.9 (displayed average), FC10 badge; Lancer: not captured; Marksman: Lv.11.9 (displayed average), FC10 badge"
+B00021,defender,Lancer,,,,,"Infantry: Lv.11.9 (displayed average), FC10 badge; Lancer: not captured; Marksman: Lv.11.9 (displayed average), FC10 badge"
+B00021,defender,Marksman,246816,0.2958335481,10,,"Infantry: Lv.11.9 (displayed average), FC10 badge; Lancer: not captured; Marksman: Lv.11.9 (displayed average), FC10 badge"
+B00022,attacker,Infantry,983478,0.5300430942,10,,"Infantry: Lv.12.0 (displayed average), FC10 badge; Lancer: Lv.11.7 (displayed average), FC10 badge; Marksman: Lv.11.9 (displayed average), FC10 badge"
+B00022,attacker,Lancer,223260,0.1203254381,10,,"Infantry: Lv.12.0 (displayed average), FC10 badge; Lancer: Lv.11.7 (displayed average), FC10 badge; Marksman: Lv.11.9 (displayed average), FC10 badge"
+B00022,attacker,Marksman,648730,0.3496314676,10,,"Infantry: Lv.12.0 (displayed average), FC10 badge; Lancer: Lv.11.7 (displayed average), FC10 badge; Marksman: Lv.11.9 (displayed average), FC10 badge"
+B00022,defender,Infantry,952489,0.635555345,10,,"Infantry: Lv.12.0 (displayed average), FC10 badge; Lancer: Lv.12.0 (displayed average), FC10 badge; Marksman: Lv.12.0 (displayed average), FC10 badge"
+B00022,defender,Lancer,142934,0.0953737709,10,,"Infantry: Lv.12.0 (displayed average), FC10 badge; Lancer: Lv.12.0 (displayed average), FC10 badge; Marksman: Lv.12.0 (displayed average), FC10 badge"
+B00022,defender,Marksman,403249,0.2690708841,10,,"Infantry: Lv.12.0 (displayed average), FC10 badge; Lancer: Lv.12.0 (displayed average), FC10 badge; Marksman: Lv.12.0 (displayed average), FC10 badge"
+B00023,attacker,Infantry,990144,0.5336357189,10,,"Infantry: Lv.12.0 (displayed average), FC10 badge; Lancer: Lv.11.7 (displayed average), FC10 badge; Marksman: Lv.11.9 (displayed average), FC10 badge"
+B00023,attacker,Lancer,124494,0.0670957408,10,,"Infantry: Lv.12.0 (displayed average), FC10 badge; Lancer: Lv.11.7 (displayed average), FC10 badge; Marksman: Lv.11.9 (displayed average), FC10 badge"
+B00023,attacker,Marksman,740830,0.3992685403,10,,"Infantry: Lv.12.0 (displayed average), FC10 badge; Lancer: Lv.11.7 (displayed average), FC10 badge; Marksman: Lv.11.9 (displayed average), FC10 badge"
+B00023,defender,Infantry,1306333,0.7063107321,10,,"Infantry: Lv.12.0 (displayed average), FC10 badge; Lancer: Lv.12.0 (displayed average), FC10 badge; Marksman: Lv.12.0 (displayed average), FC10 badge"
+B00023,defender,Lancer,126075,0.0681664825,10,,"Infantry: Lv.12.0 (displayed average), FC10 badge; Lancer: Lv.12.0 (displayed average), FC10 badge; Marksman: Lv.12.0 (displayed average), FC10 badge"
+B00023,defender,Marksman,417108,0.2255227854,10,,"Infantry: Lv.12.0 (displayed average), FC10 badge; Lancer: Lv.12.0 (displayed average), FC10 badge; Marksman: Lv.12.0 (displayed average), FC10 badge"
+B00024,attacker,Infantry,1007258,0.5428592679,10,,"Infantry: Lv.12.0 (displayed average), FC10 badge; Lancer: Lv.11.9 (displayed average), FC10 badge; Marksman: Lv.12.0 (displayed average), FC10 badge"
+B00024,attacker,Lancer,42399,0.0228508387,10,,"Infantry: Lv.12.0 (displayed average), FC10 badge; Lancer: Lv.11.9 (displayed average), FC10 badge; Marksman: Lv.12.0 (displayed average), FC10 badge"
+B00024,attacker,Marksman,805811,0.4342898934,10,,"Infantry: Lv.12.0 (displayed average), FC10 badge; Lancer: Lv.11.9 (displayed average), FC10 badge; Marksman: Lv.12.0 (displayed average), FC10 badge"
+B00024,defender,Infantry,1002051,0.5541070124,10,,"Infantry: Lv.12.0 (displayed average), FC10 badge; Lancer: Lv.12.0 (displayed average), FC10 badge; Marksman: Lv.12.0 (displayed average), FC10 badge"
+B00024,defender,Lancer,164334,0.0908722428,10,,"Infantry: Lv.12.0 (displayed average), FC10 badge; Lancer: Lv.12.0 (displayed average), FC10 badge; Marksman: Lv.12.0 (displayed average), FC10 badge"
+B00024,defender,Marksman,642022,0.3550207448,10,,"Infantry: Lv.12.0 (displayed average), FC10 badge; Lancer: Lv.12.0 (displayed average), FC10 badge; Marksman: Lv.12.0 (displayed average), FC10 badge"
+B00025,attacker,Infantry,1024803,0.5523151033,10,,"Infantry: Lv.12.0 (displayed average), FC10 badge; Lancer: Lv.11.9 (displayed average), FC10 badge; Marksman: Lv.12.0 (displayed average), FC10 badge"
+B00025,attacker,Lancer,130236,0.0701903778,10,,"Infantry: Lv.12.0 (displayed average), FC10 badge; Lancer: Lv.11.9 (displayed average), FC10 badge; Marksman: Lv.12.0 (displayed average), FC10 badge"
+B00025,attacker,Marksman,700429,0.3774945189,10,,"Infantry: Lv.12.0 (displayed average), FC10 badge; Lancer: Lv.11.9 (displayed average), FC10 badge; Marksman: Lv.12.0 (displayed average), FC10 badge"
+B00025,defender,Infantry,1421567,0.7686156811,10,,"Infantry: Lv.12.0 (displayed average), FC10 badge; Lancer: Lv.12.0 (displayed average), FC10 badge; Marksman: Lv.11.9 (displayed average), FC10 badge"
+B00025,defender,Lancer,79874,0.0431864336,10,,"Infantry: Lv.12.0 (displayed average), FC10 badge; Lancer: Lv.12.0 (displayed average), FC10 badge; Marksman: Lv.11.9 (displayed average), FC10 badge"
+B00025,defender,Marksman,348075,0.1881978853,10,,"Infantry: Lv.12.0 (displayed average), FC10 badge; Lancer: Lv.12.0 (displayed average), FC10 badge; Marksman: Lv.11.9 (displayed average), FC10 badge"
+B00026,attacker,Infantry,,0.5291,10,,"Infantry: Lv.12.0 (displayed average), FC10 badge; Lancer: Lv.12.0 (displayed average), FC10 badge; Marksman: Lv.12.0 (displayed average), FC10 badge"
+B00026,attacker,Lancer,,0.0472,10,,"Infantry: Lv.12.0 (displayed average), FC10 badge; Lancer: Lv.12.0 (displayed average), FC10 badge; Marksman: Lv.12.0 (displayed average), FC10 badge"
+B00026,attacker,Marksman,,0.4236,10,,"Infantry: Lv.12.0 (displayed average), FC10 badge; Lancer: Lv.12.0 (displayed average), FC10 badge; Marksman: Lv.12.0 (displayed average), FC10 badge"
+B00026,defender,Infantry,,0.7286,10,,"Infantry: Lv.12.0 (displayed average), FC10 badge; Lancer: Lv.12.0 (displayed average), FC10 badge; Marksman: Lv.11.9 (displayed average), FC10 badge"
+B00026,defender,Lancer,,0.0317,10,,"Infantry: Lv.12.0 (displayed average), FC10 badge; Lancer: Lv.12.0 (displayed average), FC10 badge; Marksman: Lv.11.9 (displayed average), FC10 badge"
+B00026,defender,Marksman,,0.2395,10,,"Infantry: Lv.12.0 (displayed average), FC10 badge; Lancer: Lv.12.0 (displayed average), FC10 badge; Marksman: Lv.11.9 (displayed average), FC10 badge"

@@ -1,0 +1,143 @@
+{
+  "collector_schema_version": 1,
+  "kind": "screenshot_collection_metadata_not_canonical_battle_json",
+  "report_id": "B00020",
+  "title": "Zeus vs Solchani",
+  "created_at": "2026-10-11T14:11:56.534Z",
+  "saved_at": "2026-10-11T14:13:10.200Z",
+  "next_image_serial": 15,
+  "user_authored_comments": "",
+  "user_authored_processing_instructions": "",
+  "screenshots": [
+    {
+      "id": "S0002",
+      "file": "S0002.png",
+      "extension": "png",
+      "order": 1,
+      "width": 419,
+      "height": 651,
+      "sha256": "c436c68886eaf12eae7ac127f863dd3f38b0e3b8130967deb019b2f964af8ea6",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0003",
+      "file": "S0003.png",
+      "extension": "png",
+      "order": 2,
+      "width": 419,
+      "height": 651,
+      "sha256": "82810d3307f926b1657035ae2f9011da8b3d00f9e1897c932c110d45ac8f87e1",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0004",
+      "file": "S0004.png",
+      "extension": "png",
+      "order": 3,
+      "width": 419,
+      "height": 651,
+      "sha256": "277cf741fe4866b4378d30e590f40db386b1d275dabf4dc9e162574dd29555ef",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0005",
+      "file": "S0005.png",
+      "extension": "png",
+      "order": 4,
+      "width": 419,
+      "height": 651,
+      "sha256": "cb79799b3920705edf883dc8629a8cb498dcba7f0ae1e6eb0e6dbbe05a155b6e",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0006",
+      "file": "S0006.png",
+      "extension": "png",
+      "order": 5,
+      "width": 419,
+      "height": 651,
+      "sha256": "dc6dc1a5e32b6f3f87081e703e499c3c38ebc41fe1825e69da2e76c049d7826c",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0007",
+      "file": "S0007.png",
+      "extension": "png",
+      "order": 6,
+      "width": 419,
+      "height": 651,
+      "sha256": "634ebe07e4289713fad6d38333ee037488c0c14445759b8f1a8ce7f5443aa9bf",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0008",
+      "file": "S0008.png",
+      "extension": "png",
+      "order": 7,
+      "width": 419,
+      "height": 651,
+      "sha256": "22b65b3c2e2da8b147626128e01439a0654e9dcbac783ec563043d8de85f2cbd",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0009",
+      "file": "S0009.png",
+      "extension": "png",
+      "order": 8,
+      "width": 419,
+      "height": 651,
+      "sha256": "681e92b147f9ef727b0a8c37930dce614490af4c32e549016c07955318b69702",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0010",
+      "file": "S0010.png",
+      "extension": "png",
+      "order": 9,
+      "width": 419,
+      "height": 651,
+      "sha256": "341442fb4b0cb93c926ff7b966fb3aa4b6ecb6bb5dff3352a3f7e636917a33d7",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0011",
+      "file": "S0011.png",
+      "extension": "png",
+      "order": 10,
+      "width": 419,
+      "height": 651,
+      "sha256": "1ac1a9e139f1f617667a5fc1715d1dec449365afe76795a8c7990a217cd33717",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0012",
+      "file": "S0012.png",
+      "extension": "png",
+      "order": 11,
+      "width": 419,
+      "height": 651,
+      "sha256": "3fe4bc3edd231e3cf9b1d27c809724101d634397d1252799d897e28ee0bc0c94",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0013",
+      "file": "S0013.png",
+      "extension": "png",
+      "order": 12,
+      "width": 419,
+      "height": 651,
+      "sha256": "22e9049770ed8b50367a48526f3c8e97b17eb0c3ee26e48db585ae7b1b9c47d3",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0014",
+      "file": "S0014.png",
+      "extension": "png",
+      "order": 13,
+      "width": 419,
+      "height": 651,
+      "sha256": "45d503283f5e1fbfa92d09eef3b1c0c383f196ba0560a62e449b8c67edc0c67e",
+      "user_authored_anecdote": ""
+    }
+  ]
+}

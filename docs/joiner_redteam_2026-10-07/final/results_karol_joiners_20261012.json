@@ -1,0 +1,146 @@
+{
+ "KR": {
+  "en-Atk-25 Elif/Ursar": {
+   "hero": "Elif",
+   "robust": 0.11429840338886499,
+   "pct": 12.108661101971219
+  },
+  "Wu Ming Inf DT-25": {
+   "hero": "Wu Ming",
+   "robust": 0.08998062409587115,
+   "pct": 9.415308329457828
+  },
+  "en-Def-25 Ligeia/Hendrik/Estrella": {
+   "hero": "Ligeia",
+   "robust": 0.14874232297167123,
+   "pct": 16.037394897191916
+  },
+  "Nora (I+M DT-15, DD+15)": {
+   "hero": "Nora",
+   "robust": 0.1245269547786827,
+   "pct": 13.261254936939482
+  },
+  "DD+25 Jessie/Jasser/Jeronimo": {
+   "hero": "Jessie",
+   "robust": 0.10606159046957597,
+   "pct": 11.189035624681765
+  },
+  "Atk+25 Seo-yoon/Rufus/Magnus/Bradley/Viveca": {
+   "hero": "Seo-yoon",
+   "robust": 0.131184458855773,
+   "pct": 14.017807785948321
+  },
+  "Lynn DD+50 40%/turn": {
+   "hero": "Lynn",
+   "robust": 0.08613343233807891,
+   "pct": 8.995175341355788
+  },
+  "Leth+25 Hank/Hervor/Blanchette": {
+   "hero": "Hank",
+   "robust": 0.14874232297167134,
+   "pct": 16.037394897191938
+  },
+  "Gwen target +25 (all-enemy, OPEN)": {
+   "hero": "Gwen",
+   "robust": 0.14874232297167134,
+   "pct": 16.037394897191938
+  },
+  "Mia L5 target curse (EV x1.25 all damage, lab-based)": {
+   "hero": "Mia",
+   "robust": 0.14874232297167134,
+   "pct": 16.037394897191938
+  },
+  "Inf Def+30 Gisela/Gatot": {
+   "hero": "Gisela",
+   "robust": 0.13506860833014278,
+   "pct": 14.461531180266363
+  },
+  "en-Leth-20 Cara/Lloyd/Fred": {
+   "hero": "Cara",
+   "robust": 0.1215476430772866,
+   "pct": 12.924316526296241
+  },
+  "DT-20 Karol/Sergey/Bahiti (= Xura wording)": {
+   "hero": "Sergey",
+   "robust": 0.08852669353517229,
+   "pct": 9.25634166012217
+  },
+  "HP+25 Eleonora/Patrick/Seigel": {
+   "hero": "Eleonora",
+   "robust": 0.12154764307728638,
+   "pct": 12.92431652629622
+  }
+ },
+ "KG": {
+  "en-Atk-25 Elif/Ursar": {
+   "hero": "Elif",
+   "robust": 0.1141371559370219,
+   "pct": 12.090585323414782
+  },
+  "Wu Ming Inf DT-25": {
+   "hero": "Wu Ming",
+   "robust": 0.09120497605388234,
+   "pct": 9.549353218763867
+  },
+  "en-Def-25 Ligeia/Hendrik/Estrella": {
+   "hero": "Ligeia",
+   "robust": 0.14874864491280926,
+   "pct": 16.038128481091096
+  },
+  "Nora (I+M DT-15, DD+15)": {
+   "hero": "Nora",
+   "robust": 0.1245965607486138,
+   "pct": 13.269138870826236
+  },
+  "DD+25 Jessie/Jasser/Jeronimo": {
+   "hero": "Jessie",
+   "robust": 0.10601920235253909,
+   "pct": 11.184322630714671
+  },
+  "Atk+25 Seo-yoon/Rufus/Magnus/Bradley/Viveca": {
+   "hero": "Seo-yoon",
+   "robust": 0.13111501639959872,
+   "pct": 14.009890384233149
+  },
+  "Lynn DD+50 40%/turn": {
+   "hero": "Lynn",
+   "robust": 0.08612634609779529,
+   "pct": 8.994402978090154
+  },
+  "Leth+25 Hank/Hervor/Blanchette": {
+   "hero": "Hank",
+   "robust": 0.1487486449128096,
+   "pct": 16.038128481091142
+  },
+  "Gwen target +25 (all-enemy, OPEN)": {
+   "hero": "Gwen",
+   "robust": 0.14874864491280942,
+   "pct": 16.038128481091118
+  },
+  "Mia L5 target curse (EV x1.25 all damage, lab-based)": {
+   "hero": "Mia",
+   "robust": 0.14874864491280942,
+   "pct": 16.038128481091118
+  },
+  "Inf Def+30 Gisela/Gatot": {
+   "hero": "Gisela",
+   "robust": 0.1379520812044432,
+   "pct": 14.792054198645687
+  },
+  "en-Leth-20 Cara/Lloyd/Fred": {
+   "hero": "Cara",
+   "robust": 0.12155837242887901,
+   "pct": 12.925528137491483
+  },
+  "DT-20 Karol/Sergey/Bahiti (= Xura wording)": {
+   "hero": "Sergey",
+   "robust": 0.08856811570474915,
+   "pct": 9.260867388565863
+  },
+  "HP+25 Eleonora/Patrick/Seigel": {
+   "hero": "Eleonora",
+   "robust": 0.12155837242887901,
+   "pct": 12.925528137491483
+  }
+ }
+}

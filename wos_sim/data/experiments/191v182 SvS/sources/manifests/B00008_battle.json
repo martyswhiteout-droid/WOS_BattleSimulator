@@ -1,0 +1,133 @@
+{
+  "collector_schema_version": 1,
+  "kind": "screenshot_collection_metadata_not_canonical_battle_json",
+  "report_id": "B00008",
+  "title": "NSR vs 0821 Solchani",
+  "created_at": "2026-10-11T11:34:26.758Z",
+  "saved_at": "2026-10-11T11:36:00.500Z",
+  "next_image_serial": 14,
+  "user_authored_comments": "",
+  "user_authored_processing_instructions": "",
+  "screenshots": [
+    {
+      "id": "S0002",
+      "file": "S0002.png",
+      "extension": "png",
+      "order": 1,
+      "width": 419,
+      "height": 651,
+      "sha256": "986148fe3cd0f72940ee99af733e626df9ccae5a25f9a58cf30b8d219b43e2c5",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0003",
+      "file": "S0003.png",
+      "extension": "png",
+      "order": 2,
+      "width": 419,
+      "height": 651,
+      "sha256": "9444d92650729d94f64d8cb3a8ff90209243ea9a9e00589ad88828e03d8bc3da",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0004",
+      "file": "S0004.png",
+      "extension": "png",
+      "order": 3,
+      "width": 419,
+      "height": 651,
+      "sha256": "6a1aaa9635b80dfad6ae5bd6faec18134e4058c02b1e60780270022354489e2c",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0005",
+      "file": "S0005.png",
+      "extension": "png",
+      "order": 4,
+      "width": 419,
+      "height": 651,
+      "sha256": "78d54c93ea70138bda180cb37161719607c8e824039f279a44bc4b3844b0f85a",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0006",
+      "file": "S0006.png",
+      "extension": "png",
+      "order": 5,
+      "width": 419,
+      "height": 651,
+      "sha256": "b53f3a79f1a54787b655932c61b4f8c7bc1b9a9a3e004aa53e03ded9778f14e2",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0007",
+      "file": "S0007.png",
+      "extension": "png",
+      "order": 6,
+      "width": 419,
+      "height": 651,
+      "sha256": "29a86a79af17376c3d7126284204bb6f4fd358a02f446de910bd01f508452022",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0008",
+      "file": "S0008.png",
+      "extension": "png",
+      "order": 7,
+      "width": 419,
+      "height": 651,
+      "sha256": "b87f01fa46cd9753133d83422c99bedf0270078f2c2ea4be6cc7cdb0aa4fcf99",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0009",
+      "file": "S0009.png",
+      "extension": "png",
+      "order": 8,
+      "width": 419,
+      "height": 651,
+      "sha256": "859fe4cb3f08eb65a708bf04359a25857ce84c5a44c574be88827e5bf6a4613e",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0010",
+      "file": "S0010.png",
+      "extension": "png",
+      "order": 9,
+      "width": 419,
+      "height": 651,
+      "sha256": "f64493fe76a4b860182c92cb184057b9fea0b7868586520dc042f264cae5c3c5",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0011",
+      "file": "S0011.png",
+      "extension": "png",
+      "order": 10,
+      "width": 419,
+      "height": 651,
+      "sha256": "63e9d0d3e89719a2b6a0082bc70087bc5cd3f7c0e272b1e0b320b5808a493566",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0012",
+      "file": "S0012.png",
+      "extension": "png",
+      "order": 11,
+      "width": 419,
+      "height": 651,
+      "sha256": "70508fd5211962b81cd1000d18aa17786e62e5024d7167efcc87704bc16c14ba",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0013",
+      "file": "S0013.png",
+      "extension": "png",
+      "order": 12,
+      "width": 419,
+      "height": 651,
+      "sha256": "a3a17e1cb53e08d46dc7b3adf649cb0c7127622bf506e690d553a3b25fd4331f",
+      "user_authored_anecdote": ""
+    }
+  ]
+}

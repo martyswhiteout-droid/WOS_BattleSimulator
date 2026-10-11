@@ -1,0 +1,133 @@
+{
+  "collector_schema_version": 1,
+  "kind": "screenshot_collection_metadata_not_canonical_battle_json",
+  "report_id": "B00004",
+  "title": "NSR vs Hachuling",
+  "created_at": "2026-10-11T11:19:44.699Z",
+  "saved_at": "2026-10-11T16:17:11.166Z",
+  "next_image_serial": 17,
+  "user_authored_comments": "",
+  "user_authored_processing_instructions": "",
+  "screenshots": [
+    {
+      "id": "S0004",
+      "file": "S0004.png",
+      "extension": "png",
+      "order": 1,
+      "width": 419,
+      "height": 651,
+      "sha256": "25071ae76b46f57710c6fc2294a01154a11b1e03557133f53f45e168881f59bd",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0005",
+      "file": "S0005.png",
+      "extension": "png",
+      "order": 2,
+      "width": 419,
+      "height": 651,
+      "sha256": "645aa93d91452bc51b916a0a078e9f0e5d13637f77f7b343e3c12aa3a1d69773",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0006",
+      "file": "S0006.png",
+      "extension": "png",
+      "order": 3,
+      "width": 419,
+      "height": 651,
+      "sha256": "ccf7af55d49cd3e1141eff0866974603f14361a769cdf001a8510a10cc728115",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0007",
+      "file": "S0007.png",
+      "extension": "png",
+      "order": 4,
+      "width": 419,
+      "height": 651,
+      "sha256": "f29db3f4aa8d6fa6874e1c6a5f5b45b7077806d4fb8762fc7dd4b4eb58875d50",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0008",
+      "file": "S0008.png",
+      "extension": "png",
+      "order": 5,
+      "width": 419,
+      "height": 651,
+      "sha256": "6c1943679e390c3bf6280aa0680ded9441dab5baa5d2745c9474ad2297db7050",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0009",
+      "file": "S0009.png",
+      "extension": "png",
+      "order": 6,
+      "width": 419,
+      "height": 651,
+      "sha256": "53104ffcc37cba8d304e3e148604815862d30175110843b1dfef0091b19612e3",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0010",
+      "file": "S0010.png",
+      "extension": "png",
+      "order": 7,
+      "width": 419,
+      "height": 651,
+      "sha256": "dc285da45dafbd1bb8317577d91eae988960262c0ecebb8dd10e2b6858a24999",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0011",
+      "file": "S0011.png",
+      "extension": "png",
+      "order": 8,
+      "width": 419,
+      "height": 651,
+      "sha256": "1f154c96ca3e283de87ee99fd46dacda1832c591955f23af9372cbb3d2dc45b6",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0012",
+      "file": "S0012.png",
+      "extension": "png",
+      "order": 9,
+      "width": 419,
+      "height": 651,
+      "sha256": "cdfd5a5d7b3ae2da7e9d267dd1610cf1ff8e6a6382eda06e4645111844156b34",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0013",
+      "file": "S0013.png",
+      "extension": "png",
+      "order": 10,
+      "width": 419,
+      "height": 651,
+      "sha256": "6a1d80dfa6c00f6a46420e533e3afd9398832510b6a6151af7075a6a8e59d502",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0014",
+      "file": "S0014.png",
+      "extension": "png",
+      "order": 11,
+      "width": 419,
+      "height": 651,
+      "sha256": "6f60d15326cb1a2020c0d1025103af126c2a4cb38dae16c3da7f92757898213b",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0015",
+      "file": "S0015.png",
+      "extension": "png",
+      "order": 12,
+      "width": 419,
+      "height": 651,
+      "sha256": "61f18a1d8ac312ef58ac75ab35a2230ca883a89dfb926e3a1fe74aeff5842700",
+      "user_authored_anecdote": ""
+    }
+  ]
+}

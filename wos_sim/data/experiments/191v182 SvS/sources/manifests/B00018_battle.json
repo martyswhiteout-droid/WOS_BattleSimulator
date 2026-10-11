@@ -1,0 +1,133 @@
+{
+  "collector_schema_version": 1,
+  "kind": "screenshot_collection_metadata_not_canonical_battle_json",
+  "report_id": "B00018",
+  "title": "Cafe vs Hero Boy",
+  "created_at": "2026-10-11T14:08:35.718Z",
+  "saved_at": "2026-10-11T14:10:15.823Z",
+  "next_image_serial": 15,
+  "user_authored_comments": "",
+  "user_authored_processing_instructions": "",
+  "screenshots": [
+    {
+      "id": "S0003",
+      "file": "S0003.png",
+      "extension": "png",
+      "order": 1,
+      "width": 419,
+      "height": 651,
+      "sha256": "e0fa796315782ac0a66a4e0ff6ea33359142237e3b2af4c8503e8fe5a891991b",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0004",
+      "file": "S0004.png",
+      "extension": "png",
+      "order": 2,
+      "width": 419,
+      "height": 651,
+      "sha256": "66603edb0318996f0759ba25995f990b3cbc29380c83ddbc3ae06cc2f5a6bc99",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0005",
+      "file": "S0005.png",
+      "extension": "png",
+      "order": 3,
+      "width": 419,
+      "height": 651,
+      "sha256": "61aade8455fc3d3b3160bd15892e420850951ceac712342d42cc1f3457914279",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0006",
+      "file": "S0006.png",
+      "extension": "png",
+      "order": 4,
+      "width": 419,
+      "height": 651,
+      "sha256": "8fa4f9d6e195f1201508aa00b44c27c5147e489c3fec7bc41d245139a28bc21b",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0007",
+      "file": "S0007.png",
+      "extension": "png",
+      "order": 5,
+      "width": 419,
+      "height": 651,
+      "sha256": "7cd291d0ba9997754a8d5b17c3e619a0ea44595fa4dbbac1013851daab67f7b4",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0008",
+      "file": "S0008.png",
+      "extension": "png",
+      "order": 6,
+      "width": 419,
+      "height": 651,
+      "sha256": "51eac4a3bb4ee019ecfb92fb0cd5ef2bc381f59117fc58e106149f6db8470317",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0009",
+      "file": "S0009.png",
+      "extension": "png",
+      "order": 7,
+      "width": 419,
+      "height": 651,
+      "sha256": "349a6a1293aa114f594de227a34209f50bedeb74c5c60b04bbeffd0250c7ad57",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0010",
+      "file": "S0010.png",
+      "extension": "png",
+      "order": 8,
+      "width": 419,
+      "height": 651,
+      "sha256": "908bf871149b4a2a7c5beedc4b9f2a85543ed00f9328aa11396aecd1190e912e",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0011",
+      "file": "S0011.png",
+      "extension": "png",
+      "order": 9,
+      "width": 419,
+      "height": 651,
+      "sha256": "a37f64ddb821b05a313a5528989c226800bf5720446404bfbea1dfa5b8d7658e",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0012",
+      "file": "S0012.png",
+      "extension": "png",
+      "order": 10,
+      "width": 419,
+      "height": 651,
+      "sha256": "fffc21f58b56486ce447ac5477ca69108db1463316d8f13460ed30e1d639509b",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0013",
+      "file": "S0013.png",
+      "extension": "png",
+      "order": 11,
+      "width": 419,
+      "height": 651,
+      "sha256": "ea03169c80a4d0b20a6e73cebab7b9e04c776a468e29cbf49a382ef500916f88",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0014",
+      "file": "S0014.png",
+      "extension": "png",
+      "order": 12,
+      "width": 419,
+      "height": 651,
+      "sha256": "6eb37412b09d17c10be1b17f198f1168ed00f9af2b65f1bfba0695a2af8b1618",
+      "user_authored_anecdote": ""
+    }
+  ]
+}

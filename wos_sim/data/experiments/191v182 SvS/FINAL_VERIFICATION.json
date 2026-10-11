@@ -1,0 +1,18 @@
+{
+  "reports": 25,
+  "canonical_errors": 0,
+  "warnings": 45,
+  "warning_kind": "partial participant troop sums",
+  "source_image_references": 321,
+  "captain_skill_rows": 450,
+  "joiner_first_hero_rows": 279,
+  "joiner_first_hero_unknown_rows": 95,
+  "stats_cells": 600,
+  "new_type2_index_records": 25,
+  "deterministic_rows": 302,
+  "deterministic_rows_unchanged": true,
+  "non_type1_records": 57,
+  "source_hashes_verified": true,
+  "installed_files_match_staging": true,
+  "production_or_mechanics_changes": false
+}

@@ -1,0 +1,329 @@
+﻿report_id,side,visible_order,player,is_captain,flag_hero,troops,kills,power_loss
+B00002,attacker,1,,True,Hank,274812,47174,-17121108
+B00002,attacker,2,,False,Blanchette,193030,27527,-10810074
+B00002,attacker,3,[191]无声Naara,False,Mia,230724,28376,-13163050
+B00002,attacker,4,,False,Jessie,238872,34947,-14882046
+B00002,attacker,5,[191]Rhea,False,Jessie,213730,26285,-12193526
+B00002,attacker,6,,False,,194260,27702,-10878874
+B00002,attacker,7,[191]AimeTT1,False,,182010,21596,-9186242
+B00002,attacker,8,,False,,,,
+B00002,defender,1,[KRS]솔찬이,True,Seigel,78335,36427,-2186908
+B00002,defender,2,[KRS]콩나물,False,Elif,197353,73771,-5330032
+B00002,defender,3,,False,,61353,31253,-1739416
+B00002,defender,4,,False,,198434,60149,-5220562
+B00002,defender,5,[KRS]Rion,False,Ligeia,166342,45787,-4330562
+B00002,defender,6,,False,Wu Ming,47362,24097,-1342298
+B00003,attacker,1,[191]choppie,True,Seigel,261288,27706,-16278456
+B00003,attacker,2,[191]Tofu bro,False,Jessie,199250,17614,-12413542
+B00003,attacker,3,[191]八月moon,False,Jessie,184130,13580,-8842123
+B00003,attacker,4,,False,Jessie,252480,26504,-15464572
+B00003,attacker,5,,False,Mia,193660,17067,-10031884
+B00003,attacker,6,,False,,229757,16887,-11901568
+B00003,attacker,7,[191]Hoedrchmalauf,False,,189010,16657,-9790940
+B00003,attacker,8,[191]pkun,False,,101713,9051,
+B00003,defender,1,[KRS]솔찬이,True,Seigel,97259,11766,-1009972
+B00003,defender,2,[KRS]콩나물,False,Elif,67667,18153,-736564
+B00003,defender,3,,False,Ligeia,242668,77771,-6901772
+B00003,defender,4,,False,Nora,244445,57821,-2760958
+B00003,defender,5,,False,Wu Ming,180455,76995,-2924362
+B00004,attacker,1,,True,Hank,274812,37141,-17121108
+B00004,attacker,2,[RFJ]Hathor,False,Blanchette,213770,24790,-13317960
+B00004,attacker,3,,False,Jessie,247428,28693,-15414978
+B00004,attacker,4,[RFJ]Nik,False,Mia,199910,22861,-12424750
+B00004,attacker,5,[RFJ]marimari,False,Hendrik,253668,29415,-15803730
+B00004,defender,1,[UNI]Hachuling,True,Seigel,275172,96185,-6673932
+B00004,defender,2,[UNI]호빵맨,False,Blanchette,13799,10976,-128872
+B00004,defender,3,[UNI]CAHA,False,Blanchette,12913,8136,-95457
+B00004,defender,4,[UNI]안프로,False,Blanchette,15544,10280,-120620
+B00004,defender,5,,False,Jessie,12761,8439,-99012
+B00004,defender,6,[UNI]Artur323,False,,16770,13339,
+B00005,attacker,1,[191]童虎Marty 191,True,Seigel,261516,23507,-16292696
+B00005,attacker,2,[191]Tofu bro,False,Jessie,199250,17901,-12413364
+B00005,attacker,3,,False,Gwen,218890,19414,-13407254
+B00005,attacker,4,[191]Bae,False,Jessie,255804,22983,-15936696
+B00005,defender,1,[KRS]솔찬이,True,Seigel,279879,67755,-5152922
+B00005,defender,2,,False,Nora,224161,79770,-3072458
+B00005,defender,3,[KRS]C_O_R_E_A,False,Jessie,206367,71246,-2589188
+B00005,defender,4,[KRS]DingDing,False,Bradley,119203,42616,-1499828
+B00005,defender,5,[KRS]판아부지,False,Seo-yoon,191803,67991,-2394278
+B00005,defender,6,,False,,253242,90541,-3186022
+B00005,defender,7,[KRS]DIÄNKÄ,False,,205449,68444,-2830734
+B00005,defender,8,[KRS]Keroro,False,,182741,57007,-2796558
+B00006,attacker,1,[191]JAMac8,True,Seigel,276600,43370,-17232180
+B00006,attacker,2,[191]pkun,False,Hendrik,173330,22891,-9888706
+B00006,attacker,3,[191]无声Naara,False,Mia,230724,30471,-13163050
+B00006,attacker,4,[191]Sosodz,False,Jessie,207830,31392,-12679079
+B00006,attacker,5,[191]有来有去sens,False,Jessie,199265,25755,-10273435
+B00006,attacker,6,,False,,203890,31959,-12702614
+B00006,attacker,7,[191]ChazFer,False,,240840,36638,-14751610
+B00006,attacker,8,[191]Juriuri,False,,,,
+B00006,defender,1,[KRS]솔찬이,True,Seigel,197172,50581,-7776464
+B00006,defender,2,,False,Nora,174847,87132,-5644914
+B00006,defender,3,[KRS]C_O_R_E_A,False,Jessie,164808,82464,-5035442
+B00006,defender,4,[KRS]DingDing,False,Bradley,95132,49083,-2916708
+B00006,defender,5,[KRS]판아부지,False,Seo-yoon,153377,78732,-4678552
+B00006,defender,6,,False,,202106,104281,-6196180
+B00006,defender,7,[KRS]DIÄNKÄ,False,,160016,74708,-5166450
+B00006,defender,8,[KRS]Keroro,False,,137855,57121,-4759898
+B00007,attacker,1,[191]choppie,True,Seigel,261288,31120,-16278456
+B00007,attacker,2,,False,Mia,238104,28349,-14834164
+B00007,attacker,3,[191]Bae,False,Jessie,255804,30457,-15936696
+B00007,attacker,4,[191]pkun,False,Hendrik,173330,17348,-9888706
+B00007,attacker,5,[191]熊猫小子@_@panda,False,Jessie,212530,21038,-11009276
+B00007,defender,1,[KRS]솔찬이,True,Seigel,86406,11015,-1344612
+B00007,defender,2,,False,Wu Ming,209694,73847,-3953024
+B00007,defender,3,[KRS]Rion,False,Ligeia,128261,56237,-2462986
+B00007,defender,4,[KRS]DingDing,False,Bradley,127025,48515,-2354940
+B00007,defender,5,[KRS]C_O_R_E_A,False,Jessie,171289,58922,-3099158
+B00007,defender,6,[KRS]판아부지,False,,143017,44024,-2526888
+B00007,defender,7,,False,,170001,70647,-3361352
+B00007,defender,8,,False,,243321,60286,-4127642
+B00007,defender,9,[KRS]DIÄNKÄ,False,,,,
+B00008,attacker,1,[191]NSR!,True,Ursar,274812,54450,-17121108
+B00008,attacker,2,[191]无声Naara,False,Mia,230724,34703,-13163050
+B00008,attacker,3,[191]pkun,False,Hendrik,173330,26070,-9888706
+B00008,attacker,4,[191]EMo,False,Hendrik,203375,30252,-10534936
+B00008,attacker,5,[191]Hoerdochmalauf,False,Jessie,189010,28116,-9790940
+B00008,attacker,6,[191]AimeTT1,False,,,,
+B00008,defender,1,[KRS]신랑 0821,True,Seigel,99263,75578,-5093470
+B00008,defender,2,[KRS]moji,False,Ligeia,120254,91541,-6170548
+B00008,defender,3,[KRS]DIANKA,False,Jessie,120141,91457,-6164852
+B00008,defender,4,[KRS]Keroro,False,Jessie,82639,56453,-4340886
+B00008,defender,5,[KRS]C_O_R_E_A,False,Jessie,206390,94504,-11564304
+B00009,attacker,1,[RFJ]choppie,True,Seigel,279288,103759,-15887212
+B00009,attacker,2,[RFJ]致命一根草DG,False,Jasser,267156,99241,-15196750
+B00009,attacker,3,[RFJ]Lazy Melon,False,Blanchette,200760,63210,-10678826
+B00009,attacker,4,[RFJ]urimari,False,Hendrik,253668,94231,-14429570
+B00009,attacker,5,,False,Jessie,252972,93972,-14389698
+B00009,attacker,6,[RFJ]Lacus Annevy,False,,254808,94480,-14431694
+B00009,attacker,7,[RFJ]Kanroji,False,,244668,90887,-13917464
+B00009,attacker,8,[RFJ]Blatti,False,,,,
+B00009,defender,1,,True,Seigel,285417,85161,-17781666
+B00009,defender,2,,False,Wu Ming,246925,80917,-15383828
+B00009,defender,3,[KRS]콩나물,False,Ligeia,262423,94165,-16349300
+B00009,defender,4,,False,Wu Ming,240335,64804,-14973004
+B00009,defender,5,[KRS]C_O_R_E_A,False,Jessie,212277,74729,-13225044
+B00009,defender,6,,False,,242457,87121,-15105258
+B00009,defender,7,[KRS]The Assassin,False,,162595,8855,-10129980
+B00009,defender,8,[KRS]DingDing,False,,203039,72856,-12649570
+B00010,attacker,1,[191]NSR!,True,Hank,256812,17759,-15999708
+B00010,attacker,2,[191]pkun,False,Mia,177735,9360,-10140052
+B00010,attacker,3,[191]wassim,False,Wu Ming,228732,13657,-13609860
+B00010,attacker,4,[191]Hero!,False,Estrella,124007,7697,-7595860
+B00010,attacker,5,[191]八月moon,False,Jessie,184130,8011,-8842123
+B00010,attacker,6,,False,,205030,12587,-11482074
+B00010,attacker,7,,False,,207180,12719,-11602400
+B00010,attacker,8,,False,,206260,12663,
+B00010,defender,1,,True,Seigel,60762,27874,-393024
+B00010,defender,2,[KRS]콩나물,False,Ligeia,208074,72777,-1480604
+B00010,defender,3,,False,Ligeia,242700,75146,-5114474
+B00010,defender,4,,False,Seigel,192024,54408,-1444470
+B00010,defender,5,,False,Wu Ming,51854,24356,-331080
+B00011,attacker,1,,True,Seigel,274980,42844,-17131432
+B00011,attacker,2,[UNI]호빵맨,False,,195960,28110,-11796946
+B00011,attacker,3,[UNI]Pororo,False,Jessie,195400,25695,-11147570
+B00011,attacker,4,[UNI]SweetDA,False,Jessie,238464,34401,-14856770
+B00011,defender,1,[RFJ]choppie,True,Seigel,239336,61842,-6429360
+B00011,defender,2,[RFJ]滑雪板的幻想_Snowboard,False,Hank,170990,61914,-4999130
+B00011,defender,3,,False,,130052,61114,-4153630
+B00011,defender,4,,False,Wu Ming,171673,120651,-6501450
+B00011,defender,5,[RFJ]urimari,False,,180505,90940,-5867770
+B00011,defender,6,[RFJ]Kanroji,False,,1512,74,-32396
+B00011,defender,7,[RFJ]Lazy Melon,False,,124867,50445,
+B00012,attacker,1,[UNI]Hachuling,True,Seigel,275172,25297,-17143536
+B00012,attacker,2,,False,Jessie,266820,25055,-16623242
+B00012,attacker,3,,False,,191450,15395,-9612440
+B00012,attacker,4,[UNI]리비!!,False,Wu Ming,248412,27621,-15476388
+B00012,attacker,5,,False,,178710,32982,-8819409
+B00012,attacker,6,[UNI]CAHA,False,,220068,16019,-10860525
+B00012,attacker,7,[UNI]신부 0821,False,,,,
+B00012,defender,1,,True,Seigel,144520,44588,-1962272
+B00012,defender,2,[RFJ]Badman讲中文行不行,False,Seigel,229522,71695,-3447436
+B00012,defender,3,,False,Hank,236388,85688,-4267422
+B00012,defender,4,[RFJ]Kanroji,False,Hervor,239697,72795,-3725184
+B00012,defender,5,[RFJ]Blatti,False,Seigel,213909,67599,-3328066
+B00012,defender,6,,False,Seigel,232415,62690,-3601474
+B00012,defender,7,,False,,252704,120273,-4163598
+B00012,defender,8,[RFJ]urimari,False,,,,
+B00013,attacker,1,[RFJ]choppie,True,Seigel,279288,103759,-15887212
+B00013,attacker,2,[RFJ]致命一根草DG,False,Jasser,267156,99241,-15196750
+B00013,attacker,3,[RFJ]Lazy Melon,False,Blanchette,200760,63210,-10678826
+B00013,attacker,4,[RFJ]urimari,False,Hendrik,253668,94231,-14429570
+B00013,defender,1,,True,Seigel,285417,85161,-17781666
+B00013,defender,2,,False,Wu Ming,246925,80917,-15383828
+B00013,defender,3,[KRS]콩나물,False,Ligeia,262423,94165,-16349300
+B00013,defender,4,,False,Wu Ming,240335,64804,-14973004
+B00013,defender,5,[KRS]C_O_R_E_A,False,Jessie,212277,74729,-13225044
+B00013,defender,6,,False,,242457,87121,-15105258
+B00013,defender,7,[KRS]The Assassin,False,,162595,8855,-10129980
+B00013,defender,8,[KRS]DingDing,False,,203039,72856,-12649570
+B00014,attacker,1,,True,,285468,107358,-12567156
+B00014,attacker,2,[KRS]JUDING,False,Lynn,258060,97042,-11359960
+B00014,attacker,3,[KRS]콩나물,False,Elif,262464,98698,-11553980
+B00014,attacker,4,,False,Jeronimo,246960,86209,-11281818
+B00014,attacker,5,,False,,215600,58938,-9828164
+B00014,attacker,6,[KRS]DingDing,False,,,,
+B00014,defender,1,[RFJ]choppie,True,,241708,42361,-15058800
+B00014,defender,2,,False,Mia,24438,10700,-1522612
+B00014,defender,3,[RFJ]致命一根草DG,False,Blanchette,96567,32467,-6016400
+B00014,defender,4,[RFJ]滑雪板的幻想_Snowboard,False,Gisela,203016,38309,-12648146
+B00014,defender,5,[RFJ]Blatti,False,Lynn,120381,37576,-7500030
+B00014,defender,6,,False,,,81107,
+B00015,attacker,1,,True,,274980,18466,-17131432
+B00015,attacker,2,[UNI]Cooperr,False,Ligeia,230989,10586,-14390766
+B00015,attacker,3,,False,Jessie,191450,8543,-9612440
+B00015,attacker,4,[UNI]One Of Us,False,Jessie,217180,12119,-11250072
+B00015,attacker,5,[UNI]Freedom1,False,Jessie,186870,10156,-9588521
+B00015,attacker,6,,False,,,,
+B00015,defender,1,[RFJ]choppie,True,,224957,81024,-2263270
+B00015,defender,2,[RFJ]jurimari,False,Mia,204369,73591,-2055722
+B00015,defender,3,[RFJ]Blatti,False,Estrella,184225,66337,-1853158
+B00015,defender,4,[RFJ]Kanroji,False,Mia,211619,76202,-2128702
+B00015,defender,5,[RFJ]致命一根草DG,False,,204991,73814,-2061952
+B00015,defender,6,,False,,,,
+B00016,attacker,1,[UNI]리비!!,False,Mia,266412,97435,-5049860
+B00016,attacker,2,,False,Jessie,178710,105386,-2858775
+B00016,attacker,3,[UNI]pert,False,Jessie,201850,62464,-2891920
+B00016,defender,1,[RFJ]choppie,True,,28672,2937,-1786408
+B00016,defender,2,[RFJ]Kanroji,False,Mia,84090,4786,-5239074
+B00016,defender,3,[RFJ]致命一根草DG,False,,105222,8170,-6555562
+B00016,defender,4,,False,Hank,236388,63197,-13915716
+B00016,defender,5,[RFJ]Bangkokboy 666,False,Gisela,65056,2316,-4053060
+B00017,attacker,1,,True,,274980,42844,-17131432
+B00017,attacker,2,[UNI]호빵맨,False,Blanchette,195960,28110,-11796946
+B00017,attacker,3,[UNI]Pororo,False,Jessie,195400,25695,-11147570
+B00017,attacker,4,[UNI]SweetDA,False,Jessie,238464,34401,-14856770
+B00017,attacker,5,[UNI]SoSweet,False,Jessie,247236,34143,-15143610
+B00017,attacker,6,[UNI]CAHA,False,,205668,25378,-10149885
+B00017,attacker,7,[UNI]pert,False,,201850,43546,-10456052
+B00017,attacker,8,,False,,,,
+B00017,defender,1,[RFJ]choppie,True,,239336,61842,-6429360
+B00017,defender,2,[RFJ]滑雪板的幻想_Snowboard,False,Hank,170990,61914,-4999130
+B00017,defender,3,,False,Lynn,130052,61114,-4153630
+B00017,defender,4,[RFJ]Bangkokboy 666,False,Gisela,155590,73114,-4969048
+B00018,attacker,1,[191]Cafe,True,,256680,14733,-15991342
+B00018,attacker,2,[191]coke可乐,False,Jessie,193320,9165,-9831415
+B00018,attacker,3,[191]绵绵の夜 Yoru,False,Mia,205280,11773,-12789122
+B00018,attacker,4,[191]Artanis,False,Jessie,237228,13605,-14779518
+B00018,attacker,5,,False,Jessie,184130,7341,-8842123
+B00018,attacker,6,[191]BubaMara,False,,209436,12011,-13048290
+B00018,attacker,7,[191]小小小粉絲,False,,184510,8797,-9557840
+B00018,defender,1,,True,,205088,64329,-1860812
+B00018,defender,2,,False,Lynn,158649,62617,-1342832
+B00018,defender,3,[KRS]콩나물,False,Elif,188727,74488,-1597372
+B00018,defender,4,[KRS]moji,False,Ligeia,146679,57893,-1241550
+B00018,defender,5,[KRS]JUDING,False,Elif,76794,2978,-854756
+B00019,attacker,1,[191]Cafe,True,,256680,13947,-15991342
+B00019,attacker,2,[191]绵绵の夜 Yoru,False,Mia,205280,11146,-12789122
+B00019,attacker,3,[191]coke可乐,False,Jessie,193320,8622,-9831415
+B00019,attacker,4,[191]Bae,False,Jessie,237804,12912,-14815296
+B00019,attacker,5,[191]Artanis,False,Jessie,237228,12880,-14779518
+B00019,attacker,6,[191]大天二_Rex,False,,,,
+B00019,defender,1,,True,,56588,29278,-622288
+B00019,defender,2,[KRS]콩나물,False,Elif,52092,26934,-572270
+B00019,defender,3,[KRS]JUDING,False,Lynn,51214,26481,-562658
+B00019,defender,4,,False,Jeronimo,44557,23038,-489500
+B00019,defender,5,,False,Jessie,34061,15340,-412070
+B00019,defender,6,[KRS]DingDing,False,,40303,20839,-442686
+B00019,defender,7,,False,,41676,21549,-457816
+B00019,defender,8,[KRS]SHANKS,False,,23885,4274,-397296
+B00019,defender,9,[KRS]솔찬이,False,,,,
+B00020,attacker,1,,True,,275220,33189,-17146562
+B00020,attacker,2,,False,Mia,193660,19168,-10031884
+B00020,attacker,3,[191]熊猫小子@_@panda,False,Jessie,212530,21036,-11009276
+B00020,attacker,4,[191]AbysmalBerry,False,Jessie,205960,21531,-12008616
+B00020,attacker,5,,False,Hendrik,198420,23621,-12361744
+B00020,attacker,6,[191]麻雀sparrow,False,,238872,28437,-14882046
+B00020,attacker,7,,False,,189490,18314,-9457649
+B00020,attacker,8,[191]Venus,False,,,,
+B00020,defender,1,[KRS]솔찬이,True,,72353,20122,-1851556
+B00020,defender,2,,False,Nora,84244,41043,-1869178
+B00020,defender,3,[KRS]C_O_R_E_A,False,Jessie,83983,39627,-1884308
+B00020,defender,4,[KRS]DingDing,False,Bradley,48318,23538,-1072094
+B00020,defender,5,,False,Seo-yoon,78283,37829,-1741908
+B00020,defender,6,,False,,102653,50012,-2277510
+B00020,defender,7,,False,,77093,35208,-1748672
+B00020,defender,8,[KRS]Keroro,False,,61455,26098,-1425780
+B00020,defender,9,[KRS]Rion,False,,,,
+B00021,attacker,1,,True,,254820,20711,-15875464
+B00021,attacker,2,[191]熊猫小子@_@panda,False,Jessie,212530,14354,-11009276
+B00021,attacker,3,[191]LULUP,False,Mia,211640,14537,-12074210
+B00021,attacker,4,,False,Nora,186500,12405,-9484592
+B00021,defender,1,[KRS]솔찬이,True,,43234,35880,-1101108
+B00021,defender,2,[KRS]콩나물,False,Elif,111802,72730,-2748676
+B00021,defender,3,,False,Ligeia,33437,30778,-865614
+B00021,defender,4,,False,Nora,114639,59355,-2745294
+B00021,defender,5,[KRS]Rion,False,Ligeia,96835,45206,-2295310
+B00021,defender,6,,False,,25818,23732,-668212
+B00021,defender,7,[KRS]올라프,False,,18398,15739,-404040
+B00021,defender,8,[KRS]C_O_R_E_A,False,,74418,58996,-1880570
+B00021,defender,9,[KRS]moji,False,,,,
+B00022,attacker,1,,True,,285468,91858,-6647944
+B00022,attacker,2,[KRS]zzZÁÑZzz,False,Hank,260640,70631,-7485612
+B00022,attacker,3,[KRS]Bebis,False,Jessie,217992,38192,-5832872
+B00022,attacker,4,,False,Wu Ming,264960,83382,-6821672
+B00022,attacker,5,,False,Jessie,196480,63134,-4558454
+B00022,attacker,6,,False,,201710,49287,-5768446
+B00022,attacker,7,,False,,275100,86572,-7082798
+B00022,defender,1,[RFJ]童虎Marty 191,True,,128282,6365,-7992200
+B00022,defender,2,[RFJ]致命一根草DG,False,Elif,33373,1540,-2079396
+B00022,defender,3,,False,Nora,199566,9119,-12433300
+B00022,defender,4,[RFJ]Butcher,False,Gatot,253007,72392,-15762612
+B00022,defender,5,[RFJ]Kanroji,False,Nora,211665,52037,-13186952
+B00022,defender,6,[RFJ]Blatti,False,,202300,9088,-12603646
+B00022,defender,7,,False,,270750,76625,-16868170
+B00022,defender,8,,False,,,,
+B00023,attacker,1,,True,,285468,109172,-6675712
+B00023,attacker,2,,False,Nora,244512,93497,-5717538
+B00023,attacker,3,[KRS]Bebis,False,Jessie,183175,31160,-5620400
+B00023,attacker,4,[KRS]RAIN,False,Jessie,250344,88352,-6739614
+B00023,attacker,5,,False,Elif,275100,97089,-7406046
+B00023,attacker,6,,False,,264960,93510,-7133172
+B00023,attacker,7,[KRS]JUDING,False,,258060,98678,-6034200
+B00023,attacker,8,[KRS]콩나물,False,,93849,35885,
+B00023,defender,1,[RFJ]童虎Marty 191,True,,209100,14610,-13027108
+B00023,defender,2,[RFJ]滑雪板的幻想_Snowboard,False,Gisela,221259,18129,-13784676
+B00023,defender,3,,False,Nora,239991,25382,-14951644
+B00023,defender,4,[RFJ]Blatti,False,Nora,201197,27564,-12534760
+B00023,defender,5,[RFJ]Lazy Melon,False,Gatot,13109,572,-816842
+B00023,defender,6,[RFJ]Butcher,False,,112417,24342,-7003944
+B00023,defender,7,[RFJ]Kanroji,False,,210154,23938,-13092790
+B00023,defender,8,[RFJ]致命一根草DG,False,,75727,8526,-4718068
+B00023,defender,9,,False,,235247,66936,
+B00024,attacker,1,,True,,285468,98565,-8649198
+B00024,attacker,2,,False,Nora,244512,84414,-7407826
+B00024,attacker,3,,False,Ligeia,242700,83788,-7353002
+B00024,attacker,4,[KRS]콩나물,False,Elif,262464,90613,-7951616
+B00024,attacker,5,,False,Jessie,196480,67823,-5931858
+B00024,attacker,6,,False,,264960,83852,-8798184
+B00024,attacker,7,[KRS]JUDING,False,,258060,89093,-7818116
+B00024,defender,1,[RFJ]童虎Marty 191,True,,252007,30209,-15700490
+B00024,defender,2,,False,Gatot,154992,63611,-9656322
+B00024,defender,3,,False,Nora,254558,9458,-15859266
+B00024,defender,4,[RFJ]Kanroji,False,Nora,200960,20776,-12519986
+B00025,attacker,1,,True,,285468,111464,-6809746
+B00025,attacker,2,[KRS]콩나물,False,Elif,262464,102472,-6260794
+B00025,attacker,3,[KRS]SHANKS,False,Jessie,223360,65573,-7098996
+B00025,attacker,4,,False,Wu Ming,264960,97987,-7246202
+B00025,attacker,5,[KRS]RAIN,False,Jessie,250344,92582,-6846592
+B00025,attacker,6,,False,,257100,95080,
+B00025,defender,1,[RFJ]童虎Marty 191,True,,268449,40197,-16724702
+B00025,defender,2,[RFJ]Butcher,False,Gatot,146393,6957,-9120364
+B00025,defender,3,[RFJ]Blatti,False,Nora,228666,11794,-14246052
+B00025,defender,4,,False,Nora,141965,53398,-8844642
+B00025,defender,5,[RFJ]Kanroji,False,Elif,158171,8460,-9854258
+B00025,defender,6,,False,,260184,13216,-16209748
+B00025,defender,7,[RFJ]致命一根草DG,False,,256579,67705,-15985112
+B00025,defender,8,[RFJ]Lazy Melon,False,,88090,4725,-5474086
+B00026,attacker,1,,True,,285468,102373,-7643854
+B00026,attacker,2,[KRS]콩나물,False,Elif,262464,94114,-7027440
+B00026,attacker,3,[KRS]RAIN,False,Seo-yoon,250344,83830,-7511422
+B00026,attacker,4,,False,Wu Ming,264960,88724,-7950014
+B00026,attacker,5,,False,Elif,257100,86092,-7714164
+B00026,attacker,6,,False,,244512,87676,-6546662
+B00026,attacker,7,,False,,242700,87027,-6498246
+B00026,attacker,8,[KRS]C_O_R_E_A,False,,,,
+B00026,defender,1,[RFJ]童虎Marty 191,True,,279516,41161,-17413918
+B00026,defender,2,[RFJ]Blatti,False,Nora,227765,29134,-14189982
+B00026,defender,3,[RFJ]Butcher,False,Gatot,268838,11879,-16748732
+B00026,defender,4,,False,Nora,270972,122132,-16881876

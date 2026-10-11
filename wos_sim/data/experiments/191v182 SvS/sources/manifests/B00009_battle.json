@@ -1,0 +1,143 @@
+{
+  "collector_schema_version": 1,
+  "kind": "screenshot_collection_metadata_not_canonical_battle_json",
+  "report_id": "B00009",
+  "title": "Choppie vs Hero Boy",
+  "created_at": "2026-10-11T11:36:21.406Z",
+  "saved_at": "2026-10-11T11:37:49.383Z",
+  "next_image_serial": 14,
+  "user_authored_comments": "",
+  "user_authored_processing_instructions": "",
+  "screenshots": [
+    {
+      "id": "S0001",
+      "file": "S0001.png",
+      "extension": "png",
+      "order": 1,
+      "width": 419,
+      "height": 651,
+      "sha256": "1c4258691efadc63bd66c781115430568eca519cf7a69834c0f6aeda1ed1c3a8",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0002",
+      "file": "S0002.png",
+      "extension": "png",
+      "order": 2,
+      "width": 419,
+      "height": 651,
+      "sha256": "8e1d8c058ac98d1db6b2bfde72fd32d202922d533cc7295411156c7722e21759",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0003",
+      "file": "S0003.png",
+      "extension": "png",
+      "order": 3,
+      "width": 419,
+      "height": 651,
+      "sha256": "7525989c52b4303ecd7021bc7239f0a1a955cb678ba4f06faec6a867e673c328",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0004",
+      "file": "S0004.png",
+      "extension": "png",
+      "order": 4,
+      "width": 419,
+      "height": 651,
+      "sha256": "71cb788c1a441464143d0a9b500cf2b1d4365286e6ab0cd744ede213742c8881",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0005",
+      "file": "S0005.png",
+      "extension": "png",
+      "order": 5,
+      "width": 419,
+      "height": 651,
+      "sha256": "020e292df2d33473f0c49a09c2535fc7b4157560b72f3e56043b565a7656f312",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0006",
+      "file": "S0006.png",
+      "extension": "png",
+      "order": 6,
+      "width": 419,
+      "height": 651,
+      "sha256": "0f48c7234fb405441f2e70609a265b58fa799094d6612f4ad90b7846872b4e9a",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0007",
+      "file": "S0007.png",
+      "extension": "png",
+      "order": 7,
+      "width": 419,
+      "height": 651,
+      "sha256": "b08c08abcfae8823533fe8547c89e56e7550e86eb555443498eca927fbeb6654",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0008",
+      "file": "S0008.png",
+      "extension": "png",
+      "order": 8,
+      "width": 419,
+      "height": 651,
+      "sha256": "5b55a2a364aeddbf59434d771949237c014a66dd00cb6cc8e0ac71ba63ec16e5",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0009",
+      "file": "S0009.png",
+      "extension": "png",
+      "order": 9,
+      "width": 419,
+      "height": 651,
+      "sha256": "c6fce9c15a56ed778dd495c1a212a886cfb2cac523421df50c865d381166bc0c",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0010",
+      "file": "S0010.png",
+      "extension": "png",
+      "order": 10,
+      "width": 419,
+      "height": 651,
+      "sha256": "c37985d816920b3a3c8fd02200353a60a6e5b7b9b23336a5c070ce5e7b003500",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0011",
+      "file": "S0011.png",
+      "extension": "png",
+      "order": 11,
+      "width": 419,
+      "height": 651,
+      "sha256": "9a95ad9161e2e98ed5aec5f9109c1593539aba5596e33a9abf0a6cc5be6d0275",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0012",
+      "file": "S0012.png",
+      "extension": "png",
+      "order": 12,
+      "width": 419,
+      "height": 651,
+      "sha256": "13ff2deda0409d4a0830830a3486ba14dc6dc13944c5a3a2dd33b7b92b79d111",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0013",
+      "file": "S0013.png",
+      "extension": "png",
+      "order": 13,
+      "width": 419,
+      "height": 651,
+      "sha256": "48203fe8f5470518540c49e2ca3e0444955e3ba988e5f5be5d3e8eab38ad5436",
+      "user_authored_anecdote": ""
+    }
+  ]
+}

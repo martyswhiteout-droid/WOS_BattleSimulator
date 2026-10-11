@@ -1,0 +1,133 @@
+{
+  "collector_schema_version": 1,
+  "kind": "screenshot_collection_metadata_not_canonical_battle_json",
+  "report_id": "B00003",
+  "title": "Choppie vs Solchani",
+  "created_at": "2026-10-11T11:16:37.238Z",
+  "saved_at": "2026-10-11T11:19:35.301Z",
+  "next_image_serial": 14,
+  "user_authored_comments": "",
+  "user_authored_processing_instructions": "",
+  "screenshots": [
+    {
+      "id": "S0001",
+      "file": "S0001.png",
+      "extension": "png",
+      "order": 1,
+      "width": 419,
+      "height": 651,
+      "sha256": "1ec994cc393554c99426aa2cddfd18f6dda774d74fd1a84c2597c0ce73fb30d0",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0002",
+      "file": "S0002.png",
+      "extension": "png",
+      "order": 2,
+      "width": 419,
+      "height": 651,
+      "sha256": "023776fcd564c757b2f8cf0c1c9bef054cfc1d3998637c391f2bc8767faaa659",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0003",
+      "file": "S0003.png",
+      "extension": "png",
+      "order": 3,
+      "width": 419,
+      "height": 651,
+      "sha256": "1a7f6f5fc2ef44edb78db2f78e3ae6c4977b7cc22c1b357d10dc598a1eaeaec7",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0004",
+      "file": "S0004.png",
+      "extension": "png",
+      "order": 4,
+      "width": 419,
+      "height": 651,
+      "sha256": "a7d56bcc4300a6ec166c350b5286e8922869d55ec98efbec0dc886e2dd61da4c",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0006",
+      "file": "S0006.png",
+      "extension": "png",
+      "order": 5,
+      "width": 419,
+      "height": 651,
+      "sha256": "25e7ad35cfadae326e0265efbdd85bd2299f1abfeb7f125bbd757e17043e1071",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0007",
+      "file": "S0007.png",
+      "extension": "png",
+      "order": 6,
+      "width": 419,
+      "height": 651,
+      "sha256": "0b50a8053fce1c45cc5c925d3c995c880719f586cee1d92e091bc8b051b39d65",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0008",
+      "file": "S0008.png",
+      "extension": "png",
+      "order": 7,
+      "width": 419,
+      "height": 651,
+      "sha256": "56ee0a008d01c69048726d15c4170f4407a74517f975a633ccd9ed08a7b3c16c",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0009",
+      "file": "S0009.png",
+      "extension": "png",
+      "order": 8,
+      "width": 419,
+      "height": 651,
+      "sha256": "1de4b7cc867117e995dfb74b7a332daacabae638848ab00b1a11e0e33d648d2b",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0010",
+      "file": "S0010.png",
+      "extension": "png",
+      "order": 9,
+      "width": 419,
+      "height": 651,
+      "sha256": "0ef39f1b854e40d0823ef946eb7a328de3ec4a8245ed4970972e9d5142117fe4",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0011",
+      "file": "S0011.png",
+      "extension": "png",
+      "order": 10,
+      "width": 419,
+      "height": 651,
+      "sha256": "886fe554fb177bc30ce68c00c0a147685624997d3b3895d060f9e6eb633668ee",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0012",
+      "file": "S0012.png",
+      "extension": "png",
+      "order": 11,
+      "width": 419,
+      "height": 651,
+      "sha256": "4d13dac52a6a8c7d5b95363388b4e93debc6da9cb0cc9aea2ef8784acc6aabad",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0013",
+      "file": "S0013.png",
+      "extension": "png",
+      "order": 12,
+      "width": 419,
+      "height": 651,
+      "sha256": "e31df16081df6a80307a4a69c2e895f15de3dbbefb7cbd98df5cf717ee9c9416",
+      "user_authored_anecdote": ""
+    }
+  ]
+}

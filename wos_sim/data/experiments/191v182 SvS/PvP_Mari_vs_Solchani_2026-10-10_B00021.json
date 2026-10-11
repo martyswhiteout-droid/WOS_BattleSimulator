@@ -1,0 +1,1229 @@
+{
+  "schema_version": 2,
+  "_type": "pvp_report",
+  "type": 2,
+  "battle_date": "2026-10-10 20:17:56",
+  "recommended_filename": "PvP_Mari_vs_Solchani_2026-10-10_B00021.json",
+  "setup": "B00021: state 182 versus state 191 SvS rally/garrison; 1,584,820 attackers versus 834,307 defenders; stochastic high-tier/FC and hero skills.",
+  "outcome": {
+    "winner": "defender",
+    "attacker_result": "defeat",
+    "defender_result": "victory"
+  },
+  "turn_inference": null,
+  "attacker": {
+    "name": null,
+    "state": 191,
+    "alliance": "191",
+    "coords": "X:600 Y:606",
+    "role": "rally",
+    "power_loss": -88565642,
+    "troops": 1584820,
+    "losses": 0,
+    "injured": 554696,
+    "lightly_injured": 1030124,
+    "survivors": 0,
+    "kills": null,
+    "composition": {
+      "Infantry": {
+        "count": 792410,
+        "share": 0.5,
+        "fc_badge": 10,
+        "tier_level": null
+      },
+      "Lancer": {
+        "count": 158482,
+        "share": 0.1,
+        "fc_badge": 10,
+        "tier_level": null
+      },
+      "Marksman": {
+        "count": 633928,
+        "share": 0.4,
+        "fc_badge": 10,
+        "tier_level": null
+      }
+    },
+    "tier_display": "Infantry: Lv.11.4 (displayed average), FC10 badge; Lancer: Lv.11.0 (displayed average), FC10 badge; Marksman: Lv.11.4 (displayed average), FC10 badge",
+    "t12_skill_levels": {
+      "indomitable_wall": 3,
+      "meridian_phalanx": 3,
+      "starfire": 9
+    },
+    "stats_pct": {
+      "Infantry": {
+        "Attack": 3502.8,
+        "Defense": 3200.7,
+        "Lethality": 2802.0,
+        "Health": 2470.3
+      },
+      "Lancer": {
+        "Attack": 3418.6,
+        "Defense": 3168.2,
+        "Lethality": 2708.2,
+        "Health": 2397.0
+      },
+      "Marksman": {
+        "Attack": 3472.6,
+        "Defense": 3171.9,
+        "Lethality": 2725.1,
+        "Health": 2407.4
+      }
+    },
+    "stats_capture": {
+      "attack_defense": "visible",
+      "lethality_health": "visible",
+      "notes": "All 3x4 displayed percentages from B00021/S0003.png, left column=attacker. Bonus Source text cropped; portrait matches corresponding overview chief."
+    },
+    "lead_heroes": {
+      "Infantry": {
+        "name": "Hank",
+        "level": 80,
+        "stars": 5
+      },
+      "Lancer": {
+        "name": "Estrella",
+        "level": 80,
+        "stars": 5
+      },
+      "Marksman": {
+        "name": "Viveca",
+        "level": 80,
+        "stars": 5
+      }
+    },
+    "hero_skills": [
+      {
+        "hero": "Hank",
+        "slot": 1,
+        "name": "Roaring Rage",
+        "level": 5,
+        "effect": "All allied troops gain 25% Lethality.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Hank",
+        "slot": 2,
+        "name": "Flying Sparks",
+        "level": 5,
+        "effect": "Every five Infantry attacks, allied damage dealt increases by 25% and damage taken decreases by 25%.",
+        "triggers": 4,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Hank",
+        "slot": 3,
+        "name": "Raging Force",
+        "level": 5,
+        "effect": "Every four turns, enemy Infantry take 30% more damage and enemy Marksmen deal 30% less damage for two turns.",
+        "triggers": 5,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Estrella",
+        "slot": 1,
+        "name": "Corrosive Color",
+        "level": 5,
+        "effect": "Enemy troops lose 25% Defense.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Estrella",
+        "slot": 2,
+        "name": "Dawn Canvas",
+        "level": 5,
+        "effect": "Allied troops gain 15% Attack and 10% Defense.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Estrella",
+        "slot": 3,
+        "name": "Splendid Scene",
+        "level": 5,
+        "effect": "Allied Infantry take 25% less damage and allied Lancers deal 25% more damage.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Viveca",
+        "slot": 1,
+        "name": "Nightfall Legion",
+        "level": 5,
+        "effect": "Allied troops gain 25% Attack.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Viveca",
+        "slot": 2,
+        "name": "Shadow World",
+        "level": 5,
+        "effect": "Marksman attacks have a 20% chance to deal 100% extra damage to all enemy troops.",
+        "triggers": 3,
+        "kills": 41003,
+        "status": "identified"
+      },
+      {
+        "hero": "Viveca",
+        "slot": 3,
+        "name": "Children of the Mist",
+        "level": 5,
+        "effect": "Allied Infantry take 10% less damage and allied Marksmen deal 10% more damage.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "identified"
+      }
+    ],
+    "troop_passives_active": [
+      {
+        "class": "Infantry",
+        "skill": "Master Brawler",
+        "unlock": "T1",
+        "effect": "Infantry deal 10% more attack damage to Lancers.",
+        "applies_in_this_battle": null,
+        "reason": "Opposing Lancer aggregate was not captured; applicability unknown."
+      },
+      {
+        "class": "Infantry",
+        "skill": "Bands of Steel",
+        "unlock": "T7",
+        "effect": "Infantry gain 10% Defense against Lancers.",
+        "applies_in_this_battle": null,
+        "reason": "Opposing Lancer aggregate was not captured; applicability unknown."
+      },
+      {
+        "class": "Infantry",
+        "skill": "Crystal Shield II",
+        "unlock": "FC5",
+        "effect": "37.5% chance to offset 36 damage.",
+        "applies_in_this_battle": true,
+        "reason": "Unlocked for visible FC10 high-tier groups."
+      },
+      {
+        "class": "Infantry",
+        "skill": "Body of Light II",
+        "unlock": "FC10",
+        "effect": "Infantry Defense increases by 6%; damage taken decreases by an extra 15% while Crystal Shield is active.",
+        "applies_in_this_battle": true,
+        "reason": "Unlocked for visible FC10 high-tier groups."
+      },
+      {
+        "class": "Lancer",
+        "skill": "Charge",
+        "unlock": "T1",
+        "effect": "Lancers deal 10% more attack damage to Marksmen.",
+        "applies_in_this_battle": true,
+        "reason": "Opposing Marksman aggregate is visibly nonzero."
+      },
+      {
+        "class": "Lancer",
+        "skill": "Ambusher",
+        "unlock": "T7",
+        "effect": "Attacks have a 20% chance to hit Marksmen behind Infantry.",
+        "applies_in_this_battle": true,
+        "reason": "Opposing Marksman aggregate is visibly nonzero."
+      },
+      {
+        "class": "Lancer",
+        "skill": "Crystal Lance II",
+        "unlock": "FC5",
+        "effect": "15% chance to deal double damage.",
+        "applies_in_this_battle": true,
+        "reason": "Unlocked for visible FC10 high-tier groups."
+      },
+      {
+        "class": "Lancer",
+        "skill": "Incandescent Field II",
+        "unlock": "FC10",
+        "effect": "15% chance to take half damage when attacked.",
+        "applies_in_this_battle": true,
+        "reason": "Unlocked for visible FC10 high-tier groups."
+      },
+      {
+        "class": "Marksman",
+        "skill": "Ranged Strike",
+        "unlock": "T1",
+        "effect": "Marksmen deal 10% more attack damage to Infantry.",
+        "applies_in_this_battle": true,
+        "reason": "Opposing Infantry aggregate is visibly nonzero."
+      },
+      {
+        "class": "Marksman",
+        "skill": "Volley",
+        "unlock": "T7",
+        "effect": "10% chance for an additional attack.",
+        "applies_in_this_battle": true,
+        "reason": "Unlocked for visible FC10 high-tier groups."
+      },
+      {
+        "class": "Marksman",
+        "skill": "Crystal Gunpowder II",
+        "unlock": "FC5",
+        "effect": "30% chance to deal 50% more damage.",
+        "applies_in_this_battle": true,
+        "reason": "Unlocked for visible FC10 high-tier groups."
+      },
+      {
+        "class": "Marksman",
+        "skill": "Flame Charge II",
+        "unlock": "FC10",
+        "effect": "Basic attack increases by 6%; damage increases by an extra 37.5% while Crystal Gunpowder is active.",
+        "applies_in_this_battle": true,
+        "reason": "Unlocked for visible FC10 high-tier groups."
+      }
+    ],
+    "specials": [
+      {
+        "label": "Troops' Attack Bonus",
+        "value": 20,
+        "source": null,
+        "stat": "Attack",
+        "applies_to": "own"
+      },
+      {
+        "label": "Troops' Defense Bonus",
+        "value": 20,
+        "source": null,
+        "stat": "Defense",
+        "applies_to": "own"
+      },
+      {
+        "label": "Troops' Lethality Bonus",
+        "value": 20,
+        "source": null,
+        "stat": "Lethality",
+        "applies_to": "own"
+      },
+      {
+        "label": "Troops' Health Bonus",
+        "value": 20,
+        "source": null,
+        "stat": "Health",
+        "applies_to": "own"
+      },
+      {
+        "label": "Enemy Troops' Attack",
+        "value": -20,
+        "source": null,
+        "stat": "Attack",
+        "applies_to": "enemy"
+      },
+      {
+        "label": "Enemy Troops' Defense",
+        "value": -20,
+        "source": null,
+        "stat": "Defense",
+        "applies_to": "enemy"
+      },
+      {
+        "label": "Defender Troops' Defense",
+        "value": 0,
+        "source": null,
+        "stat": "Defense",
+        "applies_to": "own"
+      },
+      {
+        "label": "Defender Troops' Lethality",
+        "value": 0,
+        "source": null,
+        "stat": "Lethality",
+        "applies_to": "own"
+      },
+      {
+        "label": "Rally Troops' Lethality",
+        "value": 15,
+        "source": null,
+        "stat": "Lethality",
+        "applies_to": "own"
+      },
+      {
+        "label": "Enemy Lethality Penalty (Expert Skill)",
+        "value": -0.5,
+        "source": null,
+        "stat": "Lethality",
+        "applies_to": "enemy"
+      },
+      {
+        "label": "Enemy Defense Penalty (Pet Skill)",
+        "value": 0,
+        "source": "pet",
+        "stat": "Defense",
+        "applies_to": "enemy"
+      },
+      {
+        "label": "Enemy Lethality Penalty (Pet Skill)",
+        "value": 0,
+        "source": "pet",
+        "stat": "Lethality",
+        "applies_to": "enemy"
+      },
+      {
+        "label": "Enemy Health Penalty (Pet Skill)",
+        "value": 0,
+        "source": "pet",
+        "stat": "Health",
+        "applies_to": "enemy"
+      },
+      {
+        "label": "Attack Bonus (Pet Skill)",
+        "value": 0,
+        "source": "pet",
+        "stat": "Attack",
+        "applies_to": "own"
+      },
+      {
+        "label": "Defense Bonus (Pet Skill)",
+        "value": 0,
+        "source": "pet",
+        "stat": "Defense",
+        "applies_to": "own"
+      },
+      {
+        "label": "Lethality Bonus (Pet Skill)",
+        "value": 0,
+        "source": "pet",
+        "stat": "Lethality",
+        "applies_to": "own"
+      },
+      {
+        "label": "Health Bonus (Pet Skill)",
+        "value": 0,
+        "source": "pet",
+        "stat": "Health",
+        "applies_to": "own"
+      }
+    ],
+    "participants": [
+      {
+        "player": null,
+        "is_captain": true,
+        "flag_hero": null,
+        "troops": 254820,
+        "kills": 20711,
+        "power_loss": -15875464,
+        "rows": []
+      },
+      {
+        "player": "[191]熊猫小子@_@panda",
+        "is_captain": false,
+        "flag_hero": "Jessie",
+        "troops": 212530,
+        "kills": 14354,
+        "power_loss": -11009276,
+        "rows": [
+          {
+            "troop_type": "Infantry",
+            "fc_badge": 10,
+            "kills": 1211,
+            "losses": 0,
+            "injured": 37193,
+            "lightly_injured": 69072,
+            "survivors": 0
+          },
+          {
+            "troop_type": "Lancer",
+            "fc_badge": 10,
+            "kills": 1183,
+            "losses": 0,
+            "injured": 7439,
+            "lightly_injured": 13814,
+            "survivors": 0
+          },
+          {
+            "troop_type": "Marksman",
+            "fc_badge": 10,
+            "kills": 11960,
+            "losses": 0,
+            "injured": 29755,
+            "lightly_injured": 55257,
+            "survivors": 0
+          }
+        ]
+      },
+      {
+        "player": "[191]LULUP",
+        "is_captain": false,
+        "flag_hero": "Mia",
+        "troops": 211640,
+        "kills": 14537,
+        "power_loss": -12074210,
+        "rows": [
+          {
+            "troop_type": "Infantry",
+            "fc_badge": 10,
+            "kills": 1450,
+            "losses": 0,
+            "injured": 37037,
+            "lightly_injured": 68783,
+            "survivors": 0
+          },
+          {
+            "troop_type": "Lancer",
+            "fc_badge": 10,
+            "kills": 1178,
+            "losses": 0,
+            "injured": 7408,
+            "lightly_injured": 13756,
+            "survivors": 0
+          },
+          {
+            "troop_type": "Marksman",
+            "fc_badge": 10,
+            "kills": 11909,
+            "losses": 0,
+            "injured": 29630,
+            "lightly_injured": 55026,
+            "survivors": 0
+          }
+        ]
+      },
+      {
+        "player": null,
+        "is_captain": false,
+        "flag_hero": "Nora",
+        "troops": 186500,
+        "kills": 12405,
+        "power_loss": -9484592,
+        "rows": []
+      }
+    ],
+    "joiner_flags": [
+      "Jessie",
+      "Mia",
+      "Nora"
+    ]
+  },
+  "defender": {
+    "name": "[KRS]솔찬이",
+    "state": 182,
+    "alliance": "KRS",
+    "coords": "X:598 Y:592",
+    "role": "garrison",
+    "power_loss": -20504512,
+    "troops": 834307,
+    "losses": 0,
+    "injured": 115654,
+    "lightly_injured": 214750,
+    "survivors": 503903,
+    "kills": null,
+    "composition": {
+      "Infantry": {
+        "count": 587491,
+        "share": 0.7041664519,
+        "fc_badge": 10,
+        "tier_level": null
+      },
+      "Lancer": {
+        "count": null,
+        "share": null,
+        "fc_badge": null,
+        "tier_level": null
+      },
+      "Marksman": {
+        "count": 246816,
+        "share": 0.2958335481,
+        "fc_badge": 10,
+        "tier_level": null
+      }
+    },
+    "tier_display": "Infantry: Lv.11.9 (displayed average), FC10 badge; Lancer: not captured; Marksman: Lv.11.9 (displayed average), FC10 badge",
+    "t12_skill_levels": {
+      "indomitable_wall": 24,
+      "meridian_phalanx": null,
+      "starfire": 24
+    },
+    "stats_pct": {
+      "Infantry": {
+        "Attack": 4222.7,
+        "Defense": 4746.2,
+        "Lethality": 3829.7,
+        "Health": 3427.3
+      },
+      "Lancer": {
+        "Attack": 3062.0,
+        "Defense": 3451.5,
+        "Lethality": 2520.8,
+        "Health": 2235.7
+      },
+      "Marksman": {
+        "Attack": 4038.6,
+        "Defense": 4539.5,
+        "Lethality": 3642.6,
+        "Health": 3245.5
+      }
+    },
+    "stats_capture": {
+      "attack_defense": "visible",
+      "lethality_health": "visible",
+      "notes": "All 3x4 displayed percentages from B00021/S0003.png, right column=defender. Bonus Source text cropped; portrait matches corresponding overview chief."
+    },
+    "lead_heroes": {
+      "Infantry": {
+        "name": "Seigel",
+        "level": 80,
+        "stars": 5
+      },
+      "Lancer": {
+        "name": "Karol",
+        "level": 80,
+        "stars": 5
+      },
+      "Marksman": {
+        "name": "Aisling",
+        "level": 80,
+        "stars": 5
+      }
+    },
+    "hero_skills": [
+      {
+        "hero": "Seigel",
+        "slot": 1,
+        "name": "Armor of Night",
+        "level": 5,
+        "effect": "All allied troops gain 25% Health.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Seigel",
+        "slot": 2,
+        "name": "Night's Defense",
+        "level": 5,
+        "effect": "Allied Infantry Attack decreases by 20%; enemy Lancer and Marksman Attack decreases by 35%.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Seigel",
+        "slot": 3,
+        "name": "Vanguard of Eternity",
+        "level": 5,
+        "effect": "Allied Infantry take 25% less normal-attack damage and 30% less enemy-skill damage.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Karol",
+        "slot": 1,
+        "name": "In the Wings",
+        "level": 5,
+        "effect": "All allied troops take 20% less damage.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Karol",
+        "slot": 2,
+        "name": "Shieldbreaker",
+        "level": 5,
+        "effect": "Allied troops deal 30% more damage to Lancers and 25% more damage to Infantry.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Karol",
+        "slot": 3,
+        "name": "Standard of Ages",
+        "level": 5,
+        "effect": "Allied troops gain 15% Attack and 10% Defense.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Aisling",
+        "slot": 1,
+        "name": "Songs of the Ancestors",
+        "level": 5,
+        "effect": "All allied troops deal 20% more damage.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Aisling",
+        "slot": 2,
+        "name": "Rock Storm",
+        "level": 5,
+        "effect": "Every three turns, Marksmen deal 150% extra damage and enemies deal 30% less damage for one turn.",
+        "triggers": 7,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Aisling",
+        "slot": 3,
+        "name": "Forest Fury",
+        "level": 5,
+        "effect": "Every three turns, Marksman attacks deal 40% extra damage to all enemy troops.",
+        "triggers": 7,
+        "kills": 297979,
+        "status": "identified"
+      }
+    ],
+    "troop_passives_active": [
+      {
+        "class": "Infantry",
+        "skill": "Master Brawler",
+        "unlock": "T1",
+        "effect": "Infantry deal 10% more attack damage to Lancers.",
+        "applies_in_this_battle": true,
+        "reason": "Opposing Lancer aggregate is visibly nonzero."
+      },
+      {
+        "class": "Infantry",
+        "skill": "Bands of Steel",
+        "unlock": "T7",
+        "effect": "Infantry gain 10% Defense against Lancers.",
+        "applies_in_this_battle": true,
+        "reason": "Opposing Lancer aggregate is visibly nonzero."
+      },
+      {
+        "class": "Infantry",
+        "skill": "Crystal Shield II",
+        "unlock": "FC5",
+        "effect": "37.5% chance to offset 36 damage.",
+        "applies_in_this_battle": true,
+        "reason": "Unlocked for visible FC10 high-tier groups."
+      },
+      {
+        "class": "Infantry",
+        "skill": "Body of Light II",
+        "unlock": "FC10",
+        "effect": "Infantry Defense increases by 6%; damage taken decreases by an extra 15% while Crystal Shield is active.",
+        "applies_in_this_battle": true,
+        "reason": "Unlocked for visible FC10 high-tier groups."
+      },
+      {
+        "class": "Marksman",
+        "skill": "Ranged Strike",
+        "unlock": "T1",
+        "effect": "Marksmen deal 10% more attack damage to Infantry.",
+        "applies_in_this_battle": true,
+        "reason": "Opposing Infantry aggregate is visibly nonzero."
+      },
+      {
+        "class": "Marksman",
+        "skill": "Volley",
+        "unlock": "T7",
+        "effect": "10% chance for an additional attack.",
+        "applies_in_this_battle": true,
+        "reason": "Unlocked for visible FC10 high-tier groups."
+      },
+      {
+        "class": "Marksman",
+        "skill": "Crystal Gunpowder II",
+        "unlock": "FC5",
+        "effect": "30% chance to deal 50% more damage.",
+        "applies_in_this_battle": true,
+        "reason": "Unlocked for visible FC10 high-tier groups."
+      },
+      {
+        "class": "Marksman",
+        "skill": "Flame Charge II",
+        "unlock": "FC10",
+        "effect": "Basic attack increases by 6%; damage increases by an extra 37.5% while Crystal Gunpowder is active.",
+        "applies_in_this_battle": true,
+        "reason": "Unlocked for visible FC10 high-tier groups."
+      }
+    ],
+    "specials": [
+      {
+        "label": "Troops' Attack Bonus",
+        "value": 20,
+        "source": null,
+        "stat": "Attack",
+        "applies_to": "own"
+      },
+      {
+        "label": "Troops' Defense Bonus",
+        "value": 20,
+        "source": null,
+        "stat": "Defense",
+        "applies_to": "own"
+      },
+      {
+        "label": "Troops' Lethality Bonus",
+        "value": 20,
+        "source": null,
+        "stat": "Lethality",
+        "applies_to": "own"
+      },
+      {
+        "label": "Troops' Health Bonus",
+        "value": 20,
+        "source": null,
+        "stat": "Health",
+        "applies_to": "own"
+      },
+      {
+        "label": "Enemy Troops' Attack",
+        "value": -20,
+        "source": null,
+        "stat": "Attack",
+        "applies_to": "enemy"
+      },
+      {
+        "label": "Enemy Troops' Defense",
+        "value": -20,
+        "source": null,
+        "stat": "Defense",
+        "applies_to": "enemy"
+      },
+      {
+        "label": "Defender Troops' Defense",
+        "value": 15,
+        "source": null,
+        "stat": "Defense",
+        "applies_to": "own"
+      },
+      {
+        "label": "Defender Troops' Lethality",
+        "value": 15,
+        "source": null,
+        "stat": "Lethality",
+        "applies_to": "own"
+      },
+      {
+        "label": "Rally Troops' Lethality",
+        "value": 0,
+        "source": null,
+        "stat": "Lethality",
+        "applies_to": "own"
+      },
+      {
+        "label": "Enemy Lethality Penalty (Expert Skill)",
+        "value": -1,
+        "source": null,
+        "stat": "Lethality",
+        "applies_to": "enemy"
+      },
+      {
+        "label": "Enemy Defense Penalty (Pet Skill)",
+        "value": -10,
+        "source": "pet",
+        "stat": "Defense",
+        "applies_to": "enemy"
+      },
+      {
+        "label": "Enemy Lethality Penalty (Pet Skill)",
+        "value": -5,
+        "source": "pet",
+        "stat": "Lethality",
+        "applies_to": "enemy"
+      },
+      {
+        "label": "Enemy Health Penalty (Pet Skill)",
+        "value": -5,
+        "source": "pet",
+        "stat": "Health",
+        "applies_to": "enemy"
+      },
+      {
+        "label": "Attack Bonus (Pet Skill)",
+        "value": 10,
+        "source": "pet",
+        "stat": "Attack",
+        "applies_to": "own"
+      },
+      {
+        "label": "Defense Bonus (Pet Skill)",
+        "value": 10,
+        "source": "pet",
+        "stat": "Defense",
+        "applies_to": "own"
+      },
+      {
+        "label": "Lethality Bonus (Pet Skill)",
+        "value": 10,
+        "source": "pet",
+        "stat": "Lethality",
+        "applies_to": "own"
+      },
+      {
+        "label": "Health Bonus (Pet Skill)",
+        "value": 10,
+        "source": "pet",
+        "stat": "Health",
+        "applies_to": "own"
+      }
+    ],
+    "participants": [
+      {
+        "player": "[KRS]솔찬이",
+        "is_captain": true,
+        "flag_hero": null,
+        "troops": 43234,
+        "kills": 35880,
+        "power_loss": -1101108,
+        "rows": []
+      },
+      {
+        "player": "[KRS]콩나물",
+        "is_captain": false,
+        "flag_hero": "Elif",
+        "troops": 111802,
+        "kills": 72730,
+        "power_loss": -2748676,
+        "rows": [
+          {
+            "troop_type": "Infantry",
+            "fc_badge": 10,
+            "kills": 6967,
+            "losses": 0,
+            "injured": 9803,
+            "lightly_injured": 18204,
+            "survivors": 51753
+          },
+          {
+            "troop_type": "Marksman",
+            "fc_badge": 10,
+            "kills": 65763,
+            "losses": 0,
+            "injured": 5639,
+            "lightly_injured": 10472,
+            "survivors": 15931
+          }
+        ]
+      },
+      {
+        "player": null,
+        "is_captain": false,
+        "flag_hero": "Ligeia",
+        "troops": 33437,
+        "kills": 30778,
+        "power_loss": -865614,
+        "rows": [
+          {
+            "troop_type": "Infantry",
+            "fc_badge": 10,
+            "kills": 1682,
+            "losses": 0,
+            "injured": 2368,
+            "lightly_injured": 4395,
+            "survivors": 12497
+          },
+          {
+            "troop_type": "Marksman",
+            "fc_badge": 10,
+            "kills": 29096,
+            "losses": 0,
+            "injured": 2495,
+            "lightly_injured": 4633,
+            "survivors": 7049
+          }
+        ]
+      },
+      {
+        "player": null,
+        "is_captain": false,
+        "flag_hero": "Nora",
+        "troops": 114639,
+        "kills": 59355,
+        "power_loss": -2745294,
+        "rows": [
+          {
+            "troop_type": "Infantry",
+            "fc_badge": 10,
+            "kills": 7820,
+            "losses": 0,
+            "injured": 11004,
+            "lightly_injured": 20434,
+            "survivors": 58091
+          }
+        ]
+      },
+      {
+        "player": "[KRS]Rion",
+        "is_captain": false,
+        "flag_hero": "Ligeia",
+        "troops": 96835,
+        "kills": 45206,
+        "power_loss": -2295310,
+        "rows": [
+          {
+            "troop_type": "Infantry",
+            "fc_badge": 10,
+            "kills": 6825,
+            "losses": 0,
+            "injured": 9603,
+            "lightly_injured": 17833,
+            "survivors": 50698
+          },
+          {
+            "troop_type": "Marksman",
+            "fc_badge": 10,
+            "kills": 38381,
+            "losses": 0,
+            "injured": 3292,
+            "lightly_injured": 6111,
+            "survivors": 9298
+          }
+        ]
+      },
+      {
+        "player": null,
+        "is_captain": false,
+        "flag_hero": null,
+        "troops": 25818,
+        "kills": 23732,
+        "power_loss": -668212,
+        "rows": []
+      },
+      {
+        "player": "[KRS]올라프",
+        "is_captain": false,
+        "flag_hero": null,
+        "troops": 18398,
+        "kills": 15739,
+        "power_loss": -404040,
+        "rows": []
+      },
+      {
+        "player": "[KRS]C_O_R_E_A",
+        "is_captain": false,
+        "flag_hero": null,
+        "troops": 74418,
+        "kills": 58996,
+        "power_loss": -1880570,
+        "rows": []
+      },
+      {
+        "player": "[KRS]moji",
+        "is_captain": false,
+        "flag_hero": null,
+        "troops": null,
+        "kills": null,
+        "power_loss": null,
+        "rows": []
+      }
+    ],
+    "joiner_flags": [
+      "Elif",
+      "Ligeia",
+      "Nora",
+      "Ligeia",
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "notes": [
+    "Source report ID B00021; collector title: Mari vs Solchani; current battle.json screenshots only.",
+    "Series: 191 versus 182 SvS. User explicitly confirms all shown expedition skills are level 5; generations are not assumed.",
+    "Overview role icons and named participant headings establish left=attacker, right=defender; all column-derived data follows this mapping.",
+    "State numbers use #191/#182 preceding the player names. #182 on coordinates is the battle location, not evidence that both players belong to state 182.",
+    "Skill counter dashes are normalized to 0; a blank/absent row is null, never zero. Troop proc/T12 rows below the three hero skills are not extra hero skills.",
+    "No turn estimate: these are multi-unit armies, and aggregate skill counters do not rigorously establish battle duration.",
+    "Class comparison icons show Infantry, Lancer and Marksman aggregates where present. A scrolled Marksman heading/bar does not justify filling unseen unit groups. Displayed Lv11.x/Lv12.0 values are averages; composition.tier_level stays null.",
+    "Participant tables are partial. Collapsed blocks, uncaptured continuation rows, and cropped headers are explicit missing data. No missing class is inferred to be zero.",
+    "All visible participant casualty rows are normalized to nonnegative counts; power loss remains negative. The shield counter in participant headers is losses, not survivors.",
+    "Expanded participant groups retain their FC10 badge and distinct troop portrait families in the audit. Tiny Roman tier numerals are not reliably legible; audit tier_level stays null with an explicit missing entry, including mixed-icon participants.",
+    "Only each joiner first hero/first expedition skill is relevant; second and third portraits are deliberately ignored. Visible queue is not proof of which four flags were selected to contribute.",
+    "Bonus Source portraits match the respective overview chief portraits; the source text is cropped. No different statistics source chief is asserted.",
+    "Hero skill definitions and exact icon paths: E:\\WOS\\Battle Simulator\\wos_sim\\data\\skill_display\\hero_skills.json. Local max-level effect paraphrases use the LAST value of each ladder.",
+    "Troop passive derivations: E:\\WOS\\Battle Simulator\\wos_sim\\troop_catalog.py; T12/icon identities: E:\\WOS\\Battle Simulator\\wos_sim\\data\\skill_display\\troop_skills.json. Derived FC skills describe visible FC10 groups, not an invented uniform whole-army tier.",
+    "User confirms unseen Infantry/Lancer details remain unknown; no supplemental screenshots expected for this batch.",
+    "Defender comparison contains only Infantry and Marksman aggregate tiles. Lancer count/share/FC/tier/T12 level remain unknown even though the other two displayed counts add to the overview total.",
+    "Likely duplicate battle records outside this assigned ID range were not inspected; reports in this slice retain their own distinct timestamps/totals. Repeated within-report screenshots are provenance, not duplicate records.",
+    "attacker generic bonus origins are unknown: source=null. Explicit Expert label retained with source=null because Expert is not an allowed schema enum. Visible 0% rows retained; Defender/Rally labels retain their role restriction, not an assumed item/widget origin.",
+    "attacker.name=null: raw readable alias/display: [191] decorated Mari; exact ornaments uncertain; exact characters uncertain, title alias used only in filename.",
+    "defender generic bonus origins are unknown: source=null. Explicit Expert label retained with source=null because Expert is not an allowed schema enum. Visible 0% rows retained; Defender/Rally labels retain their role restriction, not an assumed item/widget origin.",
+    "Aisling definition source: E:\\WOS\\Battle Simulator\\wos_sim\\data\\skill_display\\hero_skills.json#heroes.Aisling; https://www.whiteoutsurvival.wiki/heroes/aisling/; slot 1: E:\\WOS\\Battle Simulator\\prototype\\assets\\hero_skills\\aisling\\skill_1.png, slot 2: E:\\WOS\\Battle Simulator\\prototype\\assets\\hero_skills\\aisling\\skill_2.png, slot 3: E:\\WOS\\Battle Simulator\\prototype\\assets\\hero_skills\\aisling\\skill_3.png",
+    "Elif definition source: E:\\WOS\\Battle Simulator\\wos_sim\\data\\skill_display\\hero_skills.json#heroes.Elif; https://www.whiteoutsurvival.wiki/heroes/elif/; slot 1: E:\\WOS\\Battle Simulator\\prototype\\assets\\hero_skills\\elif\\skill_1.png",
+    "Estrella definition source: E:\\WOS\\Battle Simulator\\wos_sim\\data\\skill_display\\hero_skills.json#heroes.Estrella; https://www.whiteoutsurvival.wiki/heroes/estrella/; slot 1: E:\\WOS\\Battle Simulator\\prototype\\assets\\hero_skills\\estrella\\skill_1.png, slot 2: E:\\WOS\\Battle Simulator\\prototype\\assets\\hero_skills\\estrella\\skill_2.png, slot 3: E:\\WOS\\Battle Simulator\\prototype\\assets\\hero_skills\\estrella\\skill_3.png",
+    "Hank definition source: E:\\WOS\\Battle Simulator\\wos_sim\\data\\skill_display\\hero_skills.json#heroes.Hank; https://www.whiteoutsurvival.wiki/heroes/hank-2/; slot 1: E:\\WOS\\Battle Simulator\\prototype\\assets\\hero_skills\\hank-2\\skill_1.png, slot 2: E:\\WOS\\Battle Simulator\\prototype\\assets\\hero_skills\\hank-2\\skill_2.png, slot 3: E:\\WOS\\Battle Simulator\\prototype\\assets\\hero_skills\\hank-2\\skill_3.png",
+    "Jessie definition source: E:\\WOS\\Battle Simulator\\wos_sim\\data\\skill_display\\hero_skills.json#heroes.Jessie; https://www.whiteoutsurvival.wiki/heroes/jessie/; slot 1: E:\\WOS\\Battle Simulator\\prototype\\assets\\hero_skills\\jessie\\skill_1.png",
+    "Karol definition source: E:\\WOS\\Battle Simulator\\wos_sim\\data\\skill_display\\hero_skills.json#heroes.Karol; https://www.whiteoutsurvival.wiki/heroes/karol/; slot 1: E:\\WOS\\Battle Simulator\\prototype\\assets\\hero_skills\\karol\\skill_1.png, slot 2: E:\\WOS\\Battle Simulator\\prototype\\assets\\hero_skills\\karol\\skill_2.png, slot 3: E:\\WOS\\Battle Simulator\\prototype\\assets\\hero_skills\\karol\\skill_3.png",
+    "Ligeia definition source: E:\\WOS\\Battle Simulator\\wos_sim\\data\\skill_display\\hero_skills.json#heroes.Ligeia; https://www.whiteoutsurvival.wiki/heroes/ligeia/; slot 1: E:\\WOS\\Battle Simulator\\prototype\\assets\\hero_skills\\ligeia\\skill_1.png",
+    "Mia definition source: E:\\WOS\\Battle Simulator\\wos_sim\\data\\skill_display\\hero_skills.json#heroes.Mia; https://www.whiteoutsurvival.wiki/heroes/mia/; slot 1: E:\\WOS\\Battle Simulator\\prototype\\assets\\hero_skills\\mia\\skill_1.png",
+    "Nora definition source: E:\\WOS\\Battle Simulator\\wos_sim\\data\\skill_display\\hero_skills.json#heroes.Nora; https://www.whiteoutsurvival.wiki/heroes/gwen/; slot 1: E:\\WOS\\Battle Simulator\\prototype\\assets\\hero_skills\\gwen\\skill_1.png",
+    "Seigel definition source: E:\\WOS\\Battle Simulator\\wos_sim\\data\\skill_display\\hero_skills.json#heroes.Seigel; https://www.whiteoutsurvival.wiki/heroes/seigel-6/; slot 1: E:\\WOS\\Battle Simulator\\prototype\\assets\\hero_skills\\seigel-6\\skill_1.png, slot 2: E:\\WOS\\Battle Simulator\\prototype\\assets\\hero_skills\\seigel-6\\skill_2.png, slot 3: E:\\WOS\\Battle Simulator\\prototype\\assets\\hero_skills\\seigel-6\\skill_3.png",
+    "Viveca definition source: E:\\WOS\\Battle Simulator\\wos_sim\\data\\skill_display\\hero_skills.json#heroes.Viveca; https://www.whiteoutsurvival.wiki/heroes/viveca-2/; slot 1: E:\\WOS\\Battle Simulator\\prototype\\assets\\hero_skills\\viveca-2\\skill_1.png, slot 2: E:\\WOS\\Battle Simulator\\prototype\\assets\\hero_skills\\viveca-2\\skill_2.png, slot 3: E:\\WOS\\Battle Simulator\\prototype\\assets\\hero_skills\\viveca-2\\skill_3.png",
+    "Local catalog identity Nora corresponds to the wiki heading Norah at https://www.whiteoutsurvival.wiki/heroes/gwen/; the page was checked 2026-10-11 and confirms first expedition skill Combined Arms. Local avatar Nora.jpg is retained, not confused with Gwen.",
+    "Participant attacker[0] player=null raw display/alias: [191] decorated Mari; exact ornaments uncertain; source E:\\WOS\\Screeenshots\\191v182 SvS\\B00021\\S0008.png.",
+    "Participant attacker[3] player=null raw display/alias: [191] unreadable Korean/CJK prefix ...krua; source E:\\WOS\\Screeenshots\\191v182 SvS\\B00021\\S0009.png.",
+    "Participant defender[2] player=null raw display/alias: [KRS] decorated _lionk; ornaments uncertain; source E:\\WOS\\Screeenshots\\191v182 SvS\\B00021\\S0012.png.",
+    "Participant defender[3] player=null raw display/alias: [KRS] decorated _MoNa; ornaments uncertain; source E:\\WOS\\Screeenshots\\191v182 SvS\\B00021\\S0012.png.",
+    "Participant defender[5] player=null raw display/alias: [KRS]후추는 홋추홋추_pepper (Korean prefix uncertain); source E:\\WOS\\Screeenshots\\191v182 SvS\\B00021\\S0013.png.",
+    "Joiner first expedition skill context: {\"side\":\"attacker\",\"player\":\"[191]熊猫小子@_@panda\",\"participant_index\":1,\"raw_player\":null,\"flaghero\":\"Jessie\",\"firstskill\":\"Stand of Arms\",\"effect\":\"All allied troops deal 25% more damage.\",\"level5\":5,\"source\":\"E:\\\\WOS\\\\Screeenshots\\\\191v182 SvS\\\\B00021\\\\S0008.png\",\"first_hero_y\":301,\"status\":\"identified_by_manual_source_reference_portrait_comparison\",\"reference_portrait\":\"E:\\\\WOS\\\\Battle Simulator\\\\prototype\\\\avatars\\\\Jessie.png\",\"definition_source\":{\"catalog_path\":\"E:\\\\WOS\\\\Battle Simulator\\\\wos_sim\\\\data\\\\skill_display\\\\hero_skills.json\",\"catalog_json_path\":\"heroes.Jessie.skills[0]\",\"source_url\":\"https://www.whiteoutsurvival.wiki/heroes/jessie/\",\"icon_path\":\"E:\\\\WOS\\\\Battle Simulator\\\\prototype\\\\assets\\\\hero_skills\\\\jessie\\\\skill_1.png\",\"source_icon_url\":\"https://gom-s3-user-avatar.s3.us-west-2.amazonaws.com/wp-content/uploads/2023/04/hero_skill_icon_500074.png\"}}",
+    "Joiner first expedition skill context: {\"side\":\"attacker\",\"player\":\"[191]LULUP\",\"participant_index\":2,\"raw_player\":null,\"flaghero\":\"Mia\",\"firstskill\":\"Bad Luck Streak\",\"effect\":\"Allied attacks have a 50% chance to curse the target, making it take 50% more damage.\",\"level5\":5,\"source\":\"E:\\\\WOS\\\\Screeenshots\\\\191v182 SvS\\\\B00021\\\\S0009.png\",\"first_hero_y\":193,\"status\":\"identified_by_manual_source_reference_portrait_comparison\",\"reference_portrait\":\"E:\\\\WOS\\\\Battle Simulator\\\\prototype\\\\avatars\\\\Mia.png\",\"definition_source\":{\"catalog_path\":\"E:\\\\WOS\\\\Battle Simulator\\\\wos_sim\\\\data\\\\skill_display\\\\hero_skills.json\",\"catalog_json_path\":\"heroes.Mia.skills[0]\",\"source_url\":\"https://www.whiteoutsurvival.wiki/heroes/mia/\",\"icon_path\":\"E:\\\\WOS\\\\Battle Simulator\\\\prototype\\\\assets\\\\hero_skills\\\\mia\\\\skill_1.png\",\"source_icon_url\":\"https://gom-s3-user-avatar.s3.us-west-2.amazonaws.com/wp-content/uploads/2023/04/hero_skill_icon_500164.png\"}}",
+    "Joiner first expedition skill context: {\"side\":\"attacker\",\"player\":null,\"participant_index\":3,\"raw_player\":\"[191] unreadable Korean/CJK prefix ...krua\",\"flaghero\":\"Nora\",\"firstskill\":\"Combined Arms\",\"effect\":\"Infantry and Marksmen take 15% less damage and deal 15% more damage.\",\"level5\":5,\"source\":\"E:\\\\WOS\\\\Screeenshots\\\\191v182 SvS\\\\B00021\\\\S0009.png\",\"first_hero_y\":544,\"status\":\"identified_by_manual_source_reference_portrait_comparison\",\"reference_portrait\":\"E:\\\\WOS\\\\Battle Simulator\\\\prototype\\\\avatars\\\\Nora.jpg\",\"definition_source\":{\"catalog_path\":\"E:\\\\WOS\\\\Battle Simulator\\\\wos_sim\\\\data\\\\skill_display\\\\hero_skills.json\",\"catalog_json_path\":\"heroes.Nora.skills[0]\",\"source_url\":\"https://www.whiteoutsurvival.wiki/heroes/gwen/\",\"icon_path\":\"E:\\\\WOS\\\\Battle Simulator\\\\prototype\\\\assets\\\\hero_skills\\\\gwen\\\\skill_1.png\",\"source_icon_url\":\"https://gom-s3-user-avatar.s3.us-west-2.amazonaws.com/wp-content/uploads/2023/10/hero_skill_icon_500255.png\"}}",
+    "Joiner first expedition skill context: {\"side\":\"defender\",\"player\":\"[KRS]콩나물\",\"participant_index\":1,\"raw_player\":null,\"flaghero\":\"Elif\",\"firstskill\":\"Shackling Veil Lv.5\",\"effect\":\"Enemy troops lose 25% Attack.\",\"level5\":5,\"source\":\"E:\\\\WOS\\\\Screeenshots\\\\191v182 SvS\\\\B00021\\\\S0011.png\",\"first_hero_y\":292,\"status\":\"identified_by_manual_source_reference_portrait_comparison\",\"reference_portrait\":\"E:\\\\WOS\\\\Battle Simulator\\\\prototype\\\\avatars\\\\Elif.png\",\"definition_source\":{\"catalog_path\":\"E:\\\\WOS\\\\Battle Simulator\\\\wos_sim\\\\data\\\\skill_display\\\\hero_skills.json\",\"catalog_json_path\":\"heroes.Elif.skills[0]\",\"source_url\":\"https://www.whiteoutsurvival.wiki/heroes/elif/\",\"icon_path\":\"E:\\\\WOS\\\\Battle Simulator\\\\prototype\\\\assets\\\\hero_skills\\\\elif\\\\skill_1.png\",\"source_icon_url\":\"https://gom-s3-user-avatar.s3.us-west-2.amazonaws.com/wp-content/uploads/2026/01/hero_skill_icon_500534.png\"}}",
+    "Joiner first expedition skill context: {\"side\":\"defender\",\"player\":null,\"participant_index\":2,\"raw_player\":\"[KRS] decorated _lionk; ornaments uncertain\",\"flaghero\":\"Ligeia\",\"firstskill\":\"Nerf Poison\",\"effect\":\"Enemy troops lose 25% Defense.\",\"level5\":5,\"source\":\"E:\\\\WOS\\\\Screeenshots\\\\191v182 SvS\\\\B00021\\\\S0012.png\",\"first_hero_y\":178,\"status\":\"identified_by_manual_source_reference_portrait_comparison\",\"reference_portrait\":\"E:\\\\WOS\\\\Battle Simulator\\\\prototype\\\\avatars\\\\Ligeia.jpg\",\"definition_source\":{\"catalog_path\":\"E:\\\\WOS\\\\Battle Simulator\\\\wos_sim\\\\data\\\\skill_display\\\\hero_skills.json\",\"catalog_json_path\":\"heroes.Ligeia.skills[0]\",\"source_url\":\"https://www.whiteoutsurvival.wiki/heroes/ligeia/\",\"icon_path\":\"E:\\\\WOS\\\\Battle Simulator\\\\prototype\\\\assets\\\\hero_skills\\\\ligeia\\\\skill_1.png\",\"source_icon_url\":\"https://gom-s3-user-avatar.s3.us-west-2.amazonaws.com/wp-content/uploads/2025/05/21084515/hero_skill_icon_500494.png\"}}",
+    "Joiner first expedition skill context: {\"side\":\"defender\",\"player\":null,\"participant_index\":3,\"raw_player\":\"[KRS] decorated _MoNa; ornaments uncertain\",\"flaghero\":\"Nora\",\"firstskill\":\"Combined Arms\",\"effect\":\"Infantry and Marksmen take 15% less damage and deal 15% more damage.\",\"level5\":5,\"source\":\"E:\\\\WOS\\\\Screeenshots\\\\191v182 SvS\\\\B00021\\\\S0012.png\",\"first_hero_y\":477,\"status\":\"identified_by_manual_source_reference_portrait_comparison\",\"reference_portrait\":\"E:\\\\WOS\\\\Battle Simulator\\\\prototype\\\\avatars\\\\Nora.jpg\",\"definition_source\":{\"catalog_path\":\"E:\\\\WOS\\\\Battle Simulator\\\\wos_sim\\\\data\\\\skill_display\\\\hero_skills.json\",\"catalog_json_path\":\"heroes.Nora.skills[0]\",\"source_url\":\"https://www.whiteoutsurvival.wiki/heroes/gwen/\",\"icon_path\":\"E:\\\\WOS\\\\Battle Simulator\\\\prototype\\\\assets\\\\hero_skills\\\\gwen\\\\skill_1.png\",\"source_icon_url\":\"https://gom-s3-user-avatar.s3.us-west-2.amazonaws.com/wp-content/uploads/2023/10/hero_skill_icon_500255.png\"}}",
+    "Joiner first expedition skill context: {\"side\":\"defender\",\"player\":\"[KRS]Rion\",\"participant_index\":4,\"raw_player\":null,\"flaghero\":\"Ligeia\",\"firstskill\":\"Nerf Poison\",\"effect\":\"Enemy troops lose 25% Defense.\",\"level5\":5,\"source\":\"E:\\\\WOS\\\\Screeenshots\\\\191v182 SvS\\\\B00021\\\\S0013.png\",\"first_hero_y\":175,\"status\":\"identified_by_manual_source_reference_portrait_comparison\",\"reference_portrait\":\"E:\\\\WOS\\\\Battle Simulator\\\\prototype\\\\avatars\\\\Ligeia.jpg\",\"definition_source\":{\"catalog_path\":\"E:\\\\WOS\\\\Battle Simulator\\\\wos_sim\\\\data\\\\skill_display\\\\hero_skills.json\",\"catalog_json_path\":\"heroes.Ligeia.skills[0]\",\"source_url\":\"https://www.whiteoutsurvival.wiki/heroes/ligeia/\",\"icon_path\":\"E:\\\\WOS\\\\Battle Simulator\\\\prototype\\\\assets\\\\hero_skills\\\\ligeia\\\\skill_1.png\",\"source_icon_url\":\"https://gom-s3-user-avatar.s3.us-west-2.amazonaws.com/wp-content/uploads/2025/05/21084515/hero_skill_icon_500494.png\"}}",
+    "Joiner first expedition skill context: {\"side\":\"defender\",\"player\":null,\"participant_index\":5,\"raw_player\":\"[KRS]후추는 홋추홋추_pepper (Korean prefix uncertain)\",\"flaghero\":null,\"firstskill\":null,\"effect\":null,\"level5\":5,\"source\":\"E:\\\\WOS\\\\Screeenshots\\\\191v182 SvS\\\\B00021\\\\S0013.png\",\"first_hero_y\":null,\"status\":\"missing_first_hero_evidence\",\"reference_portrait\":null,\"definition_source\":null}",
+    "Joiner first expedition skill context: {\"side\":\"defender\",\"player\":\"[KRS]올라프\",\"participant_index\":6,\"raw_player\":null,\"flaghero\":null,\"firstskill\":null,\"effect\":null,\"level5\":5,\"source\":\"E:\\\\WOS\\\\Screeenshots\\\\191v182 SvS\\\\B00021\\\\S0013.png\",\"first_hero_y\":null,\"status\":\"missing_first_hero_evidence\",\"reference_portrait\":null,\"definition_source\":null}",
+    "Joiner first expedition skill context: {\"side\":\"defender\",\"player\":\"[KRS]C_O_R_E_A\",\"participant_index\":7,\"raw_player\":null,\"flaghero\":null,\"firstskill\":null,\"effect\":null,\"level5\":5,\"source\":\"E:\\\\WOS\\\\Screeenshots\\\\191v182 SvS\\\\B00021\\\\S0013.png\",\"first_hero_y\":null,\"status\":\"missing_first_hero_evidence\",\"reference_portrait\":null,\"definition_source\":null}",
+    "Joiner first expedition skill context: {\"side\":\"defender\",\"player\":\"[KRS]moji\",\"participant_index\":8,\"raw_player\":null,\"flaghero\":null,\"firstskill\":null,\"effect\":null,\"level5\":5,\"source\":\"E:\\\\WOS\\\\Screeenshots\\\\191v182 SvS\\\\B00021\\\\S0013.png\",\"first_hero_y\":null,\"status\":\"missing_first_hero_evidence\",\"reference_portrait\":null,\"definition_source\":null}",
+    "Observed troop skill counter: {\"side\":\"attacker\",\"source_column\":\"left\",\"troop_class\":\"Infantry\",\"skill\":\"Crystal Shield\",\"triggers\":22,\"kills\":0,\"source\":\"E:\\\\WOS\\\\Screeenshots\\\\191v182 SvS\\\\B00021\\\\S0006.png\",\"y\":361.5,\"status\":\"visually_verified_icon_and_counter\",\"matcher_confidence\":0.7910804748535156}",
+    "Observed troop skill counter: {\"side\":\"defender\",\"source_column\":\"right\",\"troop_class\":\"Infantry\",\"skill\":\"Crystal Shield\",\"triggers\":32,\"kills\":0,\"source\":\"E:\\\\WOS\\\\Screeenshots\\\\191v182 SvS\\\\B00021\\\\S0006.png\",\"y\":361.5,\"status\":\"visually_verified_icon_and_counter\",\"matcher_confidence\":0.7898640632629395}",
+    "Observed troop skill counter: {\"side\":\"attacker\",\"source_column\":\"left\",\"troop_class\":\"Lancer\",\"skill\":\"Ambusher\",\"triggers\":4,\"kills\":0,\"source\":\"E:\\\\WOS\\\\Screeenshots\\\\191v182 SvS\\\\B00021\\\\S0007.png\",\"y\":131.5,\"status\":\"visually_verified_icon_and_counter\",\"matcher_confidence\":0.8868114352226257}",
+    "Observed troop skill counter: {\"side\":\"attacker\",\"source_column\":\"left\",\"troop_class\":\"Lancer\",\"skill\":\"Crystal Lance\",\"triggers\":1,\"kills\":305,\"source\":\"E:\\\\WOS\\\\Screeenshots\\\\191v182 SvS\\\\B00021\\\\S0007.png\",\"y\":173.5,\"status\":\"visually_verified_icon_and_counter\",\"matcher_confidence\":0.9026003479957581}",
+    "Observed troop skill counter: {\"side\":\"attacker\",\"source_column\":\"left\",\"troop_class\":\"Marksman\",\"skill\":\"Crystal Gunpowder\",\"triggers\":7,\"kills\":11104,\"source\":\"E:\\\\WOS\\\\Screeenshots\\\\191v182 SvS\\\\B00021\\\\S0007.png\",\"y\":524.5,\"status\":\"visually_verified_icon_and_counter\",\"matcher_confidence\":0.8138287663459778}",
+    "Observed troop skill counter: {\"side\":\"defender\",\"source_column\":\"right\",\"troop_class\":\"Marksman\",\"skill\":\"Crystal Gunpowder\",\"triggers\":5,\"kills\":35236,\"source\":\"E:\\\\WOS\\\\Screeenshots\\\\191v182 SvS\\\\B00021\\\\S0007.png\",\"y\":524.5,\"status\":\"visually_verified_icon_and_counter\",\"matcher_confidence\":0.8272913098335266}",
+    "Observed troop skill counter: {\"side\":\"attacker\",\"source_column\":\"left\",\"troop_class\":\"Infantry\",\"skill\":\"Indomitable Wall\",\"triggers\":1,\"kills\":0,\"source\":\"E:\\\\WOS\\\\Screeenshots\\\\191v182 SvS\\\\B00021\\\\S0006.png\",\"status\":\"manually_visually_verified\"}",
+    "Observed troop skill counter: {\"side\":\"defender\",\"source_column\":\"right\",\"troop_class\":\"Infantry\",\"skill\":\"Indomitable Wall\",\"triggers\":8,\"kills\":0,\"source\":\"E:\\\\WOS\\\\Screeenshots\\\\191v182 SvS\\\\B00021\\\\S0006.png\",\"status\":\"manually_visually_verified\"}",
+    "Observed troop skill counter: {\"side\":\"attacker\",\"source_column\":\"left\",\"troop_class\":\"Lancer\",\"skill\":\"Meridian Phalanx\",\"triggers\":1,\"kills\":0,\"source\":\"E:\\\\WOS\\\\Screeenshots\\\\191v182 SvS\\\\B00021\\\\S0007.png\",\"status\":\"manually_visually_verified\"}",
+    "Observed troop skill counter: {\"side\":\"defender\",\"source_column\":\"right\",\"troop_class\":\"Lancer\",\"skill\":\"Ambusher\",\"triggers\":null,\"kills\":null,\"source\":\"E:\\\\WOS\\\\Screeenshots\\\\191v182 SvS\\\\B00021\\\\S0007.png\",\"status\":\"absent_row\"}",
+    "Observed troop skill counter: {\"side\":\"defender\",\"source_column\":\"right\",\"troop_class\":\"Lancer\",\"skill\":\"Crystal Lance\",\"triggers\":null,\"kills\":null,\"source\":\"E:\\\\WOS\\\\Screeenshots\\\\191v182 SvS\\\\B00021\\\\S0007.png\",\"status\":\"absent_row\"}",
+    "Observed troop skill counter: {\"side\":\"defender\",\"source_column\":\"right\",\"troop_class\":\"Lancer\",\"skill\":\"Meridian Phalanx\",\"triggers\":null,\"kills\":null,\"source\":\"E:\\\\WOS\\\\Screeenshots\\\\191v182 SvS\\\\B00021\\\\S0007.png\",\"status\":\"absent_row\"}",
+    "Observed troop skill counter: {\"side\":\"attacker\",\"source_column\":\"left\",\"troop_class\":\"Marksman\",\"skill\":\"Volley\",\"triggers\":2,\"kills\":0,\"source\":\"E:\\\\WOS\\\\Screeenshots\\\\191v182 SvS\\\\B00021\\\\S0007.png\",\"status\":\"manually_visually_verified\"}",
+    "Observed troop skill counter: {\"side\":\"defender\",\"source_column\":\"right\",\"troop_class\":\"Marksman\",\"skill\":\"Volley\",\"triggers\":2,\"kills\":0,\"source\":\"E:\\\\WOS\\\\Screeenshots\\\\191v182 SvS\\\\B00021\\\\S0007.png\",\"status\":\"manually_visually_verified\"}",
+    "Observed troop skill counter: {\"side\":\"attacker\",\"source_column\":\"left\",\"troop_class\":\"Marksman\",\"skill\":\"Starfire\",\"triggers\":3,\"kills\":0,\"source\":\"E:\\\\WOS\\\\Screeenshots\\\\191v182 SvS\\\\B00021\\\\S0007.png\",\"status\":\"manually_visually_verified\"}",
+    "Observed troop skill counter: {\"side\":\"defender\",\"source_column\":\"right\",\"troop_class\":\"Marksman\",\"skill\":\"Starfire\",\"triggers\":8,\"kills\":0,\"source\":\"E:\\\\WOS\\\\Screeenshots\\\\191v182 SvS\\\\B00021\\\\S0007.png\",\"status\":\"manually_visually_verified\"}",
+    "Visible troop comparison group: {\"side\":\"attacker\",\"source_column\":\"left\",\"scope\":\"displayed_class_aggregate\",\"troop_class\":\"Infantry\",\"count\":792410,\"share\":0.5,\"fc_badge\":10,\"displayed_average_level\":11.4,\"tier_level\":null,\"source\":\"E:\\\\WOS\\\\Screeenshots\\\\191v182 SvS\\\\B00021\\\\S0003.png\",\"count_status\":\"visible\",\"share_status\":\"derived_from_visible_count_only\",\"missing_unit_group_detail\":\"individual lower-tier/FC groups outside expanded participant rows are not captured\"}",
+    "Visible troop comparison group: {\"side\":\"attacker\",\"source_column\":\"left\",\"scope\":\"displayed_class_aggregate\",\"troop_class\":\"Lancer\",\"count\":158482,\"share\":0.1,\"fc_badge\":10,\"displayed_average_level\":11.0,\"tier_level\":null,\"source\":\"E:\\\\WOS\\\\Screeenshots\\\\191v182 SvS\\\\B00021\\\\S0003.png\",\"count_status\":\"visible\",\"share_status\":\"derived_from_visible_count_only\",\"missing_unit_group_detail\":\"individual lower-tier/FC groups outside expanded participant rows are not captured\"}",
+    "Visible troop comparison group: {\"side\":\"attacker\",\"source_column\":\"left\",\"scope\":\"displayed_class_aggregate\",\"troop_class\":\"Marksman\",\"count\":633928,\"share\":0.4,\"fc_badge\":10,\"displayed_average_level\":11.4,\"tier_level\":null,\"source\":\"E:\\\\WOS\\\\Screeenshots\\\\191v182 SvS\\\\B00021\\\\S0003.png\",\"count_status\":\"visible\",\"share_status\":\"derived_from_visible_count_only\",\"missing_unit_group_detail\":\"individual lower-tier/FC groups outside expanded participant rows are not captured\"}",
+    "Visible troop comparison group: {\"side\":\"attacker\",\"scope\":\"visible_participant_group\",\"participant_index\":1,\"row_index\":0,\"player\":\"[191]熊猫小子@_@panda\",\"raw_player\":null,\"troop_class\":\"Infantry\",\"fc_badge\":10,\"tier_level\":null,\"tier_icon_status\":\"Roman numeral too small to read reliably; no numeric tier assigned\",\"icon_family\":\"older_red\",\"icon_description\":\"angular red helmet with a darker frontal faceplate\",\"count\":106265,\"count_status\":\"sum_of_visible_casualty_columns_not_a_separately_displayed_start_count\",\"source\":[\"E:\\\\WOS\\\\Screeenshots\\\\191v182 SvS\\\\B00021\\\\S0008.png\"]}",
+    "Visible troop comparison group: {\"side\":\"attacker\",\"scope\":\"visible_participant_group\",\"participant_index\":1,\"row_index\":1,\"player\":\"[191]熊猫小子@_@panda\",\"raw_player\":null,\"troop_class\":\"Lancer\",\"fc_badge\":10,\"tier_level\":null,\"tier_icon_status\":\"Roman numeral too small to read reliably; no numeric tier assigned\",\"icon_family\":\"older_red\",\"icon_description\":\"rounded red helmet and dark face opening\",\"count\":21253,\"count_status\":\"sum_of_visible_casualty_columns_not_a_separately_displayed_start_count\",\"source\":[\"E:\\\\WOS\\\\Screeenshots\\\\191v182 SvS\\\\B00021\\\\S0008.png\"]}",
+    "Visible troop comparison group: {\"side\":\"attacker\",\"scope\":\"visible_participant_group\",\"participant_index\":1,\"row_index\":2,\"player\":\"[191]熊猫小子@_@panda\",\"raw_player\":null,\"troop_class\":\"Marksman\",\"fc_badge\":10,\"tier_level\":null,\"tier_icon_status\":\"Roman numeral too small to read reliably; no numeric tier assigned\",\"icon_family\":\"older_red\",\"icon_description\":\"pointed red hood with a brown face covering\",\"count\":85012,\"count_status\":\"sum_of_visible_casualty_columns_not_a_separately_displayed_start_count\",\"source\":[\"E:\\\\WOS\\\\Screeenshots\\\\191v182 SvS\\\\B00021\\\\S0008.png\"]}",
+    "Visible troop comparison group: {\"side\":\"attacker\",\"scope\":\"visible_participant_group\",\"participant_index\":2,\"row_index\":0,\"player\":\"[191]LULUP\",\"raw_player\":null,\"troop_class\":\"Infantry\",\"fc_badge\":10,\"tier_level\":null,\"tier_icon_status\":\"Roman numeral too small to read reliably; no numeric tier assigned\",\"icon_family\":\"newer_red\",\"icon_description\":\"broad red armor and tall dark central faceplate\",\"count\":105820,\"count_status\":\"sum_of_visible_casualty_columns_not_a_separately_displayed_start_count\",\"source\":[\"E:\\\\WOS\\\\Screeenshots\\\\191v182 SvS\\\\B00021\\\\S0009.png\",\"E:\\\\WOS\\\\Screeenshots\\\\191v182 SvS\\\\B00021\\\\S0010.png\"]}",
+    "Visible troop comparison group: {\"side\":\"attacker\",\"scope\":\"visible_participant_group\",\"participant_index\":2,\"row_index\":1,\"player\":\"[191]LULUP\",\"raw_player\":null,\"troop_class\":\"Lancer\",\"fc_badge\":10,\"tier_level\":null,\"tier_icon_status\":\"Roman numeral too small to read reliably; no numeric tier assigned\",\"icon_family\":\"older_red\",\"icon_description\":\"rounded red helmet and dark face opening\",\"count\":21164,\"count_status\":\"sum_of_visible_casualty_columns_not_a_separately_displayed_start_count\",\"source\":[\"E:\\\\WOS\\\\Screeenshots\\\\191v182 SvS\\\\B00021\\\\S0009.png\",\"E:\\\\WOS\\\\Screeenshots\\\\191v182 SvS\\\\B00021\\\\S0010.png\"]}",
+    "Visible troop comparison group: {\"side\":\"attacker\",\"scope\":\"visible_participant_group\",\"participant_index\":2,\"row_index\":2,\"player\":\"[191]LULUP\",\"raw_player\":null,\"troop_class\":\"Marksman\",\"fc_badge\":10,\"tier_level\":null,\"tier_icon_status\":\"Roman numeral too small to read reliably; no numeric tier assigned\",\"icon_family\":\"older_red\",\"icon_description\":\"pointed red hood with a brown face covering\",\"count\":84656,\"count_status\":\"sum_of_visible_casualty_columns_not_a_separately_displayed_start_count\",\"source\":[\"E:\\\\WOS\\\\Screeenshots\\\\191v182 SvS\\\\B00021\\\\S0009.png\",\"E:\\\\WOS\\\\Screeenshots\\\\191v182 SvS\\\\B00021\\\\S0010.png\"]}",
+    "Visible troop comparison group: {\"side\":\"defender\",\"source_column\":\"right\",\"scope\":\"displayed_class_aggregate\",\"troop_class\":\"Infantry\",\"count\":587491,\"share\":0.7041664519,\"fc_badge\":10,\"displayed_average_level\":11.9,\"tier_level\":null,\"source\":\"E:\\\\WOS\\\\Screeenshots\\\\191v182 SvS\\\\B00021\\\\S0003.png\",\"count_status\":\"visible\",\"share_status\":\"derived_from_visible_count_only\",\"missing_unit_group_detail\":\"individual lower-tier/FC groups outside expanded participant rows are not captured\"}",
+    "Visible troop comparison group: {\"side\":\"defender\",\"source_column\":\"right\",\"scope\":\"displayed_class_aggregate\",\"troop_class\":\"Lancer\",\"count\":null,\"share\":null,\"fc_badge\":null,\"displayed_average_level\":null,\"tier_level\":null,\"source\":\"E:\\\\WOS\\\\Screeenshots\\\\191v182 SvS\\\\B00021\\\\S0003.png\",\"count_status\":\"not_displayed\",\"share_status\":\"not_displayed\",\"missing_unit_group_detail\":\"individual lower-tier/FC groups outside expanded participant rows are not captured\"}",
+    "Visible troop comparison group: {\"side\":\"defender\",\"source_column\":\"right\",\"scope\":\"displayed_class_aggregate\",\"troop_class\":\"Marksman\",\"count\":246816,\"share\":0.2958335481,\"fc_badge\":10,\"displayed_average_level\":11.9,\"tier_level\":null,\"source\":\"E:\\\\WOS\\\\Screeenshots\\\\191v182 SvS\\\\B00021\\\\S0003.png\",\"count_status\":\"visible\",\"share_status\":\"derived_from_visible_count_only\",\"missing_unit_group_detail\":\"individual lower-tier/FC groups outside expanded participant rows are not captured\"}",
+    "Visible troop comparison group: {\"side\":\"defender\",\"scope\":\"visible_participant_group\",\"participant_index\":1,\"row_index\":0,\"player\":\"[KRS]콩나물\",\"raw_player\":null,\"troop_class\":\"Infantry\",\"fc_badge\":10,\"tier_level\":null,\"tier_icon_status\":\"Roman numeral too small to read reliably; no numeric tier assigned\",\"icon_family\":\"newer_red\",\"icon_description\":\"broad red armor and tall dark central faceplate\",\"count\":79760,\"count_status\":\"sum_of_visible_casualty_columns_not_a_separately_displayed_start_count\",\"source\":[\"E:\\\\WOS\\\\Screeenshots\\\\191v182 SvS\\\\B00021\\\\S0011.png\"]}",
+    "Visible troop comparison group: {\"side\":\"defender\",\"scope\":\"visible_participant_group\",\"participant_index\":1,\"row_index\":1,\"player\":\"[KRS]콩나물\",\"raw_player\":null,\"troop_class\":\"Marksman\",\"fc_badge\":10,\"tier_level\":null,\"tier_icon_status\":\"Roman numeral too small to read reliably; no numeric tier assigned\",\"icon_family\":\"newer_red\",\"icon_description\":\"ridged red helmet with a blue face covering\",\"count\":32042,\"count_status\":\"sum_of_visible_casualty_columns_not_a_separately_displayed_start_count\",\"source\":[\"E:\\\\WOS\\\\Screeenshots\\\\191v182 SvS\\\\B00021\\\\S0011.png\"]}",
+    "Visible troop comparison group: {\"side\":\"defender\",\"scope\":\"visible_participant_group\",\"participant_index\":2,\"row_index\":0,\"player\":null,\"raw_player\":\"[KRS] decorated _lionk; ornaments uncertain\",\"troop_class\":\"Infantry\",\"fc_badge\":10,\"tier_level\":null,\"tier_icon_status\":\"Roman numeral too small to read reliably; no numeric tier assigned\",\"icon_family\":\"newer_red\",\"icon_description\":\"broad red armor and tall dark central faceplate\",\"count\":19260,\"count_status\":\"sum_of_visible_casualty_columns_not_a_separately_displayed_start_count\",\"source\":[\"E:\\\\WOS\\\\Screeenshots\\\\191v182 SvS\\\\B00021\\\\S0012.png\"]}",
+    "Visible troop comparison group: {\"side\":\"defender\",\"scope\":\"visible_participant_group\",\"participant_index\":2,\"row_index\":1,\"player\":null,\"raw_player\":\"[KRS] decorated _lionk; ornaments uncertain\",\"troop_class\":\"Marksman\",\"fc_badge\":10,\"tier_level\":null,\"tier_icon_status\":\"Roman numeral too small to read reliably; no numeric tier assigned\",\"icon_family\":\"newer_red\",\"icon_description\":\"ridged red helmet with a blue face covering\",\"count\":14177,\"count_status\":\"sum_of_visible_casualty_columns_not_a_separately_displayed_start_count\",\"source\":[\"E:\\\\WOS\\\\Screeenshots\\\\191v182 SvS\\\\B00021\\\\S0012.png\"]}",
+    "Visible troop comparison group: {\"side\":\"defender\",\"scope\":\"visible_participant_group\",\"participant_index\":3,\"row_index\":0,\"player\":null,\"raw_player\":\"[KRS] decorated _MoNa; ornaments uncertain\",\"troop_class\":\"Infantry\",\"fc_badge\":10,\"tier_level\":null,\"tier_icon_status\":\"Roman numeral too small to read reliably; no numeric tier assigned\",\"icon_family\":\"newer_red\",\"icon_description\":\"broad red armor and tall dark central faceplate\",\"count\":89529,\"count_status\":\"sum_of_visible_casualty_columns_not_a_separately_displayed_start_count\",\"source\":[\"E:\\\\WOS\\\\Screeenshots\\\\191v182 SvS\\\\B00021\\\\S0012.png\"]}",
+    "Visible troop comparison group: {\"side\":\"defender\",\"scope\":\"visible_participant_group\",\"participant_index\":4,\"row_index\":0,\"player\":\"[KRS]Rion\",\"raw_player\":null,\"troop_class\":\"Infantry\",\"fc_badge\":10,\"tier_level\":null,\"tier_icon_status\":\"Roman numeral too small to read reliably; no numeric tier assigned\",\"icon_family\":\"newer_red\",\"icon_description\":\"broad red armor and tall dark central faceplate\",\"count\":78134,\"count_status\":\"sum_of_visible_casualty_columns_not_a_separately_displayed_start_count\",\"source\":[\"E:\\\\WOS\\\\Screeenshots\\\\191v182 SvS\\\\B00021\\\\S0013.png\"]}",
+    "Visible troop comparison group: {\"side\":\"defender\",\"scope\":\"visible_participant_group\",\"participant_index\":4,\"row_index\":1,\"player\":\"[KRS]Rion\",\"raw_player\":null,\"troop_class\":\"Marksman\",\"fc_badge\":10,\"tier_level\":null,\"tier_icon_status\":\"Roman numeral too small to read reliably; no numeric tier assigned\",\"icon_family\":\"newer_red\",\"icon_description\":\"ridged red helmet with a blue face covering\",\"count\":18701,\"count_status\":\"sum_of_visible_casualty_columns_not_a_separately_displayed_start_count\",\"source\":[\"E:\\\\WOS\\\\Screeenshots\\\\191v182 SvS\\\\B00021\\\\S0013.png\"]}",
+    "Statistics source provenance: [{\"side\":\"attacker\",\"source_column\":\"left\",\"player\":null,\"raw_player\":\"[191] decorated Mari; exact ornaments uncertain\",\"same_as_captain\":\"portrait_match_only_name_text_cropped\",\"bonus_source_screenshot\":\"E:\\\\WOS\\\\Screeenshots\\\\191v182 SvS\\\\B00021\\\\S0001.png\",\"stat_screenshot\":\"E:\\\\WOS\\\\Screeenshots\\\\191v182 SvS\\\\B00021\\\\S0003.png\",\"stats_capture\":\"complete_3x4\",\"missing\":\"Bonus Source name text is cropped\"},{\"side\":\"defender\",\"source_column\":\"right\",\"player\":\"[KRS]솔찬이\",\"raw_player\":\"[KRS]솔찬이\",\"same_as_captain\":\"portrait_match_only_name_text_cropped\",\"bonus_source_screenshot\":\"E:\\\\WOS\\\\Screeenshots\\\\191v182 SvS\\\\B00021\\\\S0001.png\",\"stat_screenshot\":\"E:\\\\WOS\\\\Screeenshots\\\\191v182 SvS\\\\B00021\\\\S0003.png\",\"stats_capture\":\"complete_3x4\",\"missing\":\"Bonus Source name text is cropped\"}]"
+  ],
+  "source_images": [
+    "E:\\WOS\\Screeenshots\\191v182 SvS\\B00021\\S0001.png",
+    "E:\\WOS\\Screeenshots\\191v182 SvS\\B00021\\S0002.png",
+    "E:\\WOS\\Screeenshots\\191v182 SvS\\B00021\\S0003.png",
+    "E:\\WOS\\Screeenshots\\191v182 SvS\\B00021\\S0004.png",
+    "E:\\WOS\\Screeenshots\\191v182 SvS\\B00021\\S0005.png",
+    "E:\\WOS\\Screeenshots\\191v182 SvS\\B00021\\S0006.png",
+    "E:\\WOS\\Screeenshots\\191v182 SvS\\B00021\\S0007.png",
+    "E:\\WOS\\Screeenshots\\191v182 SvS\\B00021\\S0008.png",
+    "E:\\WOS\\Screeenshots\\191v182 SvS\\B00021\\S0009.png",
+    "E:\\WOS\\Screeenshots\\191v182 SvS\\B00021\\S0010.png",
+    "E:\\WOS\\Screeenshots\\191v182 SvS\\B00021\\S0011.png",
+    "E:\\WOS\\Screeenshots\\191v182 SvS\\B00021\\S0012.png",
+    "E:\\WOS\\Screeenshots\\191v182 SvS\\B00021\\S0013.png"
+  ],
+  "_extraction": {
+    "extracted_by": "codex_batch_20_26",
+    "timestamp": "2026-10-11",
+    "ocr_confidence": "medium",
+    "manual_overrides": [
+      "B00021: all current screenshots reviewed visually; left/right mapped by role symbols; 18 captain skill rows checked against named headings and local icon references.",
+      "B00021: printed skill dashes converted to 0; casualty row signs normalized; ambiguous names remain null; first-hero portraits compared visually, unreliable portrait candidates not accepted."
+    ]
+  },
+  "_validation": {
+    "arithmetic_checks": "pass",
+    "missing": [
+      "turn_inference",
+      "attacker.kills",
+      "defender.kills",
+      "attacker.participants.remaining_uncaptured",
+      "defender.participants.remaining_uncaptured",
+      "attacker.composition.Infantry.tier_level",
+      "attacker.composition.Lancer.tier_level",
+      "attacker.composition.Marksman.tier_level",
+      "attacker.troop_passives_active.Infantry.Master Brawler.applies_in_this_battle",
+      "attacker.troop_passives_active.Infantry.Bands of Steel.applies_in_this_battle",
+      "attacker.participants[0].player",
+      "attacker.participants[0].rows.uncaptured_continuation_or_collapsed",
+      "audit.composition_groups.attacker.participants[1].rows[0].tier_level",
+      "audit.composition_groups.attacker.participants[1].rows[1].tier_level",
+      "audit.composition_groups.attacker.participants[1].rows[2].tier_level",
+      "audit.composition_groups.attacker.participants[2].rows[0].tier_level",
+      "audit.composition_groups.attacker.participants[2].rows[1].tier_level",
+      "audit.composition_groups.attacker.participants[2].rows[2].tier_level",
+      "attacker.participants[3].player",
+      "attacker.participants[3].rows.uncaptured_continuation_or_collapsed",
+      "attacker.specials[0].source",
+      "attacker.specials[1].source",
+      "attacker.specials[2].source",
+      "attacker.specials[3].source",
+      "attacker.specials[4].source",
+      "attacker.specials[5].source",
+      "attacker.specials[6].source",
+      "attacker.specials[7].source",
+      "attacker.specials[8].source",
+      "attacker.specials[9].source",
+      "attacker.name",
+      "audit.stats_source_players.attacker.uncropped_name_text",
+      "defender.composition.Infantry.tier_level",
+      "defender.composition.Lancer.count",
+      "defender.composition.Lancer.share",
+      "defender.composition.Lancer.fc_badge",
+      "defender.composition.Lancer.tier_level",
+      "defender.composition.Marksman.tier_level",
+      "defender.t12_skill_levels.meridian_phalanx",
+      "defender.participants[0].rows.uncaptured_continuation_or_collapsed",
+      "audit.composition_groups.defender.participants[1].rows[0].tier_level",
+      "audit.composition_groups.defender.participants[1].rows[1].tier_level",
+      "audit.composition_groups.defender.participants[2].rows[0].tier_level",
+      "audit.composition_groups.defender.participants[2].rows[1].tier_level",
+      "defender.participants[2].player",
+      "audit.composition_groups.defender.participants[3].rows[0].tier_level",
+      "defender.participants[3].player",
+      "defender.participants[3].rows.uncaptured_continuation_or_collapsed",
+      "audit.composition_groups.defender.participants[4].rows[0].tier_level",
+      "audit.composition_groups.defender.participants[4].rows[1].tier_level",
+      "defender.participants[5].player",
+      "defender.participants[5].rows.uncaptured_continuation_or_collapsed",
+      "defender.participants[5].flag_hero",
+      "audit.joiners.defender[5].firstskill",
+      "audit.joiners.defender[5].effect",
+      "defender.participants[6].rows.uncaptured_continuation_or_collapsed",
+      "defender.participants[6].flag_hero",
+      "audit.joiners.defender[6].firstskill",
+      "audit.joiners.defender[6].effect",
+      "defender.participants[7].rows.uncaptured_continuation_or_collapsed",
+      "defender.participants[7].flag_hero",
+      "audit.joiners.defender[7].firstskill",
+      "audit.joiners.defender[7].effect",
+      "defender.participants[8].troops",
+      "defender.participants[8].kills",
+      "defender.participants[8].power_loss",
+      "defender.participants[8].rows.uncaptured_continuation_or_collapsed",
+      "audit.participant_rows.defender[8].header_losses",
+      "defender.participants[8].flag_hero",
+      "audit.joiners.defender[8].firstskill",
+      "audit.joiners.defender[8].effect",
+      "defender.specials[0].source",
+      "defender.specials[1].source",
+      "defender.specials[2].source",
+      "defender.specials[3].source",
+      "defender.specials[4].source",
+      "defender.specials[5].source",
+      "defender.specials[6].source",
+      "defender.specials[7].source",
+      "defender.specials[8].source",
+      "defender.specials[9].source",
+      "audit.stats_source_players.defender.uncropped_name_text"
+    ],
+    "suspicions": [
+      "Participant lists are partial; validator participant-sum warnings are expected and must not be cured by invented participants.",
+      "Lv11.x/Lv12.0 troop values are displayed averages, not uniform tiers.",
+      "Exact decorated/CJK strings flagged null remain unresolved."
+    ]
+  }
+}

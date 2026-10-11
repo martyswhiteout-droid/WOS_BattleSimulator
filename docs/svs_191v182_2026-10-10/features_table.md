@@ -1,0 +1,27 @@
+| Battle | Winner | Attacker | Defender | Captains attacker | Captains defender | Troops | Survivors percent | Formation | Average tier | T12 levels IW/MP/SF | Pet skills on | Panel edge of attacker | Turns |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| B00002 | defender | 191 191 rally | 182 KRS garrison | Hank/Ursar/Viveca | Seigel/Karol/Aisling | 1.61M v 1.48M | 0 v 57 | 49-10-42 v 64-0-36 | 11.56 v 11.90 | 7/4/12 v 24/0/24 | yes v yes | 0.63 | 12 |
+| B00003 | defender | 191 191 rally | 182 KRS garrison | Seigel/Ursar/Viveca | Seigel/Karol/Aisling | 1.61M v 1.83M | 0 v 77 | 50-13-37 v 66-6-28 | 11.40 v 11.91 | 8/3/3 v 24/21/23 | yes v yes | 0.46 | 15 |
+| B00004 | defender | 191 RFJ rally | 182 UNI garrison | Hank/Ursar/Viveca | Seigel/Estrella/Aisling | 1.78M v 1.66M | 0 v 64 | 49-10-41 v 47-13-40 | 11.91 v 11.55 | 12/7/10 v 9/8/14 | yes v yes | 0.87 | 9 |
+| B00005 | defender | 191 191 rally | 182 KRS garrison | Seigel/Ursar/Viveca | Seigel/Karol/Aisling | 1.68M v 1.83M | 0 v 77 | 50-10-40 v 56-9-36 | 11.67 v 12.00 | 6/3/6 v 24/21/24 | yes v yes | 0.64 | 15 |
+| B00006 | defender | 191 191 rally | 182 KRS garrison | Seigel/Ursar/Viveca | Seigel/Karol/Aisling | 1.81M v 1.41M | 0 v 48 | 50-10-40 v 55-6-39 | 11.57 v 12.00 | 12/3/4 v 24/21/24 | no v no | 0.66 | 21 |
+| B00007 | defender | 191 191 rally | 182 KRS garrison | Seigel/Ursar/Viveca | Seigel/Karol/Aisling | 1.61M v 1.83M | 0 v 71 | 50-10-40 v 68-0-32 | 11.73 v 12.00 | 9/4/4 v 24/9/23 | yes v yes | 0.49 | 15 |
+| B00008 | defender | 191 191 rally | 182 KRS garrison | Hank/Ursar/Viveca | Seigel/Karol/Aisling | 1.78M v 0.94M | 0 v 15 | 50-10-40 v 64-0-36 | 11.23 v 12.00 | 8/3/3 v 24/0/21 | yes v yes | 0.63 | 15 |
+| B00009 | attacker | 191 RFJ rally | 182 KRS garrison | Seigel/Ursar/Viveca | Seigel/Karol/Aisling | 1.78M v 1.86M | 9 v 0 | 50-10-40 v 54-4-42 | 11.91 v 12.00 | 23/21/20 v 24/9/21 | yes v yes | 0.71 | 66 |
+| B00010 | defender | 191 191 rally | 182 KRS garrison | Hank/Ursar/Viveca | Seigel/Karol/Aisling | 1.61M v 1.86M | 0 v 85 | 50-10-40 v 59-0-41 | 11.47 v 12.00 | 6/3/16 v 24/3/24 | yes v yes | 0.35 | 9 |
+| B00011 | defender | 182 UNI rally | 191 RFJ garrison | Seigel/Ursar/Viveca | Seigel/Estrella/Aisling | 1.73M v 1.48M | 0 v 51 | 62-8-31 v 48-7-45 | 11.58 v 11.96 | 6/3/9 v 24/24/21 | yes v yes | 0.74 | 21 |
+| B00012 | defender | 182 UNI rally | 191 RFJ garrison | Seigel/Estrella/Aisling | Seigel/Estrella/Aisling | 1.72M v 1.79M | 0 v 74 | 58-3-39 v 40-18-42 | 11.52 v 11.84 | 9/6/9 v 21/17/20 | yes v yes | 0.51 | 18 |
+| B00013 | attacker | 191 RFJ rally | 182 KRS garrison | Seigel/Ursar/Viveca | Seigel/Karol/Aisling | 1.78M v 1.86M | 9 v 0 | 50-10-40 v 54-4-42 | 11.91 v 12.00 | 23/21/20 v 24/9/21 | yes v yes | 0.71 | 66 |
+| B00014 | attacker | 182 KRS rally | 191 RFJ garrison | Seigel/Karol/Aisling | Seigel/Estrella/Aisling | 1.86M v 1.78M | 27 v 0 | 55-7-38 v 52-12-35 | 11.97 v 12.00 | 19/18/18 v 24/24/24 | yes v yes | 1.06 | 45 |
+| B00015 | defender | 182 UNI rally | 191 RFJ garrison | Seigel/Ursar/Viveca | Seigel/Ursar/Viveca | 1.73M v 1.78M | 0 v 85 | 50-13-36 v 45-20-35 | 11.41 v 11.96 | 4/3/4 v 24/24/24 | yes v yes | 0.92 |  |
+| B00016 | attacker | 182 UNI rally | 191 RFJ garrison | Seigel/Dominic/Viveca | Seigel/Ursar/Viveca | 1.55M v 1.53M | 71 v 0 | 51-7-41 v 69-18-14 | 11.66 v 11.89 | 7/5/8 v 24/24/5 | yes v yes | 1.02 |  |
+| B00017 | defender | 182 UNI rally | 191 RFJ garrison | Seigel/Ursar/Viveca | Seigel/Estrella/Aisling | 1.73M v 1.48M | 0 v 51 | 45-14-41 v 61-6-34 | 11.56 v 11.97 | 6/3/5 v 24/24/21 | yes v yes | 0.74 | 21 |
+| B00018 | defender | 191 191 rally | 182 KRS garrison | Hank/Estrella/Viveca | Seigel/Karol/Aisling | 1.47M v 1.54M | 0 v 86 | 50-10-40 v 61-0-39 | 11.50 v 12.00 | 9/9/9 v 24/0/24 | yes v yes | 0.36 | 9 |
+| B00019 | defender | 191 191 rally | 182 KRS garrison | Hank/Estrella/Viveca | Seigel/Karol/Aisling | 1.60M v 1.24M | 0 v 81 | 50-11-39 v 57-0-43 | 11.73 v 12.00 | 7/6/9 v 24/0/24 | yes v yes | 0.36 | 15 |
+| B00020 | defender | 191 191 rally | 182 KRS garrison | Hank/Ursar/Viveca | Seigel/Karol/Aisling | 1.74M v 1.39M | 0 v 61 | 50-11-39 v 53-5-42 | 11.43 v 11.78 | 7/7/7 v 24/6/24 | yes v yes | 0.70 | 9 |
+| B00021 | defender | 191 191 rally | 182 KRS garrison | Hank/Estrella/Viveca | Seigel/Karol/Aisling | 1.58M v 0.83M | 0 v 60 | 50-10-40 v 70-0-30 | 11.36 v 11.90 | 3/3/9 v 24/0/24 | yes v yes | 0.32 | 21 |
+| B00022 | attacker | 182 KRS rally | 191 RFJ garrison | Seigel/Karol/Aisling | Seigel/Estrella/Aisling | 1.86M v 1.50M | 57 v 0 | 53-12-35 v 64-10-27 | 11.93 v 12.00 | 14/10/13 v 24/21/24 | yes v yes | 0.77 | 42 |
+| B00023 | attacker | 182 KRS rally | 191 RFJ garrison | Seigel/Karol/Aisling | Seigel/Estrella/Aisling | 1.86M v 1.85M | 58 v 0 | 53-7-40 v 71-7-23 | 11.94 v 12.00 | 22/21/21 v 24/24/24 | yes v yes | 0.77 | 60 |
+| B00024 | attacker | 182 KRS rally | 191 RFJ garrison | Seigel/Karol/Aisling | Seigel/Estrella/Aisling | 1.86M v 1.81M | 51 v 0 | 54-2-43 v 55-9-36 | 12.00 v 12.00 | 22/21/21 v 24/16/19 | yes v yes | 0.77 | 48 |
+| B00025 | attacker | 182 KRS rally | 191 RFJ garrison | Seigel/Karol/Aisling | Seigel/Estrella/Aisling | 1.86M v 1.85M | 58 v 0 | 55-7-38 v 77-4-19 | 11.99 v 11.98 | 22/18/18 v 24/10/20 | yes v yes | 0.77 | 60 |
+| B00026 | attacker | 182 KRS rally | 191 RFJ garrison | Seigel/Karol/Aisling | Seigel/Estrella/Aisling | 1.86M v 1.85M | 55 v 0 | 53-5-42 v 73-3-24 | 12.00 v 11.98 | 24/21/24 v 24/15/19 | yes v yes | 0.77 | 69 |

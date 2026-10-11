@@ -1,0 +1,143 @@
+{
+  "collector_schema_version": 1,
+  "kind": "screenshot_collection_metadata_not_canonical_battle_json",
+  "report_id": "B00012",
+  "title": "Dede vs Hachuling",
+  "created_at": "2026-10-11T11:50:29.090Z",
+  "saved_at": "2026-10-11T14:59:54.949Z",
+  "next_image_serial": 15,
+  "user_authored_comments": "",
+  "user_authored_processing_instructions": "",
+  "screenshots": [
+    {
+      "id": "S0001",
+      "file": "S0001.png",
+      "extension": "png",
+      "order": 1,
+      "width": 419,
+      "height": 651,
+      "sha256": "71e9772c5601495bb48294b460396601c8fde0a41fc61944bfb6d6c267ee9386",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0002",
+      "file": "S0002.png",
+      "extension": "png",
+      "order": 2,
+      "width": 419,
+      "height": 651,
+      "sha256": "1eb03bf14afaa7b1005ea0ad3afeb2cd93e8788f84a3b8ee8ed85699145f11d6",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0004",
+      "file": "S0004.png",
+      "extension": "png",
+      "order": 3,
+      "width": 419,
+      "height": 651,
+      "sha256": "ef075b6f6e7cc3af80d2be16e772b17220d3a9eb1862cfebd720839b3a78ab54",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0005",
+      "file": "S0005.png",
+      "extension": "png",
+      "order": 4,
+      "width": 419,
+      "height": 651,
+      "sha256": "955a40932ea718a3ed0a80291df81ef3dc01934c125cc6ae398488722d49f1f7",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0006",
+      "file": "S0006.png",
+      "extension": "png",
+      "order": 5,
+      "width": 419,
+      "height": 651,
+      "sha256": "4d1f0bb48ca246e23f0b35411499e622687573cc81768bd8fb05fa75a4f0e43a",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0007",
+      "file": "S0007.png",
+      "extension": "png",
+      "order": 6,
+      "width": 419,
+      "height": 651,
+      "sha256": "ab8838d7a44720520b08a3a31600bb8d9764bfdfa251aa7b4b942df5c686c334",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0008",
+      "file": "S0008.png",
+      "extension": "png",
+      "order": 7,
+      "width": 419,
+      "height": 651,
+      "sha256": "f410d0789401119e88a73d132a329be094b6651721bb2fc10bd38a93bb89033f",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0009",
+      "file": "S0009.png",
+      "extension": "png",
+      "order": 8,
+      "width": 419,
+      "height": 651,
+      "sha256": "5c379e9ba787562097ff6cf3620bfa8a25e57555dcd0b9ccfe68f067a4667841",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0010",
+      "file": "S0010.png",
+      "extension": "png",
+      "order": 9,
+      "width": 419,
+      "height": 651,
+      "sha256": "3fde6bd15ed1110a49165fe9746de3109bd7a9e0953bf9bc2150c84ddfcc7068",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0011",
+      "file": "S0011.png",
+      "extension": "png",
+      "order": 10,
+      "width": 419,
+      "height": 651,
+      "sha256": "188e7acec8af3021b37f08cf59bb1b9a61902cfd5a95a392af1334072c89c75d",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0012",
+      "file": "S0012.png",
+      "extension": "png",
+      "order": 11,
+      "width": 419,
+      "height": 651,
+      "sha256": "92754b094c87bfcc6b03ef7611da316157899990174e7053a7d855f7ba6c1cbb",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0013",
+      "file": "S0013.png",
+      "extension": "png",
+      "order": 12,
+      "width": 419,
+      "height": 651,
+      "sha256": "338b07d787124085537f750cbb1339a6f7e8f0fe80e756f0f9151ba8060ca270",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0014",
+      "file": "S0014.png",
+      "extension": "png",
+      "order": 13,
+      "width": 419,
+      "height": 651,
+      "sha256": "8e0c37a71a9a8bea6232ea14ba736066e557e1c037329e3c38880655177af839",
+      "user_authored_anecdote": ""
+    }
+  ]
+}

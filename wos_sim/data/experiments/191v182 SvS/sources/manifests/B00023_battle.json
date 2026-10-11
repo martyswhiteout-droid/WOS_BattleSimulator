@@ -1,0 +1,153 @@
+{
+  "collector_schema_version": 1,
+  "kind": "screenshot_collection_metadata_not_canonical_battle_json",
+  "report_id": "B00023",
+  "title": "Marty vs Hero Boy (Even)",
+  "created_at": "2026-10-11T14:16:32.235Z",
+  "saved_at": "2026-10-11T14:18:25.621Z",
+  "next_image_serial": 17,
+  "user_authored_comments": "",
+  "user_authored_processing_instructions": "",
+  "screenshots": [
+    {
+      "id": "S0002",
+      "file": "S0002.png",
+      "extension": "png",
+      "order": 1,
+      "width": 419,
+      "height": 651,
+      "sha256": "a93cea4f3cbe0009931bd9124c10b30f144cf10a4782243df314112ad84cfa22",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0004",
+      "file": "S0004.png",
+      "extension": "png",
+      "order": 2,
+      "width": 419,
+      "height": 651,
+      "sha256": "f374c417560db5f3952e9de98c96cf5bd888a9662d3223b7b258bdf846f8e477",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0005",
+      "file": "S0005.png",
+      "extension": "png",
+      "order": 3,
+      "width": 419,
+      "height": 651,
+      "sha256": "da6a515fab97cfc3a1958b8e8444213f0637f00dba822407a465f6232c0fb7d2",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0006",
+      "file": "S0006.png",
+      "extension": "png",
+      "order": 4,
+      "width": 419,
+      "height": 651,
+      "sha256": "b10c0ed27ec698a225f989f8822b6f3844450e8c7d69eec4fc733e15d7a9e9d0",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0007",
+      "file": "S0007.png",
+      "extension": "png",
+      "order": 5,
+      "width": 419,
+      "height": 651,
+      "sha256": "129bc7ac0697111c115e1f3603103a02a500bdcb3933bff42ccc917ed0d403ef",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0008",
+      "file": "S0008.png",
+      "extension": "png",
+      "order": 6,
+      "width": 419,
+      "height": 651,
+      "sha256": "032cb8001addb9e9419f2bf5deb1a9ca3bf8c03755181642d4406328df34e13f",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0009",
+      "file": "S0009.png",
+      "extension": "png",
+      "order": 7,
+      "width": 419,
+      "height": 651,
+      "sha256": "e698e392349247045341e1efc51c92002ccf8d886fa628f90d11344d5b7edc3a",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0010",
+      "file": "S0010.png",
+      "extension": "png",
+      "order": 8,
+      "width": 419,
+      "height": 651,
+      "sha256": "1f16add9c80879748fddcfdbe66d018973543b6a7fedbdfb6501355f9a86f5c6",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0011",
+      "file": "S0011.png",
+      "extension": "png",
+      "order": 9,
+      "width": 419,
+      "height": 651,
+      "sha256": "8e87b62b2d2a0cb5a91b230f5e975ed842ae0a9ea279b28bf176ad6b3fcf062e",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0012",
+      "file": "S0012.png",
+      "extension": "png",
+      "order": 10,
+      "width": 419,
+      "height": 651,
+      "sha256": "9514469bcb21e63481b948a70376fbcc4614b0072ac74980a0b1af93e00cc773",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0013",
+      "file": "S0013.png",
+      "extension": "png",
+      "order": 11,
+      "width": 419,
+      "height": 651,
+      "sha256": "3ebfe93363542607bc6bd7d9fe5b3a667243ea648be3bf59694cba2b93acc4e7",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0014",
+      "file": "S0014.png",
+      "extension": "png",
+      "order": 12,
+      "width": 419,
+      "height": 651,
+      "sha256": "3c3c8d10a5a1594975e9807a0e76aa339756deae0121158064eedd216a7042ea",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0015",
+      "file": "S0015.png",
+      "extension": "png",
+      "order": 13,
+      "width": 419,
+      "height": 651,
+      "sha256": "a17d08366b47cce13797c7f10e3d621dd75f519fcf6acfb3bc688913b4942e78",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0016",
+      "file": "S0016.png",
+      "extension": "png",
+      "order": 14,
+      "width": 419,
+      "height": 651,
+      "sha256": "beb1bbe8accc4e3d5188f9c85b7298fd0a9d40d8fb6cbcc3bed536f42176d7c3",
+      "user_authored_anecdote": ""
+    }
+  ]
+}

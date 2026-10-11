@@ -1,0 +1,143 @@
+{
+  "collector_schema_version": 1,
+  "kind": "screenshot_collection_metadata_not_canonical_battle_json",
+  "report_id": "B00017",
+  "title": "Choppie vs Ajeossi",
+  "created_at": "2026-10-11T14:06:47.901Z",
+  "saved_at": "2026-10-11T14:08:08.053Z",
+  "next_image_serial": 14,
+  "user_authored_comments": "",
+  "user_authored_processing_instructions": "",
+  "screenshots": [
+    {
+      "id": "S0001",
+      "file": "S0001.png",
+      "extension": "png",
+      "order": 1,
+      "width": 419,
+      "height": 651,
+      "sha256": "ad07f21f3738736d4b9790d54740dd8f2482885f5cdab53c15084ac63e79fff4",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0002",
+      "file": "S0002.png",
+      "extension": "png",
+      "order": 2,
+      "width": 419,
+      "height": 651,
+      "sha256": "65da51bc72e26789fac79f255622e7ae29998a8f26b2259c5d3f4d0cc424cb6b",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0003",
+      "file": "S0003.png",
+      "extension": "png",
+      "order": 3,
+      "width": 419,
+      "height": 651,
+      "sha256": "629f01d407fa6cc68e51087fe90d1bae89de21cdd60711ae8675548e6255023c",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0004",
+      "file": "S0004.png",
+      "extension": "png",
+      "order": 4,
+      "width": 419,
+      "height": 651,
+      "sha256": "cc4e9634db01a506be62de363240e60e97281630bb852d76757290b95b58035b",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0005",
+      "file": "S0005.png",
+      "extension": "png",
+      "order": 5,
+      "width": 419,
+      "height": 651,
+      "sha256": "0bd0b03ca4c1f647d0e4b175416fa93d8f0d073cca5336c23df01c19dcbc119f",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0006",
+      "file": "S0006.png",
+      "extension": "png",
+      "order": 6,
+      "width": 419,
+      "height": 651,
+      "sha256": "31760a5f66931fc038a9c03cd1cf0de645433153ad207a3cbb33771a51baf3fe",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0007",
+      "file": "S0007.png",
+      "extension": "png",
+      "order": 7,
+      "width": 419,
+      "height": 651,
+      "sha256": "6be518de57c8e47a0c8f5a4672d4f2ee42b7c8c416695271d4c4ea9297707569",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0008",
+      "file": "S0008.png",
+      "extension": "png",
+      "order": 8,
+      "width": 419,
+      "height": 651,
+      "sha256": "a2c29cb8e0b50ec4029f94e2613904b941cf7db7443ddd4f7966909240b30765",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0009",
+      "file": "S0009.png",
+      "extension": "png",
+      "order": 9,
+      "width": 419,
+      "height": 651,
+      "sha256": "6ed9f56594bc9c5b9b01eda8880f9932371f8042c94cff943d05427bab3da265",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0010",
+      "file": "S0010.png",
+      "extension": "png",
+      "order": 10,
+      "width": 419,
+      "height": 651,
+      "sha256": "d66f284612e32ebaee98d2279f8db986d370e409a0f84cc8b6fd2f08f9fedd17",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0011",
+      "file": "S0011.png",
+      "extension": "png",
+      "order": 11,
+      "width": 419,
+      "height": 651,
+      "sha256": "d2614a2cc517df56d1299cfdc0c6ecf1cd328312b220039b9ee1445649a192b5",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0012",
+      "file": "S0012.png",
+      "extension": "png",
+      "order": 12,
+      "width": 419,
+      "height": 651,
+      "sha256": "51ab239091540b8ab948b9c1c1abfb518e9ed108e3401ab301c762f417c05253",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0013",
+      "file": "S0013.png",
+      "extension": "png",
+      "order": 13,
+      "width": 419,
+      "height": 651,
+      "sha256": "b37f1503a15b21059ad8c5bddbd85ed5cb00247bf1b4ad1c6ed92e84f05f844d",
+      "user_authored_anecdote": ""
+    }
+  ]
+}

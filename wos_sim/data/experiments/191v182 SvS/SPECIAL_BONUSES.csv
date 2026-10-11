@@ -1,0 +1,817 @@
+﻿report_id,side,label,value,source,stat,applies_to
+B00002,attacker,Troops' Attack Bonus,20,,Attack,own
+B00002,attacker,Troops' Defense Bonus,20,,Defense,own
+B00002,attacker,Troops' Lethality Bonus,20,,Lethality,own
+B00002,attacker,Troops' Health Bonus,20,,Health,own
+B00002,attacker,Enemy Troops' Attack,-20,,Attack,enemy
+B00002,attacker,Enemy Troops' Defense,-20,,Defense,enemy
+B00002,attacker,Defender Troops' Defense,0,,Defense,own
+B00002,attacker,Defender Troops' Lethality,0,,Lethality,own
+B00002,attacker,Rally Troops' Attack,12.5,,Attack,own
+B00002,attacker,Rally Troops' Lethality,15,,Lethality,own
+B00002,attacker,Enemy Defense Penalty (Pet Skill),-10,pet,Defense,enemy
+B00002,attacker,Enemy Lethality Penalty (Pet Skill),-5,pet,Lethality,enemy
+B00002,attacker,Enemy Health Penalty (Pet Skill),-5,pet,Health,enemy
+B00002,attacker,Attack Bonus (Pet Skill),10,pet,Attack,own
+B00002,attacker,Defense Bonus (Pet Skill),10,pet,Defense,own
+B00002,attacker,Lethality Bonus (Pet Skill),10,pet,Lethality,own
+B00002,attacker,Health Bonus (Pet Skill),10,pet,Health,own
+B00002,attacker,Enemy Lethality Penalty (Expert Skill),-1,,Lethality,enemy
+B00002,defender,Troops' Attack Bonus,20,,Attack,own
+B00002,defender,Troops' Defense Bonus,20,,Defense,own
+B00002,defender,Troops' Lethality Bonus,20,,Lethality,own
+B00002,defender,Troops' Health Bonus,20,,Health,own
+B00002,defender,Enemy Troops' Attack,-20,,Attack,enemy
+B00002,defender,Enemy Troops' Defense,-20,,Defense,enemy
+B00002,defender,Defender Troops' Defense,15,,Defense,own
+B00002,defender,Defender Troops' Lethality,15,,Lethality,own
+B00002,defender,Rally Troops' Attack,0,,Attack,own
+B00002,defender,Rally Troops' Lethality,0,,Lethality,own
+B00002,defender,Enemy Defense Penalty (Pet Skill),-10,pet,Defense,enemy
+B00002,defender,Enemy Lethality Penalty (Pet Skill),-5,pet,Lethality,enemy
+B00002,defender,Enemy Health Penalty (Pet Skill),-5,pet,Health,enemy
+B00002,defender,Attack Bonus (Pet Skill),10,pet,Attack,own
+B00002,defender,Defense Bonus (Pet Skill),10,pet,Defense,own
+B00002,defender,Lethality Bonus (Pet Skill),10,pet,Lethality,own
+B00002,defender,Health Bonus (Pet Skill),10,pet,Health,own
+B00002,defender,Enemy Lethality Penalty (Expert Skill),-1,,Lethality,enemy
+B00003,attacker,Defender Troops' Lethality,0,,Lethality,own
+B00003,attacker,Rally Troops' Attack,,,Attack,own
+B00003,attacker,Rally Troops' Lethality,15,,Lethality,own
+B00003,attacker,Enemy Defense Penalty (Pet Skill),,pet,Defense,enemy
+B00003,attacker,Enemy Lethality Penalty (Pet Skill),,pet,Lethality,enemy
+B00003,attacker,Enemy Health Penalty (Pet Skill),,pet,Health,enemy
+B00003,attacker,Attack Bonus (Pet Skill),,pet,Attack,own
+B00003,attacker,Defense Bonus (Pet Skill),,pet,Defense,own
+B00003,attacker,Lethality Bonus (Pet Skill),,pet,Lethality,own
+B00003,attacker,Health Bonus (Pet Skill),,pet,Health,own
+B00003,attacker,Enemy Lethality Penalty (Expert Skill),,,Lethality,enemy
+B00003,defender,Defender Troops' Lethality,15,,Lethality,own
+B00003,defender,Rally Troops' Attack,0,,Attack,own
+B00003,defender,Rally Troops' Lethality,0,,Lethality,own
+B00003,defender,Enemy Defense Penalty (Pet Skill),-10,pet,Defense,enemy
+B00003,defender,Enemy Lethality Penalty (Pet Skill),-5,pet,Lethality,enemy
+B00003,defender,Enemy Health Penalty (Pet Skill),-5,pet,Health,enemy
+B00003,defender,Attack Bonus (Pet Skill),10,pet,Attack,own
+B00003,defender,Defense Bonus (Pet Skill),10,pet,Defense,own
+B00003,defender,Lethality Bonus (Pet Skill),10,pet,Lethality,own
+B00003,defender,Health Bonus (Pet Skill),10,pet,Health,own
+B00003,defender,Enemy Lethality Penalty (Expert Skill),-1,,Lethality,enemy
+B00004,attacker,Troops' Attack Bonus,20,,Attack,own
+B00004,attacker,Troops' Defense Bonus,20,,Defense,own
+B00004,attacker,Troops' Lethality Bonus,20,,Lethality,own
+B00004,attacker,Troops' Health Bonus,20,,Health,own
+B00004,attacker,Enemy Troops' Attack,-20,,Attack,enemy
+B00004,attacker,Enemy Troops' Defense,-20,,Defense,enemy
+B00004,attacker,Defender Troops' Attack,0,,Attack,own
+B00004,attacker,Defender Troops' Defense,0,,Defense,own
+B00004,attacker,Defender Troops' Lethality,0,,Lethality,own
+B00004,attacker,Rally Troops' Attack,12.5,,Attack,own
+B00004,attacker,Rally Troops' Lethality,15,,Lethality,own
+B00004,attacker,Enemy Defense Penalty (Pet Skill),-10,pet,Defense,enemy
+B00004,attacker,Enemy Lethality Penalty (Pet Skill),-5,pet,Lethality,enemy
+B00004,attacker,Enemy Health Penalty (Pet Skill),-5,pet,Health,enemy
+B00004,attacker,Attack Bonus (Pet Skill),10,pet,Attack,own
+B00004,attacker,Defense Bonus (Pet Skill),10,pet,Defense,own
+B00004,attacker,Lethality Bonus (Pet Skill),10,pet,Lethality,own
+B00004,attacker,Health Bonus (Pet Skill),10,pet,Health,own
+B00004,attacker,Enemy Lethality Penalty (Expert Skill),-1,,Lethality,enemy
+B00004,defender,Troops' Attack Bonus,20,,Attack,own
+B00004,defender,Troops' Defense Bonus,20,,Defense,own
+B00004,defender,Troops' Lethality Bonus,20,,Lethality,own
+B00004,defender,Troops' Health Bonus,20,,Health,own
+B00004,defender,Enemy Troops' Attack,-20,,Attack,enemy
+B00004,defender,Enemy Troops' Defense,-20,,Defense,enemy
+B00004,defender,Defender Troops' Attack,15,,Attack,own
+B00004,defender,Defender Troops' Defense,0,,Defense,own
+B00004,defender,Defender Troops' Lethality,0,,Lethality,own
+B00004,defender,Rally Troops' Attack,0,,Attack,own
+B00004,defender,Rally Troops' Lethality,0,,Lethality,own
+B00004,defender,Enemy Defense Penalty (Pet Skill),-10,pet,Defense,enemy
+B00004,defender,Enemy Lethality Penalty (Pet Skill),-5,pet,Lethality,enemy
+B00004,defender,Enemy Health Penalty (Pet Skill),-5,pet,Health,enemy
+B00004,defender,Attack Bonus (Pet Skill),10,pet,Attack,own
+B00004,defender,Defense Bonus (Pet Skill),10,pet,Defense,own
+B00004,defender,Lethality Bonus (Pet Skill),10,pet,Lethality,own
+B00004,defender,Health Bonus (Pet Skill),10,pet,Health,own
+B00004,defender,Enemy Lethality Penalty (Expert Skill),0,,Lethality,enemy
+B00005,attacker,Troops' Attack Bonus,20,,Attack,own
+B00005,attacker,Troops' Defense Bonus,20,,Defense,own
+B00005,attacker,Troops' Lethality Bonus,20,,Lethality,own
+B00005,attacker,Troops' Health Bonus,20,,Health,own
+B00005,attacker,Enemy Troops' Attack,-20,,Attack,enemy
+B00005,attacker,Enemy Troops' Defense,-20,,Defense,enemy
+B00005,attacker,Defender Troops' Defense,0,,Defense,own
+B00005,attacker,Defender Troops' Lethality,0,,Lethality,own
+B00005,attacker,Rally Troops' Attack,7.5,,Attack,own
+B00005,attacker,Rally Troops' Lethality,15,,Lethality,own
+B00005,attacker,Enemy Defense Penalty (Pet Skill),0,pet,Defense,enemy
+B00005,attacker,Enemy Lethality Penalty (Pet Skill),0,pet,Lethality,enemy
+B00005,attacker,Enemy Health Penalty (Pet Skill),0,pet,Health,enemy
+B00005,attacker,Attack Bonus (Pet Skill),0,pet,Attack,own
+B00005,attacker,Defense Bonus (Pet Skill),0,pet,Defense,own
+B00005,attacker,Lethality Bonus (Pet Skill),0,pet,Lethality,own
+B00005,attacker,Health Bonus (Pet Skill),0,pet,Health,own
+B00005,attacker,Enemy Lethality Penalty (Expert Skill),-1.25,,Lethality,enemy
+B00005,defender,Troops' Attack Bonus,20,,Attack,own
+B00005,defender,Troops' Defense Bonus,20,,Defense,own
+B00005,defender,Troops' Lethality Bonus,20,,Lethality,own
+B00005,defender,Troops' Health Bonus,20,,Health,own
+B00005,defender,Enemy Troops' Attack,-20,,Attack,enemy
+B00005,defender,Enemy Troops' Defense,-20,,Defense,enemy
+B00005,defender,Defender Troops' Defense,15,,Defense,own
+B00005,defender,Defender Troops' Lethality,15,,Lethality,own
+B00005,defender,Rally Troops' Attack,0,,Attack,own
+B00005,defender,Rally Troops' Lethality,0,,Lethality,own
+B00005,defender,Enemy Defense Penalty (Pet Skill),-10,pet,Defense,enemy
+B00005,defender,Enemy Lethality Penalty (Pet Skill),-5,pet,Lethality,enemy
+B00005,defender,Enemy Health Penalty (Pet Skill),-5,pet,Health,enemy
+B00005,defender,Attack Bonus (Pet Skill),10,pet,Attack,own
+B00005,defender,Defense Bonus (Pet Skill),10,pet,Defense,own
+B00005,defender,Lethality Bonus (Pet Skill),10,pet,Lethality,own
+B00005,defender,Health Bonus (Pet Skill),10,pet,Health,own
+B00005,defender,Enemy Lethality Penalty (Expert Skill),-1,,Lethality,enemy
+B00007,attacker,Troops' Attack Bonus,20,,Attack,own
+B00007,attacker,Troops' Defense Bonus,20,,Defense,own
+B00007,attacker,Troops' Lethality Bonus,20,,Lethality,own
+B00007,attacker,Troops' Health Bonus,20,,Health,own
+B00007,attacker,Enemy Troops' Attack,-20,,Attack,enemy
+B00007,attacker,Enemy Troops' Defense,-20,,Defense,enemy
+B00007,attacker,Defender Troops' Defense,0,,Defense,own
+B00007,attacker,Defender Troops' Lethality,0,,Lethality,own
+B00007,attacker,Rally Troops' Attack,15,,Attack,own
+B00007,attacker,Rally Troops' Lethality,15,,Lethality,own
+B00007,attacker,Enemy Defense Penalty (Pet Skill),0,pet,Defense,enemy
+B00007,attacker,Enemy Lethality Penalty (Pet Skill),0,pet,Lethality,enemy
+B00007,attacker,Enemy Health Penalty (Pet Skill),0,pet,Health,enemy
+B00007,attacker,Attack Bonus (Pet Skill),0,pet,Attack,own
+B00007,attacker,Defense Bonus (Pet Skill),0,pet,Defense,own
+B00007,attacker,Lethality Bonus (Pet Skill),0,pet,Lethality,own
+B00007,attacker,Health Bonus (Pet Skill),0,pet,Health,own
+B00007,attacker,Enemy Lethality Penalty (Expert Skill),-1.75,,Lethality,enemy
+B00007,defender,Troops' Attack Bonus,20,,Attack,own
+B00007,defender,Troops' Defense Bonus,20,,Defense,own
+B00007,defender,Troops' Lethality Bonus,20,,Lethality,own
+B00007,defender,Troops' Health Bonus,20,,Health,own
+B00007,defender,Enemy Troops' Attack,-20,,Attack,enemy
+B00007,defender,Enemy Troops' Defense,-20,,Defense,enemy
+B00007,defender,Defender Troops' Defense,15,,Defense,own
+B00007,defender,Defender Troops' Lethality,15,,Lethality,own
+B00007,defender,Rally Troops' Attack,0,,Attack,own
+B00007,defender,Rally Troops' Lethality,0,,Lethality,own
+B00007,defender,Enemy Defense Penalty (Pet Skill),-10,pet,Defense,enemy
+B00007,defender,Enemy Lethality Penalty (Pet Skill),-5,pet,Lethality,enemy
+B00007,defender,Enemy Health Penalty (Pet Skill),-5,pet,Health,enemy
+B00007,defender,Attack Bonus (Pet Skill),10,pet,Attack,own
+B00007,defender,Defense Bonus (Pet Skill),10,pet,Defense,own
+B00007,defender,Lethality Bonus (Pet Skill),10,pet,Lethality,own
+B00007,defender,Health Bonus (Pet Skill),10,pet,Health,own
+B00007,defender,Enemy Lethality Penalty (Expert Skill),-1,,Lethality,enemy
+B00008,attacker,Troops' Attack Bonus,20.0,,Attack,own
+B00008,attacker,Troops' Defense Bonus,20.0,,Defense,own
+B00008,attacker,Troops' Lethality Bonus,20.0,,Lethality,own
+B00008,attacker,Troops' Health Bonus,20.0,,Health,own
+B00008,attacker,Enemy Troops' Attack,-20.0,,Attack,enemy
+B00008,attacker,Enemy Troops' Defense,-20.0,,Defense,enemy
+B00008,attacker,Defender Troops' Defense,0.0,,Defense,own
+B00008,attacker,Defender Troops' Lethality,0.0,,Lethality,own
+B00008,attacker,Rally Troops' Attack,12.5,,Attack,own
+B00008,attacker,Rally Troops' Lethality,15.0,,Lethality,own
+B00008,attacker,Enemy Defense Penalty (Pet Skill),-10.0,pet,Defense,enemy
+B00008,attacker,Enemy Lethality Penalty (Pet Skill),-5.0,pet,Lethality,enemy
+B00008,attacker,Enemy Health Penalty (Pet Skill),-5.0,pet,Health,enemy
+B00008,attacker,Attack Bonus (Pet Skill),10.0,pet,Attack,own
+B00008,attacker,Defense Bonus (Pet Skill),10.0,pet,Defense,own
+B00008,attacker,Lethality Bonus (Pet Skill),10.0,pet,Lethality,own
+B00008,attacker,Health Bonus (Pet Skill),10.0,pet,Health,own
+B00008,attacker,Enemy Lethality Penalty (Expert Skill),-1.0,,Lethality,enemy
+B00008,defender,Troops' Attack Bonus,20.0,,Attack,own
+B00008,defender,Troops' Defense Bonus,20.0,,Defense,own
+B00008,defender,Troops' Lethality Bonus,20.0,,Lethality,own
+B00008,defender,Troops' Health Bonus,20.0,,Health,own
+B00008,defender,Enemy Troops' Attack,-20.0,,Attack,enemy
+B00008,defender,Enemy Troops' Defense,-20.0,,Defense,enemy
+B00008,defender,Defender Troops' Defense,15.0,,Defense,own
+B00008,defender,Defender Troops' Lethality,15.0,,Lethality,own
+B00008,defender,Rally Troops' Attack,0.0,,Attack,own
+B00008,defender,Rally Troops' Lethality,0.0,,Lethality,own
+B00008,defender,Enemy Defense Penalty (Pet Skill),-10.0,pet,Defense,enemy
+B00008,defender,Enemy Lethality Penalty (Pet Skill),-5.0,pet,Lethality,enemy
+B00008,defender,Enemy Health Penalty (Pet Skill),-5.0,pet,Health,enemy
+B00008,defender,Attack Bonus (Pet Skill),10.0,pet,Attack,own
+B00008,defender,Defense Bonus (Pet Skill),10.0,pet,Defense,own
+B00008,defender,Lethality Bonus (Pet Skill),10.0,pet,Lethality,own
+B00008,defender,Health Bonus (Pet Skill),10.0,pet,Health,own
+B00008,defender,Enemy Lethality Penalty (Expert Skill),-1.0,,Lethality,enemy
+B00009,attacker,Troops' Attack Bonus,20.0,,Attack,own
+B00009,attacker,Troops' Defense Bonus,20.0,,Defense,own
+B00009,attacker,Troops' Lethality Bonus,20.0,,Lethality,own
+B00009,attacker,Troops' Health Bonus,20.0,,Health,own
+B00009,attacker,Enemy Troops' Attack,-20.0,,Attack,enemy
+B00009,attacker,Enemy Troops' Defense,-20.0,,Defense,enemy
+B00009,attacker,Defender Troops' Defense,0.0,,Defense,own
+B00009,attacker,Defender Troops' Lethality,0.0,,Lethality,own
+B00009,attacker,Rally Troops' Attack,15,,Attack,own
+B00009,attacker,Rally Troops' Lethality,15.0,,Lethality,own
+B00009,attacker,Enemy Defense Penalty (Pet Skill),-10.0,pet,Defense,enemy
+B00009,attacker,Enemy Lethality Penalty (Pet Skill),-5.0,pet,Lethality,enemy
+B00009,attacker,Enemy Health Penalty (Pet Skill),-5.0,pet,Health,enemy
+B00009,attacker,Attack Bonus (Pet Skill),10.0,pet,Attack,own
+B00009,attacker,Defense Bonus (Pet Skill),10.0,pet,Defense,own
+B00009,attacker,Lethality Bonus (Pet Skill),10.0,pet,Lethality,own
+B00009,attacker,Health Bonus (Pet Skill),10.0,pet,Health,own
+B00009,attacker,Enemy Lethality Penalty (Expert Skill),-1.75,,Lethality,enemy
+B00009,defender,Troops' Attack Bonus,20.0,,Attack,own
+B00009,defender,Troops' Defense Bonus,20.0,,Defense,own
+B00009,defender,Troops' Lethality Bonus,20.0,,Lethality,own
+B00009,defender,Troops' Health Bonus,20.0,,Health,own
+B00009,defender,Enemy Troops' Attack,-20.0,,Attack,enemy
+B00009,defender,Enemy Troops' Defense,-20.0,,Defense,enemy
+B00009,defender,Defender Troops' Defense,15.0,,Defense,own
+B00009,defender,Defender Troops' Lethality,15.0,,Lethality,own
+B00009,defender,Rally Troops' Attack,0.0,,Attack,own
+B00009,defender,Rally Troops' Lethality,0.0,,Lethality,own
+B00009,defender,Enemy Defense Penalty (Pet Skill),-10.0,pet,Defense,enemy
+B00009,defender,Enemy Lethality Penalty (Pet Skill),-5.0,pet,Lethality,enemy
+B00009,defender,Enemy Health Penalty (Pet Skill),-5.0,pet,Health,enemy
+B00009,defender,Attack Bonus (Pet Skill),10.0,pet,Attack,own
+B00009,defender,Defense Bonus (Pet Skill),10.0,pet,Defense,own
+B00009,defender,Lethality Bonus (Pet Skill),10.0,pet,Lethality,own
+B00009,defender,Health Bonus (Pet Skill),10.0,pet,Health,own
+B00009,defender,Enemy Lethality Penalty (Expert Skill),-2.0,,Lethality,enemy
+B00010,attacker,Troops' Attack Bonus,20.0,,Attack,own
+B00010,attacker,Troops' Defense Bonus,20.0,,Defense,own
+B00010,attacker,Troops' Lethality Bonus,20.0,,Lethality,own
+B00010,attacker,Troops' Health Bonus,20.0,,Health,own
+B00010,attacker,Enemy Troops' Attack,-20.0,,Attack,enemy
+B00010,attacker,Enemy Troops' Defense,-20.0,,Defense,enemy
+B00010,attacker,Defender Troops' Defense,0.0,,Defense,own
+B00010,attacker,Defender Troops' Lethality,0.0,,Lethality,own
+B00010,attacker,Rally Troops' Attack,12.5,,Attack,own
+B00010,attacker,Rally Troops' Lethality,15.0,,Lethality,own
+B00010,attacker,Enemy Defense Penalty (Pet Skill),0.0,pet,Defense,enemy
+B00010,attacker,Enemy Lethality Penalty (Pet Skill),0.0,pet,Lethality,enemy
+B00010,attacker,Enemy Health Penalty (Pet Skill),0.0,pet,Health,enemy
+B00010,attacker,Attack Bonus (Pet Skill),0.0,pet,Attack,own
+B00010,attacker,Defense Bonus (Pet Skill),0.0,pet,Defense,own
+B00010,attacker,Lethality Bonus (Pet Skill),0.0,pet,Lethality,own
+B00010,attacker,Health Bonus (Pet Skill),0.0,pet,Health,own
+B00010,attacker,Enemy Lethality Penalty (Expert Skill),-1.0,,Lethality,enemy
+B00010,defender,Troops' Attack Bonus,20.0,,Attack,own
+B00010,defender,Troops' Defense Bonus,20.0,,Defense,own
+B00010,defender,Troops' Lethality Bonus,20.0,,Lethality,own
+B00010,defender,Troops' Health Bonus,20.0,,Health,own
+B00010,defender,Enemy Troops' Attack,-20.0,,Attack,enemy
+B00010,defender,Enemy Troops' Defense,-20.0,,Defense,enemy
+B00010,defender,Defender Troops' Defense,15.0,,Defense,own
+B00010,defender,Defender Troops' Lethality,15.0,,Lethality,own
+B00010,defender,Rally Troops' Attack,0.0,,Attack,own
+B00010,defender,Rally Troops' Lethality,0.0,,Lethality,own
+B00010,defender,Enemy Defense Penalty (Pet Skill),-10.0,pet,Defense,enemy
+B00010,defender,Enemy Lethality Penalty (Pet Skill),-5.0,pet,Lethality,enemy
+B00010,defender,Enemy Health Penalty (Pet Skill),-5.0,pet,Health,enemy
+B00010,defender,Attack Bonus (Pet Skill),10.0,pet,Attack,own
+B00010,defender,Defense Bonus (Pet Skill),10.0,pet,Defense,own
+B00010,defender,Lethality Bonus (Pet Skill),10.0,pet,Lethality,own
+B00010,defender,Health Bonus (Pet Skill),10.0,pet,Health,own
+B00010,defender,Enemy Lethality Penalty (Expert Skill),-2.0,,Lethality,enemy
+B00011,attacker,Troops' Attack Bonus,20.0,,Attack,own
+B00011,attacker,Troops' Defense Bonus,20.0,,Defense,own
+B00011,attacker,Troops' Lethality Bonus,20.0,,Lethality,own
+B00011,attacker,Troops' Health Bonus,20.0,,Health,own
+B00011,attacker,Enemy Troops' Attack,-20.0,,Attack,enemy
+B00011,attacker,Enemy Troops' Defense,-20.0,,Defense,enemy
+B00011,attacker,Defender Troops' Attack,0.0,,Attack,own
+B00011,attacker,Defender Troops' Defense,0.0,,Defense,own
+B00011,attacker,Defender Troops' Lethality,0.0,,Lethality,own
+B00011,attacker,Rally Troops' Attack,15,,Attack,own
+B00011,attacker,Rally Troops' Lethality,15.0,,Lethality,own
+B00011,attacker,Enemy Defense Penalty (Pet Skill),-10.0,pet,Defense,enemy
+B00011,attacker,Enemy Lethality Penalty (Pet Skill),-5.0,pet,Lethality,enemy
+B00011,attacker,Enemy Health Penalty (Pet Skill),-5.0,pet,Health,enemy
+B00011,attacker,Attack Bonus (Pet Skill),10.0,pet,Attack,own
+B00011,attacker,Defense Bonus (Pet Skill),10.0,pet,Defense,own
+B00011,attacker,Lethality Bonus (Pet Skill),10.0,pet,Lethality,own
+B00011,attacker,Health Bonus (Pet Skill),10.0,pet,Health,own
+B00011,attacker,Enemy Lethality Penalty (Expert Skill),-1.25,,Lethality,enemy
+B00011,defender,Troops' Attack Bonus,20.0,,Attack,own
+B00011,defender,Troops' Defense Bonus,20.0,,Defense,own
+B00011,defender,Troops' Lethality Bonus,20.0,,Lethality,own
+B00011,defender,Troops' Health Bonus,20.0,,Health,own
+B00011,defender,Enemy Troops' Attack,-20.0,,Attack,enemy
+B00011,defender,Enemy Troops' Defense,-20.0,,Defense,enemy
+B00011,defender,Defender Troops' Attack,15.0,,Attack,own
+B00011,defender,Defender Troops' Defense,15.0,,Defense,own
+B00011,defender,Defender Troops' Lethality,15.0,,Lethality,own
+B00011,defender,Rally Troops' Attack,0.0,,Attack,own
+B00011,defender,Rally Troops' Lethality,0.0,,Lethality,own
+B00011,defender,Enemy Defense Penalty (Pet Skill),-10.0,pet,Defense,enemy
+B00011,defender,Enemy Lethality Penalty (Pet Skill),-5.0,pet,Lethality,enemy
+B00011,defender,Enemy Health Penalty (Pet Skill),-5.0,pet,Health,enemy
+B00011,defender,Attack Bonus (Pet Skill),10.0,pet,Attack,own
+B00011,defender,Defense Bonus (Pet Skill),10.0,pet,Defense,own
+B00011,defender,Lethality Bonus (Pet Skill),10.0,pet,Lethality,own
+B00011,defender,Health Bonus (Pet Skill),10.0,pet,Health,own
+B00011,defender,Enemy Lethality Penalty (Expert Skill),-1.75,,Lethality,enemy
+B00012,attacker,Troops' Attack Bonus,20.0,,Attack,own
+B00012,attacker,Troops' Defense Bonus,20.0,,Defense,own
+B00012,attacker,Troops' Lethality Bonus,20.0,,Lethality,own
+B00012,attacker,Troops' Health Bonus,20.0,,Health,own
+B00012,attacker,Enemy Troops' Attack,-20.0,,Attack,enemy
+B00012,attacker,Enemy Troops' Defense,-20.0,,Defense,enemy
+B00012,attacker,Defender Troops' Attack,0.0,,Attack,own
+B00012,attacker,Defender Troops' Defense,0.0,,Defense,own
+B00012,attacker,Defender Troops' Lethality,0.0,,Lethality,own
+B00012,attacker,Enemy Defense Penalty (Pet Skill),-10.0,pet,Defense,enemy
+B00012,attacker,Enemy Lethality Penalty (Pet Skill),-5.0,pet,Lethality,enemy
+B00012,attacker,Enemy Health Penalty (Pet Skill),-5.0,pet,Health,enemy
+B00012,attacker,Attack Bonus (Pet Skill),10.0,pet,Attack,own
+B00012,attacker,Defense Bonus (Pet Skill),10.0,pet,Defense,own
+B00012,attacker,Lethality Bonus (Pet Skill),10.0,pet,Lethality,own
+B00012,attacker,Health Bonus (Pet Skill),10.0,pet,Health,own
+B00012,attacker,Enemy Lethality Penalty (Expert Skill),0,,Lethality,enemy
+B00012,defender,Troops' Attack Bonus,20.0,,Attack,own
+B00012,defender,Troops' Defense Bonus,20.0,,Defense,own
+B00012,defender,Troops' Lethality Bonus,20.0,,Lethality,own
+B00012,defender,Troops' Health Bonus,20.0,,Health,own
+B00012,defender,Enemy Troops' Attack,-20.0,,Attack,enemy
+B00012,defender,Enemy Troops' Defense,-20.0,,Defense,enemy
+B00012,defender,Defender Troops' Attack,15.0,,Attack,own
+B00012,defender,Defender Troops' Defense,15.0,,Defense,own
+B00012,defender,Defender Troops' Lethality,15.0,,Lethality,own
+B00012,defender,Enemy Defense Penalty (Pet Skill),-10.0,pet,Defense,enemy
+B00012,defender,Enemy Lethality Penalty (Pet Skill),-5.0,pet,Lethality,enemy
+B00012,defender,Enemy Health Penalty (Pet Skill),-5.0,pet,Health,enemy
+B00012,defender,Attack Bonus (Pet Skill),10.0,pet,Attack,own
+B00012,defender,Defense Bonus (Pet Skill),10.0,pet,Defense,own
+B00012,defender,Lethality Bonus (Pet Skill),10.0,pet,Lethality,own
+B00012,defender,Health Bonus (Pet Skill),10.0,pet,Health,own
+B00012,defender,Enemy Lethality Penalty (Expert Skill),-1.25,,Lethality,enemy
+B00013,attacker,Troops' Attack Bonus,20.0,,Attack,own
+B00013,attacker,Troops' Defense Bonus,20.0,,Defense,own
+B00013,attacker,Troops' Lethality Bonus,20.0,,Lethality,own
+B00013,attacker,Troops' Health Bonus,20.0,,Health,own
+B00013,attacker,Enemy Troops' Attack,-20.0,,Attack,enemy
+B00013,attacker,Enemy Troops' Defense,-20.0,,Defense,enemy
+B00013,attacker,Defender Troops' Defense,0.0,,Defense,own
+B00013,attacker,Defender Troops' Lethality,0.0,,Lethality,own
+B00013,attacker,Rally Troops' Attack,15,,Attack,own
+B00013,attacker,Rally Troops' Lethality,15.0,,Lethality,own
+B00013,attacker,Enemy Defense Penalty (Pet Skill),-10.0,pet,Defense,enemy
+B00013,attacker,Enemy Lethality Penalty (Pet Skill),-5.0,pet,Lethality,enemy
+B00013,attacker,Enemy Health Penalty (Pet Skill),-5.0,pet,Health,enemy
+B00013,attacker,Attack Bonus (Pet Skill),10.0,pet,Attack,own
+B00013,attacker,Defense Bonus (Pet Skill),10.0,pet,Defense,own
+B00013,attacker,Lethality Bonus (Pet Skill),10.0,pet,Lethality,own
+B00013,attacker,Health Bonus (Pet Skill),10.0,pet,Health,own
+B00013,attacker,Enemy Lethality Penalty (Expert Skill),-1.75,,Lethality,enemy
+B00013,defender,Troops' Attack Bonus,20.0,,Attack,own
+B00013,defender,Troops' Defense Bonus,20.0,,Defense,own
+B00013,defender,Troops' Lethality Bonus,20.0,,Lethality,own
+B00013,defender,Troops' Health Bonus,20.0,,Health,own
+B00013,defender,Enemy Troops' Attack,-20.0,,Attack,enemy
+B00013,defender,Enemy Troops' Defense,-20.0,,Defense,enemy
+B00013,defender,Defender Troops' Defense,15.0,,Defense,own
+B00013,defender,Defender Troops' Lethality,15.0,,Lethality,own
+B00013,defender,Rally Troops' Attack,0.0,,Attack,own
+B00013,defender,Rally Troops' Lethality,0.0,,Lethality,own
+B00013,defender,Enemy Defense Penalty (Pet Skill),-10.0,pet,Defense,enemy
+B00013,defender,Enemy Lethality Penalty (Pet Skill),-5.0,pet,Lethality,enemy
+B00013,defender,Enemy Health Penalty (Pet Skill),-5.0,pet,Health,enemy
+B00013,defender,Attack Bonus (Pet Skill),10.0,pet,Attack,own
+B00013,defender,Defense Bonus (Pet Skill),10.0,pet,Defense,own
+B00013,defender,Lethality Bonus (Pet Skill),10.0,pet,Lethality,own
+B00013,defender,Health Bonus (Pet Skill),10.0,pet,Health,own
+B00013,defender,Enemy Lethality Penalty (Expert Skill),-2.0,,Lethality,enemy
+B00014,attacker,Troops' Attack Bonus,20.0,,Attack,own
+B00014,attacker,Troops' Defense Bonus,20.0,,Defense,own
+B00014,attacker,Troops' Lethality Bonus,20.0,,Lethality,own
+B00014,attacker,Troops' Health Bonus,20.0,,Health,own
+B00014,attacker,Enemy Troops' Attack,-20.0,,Attack,enemy
+B00014,attacker,Enemy Troops' Defense,-20.0,,Defense,enemy
+B00014,attacker,Defender Troops' Attack,0.0,,Attack,own
+B00014,attacker,Defender Troops' Defense,0.0,,Defense,own
+B00014,attacker,Defender Troops' Lethality,0.0,,Lethality,own
+B00014,attacker,Rally Troops' Attack,15.0,,Attack,own
+B00014,attacker,Enemy Defense Penalty (Pet Skill),-10.0,pet,Defense,enemy
+B00014,attacker,Enemy Lethality Penalty (Pet Skill),-5.0,pet,Lethality,enemy
+B00014,attacker,Enemy Health Penalty (Pet Skill),-5.0,pet,Health,enemy
+B00014,attacker,Attack Bonus (Pet Skill),10.0,pet,Attack,own
+B00014,attacker,Defense Bonus (Pet Skill),10.0,pet,Defense,own
+B00014,attacker,Lethality Bonus (Pet Skill),10.0,pet,Lethality,own
+B00014,attacker,Health Bonus (Pet Skill),10.0,pet,Health,own
+B00014,attacker,Enemy Lethality Penalty (Expert Skill),-2.0,,Lethality,enemy
+B00014,defender,Troops' Attack Bonus,20.0,,Attack,own
+B00014,defender,Troops' Defense Bonus,20.0,,Defense,own
+B00014,defender,Troops' Lethality Bonus,20.0,,Lethality,own
+B00014,defender,Troops' Health Bonus,20.0,,Health,own
+B00014,defender,Enemy Troops' Attack,-20.0,,Attack,enemy
+B00014,defender,Enemy Troops' Defense,-20.0,,Defense,enemy
+B00014,defender,Defender Troops' Attack,15.0,,Attack,own
+B00014,defender,Defender Troops' Defense,15.0,,Defense,own
+B00014,defender,Defender Troops' Lethality,15.0,,Lethality,own
+B00014,defender,Rally Troops' Attack,0.0,,Attack,own
+B00014,defender,Enemy Defense Penalty (Pet Skill),-10.0,pet,Defense,enemy
+B00014,defender,Enemy Lethality Penalty (Pet Skill),-5.0,pet,Lethality,enemy
+B00014,defender,Enemy Health Penalty (Pet Skill),-5.0,pet,Health,enemy
+B00014,defender,Attack Bonus (Pet Skill),10.0,pet,Attack,own
+B00014,defender,Defense Bonus (Pet Skill),10.0,pet,Defense,own
+B00014,defender,Lethality Bonus (Pet Skill),10.0,pet,Lethality,own
+B00014,defender,Health Bonus (Pet Skill),10.0,pet,Health,own
+B00014,defender,Enemy Lethality Penalty (Expert Skill),-1.75,,Lethality,enemy
+B00015,attacker,Defender Troops' Lethality,0.0,,Lethality,own
+B00015,attacker,Rally Troops' Attack,15.0,,Attack,own
+B00015,attacker,Rally Troops' Lethality,15.0,,Lethality,own
+B00015,attacker,Enemy Defense Penalty (Pet Skill),-10.0,pet,Defense,enemy
+B00015,attacker,Enemy Lethality Penalty (Pet Skill),-5.0,pet,Lethality,enemy
+B00015,attacker,Enemy Health Penalty (Pet Skill),-5.0,pet,Health,enemy
+B00015,attacker,Attack Bonus (Pet Skill),10.0,pet,Attack,own
+B00015,attacker,Defense Bonus (Pet Skill),10.0,pet,Defense,own
+B00015,attacker,Lethality Bonus (Pet Skill),10.0,pet,Lethality,own
+B00015,attacker,Health Bonus (Pet Skill),10.0,pet,Health,own
+B00015,attacker,Enemy Lethality Penalty (Expert Skill),-1.25,,Lethality,enemy
+B00015,defender,Defender Troops' Lethality,15.0,,Lethality,own
+B00015,defender,Rally Troops' Attack,0.0,,Attack,own
+B00015,defender,Rally Troops' Lethality,0.0,,Lethality,own
+B00015,defender,Enemy Defense Penalty (Pet Skill),-10.0,pet,Defense,enemy
+B00015,defender,Enemy Lethality Penalty (Pet Skill),-5.0,pet,Lethality,enemy
+B00015,defender,Enemy Health Penalty (Pet Skill),-5.0,pet,Health,enemy
+B00015,defender,Attack Bonus (Pet Skill),10.0,pet,Attack,own
+B00015,defender,Defense Bonus (Pet Skill),10.0,pet,Defense,own
+B00015,defender,Lethality Bonus (Pet Skill),10.0,pet,Lethality,own
+B00015,defender,Health Bonus (Pet Skill),10.0,pet,Health,own
+B00015,defender,Enemy Lethality Penalty (Expert Skill),-1.75,,Lethality,enemy
+B00016,attacker,Troops' Attack Bonus,20.0,,Attack,own
+B00016,attacker,Troops' Defense Bonus,20.0,,Defense,own
+B00016,attacker,Troops' Lethality Bonus,20.0,,Lethality,own
+B00016,attacker,Troops' Health Bonus,20.0,,Health,own
+B00016,attacker,Enemy Troops' Attack,-20.0,,Attack,enemy
+B00016,attacker,Enemy Troops' Defense,-20.0,,Defense,enemy
+B00016,attacker,Defender Troops' Lethality,0.0,,Lethality,own
+B00016,attacker,Rally Troops' Lethality,30.0,,Lethality,own
+B00016,attacker,Enemy Defense Penalty (Pet Skill),-10.0,pet,Defense,enemy
+B00016,attacker,Enemy Lethality Penalty (Pet Skill),-5.0,pet,Lethality,enemy
+B00016,attacker,Enemy Health Penalty (Pet Skill),-5.0,pet,Health,enemy
+B00016,attacker,Attack Bonus (Pet Skill),10.0,pet,Attack,own
+B00016,attacker,Defense Bonus (Pet Skill),10.0,pet,Defense,own
+B00016,attacker,Lethality Bonus (Pet Skill),10.0,pet,Lethality,own
+B00016,attacker,Health Bonus (Pet Skill),10.0,pet,Health,own
+B00016,attacker,Enemy Lethality Penalty (Expert Skill),-1.25,,Lethality,enemy
+B00016,defender,Troops' Attack Bonus,20.0,,Attack,own
+B00016,defender,Troops' Defense Bonus,20.0,,Defense,own
+B00016,defender,Troops' Lethality Bonus,20.0,,Lethality,own
+B00016,defender,Troops' Health Bonus,20.0,,Health,own
+B00016,defender,Enemy Troops' Attack,-20.0,,Attack,enemy
+B00016,defender,Enemy Troops' Defense,-20.0,,Defense,enemy
+B00016,defender,Defender Troops' Lethality,15.0,,Lethality,own
+B00016,defender,Rally Troops' Lethality,0.0,,Lethality,own
+B00016,defender,Enemy Defense Penalty (Pet Skill),-10.0,pet,Defense,enemy
+B00016,defender,Enemy Lethality Penalty (Pet Skill),-5.0,pet,Lethality,enemy
+B00016,defender,Enemy Health Penalty (Pet Skill),-5.0,pet,Health,enemy
+B00016,defender,Attack Bonus (Pet Skill),10.0,pet,Attack,own
+B00016,defender,Defense Bonus (Pet Skill),10.0,pet,Defense,own
+B00016,defender,Lethality Bonus (Pet Skill),10.0,pet,Lethality,own
+B00016,defender,Health Bonus (Pet Skill),10.0,pet,Health,own
+B00016,defender,Enemy Lethality Penalty (Expert Skill),-1.75,,Lethality,enemy
+B00017,attacker,Troops' Attack Bonus,20.0,,Attack,own
+B00017,attacker,Troops' Defense Bonus,20.0,,Defense,own
+B00017,attacker,Troops' Lethality Bonus,20.0,,Lethality,own
+B00017,attacker,Troops' Health Bonus,20.0,,Health,own
+B00017,attacker,Enemy Troops' Attack,-20.0,,Attack,enemy
+B00017,attacker,Enemy Troops' Defense,-20.0,,Defense,enemy
+B00017,attacker,Defender Troops' Attack,0.0,,Attack,own
+B00017,attacker,Defender Troops' Defense,0.0,,Defense,own
+B00017,attacker,Defender Troops' Lethality,0.0,,Lethality,own
+B00017,attacker,Rally Troops' Attack,15.0,,Attack,own
+B00017,attacker,Rally Troops' Lethality,15.0,,Lethality,own
+B00017,attacker,Enemy Defense Penalty (Pet Skill),-10.0,pet,Defense,enemy
+B00017,attacker,Enemy Lethality Penalty (Pet Skill),-5.0,pet,Lethality,enemy
+B00017,attacker,Enemy Health Penalty (Pet Skill),-5.0,pet,Health,enemy
+B00017,attacker,Attack Bonus (Pet Skill),10.0,pet,Attack,own
+B00017,attacker,Defense Bonus (Pet Skill),10.0,pet,Defense,own
+B00017,attacker,Lethality Bonus (Pet Skill),10.0,pet,Lethality,own
+B00017,attacker,Health Bonus (Pet Skill),10.0,pet,Health,own
+B00017,attacker,Enemy Lethality Penalty (Expert Skill),-1.25,,Lethality,enemy
+B00017,defender,Troops' Attack Bonus,20.0,,Attack,own
+B00017,defender,Troops' Defense Bonus,20.0,,Defense,own
+B00017,defender,Troops' Lethality Bonus,20.0,,Lethality,own
+B00017,defender,Troops' Health Bonus,20.0,,Health,own
+B00017,defender,Enemy Troops' Attack,-20.0,,Attack,enemy
+B00017,defender,Enemy Troops' Defense,-20.0,,Defense,enemy
+B00017,defender,Defender Troops' Attack,15.0,,Attack,own
+B00017,defender,Defender Troops' Defense,15.0,,Defense,own
+B00017,defender,Defender Troops' Lethality,15.0,,Lethality,own
+B00017,defender,Rally Troops' Attack,0.0,,Attack,own
+B00017,defender,Rally Troops' Lethality,0.0,,Lethality,own
+B00017,defender,Enemy Defense Penalty (Pet Skill),-10.0,pet,Defense,enemy
+B00017,defender,Enemy Lethality Penalty (Pet Skill),-5.0,pet,Lethality,enemy
+B00017,defender,Enemy Health Penalty (Pet Skill),-5.0,pet,Health,enemy
+B00017,defender,Attack Bonus (Pet Skill),10.0,pet,Attack,own
+B00017,defender,Defense Bonus (Pet Skill),10.0,pet,Defense,own
+B00017,defender,Lethality Bonus (Pet Skill),10.0,pet,Lethality,own
+B00017,defender,Health Bonus (Pet Skill),10.0,pet,Health,own
+B00017,defender,Enemy Lethality Penalty (Expert Skill),-1.75,,Lethality,enemy
+B00018,attacker,Troops' Attack Bonus,20.0,,Attack,own
+B00018,attacker,Troops' Defense Bonus,20.0,,Defense,own
+B00018,attacker,Troops' Lethality Bonus,20.0,,Lethality,own
+B00018,attacker,Troops' Health Bonus,20.0,,Health,own
+B00018,attacker,Enemy Troops' Attack,-20.0,,Attack,enemy
+B00018,attacker,Enemy Troops' Defense,-20.0,,Defense,enemy
+B00018,attacker,Defender Troops' Defense,0.0,,Defense,own
+B00018,attacker,Defender Troops' Lethality,0.0,,Lethality,own
+B00018,attacker,Rally Troops' Lethality,15.0,,Lethality,own
+B00018,attacker,Enemy Defense Penalty (Pet Skill),0.0,pet,Defense,enemy
+B00018,attacker,Enemy Lethality Penalty (Pet Skill),0.0,pet,Lethality,enemy
+B00018,attacker,Enemy Health Penalty (Pet Skill),0.0,pet,Health,enemy
+B00018,attacker,Attack Bonus (Pet Skill),0.0,pet,Attack,own
+B00018,attacker,Defense Bonus (Pet Skill),0.0,pet,Defense,own
+B00018,attacker,Lethality Bonus (Pet Skill),0.0,pet,Lethality,own
+B00018,attacker,Health Bonus (Pet Skill),0.0,pet,Health,own
+B00018,attacker,Enemy Lethality Penalty (Expert Skill),-0.5,,Lethality,enemy
+B00018,defender,Troops' Attack Bonus,20.0,,Attack,own
+B00018,defender,Troops' Defense Bonus,20.0,,Defense,own
+B00018,defender,Troops' Lethality Bonus,20.0,,Lethality,own
+B00018,defender,Troops' Health Bonus,20.0,,Health,own
+B00018,defender,Enemy Troops' Attack,-20.0,,Attack,enemy
+B00018,defender,Enemy Troops' Defense,-20.0,,Defense,enemy
+B00018,defender,Defender Troops' Defense,15.0,,Defense,own
+B00018,defender,Defender Troops' Lethality,15.0,,Lethality,own
+B00018,defender,Rally Troops' Lethality,0.0,,Lethality,own
+B00018,defender,Enemy Defense Penalty (Pet Skill),-10.0,pet,Defense,enemy
+B00018,defender,Enemy Lethality Penalty (Pet Skill),-5.0,pet,Lethality,enemy
+B00018,defender,Enemy Health Penalty (Pet Skill),-5.0,pet,Health,enemy
+B00018,defender,Attack Bonus (Pet Skill),10.0,pet,Attack,own
+B00018,defender,Defense Bonus (Pet Skill),10.0,pet,Defense,own
+B00018,defender,Lethality Bonus (Pet Skill),10.0,pet,Lethality,own
+B00018,defender,Health Bonus (Pet Skill),10.0,pet,Health,own
+B00018,defender,Enemy Lethality Penalty (Expert Skill),-2.0,,Lethality,enemy
+B00019,attacker,Troops' Attack Bonus,20.0,,Attack,own
+B00019,attacker,Troops' Defense Bonus,20.0,,Defense,own
+B00019,attacker,Troops' Lethality Bonus,20.0,,Lethality,own
+B00019,attacker,Troops' Health Bonus,20.0,,Health,own
+B00019,attacker,Enemy Troops' Attack,-20.0,,Attack,enemy
+B00019,attacker,Enemy Troops' Defense,-20.0,,Defense,enemy
+B00019,attacker,Defender Troops' Defense,0.0,,Defense,own
+B00019,attacker,Defender Troops' Lethality,0.0,,Lethality,own
+B00019,attacker,Rally Troops' Lethality,15.0,,Lethality,own
+B00019,attacker,Enemy Defense Penalty (Pet Skill),0.0,pet,Defense,enemy
+B00019,attacker,Enemy Lethality Penalty (Pet Skill),0.0,pet,Lethality,enemy
+B00019,attacker,Enemy Health Penalty (Pet Skill),0.0,pet,Health,enemy
+B00019,attacker,Attack Bonus (Pet Skill),0.0,pet,Attack,own
+B00019,attacker,Defense Bonus (Pet Skill),0.0,pet,Defense,own
+B00019,attacker,Lethality Bonus (Pet Skill),0.0,pet,Lethality,own
+B00019,attacker,Health Bonus (Pet Skill),0.0,pet,Health,own
+B00019,attacker,Enemy Lethality Penalty (Expert Skill),-0.5,,Lethality,enemy
+B00019,defender,Troops' Attack Bonus,20.0,,Attack,own
+B00019,defender,Troops' Defense Bonus,20.0,,Defense,own
+B00019,defender,Troops' Lethality Bonus,20.0,,Lethality,own
+B00019,defender,Troops' Health Bonus,20.0,,Health,own
+B00019,defender,Enemy Troops' Attack,-20.0,,Attack,enemy
+B00019,defender,Enemy Troops' Defense,-20.0,,Defense,enemy
+B00019,defender,Defender Troops' Defense,15.0,,Defense,own
+B00019,defender,Defender Troops' Lethality,15.0,,Lethality,own
+B00019,defender,Rally Troops' Lethality,0.0,,Lethality,own
+B00019,defender,Enemy Defense Penalty (Pet Skill),-10.0,pet,Defense,enemy
+B00019,defender,Enemy Lethality Penalty (Pet Skill),-5.0,pet,Lethality,enemy
+B00019,defender,Enemy Health Penalty (Pet Skill),-5.0,pet,Health,enemy
+B00019,defender,Attack Bonus (Pet Skill),10.0,pet,Attack,own
+B00019,defender,Defense Bonus (Pet Skill),10.0,pet,Defense,own
+B00019,defender,Lethality Bonus (Pet Skill),10.0,pet,Lethality,own
+B00019,defender,Health Bonus (Pet Skill),10.0,pet,Health,own
+B00019,defender,Enemy Lethality Penalty (Expert Skill),-2.0,,Lethality,enemy
+B00020,attacker,Troops' Attack Bonus,20,,Attack,own
+B00020,attacker,Troops' Defense Bonus,20,,Defense,own
+B00020,attacker,Troops' Lethality Bonus,20,,Lethality,own
+B00020,attacker,Troops' Health Bonus,20,,Health,own
+B00020,attacker,Enemy Troops' Attack,-20,,Attack,enemy
+B00020,attacker,Enemy Troops' Defense,-20,,Defense,enemy
+B00020,attacker,Defender Troops' Defense,0,,Defense,own
+B00020,attacker,Defender Troops' Lethality,0,,Lethality,own
+B00020,attacker,Rally Troops' Attack,15,,Attack,own
+B00020,attacker,Rally Troops' Lethality,15,,Lethality,own
+B00020,attacker,Enemy Lethality Penalty (Expert Skill),-0.75,,Lethality,enemy
+B00020,attacker,Enemy Defense Penalty (Pet Skill),-10,pet,Defense,enemy
+B00020,attacker,Enemy Lethality Penalty (Pet Skill),-5,pet,Lethality,enemy
+B00020,attacker,Enemy Health Penalty (Pet Skill),-5,pet,Health,enemy
+B00020,attacker,Attack Bonus (Pet Skill),10,pet,Attack,own
+B00020,attacker,Defense Bonus (Pet Skill),10,pet,Defense,own
+B00020,attacker,Lethality Bonus (Pet Skill),10,pet,Lethality,own
+B00020,attacker,Health Bonus (Pet Skill),10,pet,Health,own
+B00020,defender,Troops' Attack Bonus,20,,Attack,own
+B00020,defender,Troops' Defense Bonus,20,,Defense,own
+B00020,defender,Troops' Lethality Bonus,20,,Lethality,own
+B00020,defender,Troops' Health Bonus,20,,Health,own
+B00020,defender,Enemy Troops' Attack,-20,,Attack,enemy
+B00020,defender,Enemy Troops' Defense,-20,,Defense,enemy
+B00020,defender,Defender Troops' Defense,15,,Defense,own
+B00020,defender,Defender Troops' Lethality,15,,Lethality,own
+B00020,defender,Rally Troops' Attack,0,,Attack,own
+B00020,defender,Rally Troops' Lethality,0,,Lethality,own
+B00020,defender,Enemy Lethality Penalty (Expert Skill),-1,,Lethality,enemy
+B00020,defender,Enemy Defense Penalty (Pet Skill),-10,pet,Defense,enemy
+B00020,defender,Enemy Lethality Penalty (Pet Skill),-5,pet,Lethality,enemy
+B00020,defender,Enemy Health Penalty (Pet Skill),-5,pet,Health,enemy
+B00020,defender,Attack Bonus (Pet Skill),10,pet,Attack,own
+B00020,defender,Defense Bonus (Pet Skill),10,pet,Defense,own
+B00020,defender,Lethality Bonus (Pet Skill),10,pet,Lethality,own
+B00020,defender,Health Bonus (Pet Skill),10,pet,Health,own
+B00021,attacker,Troops' Attack Bonus,20,,Attack,own
+B00021,attacker,Troops' Defense Bonus,20,,Defense,own
+B00021,attacker,Troops' Lethality Bonus,20,,Lethality,own
+B00021,attacker,Troops' Health Bonus,20,,Health,own
+B00021,attacker,Enemy Troops' Attack,-20,,Attack,enemy
+B00021,attacker,Enemy Troops' Defense,-20,,Defense,enemy
+B00021,attacker,Defender Troops' Defense,0,,Defense,own
+B00021,attacker,Defender Troops' Lethality,0,,Lethality,own
+B00021,attacker,Rally Troops' Lethality,15,,Lethality,own
+B00021,attacker,Enemy Lethality Penalty (Expert Skill),-0.5,,Lethality,enemy
+B00021,attacker,Enemy Defense Penalty (Pet Skill),0,pet,Defense,enemy
+B00021,attacker,Enemy Lethality Penalty (Pet Skill),0,pet,Lethality,enemy
+B00021,attacker,Enemy Health Penalty (Pet Skill),0,pet,Health,enemy
+B00021,attacker,Attack Bonus (Pet Skill),0,pet,Attack,own
+B00021,attacker,Defense Bonus (Pet Skill),0,pet,Defense,own
+B00021,attacker,Lethality Bonus (Pet Skill),0,pet,Lethality,own
+B00021,attacker,Health Bonus (Pet Skill),0,pet,Health,own
+B00021,defender,Troops' Attack Bonus,20,,Attack,own
+B00021,defender,Troops' Defense Bonus,20,,Defense,own
+B00021,defender,Troops' Lethality Bonus,20,,Lethality,own
+B00021,defender,Troops' Health Bonus,20,,Health,own
+B00021,defender,Enemy Troops' Attack,-20,,Attack,enemy
+B00021,defender,Enemy Troops' Defense,-20,,Defense,enemy
+B00021,defender,Defender Troops' Defense,15,,Defense,own
+B00021,defender,Defender Troops' Lethality,15,,Lethality,own
+B00021,defender,Rally Troops' Lethality,0,,Lethality,own
+B00021,defender,Enemy Lethality Penalty (Expert Skill),-1,,Lethality,enemy
+B00021,defender,Enemy Defense Penalty (Pet Skill),-10,pet,Defense,enemy
+B00021,defender,Enemy Lethality Penalty (Pet Skill),-5,pet,Lethality,enemy
+B00021,defender,Enemy Health Penalty (Pet Skill),-5,pet,Health,enemy
+B00021,defender,Attack Bonus (Pet Skill),10,pet,Attack,own
+B00021,defender,Defense Bonus (Pet Skill),10,pet,Defense,own
+B00021,defender,Lethality Bonus (Pet Skill),10,pet,Lethality,own
+B00021,defender,Health Bonus (Pet Skill),10,pet,Health,own
+B00022,attacker,Troops' Attack Bonus,20,,Attack,own
+B00022,attacker,Troops' Defense Bonus,20,,Defense,own
+B00022,attacker,Troops' Lethality Bonus,20,,Lethality,own
+B00022,attacker,Troops' Health Bonus,20,,Health,own
+B00022,attacker,Enemy Troops' Attack,-20,,Attack,enemy
+B00022,attacker,Enemy Troops' Defense,-20,,Defense,enemy
+B00022,attacker,Defender Troops' Attack,0,,Attack,own
+B00022,attacker,Defender Troops' Defense,0,,Defense,own
+B00022,attacker,Defender Troops' Lethality,0,,Lethality,own
+B00022,attacker,Rally Troops' Attack,15,,Attack,own
+B00022,attacker,Enemy Lethality Penalty (Expert Skill),-2,,Lethality,enemy
+B00022,attacker,Enemy Defense Penalty (Pet Skill),-10,pet,Defense,enemy
+B00022,attacker,Enemy Lethality Penalty (Pet Skill),-5,pet,Lethality,enemy
+B00022,attacker,Enemy Health Penalty (Pet Skill),-5,pet,Health,enemy
+B00022,attacker,Attack Bonus (Pet Skill),10,pet,Attack,own
+B00022,attacker,Defense Bonus (Pet Skill),10,pet,Defense,own
+B00022,attacker,Lethality Bonus (Pet Skill),10,pet,Lethality,own
+B00022,attacker,Health Bonus (Pet Skill),10,pet,Health,own
+B00022,defender,Troops' Attack Bonus,20,,Attack,own
+B00022,defender,Troops' Defense Bonus,20,,Defense,own
+B00022,defender,Troops' Lethality Bonus,20,,Lethality,own
+B00022,defender,Troops' Health Bonus,20,,Health,own
+B00022,defender,Enemy Troops' Attack,-20,,Attack,enemy
+B00022,defender,Enemy Troops' Defense,-20,,Defense,enemy
+B00022,defender,Defender Troops' Attack,15,,Attack,own
+B00022,defender,Defender Troops' Defense,15,,Defense,own
+B00022,defender,Defender Troops' Lethality,15,,Lethality,own
+B00022,defender,Rally Troops' Attack,0,,Attack,own
+B00022,defender,Enemy Lethality Penalty (Expert Skill),-1.25,,Lethality,enemy
+B00022,defender,Enemy Defense Penalty (Pet Skill),-10,pet,Defense,enemy
+B00022,defender,Enemy Lethality Penalty (Pet Skill),-5,pet,Lethality,enemy
+B00022,defender,Enemy Health Penalty (Pet Skill),-5,pet,Health,enemy
+B00022,defender,Attack Bonus (Pet Skill),10,pet,Attack,own
+B00022,defender,Defense Bonus (Pet Skill),10,pet,Defense,own
+B00022,defender,Lethality Bonus (Pet Skill),10,pet,Lethality,own
+B00022,defender,Health Bonus (Pet Skill),10,pet,Health,own
+B00023,attacker,Troops' Attack Bonus,20,,Attack,own
+B00023,attacker,Troops' Defense Bonus,20,,Defense,own
+B00023,attacker,Troops' Lethality Bonus,20,,Lethality,own
+B00023,attacker,Troops' Health Bonus,20,,Health,own
+B00023,attacker,Enemy Troops' Attack,-20,,Attack,enemy
+B00023,attacker,Enemy Troops' Defense,-20,,Defense,enemy
+B00023,attacker,Defender Troops' Attack,0,,Attack,own
+B00023,attacker,Defender Troops' Defense,0,,Defense,own
+B00023,attacker,Defender Troops' Lethality,0,,Lethality,own
+B00023,attacker,Rally Troops' Attack,15,,Attack,own
+B00023,attacker,Enemy Lethality Penalty (Expert Skill),-2,,Lethality,enemy
+B00023,attacker,Enemy Defense Penalty (Pet Skill),-10,pet,Defense,enemy
+B00023,attacker,Enemy Lethality Penalty (Pet Skill),-5,pet,Lethality,enemy
+B00023,attacker,Enemy Health Penalty (Pet Skill),-5,pet,Health,enemy
+B00023,attacker,Attack Bonus (Pet Skill),10,pet,Attack,own
+B00023,attacker,Defense Bonus (Pet Skill),10,pet,Defense,own
+B00023,attacker,Lethality Bonus (Pet Skill),10,pet,Lethality,own
+B00023,attacker,Health Bonus (Pet Skill),10,pet,Health,own
+B00023,defender,Troops' Attack Bonus,20,,Attack,own
+B00023,defender,Troops' Defense Bonus,20,,Defense,own
+B00023,defender,Troops' Lethality Bonus,20,,Lethality,own
+B00023,defender,Troops' Health Bonus,20,,Health,own
+B00023,defender,Enemy Troops' Attack,-20,,Attack,enemy
+B00023,defender,Enemy Troops' Defense,-20,,Defense,enemy
+B00023,defender,Defender Troops' Attack,15,,Attack,own
+B00023,defender,Defender Troops' Defense,15,,Defense,own
+B00023,defender,Defender Troops' Lethality,15,,Lethality,own
+B00023,defender,Rally Troops' Attack,0,,Attack,own
+B00023,defender,Enemy Lethality Penalty (Expert Skill),-1.25,,Lethality,enemy
+B00023,defender,Enemy Defense Penalty (Pet Skill),-10,pet,Defense,enemy
+B00023,defender,Enemy Lethality Penalty (Pet Skill),-5,pet,Lethality,enemy
+B00023,defender,Enemy Health Penalty (Pet Skill),-5,pet,Health,enemy
+B00023,defender,Attack Bonus (Pet Skill),10,pet,Attack,own
+B00023,defender,Defense Bonus (Pet Skill),10,pet,Defense,own
+B00023,defender,Lethality Bonus (Pet Skill),10,pet,Lethality,own
+B00023,defender,Health Bonus (Pet Skill),10,pet,Health,own
+B00024,attacker,Defender Troops' Defense,0,,Defense,own
+B00024,attacker,Defender Troops' Lethality,0,,Lethality,own
+B00024,attacker,Rally Troops' Attack,15,,Attack,own
+B00024,attacker,Enemy Lethality Penalty (Expert Skill),-2,,Lethality,enemy
+B00024,attacker,Enemy Defense Penalty (Pet Skill),-10,pet,Defense,enemy
+B00024,attacker,Enemy Lethality Penalty (Pet Skill),-5,pet,Lethality,enemy
+B00024,attacker,Enemy Health Penalty (Pet Skill),-5,pet,Health,enemy
+B00024,attacker,Attack Bonus (Pet Skill),10,pet,Attack,own
+B00024,attacker,Defense Bonus (Pet Skill),10,pet,Defense,own
+B00024,attacker,Lethality Bonus (Pet Skill),10,pet,Lethality,own
+B00024,attacker,Health Bonus (Pet Skill),10,pet,Health,own
+B00024,defender,Defender Troops' Defense,15,,Defense,own
+B00024,defender,Defender Troops' Lethality,15,,Lethality,own
+B00024,defender,Rally Troops' Attack,0,,Attack,own
+B00024,defender,Enemy Lethality Penalty (Expert Skill),-1.25,,Lethality,enemy
+B00024,defender,Enemy Defense Penalty (Pet Skill),-10,pet,Defense,enemy
+B00024,defender,Enemy Lethality Penalty (Pet Skill),-5,pet,Lethality,enemy
+B00024,defender,Enemy Health Penalty (Pet Skill),-5,pet,Health,enemy
+B00024,defender,Attack Bonus (Pet Skill),10,pet,Attack,own
+B00024,defender,Defense Bonus (Pet Skill),10,pet,Defense,own
+B00024,defender,Lethality Bonus (Pet Skill),10,pet,Lethality,own
+B00024,defender,Health Bonus (Pet Skill),10,pet,Health,own
+B00025,attacker,Troops' Attack Bonus,20,,Attack,own
+B00025,attacker,Troops' Defense Bonus,20,,Defense,own
+B00025,attacker,Troops' Lethality Bonus,20,,Lethality,own
+B00025,attacker,Troops' Health Bonus,20,,Health,own
+B00025,attacker,Enemy Troops' Attack,-20,,Attack,enemy
+B00025,attacker,Enemy Troops' Defense,-20,,Defense,enemy
+B00025,attacker,Defender Troops' Attack,0,,Attack,own
+B00025,attacker,Defender Troops' Defense,0,,Defense,own
+B00025,attacker,Defender Troops' Lethality,0,,Lethality,own
+B00025,attacker,Rally Troops' Attack,15,,Attack,own
+B00025,attacker,Enemy Lethality Penalty (Expert Skill),-2,,Lethality,enemy
+B00025,attacker,Enemy Defense Penalty (Pet Skill),-10,pet,Defense,enemy
+B00025,attacker,Enemy Lethality Penalty (Pet Skill),-5,pet,Lethality,enemy
+B00025,attacker,Enemy Health Penalty (Pet Skill),-5,pet,Health,enemy
+B00025,attacker,Attack Bonus (Pet Skill),10,pet,Attack,own
+B00025,attacker,Defense Bonus (Pet Skill),10,pet,Defense,own
+B00025,attacker,Lethality Bonus (Pet Skill),10,pet,Lethality,own
+B00025,attacker,Health Bonus (Pet Skill),10,pet,Health,own
+B00025,defender,Troops' Attack Bonus,20,,Attack,own
+B00025,defender,Troops' Defense Bonus,20,,Defense,own
+B00025,defender,Troops' Lethality Bonus,20,,Lethality,own
+B00025,defender,Troops' Health Bonus,20,,Health,own
+B00025,defender,Enemy Troops' Attack,-20,,Attack,enemy
+B00025,defender,Enemy Troops' Defense,-20,,Defense,enemy
+B00025,defender,Defender Troops' Attack,15,,Attack,own
+B00025,defender,Defender Troops' Defense,15,,Defense,own
+B00025,defender,Defender Troops' Lethality,15,,Lethality,own
+B00025,defender,Rally Troops' Attack,0,,Attack,own
+B00025,defender,Enemy Lethality Penalty (Expert Skill),-1.25,,Lethality,enemy
+B00025,defender,Enemy Defense Penalty (Pet Skill),-10,pet,Defense,enemy
+B00025,defender,Enemy Lethality Penalty (Pet Skill),-5,pet,Lethality,enemy
+B00025,defender,Enemy Health Penalty (Pet Skill),-5,pet,Health,enemy
+B00025,defender,Attack Bonus (Pet Skill),10,pet,Attack,own
+B00025,defender,Defense Bonus (Pet Skill),10,pet,Defense,own
+B00025,defender,Lethality Bonus (Pet Skill),10,pet,Lethality,own
+B00025,defender,Health Bonus (Pet Skill),10,pet,Health,own
+B00026,attacker,Troops' Attack Bonus,20,,Attack,own
+B00026,attacker,Troops' Defense Bonus,20,,Defense,own
+B00026,attacker,Troops' Lethality Bonus,20,,Lethality,own
+B00026,attacker,Troops' Health Bonus,20,,Health,own
+B00026,attacker,Enemy Troops' Attack,-20,,Attack,enemy
+B00026,attacker,Enemy Troops' Defense,-20,,Defense,enemy
+B00026,attacker,Defender Troops' Attack,0,,Attack,own
+B00026,attacker,Defender Troops' Defense,0,,Defense,own
+B00026,attacker,Defender Troops' Lethality,0,,Lethality,own
+B00026,attacker,Rally Troops' Attack,15,,Attack,own
+B00026,attacker,Enemy Lethality Penalty (Expert Skill),-2,,Lethality,enemy
+B00026,attacker,Enemy Defense Penalty (Pet Skill),-10,pet,Defense,enemy
+B00026,attacker,Enemy Lethality Penalty (Pet Skill),-5,pet,Lethality,enemy
+B00026,attacker,Enemy Health Penalty (Pet Skill),-5,pet,Health,enemy
+B00026,attacker,Attack Bonus (Pet Skill),10,pet,Attack,own
+B00026,attacker,Defense Bonus (Pet Skill),10,pet,Defense,own
+B00026,attacker,Lethality Bonus (Pet Skill),10,pet,Lethality,own
+B00026,attacker,Health Bonus (Pet Skill),10,pet,Health,own
+B00026,defender,Troops' Attack Bonus,20,,Attack,own
+B00026,defender,Troops' Defense Bonus,20,,Defense,own
+B00026,defender,Troops' Lethality Bonus,20,,Lethality,own
+B00026,defender,Troops' Health Bonus,20,,Health,own
+B00026,defender,Enemy Troops' Attack,-20,,Attack,enemy
+B00026,defender,Enemy Troops' Defense,-20,,Defense,enemy
+B00026,defender,Defender Troops' Attack,15,,Attack,own
+B00026,defender,Defender Troops' Defense,15,,Defense,own
+B00026,defender,Defender Troops' Lethality,15,,Lethality,own
+B00026,defender,Rally Troops' Attack,0,,Attack,own
+B00026,defender,Enemy Lethality Penalty (Expert Skill),-1.25,,Lethality,enemy
+B00026,defender,Enemy Defense Penalty (Pet Skill),-10,pet,Defense,enemy
+B00026,defender,Enemy Lethality Penalty (Pet Skill),-5,pet,Lethality,enemy
+B00026,defender,Enemy Health Penalty (Pet Skill),-5,pet,Health,enemy
+B00026,defender,Attack Bonus (Pet Skill),10,pet,Attack,own
+B00026,defender,Defense Bonus (Pet Skill),10,pet,Defense,own
+B00026,defender,Lethality Bonus (Pet Skill),10,pet,Lethality,own
+B00026,defender,Health Bonus (Pet Skill),10,pet,Health,own

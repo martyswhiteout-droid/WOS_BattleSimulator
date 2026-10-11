@@ -1,0 +1,143 @@
+{
+  "collector_schema_version": 1,
+  "kind": "screenshot_collection_metadata_not_canonical_battle_json",
+  "report_id": "B00024",
+  "title": "Marty vs HeroBoy (1.8vs1.85)",
+  "created_at": "2026-10-11T14:18:34.366Z",
+  "saved_at": "2026-10-11T14:20:20.520Z",
+  "next_image_serial": 17,
+  "user_authored_comments": "",
+  "user_authored_processing_instructions": "",
+  "screenshots": [
+    {
+      "id": "S0002",
+      "file": "S0002.png",
+      "extension": "png",
+      "order": 1,
+      "width": 419,
+      "height": 651,
+      "sha256": "19d665a9d7d47e3efffa287a4f933bcdd46f8c968b2e4e16921c0fec51e3ccf8",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0004",
+      "file": "S0004.png",
+      "extension": "png",
+      "order": 2,
+      "width": 419,
+      "height": 651,
+      "sha256": "4cebfadfc27cd3bc61783b0ac9fd489b38715d98a6939f0dd5d43f24b7e96e3e",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0005",
+      "file": "S0005.png",
+      "extension": "png",
+      "order": 3,
+      "width": 419,
+      "height": 651,
+      "sha256": "7e939449e5dd569d3d9f9909e3a5087367c8ae582581daedc3f7d713f3535a9f",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0006",
+      "file": "S0006.png",
+      "extension": "png",
+      "order": 4,
+      "width": 419,
+      "height": 651,
+      "sha256": "9aa621838f052b74724e085b065b9bf6f67084fe12c21487d98faa86a0c8df30",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0007",
+      "file": "S0007.png",
+      "extension": "png",
+      "order": 5,
+      "width": 419,
+      "height": 651,
+      "sha256": "c8d8d58319285dd688e7f27f2c9e648e460786b8e730c06459aeefd0ee3e4404",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0008",
+      "file": "S0008.png",
+      "extension": "png",
+      "order": 6,
+      "width": 419,
+      "height": 651,
+      "sha256": "4a7699ce44b9b4b87507e1d533322d656dafbb5a1dced3ade050fb7df3808938",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0009",
+      "file": "S0009.png",
+      "extension": "png",
+      "order": 7,
+      "width": 419,
+      "height": 651,
+      "sha256": "76b2fcd42ebcb2144b06f9144f5ba82f5295bd0881bee25ada0931f0a2efc7bf",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0010",
+      "file": "S0010.png",
+      "extension": "png",
+      "order": 8,
+      "width": 419,
+      "height": 651,
+      "sha256": "d58131353948c5fa2892901a0913703cdac261e2d388fbaebe226c695418d5cc",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0011",
+      "file": "S0011.png",
+      "extension": "png",
+      "order": 9,
+      "width": 419,
+      "height": 651,
+      "sha256": "66ea45aa45f236d0368b29649f2c516be3606a554d7f2b259e15a51e5edf24b2",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0012",
+      "file": "S0012.png",
+      "extension": "png",
+      "order": 10,
+      "width": 419,
+      "height": 651,
+      "sha256": "86897db90fc478b322f33edb6b3e620cd4fcf8d4d3a700f00517d0e03de77c58",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0013",
+      "file": "S0013.png",
+      "extension": "png",
+      "order": 11,
+      "width": 419,
+      "height": 651,
+      "sha256": "15e0266249135f2fb2783d346bc475af092c90c771450f61eac3ca431ba762d4",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0014",
+      "file": "S0014.png",
+      "extension": "png",
+      "order": 12,
+      "width": 419,
+      "height": 651,
+      "sha256": "5e2007c54122458e88d6e4df56afe91a2e6322bbdb69eabac98cb3cc47acb38e",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0016",
+      "file": "S0016.png",
+      "extension": "png",
+      "order": 13,
+      "width": 419,
+      "height": 651,
+      "sha256": "4d5da9c8c71776719cd566ebefcc75c0846944157f0264a8891c0b97cd092903",
+      "user_authored_anecdote": ""
+    }
+  ]
+}

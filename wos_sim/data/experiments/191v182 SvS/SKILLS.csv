@@ -1,0 +1,451 @@
+﻿report_id,side,hero,slot,name,level,effect,triggers,kills,status
+B00002,attacker,Hank,skill_1,Roaring Rage,5,Increases all allied troops lethality by 25%.,1,0,identified
+B00002,attacker,Hank,skill_2,Flying Sparks,5,Each five Infantry attacks increase all allied troops damage dealt by 25% and reduce their damage taken by 25%.,2,0,identified
+B00002,attacker,Hank,skill_3,Raging Force,5,"Every four turns, enemy Infantry take 30% more damage and enemy Marksmen deal 30% less damage for two turns.",3,0,identified
+B00002,attacker,Ursar,skill_1,Forest Spores,5,Reduces all enemy troops attack by 25%.,1,0,identified
+B00002,attacker,Ursar,skill_2,Horn of the Ancients,5,Increases allied Lancer and Marksman lethality by 30% for two turns and reduces enemy troops defense by 30% for one turn.,7,0,identified
+B00002,attacker,Ursar,skill_3,Poison Tips,5,Every two Lancer attacks deal 100% extra damage and cause the target to take 25% more damage for one turn.,3,3148,identified
+B00002,attacker,Viveca,skill_1,Nightfall Legion,5,Increases all allied troops attack by 25%.,1,0,identified
+B00002,attacker,Viveca,skill_2,Shadow World,5,Marksman attacks have a 20% chance to deal 100% extra damage to all enemy troops.,5,106426,identified
+B00002,attacker,Viveca,skill_3,Children of the Mist,5,Reduces allied Infantry damage taken by 10% and increases allied Marksman damage dealt by 10%.,1,0,identified
+B00002,defender,Seigel,skill_1,Armor of Night,5,Increases all allied troops health by 25%.,1,0,identified
+B00002,defender,Seigel,skill_2,Night's Defense,5,"Reduces own Infantry attack by 20%, while reducing enemy Lancer and Marksman attack by 35%.",1,0,identified
+B00002,defender,Seigel,skill_3,Vanguard of Eternity,5,Reduces allied Infantry damage taken from normal attacks by 25% and from skills by 30%.,1,0,identified
+B00002,defender,Karol,skill_1,In the Wings,5,Reduces all allied troops damage taken by 20%.,1,0,identified
+B00002,defender,Karol,skill_2,Shieldbreaker,5,Increases all allied troops damage dealt to Lancers by 30% and to Infantry by 25%.,1,0,identified
+B00002,defender,Karol,skill_3,Standard of Ages,5,Increases all allied troops attack by 15% and defense by 10%.,1,0,identified
+B00002,defender,Aisling,skill_1,Songs of the Ancestors,5,Increases all allied troops damage dealt by 20%.,1,0,identified
+B00002,defender,Aisling,skill_2,Rock Storm,5,"Every three turns, Marksmen deal 150% extra damage and enemies deal 30% less damage for one turn.",4,0,identified
+B00002,defender,Aisling,skill_3,Forest Fury,5,"Every three turns, Marksman attacks deal 40% extra damage against all enemy troops.",4,240021,identified
+B00003,attacker,Seigel,skill_1,Armor of Night,5,Increases all allied troops health by 25%.,1,0,identified
+B00003,attacker,Seigel,skill_2,Night's Defense,5,"Reduces own Infantry attack by 20%, while reducing enemy Lancer and Marksman attack by 35%.",1,0,identified
+B00003,attacker,Seigel,skill_3,Vanguard of Eternity,5,Reduces allied Infantry damage taken from normal attacks by 25% and from skills by 30%.,1,0,identified
+B00003,attacker,Ursar,skill_1,Forest Spores,5,Reduces all enemy troops attack by 25%.,1,0,identified
+B00003,attacker,Ursar,skill_2,Horn of the Ancients,5,Increases allied Lancer and Marksman lethality by 30% for two turns and reduces enemy troops defense by 30% for one turn.,8,0,identified
+B00003,attacker,Ursar,skill_3,Poison Tips,5,Every two Lancer attacks deal 100% extra damage and cause the target to take 25% more damage for one turn.,4,3314,identified
+B00003,attacker,Viveca,skill_1,Nightfall Legion,5,Increases all allied troops attack by 25%.,1,0,identified
+B00003,attacker,Viveca,skill_2,Shadow World,5,Marksman attacks have a 20% chance to deal 100% extra damage to all enemy troops.,4,83008,identified
+B00003,attacker,Viveca,skill_3,Children of the Mist,5,Reduces allied Infantry damage taken by 10% and increases allied Marksman damage dealt by 10%.,1,0,identified
+B00003,defender,Seigel,skill_1,Armor of Night,5,Increases all allied troops health by 25%.,1,0,identified
+B00003,defender,Seigel,skill_2,Night's Defense,5,"Reduces own Infantry attack by 20%, while reducing enemy Lancer and Marksman attack by 35%.",1,0,identified
+B00003,defender,Seigel,skill_3,Vanguard of Eternity,5,Reduces allied Infantry damage taken from normal attacks by 25% and from skills by 30%.,1,0,identified
+B00003,defender,Karol,skill_1,In the Wings,5,Reduces all allied troops damage taken by 20%.,1,0,identified
+B00003,defender,Karol,skill_2,Shieldbreaker,5,Increases all allied troops damage dealt to Lancers by 30% and to Infantry by 25%.,1,0,identified
+B00003,defender,Karol,skill_3,Standard of Ages,5,Increases all allied troops attack by 15% and defense by 10%.,1,0,identified
+B00003,defender,Aisling,skill_1,Songs of the Ancestors,5,Increases all allied troops damage dealt by 20%.,1,0,identified
+B00003,defender,Aisling,skill_2,Rock Storm,5,"Every three turns, Marksmen deal 150% extra damage and enemies deal 30% less damage for one turn.",5,0,identified
+B00003,defender,Aisling,skill_3,Forest Fury,5,"Every three turns, Marksman attacks deal 40% extra damage against all enemy troops.",5,289401,identified
+B00004,attacker,Hank,skill_1,Roaring Rage,5,Increases all allied troops lethality by 25%.,1,0,identified
+B00004,attacker,Hank,skill_2,Flying Sparks,5,Each five Infantry attacks increase all allied troops damage dealt by 25% and reduce their damage taken by 25%.,2,0,identified
+B00004,attacker,Hank,skill_3,Raging Force,5,"Every four turns, enemy Infantry take 30% more damage and enemy Marksmen deal 30% less damage for two turns.",2,0,identified
+B00004,attacker,Ursar,skill_1,Forest Spores,5,Reduces all enemy troops attack by 25%.,1,0,identified
+B00004,attacker,Ursar,skill_2,Horn of the Ancients,5,Increases allied Lancer and Marksman lethality by 30% for two turns and reduces enemy troops defense by 30% for one turn.,5,0,identified
+B00004,attacker,Ursar,skill_3,Poison Tips,5,Every two Lancer attacks deal 100% extra damage and cause the target to take 25% more damage for one turn.,3,5681,identified
+B00004,attacker,Viveca,skill_1,Nightfall Legion,5,Increases all allied troops attack by 25%.,1,0,identified
+B00004,attacker,Viveca,skill_2,Shadow World,5,Marksman attacks have a 20% chance to deal 100% extra damage to all enemy troops.,1,72028,identified
+B00004,attacker,Viveca,skill_3,Children of the Mist,5,Reduces allied Infantry damage taken by 10% and increases allied Marksman damage dealt by 10%.,1,0,identified
+B00004,defender,Seigel,skill_1,Armor of Night,5,Increases all allied troops health by 25%.,1,0,identified
+B00004,defender,Seigel,skill_2,Night's Defense,5,"Reduces own Infantry attack by 20%, while reducing enemy Lancer and Marksman attack by 35%.",1,0,identified
+B00004,defender,Seigel,skill_3,Vanguard of Eternity,5,Reduces allied Infantry damage taken from normal attacks by 25% and from skills by 30%.,1,0,identified
+B00004,defender,Estrella,skill_1,Corrosive Color,5,Reduces all enemy troops defense by 25%.,1,0,identified
+B00004,defender,Estrella,skill_2,Dawn Canvas,5,Increases all allied troops attack by 15% and defense by 10%.,1,0,identified
+B00004,defender,Estrella,skill_3,Splendid Scene,5,Reduces allied Infantry damage taken by 25% and increases allied Lancer damage dealt by 25%.,1,0,identified
+B00004,defender,Aisling,skill_1,Songs of the Ancestors,5,Increases all allied troops damage dealt by 20%.,1,0,identified
+B00004,defender,Aisling,skill_2,Rock Storm,5,"Every three turns, Marksmen deal 150% extra damage and enemies deal 30% less damage for one turn.",3,0,identified
+B00004,defender,Aisling,skill_3,Forest Fury,5,"Every three turns, Marksman attacks deal 40% extra damage against all enemy troops.",3,241939,identified
+B00005,attacker,Seigel,skill_1,Armor of Night,5,Increases all allied troops health by 25%.,1,0,identified
+B00005,attacker,Seigel,skill_2,Night's Defense,5,"Reduces own Infantry attack by 20%, while reducing enemy Lancer and Marksman attack by 35%.",1,0,identified
+B00005,attacker,Seigel,skill_3,Vanguard of Eternity,5,Reduces allied Infantry damage taken from normal attacks by 25% and from skills by 30%.,1,0,identified
+B00005,attacker,Ursar,skill_1,Forest Spores,5,Reduces all enemy troops attack by 25%.,1,0,identified
+B00005,attacker,Ursar,skill_2,Horn of the Ancients,5,Increases allied Lancer and Marksman lethality by 30% for two turns and reduces enemy troops defense by 30% for one turn.,8,0,identified
+B00005,attacker,Ursar,skill_3,Poison Tips,5,Every two Lancer attacks deal 100% extra damage and cause the target to take 25% more damage for one turn.,3,2145,identified
+B00005,attacker,Viveca,skill_1,Nightfall Legion,5,Increases all allied troops attack by 25%.,1,0,identified
+B00005,attacker,Viveca,skill_2,Shadow World,5,Marksman attacks have a 20% chance to deal 100% extra damage to all enemy troops.,3,62882,identified
+B00005,attacker,Viveca,skill_3,Children of the Mist,5,Reduces allied Infantry damage taken by 10% and increases allied Marksman damage dealt by 10%.,1,0,identified
+B00005,defender,Seigel,skill_1,Armor of Night,5,Increases all allied troops health by 25%.,1,0,identified
+B00005,defender,Seigel,skill_2,Night's Defense,5,"Reduces own Infantry attack by 20%, while reducing enemy Lancer and Marksman attack by 35%.",1,0,identified
+B00005,defender,Seigel,skill_3,Vanguard of Eternity,5,Reduces allied Infantry damage taken from normal attacks by 25% and from skills by 30%.,1,0,identified
+B00005,defender,Karol,skill_1,In the Wings,5,Reduces all allied troops damage taken by 20%.,1,0,identified
+B00005,defender,Karol,skill_2,Shieldbreaker,5,Increases all allied troops damage dealt to Lancers by 30% and to Infantry by 25%.,1,0,identified
+B00005,defender,Karol,skill_3,Standard of Ages,5,Increases all allied troops attack by 15% and defense by 10%.,1,0,identified
+B00005,defender,Aisling,skill_1,Songs of the Ancestors,5,Increases all allied troops damage dealt by 20%.,1,0,identified
+B00005,defender,Aisling,skill_2,Rock Storm,5,"Every three turns, Marksmen deal 150% extra damage and enemies deal 30% less damage for one turn.",5,0,identified
+B00005,defender,Aisling,skill_3,Forest Fury,5,"Every three turns, Marksman attacks deal 40% extra damage against all enemy troops.",5,288606,identified
+B00006,attacker,Seigel,skill_1,Armor of Night,5,Increases all allied troops health by 25%.,1,0,identified
+B00006,attacker,Seigel,skill_2,Night's Defense,5,"Reduces own Infantry attack by 20%, while reducing enemy Lancer and Marksman attack by 35%.",1,0,identified
+B00006,attacker,Seigel,skill_3,Vanguard of Eternity,5,Reduces allied Infantry damage taken from normal attacks by 25% and from skills by 30%.,1,0,identified
+B00006,attacker,Ursar,skill_1,Forest Spores,5,Reduces all enemy troops attack by 25%.,1,0,identified
+B00006,attacker,Ursar,skill_2,Horn of the Ancients,5,Increases allied Lancer and Marksman lethality by 30% for two turns and reduces enemy troops defense by 30% for one turn.,10,0,identified
+B00006,attacker,Ursar,skill_3,Poison Tips,5,Every two Lancer attacks deal 100% extra damage and cause the target to take 25% more damage for one turn.,4,11061,identified
+B00006,attacker,Viveca,skill_1,Nightfall Legion,5,Increases all allied troops attack by 25%.,1,0,identified
+B00006,attacker,Viveca,skill_2,Shadow World,5,Marksman attacks have a 20% chance to deal 100% extra damage to all enemy troops.,4,94325,identified
+B00006,attacker,Viveca,skill_3,Children of the Mist,5,Reduces allied Infantry damage taken by 10% and increases allied Marksman damage dealt by 10%.,1,0,identified
+B00006,defender,Seigel,skill_1,Armor of Night,5,Increases all allied troops health by 25%.,1,0,identified
+B00006,defender,Seigel,skill_2,Night's Defense,5,"Reduces own Infantry attack by 20%, while reducing enemy Lancer and Marksman attack by 35%.",1,0,identified
+B00006,defender,Seigel,skill_3,Vanguard of Eternity,5,Reduces allied Infantry damage taken from normal attacks by 25% and from skills by 30%.,1,0,identified
+B00006,defender,Karol,skill_1,In the Wings,5,Reduces all allied troops damage taken by 20%.,1,0,identified
+B00006,defender,Karol,skill_2,Shieldbreaker,5,Increases all allied troops damage dealt to Lancers by 30% and to Infantry by 25%.,1,0,identified
+B00006,defender,Karol,skill_3,Standard of Ages,5,Increases all allied troops attack by 15% and defense by 10%.,1,0,identified
+B00006,defender,Aisling,skill_1,Songs of the Ancestors,5,Increases all allied troops damage dealt by 20%.,1,0,identified
+B00006,defender,Aisling,skill_2,Rock Storm,5,"Every three turns, Marksmen deal 150% extra damage and enemies deal 30% less damage for one turn.",7,0,identified
+B00006,defender,Aisling,skill_3,Forest Fury,5,"Every three turns, Marksman attacks deal 40% extra damage against all enemy troops.",7,345687,identified
+B00007,attacker,Seigel,skill_1,Armor of Night,5,Increases all allied troops health by 25%.,1,0,identified
+B00007,attacker,Seigel,skill_2,Night's Defense,5,"Reduces own Infantry attack by 20%, while reducing enemy Lancer and Marksman attack by 35%.",1,0,identified
+B00007,attacker,Seigel,skill_3,Vanguard of Eternity,5,Reduces allied Infantry damage taken from normal attacks by 25% and from skills by 30%.,1,0,identified
+B00007,attacker,Ursar,skill_1,Forest Spores,5,Reduces all enemy troops attack by 25%.,1,0,identified
+B00007,attacker,Ursar,skill_2,Horn of the Ancients,5,Increases allied Lancer and Marksman lethality by 30% for two turns and reduces enemy troops defense by 30% for one turn.,7,0,identified
+B00007,attacker,Ursar,skill_3,Poison Tips,5,Every two Lancer attacks deal 100% extra damage and cause the target to take 25% more damage for one turn.,3,2817,identified
+B00007,attacker,Viveca,skill_1,Nightfall Legion,5,Increases all allied troops attack by 25%.,1,0,identified
+B00007,attacker,Viveca,skill_2,Shadow World,5,Marksman attacks have a 20% chance to deal 100% extra damage to all enemy troops.,4,97413,identified
+B00007,attacker,Viveca,skill_3,Children of the Mist,5,Reduces allied Infantry damage taken by 10% and increases allied Marksman damage dealt by 10%.,1,0,identified
+B00007,defender,Seigel,skill_1,Armor of Night,5,Increases all allied troops health by 25%.,1,0,identified
+B00007,defender,Seigel,skill_2,Night's Defense,5,"Reduces own Infantry attack by 20%, while reducing enemy Lancer and Marksman attack by 35%.",1,0,identified
+B00007,defender,Seigel,skill_3,Vanguard of Eternity,5,Reduces allied Infantry damage taken from normal attacks by 25% and from skills by 30%.,1,0,identified
+B00007,defender,Karol,skill_1,In the Wings,5,Reduces all allied troops damage taken by 20%.,1,0,identified
+B00007,defender,Karol,skill_2,Shieldbreaker,5,Increases all allied troops damage dealt to Lancers by 30% and to Infantry by 25%.,1,0,identified
+B00007,defender,Karol,skill_3,Standard of Ages,5,Increases all allied troops attack by 15% and defense by 10%.,1,0,identified
+B00007,defender,Aisling,skill_1,Songs of the Ancestors,5,Increases all allied troops damage dealt by 20%.,1,0,identified
+B00007,defender,Aisling,skill_2,Rock Storm,5,"Every three turns, Marksmen deal 150% extra damage and enemies deal 30% less damage for one turn.",5,0,identified
+B00007,defender,Aisling,skill_3,Forest Fury,5,"Every three turns, Marksman attacks deal 40% extra damage against all enemy troops.",5,306811,identified
+B00008,attacker,Hank,skill_1,Roaring Rage,5,All allied troops gain 25% Lethality.,1,0,identified
+B00008,attacker,Hank,skill_2,Flying Sparks,5,Every five Infantry attacks increase allied troop damage dealt by 25% and reduce their damage taken by 25%.,3,0,identified
+B00008,attacker,Hank,skill_3,Raging Force,5,"Every four turns, enemy Infantry take 30% more damage and enemy Marksmen deal 30% less damage for two turns.",4,0,identified
+B00008,attacker,Ursar,skill_1,Forest Spores,5,Enemy troop Attack is reduced by 25%.,1,0,identified
+B00008,attacker,Ursar,skill_2,Horn of the Ancients,5,Allied Lancer and Marksman Lethality increases by 30% for two turns; enemy troop Defense falls by 30% for one turn.,8,0,identified
+B00008,attacker,Ursar,skill_3,Poison Tips,5,Every two Lancer attacks deal 100% additional damage and make the target take 25% more damage for one turn.,3,2890,identified
+B00008,attacker,Viveca,skill_1,Nightfall Legion,5,All allied troops gain 25% Attack.,1,0,identified
+B00008,attacker,Viveca,skill_2,Shadow World,5,Marksman attacks have a 20% chance to deal 100% additional damage to all enemy troops.,6,158939,identified
+B00008,attacker,Viveca,skill_3,Children of the Mist,5,Allied Infantry take 10% less damage and allied Marksmen deal 10% more damage.,1,0,identified
+B00008,defender,Seigel,skill_1,Armor of Night,5,All allied troops gain 25% Health.,1,0,identified
+B00008,defender,Seigel,skill_2,Night's Defense,5,Allied Infantry Attack falls by 20%; enemy Lancer and Marksman Attack falls by 35%.,1,0,identified
+B00008,defender,Seigel,skill_3,Vanguard of Eternity,5,Allied Infantry take 25% less damage from normal attacks and 30% less from enemy skills.,1,0,identified
+B00008,defender,Karol,skill_1,In the Wings,5,All allied troops take 20% less damage.,1,0,identified
+B00008,defender,Karol,skill_2,Shieldbreaker,5,All allied troops deal 30% more damage to Lancers and 25% more to Infantry.,1,0,identified
+B00008,defender,Karol,skill_3,Standard of Ages,5,All allied troops gain 15% Attack and 10% Defense.,1,0,identified
+B00008,defender,Aisling,skill_1,Songs of the Ancestors,5,All allied troops deal 20% more damage.,1,0,identified
+B00008,defender,Aisling,skill_2,Rock Storm,5,"Every three turns, Marksmen deal 150% additional damage and reduce enemy damage dealt by 30% for one turn.",5,0,identified
+B00008,defender,Aisling,skill_3,Forest Fury,5,"Every three turns, Marksman attacks deal 40% additional damage against all enemy troops.",5,293121,identified
+B00009,attacker,Seigel,skill_1,Armor of Night,5,All allied troops gain 25% Health.,1,0,identified
+B00009,attacker,Seigel,skill_2,Night's Defense,5,Allied Infantry Attack falls by 20%; enemy Lancer and Marksman Attack falls by 35%.,1,0,identified
+B00009,attacker,Seigel,skill_3,Vanguard of Eternity,5,Allied Infantry take 25% less damage from normal attacks and 30% less from enemy skills.,1,0,identified
+B00009,attacker,Ursar,skill_1,Forest Spores,5,Enemy troop Attack is reduced by 25%.,1,0,identified
+B00009,attacker,Ursar,skill_2,Horn of the Ancients,5,Allied Lancer and Marksman Lethality increases by 30% for two turns; enemy troop Defense falls by 30% for one turn.,34,0,identified
+B00009,attacker,Ursar,skill_3,Poison Tips,5,Every two Lancer attacks deal 100% additional damage and make the target take 25% more damage for one turn.,6,13251,identified
+B00009,attacker,Viveca,skill_1,Nightfall Legion,5,All allied troops gain 25% Attack.,1,0,identified
+B00009,attacker,Viveca,skill_2,Shadow World,5,Marksman attacks have a 20% chance to deal 100% additional damage to all enemy troops.,16,314266,identified
+B00009,attacker,Viveca,skill_3,Children of the Mist,5,Allied Infantry take 10% less damage and allied Marksmen deal 10% more damage.,1,0,identified
+B00009,defender,Seigel,skill_1,Armor of Night,5,All allied troops gain 25% Health.,1,0,identified
+B00009,defender,Seigel,skill_2,Night's Defense,5,Allied Infantry Attack falls by 20%; enemy Lancer and Marksman Attack falls by 35%.,1,0,identified
+B00009,defender,Seigel,skill_3,Vanguard of Eternity,5,Allied Infantry take 25% less damage from normal attacks and 30% less from enemy skills.,1,0,identified
+B00009,defender,Karol,skill_1,In the Wings,5,All allied troops take 20% less damage.,1,0,identified
+B00009,defender,Karol,skill_2,Shieldbreaker,5,All allied troops deal 30% more damage to Lancers and 25% more to Infantry.,1,0,identified
+B00009,defender,Karol,skill_3,Standard of Ages,5,All allied troops gain 15% Attack and 10% Defense.,1,0,identified
+B00009,defender,Aisling,skill_1,Songs of the Ancestors,5,All allied troops deal 20% more damage.,1,0,identified
+B00009,defender,Aisling,skill_2,Rock Storm,5,"Every three turns, Marksmen deal 150% additional damage and reduce enemy damage dealt by 30% for one turn.",22,0,identified
+B00009,defender,Aisling,skill_3,Forest Fury,5,"Every three turns, Marksman attacks deal 40% additional damage against all enemy troops.",10,309747,identified
+B00010,attacker,Hank,skill_1,Roaring Rage,5,All allied troops gain 25% Lethality.,1,0,identified
+B00010,attacker,Hank,skill_2,Flying Sparks,5,Every five Infantry attacks increase allied troop damage dealt by 25% and reduce their damage taken by 25%.,1,0,identified
+B00010,attacker,Hank,skill_3,Raging Force,5,"Every four turns, enemy Infantry take 30% more damage and enemy Marksmen deal 30% less damage for two turns.",2,0,identified
+B00010,attacker,Ursar,skill_1,Forest Spores,5,Enemy troop Attack is reduced by 25%.,1,0,identified
+B00010,attacker,Ursar,skill_2,Horn of the Ancients,5,Allied Lancer and Marksman Lethality increases by 30% for two turns; enemy troop Defense falls by 30% for one turn.,4,0,identified
+B00010,attacker,Ursar,skill_3,Poison Tips,5,Every two Lancer attacks deal 100% additional damage and make the target take 25% more damage for one turn.,1,1108,identified
+B00010,attacker,Viveca,skill_1,Nightfall Legion,5,All allied troops gain 25% Attack.,1,0,identified
+B00010,attacker,Viveca,skill_2,Shadow World,5,Marksman attacks have a 20% chance to deal 100% additional damage to all enemy troops.,2,46643,identified
+B00010,attacker,Viveca,skill_3,Children of the Mist,5,Allied Infantry take 10% less damage and allied Marksmen deal 10% more damage.,1,0,identified
+B00010,defender,Seigel,skill_1,Armor of Night,5,All allied troops gain 25% Health.,1,0,identified
+B00010,defender,Seigel,skill_2,Night's Defense,5,Allied Infantry Attack falls by 20%; enemy Lancer and Marksman Attack falls by 35%.,1,0,identified
+B00010,defender,Seigel,skill_3,Vanguard of Eternity,5,Allied Infantry take 25% less damage from normal attacks and 30% less from enemy skills.,1,0,identified
+B00010,defender,Karol,skill_1,In the Wings,5,All allied troops take 20% less damage.,1,0,identified
+B00010,defender,Karol,skill_2,Shieldbreaker,5,All allied troops deal 30% more damage to Lancers and 25% more to Infantry.,1,0,identified
+B00010,defender,Karol,skill_3,Standard of Ages,5,All allied troops gain 15% Attack and 10% Defense.,1,0,identified
+B00010,defender,Aisling,skill_1,Songs of the Ancestors,5,All allied troops deal 20% more damage.,1,0,identified
+B00010,defender,Aisling,skill_2,Rock Storm,5,"Every three turns, Marksmen deal 150% additional damage and reduce enemy damage dealt by 30% for one turn.",3,0,identified
+B00010,defender,Aisling,skill_3,Forest Fury,5,"Every three turns, Marksman attacks deal 40% additional damage against all enemy troops.",3,227834,identified
+B00011,attacker,Seigel,skill_1,Armor of Night,5,All allied troops gain 25% Health.,1,0,identified
+B00011,attacker,Seigel,skill_2,Night's Defense,5,Allied Infantry Attack falls by 20%; enemy Lancer and Marksman Attack falls by 35%.,1,0,identified
+B00011,attacker,Seigel,skill_3,Vanguard of Eternity,5,Allied Infantry take 25% less damage from normal attacks and 30% less from enemy skills.,1,0,identified
+B00011,attacker,Ursar,skill_1,Forest Spores,5,Enemy troop Attack is reduced by 25%.,1,0,identified
+B00011,attacker,Ursar,skill_2,Horn of the Ancients,5,Allied Lancer and Marksman Lethality increases by 30% for two turns; enemy troop Defense falls by 30% for one turn.,11,0,identified
+B00011,attacker,Ursar,skill_3,Poison Tips,5,Every two Lancer attacks deal 100% additional damage and make the target take 25% more damage for one turn.,9,26658,identified
+B00011,attacker,Viveca,skill_1,Nightfall Legion,5,All allied troops gain 25% Attack.,1,0,identified
+B00011,attacker,Viveca,skill_2,Shadow World,5,Marksman attacks have a 20% chance to deal 100% additional damage to all enemy troops.,3,89192,identified
+B00011,attacker,Viveca,skill_3,Children of the Mist,5,Allied Infantry take 10% less damage and allied Marksmen deal 10% more damage.,1,0,identified
+B00011,defender,Seigel,skill_1,Armor of Night,5,All allied troops gain 25% Health.,1,0,identified
+B00011,defender,Seigel,skill_2,Night's Defense,5,Allied Infantry Attack falls by 20%; enemy Lancer and Marksman Attack falls by 35%.,1,0,identified
+B00011,defender,Seigel,skill_3,Vanguard of Eternity,5,Allied Infantry take 25% less damage from normal attacks and 30% less from enemy skills.,1,0,identified
+B00011,defender,Estrella,skill_1,Corrosive Color,5,All enemy troop Defense is reduced by 25%.,1,0,identified
+B00011,defender,Estrella,skill_2,Dawn Canvas,5,All allied troops gain 15% Attack and 10% Defense.,1,0,identified
+B00011,defender,Estrella,skill_3,Splendid Scene,5,Allied Infantry take 25% less damage and allied Lancers deal 25% more damage.,1,0,identified
+B00011,defender,Aisling,skill_1,Songs of the Ancestors,5,All allied troops deal 20% more damage.,1,0,identified
+B00011,defender,Aisling,skill_2,Rock Storm,5,"Every three turns, Marksmen deal 150% additional damage and reduce enemy damage dealt by 30% for one turn.",7,0,identified
+B00011,defender,Aisling,skill_3,Forest Fury,5,"Every three turns, Marksman attacks deal 40% additional damage against all enemy troops.",7,293136,identified
+B00012,attacker,Seigel,skill_1,Armor of Night,5,All allied troops gain 25% Health.,1,0,identified
+B00012,attacker,Seigel,skill_2,Night's Defense,5,Allied Infantry Attack falls by 20%; enemy Lancer and Marksman Attack falls by 35%.,1,0,identified
+B00012,attacker,Seigel,skill_3,Vanguard of Eternity,5,Allied Infantry take 25% less damage from normal attacks and 30% less from enemy skills.,1,0,identified
+B00012,attacker,Estrella,skill_1,Corrosive Color,5,All enemy troop Defense is reduced by 25%.,1,0,identified
+B00012,attacker,Estrella,skill_2,Dawn Canvas,5,All allied troops gain 15% Attack and 10% Defense.,1,0,identified
+B00012,attacker,Estrella,skill_3,Splendid Scene,5,Allied Infantry take 25% less damage and allied Lancers deal 25% more damage.,1,0,identified
+B00012,attacker,Aisling,skill_1,Songs of the Ancestors,5,All allied troops deal 20% more damage.,1,0,identified
+B00012,attacker,Aisling,skill_2,Rock Storm,5,"Every three turns, Marksmen deal 150% additional damage and reduce enemy damage dealt by 30% for one turn.",6,0,identified
+B00012,attacker,Aisling,skill_3,Forest Fury,5,"Every three turns, Marksman attacks deal 40% additional damage against all enemy troops.",4,94520,identified
+B00012,defender,Seigel,skill_1,Armor of Night,5,All allied troops gain 25% Health.,1,0,identified
+B00012,defender,Seigel,skill_2,Night's Defense,5,Allied Infantry Attack falls by 20%; enemy Lancer and Marksman Attack falls by 35%.,1,0,identified
+B00012,defender,Seigel,skill_3,Vanguard of Eternity,5,Allied Infantry take 25% less damage from normal attacks and 30% less from enemy skills.,1,0,identified
+B00012,defender,Estrella,skill_1,Corrosive Color,5,All enemy troop Defense is reduced by 25%.,1,0,identified
+B00012,defender,Estrella,skill_2,Dawn Canvas,5,All allied troops gain 15% Attack and 10% Defense.,1,0,identified
+B00012,defender,Estrella,skill_3,Splendid Scene,5,Allied Infantry take 25% less damage and allied Lancers deal 25% more damage.,1,0,identified
+B00012,defender,Aisling,skill_1,Songs of the Ancestors,5,All allied troops deal 20% more damage.,1,0,identified
+B00012,defender,Aisling,skill_2,Rock Storm,5,"Every three turns, Marksmen deal 150% additional damage and reduce enemy damage dealt by 30% for one turn.",6,0,identified
+B00012,defender,Aisling,skill_3,Forest Fury,5,"Every three turns, Marksman attacks deal 40% additional damage against all enemy troops.",6,270457,identified
+B00013,attacker,Seigel,skill_1,Armor of Night,5,All allied troops gain 25% Health.,1,0,identified
+B00013,attacker,Seigel,skill_2,Night's Defense,5,Allied Infantry Attack falls by 20%; enemy Lancer and Marksman Attack falls by 35%.,1,0,identified
+B00013,attacker,Seigel,skill_3,Vanguard of Eternity,5,Allied Infantry take 25% less damage from normal attacks and 30% less from enemy skills.,1,0,identified
+B00013,attacker,Ursar,skill_1,Forest Spores,5,Enemy troop Attack is reduced by 25%.,1,0,identified
+B00013,attacker,Ursar,skill_2,Horn of the Ancients,5,Allied Lancer and Marksman Lethality increases by 30% for two turns; enemy troop Defense falls by 30% for one turn.,34,0,identified
+B00013,attacker,Ursar,skill_3,Poison Tips,5,Every two Lancer attacks deal 100% additional damage and make the target take 25% more damage for one turn.,6,13251,identified
+B00013,attacker,Viveca,skill_1,Nightfall Legion,5,All allied troops gain 25% Attack.,1,0,identified
+B00013,attacker,Viveca,skill_2,Shadow World,5,Marksman attacks have a 20% chance to deal 100% additional damage to all enemy troops.,16,314266,identified
+B00013,attacker,Viveca,skill_3,Children of the Mist,5,Allied Infantry take 10% less damage and allied Marksmen deal 10% more damage.,1,0,identified
+B00013,defender,Seigel,skill_1,Armor of Night,5,All allied troops gain 25% Health.,1,0,identified
+B00013,defender,Seigel,skill_2,Night's Defense,5,Allied Infantry Attack falls by 20%; enemy Lancer and Marksman Attack falls by 35%.,1,0,identified
+B00013,defender,Seigel,skill_3,Vanguard of Eternity,5,Allied Infantry take 25% less damage from normal attacks and 30% less from enemy skills.,1,0,identified
+B00013,defender,Karol,skill_1,In the Wings,5,All allied troops take 20% less damage.,1,0,identified
+B00013,defender,Karol,skill_2,Shieldbreaker,5,All allied troops deal 30% more damage to Lancers and 25% more to Infantry.,1,0,identified
+B00013,defender,Karol,skill_3,Standard of Ages,5,All allied troops gain 15% Attack and 10% Defense.,1,0,identified
+B00013,defender,Aisling,skill_1,Songs of the Ancestors,5,All allied troops deal 20% more damage.,1,0,identified
+B00013,defender,Aisling,skill_2,Rock Storm,5,"Every three turns, Marksmen deal 150% additional damage and reduce enemy damage dealt by 30% for one turn.",22,0,identified
+B00013,defender,Aisling,skill_3,Forest Fury,5,"Every three turns, Marksman attacks deal 40% additional damage against all enemy troops.",10,309747,identified
+B00014,attacker,Seigel,skill_1,Armor of Night,5,All troops gain 25% Health.,1,0,identified
+B00014,attacker,Seigel,skill_2,Night's Defense,5,Own Infantry Attack decreases 20%; enemy Lancer and Marksman Attack decreases 35%.,1,0,identified
+B00014,attacker,Seigel,skill_3,Vanguard of Eternity,5,Own Infantry take 25% less normal-attack damage and 30% less skill damage.,1,0,identified
+B00014,attacker,Karol,skill_1,In the Wings,5,All troops take 20% less damage.,1,0,identified
+B00014,attacker,Karol,skill_2,Shieldbreaker,5,All troops deal 30% more damage to enemy Lancers and 25% more damage to enemy Infantry.,1,0,identified
+B00014,attacker,Karol,skill_3,Standard of Ages,5,All troops gain 15% Attack and 10% Defense.,1,0,identified
+B00014,attacker,Aisling,skill_1,Songs of the Ancestors,5,All troops deal 20% more damage.,1,0,identified
+B00014,attacker,Aisling,skill_2,Rock Storm,5,"Every three turns, Marksmen deal 150% extra damage and enemy damage decreases 30% for one turn.",15,0,identified
+B00014,attacker,Aisling,skill_3,Forest Fury,5,"Every three turns, Marksman attacks deal 40% extra damage against all enemy troops.",15,322733,identified
+B00014,defender,Seigel,skill_1,Armor of Night,5,All troops gain 25% Health.,1,0,identified
+B00014,defender,Seigel,skill_2,Night's Defense,5,Own Infantry Attack decreases 20%; enemy Lancer and Marksman Attack decreases 35%.,1,0,identified
+B00014,defender,Seigel,skill_3,Vanguard of Eternity,5,Own Infantry take 25% less normal-attack damage and 30% less skill damage.,1,0,identified
+B00014,defender,Estrella,skill_1,Corrosive Color,5,All enemy troops lose 25% Defense.,1,0,identified
+B00014,defender,Estrella,skill_2,Dawn Canvas,5,All allied troops gain 15% Attack and 10% Defense.,1,0,identified
+B00014,defender,Estrella,skill_3,Splendid Scene,5,Allied Infantry take 25% less damage; allied Lancers deal 25% more damage.,1,0,identified
+B00014,defender,Aisling,skill_1,Songs of the Ancestors,5,All troops deal 20% more damage.,1,0,identified
+B00014,defender,Aisling,skill_2,Rock Storm,5,"Every three turns, Marksmen deal 150% extra damage and enemy damage decreases 30% for one turn.",15,0,identified
+B00014,defender,Aisling,skill_3,Forest Fury,5,"Every three turns, Marksman attacks deal 40% extra damage against all enemy troops.",13,205831,identified
+B00015,attacker,Seigel,skill_1,Armor of Night,5,All troops gain 25% Health.,1,0,identified
+B00015,attacker,Seigel,skill_2,Night's Defense,5,Own Infantry Attack decreases 20%; enemy Lancer and Marksman Attack decreases 35%.,1,0,identified
+B00015,attacker,Seigel,skill_3,Vanguard of Eternity,5,Own Infantry take 25% less normal-attack damage and 30% less skill damage.,1,0,identified
+B00015,attacker,Ursar,skill_1,Forest Spores,5,All enemy troops lose 25% Attack.,1,0,identified
+B00015,attacker,Ursar,skill_2,Horn of the Ancients,5,Lancers and Marksmen gain 30% Lethality for two turns; enemy troops lose 30% Defense for one turn.,6,0,identified
+B00015,attacker,Ursar,skill_3,Poison Tips,5,"Every two Lancer attacks, Lancers deal 100% extra damage; targets take 25% more damage for one turn.",3,11558,identified
+B00015,attacker,Viveca,skill_1,Nightfall Legion,5,All allied troops gain 25% Attack.,1,0,identified
+B00015,attacker,Viveca,skill_2,Shadow World,5,Marksman attacks have a 20% chance to deal 100% extra damage to all enemy troops.,0,0,identified
+B00015,attacker,Viveca,skill_3,Children of the Mist,5,Allied Infantry take 10% less damage; allied Marksmen deal 10% more damage.,1,0,identified
+B00015,defender,Seigel,skill_1,Armor of Night,5,All troops gain 25% Health.,1,0,identified
+B00015,defender,Seigel,skill_2,Night's Defense,5,Own Infantry Attack decreases 20%; enemy Lancer and Marksman Attack decreases 35%.,1,0,identified
+B00015,defender,Seigel,skill_3,Vanguard of Eternity,5,Own Infantry take 25% less normal-attack damage and 30% less skill damage.,1,0,identified
+B00015,defender,Ursar,skill_1,Forest Spores,5,All enemy troops lose 25% Attack.,1,0,identified
+B00015,defender,Ursar,skill_2,Horn of the Ancients,5,Lancers and Marksmen gain 30% Lethality for two turns; enemy troops lose 30% Defense for one turn.,6,0,identified
+B00015,defender,Ursar,skill_3,Poison Tips,5,"Every two Lancer attacks, Lancers deal 100% extra damage; targets take 25% more damage for one turn.",6,21013,identified
+B00015,defender,Viveca,skill_1,Nightfall Legion,5,All allied troops gain 25% Attack.,1,0,identified
+B00015,defender,Viveca,skill_2,Shadow World,5,Marksman attacks have a 20% chance to deal 100% extra damage to all enemy troops.,5,308605,identified
+B00015,defender,Viveca,skill_3,Children of the Mist,5,Allied Infantry take 10% less damage; allied Marksmen deal 10% more damage.,1,0,identified
+B00016,attacker,Seigel,skill_1,Armor of Night,5,All troops gain 25% Health.,1,0,identified
+B00016,attacker,Seigel,skill_2,Night's Defense,5,Own Infantry Attack decreases 20%; enemy Lancer and Marksman Attack decreases 35%.,1,0,identified
+B00016,attacker,Seigel,skill_3,Vanguard of Eternity,5,Own Infantry take 25% less normal-attack damage and 30% less skill damage.,1,0,identified
+B00016,attacker,Dominic,skill_1,Mystic Mechanism,5,All troops deal 20% more damage.,1,0,identified
+B00016,attacker,Dominic,skill_2,Spiky Assault,5,Lancers deal 60% extra damage per attack; targets take 25% more damage for one turn.,1,0,identified
+B00016,attacker,Dominic,skill_3,Mirror Maze,5,Infantry and Marksmen take 15% less damage and deal 15% more damage.,1,0,identified
+B00016,attacker,Viveca,skill_1,Nightfall Legion,5,All allied troops gain 25% Attack.,1,0,identified
+B00016,attacker,Viveca,skill_2,Shadow World,5,Marksman attacks have a 20% chance to deal 100% extra damage to all enemy troops.,8,193925,identified
+B00016,attacker,Viveca,skill_3,Children of the Mist,5,Allied Infantry take 10% less damage; allied Marksmen deal 10% more damage.,1,0,identified
+B00016,defender,Seigel,skill_1,Armor of Night,5,All troops gain 25% Health.,1,0,identified
+B00016,defender,Seigel,skill_2,Night's Defense,5,Own Infantry Attack decreases 20%; enemy Lancer and Marksman Attack decreases 35%.,1,0,identified
+B00016,defender,Seigel,skill_3,Vanguard of Eternity,5,Own Infantry take 25% less normal-attack damage and 30% less skill damage.,1,0,identified
+B00016,defender,Ursar,skill_1,Forest Spores,5,All enemy troops lose 25% Attack.,1,0,identified
+B00016,defender,Ursar,skill_2,Horn of the Ancients,5,Lancers and Marksmen gain 30% Lethality for two turns; enemy troops lose 30% Defense for one turn.,20,0,identified
+B00016,defender,Ursar,skill_3,Poison Tips,5,"Every two Lancer attacks, Lancers deal 100% extra damage; targets take 25% more damage for one turn.",9,24303,identified
+B00016,defender,Viveca,skill_1,Nightfall Legion,5,All allied troops gain 25% Attack.,1,0,identified
+B00016,defender,Viveca,skill_2,Shadow World,5,Marksman attacks have a 20% chance to deal 100% extra damage to all enemy troops.,0,0,identified
+B00016,defender,Viveca,skill_3,Children of the Mist,5,Allied Infantry take 10% less damage; allied Marksmen deal 10% more damage.,1,0,identified
+B00017,attacker,Seigel,skill_1,Armor of Night,5,All troops gain 25% Health.,1,0,identified
+B00017,attacker,Seigel,skill_2,Night's Defense,5,Own Infantry Attack decreases 20%; enemy Lancer and Marksman Attack decreases 35%.,1,0,identified
+B00017,attacker,Seigel,skill_3,Vanguard of Eternity,5,Own Infantry take 25% less normal-attack damage and 30% less skill damage.,1,0,identified
+B00017,attacker,Ursar,skill_1,Forest Spores,5,All enemy troops lose 25% Attack.,1,0,identified
+B00017,attacker,Ursar,skill_2,Horn of the Ancients,5,Lancers and Marksmen gain 30% Lethality for two turns; enemy troops lose 30% Defense for one turn.,11,0,identified
+B00017,attacker,Ursar,skill_3,Poison Tips,5,"Every two Lancer attacks, Lancers deal 100% extra damage; targets take 25% more damage for one turn.",9,26658,identified
+B00017,attacker,Viveca,skill_1,Nightfall Legion,5,All allied troops gain 25% Attack.,1,0,identified
+B00017,attacker,Viveca,skill_2,Shadow World,5,Marksman attacks have a 20% chance to deal 100% extra damage to all enemy troops.,3,89192,identified
+B00017,attacker,Viveca,skill_3,Children of the Mist,5,Allied Infantry take 10% less damage; allied Marksmen deal 10% more damage.,1,0,identified
+B00017,defender,Seigel,skill_1,Armor of Night,5,All troops gain 25% Health.,1,0,identified
+B00017,defender,Seigel,skill_2,Night's Defense,5,Own Infantry Attack decreases 20%; enemy Lancer and Marksman Attack decreases 35%.,1,0,identified
+B00017,defender,Seigel,skill_3,Vanguard of Eternity,5,Own Infantry take 25% less normal-attack damage and 30% less skill damage.,1,0,identified
+B00017,defender,Estrella,skill_1,Corrosive Color,5,All enemy troops lose 25% Defense.,1,0,identified
+B00017,defender,Estrella,skill_2,Dawn Canvas,5,All allied troops gain 15% Attack and 10% Defense.,1,0,identified
+B00017,defender,Estrella,skill_3,Splendid Scene,5,Allied Infantry take 25% less damage; allied Lancers deal 25% more damage.,1,0,identified
+B00017,defender,Aisling,skill_1,Songs of the Ancestors,5,All troops deal 20% more damage.,1,0,identified
+B00017,defender,Aisling,skill_2,Rock Storm,5,"Every three turns, Marksmen deal 150% extra damage and enemy damage decreases 30% for one turn.",7,0,identified
+B00017,defender,Aisling,skill_3,Forest Fury,5,"Every three turns, Marksman attacks deal 40% extra damage against all enemy troops.",7,293136,identified
+B00018,attacker,Hank,skill_1,Roaring Rage,5,All troops gain 25% Lethality.,1,0,identified
+B00018,attacker,Hank,skill_2,Flying Sparks,5,"Every five Infantry attacks, all allied troops deal 25% more damage and take 25% less damage.",1,0,identified
+B00018,attacker,Hank,skill_3,Raging Force,5,"Every four turns, enemy Infantry take 30% more damage and enemy Marksmen deal 30% less damage for two turns.",2,0,identified
+B00018,attacker,Estrella,skill_1,Corrosive Color,5,All enemy troops lose 25% Defense.,1,0,identified
+B00018,attacker,Estrella,skill_2,Dawn Canvas,5,All allied troops gain 15% Attack and 10% Defense.,1,0,identified
+B00018,attacker,Estrella,skill_3,Splendid Scene,5,Allied Infantry take 25% less damage; allied Lancers deal 25% more damage.,1,0,identified
+B00018,attacker,Viveca,skill_1,Nightfall Legion,5,All allied troops gain 25% Attack.,1,0,identified
+B00018,attacker,Viveca,skill_2,Shadow World,5,Marksman attacks have a 20% chance to deal 100% extra damage to all enemy troops.,2,23177,identified
+B00018,attacker,Viveca,skill_3,Children of the Mist,5,Allied Infantry take 10% less damage; allied Marksmen deal 10% more damage.,1,0,identified
+B00018,defender,Seigel,skill_1,Armor of Night,5,All troops gain 25% Health.,1,0,identified
+B00018,defender,Seigel,skill_2,Night's Defense,5,Own Infantry Attack decreases 20%; enemy Lancer and Marksman Attack decreases 35%.,1,0,identified
+B00018,defender,Seigel,skill_3,Vanguard of Eternity,5,Own Infantry take 25% less normal-attack damage and 30% less skill damage.,1,0,identified
+B00018,defender,Karol,skill_1,In the Wings,5,All troops take 20% less damage.,1,0,identified
+B00018,defender,Karol,skill_2,Shieldbreaker,5,All troops deal 30% more damage to enemy Lancers and 25% more damage to enemy Infantry.,1,0,identified
+B00018,defender,Karol,skill_3,Standard of Ages,5,All troops gain 15% Attack and 10% Defense.,1,0,identified
+B00018,defender,Aisling,skill_1,Songs of the Ancestors,5,All troops deal 20% more damage.,1,0,identified
+B00018,defender,Aisling,skill_2,Rock Storm,5,"Every three turns, Marksmen deal 150% extra damage and enemy damage decreases 30% for one turn.",3,0,identified
+B00018,defender,Aisling,skill_3,Forest Fury,5,"Every three turns, Marksman attacks deal 40% extra damage against all enemy troops.",3,249604,identified
+B00019,attacker,Hank,skill_1,Roaring Rage,5,All troops gain 25% Lethality.,1,0,identified
+B00019,attacker,Hank,skill_2,Flying Sparks,5,"Every five Infantry attacks, all allied troops deal 25% more damage and take 25% less damage.",2,0,identified
+B00019,attacker,Hank,skill_3,Raging Force,5,"Every four turns, enemy Infantry take 30% more damage and enemy Marksmen deal 30% less damage for two turns.",3,0,identified
+B00019,attacker,Estrella,skill_1,Corrosive Color,5,All enemy troops lose 25% Defense.,1,0,identified
+B00019,attacker,Estrella,skill_2,Dawn Canvas,5,All allied troops gain 15% Attack and 10% Defense.,1,0,identified
+B00019,attacker,Estrella,skill_3,Splendid Scene,5,Allied Infantry take 25% less damage; allied Lancers deal 25% more damage.,1,0,identified
+B00019,attacker,Viveca,skill_1,Nightfall Legion,5,All allied troops gain 25% Attack.,1,0,identified
+B00019,attacker,Viveca,skill_2,Shadow World,5,Marksman attacks have a 20% chance to deal 100% extra damage to all enemy troops.,1,11476,identified
+B00019,attacker,Viveca,skill_3,Children of the Mist,5,Allied Infantry take 10% less damage; allied Marksmen deal 10% more damage.,1,0,identified
+B00019,defender,Seigel,skill_1,Armor of Night,5,All troops gain 25% Health.,1,0,identified
+B00019,defender,Seigel,skill_2,Night's Defense,5,Own Infantry Attack decreases 20%; enemy Lancer and Marksman Attack decreases 35%.,1,0,identified
+B00019,defender,Seigel,skill_3,Vanguard of Eternity,5,Own Infantry take 25% less normal-attack damage and 30% less skill damage.,1,0,identified
+B00019,defender,Karol,skill_1,In the Wings,5,All troops take 20% less damage.,1,0,identified
+B00019,defender,Karol,skill_2,Shieldbreaker,5,All troops deal 30% more damage to enemy Lancers and 25% more damage to enemy Infantry.,1,0,identified
+B00019,defender,Karol,skill_3,Standard of Ages,5,All troops gain 15% Attack and 10% Defense.,1,0,identified
+B00019,defender,Aisling,skill_1,Songs of the Ancestors,5,All troops deal 20% more damage.,1,0,identified
+B00019,defender,Aisling,skill_2,Rock Storm,5,"Every three turns, Marksmen deal 150% extra damage and enemy damage decreases 30% for one turn.",5,0,identified
+B00019,defender,Aisling,skill_3,Forest Fury,5,"Every three turns, Marksman attacks deal 40% extra damage against all enemy troops.",5,276428,identified
+B00020,attacker,Hank,1,Roaring Rage,5,All allied troops gain 25% Lethality.,1,0,identified
+B00020,attacker,Hank,2,Flying Sparks,5,"Every five Infantry attacks, allied damage dealt increases by 25% and damage taken decreases by 25%.",2,0,identified
+B00020,attacker,Hank,3,Raging Force,5,"Every four turns, enemy Infantry take 30% more damage and enemy Marksmen deal 30% less damage for two turns.",2,0,identified
+B00020,attacker,Ursar,1,Forest Spores,5,Enemy troops lose 25% Attack.,1,0,identified
+B00020,attacker,Ursar,2,Horn of the Ancients,5,Allied Lancer and Marksman Lethality increases by 30% for two turns; enemy Defense decreases by 30% for one turn.,5,0,identified
+B00020,attacker,Ursar,3,Poison Tips,5,Every second Lancer attack deals 100% extra damage and makes the target take 25% more damage for one turn.,4,15856,identified
+B00020,attacker,Viveca,1,Nightfall Legion,5,Allied troops gain 25% Attack.,1,0,identified
+B00020,attacker,Viveca,2,Shadow World,5,Marksman attacks have a 20% chance to deal 100% extra damage to all enemy troops.,1,38995,identified
+B00020,attacker,Viveca,3,Children of the Mist,5,Allied Infantry take 10% less damage and allied Marksmen deal 10% more damage.,1,0,identified
+B00020,defender,Seigel,1,Armor of Night,5,All allied troops gain 25% Health.,1,0,identified
+B00020,defender,Seigel,2,Night's Defense,5,Allied Infantry Attack decreases by 20%; enemy Lancer and Marksman Attack decreases by 35%.,1,0,identified
+B00020,defender,Seigel,3,Vanguard of Eternity,5,Allied Infantry take 25% less normal-attack damage and 30% less enemy-skill damage.,1,0,identified
+B00020,defender,Karol,1,In the Wings,5,All allied troops take 20% less damage.,1,0,identified
+B00020,defender,Karol,2,Shieldbreaker,5,Allied troops deal 30% more damage to Lancers and 25% more damage to Infantry.,1,0,identified
+B00020,defender,Karol,3,Standard of Ages,5,Allied troops gain 15% Attack and 10% Defense.,1,0,identified
+B00020,defender,Aisling,1,Songs of the Ancestors,5,All allied troops deal 20% more damage.,1,0,identified
+B00020,defender,Aisling,2,Rock Storm,5,"Every three turns, Marksmen deal 150% extra damage and enemies deal 30% less damage for one turn.",3,0,identified
+B00020,defender,Aisling,3,Forest Fury,5,"Every three turns, Marksman attacks deal 40% extra damage to all enemy troops.",3,252104,identified
+B00021,attacker,Hank,1,Roaring Rage,5,All allied troops gain 25% Lethality.,1,0,identified
+B00021,attacker,Hank,2,Flying Sparks,5,"Every five Infantry attacks, allied damage dealt increases by 25% and damage taken decreases by 25%.",4,0,identified
+B00021,attacker,Hank,3,Raging Force,5,"Every four turns, enemy Infantry take 30% more damage and enemy Marksmen deal 30% less damage for two turns.",5,0,identified
+B00021,attacker,Estrella,1,Corrosive Color,5,Enemy troops lose 25% Defense.,1,0,identified
+B00021,attacker,Estrella,2,Dawn Canvas,5,Allied troops gain 15% Attack and 10% Defense.,1,0,identified
+B00021,attacker,Estrella,3,Splendid Scene,5,Allied Infantry take 25% less damage and allied Lancers deal 25% more damage.,1,0,identified
+B00021,attacker,Viveca,1,Nightfall Legion,5,Allied troops gain 25% Attack.,1,0,identified
+B00021,attacker,Viveca,2,Shadow World,5,Marksman attacks have a 20% chance to deal 100% extra damage to all enemy troops.,3,41003,identified
+B00021,attacker,Viveca,3,Children of the Mist,5,Allied Infantry take 10% less damage and allied Marksmen deal 10% more damage.,1,0,identified
+B00021,defender,Seigel,1,Armor of Night,5,All allied troops gain 25% Health.,1,0,identified
+B00021,defender,Seigel,2,Night's Defense,5,Allied Infantry Attack decreases by 20%; enemy Lancer and Marksman Attack decreases by 35%.,1,0,identified
+B00021,defender,Seigel,3,Vanguard of Eternity,5,Allied Infantry take 25% less normal-attack damage and 30% less enemy-skill damage.,1,0,identified
+B00021,defender,Karol,1,In the Wings,5,All allied troops take 20% less damage.,1,0,identified
+B00021,defender,Karol,2,Shieldbreaker,5,Allied troops deal 30% more damage to Lancers and 25% more damage to Infantry.,1,0,identified
+B00021,defender,Karol,3,Standard of Ages,5,Allied troops gain 15% Attack and 10% Defense.,1,0,identified
+B00021,defender,Aisling,1,Songs of the Ancestors,5,All allied troops deal 20% more damage.,1,0,identified
+B00021,defender,Aisling,2,Rock Storm,5,"Every three turns, Marksmen deal 150% extra damage and enemies deal 30% less damage for one turn.",7,0,identified
+B00021,defender,Aisling,3,Forest Fury,5,"Every three turns, Marksman attacks deal 40% extra damage to all enemy troops.",7,297979,identified
+B00022,attacker,Seigel,1,Armor of Night,5,All allied troops gain 25% Health.,1,0,identified
+B00022,attacker,Seigel,2,Night's Defense,5,Allied Infantry Attack decreases by 20%; enemy Lancer and Marksman Attack decreases by 35%.,1,0,identified
+B00022,attacker,Seigel,3,Vanguard of Eternity,5,Allied Infantry take 25% less normal-attack damage and 30% less enemy-skill damage.,1,0,identified
+B00022,attacker,Karol,1,In the Wings,5,All allied troops take 20% less damage.,1,0,identified
+B00022,attacker,Karol,2,Shieldbreaker,5,Allied troops deal 30% more damage to Lancers and 25% more damage to Infantry.,1,0,identified
+B00022,attacker,Karol,3,Standard of Ages,5,Allied troops gain 15% Attack and 10% Defense.,1,0,identified
+B00022,attacker,Aisling,1,Songs of the Ancestors,5,All allied troops deal 20% more damage.,1,0,identified
+B00022,attacker,Aisling,2,Rock Storm,5,"Every three turns, Marksmen deal 150% extra damage and enemies deal 30% less damage for one turn.",14,0,identified
+B00022,attacker,Aisling,3,Forest Fury,5,"Every three turns, Marksman attacks deal 40% extra damage to all enemy troops.",14,185441,identified
+B00022,defender,Seigel,1,Armor of Night,5,All allied troops gain 25% Health.,1,0,identified
+B00022,defender,Seigel,2,Night's Defense,5,Allied Infantry Attack decreases by 20%; enemy Lancer and Marksman Attack decreases by 35%.,1,0,identified
+B00022,defender,Seigel,3,Vanguard of Eternity,5,Allied Infantry take 25% less normal-attack damage and 30% less enemy-skill damage.,1,0,identified
+B00022,defender,Estrella,1,Corrosive Color,5,Enemy troops lose 25% Defense.,1,0,identified
+B00022,defender,Estrella,2,Dawn Canvas,5,Allied troops gain 15% Attack and 10% Defense.,1,0,identified
+B00022,defender,Estrella,3,Splendid Scene,5,Allied Infantry take 25% less damage and allied Lancers deal 25% more damage.,1,0,identified
+B00022,defender,Aisling,1,Songs of the Ancestors,5,All allied troops deal 20% more damage.,1,0,identified
+B00022,defender,Aisling,2,Rock Storm,5,"Every three turns, Marksmen deal 150% extra damage and enemies deal 30% less damage for one turn.",14,0,identified
+B00022,defender,Aisling,3,Forest Fury,5,"Every three turns, Marksman attacks deal 40% extra damage to all enemy troops.",6,141078,identified
+B00023,attacker,Seigel,1,Armor of Night,5,All allied troops gain 25% Health.,1,0,identified
+B00023,attacker,Seigel,2,Night's Defense,5,Allied Infantry Attack decreases by 20%; enemy Lancer and Marksman Attack decreases by 35%.,1,0,identified
+B00023,attacker,Seigel,3,Vanguard of Eternity,5,Allied Infantry take 25% less normal-attack damage and 30% less enemy-skill damage.,1,0,identified
+B00023,attacker,Karol,1,In the Wings,5,All allied troops take 20% less damage.,1,0,identified
+B00023,attacker,Karol,2,Shieldbreaker,5,Allied troops deal 30% more damage to Lancers and 25% more damage to Infantry.,1,0,identified
+B00023,attacker,Karol,3,Standard of Ages,5,Allied troops gain 15% Attack and 10% Defense.,1,0,identified
+B00023,attacker,Aisling,1,Songs of the Ancestors,5,All allied troops deal 20% more damage.,1,0,identified
+B00023,attacker,Aisling,2,Rock Storm,5,"Every three turns, Marksmen deal 150% extra damage and enemies deal 30% less damage for one turn.",20,0,identified
+B00023,attacker,Aisling,3,Forest Fury,5,"Every three turns, Marksman attacks deal 40% extra damage to all enemy troops.",20,227797,identified
+B00023,defender,Seigel,1,Armor of Night,5,All allied troops gain 25% Health.,1,0,identified
+B00023,defender,Seigel,2,Night's Defense,5,Allied Infantry Attack decreases by 20%; enemy Lancer and Marksman Attack decreases by 35%.,1,0,identified
+B00023,defender,Seigel,3,Vanguard of Eternity,5,Allied Infantry take 25% less normal-attack damage and 30% less enemy-skill damage.,1,0,identified
+B00023,defender,Estrella,1,Corrosive Color,5,Enemy troops lose 25% Defense.,1,0,identified
+B00023,defender,Estrella,2,Dawn Canvas,5,Allied troops gain 15% Attack and 10% Defense.,1,0,identified
+B00023,defender,Estrella,3,Splendid Scene,5,Allied Infantry take 25% less damage and allied Lancers deal 25% more damage.,1,0,identified
+B00023,defender,Aisling,1,Songs of the Ancestors,5,All allied troops deal 20% more damage.,1,0,identified
+B00023,defender,Aisling,2,Rock Storm,5,"Every three turns, Marksmen deal 150% extra damage and enemies deal 30% less damage for one turn.",20,0,identified
+B00023,defender,Aisling,3,Forest Fury,5,"Every three turns, Marksman attacks deal 40% extra damage to all enemy troops.",7,108618,identified
+B00024,attacker,Seigel,1,Armor of Night,5,All allied troops gain 25% Health.,1,0,identified
+B00024,attacker,Seigel,2,Night's Defense,5,Allied Infantry Attack decreases by 20%; enemy Lancer and Marksman Attack decreases by 35%.,1,0,identified
+B00024,attacker,Seigel,3,Vanguard of Eternity,5,Allied Infantry take 25% less normal-attack damage and 30% less enemy-skill damage.,1,0,identified
+B00024,attacker,Karol,1,In the Wings,5,All allied troops take 20% less damage.,1,0,identified
+B00024,attacker,Karol,2,Shieldbreaker,5,Allied troops deal 30% more damage to Lancers and 25% more damage to Infantry.,1,0,identified
+B00024,attacker,Karol,3,Standard of Ages,5,Allied troops gain 15% Attack and 10% Defense.,1,0,identified
+B00024,attacker,Aisling,1,Songs of the Ancestors,5,All allied troops deal 20% more damage.,1,0,identified
+B00024,attacker,Aisling,2,Rock Storm,5,"Every three turns, Marksmen deal 150% extra damage and enemies deal 30% less damage for one turn.",16,0,identified
+B00024,attacker,Aisling,3,Forest Fury,5,"Every three turns, Marksman attacks deal 40% extra damage to all enemy troops.",16,314993,identified
+B00024,defender,Seigel,1,Armor of Night,5,All allied troops gain 25% Health.,1,0,identified
+B00024,defender,Seigel,2,Night's Defense,5,Allied Infantry Attack decreases by 20%; enemy Lancer and Marksman Attack decreases by 35%.,1,0,identified
+B00024,defender,Seigel,3,Vanguard of Eternity,5,Allied Infantry take 25% less normal-attack damage and 30% less enemy-skill damage.,1,0,identified
+B00024,defender,Estrella,1,Corrosive Color,5,Enemy troops lose 25% Defense.,1,0,identified
+B00024,defender,Estrella,2,Dawn Canvas,5,Allied troops gain 15% Attack and 10% Defense.,1,0,identified
+B00024,defender,Estrella,3,Splendid Scene,5,Allied Infantry take 25% less damage and allied Lancers deal 25% more damage.,1,0,identified
+B00024,defender,Aisling,1,Songs of the Ancestors,5,All allied troops deal 20% more damage.,1,0,identified
+B00024,defender,Aisling,2,Rock Storm,5,"Every three turns, Marksmen deal 150% extra damage and enemies deal 30% less damage for one turn.",16,0,identified
+B00024,defender,Aisling,3,Forest Fury,5,"Every three turns, Marksman attacks deal 40% extra damage to all enemy troops.",9,122938,identified
+B00025,attacker,Seigel,1,Armor of Night,5,All allied troops gain 25% Health.,1,0,identified
+B00025,attacker,Seigel,2,Night's Defense,5,Allied Infantry Attack decreases by 20%; enemy Lancer and Marksman Attack decreases by 35%.,1,0,identified
+B00025,attacker,Seigel,3,Vanguard of Eternity,5,Allied Infantry take 25% less normal-attack damage and 30% less enemy-skill damage.,1,0,identified
+B00025,attacker,Karol,1,In the Wings,5,All allied troops take 20% less damage.,1,0,identified
+B00025,attacker,Karol,2,Shieldbreaker,5,Allied troops deal 30% more damage to Lancers and 25% more damage to Infantry.,1,0,identified
+B00025,attacker,Karol,3,Standard of Ages,5,Allied troops gain 15% Attack and 10% Defense.,1,0,identified
+B00025,attacker,Aisling,1,Songs of the Ancestors,5,All allied troops deal 20% more damage.,1,0,identified
+B00025,attacker,Aisling,2,Rock Storm,5,"Every three turns, Marksmen deal 150% extra damage and enemies deal 30% less damage for one turn.",20,0,identified
+B00025,attacker,Aisling,3,Forest Fury,5,"Every three turns, Marksman attacks deal 40% extra damage to all enemy troops.",20,182961,identified
+B00025,defender,Seigel,1,Armor of Night,5,All allied troops gain 25% Health.,1,0,identified
+B00025,defender,Seigel,2,Night's Defense,5,Allied Infantry Attack decreases by 20%; enemy Lancer and Marksman Attack decreases by 35%.,1,0,identified
+B00025,defender,Seigel,3,Vanguard of Eternity,5,Allied Infantry take 25% less normal-attack damage and 30% less enemy-skill damage.,1,0,identified
+B00025,defender,Estrella,1,Corrosive Color,5,Enemy troops lose 25% Defense.,1,0,identified
+B00025,defender,Estrella,2,Dawn Canvas,5,Allied troops gain 15% Attack and 10% Defense.,1,0,identified
+B00025,defender,Estrella,3,Splendid Scene,5,Allied Infantry take 25% less damage and allied Lancers deal 25% more damage.,1,0,identified
+B00025,defender,Aisling,1,Songs of the Ancestors,5,All allied troops deal 20% more damage.,1,0,identified
+B00025,defender,Aisling,2,Rock Storm,5,"Every three turns, Marksmen deal 150% extra damage and enemies deal 30% less damage for one turn.",20,0,identified
+B00025,defender,Aisling,3,Forest Fury,5,"Every three turns, Marksman attacks deal 40% extra damage to all enemy troops.",6,113656,identified
+B00026,attacker,Seigel,1,Armor of Night,5,All allied troops gain 25% Health.,1,0,identified
+B00026,attacker,Seigel,2,Night's Defense,5,Allied Infantry Attack decreases by 20%; enemy Lancer and Marksman Attack decreases by 35%.,1,0,identified
+B00026,attacker,Seigel,3,Vanguard of Eternity,5,Allied Infantry take 25% less normal-attack damage and 30% less enemy-skill damage.,1,0,identified
+B00026,attacker,Karol,1,In the Wings,5,All allied troops take 20% less damage.,1,0,identified
+B00026,attacker,Karol,2,Shieldbreaker,5,Allied troops deal 30% more damage to Lancers and 25% more damage to Infantry.,1,0,identified
+B00026,attacker,Karol,3,Standard of Ages,5,Allied troops gain 15% Attack and 10% Defense.,1,0,identified
+B00026,attacker,Aisling,1,Songs of the Ancestors,5,All allied troops deal 20% more damage.,1,0,identified
+B00026,attacker,Aisling,2,Rock Storm,5,"Every three turns, Marksmen deal 150% extra damage and enemies deal 30% less damage for one turn.",23,0,identified
+B00026,attacker,Aisling,3,Forest Fury,5,"Every three turns, Marksman attacks deal 40% extra damage to all enemy troops.",23,214270,identified
+B00026,defender,Seigel,1,Armor of Night,5,All allied troops gain 25% Health.,1,0,identified
+B00026,defender,Seigel,2,Night's Defense,5,Allied Infantry Attack decreases by 20%; enemy Lancer and Marksman Attack decreases by 35%.,1,0,identified
+B00026,defender,Seigel,3,Vanguard of Eternity,5,Allied Infantry take 25% less normal-attack damage and 30% less enemy-skill damage.,1,0,identified
+B00026,defender,Estrella,1,Corrosive Color,5,Enemy troops lose 25% Defense.,1,0,identified
+B00026,defender,Estrella,2,Dawn Canvas,5,Allied troops gain 15% Attack and 10% Defense.,1,0,identified
+B00026,defender,Estrella,3,Splendid Scene,5,Allied Infantry take 25% less damage and allied Lancers deal 25% more damage.,1,0,identified
+B00026,defender,Aisling,1,Songs of the Ancestors,5,All allied troops deal 20% more damage.,1,0,identified
+B00026,defender,Aisling,2,Rock Storm,5,"Every three turns, Marksmen deal 150% extra damage and enemies deal 30% less damage for one turn.",23,0,identified
+B00026,defender,Aisling,3,Forest Fury,5,"Every three turns, Marksman attacks deal 40% extra damage to all enemy troops.",9,120798,identified

@@ -1,0 +1,133 @@
+{
+  "collector_schema_version": 1,
+  "kind": "screenshot_collection_metadata_not_canonical_battle_json",
+  "report_id": "B00010",
+  "title": "NSR vs Hero Boy",
+  "created_at": "2026-10-11T11:40:00.402Z",
+  "saved_at": "2026-10-11T11:45:03.919Z",
+  "next_image_serial": 13,
+  "user_authored_comments": "",
+  "user_authored_processing_instructions": "",
+  "screenshots": [
+    {
+      "id": "S0001",
+      "file": "S0001.png",
+      "extension": "png",
+      "order": 1,
+      "width": 419,
+      "height": 651,
+      "sha256": "f039e1a1ef528b0d6a6d231e8c72b159f2e0e84613161e194c72f712742487aa",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0002",
+      "file": "S0002.png",
+      "extension": "png",
+      "order": 2,
+      "width": 419,
+      "height": 651,
+      "sha256": "5ac1a1242d1823715350a8483e4e83c566759cb21f5b52a483b198b367b703da",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0003",
+      "file": "S0003.png",
+      "extension": "png",
+      "order": 3,
+      "width": 419,
+      "height": 651,
+      "sha256": "ad8f36963899fcf34c9e07c0b906c8788f0ef93ff646944d77bad19898c91c7c",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0004",
+      "file": "S0004.png",
+      "extension": "png",
+      "order": 4,
+      "width": 419,
+      "height": 651,
+      "sha256": "166f178f7b85849349fe63edcf7cfeeb42e11ec15e046e7c992fb3c52a115f23",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0005",
+      "file": "S0005.png",
+      "extension": "png",
+      "order": 5,
+      "width": 419,
+      "height": 651,
+      "sha256": "27e9a1c0dc2bc3eed59a5706b25c09e6022395dd7863fe4dbbd60475fb91cc37",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0006",
+      "file": "S0006.png",
+      "extension": "png",
+      "order": 6,
+      "width": 419,
+      "height": 651,
+      "sha256": "e8f6f860e1cf5900d46956c1d9697dc44deef078de215589017cd8d82441160e",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0007",
+      "file": "S0007.png",
+      "extension": "png",
+      "order": 7,
+      "width": 419,
+      "height": 651,
+      "sha256": "a9bef69a602a497ec29af315c5b4a250a693f44a506279ba7e94222a1afce001",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0008",
+      "file": "S0008.png",
+      "extension": "png",
+      "order": 8,
+      "width": 419,
+      "height": 651,
+      "sha256": "caddbcdbb795ebb75ea9ce9e353836ae79a02abd6bd326cc4daf84f75d7a8c33",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0009",
+      "file": "S0009.png",
+      "extension": "png",
+      "order": 9,
+      "width": 419,
+      "height": 651,
+      "sha256": "5fac7a7dca094b2b95985ab3cfbd5e2b6c352a79024f1144c414cf6e53971ffb",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0010",
+      "file": "S0010.png",
+      "extension": "png",
+      "order": 10,
+      "width": 419,
+      "height": 651,
+      "sha256": "010b4ba2d095c2529b8a9a8570354219affa9c6b7b4ed44706484098a09ced9e",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0011",
+      "file": "S0011.png",
+      "extension": "png",
+      "order": 11,
+      "width": 419,
+      "height": 651,
+      "sha256": "1e07cee0b9b02a8ac2224328bdd5e30076af694092d9609b5eee5441702b5f8c",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0012",
+      "file": "S0012.png",
+      "extension": "png",
+      "order": 12,
+      "width": 419,
+      "height": 651,
+      "sha256": "a8472a90e736072c7f84015c008f2a454795041367066ef5f10d8dbdf6696175",
+      "user_authored_anecdote": ""
+    }
+  ]
+}
