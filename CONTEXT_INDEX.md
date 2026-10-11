@@ -27,6 +27,7 @@ Last audited: 2026-09-10 (rows for the 2026-10-02 hero stat-skill pile change ad
 | What must pass before something ships to WOSTests.com? | `PRODUCTION_CRITERIA.md` |
 | How do we turn the prototype into the paid SaaS? (shell, Supabase, Stripe, OCR, gate pipeline) | `PRODUCTION_PLAN.md` (Stage-2 DRAFT — not yet red-teamed or approved for execution) |
 | How do I ingest a battle report screenshot? | `.claude/skills/wos-battlereport-ingestion/SKILL.md` |
+| Which lab findings of 7-10 October 2026 are in which engine, with the battles that fixed them? | `ENGINE_REBUILD/LAB_FINDINGS_REGISTER_2026-10.md` (one row per finding: label, data folder and ids, GAME_RULES 6v block, lab_engine symbol, tests, production status) |
 | Which joiners / captains / formation are optimal for a rally or garrison, and how do I present the figures? | `.claude/skills/WOS-optimal-joiner-analysis/SKILL.md` (model in `docs/joiner_redteam_2026-10-07/final/`, accepted table format `JOINER_TABLE_2026-10-10.md`) |
 | How will users OCR their stat-panel screenshots (architecture, engines, costs)? | `docs/OCR_SERVICE_PLAN.md` (proposal 2026-08-05, awaiting Martin) |
 | Where is the clickable OCR-flow UX mock (screenshot → scan → review → fill)? | `prototype/mocks/ocr_flow_mock.html` — self-contained; serve `prototype/` statically (e.g. `py -m http.server 8790 --directory prototype`) → `/mocks/ocr_flow_mock.html`; evaluator-approved 2026-08-06, NOT wired to the API |
