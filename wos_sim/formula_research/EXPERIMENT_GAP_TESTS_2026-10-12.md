@@ -1,214 +1,301 @@
-# Lab tests for the eight open gaps (pre-registered 2026-10-12)
+# Lab tests for the eight open gaps (version 2, 2026-10-12)
 
-Owner: Martin fights the battles. Analysis: the decision rule written under each test, nothing fitted. The gaps are the
-eight listed on 2026-10-11 (register `ENGINE_REBUILD/LAB_FINDINGS_REGISTER_2026-10.md`, section D, and STAGE8R_DESIGN
-4.11). Every prediction below is frozen today from measured data (GAME_RULES 6v; `More_Joiner_Tests_2026-10-09/
-more_joiners_fit.py` turn model; E02 / E03 / C01-C06 of 10 October).
+Version 2 follows the owner's constraints of 2026-10-12: T10 to T12 Infantry and T12 Marksmen exist only on whale
+accounts; T10 and T11 Marksmen also exist on A A Ron, Mr Garvey and TaMouThee; a whale that joins a garrison always
+becomes its leader, so whales only ever ATTACK with their own small march; no permanent upgrades for tests, only
+temporary buffs. Expected numbers are frozen today from the battles of 9 and 10 October.
 
-## 0. How every test works
+## Words used in this sheet
 
-### The instrument (the baseline, fought first in every session)
+| Word | Meaning |
+|---|---|
+| Turns | the number next to Gatot's second skill in Skill Details. It counts one per turn, so it is the length of the battle |
+| Aisling kills | the kills next to Aisling's third skill in Skill Details |
+| Badge | the Fire Crystal number on a troop's icon. No badge means an ordinary troop |
+| The five screens | Battle Overview; troop comparison with Stat Bonuses; the Notes on Special Bonuses popup (the ! icon); Skill Details for every hero card on both sides; Battle Details with every player's row opened |
 
-| | Attacker (the side that dies) | Defender (the side that kills) |
+## Rules for every session
+
+1. Fight the standard battle first, every session. Mr Garvey's numbers moved 52 percent between 9 and 10 October.
+2. Capture the five screens for every battle.
+3. If any test below shows injured troops on the side that is supposed to take no damage, stop and send that report.
+
+---
+
+## The standard battle (fight it first, every session)
+
+| | Attacker | Defender |
 |---|---|---|
-| Account | [Lab]Colonel Müller | [RTS]Mr Garvey's city |
-| Troops | 5,000 T1 Infantry, no FC badge | Mr Garvey 1 FC8 T1 Infantry, A A Ron 1 FC6 T1 Infantry, TaMouThee 1 FC5 T1 Infantry, minimart 10 T5 Marksmen |
-| Heroes | none, both slots vacant | Gatot 5/5/5 (Infantry), Aisling 1/1/4 (Marksman) |
+| Player | Colonel Müller | Mr Garvey (his city) |
+| Troops | 5,000 T1 Infantry, no badge | Mr Garvey 1 T1 Infantry, badge 8; A A Ron 1 T1 Infantry, badge 6; TaMouThee 1 T1 Infantry, badge 5; minimart 10 T5 Marksmen, no badge |
+| Heroes | none | Gatot (skills 5, 5, 5); Aisling (skills 1, 1, 4) |
 | Joiner heroes | none | none |
-| Last result | 249 turns | 83 Aisling S3 firings, 236 S3 kills (E02, 10 Oct 11:46) |
 
-Clock = Gatot's second skill count (one per turn). Burst = Aisling's third skill kills per firing. The garrison never
-takes damage, so it never loses a troop and none of its chance skills can change anything we read.
+Last result (10 October 11:46): 249 turns, Aisling 83 firings and 236 kills. Every expected number below assumes 249;
+on the day it is rescaled to that day's standard battle.
 
-### Two rules that keep chance out of the result
+---
 
-| Rule | Why it works |
-|---|---|
-| A troop whose chance skills only protect it (Infantry: Crystal Shield, Body of Light) may be a KILLER, as long as it is never hit | A protection proc only fires when the troop is struck; behind a Gatot shield it never is |
-| A troop whose chance skills only add damage (Marksmen: Volley, Crystal Gunpowder, Flame Charge) may be a VICTIM, as long as its damage is fully absorbed | The extra damage hits Mr Garvey's Gatot shield and changes nothing; Mr Garvey's 0 injured proves it |
+## Gap 1: troops above T10
 
-Where a test cannot obey both rules, it says so and is read as an average with the printed trigger count.
+The engine has no measured numbers for how hard T11 and T12 troops hit or how hard they are to kill.
 
-### Session rules
+### Test 1A: how hard T10 and T11 Marksmen are to kill (lab accounts)
 
-1. Fight the baseline first in every session, and again after any upgrade on any account in the test. City upgrades
-   moved the baseline by 52 percent between 9 and 10 October.
-2. Capture for every battle: Battle Overview; troop comparison with Stat Bonuses; the Notes on Special Bonuses popup;
-   Skill Details for every hero card on both sides; Battle Details participants with every row expanded.
-3. Capture once per session the skill page of every joiner hero used, and the hero page of every captain.
+| | Attacker | Defender |
+|---|---|---|
+| Player | A A Ron | Colonel Müller (his city) |
+| Troops | battle 1: 5 T10 Marksmen; battle 2: 5 T11 Marksmen | 5,000 T1 Infantry, no badge |
+| Heroes | none | Gatot (skills 2, 2, 2) |
+| Joiner heroes | none | none |
 
-## 1. Troop tiers above 10
+Expect: no prediction; the two battles measure what the engine guesses today. If battle 1 lasts under 30 turns, fight
+both again with 20 Marksmen.
+This tells us: how much tougher a T11 Marksman is than a T10 one. A A Ron's Marksmen add damage by chance, but Müller's
+Gatot shield and his 5,000 troops make that irrelevant.
 
-Gap: the engine has no measured kill cells for T11 and T12 and one for T10; every real battle uses them.
-Requires the account that owns T10, T11 and T12 troops (the main).
+### Test 1B: how hard T10 and T11 Marksmen hit (lab accounts)
 
-### Test 1A: how hard one T10, one T11, one T12 Infantry hit
+| | Attacker | Defender |
+|---|---|---|
+| Player | Colonel Müller | Mr Garvey (his city) |
+| Troops | 5,000 T1 Infantry, no badge | Mr Garvey 1 T1 Infantry and, battle 1: 10 T10 Marksmen, battle 2: 10 T11 Marksmen, all his own; A A Ron 1 T1 Infantry; TaMouThee 1 T1 Infantry; minimart sends nothing |
+| Heroes | none | Gatot (skills 5, 5, 5); Aisling (skills 1, 1, 4) |
+| Joiner heroes | none | none |
 
-| Item | Setting |
-|---|---|
-| Attacker | the main, a march of exactly ONE Infantry troop of the tier being measured |
-| Attacker hero | Gatot only (his shield keeps the troop unhurt, his second skill is the clock) |
-| Defender | Colonel Müller's city with its 5,000 T1 Infantry, no defending hero, no reinforcements |
-| Rungs | T10, then T11, then T12; heal Müller's troops back to 5,000 between rungs |
-| Read | the main's Gatot second-skill count (turns) and Müller's troops put out of the fight |
-| Chance | none reaches the result: the main's Infantry protection procs never fire (0 injured on the main proves it) |
+Expect: no prediction. Mr Garvey's T10 and T11 Marksmen have chance skills (Volley, Gunpowder); their trigger counts
+should appear as extra rows under Aisling's card. Capture them.
+This tells us: how hard T10 and T11 Marksmen hit compared with T5, and how big Volley and Gunpowder really are.
 
-Decision: the three kill rates, each on the same main panel, give the T11 and T12 cells as ratios to T10 directly, and
-absolute cells through the measured T1 target column. They replace the engine's cube-root extrapolation (20 percent
-high at T10). If the battle reaches a turn cap, kills per turn is still the measurement.
+### Test 1C: how hard T10, T11 and T12 Infantry hit (whale)
 
-Free extra for gap 7: fight the T10 rung a second time immediately after the first (before healing) and read the
-defender's troop count in the second report (see test 7C).
+| | Attacker | Defender |
+|---|---|---|
+| Player | your whale | Colonel Müller (his city) |
+| Troops | battle 1: 1 T10 Infantry; battle 2: 1 T11 Infantry; battle 3: 1 T12 Infantry | 5,000 T1 Infantry, no badge |
+| Heroes | Gatot only | none, if the game allows an empty defence; otherwise Gatot, and tell me |
+| Joiner heroes | none | none |
 
-### Test 1B: how hard one T10, one T11, one T12 Marksman are to kill
+Between battles, heal Müller back to 5,000. Turns here = the whale's Gatot second skill.
+Expect: no prediction. The whale must show 0 injured: Gatot's shield keeps the single troop unhurt, so its protective
+chance skills never fire.
+This tells us: how hard T10, T11 and T12 Infantry hit, all on one set of stats.
 
-| Item | Setting |
-|---|---|
-| Attacker | the main, a march of exactly ONE Marksman of the tier being measured, NO hero |
-| Defender | the baseline garrison, no joiners, right after a fresh baseline |
-| Rungs | T10, then T11, then T12 |
-| Read | Mr Garvey's Gatot second-skill count until the main's Marksman is out |
-| Chance | none reaches the result: the Marksman's own procs only add damage, absorbed by Mr Garvey's shield |
-| Safety | the first rung is the check: Mr Garvey must show 0 injured; if not, stop and send the report |
+### Test 1D: how hard T11 and T12 Marksmen are to kill (whale)
 
-Decision: the three clocks share the killer, the panel and the pooling, so their ratios are the Marksman target cells
-T11 / T10 and T12 / T10 directly.
+| | Attacker | Defender |
+|---|---|---|
+| Player | your whale | Mr Garvey (his city) |
+| Troops | battle 1: 1 T11 Marksman; battle 2: 1 T12 Marksman | the standard garrison: Mr Garvey 1 T1 Infantry; A A Ron 1 T1 Infantry; TaMouThee 1 T1 Infantry; minimart 10 T5 Marksmen |
+| Heroes | none | Gatot (skills 5, 5, 5); Aisling (skills 1, 1, 4) |
+| Joiner heroes | none | none |
 
-### Optional 1C: the same as 1B with ONE Infantry per rung, no hero
+Expect: no prediction. Battle 1 is also a safety check: Mr Garvey's side must show 0 injured. If it does not, stop.
+This tells us: how much tougher a T12 Marksman is than a T11 one.
 
-Infantry walls decide real battles, but the main's Infantry carry Crystal Shield and Body of Light, which fire when they
-are struck. The three rungs share the same procs, so their ratios are clean on average; their absolute size waits for
-test 5B.
+---
 
-## 2. Scale
+## Gap 2: army size
 
-Gap: the pooling rule is measured from 1 to 20,000 troops a side; real battles have 1.5 to 1.9 million. NO small test
-can measure 1.5 million. What can be done:
+No small test can show how 1.5 million troops behave. Two things can be done.
 
-### Test 2A: the pooling and the 6 percent residual at 2,000 to 3,000 a side (designed earlier as T1' and T7)
+### Test 2: does the attacker or the account cause the 6 percent mismatch
 
-| Rung | Attacker | Defender | Heroes |
-|---|---|---|---|
-| 2A-1 | Alpaca 2,000 T1 Infantry | Colonel Müller 2,000 T1 Infantry, encampment | none on either side |
-| 2A-2 | Alpaca 3,000 | Müller 2,000 | none |
-| 2A-3 | Alpaca 2,000 | Müller 3,000 | none |
-| 2A-4 | Müller 1,800 | Alpaca 2,000 | none (roles swapped) |
+| | Attacker | Defender |
+|---|---|---|
+| Player | battle 1: Colonel Müller; battle 2: minimart | battle 1: minimart (encampment); battle 2: Colonel Müller (encampment) |
+| Troops | 2,000 T1 Infantry, no badge | 2,000 T1 Infantry, no badge |
+| Heroes | none | none |
+| Joiner heroes | none | none |
 
-No chance anywhere (T1, no FC, no heroes). Frozen predictions: STAGE8R_DESIGN section 6, rows T1' and T7 (2A-4: Alpaca
-keeps 789 with an account term, 675 with no term, 541 with a role term). Decides whether the pooling rule holds at
-unequal sizes and whether the Alpaca versus Müller residual is a role or an account effect.
+Expect: worked out from the two captured stat panels after the battles; nothing here is chance.
+This tells us: if the attacker does worse in both battles, being the attacker costs something; if Müller does the same
+in both roles, the mismatch belongs to the account. The Alpaca against Müller battles of July left this open.
 
-### 2B: the final check at army scale
+### The check at full size
 
 After gaps 1, 3, 4 and 6 are measured, the 13 real battles are replayed once. If the engine then lands inside their
-spread on winners and durations, pooling holds at scale; if durations are still about twice the real ones, pooling at
-scale is the remaining cause. This is a distribution check, allowed by the 9 July rule, never a fit.
+spread, army size is handled; if battles still run about twice too long, army size is the remaining cause.
 
-## 3. The Gatot shield's size
+---
 
-Gap: the shield is a flat absorb per turn (measured 10 October); its size and how it pools are not measured.
-All on the instrument; only Colonel Müller changes.
+## Gap 3: the size of Gatot's shield
 
-| Test | Change from the baseline | Flat absorb, s from M02 | Flat absorb, s from M05 | Proportional shield |
-|---|---|---|---|---|
-| 3A | Müller fights WITH Gatot 2/2/2 | 650 turns | 656 turns | 677 turns |
-| 3B | 3A plus Hendrik level 4 joining Mr Garvey | 536 turns | 540 turns | 3A divided by 1.203 |
-| 3C | 3A with Müller's Gatot second skill one level higher, when upgraded | 667 turns | 676 turns | not used |
-| 3D | 3A with Müller fielding 2,500 instead of 5,000 | 325 turns | 328 turns | not used |
+Measured on 10 October: the shield blocks a fixed amount each turn. Its size is not measured.
 
-Burst in 3A: 1.142 kills per firing (baseline 2.843 divided by 2.490, the measured panel arithmetic of Gatot).
-Predictions assume the baseline still reads 249; on the day they are rescaled to the day's baseline with the same
-formula (`more_joiners_fit.py` turn model, frozen). Decision: 3A fixes the absorb size to about 0.003 of a turn's damage
-per turn of clock; 3B confirms it is flat (the ratio 3A over 3B above 1.203); 3C confirms it grows with the skill level;
-3D tells whether one shield covers the whole Infantry each turn (half the turns of 3A) or each troop carries its own
-(clearly LESS than half: a per-troop shield shrinks as the troops die, so the second half of a 5,000 wall dies faster
-than the first). 3D decides how much a Gatot shield matters on a 600,000-troop wall.
+### Test 3A: Gatot back on the attacker
 
-## 4. The panel's pet component
-
-Gap: the Stat Bonuses panel adds every source into one number, but the battle keeps part of the pet Lethality apart
-(10 October: the garrison sped up 52 percent where one pile predicts 8.5).
-
-### 4A: screenshots only, no battle
-
-For every account used in the lab (Mr Garvey, minimart, Colonel Müller, Alpaca, nanomart, A A Ron, TaMouThee) and the
-main: the Bonus Overview page and the Pet Stat Bonuses Details page, once.
-
-### 4B: one controlled pet step on Mr Garvey
-
-Upgrade one of Mr Garvey's pets so his Marksman Lethality rises by at least 10 points. Screenshot Pet Stat Bonuses before
-and after. Fight the baseline right before and right after.
-
-| Marksman Lethality step | One pile | Separate pet pile at 0.60 |
+| | Attacker | Defender |
 |---|---|---|
-| plus 5 points | 247 turns | 242 turns |
-| plus 10 points | 245 turns | 234 turns |
-| plus 20 points | 242 turns | 221 turns |
+| Player | Colonel Müller | Mr Garvey (his city) |
+| Troops | 5,000 T1 Infantry, no badge | the standard garrison |
+| Heroes | Gatot (skills 2, 2, 2) | Gatot (skills 5, 5, 5); Aisling (skills 1, 1, 4) |
+| Joiner heroes | none | none |
 
-Decision: the pet points either join the big pile or a separate one. The same before-and-after pair turns any upgrade
-you were going to do anyway (a charm, a gear piece, research) into a test of that source.
+Expect: 650 to 656 turns if the shield blocks a fixed amount each turn; 677 if it blocks a share. Aisling kills per
+firing about 1.14.
+This tells us: the shield's exact size, to about one turn.
 
-## 5. Chance skills
+### Test 3B: the same with Hendrik helping the defender
 
-Gap: troop chance skills can never be fixed exactly (9 July rule); their roll streams are mostly measured from real
-reports, their sizes come from the game text. Two battles check the two that matter most, using the trigger count the
-report prints.
-
-| Test | Change from the baseline | Read | Decides |
-|---|---|---|---|
-| 5A | Mr Garvey's OWN 10 T5 Marksmen with an FC badge of 5 or more replace minimart's 10 ordinary T5 Marksmen | clock, burst, Crystal Gunpowder trigger count | the size of Gunpowder plus Flame Charge given the count; whether it rolls once per class strike (about 0.30 of turns) or per troop (about 3 per turn) |
-| 5B | A A Ron attacks with 1,000 of his FC6 T1 Infantry, no hero, in place of Colonel Müller | clock, burst, any Crystal Shield count on A A Ron's side | the size of Crystal Shield's offset on a victim wall, against the clock his panel predicts without it |
-
-Everything at army scale stays a distribution check (2B).
-
-## 6. T12 troop skills
-
-Gap: Indomitable Wall, Meridian Phalanx and Starfire have levels in the reports and no text in the repo.
-
-6A, screenshots only: the three skill pages on the main, with the full level table. Once the text is known, each skill
-is read by its wording; the T12 rungs of 1A and 1B already measure T12 troops as fielded, skills included. A separate
-size check needs the same T12 rung before and after a skill-level upgrade (fight the 1A or 1B T12 rung right before and
-right after you upgrade one).
-
-## 7. Garrison mechanics
-
-| Test | Setting | Read | Decides |
-|---|---|---|---|
-| 7A | the baseline with the 10 T5 Marksmen sent by a DIFFERENT account (ordinary, no FC badge) instead of minimart | clock | same clock: reinforcements fight on the garrison leader's panel; different clock: on their own |
-| 7B | the baseline plus ONE T1 Infantry sent by a much stronger account (the main) | Bonus Source screen, whose heroes appear in Skill Details | who leads a garrison of many players, and whose panel it uses |
-| 7C | Colonel Müller's city attacked twice within one minute by the same march (the 1A T10 march) | the defender's Troops in the second report | 5,000: nothing is lost between hits; 3,250: lightly injured return, injured do not; fewer: neither returns |
-
-## 8. Hero items
-
-| Test | Change from the baseline | Frozen prediction | Decides |
-|---|---|---|---|
-| 8A | TaMouThee's Mia level 3 joins Mr Garvey | 216.5 turns at the face value 1.15; 211.0 at the 1.18 read behind the shield | Mia's size with no shield in the way |
-| 8B-1 | one Wayne level 4 joins | 211.2 turns | the clean single-copy value |
-| 8B-2 | two Wayne level 4 join | 183.4 turns if copies add; 189.6 if the second is worth 0.75 | how Wayne copies combine |
-| 8C | after test 4B: Sonya level 5 alone | (1 + p + 0.20) over (1 + p), p the new pet component from 4B | Sonya's pile identity |
-| 8D | screenshots only: each captain widget's page with its full level table (Ursar, Dominic, Viveca, Seigel, Aisling, Estrella, Hank, Sonya); Ling Xue's first skill page at level 5 | none | widget inputs below the catalog level; Elif 25 against Ling Xue 20 |
-| 8E | the 6 percent residual | test 2A-4 | role or account |
-
-## 9. Order of play
-
-| Session | Tests | Battles |
+| | Attacker | Defender |
 |---|---|---|
-| any time | 4A, 6A, 8D screenshots | none |
-| 1 | baseline, 1A (three rungs, the T10 rung twice for 7C), 1B (three rungs) | 8 |
-| 2 | baseline, 3A, 3B, 3D, 8A, 8B-1, 8B-2 | 7 |
-| 3 | baseline, 7A, 7B, 5A, 5B | 5 |
-| 4 | 2A-1 to 2A-4 | 4 |
-| when it happens | 4B and 8C around a pet upgrade; 3C around a Gatot upgrade on Müller; the T12 skill check around a T12 skill upgrade | 2 to 4 each |
+| Player | Colonel Müller | Mr Garvey (his city) |
+| Troops | 5,000 T1 Infantry, no badge | the standard garrison |
+| Heroes | Gatot (skills 2, 2, 2) | Gatot (skills 5, 5, 5); Aisling (skills 1, 1, 4) |
+| Joiner heroes | none | A A Ron's Hendrik, level 4 |
 
-## 10. What each gap gets
+Expect: 536 to 540 turns if the shield blocks a fixed amount; 3A divided by 1.20 if it blocks a share.
+This tells us: confirms the fixed amount against a stronger killer.
 
-| Gap | Closed by these tests | Left open |
+### Test 3C: the same with half the attackers
+
+| | Attacker | Defender |
 |---|---|---|
-| 1 Tiers above 10 | Infantry dealer cells T10 to T12; Marksman target cells T10 to T12 | Lancer cells; Infantry targets only on average (1C) |
-| 2 Scale | pooling at unequal sizes to 3,000; the residual's cause | anything above 20,000 a side, which only the 13 real battles can check |
-| 3 Shield | its size, its flatness, its level scaling, how it pools | none |
-| 4 Panel | which sources sit apart from the big pile | the pet component of accounts no longer available |
-| 5 Chance | Gunpowder and Crystal Shield sizes and streams | every proc at army scale stays a distribution check |
-| 6 T12 skills | their text; their size only around an upgrade | none once the text is known |
-| 7 Garrison | panel source, leadership, what survives between hits | healing over hours |
-| 8 Hero items | Mia, Wayne copies, Sonya's pile, widget inputs, the residual | none |
+| Player | Colonel Müller | Mr Garvey (his city) |
+| Troops | 2,500 T1 Infantry, no badge | the standard garrison |
+| Heroes | Gatot (skills 2, 2, 2) | Gatot (skills 5, 5, 5); Aisling (skills 1, 1, 4) |
+| Joiner heroes | none | none |
+
+Expect: 325 to 328 turns if one shield covers all of Müller's Infantry each turn; clearly fewer if every troop
+carries its own shield.
+This tells us: whether a Gatot shield on a 600,000-troop wall is one shield or 600,000.
+
+---
+
+## Gap 4: how a 10 percent buff and the pets fit into the stats
+
+### Test 4: a 10 percent Lethality buff on Mr Garvey
+
+| | Attacker | Defender |
+|---|---|---|
+| Player | Colonel Müller | Mr Garvey (his city), with a 10 percent Lethality buff item active |
+| Troops | 5,000 T1 Infantry, no badge | the standard garrison |
+| Heroes | none | Gatot (skills 5, 5, 5); Aisling (skills 1, 1, 4) |
+| Joiner heroes | none | none |
+
+Expect: 226 turns if the buff multiplies the whole stat, as Sonya's widget did; 234 if it joins the part fed by pets;
+245 if it is simply added to the panel total. If you only have an Attack buff, use it: 226 turns against 248.
+This tells us: how buffs combine with the stats every real battle runs on.
+
+### Screenshots, no battle
+
+For Mr Garvey, minimart, Colonel Müller, Alpaca, A A Ron, TaMouThee and your whale: the Bonus Overview page and the Pet
+Stat Bonuses Details page. These give every account's pet numbers for the engine.
+
+---
+
+## Gap 5: chance skills
+
+Chance skills can never be predicted exactly; their sizes can be checked once. Test 1B already checks Volley and
+Gunpowder on Marksmen. This test checks Crystal Shield on an Infantry wall.
+
+### Test 5: Infantry with Crystal Shield as the victims
+
+| | Attacker | Defender |
+|---|---|---|
+| Player | Alpaca | Mr Garvey (his city) |
+| Troops | 1,000 T1 Infantry, with Alpaca's badge | the standard garrison |
+| Heroes | none | Gatot (skills 5, 5, 5); Aisling (skills 1, 1, 4) |
+| Joiner heroes | none | none |
+
+Expect: worked out after the battle from Alpaca's captured stat panel; the difference from that number is what Crystal
+Shield blocked.
+This tells us: the real size of Crystal Shield's protection, which every T10 to T12 Infantry wall carries.
+
+---
+
+## Gap 6: the T12 troop skills
+
+### Screenshots, no battle
+
+On your whale: the skill pages of Indomitable Wall, Meridian Phalanx and Starfire, with their full level tables. Tests
+1C and 1D already measure T12 troops with these skills included.
+
+---
+
+## Gap 7: what comes back between two hits
+
+Already settled by you: a whale joining a garrison always leads it. The 10 October battles also show that troops sent
+to a garrison fight on the leader's stats (Mr Garvey's pet upgrade sped up minimart's Marksmen).
+
+### Test 7: two hits on the same city within one minute
+
+| | Attacker | Defender |
+|---|---|---|
+| Player | your whale | Colonel Müller (his city) |
+| Troops | 1 T10 Infantry | 5,000 T1 Infantry, no badge, NOT healed between the two hits |
+| Heroes | Gatot only | as in test 1C |
+| Joiner heroes | none | none |
+
+Fight it as test 1C battle 1, then again at once with the same march.
+Expect: the defender's Troops in the second report reads 5,000 if nothing is lost between hits; the number of lightly
+injured if only those return; fewer if neither returns.
+This tells us: how much of a garrison is left for the second and third rally.
+
+---
+
+## Gap 8: hero questions left open
+
+### Test 8A: Mia alone
+
+| | Attacker | Defender |
+|---|---|---|
+| Player | Colonel Müller | Mr Garvey (his city) |
+| Troops | 5,000 T1 Infantry, no badge | the standard garrison |
+| Heroes | none | Gatot (skills 5, 5, 5); Aisling (skills 1, 1, 4) |
+| Joiner heroes | none | TaMouThee's Mia, level 3 |
+
+Expect: 216 turns if Mia is worth her stated 15 percent; 211 if she is worth the 18 percent seen on 9 October.
+
+### Test 8B: one Wayne
+
+| | Attacker | Defender |
+|---|---|---|
+| Player | Colonel Müller | Mr Garvey (his city) |
+| Troops | 5,000 T1 Infantry, no badge | the standard garrison |
+| Heroes | none | Gatot (skills 5, 5, 5); Aisling (skills 1, 1, 4) |
+| Joiner heroes | none | A A Ron's Wayne, level 4 |
+
+Expect: 211 turns.
+
+### Test 8C: two Waynes
+
+| | Attacker | Defender |
+|---|---|---|
+| Player | Colonel Müller | Mr Garvey (his city) |
+| Troops | 5,000 T1 Infantry, no badge | the standard garrison |
+| Heroes | none | Gatot (skills 5, 5, 5); Aisling (skills 1, 1, 4) |
+| Joiner heroes | none | A A Ron's Wayne, level 4; TaMouThee's Wayne, level 4 |
+
+Expect: 183 turns if two Waynes give double; 190 if the second gives three quarters.
+
+### Screenshots, no battle
+
+The widget page with its full level table for Ursar, Dominic, Viveca, Seigel, Aisling, Estrella, Hank and Sonya; Ling
+Xue's first skill page at level 5.
+
+---
+
+## Sessions
+
+| Session | Battles | Needs the whale |
+|---|---|---|
+| 1 | standard battle, 3A, 3B, 3C, 4, 8A, 8B, 8C | no |
+| 2 | standard battle, 1A (2 battles), 1B (2 battles), 5 | no |
+| 3 | standard battle, 1C (3 battles, battle 1 twice for test 7), 1D (2 battles) | yes |
+| 4 | test 2 (2 battles) | no |
+| any time | all screenshots | for the T12 pages |
+
+## What each gap gets
+
+| Gap | Settled by these tests | Still open afterwards |
+|---|---|---|
+| 1 Troops above T10 | Infantry hitting T10 to T12; Marksmen hitting T10 and T11; Marksmen toughness T10 to T12 | Lancers; Infantry toughness above T10 |
+| 2 Army size | the 6 percent mismatch | anything above 20,000 a side, checked only through the 13 real battles |
+| 3 Gatot shield | its size, against a stronger killer, one shield or many | nothing |
+| 4 Buffs and pets | how a buff combines; every account's pet numbers | which part of the pet bonus Sonya uses |
+| 5 Chance skills | Volley, Gunpowder, Crystal Shield sizes | every chance skill at army size stays a spread |
+| 6 T12 skills | their text; T12 troops measured with them | their size alone |
+| 7 Garrisons | what is left for the next rally | healing over hours |
+| 8 Heroes | Mia, Wayne copies, widget levels, Ling Xue | nothing |
