@@ -1,0 +1,5 @@
+B00002 real winner defender; defender (garrison) Lancer captain Karol
+   Karol -> Estrella skills + widget ['+Estrella widget Attack +0.150']: real-winner fraction 1.00, median turns 12, mean survivors att 0.0% def 68.0%
+   Karol -> Ursar    skills + widget []: real-winner fraction 1.00, median turns 12, mean survivors att 0.0% def 57.8%
+   Karol -> Dominic  skills + widget []: real-winner fraction 1.00, median turns 15, mean survivors att 0.0% def 50.5%
+   Karol -> Flora    skills + widget ['+Flora widget Health +0.150']: real-winner fraction 1.00, median turns 14, mean survivors att 0.0% def 62.7%

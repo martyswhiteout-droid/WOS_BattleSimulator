@@ -1,0 +1,22 @@
+[
+ {
+  "id": "B00009",
+  "variant": "default",
+  "wins": 0,
+  "n": 5,
+  "median_turns": 20,
+  "start": {
+   "att": {
+    "Infantry": 889644,
+    "Lancer": 177924,
+    "Marksman": 711720
+   },
+   "def": {
+    "Infantry": 1029807,
+    "Lancer": 145522,
+    "Marksman": 680139
+   }
+  },
+  "errors": []
+ }
+]

@@ -1,0 +1,1836 @@
+TABLE 1: real winner wins k of n (uncertain answers in brackets)
+variant                     009    013    014    016    022    023    024    025    026    002    005    012    021   rally sum   ctrl sum
+default                    0/30   0/30   0/30   1/30   1/30   0/30   0/30   0/30   1/30  30/30  30/30  30/30  30/30      3/240    120/120 
+comp_front_hp              0/30   0/30   0/30   1/30   1/30   0/30   0/30   0/30   1/30  30/30  30/30  30/30  30/30      3/240    120/120 
+comp_hp_limited            0/30   0/30   0/30   0/30   0/30   0/30   2/30   0/30   2/30  30/30  30/30  30/30  30/30      4/240    120/120 
+pool_side                  0/30   0/30   0/30   2/30   0/30   0/30   3/30   0/30  20/30  30/30  30/30  30/30  30/30     25/240    120/120 
+pool_stack                14/30   2/30   0/30   3/30  15/30   1/30   0/30   1/30   0/30  30/30  30/30  30/30  30/30     34/240    120/120 
+pool_L_diag                0/30   0/30   0/30   2/30   5/30   0/30   4/30   0/30  27/30  30/30  30/30  30/30  30/30     38/240    120/120 
+amb_redirect               0/30   0/30   0/30   1/30   1/30   0/30   1/30   0/30   1/30  30/30  30/30  30/30  30/30      4/240    120/120 
+no_troop_skills            0/30   0/30   0/30   0/30   0/30   0/30   0/30   0/30   0/30  30/30  30/30  30/30  30/30      0/240    120/120 
+no_kits                    0/30   0/30  20/30   1/30  20/30   0/30   0/30   8/30   0/30  30/30  30/30  30/30  26/30     49/240    116/120 
+D2_no_joiners              0/30   0/30   6/30   1/30   0/30   0/30   0/30   0/30   0/30  30/30  30/30  30/30  30/30      7/240    120/120 
+W7_no_passive_stat_rows    0/30   0/30  24/30  25/30  26/30  10/30   5/30  22/30   0/30  28/30  30/30  30/30  30/30    112/240    118/120 
+W5_no_ambusher_damage      0/30   0/30   0/30   0/30   0/30   0/30   3/30   0/30   2/30  30/30  30/30  30/30  30/30      5/240    120/120 
+W1_ae_spread_count         7/30   3/30   1/30   2/30   5/30   1/30   7/30   3/30  25/30  26/30  30/30  30/30  30/30     51/240    116/120 
+W2_ae_spread_equal         8/30   5/30   4/30   5/30  22/30  30/30  24/30  30/30  30/30  20/30  30/30  30/30  23/30    153/240    103/120 
+W3_ae_full_each_class     11/30   9/30  10/30   8/30  28/30  30/30  30/30  30/30  30/30  22/30  29/30  30/30  27/30    177/240    108/120 
+W4_all_spread_count       12/30   3/30   3/30   0/30   0/30   0/30  13/30   0/30   3/30  30/30  30/30  30/30  30/30     31/240    120/120 
+W6_W1_plus_no_amb          1/30   0/30   0/30   0/30   0/30   0/30  13/30   0/30  21/30  30/30  30/30  30/30  30/30     35/240    120/120 
+W8_W1_plus_no_stat_rows    0/30   0/30  26/30  25/30  25/30  22/30   2/30  28/30   3/30  23/30  30/30  30/30  28/30    131/240    111/120 
+W9_W4_plus_no_stat_rows    1/30   0/30  28/30   0/30  20/30   3/30   3/30  10/30   0/30  20/30  30/30  30/30  30/30     65/240    110/120 
+W11_W1_plus_hold_GlMM      0/30   0/30   0/30   0/30   0/30   0/30   4/30   0/30   6/30  30/30  30/30  30/30  30/30     10/240    120/120 
+W10_W4_plus_hold_GlMM      1/30   0/30   7/30   0/30   0/30   0/30  24/30   0/30  23/30  30/30  30/30  30/30  30/30     55/240    120/120 
+D1_all_tiers_T10           2/30   0/30   0/30   4/30   5/30   0/30   0/30   2/30   0/30  30/30  30/30  30/30  30/30     13/240    120/120 
+D3_all_tiers_T12           2/30   0/30   0/30   3/30   2/30   0/30   0/30   0/30   0/30  30/30  30/30  30/30  30/30      7/240    120/120 
+D4_hold_GlMM_T6            0/30   0/30   0/30   0/30   0/30   0/30   4/30   0/30   2/30  30/30  30/30  30/30  30/30      6/240    120/120 
+D5_hold_Gl_all             0/30   0/30   0/30   0/30   0/30   0/30   4/30   0/30   2/30  30/30  30/30  30/30  30/30      6/240    120/120 
+
+TABLE 2: median turns (all runs) vs the report's window from Aisling S2 (n triggers -> 3n .. 3n+2)
+variant                      009     013     014     016     022     023     024     025     026     002     005     012     021
+REPORT                     66-68   66-68   45-47       ?   42-44   60-62   48-50   60-62   69-71   12-14   15-17   18-20   21-23
+default                     19.5    19.0    24.0    30.0    40.0    39.0    33.0    47.0    46.0    15.0    15.0    18.5    18.0
+comp_front_hp               19.5    19.0    24.0    30.0    40.0    39.0    33.0    47.0    46.0    15.0    15.0    18.5    18.0
+comp_hp_limited             20.0    20.0    25.0    28.0    39.0    38.0    33.0    44.0    44.5    17.0    17.0    20.0    20.0
+pool_side                   25.0    25.0    34.0    58.0    58.0    58.0    42.5    75.0    62.0    19.0    23.0    27.5    26.0
+pool_stack                  19.5    20.0    24.0    24.0    42.0    39.0    33.0    40.0    39.0    12.0    15.0    15.0    15.0
+pool_L_diag                 27.0    27.0    37.0    74.0    70.0    66.5    49.0    89.0    71.5    21.0    23.0    28.0    28.0
+amb_redirect                20.5    19.5    24.0    31.5    40.0    39.0    33.0    48.0    46.0    15.0    15.0    19.0    18.0
+no_troop_skills             24.0    24.0    35.0    32.0    59.0    55.0    47.0    66.0    68.0    18.0    20.0    27.0    23.0
+no_kits                     32.5    32.5    39.0    61.0    52.0    43.0    34.0    55.0    43.0    35.0    31.0    26.0    52.0
+D2_no_joiners               25.5    25.5    33.0    50.0    40.0    35.0    30.0    41.5    36.0    17.5    24.0    24.0    24.0
+W7_no_passive_stat_rows     15.0    15.0    18.5    26.0    29.5    27.0    23.0    33.0    28.5    16.0    13.0    23.0    25.0
+W5_no_ambusher_damage       18.0    18.0    24.0    26.0    36.0    35.5    32.0    42.0    43.0    14.0    15.0    18.5    17.0
+W1_ae_spread_count          24.0    22.5    30.0    47.0   105.0    70.0    50.5   117.5    75.0    17.0    15.0    20.0    18.0
+W2_ae_spread_equal          23.0    22.0    33.0    66.5   126.5    71.0    49.0    78.0    57.0    18.0    15.5    19.0    20.0
+W3_ae_full_each_class       22.5    21.0   121.5    73.0    83.5    69.0    48.0    76.5    57.0    14.5    15.0    18.5    18.0
+W4_all_spread_count        131.0    69.0   149.5    48.0   191.5   161.5   273.5   162.5   385.0    26.5    19.5    22.5    23.5
+W6_W1_plus_no_amb           21.0    21.0    29.0    32.5    48.0    46.0    47.0    55.0    72.0    15.0    15.0    20.0    18.0
+W8_W1_plus_no_stat_rows     17.0    16.0    24.5    34.0    43.5    41.5    30.0    42.5    41.0    20.5    14.5    24.0    30.0
+W9_W4_plus_no_stat_rows     30.0    24.0    53.0    72.5   208.0   158.5   105.0   251.5    85.0    62.0    18.0    32.0    45.0
+W11_W1_plus_hold_GlMM       22.0    21.5    28.0    31.5    43.0    42.5    39.0    51.0    54.0    16.5    17.0    21.0    18.0
+W10_W4_plus_hold_GlMM       33.5    29.0    58.5    42.0    77.5    81.0    75.0    84.5   114.0    20.5    18.0    22.0    21.0
+D1_all_tiers_T10            21.0    20.0    24.0    36.0    42.0    39.0    33.0    48.0    46.5    15.0    16.0    20.5    18.5
+D3_all_tiers_T12            20.0    19.0    24.0    31.0    40.5    39.0    33.0    46.0    45.0    15.0    16.0    20.0    18.0
+D4_hold_GlMM_T6             21.0    21.0    26.0    29.5    40.0    40.0    36.0    48.0    48.0    16.0    17.0    21.0    18.0
+D5_hold_Gl_all              21.0    21.0    26.0    29.5    40.0    39.5    36.0    47.5    48.0    15.0    16.5    20.5    18.0
+
+TABLE 3: real winner's survivors per class, percent of its start (median over runs; report = visible participant rows)
+B00009 winner attacker REPORT Inf   7.7 Lan   0.0 Mar  12.1
+        default                Inf   0.0 Lan   0.0 Mar   0.0
+        comp_front_hp          Inf   0.0 Lan   0.0 Mar   0.0
+        comp_hp_limited        Inf   0.0 Lan   0.0 Mar   0.0
+        pool_side              Inf   0.0 Lan   0.0 Mar   0.0
+        pool_stack             Inf   0.0 Lan   0.0 Mar   0.0
+        pool_L_diag            Inf   0.0 Lan   0.0 Mar   0.0
+        amb_redirect           Inf   0.0 Lan   0.0 Mar   0.0
+        no_troop_skills        Inf   0.0 Lan   0.0 Mar   0.0
+        no_kits                Inf   0.0 Lan   0.0 Mar   0.0
+        D2_no_joiners          Inf   0.0 Lan   0.0 Mar   0.0
+        W7_no_passive_stat_rows Inf   0.0 Lan   0.0 Mar   0.0
+        W5_no_ambusher_damage  Inf   0.0 Lan   0.0 Mar   0.0
+        W1_ae_spread_count     Inf   0.0 Lan   0.0 Mar   0.0
+        W2_ae_spread_equal     Inf   0.0 Lan   0.0 Mar   0.0
+        W3_ae_full_each_class  Inf   0.0 Lan   0.0 Mar   0.0
+        W4_all_spread_count    Inf   0.0 Lan   0.0 Mar   0.0
+        W6_W1_plus_no_amb      Inf   0.0 Lan   0.0 Mar   0.0
+        W8_W1_plus_no_stat_rows Inf   0.0 Lan   0.0 Mar   0.0
+        W9_W4_plus_no_stat_rows Inf   0.0 Lan   0.0 Mar   0.0
+        W11_W1_plus_hold_GlMM  Inf   0.0 Lan   0.0 Mar   0.0
+        W10_W4_plus_hold_GlMM  Inf   0.0 Lan   0.0 Mar   0.0
+        D1_all_tiers_T10       Inf   0.0 Lan   0.0 Mar   0.0
+        D3_all_tiers_T12       Inf   0.0 Lan   0.0 Mar   0.0
+        D4_hold_GlMM_T6        Inf   0.0 Lan   0.0 Mar   0.0
+        D5_hold_Gl_all         Inf   0.0 Lan   0.0 Mar   0.0
+B00014 winner attacker REPORT Inf  27.6 Lan   0.0 Mar  32.1
+        default                Inf   0.0 Lan   0.0 Mar   0.0
+        comp_front_hp          Inf   0.0 Lan   0.0 Mar   0.0
+        comp_hp_limited        Inf   0.0 Lan   0.0 Mar   0.0
+        pool_side              Inf   0.0 Lan   0.0 Mar   0.0
+        pool_stack             Inf   0.0 Lan   0.0 Mar   0.0
+        pool_L_diag            Inf   0.0 Lan   0.0 Mar   0.0
+        amb_redirect           Inf   0.0 Lan   0.0 Mar   0.0
+        no_troop_skills        Inf   0.0 Lan   0.0 Mar   0.0
+        no_kits                Inf   0.0 Lan  32.8 Mar  57.3
+        D2_no_joiners          Inf   0.0 Lan   0.0 Mar   0.0
+        W7_no_passive_stat_rows Inf   0.0 Lan  76.5 Mar  64.0
+        W5_no_ambusher_damage  Inf   0.0 Lan   0.0 Mar   0.0
+        W1_ae_spread_count     Inf   0.0 Lan   0.0 Mar   0.0
+        W2_ae_spread_equal     Inf   0.0 Lan   0.0 Mar   0.0
+        W3_ae_full_each_class  Inf   0.0 Lan   0.0 Mar   0.0
+        W4_all_spread_count    Inf   0.0 Lan   0.0 Mar   0.0
+        W6_W1_plus_no_amb      Inf   0.0 Lan   0.0 Mar   0.0
+        W8_W1_plus_no_stat_rows Inf  25.7 Lan  90.8 Mar  18.6
+        W9_W4_plus_no_stat_rows Inf  71.1 Lan  59.7 Mar   0.8
+        W11_W1_plus_hold_GlMM  Inf   0.0 Lan   0.0 Mar   0.0
+        W10_W4_plus_hold_GlMM  Inf   0.0 Lan   0.0 Mar   0.0
+        D1_all_tiers_T10       Inf   0.0 Lan   0.0 Mar   0.0
+        D3_all_tiers_T12       Inf   0.0 Lan   0.0 Mar   0.0
+        D4_hold_GlMM_T6        Inf   0.0 Lan   0.0 Mar   0.0
+        D5_hold_Gl_all         Inf   0.0 Lan   0.0 Mar   0.0
+B00016 winner attacker REPORT Inf  70.6 Lan 100.0 Mar  67.6
+        default                Inf   0.0 Lan   0.0 Mar   0.0
+        comp_front_hp          Inf   0.0 Lan   0.0 Mar   0.0
+        comp_hp_limited        Inf   0.0 Lan   0.0 Mar   0.0
+        pool_side              Inf   0.0 Lan   0.0 Mar   0.0
+        pool_stack             Inf   0.0 Lan   0.0 Mar   0.0
+        pool_L_diag            Inf   0.0 Lan   0.0 Mar   0.0
+        amb_redirect           Inf   0.0 Lan   0.0 Mar   0.0
+        no_troop_skills        Inf   0.0 Lan   0.0 Mar   0.0
+        no_kits                Inf   0.0 Lan   0.0 Mar   0.0
+        D2_no_joiners          Inf   0.0 Lan   0.0 Mar   0.0
+        W7_no_passive_stat_rows Inf  16.3 Lan 100.0 Mar  34.6
+        W5_no_ambusher_damage  Inf   0.0 Lan   0.0 Mar   0.0
+        W1_ae_spread_count     Inf   0.0 Lan   0.0 Mar   0.0
+        W2_ae_spread_equal     Inf   0.0 Lan   0.0 Mar   0.0
+        W3_ae_full_each_class  Inf   0.0 Lan   0.0 Mar   0.0
+        W4_all_spread_count    Inf   0.0 Lan   0.0 Mar   0.0
+        W6_W1_plus_no_amb      Inf   0.0 Lan   0.0 Mar   0.0
+        W8_W1_plus_no_stat_rows Inf  38.3 Lan  95.5 Mar   2.3
+        W9_W4_plus_no_stat_rows Inf   0.0 Lan   0.0 Mar   0.0
+        W11_W1_plus_hold_GlMM  Inf   0.0 Lan   0.0 Mar   0.0
+        W10_W4_plus_hold_GlMM  Inf   0.0 Lan   0.0 Mar   0.0
+        D1_all_tiers_T10       Inf   0.0 Lan   0.0 Mar   0.0
+        D3_all_tiers_T12       Inf   0.0 Lan   0.0 Mar   0.0
+        D4_hold_GlMM_T6        Inf   0.0 Lan   0.0 Mar   0.0
+        D5_hold_Gl_all         Inf   0.0 Lan   0.0 Mar   0.0
+B00022 winner attacker REPORT Inf  60.0 Lan  19.2 Mar  66.9
+        default                Inf   0.0 Lan   0.0 Mar   0.0
+        comp_front_hp          Inf   0.0 Lan   0.0 Mar   0.0
+        comp_hp_limited        Inf   0.0 Lan   0.0 Mar   0.0
+        pool_side              Inf   0.0 Lan   0.0 Mar   0.0
+        pool_stack             Inf   0.0 Lan   0.0 Mar   6.7
+        pool_L_diag            Inf   0.0 Lan   0.0 Mar   0.0
+        amb_redirect           Inf   0.0 Lan   0.0 Mar   0.0
+        no_troop_skills        Inf   0.0 Lan   0.0 Mar   0.0
+        no_kits                Inf   0.0 Lan  48.5 Mar  46.7
+        D2_no_joiners          Inf   0.0 Lan   0.0 Mar   0.0
+        W7_no_passive_stat_rows Inf   1.2 Lan 100.0 Mar  69.5
+        W5_no_ambusher_damage  Inf   0.0 Lan   0.0 Mar   0.0
+        W1_ae_spread_count     Inf   0.0 Lan   0.0 Mar   0.0
+        W2_ae_spread_equal     Inf  28.8 Lan  81.2 Mar   0.0
+        W3_ae_full_each_class  Inf  62.5 Lan  79.1 Mar  15.0
+        W4_all_spread_count    Inf   0.0 Lan   0.0 Mar   0.0
+        W6_W1_plus_no_amb      Inf   0.0 Lan   0.0 Mar   0.0
+        W8_W1_plus_no_stat_rows Inf  31.3 Lan  89.3 Mar   4.1
+        W9_W4_plus_no_stat_rows Inf  36.1 Lan  10.4 Mar   0.0
+        W11_W1_plus_hold_GlMM  Inf   0.0 Lan   0.0 Mar   0.0
+        W10_W4_plus_hold_GlMM  Inf   0.0 Lan   0.0 Mar   0.0
+        D1_all_tiers_T10       Inf   0.0 Lan   0.0 Mar   0.0
+        D3_all_tiers_T12       Inf   0.0 Lan   0.0 Mar   0.0
+        D4_hold_GlMM_T6        Inf   0.0 Lan   0.0 Mar   0.0
+        D5_hold_Gl_all         Inf   0.0 Lan   0.0 Mar   0.0
+B00023 winner attacker REPORT Inf  52.0 Lan   0.0 Mar  76.9
+        default                Inf   0.0 Lan   0.0 Mar   0.0
+        comp_front_hp          Inf   0.0 Lan   0.0 Mar   0.0
+        comp_hp_limited        Inf   0.0 Lan   0.0 Mar   0.0
+        pool_side              Inf   0.0 Lan   0.0 Mar   0.0
+        pool_stack             Inf   0.0 Lan   0.0 Mar   0.0
+        pool_L_diag            Inf   0.0 Lan   0.0 Mar   0.0
+        amb_redirect           Inf   0.0 Lan   0.0 Mar   0.0
+        no_troop_skills        Inf   0.0 Lan   0.0 Mar   0.0
+        no_kits                Inf   0.0 Lan   0.0 Mar   0.0
+        D2_no_joiners          Inf   0.0 Lan   0.0 Mar   0.0
+        W7_no_passive_stat_rows Inf   0.0 Lan   0.0 Mar   0.0
+        W5_no_ambusher_damage  Inf   0.0 Lan   0.0 Mar   0.0
+        W1_ae_spread_count     Inf   0.0 Lan   0.0 Mar   0.0
+        W2_ae_spread_equal     Inf  45.4 Lan  76.7 Mar  50.2
+        W3_ae_full_each_class  Inf  69.2 Lan  71.6 Mar  54.0
+        W4_all_spread_count    Inf   0.0 Lan   0.0 Mar   0.0
+        W6_W1_plus_no_amb      Inf   0.0 Lan   0.0 Mar   0.0
+        W8_W1_plus_no_stat_rows Inf  15.8 Lan  87.4 Mar   6.7
+        W9_W4_plus_no_stat_rows Inf   0.0 Lan   0.0 Mar   0.0
+        W11_W1_plus_hold_GlMM  Inf   0.0 Lan   0.0 Mar   0.0
+        W10_W4_plus_hold_GlMM  Inf   0.0 Lan   0.0 Mar   0.0
+        D1_all_tiers_T10       Inf   0.0 Lan   0.0 Mar   0.0
+        D3_all_tiers_T12       Inf   0.0 Lan   0.0 Mar   0.0
+        D4_hold_GlMM_T6        Inf   0.0 Lan   0.0 Mar   0.0
+        D5_hold_Gl_all         Inf   0.0 Lan   0.0 Mar   0.0
+B00024 winner attacker REPORT Inf  40.7 Lan   0.0 Mar  65.9
+        default                Inf   0.0 Lan   0.0 Mar   0.0
+        comp_front_hp          Inf   0.0 Lan   0.0 Mar   0.0
+        comp_hp_limited        Inf   0.0 Lan   0.0 Mar   0.0
+        pool_side              Inf   0.0 Lan   0.0 Mar   0.0
+        pool_stack             Inf   0.0 Lan   0.0 Mar   0.0
+        pool_L_diag            Inf   0.0 Lan   0.0 Mar   0.0
+        amb_redirect           Inf   0.0 Lan   0.0 Mar   0.0
+        no_troop_skills        Inf   0.0 Lan   0.0 Mar   0.0
+        no_kits                Inf   0.0 Lan   0.0 Mar   0.0
+        D2_no_joiners          Inf   0.0 Lan   0.0 Mar   0.0
+        W7_no_passive_stat_rows Inf   0.0 Lan   0.0 Mar   0.0
+        W5_no_ambusher_damage  Inf   0.0 Lan   0.0 Mar   0.0
+        W1_ae_spread_count     Inf   0.0 Lan   0.0 Mar   0.0
+        W2_ae_spread_equal     Inf  18.4 Lan   0.0 Mar  17.7
+        W3_ae_full_each_class  Inf  64.3 Lan   0.0 Mar  31.5
+        W4_all_spread_count    Inf   0.0 Lan   0.0 Mar   0.0
+        W6_W1_plus_no_amb      Inf   0.0 Lan   0.0 Mar   0.0
+        W8_W1_plus_no_stat_rows Inf   0.0 Lan   0.0 Mar   0.0
+        W9_W4_plus_no_stat_rows Inf   0.0 Lan   0.0 Mar   0.0
+        W11_W1_plus_hold_GlMM  Inf   0.0 Lan   0.0 Mar   0.0
+        W10_W4_plus_hold_GlMM  Inf  42.7 Lan  21.3 Mar   5.2
+        D1_all_tiers_T10       Inf   0.0 Lan   0.0 Mar   0.0
+        D3_all_tiers_T12       Inf   0.0 Lan   0.0 Mar   0.0
+        D4_hold_GlMM_T6        Inf   0.0 Lan   0.0 Mar   0.0
+        D5_hold_Gl_all         Inf   0.0 Lan   0.0 Mar   0.0
+B00025 winner attacker REPORT Inf  58.1 Lan   0.0 Mar  67.6
+        default                Inf   0.0 Lan   0.0 Mar   0.0
+        comp_front_hp          Inf   0.0 Lan   0.0 Mar   0.0
+        comp_hp_limited        Inf   0.0 Lan   0.0 Mar   0.0
+        pool_side              Inf   0.0 Lan   0.0 Mar   0.0
+        pool_stack             Inf   0.0 Lan   0.0 Mar   0.0
+        pool_L_diag            Inf   0.0 Lan   0.0 Mar   0.0
+        amb_redirect           Inf   0.0 Lan   0.0 Mar   0.0
+        no_troop_skills        Inf   0.0 Lan   0.0 Mar   0.0
+        no_kits                Inf   0.0 Lan   0.0 Mar   0.0
+        D2_no_joiners          Inf   0.0 Lan   0.0 Mar   0.0
+        W7_no_passive_stat_rows Inf   0.0 Lan  10.7 Mar  65.0
+        W5_no_ambusher_damage  Inf   0.0 Lan   0.0 Mar   0.0
+        W1_ae_spread_count     Inf   0.0 Lan   0.0 Mar   0.0
+        W2_ae_spread_equal     Inf  53.1 Lan  80.5 Mar  51.5
+        W3_ae_full_each_class  Inf  72.1 Lan  76.5 Mar  54.3
+        W4_all_spread_count    Inf   0.0 Lan   0.0 Mar   0.0
+        W6_W1_plus_no_amb      Inf   0.0 Lan   0.0 Mar   0.0
+        W8_W1_plus_no_stat_rows Inf  36.2 Lan  91.2 Mar  15.8
+        W9_W4_plus_no_stat_rows Inf   0.0 Lan   0.0 Mar   0.0
+        W11_W1_plus_hold_GlMM  Inf   0.0 Lan   0.0 Mar   0.0
+        W10_W4_plus_hold_GlMM  Inf   0.0 Lan   0.0 Mar   0.0
+        D1_all_tiers_T10       Inf   0.0 Lan   0.0 Mar   0.0
+        D3_all_tiers_T12       Inf   0.0 Lan   0.0 Mar   0.0
+        D4_hold_GlMM_T6        Inf   0.0 Lan   0.0 Mar   0.0
+        D5_hold_Gl_all         Inf   0.0 Lan   0.0 Mar   0.0
+B00026 winner attacker REPORT Inf  48.0 Lan   0.0 Mar  69.7
+        default                Inf   0.0 Lan   0.0 Mar   0.0
+        comp_front_hp          Inf   0.0 Lan   0.0 Mar   0.0
+        comp_hp_limited        Inf   0.0 Lan   0.0 Mar   0.0
+        pool_side              Inf   0.0 Lan   0.0 Mar  32.3
+        pool_stack             Inf   0.0 Lan   0.0 Mar   0.0
+        pool_L_diag            Inf   4.1 Lan 100.0 Mar  94.8
+        amb_redirect           Inf   0.0 Lan   0.0 Mar   0.0
+        no_troop_skills        Inf   0.0 Lan   0.0 Mar   0.0
+        no_kits                Inf   0.0 Lan   0.0 Mar   0.0
+        D2_no_joiners          Inf   0.0 Lan   0.0 Mar   0.0
+        W7_no_passive_stat_rows Inf   0.0 Lan   0.0 Mar   0.0
+        W5_no_ambusher_damage  Inf   0.0 Lan   0.0 Mar   0.0
+        W1_ae_spread_count     Inf  20.3 Lan  87.0 Mar  11.9
+        W2_ae_spread_equal     Inf  56.2 Lan  69.4 Mar  62.0
+        W3_ae_full_each_class  Inf  76.4 Lan  61.0 Mar  59.1
+        W4_all_spread_count    Inf   0.0 Lan   0.0 Mar   0.0
+        W6_W1_plus_no_amb      Inf   2.4 Lan  78.0 Mar   9.9
+        W8_W1_plus_no_stat_rows Inf   0.0 Lan   0.0 Mar   0.0
+        W9_W4_plus_no_stat_rows Inf   0.0 Lan   0.0 Mar   0.0
+        W11_W1_plus_hold_GlMM  Inf   0.0 Lan   0.0 Mar   0.0
+        W10_W4_plus_hold_GlMM  Inf  41.6 Lan  18.6 Mar   2.7
+        D1_all_tiers_T10       Inf   0.0 Lan   0.0 Mar   0.0
+        D3_all_tiers_T12       Inf   0.0 Lan   0.0 Mar   0.0
+        D4_hold_GlMM_T6        Inf   0.0 Lan   0.0 Mar   0.0
+        D5_hold_Gl_all         Inf   0.0 Lan   0.0 Mar   0.0
+B00002 winner defender REPORT Inf  61.7 Lan    -- Mar  47.0
+        default                Inf  39.5 Lan    -- Mar  85.4
+        comp_front_hp          Inf  39.5 Lan    -- Mar  85.4
+        comp_hp_limited        Inf  31.3 Lan    -- Mar 100.0
+        pool_side              Inf  39.8 Lan    -- Mar  92.5
+        pool_stack             Inf  32.4 Lan    -- Mar  83.1
+        pool_L_diag            Inf  42.8 Lan    -- Mar  92.9
+        amb_redirect           Inf  40.3 Lan    -- Mar  85.4
+        no_troop_skills        Inf  40.1 Lan    -- Mar 100.0
+        no_kits                Inf  30.0 Lan    -- Mar  70.5
+        D2_no_joiners          Inf  52.9 Lan    -- Mar  87.4
+        W7_no_passive_stat_rows Inf  22.6 Lan    -- Mar  76.7
+        W5_no_ambusher_damage  Inf  42.6 Lan    -- Mar 100.0
+        W1_ae_spread_count     Inf  50.6 Lan    -- Mar  44.7
+        W2_ae_spread_equal     Inf  40.6 Lan    -- Mar  20.7
+        W3_ae_full_each_class  Inf  75.5 Lan    -- Mar  52.8
+        W4_all_spread_count    Inf  83.9 Lan    -- Mar   8.6
+        W6_W1_plus_no_amb      Inf  53.8 Lan    -- Mar  58.4
+        W8_W1_plus_no_stat_rows Inf  28.7 Lan    -- Mar  21.7
+        W9_W4_plus_no_stat_rows Inf  61.1 Lan    -- Mar   0.1
+        W11_W1_plus_hold_GlMM  Inf  39.7 Lan    -- Mar  82.9
+        W10_W4_plus_hold_GlMM  Inf  69.6 Lan    -- Mar  36.8
+        D1_all_tiers_T10       Inf  32.5 Lan    -- Mar  74.6
+        D3_all_tiers_T12       Inf  31.3 Lan    -- Mar  78.3
+        D4_hold_GlMM_T6        Inf  36.5 Lan    -- Mar  96.5
+        D5_hold_Gl_all         Inf  37.2 Lan    -- Mar  96.6
+B00005 winner defender REPORT Inf  76.4 Lan  55.0 Mar  84.6
+        default                Inf  60.0 Lan 100.0 Mar  85.9
+        comp_front_hp          Inf  60.0 Lan 100.0 Mar  85.9
+        comp_hp_limited        Inf  52.3 Lan 100.0 Mar 100.0
+        pool_side              Inf  53.6 Lan 100.0 Mar  93.6
+        pool_stack             Inf  44.4 Lan 100.0 Mar  79.9
+        pool_L_diag            Inf  61.3 Lan 100.0 Mar  94.4
+        amb_redirect           Inf  60.9 Lan 100.0 Mar  85.9
+        no_troop_skills        Inf  53.7 Lan 100.0 Mar 100.0
+        no_kits                Inf  45.1 Lan 100.0 Mar  77.6
+        D2_no_joiners          Inf  57.5 Lan 100.0 Mar  88.1
+        W7_no_passive_stat_rows Inf  50.0 Lan 100.0 Mar  84.9
+        W5_no_ambusher_damage  Inf  60.0 Lan 100.0 Mar 100.0
+        W1_ae_spread_count     Inf  74.0 Lan  98.1 Mar  70.6
+        W2_ae_spread_equal     Inf  72.6 Lan  92.8 Mar  71.1
+        W3_ae_full_each_class  Inf  86.5 Lan  85.8 Mar  68.4
+        W4_all_spread_count    Inf  93.8 Lan  88.1 Mar  34.8
+        W6_W1_plus_no_amb      Inf  72.1 Lan  97.7 Mar  83.2
+        W8_W1_plus_no_stat_rows Inf  67.3 Lan  97.4 Mar  63.0
+        W9_W4_plus_no_stat_rows Inf  91.4 Lan  83.7 Mar  21.7
+        W11_W1_plus_hold_GlMM  Inf  61.5 Lan  96.0 Mar  89.2
+        W10_W4_plus_hold_GlMM  Inf  87.6 Lan  78.2 Mar  63.1
+        D1_all_tiers_T10       Inf  55.0 Lan 100.0 Mar  81.1
+        D3_all_tiers_T12       Inf  53.8 Lan 100.0 Mar  84.1
+        D4_hold_GlMM_T6        Inf  57.2 Lan 100.0 Mar  96.6
+        D5_hold_Gl_all         Inf  57.9 Lan 100.0 Mar  96.6
+B00012 winner defender REPORT Inf  75.6 Lan  46.2 Mar  81.5
+        default                Inf  69.1 Lan 100.0 Mar  94.5
+        comp_front_hp          Inf  69.1 Lan 100.0 Mar  94.5
+        comp_hp_limited        Inf  61.0 Lan 100.0 Mar 100.0
+        pool_side              Inf  66.9 Lan 100.0 Mar  98.2
+        pool_stack             Inf  67.9 Lan 100.0 Mar  93.9
+        pool_L_diag            Inf  74.2 Lan 100.0 Mar  98.7
+        amb_redirect           Inf  69.3 Lan 100.0 Mar  94.4
+        no_troop_skills        Inf  61.3 Lan 100.0 Mar 100.0
+        no_kits                Inf  46.6 Lan 100.0 Mar  91.5
+        D2_no_joiners          Inf  54.6 Lan 100.0 Mar  91.6
+        W7_no_passive_stat_rows Inf  36.6 Lan 100.0 Mar  89.2
+        W5_no_ambusher_damage  Inf  64.7 Lan 100.0 Mar 100.0
+        W1_ae_spread_count     Inf  84.7 Lan  98.8 Mar  83.7
+        W2_ae_spread_equal     Inf  86.4 Lan  98.1 Mar  88.6
+        W3_ae_full_each_class  Inf  91.7 Lan  96.7 Mar  84.4
+        W4_all_spread_count    Inf  97.6 Lan  95.3 Mar  58.0
+        W6_W1_plus_no_amb      Inf  80.8 Lan  98.4 Mar  83.7
+        W8_W1_plus_no_stat_rows Inf  66.4 Lan  97.3 Mar  64.6
+        W9_W4_plus_no_stat_rows Inf  93.9 Lan  88.4 Mar  22.3
+        W11_W1_plus_hold_GlMM  Inf  70.3 Lan  97.4 Mar  92.2
+        W10_W4_plus_hold_GlMM  Inf  94.4 Lan  89.8 Mar  75.5
+        D1_all_tiers_T10       Inf  65.6 Lan 100.0 Mar  92.6
+        D3_all_tiers_T12       Inf  64.7 Lan 100.0 Mar  93.6
+        D4_hold_GlMM_T6        Inf  64.8 Lan 100.0 Mar  98.7
+        D5_hold_Gl_all         Inf  65.0 Lan 100.0 Mar  98.7
+B00021 winner defender REPORT Inf  64.9 Lan    -- Mar  49.7
+        default                Inf  59.2 Lan    -- Mar  85.1
+        comp_front_hp          Inf  59.2 Lan    -- Mar  85.1
+        comp_hp_limited        Inf  54.9 Lan    -- Mar 100.0
+        pool_side              Inf  54.4 Lan    -- Mar  91.8
+        pool_stack             Inf  53.6 Lan    -- Mar  87.3
+        pool_L_diag            Inf  41.4 Lan    -- Mar  89.7
+        amb_redirect           Inf  59.7 Lan    -- Mar  85.1
+        no_troop_skills        Inf  59.0 Lan    -- Mar 100.0
+        no_kits                Inf  17.5 Lan    -- Mar  55.3
+        D2_no_joiners          Inf  53.3 Lan    -- Mar  77.2
+        W7_no_passive_stat_rows Inf  41.0 Lan    -- Mar  78.5
+        W5_no_ambusher_damage  Inf  60.1 Lan    -- Mar 100.0
+        W1_ae_spread_count     Inf  69.5 Lan    -- Mar  63.8
+        W2_ae_spread_equal     Inf  64.5 Lan    -- Mar  39.8
+        W3_ae_full_each_class  Inf  85.3 Lan    -- Mar  59.1
+        W4_all_spread_count    Inf  91.0 Lan    -- Mar  31.5
+        W6_W1_plus_no_amb      Inf  70.3 Lan    -- Mar  79.0
+        W8_W1_plus_no_stat_rows Inf  51.4 Lan    -- Mar  38.7
+        W9_W4_plus_no_stat_rows Inf  83.1 Lan    -- Mar  10.0
+        W11_W1_plus_hold_GlMM  Inf  60.2 Lan    -- Mar  87.5
+        W10_W4_plus_hold_GlMM  Inf  81.2 Lan    -- Mar  57.7
+        D1_all_tiers_T10       Inf  49.1 Lan    -- Mar  74.8
+        D3_all_tiers_T12       Inf  49.0 Lan    -- Mar  79.4
+        D4_hold_GlMM_T6        Inf  56.7 Lan    -- Mar  96.5
+        D5_hold_Gl_all         Inf  58.2 Lan    -- Mar  96.5
+
+TABLE 4: the REAL LOSER's Marksmen: turn they were wiped (median of runs where wiped, wiped k/n) vs the report window from the loser's Aisling S3 stopping early; and the real winner's Lancers wiped (k/n, median turn)
+B00009 REPORT loser MM gone by turn (30, 32)
+        default                loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 18.0 | median battle turns 19.5
+        comp_front_hp          loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 18.0 | median battle turns 19.5
+        comp_hp_limited        loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 18.0 | median battle turns 20.0
+        pool_side              loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 24.0 | median battle turns 25.0
+        pool_stack             loser MM wiped 14/30 median turn 20.0 | winner Lancers wiped 20/30 median turn 18.0 | median battle turns 19.5
+        pool_L_diag            loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 27.0 | median battle turns 27.0
+        amb_redirect           loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 18.5 | median battle turns 20.5
+        no_troop_skills        loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 24.0 | median battle turns 24.0
+        no_kits                loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 31.0 | median battle turns 32.5
+        D2_no_joiners          loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 24.0 | median battle turns 25.5
+        W7_no_passive_stat_rows loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 15.0 | median battle turns 15.0
+        W5_no_ambusher_damage  loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 18.0 | median battle turns 18.0
+        W1_ae_spread_count     loser MM wiped  8/30 median turn 21.0 | winner Lancers wiped 23/30 median turn 23 | median battle turns 24.0
+        W2_ae_spread_equal     loser MM wiped  9/30 median turn 20 | winner Lancers wiped 22/30 median turn 22.0 | median battle turns 23.0
+        W3_ae_full_each_class  loser MM wiped 11/30 median turn 8 | winner Lancers wiped 19/30 median turn 18 | median battle turns 22.5
+        W4_all_spread_count    loser MM wiped 20/30 median turn 48.5 | winner Lancers wiped 18/30 median turn 115.5 | median battle turns 131.0
+        W6_W1_plus_no_amb      loser MM wiped  1/30 median turn 28 | winner Lancers wiped 29/30 median turn 21 | median battle turns 21.0
+        W8_W1_plus_no_stat_rows loser MM wiped  2/30 median turn 19.0 | winner Lancers wiped 30/30 median turn 17.0 | median battle turns 17.0
+        W9_W4_plus_no_stat_rows loser MM wiped  2/30 median turn 67.0 | winner Lancers wiped 29/30 median turn 29 | median battle turns 30.0
+        W11_W1_plus_hold_GlMM  loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 20.5 | median battle turns 22.0
+        W10_W4_plus_hold_GlMM  loser MM wiped  1/30 median turn 89 | winner Lancers wiped 29/30 median turn 33 | median battle turns 33.5
+        D1_all_tiers_T10       loser MM wiped  2/30 median turn 24.5 | winner Lancers wiped 28/30 median turn 19.0 | median battle turns 21.0
+        D3_all_tiers_T12       loser MM wiped  2/30 median turn 24.0 | winner Lancers wiped 30/30 median turn 18.5 | median battle turns 20.0
+        D4_hold_GlMM_T6        loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 18.0 | median battle turns 21.0
+        D5_hold_Gl_all         loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 18.0 | median battle turns 21.0
+B00014 REPORT loser MM gone by turn (39, 41)
+        default                loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 24.0 | median battle turns 24.0
+        comp_front_hp          loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 24.0 | median battle turns 24.0
+        comp_hp_limited        loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 24.0 | median battle turns 25.0
+        pool_side              loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 33.0 | median battle turns 34.0
+        pool_stack             loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 24.0 | median battle turns 24.0
+        pool_L_diag            loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 36.0 | median battle turns 37.0
+        amb_redirect           loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 24.0 | median battle turns 24.0
+        no_troop_skills        loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 33.0 | median battle turns 35.0
+        no_kits                loser MM wiped 20/30 median turn 39.0 | winner Lancers wiped 12/30 median turn 40.0 | median battle turns 39.0
+        D2_no_joiners          loser MM wiped  6/30 median turn 33.5 | winner Lancers wiped 25/30 median turn 33 | median battle turns 33.0
+        W7_no_passive_stat_rows loser MM wiped 24/30 median turn 18.0 | winner Lancers wiped 11/30 median turn 19 | median battle turns 18.5
+        W5_no_ambusher_damage  loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 23.0 | median battle turns 24.0
+        W1_ae_spread_count     loser MM wiped  3/30 median turn 31 | winner Lancers wiped 29/30 median turn 30 | median battle turns 30.0
+        W2_ae_spread_equal     loser MM wiped 11/30 median turn 28 | winner Lancers wiped 26/30 median turn 31.0 | median battle turns 33.0
+        W3_ae_full_each_class  loser MM wiped 29/30 median turn 12 | winner Lancers wiped 20/30 median turn 107.5 | median battle turns 121.5
+        W4_all_spread_count    loser MM wiped 14/30 median turn 72.0 | winner Lancers wiped 27/30 median turn 148 | median battle turns 149.5
+        W6_W1_plus_no_amb      loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 29.0 | median battle turns 29.0
+        W8_W1_plus_no_stat_rows loser MM wiped 27/30 median turn 21 | winner Lancers wiped  4/30 median turn 32.0 | median battle turns 24.5
+        W9_W4_plus_no_stat_rows loser MM wiped 29/30 median turn 15 | winner Lancers wiped  2/30 median turn 136.5 | median battle turns 53.0
+        W11_W1_plus_hold_GlMM  loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 24.5 | median battle turns 28.0
+        W10_W4_plus_hold_GlMM  loser MM wiped  7/30 median turn 74 | winner Lancers wiped 23/30 median turn 50 | median battle turns 58.5
+        D1_all_tiers_T10       loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 24.0 | median battle turns 24.0
+        D3_all_tiers_T12       loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 24.0 | median battle turns 24.0
+        D4_hold_GlMM_T6        loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 23.0 | median battle turns 26.0
+        D5_hold_Gl_all         loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 22.5 | median battle turns 26.0
+B00016 REPORT loser MM gone by turn (no S3 gap / no Aisling)
+        default                loser MM wiped 11/30 median turn 23 | winner Lancers wiped 29/30 median turn 30 | median battle turns 30.0
+        comp_front_hp          loser MM wiped 11/30 median turn 23 | winner Lancers wiped 29/30 median turn 30 | median battle turns 30.0
+        comp_hp_limited        loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 26.0 | median battle turns 28.0
+        pool_side              loser MM wiped  7/30 median turn 60 | winner Lancers wiped 28/30 median turn 58.0 | median battle turns 58.0
+        pool_stack             loser MM wiped 10/30 median turn 14.5 | winner Lancers wiped 27/30 median turn 23 | median battle turns 24.0
+        pool_L_diag            loser MM wiped  3/30 median turn 76 | winner Lancers wiped 28/30 median turn 73.5 | median battle turns 74.0
+        amb_redirect           loser MM wiped 12/30 median turn 23.5 | winner Lancers wiped 29/30 median turn 31 | median battle turns 31.5
+        no_troop_skills        loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 31.0 | median battle turns 32.0
+        no_kits                loser MM wiped 18/30 median turn 44.5 | winner Lancers wiped 29/30 median turn 60 | median battle turns 61.0
+        D2_no_joiners          loser MM wiped 15/30 median turn 35 | winner Lancers wiped 29/30 median turn 50 | median battle turns 50.0
+        W7_no_passive_stat_rows loser MM wiped 28/30 median turn 21.0 | winner Lancers wiped  5/30 median turn 40 | median battle turns 26.0
+        W5_no_ambusher_damage  loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 26.0 | median battle turns 26.0
+        W1_ae_spread_count     loser MM wiped 24/30 median turn 22.5 | winner Lancers wiped 28/30 median turn 46.5 | median battle turns 47.0
+        W2_ae_spread_equal     loser MM wiped 28/30 median turn 11.0 | winner Lancers wiped 25/30 median turn 70 | median battle turns 66.5
+        W3_ae_full_each_class  loser MM wiped 26/30 median turn 6.0 | winner Lancers wiped 22/30 median turn 76.5 | median battle turns 73.0
+        W4_all_spread_count    loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 47.5 | median battle turns 48.0
+        W6_W1_plus_no_amb      loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 32.5 | median battle turns 32.5
+        W8_W1_plus_no_stat_rows loser MM wiped 29/30 median turn 13 | winner Lancers wiped  5/30 median turn 44 | median battle turns 34.0
+        W9_W4_plus_no_stat_rows loser MM wiped  6/30 median turn 74.0 | winner Lancers wiped 30/30 median turn 71.0 | median battle turns 72.5
+        W11_W1_plus_hold_GlMM  loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 28.0 | median battle turns 31.5
+        W10_W4_plus_hold_GlMM  loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 42.0 | median battle turns 42.0
+        D1_all_tiers_T10       loser MM wiped 17/30 median turn 25 | winner Lancers wiped 26/30 median turn 33.0 | median battle turns 36.0
+        D3_all_tiers_T12       loser MM wiped 12/30 median turn 23.5 | winner Lancers wiped 27/30 median turn 30 | median battle turns 31.0
+        D4_hold_GlMM_T6        loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 26.0 | median battle turns 29.5
+        D5_hold_Gl_all         loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 26.0 | median battle turns 29.5
+B00022 REPORT loser MM gone by turn (18, 20)
+        default                loser MM wiped  1/30 median turn 47 | winner Lancers wiped 29/30 median turn 39 | median battle turns 40.0
+        comp_front_hp          loser MM wiped  1/30 median turn 47 | winner Lancers wiped 29/30 median turn 39 | median battle turns 40.0
+        comp_hp_limited        loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 37.0 | median battle turns 39.0
+        pool_side              loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 57.0 | median battle turns 58.0
+        pool_stack             loser MM wiped 15/30 median turn 41 | winner Lancers wiped 18/30 median turn 41.0 | median battle turns 42.0
+        pool_L_diag            loser MM wiped  5/30 median turn 77 | winner Lancers wiped 27/30 median turn 68 | median battle turns 70.0
+        amb_redirect           loser MM wiped  1/30 median turn 47 | winner Lancers wiped 29/30 median turn 39 | median battle turns 40.0
+        no_troop_skills        loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 57.0 | median battle turns 59.0
+        no_kits                loser MM wiped 20/30 median turn 49.5 | winner Lancers wiped 10/30 median turn 55.5 | median battle turns 52.0
+        D2_no_joiners          loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 39.0 | median battle turns 40.0
+        W7_no_passive_stat_rows loser MM wiped 26/30 median turn 29.0 | winner Lancers wiped  5/30 median turn 33 | median battle turns 29.5
+        W5_no_ambusher_damage  loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 35.5 | median battle turns 36.0
+        W1_ae_spread_count     loser MM wiped 23/30 median turn 43 | winner Lancers wiped 25/30 median turn 97 | median battle turns 105.0
+        W2_ae_spread_equal     loser MM wiped 30/30 median turn 27.0 | winner Lancers wiped  8/30 median turn 207.5 | median battle turns 126.5
+        W3_ae_full_each_class  loser MM wiped 30/30 median turn 12.0 | winner Lancers wiped  2/30 median turn 312.0 | median battle turns 83.5
+        W4_all_spread_count    loser MM wiped  8/30 median turn 183.5 | winner Lancers wiped 30/30 median turn 190.0 | median battle turns 191.5
+        W6_W1_plus_no_amb      loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 48.0 | median battle turns 48.0
+        W8_W1_plus_no_stat_rows loser MM wiped 30/30 median turn 28.0 | winner Lancers wiped  5/30 median turn 117 | median battle turns 43.5
+        W9_W4_plus_no_stat_rows loser MM wiped 26/30 median turn 67.0 | winner Lancers wiped 10/30 median turn 215.0 | median battle turns 208.0
+        W11_W1_plus_hold_GlMM  loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 40.5 | median battle turns 43.0
+        W10_W4_plus_hold_GlMM  loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 76.5 | median battle turns 77.5
+        D1_all_tiers_T10       loser MM wiped  5/30 median turn 46 | winner Lancers wiped 26/30 median turn 41.0 | median battle turns 42.0
+        D3_all_tiers_T12       loser MM wiped  2/30 median turn 47.5 | winner Lancers wiped 29/30 median turn 39 | median battle turns 40.5
+        D4_hold_GlMM_T6        loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 36.0 | median battle turns 40.0
+        D5_hold_Gl_all         loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 36.0 | median battle turns 40.0
+B00023 REPORT loser MM gone by turn (21, 23)
+        default                loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 37.0 | median battle turns 39.0
+        comp_front_hp          loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 37.0 | median battle turns 39.0
+        comp_hp_limited        loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 36.0 | median battle turns 38.0
+        pool_side              loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 57.0 | median battle turns 58.0
+        pool_stack             loser MM wiped  1/30 median turn 47 | winner Lancers wiped 29/30 median turn 38 | median battle turns 39.0
+        pool_L_diag            loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 65.0 | median battle turns 66.5
+        amb_redirect           loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 38.0 | median battle turns 39.0
+        no_troop_skills        loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 53.0 | median battle turns 55.0
+        no_kits                loser MM wiped  1/30 median turn 47 | winner Lancers wiped 30/30 median turn 41.5 | median battle turns 43.0
+        D2_no_joiners          loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 33.5 | median battle turns 35.0
+        W7_no_passive_stat_rows loser MM wiped 10/30 median turn 29.0 | winner Lancers wiped 23/30 median turn 26 | median battle turns 27.0
+        W5_no_ambusher_damage  loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 34.0 | median battle turns 35.5
+        W1_ae_spread_count     loser MM wiped 18/30 median turn 45.0 | winner Lancers wiped 29/30 median turn 69 | median battle turns 70.0
+        W2_ae_spread_equal     loser MM wiped 30/30 median turn 24.0 | winner Lancers wiped  0/30 median turn None | median battle turns 71.0
+        W3_ae_full_each_class  loser MM wiped 30/30 median turn 9.0 | winner Lancers wiped  0/30 median turn None | median battle turns 69.0
+        W4_all_spread_count    loser MM wiped  3/30 median turn 139 | winner Lancers wiped 30/30 median turn 160.0 | median battle turns 161.5
+        W6_W1_plus_no_amb      loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 46.0 | median battle turns 46.0
+        W8_W1_plus_no_stat_rows loser MM wiped 29/30 median turn 29 | winner Lancers wiped  8/30 median turn 69.0 | median battle turns 41.5
+        W9_W4_plus_no_stat_rows loser MM wiped 17/30 median turn 79 | winner Lancers wiped 27/30 median turn 171 | median battle turns 158.5
+        W11_W1_plus_hold_GlMM  loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 39.0 | median battle turns 42.5
+        W10_W4_plus_hold_GlMM  loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 80.5 | median battle turns 81.0
+        D1_all_tiers_T10       loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 38.5 | median battle turns 39.0
+        D3_all_tiers_T12       loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 37.0 | median battle turns 39.0
+        D4_hold_GlMM_T6        loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 34.5 | median battle turns 40.0
+        D5_hold_Gl_all         loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 34.0 | median battle turns 39.5
+B00024 REPORT loser MM gone by turn (27, 29)
+        default                loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 31.0 | median battle turns 33.0
+        comp_front_hp          loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 31.0 | median battle turns 33.0
+        comp_hp_limited        loser MM wiped  2/30 median turn 34.5 | winner Lancers wiped 30/30 median turn 31.0 | median battle turns 33.0
+        pool_side              loser MM wiped  3/30 median turn 42 | winner Lancers wiped 28/30 median turn 42.0 | median battle turns 42.5
+        pool_stack             loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 31.5 | median battle turns 33.0
+        pool_L_diag            loser MM wiped  4/30 median turn 49.5 | winner Lancers wiped 28/30 median turn 48.0 | median battle turns 49.0
+        amb_redirect           loser MM wiped  1/30 median turn 34 | winner Lancers wiped 30/30 median turn 31.0 | median battle turns 33.0
+        no_troop_skills        loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 45.0 | median battle turns 47.0
+        no_kits                loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 32.0 | median battle turns 34.0
+        D2_no_joiners          loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 29.0 | median battle turns 30.0
+        W7_no_passive_stat_rows loser MM wiped  5/30 median turn 24 | winner Lancers wiped 29/30 median turn 22 | median battle turns 23.0
+        W5_no_ambusher_damage  loser MM wiped  3/30 median turn 33 | winner Lancers wiped 30/30 median turn 30.0 | median battle turns 32.0
+        W1_ae_spread_count     loser MM wiped 12/30 median turn 50.0 | winner Lancers wiped 23/30 median turn 48 | median battle turns 50.5
+        W2_ae_spread_equal     loser MM wiped 27/30 median turn 36 | winner Lancers wiped 30/30 median turn 24.0 | median battle turns 49.0
+        W3_ae_full_each_class  loser MM wiped 30/30 median turn 15.0 | winner Lancers wiped 30/30 median turn 9.0 | median battle turns 48.0
+        W4_all_spread_count    loser MM wiped 23/30 median turn 69 | winner Lancers wiped 17/30 median turn 264 | median battle turns 273.5
+        W6_W1_plus_no_amb      loser MM wiped 14/30 median turn 50.5 | winner Lancers wiped 17/30 median turn 45 | median battle turns 47.0
+        W8_W1_plus_no_stat_rows loser MM wiped  2/30 median turn 30.5 | winner Lancers wiped 28/30 median turn 30.0 | median battle turns 30.0
+        W9_W4_plus_no_stat_rows loser MM wiped 11/30 median turn 93 | winner Lancers wiped 27/30 median turn 117 | median battle turns 105.0
+        W11_W1_plus_hold_GlMM  loser MM wiped  4/30 median turn 40.0 | winner Lancers wiped 29/30 median turn 34 | median battle turns 39.0
+        W10_W4_plus_hold_GlMM  loser MM wiped 24/30 median turn 66.5 | winner Lancers wiped  6/30 median turn 87.0 | median battle turns 75.0
+        D1_all_tiers_T10       loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 32.0 | median battle turns 33.0
+        D3_all_tiers_T12       loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 31.0 | median battle turns 33.0
+        D4_hold_GlMM_T6        loser MM wiped  4/30 median turn 37.5 | winner Lancers wiped 30/30 median turn 30.0 | median battle turns 36.0
+        D5_hold_Gl_all         loser MM wiped  4/30 median turn 37.5 | winner Lancers wiped 30/30 median turn 30.0 | median battle turns 36.0
+B00025 REPORT loser MM gone by turn (18, 20)
+        default                loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 46.0 | median battle turns 47.0
+        comp_front_hp          loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 46.0 | median battle turns 47.0
+        comp_hp_limited        loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 42.0 | median battle turns 44.0
+        pool_side              loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 72.5 | median battle turns 75.0
+        pool_stack             loser MM wiped  1/30 median turn 47 | winner Lancers wiped 29/30 median turn 39 | median battle turns 40.0
+        pool_L_diag            loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 86.0 | median battle turns 89.0
+        amb_redirect           loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 46.0 | median battle turns 48.0
+        no_troop_skills        loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 64.0 | median battle turns 66.0
+        no_kits                loser MM wiped  8/30 median turn 42.0 | winner Lancers wiped 22/30 median turn 51.0 | median battle turns 55.0
+        D2_no_joiners          loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 40.0 | median battle turns 41.5
+        W7_no_passive_stat_rows loser MM wiped 22/30 median turn 32.0 | winner Lancers wiped 13/30 median turn 33 | median battle turns 33.0
+        W5_no_ambusher_damage  loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 42.0 | median battle turns 42.0
+        W1_ae_spread_count     loser MM wiped 26/30 median turn 53.0 | winner Lancers wiped 27/30 median turn 114 | median battle turns 117.5
+        W2_ae_spread_equal     loser MM wiped 30/30 median turn 24.0 | winner Lancers wiped  0/30 median turn None | median battle turns 78.0
+        W3_ae_full_each_class  loser MM wiped 30/30 median turn 9.0 | winner Lancers wiped  0/30 median turn None | median battle turns 76.5
+        W4_all_spread_count    loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 161.0 | median battle turns 162.5
+        W6_W1_plus_no_amb      loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 55.0 | median battle turns 55.0
+        W8_W1_plus_no_stat_rows loser MM wiped 30/30 median turn 25.5 | winner Lancers wiped  2/30 median turn 175.5 | median battle turns 42.5
+        W9_W4_plus_no_stat_rows loser MM wiped 24/30 median turn 68.0 | winner Lancers wiped 20/30 median turn 232.0 | median battle turns 251.5
+        W11_W1_plus_hold_GlMM  loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 47.5 | median battle turns 51.0
+        W10_W4_plus_hold_GlMM  loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 82.5 | median battle turns 84.5
+        D1_all_tiers_T10       loser MM wiped  2/30 median turn 57.0 | winner Lancers wiped 29/30 median turn 47 | median battle turns 48.0
+        D3_all_tiers_T12       loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 45.0 | median battle turns 46.0
+        D4_hold_GlMM_T6        loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 42.0 | median battle turns 48.0
+        D5_hold_Gl_all         loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 42.0 | median battle turns 47.5
+B00026 REPORT loser MM gone by turn (27, 29)
+        default                loser MM wiped  1/30 median turn 48 | winner Lancers wiped 30/30 median turn 45.0 | median battle turns 46.0
+        comp_front_hp          loser MM wiped  1/30 median turn 48 | winner Lancers wiped 30/30 median turn 45.0 | median battle turns 46.0
+        comp_hp_limited        loser MM wiped  2/30 median turn 48.0 | winner Lancers wiped 30/30 median turn 42.0 | median battle turns 44.5
+        pool_side              loser MM wiped 20/30 median turn 62.0 | winner Lancers wiped 19/30 median turn 62 | median battle turns 62.0
+        pool_stack             loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 38.5 | median battle turns 39.0
+        pool_L_diag            loser MM wiped 27/30 median turn 70 | winner Lancers wiped  5/30 median turn 75 | median battle turns 71.5
+        amb_redirect           loser MM wiped  1/30 median turn 48 | winner Lancers wiped 30/30 median turn 45.0 | median battle turns 46.0
+        no_troop_skills        loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 64.0 | median battle turns 68.0
+        no_kits                loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 41.0 | median battle turns 43.0
+        D2_no_joiners          loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 34.5 | median battle turns 36.0
+        W7_no_passive_stat_rows loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 27.0 | median battle turns 28.5
+        W5_no_ambusher_damage  loser MM wiped  2/30 median turn 47.5 | winner Lancers wiped 30/30 median turn 42.0 | median battle turns 43.0
+        W1_ae_spread_count     loser MM wiped 30/30 median turn 50.5 | winner Lancers wiped  5/30 median turn 172 | median battle turns 75.0
+        W2_ae_spread_equal     loser MM wiped 30/30 median turn 26.5 | winner Lancers wiped  0/30 median turn None | median battle turns 57.0
+        W3_ae_full_each_class  loser MM wiped 30/30 median turn 12.0 | winner Lancers wiped  0/30 median turn None | median battle turns 57.0
+        W4_all_spread_count    loser MM wiped 21/30 median turn 133 | winner Lancers wiped 27/30 median turn 363 | median battle turns 385.0
+        W6_W1_plus_no_amb      loser MM wiped 21/30 median turn 69 | winner Lancers wiped  9/30 median turn 69 | median battle turns 72.0
+        W8_W1_plus_no_stat_rows loser MM wiped 10/30 median turn 36.0 | winner Lancers wiped 27/30 median turn 40 | median battle turns 41.0
+        W9_W4_plus_no_stat_rows loser MM wiped  3/30 median turn 158 | winner Lancers wiped 30/30 median turn 85.0 | median battle turns 85.0
+        W11_W1_plus_hold_GlMM  loser MM wiped  6/30 median turn 54.0 | winner Lancers wiped 28/30 median turn 48.5 | median battle turns 54.0
+        W10_W4_plus_hold_GlMM  loser MM wiped 23/30 median turn 99 | winner Lancers wiped  7/30 median turn 141 | median battle turns 114.0
+        D1_all_tiers_T10       loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 45.0 | median battle turns 46.5
+        D3_all_tiers_T12       loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 44.0 | median battle turns 45.0
+        D4_hold_GlMM_T6        loser MM wiped  2/30 median turn 49.0 | winner Lancers wiped 30/30 median turn 42.0 | median battle turns 48.0
+        D5_hold_Gl_all         loser MM wiped  2/30 median turn 49.0 | winner Lancers wiped 30/30 median turn 42.0 | median battle turns 48.0
+B00002 REPORT loser MM gone by turn (no S3 gap / no Aisling)
+        default                loser MM wiped 30/30 median turn 15.0 | winner Lancers wiped  0/30 median turn None | median battle turns 15.0
+        comp_front_hp          loser MM wiped 30/30 median turn 15.0 | winner Lancers wiped  0/30 median turn None | median battle turns 15.0
+        comp_hp_limited        loser MM wiped 30/30 median turn 17.0 | winner Lancers wiped  0/30 median turn None | median battle turns 17.0
+        pool_side              loser MM wiped 30/30 median turn 19.0 | winner Lancers wiped  0/30 median turn None | median battle turns 19.0
+        pool_stack             loser MM wiped 30/30 median turn 12.0 | winner Lancers wiped  0/30 median turn None | median battle turns 12.0
+        pool_L_diag            loser MM wiped 30/30 median turn 21.0 | winner Lancers wiped  0/30 median turn None | median battle turns 21.0
+        amb_redirect           loser MM wiped 30/30 median turn 15.0 | winner Lancers wiped  0/30 median turn None | median battle turns 15.0
+        no_troop_skills        loser MM wiped 30/30 median turn 18.0 | winner Lancers wiped  0/30 median turn None | median battle turns 18.0
+        no_kits                loser MM wiped 30/30 median turn 35.0 | winner Lancers wiped  0/30 median turn None | median battle turns 35.0
+        D2_no_joiners          loser MM wiped 30/30 median turn 17.5 | winner Lancers wiped  0/30 median turn None | median battle turns 17.5
+        W7_no_passive_stat_rows loser MM wiped 29/30 median turn 16 | winner Lancers wiped  0/30 median turn None | median battle turns 16.0
+        W5_no_ambusher_damage  loser MM wiped 30/30 median turn 14.0 | winner Lancers wiped  0/30 median turn None | median battle turns 14.0
+        W1_ae_spread_count     loser MM wiped 26/30 median turn 15.5 | winner Lancers wiped  0/30 median turn None | median battle turns 17.0
+        W2_ae_spread_equal     loser MM wiped 20/30 median turn 16.0 | winner Lancers wiped  0/30 median turn None | median battle turns 18.0
+        W3_ae_full_each_class  loser MM wiped 22/30 median turn 9.0 | winner Lancers wiped  0/30 median turn None | median battle turns 14.5
+        W4_all_spread_count    loser MM wiped 30/30 median turn 6.0 | winner Lancers wiped  0/30 median turn None | median battle turns 26.5
+        W6_W1_plus_no_amb      loser MM wiped 30/30 median turn 15.0 | winner Lancers wiped  0/30 median turn None | median battle turns 15.0
+        W8_W1_plus_no_stat_rows loser MM wiped 23/30 median turn 19 | winner Lancers wiped  0/30 median turn None | median battle turns 20.5
+        W9_W4_plus_no_stat_rows loser MM wiped 24/30 median turn 19.0 | winner Lancers wiped  0/30 median turn None | median battle turns 62.0
+        W11_W1_plus_hold_GlMM  loser MM wiped 30/30 median turn 16.5 | winner Lancers wiped  0/30 median turn None | median battle turns 16.5
+        W10_W4_plus_hold_GlMM  loser MM wiped 30/30 median turn 18.0 | winner Lancers wiped  0/30 median turn None | median battle turns 20.5
+        D1_all_tiers_T10       loser MM wiped 30/30 median turn 15.0 | winner Lancers wiped  0/30 median turn None | median battle turns 15.0
+        D3_all_tiers_T12       loser MM wiped 30/30 median turn 15.0 | winner Lancers wiped  0/30 median turn None | median battle turns 15.0
+        D4_hold_GlMM_T6        loser MM wiped 30/30 median turn 16.0 | winner Lancers wiped  0/30 median turn None | median battle turns 16.0
+        D5_hold_Gl_all         loser MM wiped 30/30 median turn 15.0 | winner Lancers wiped  0/30 median turn None | median battle turns 15.0
+B00005 REPORT loser MM gone by turn (no S3 gap / no Aisling)
+        default                loser MM wiped 30/30 median turn 15.0 | winner Lancers wiped  0/30 median turn None | median battle turns 15.0
+        comp_front_hp          loser MM wiped 30/30 median turn 15.0 | winner Lancers wiped  0/30 median turn None | median battle turns 15.0
+        comp_hp_limited        loser MM wiped 30/30 median turn 17.0 | winner Lancers wiped  0/30 median turn None | median battle turns 17.0
+        pool_side              loser MM wiped 30/30 median turn 23.0 | winner Lancers wiped  0/30 median turn None | median battle turns 23.0
+        pool_stack             loser MM wiped 30/30 median turn 15.0 | winner Lancers wiped  0/30 median turn None | median battle turns 15.0
+        pool_L_diag            loser MM wiped 30/30 median turn 23.0 | winner Lancers wiped  0/30 median turn None | median battle turns 23.0
+        amb_redirect           loser MM wiped 30/30 median turn 15.0 | winner Lancers wiped  0/30 median turn None | median battle turns 15.0
+        no_troop_skills        loser MM wiped 30/30 median turn 20.0 | winner Lancers wiped  0/30 median turn None | median battle turns 20.0
+        no_kits                loser MM wiped 30/30 median turn 31.0 | winner Lancers wiped  0/30 median turn None | median battle turns 31.0
+        D2_no_joiners          loser MM wiped 30/30 median turn 24.0 | winner Lancers wiped  0/30 median turn None | median battle turns 24.0
+        W7_no_passive_stat_rows loser MM wiped 30/30 median turn 13.0 | winner Lancers wiped  0/30 median turn None | median battle turns 13.0
+        W5_no_ambusher_damage  loser MM wiped 30/30 median turn 15.0 | winner Lancers wiped  0/30 median turn None | median battle turns 15.0
+        W1_ae_spread_count     loser MM wiped 30/30 median turn 15.0 | winner Lancers wiped  0/30 median turn None | median battle turns 15.0
+        W2_ae_spread_equal     loser MM wiped 30/30 median turn 15.0 | winner Lancers wiped  0/30 median turn None | median battle turns 15.5
+        W3_ae_full_each_class  loser MM wiped 29/30 median turn 6 | winner Lancers wiped  1/30 median turn 44 | median battle turns 15.0
+        W4_all_spread_count    loser MM wiped 30/30 median turn 3.0 | winner Lancers wiped  0/30 median turn None | median battle turns 19.5
+        W6_W1_plus_no_amb      loser MM wiped 30/30 median turn 15.0 | winner Lancers wiped  0/30 median turn None | median battle turns 15.0
+        W8_W1_plus_no_stat_rows loser MM wiped 30/30 median turn 12.0 | winner Lancers wiped  0/30 median turn None | median battle turns 14.5
+        W9_W4_plus_no_stat_rows loser MM wiped 30/30 median turn 3.0 | winner Lancers wiped  0/30 median turn None | median battle turns 18.0
+        W11_W1_plus_hold_GlMM  loser MM wiped 30/30 median turn 17.0 | winner Lancers wiped  0/30 median turn None | median battle turns 17.0
+        W10_W4_plus_hold_GlMM  loser MM wiped 30/30 median turn 15.0 | winner Lancers wiped  0/30 median turn None | median battle turns 18.0
+        D1_all_tiers_T10       loser MM wiped 30/30 median turn 16.0 | winner Lancers wiped  0/30 median turn None | median battle turns 16.0
+        D3_all_tiers_T12       loser MM wiped 30/30 median turn 16.0 | winner Lancers wiped  0/30 median turn None | median battle turns 16.0
+        D4_hold_GlMM_T6        loser MM wiped 30/30 median turn 17.0 | winner Lancers wiped  0/30 median turn None | median battle turns 17.0
+        D5_hold_Gl_all         loser MM wiped 30/30 median turn 16.5 | winner Lancers wiped  0/30 median turn None | median battle turns 16.5
+B00012 REPORT loser MM gone by turn (12, 14)
+        default                loser MM wiped 30/30 median turn 18.0 | winner Lancers wiped  0/30 median turn None | median battle turns 18.5
+        comp_front_hp          loser MM wiped 30/30 median turn 18.0 | winner Lancers wiped  0/30 median turn None | median battle turns 18.5
+        comp_hp_limited        loser MM wiped 30/30 median turn 20.0 | winner Lancers wiped  0/30 median turn None | median battle turns 20.0
+        pool_side              loser MM wiped 30/30 median turn 27.5 | winner Lancers wiped  0/30 median turn None | median battle turns 27.5
+        pool_stack             loser MM wiped 30/30 median turn 15.0 | winner Lancers wiped  0/30 median turn None | median battle turns 15.0
+        pool_L_diag            loser MM wiped 30/30 median turn 28.0 | winner Lancers wiped  0/30 median turn None | median battle turns 28.0
+        amb_redirect           loser MM wiped 30/30 median turn 19.0 | winner Lancers wiped  0/30 median turn None | median battle turns 19.0
+        no_troop_skills        loser MM wiped 30/30 median turn 27.0 | winner Lancers wiped  0/30 median turn None | median battle turns 27.0
+        no_kits                loser MM wiped 30/30 median turn 26.0 | winner Lancers wiped  0/30 median turn None | median battle turns 26.0
+        D2_no_joiners          loser MM wiped 30/30 median turn 24.0 | winner Lancers wiped  0/30 median turn None | median battle turns 24.0
+        W7_no_passive_stat_rows loser MM wiped 30/30 median turn 22.0 | winner Lancers wiped  0/30 median turn None | median battle turns 23.0
+        W5_no_ambusher_damage  loser MM wiped 30/30 median turn 18.5 | winner Lancers wiped  0/30 median turn None | median battle turns 18.5
+        W1_ae_spread_count     loser MM wiped 30/30 median turn 14.0 | winner Lancers wiped  0/30 median turn None | median battle turns 20.0
+        W2_ae_spread_equal     loser MM wiped 30/30 median turn 12.0 | winner Lancers wiped  0/30 median turn None | median battle turns 19.0
+        W3_ae_full_each_class  loser MM wiped 30/30 median turn 6.0 | winner Lancers wiped  0/30 median turn None | median battle turns 18.5
+        W4_all_spread_count    loser MM wiped 30/30 median turn 3.0 | winner Lancers wiped  0/30 median turn None | median battle turns 22.5
+        W6_W1_plus_no_amb      loser MM wiped 30/30 median turn 18.0 | winner Lancers wiped  0/30 median turn None | median battle turns 20.0
+        W8_W1_plus_no_stat_rows loser MM wiped 30/30 median turn 15.0 | winner Lancers wiped  0/30 median turn None | median battle turns 24.0
+        W9_W4_plus_no_stat_rows loser MM wiped 30/30 median turn 3.0 | winner Lancers wiped  0/30 median turn None | median battle turns 32.0
+        W11_W1_plus_hold_GlMM  loser MM wiped 30/30 median turn 21.0 | winner Lancers wiped  0/30 median turn None | median battle turns 21.0
+        W10_W4_plus_hold_GlMM  loser MM wiped 30/30 median turn 15.0 | winner Lancers wiped  0/30 median turn None | median battle turns 22.0
+        D1_all_tiers_T10       loser MM wiped 30/30 median turn 20.0 | winner Lancers wiped  0/30 median turn None | median battle turns 20.5
+        D3_all_tiers_T12       loser MM wiped 30/30 median turn 19.0 | winner Lancers wiped  0/30 median turn None | median battle turns 20.0
+        D4_hold_GlMM_T6        loser MM wiped 30/30 median turn 21.0 | winner Lancers wiped  0/30 median turn None | median battle turns 21.0
+        D5_hold_Gl_all         loser MM wiped 30/30 median turn 20.5 | winner Lancers wiped  0/30 median turn None | median battle turns 20.5
+B00021 REPORT loser MM gone by turn (no S3 gap / no Aisling)
+        default                loser MM wiped 30/30 median turn 18.0 | winner Lancers wiped  0/30 median turn None | median battle turns 18.0
+        comp_front_hp          loser MM wiped 30/30 median turn 18.0 | winner Lancers wiped  0/30 median turn None | median battle turns 18.0
+        comp_hp_limited        loser MM wiped 30/30 median turn 20.0 | winner Lancers wiped  0/30 median turn None | median battle turns 20.0
+        pool_side              loser MM wiped 30/30 median turn 26.0 | winner Lancers wiped  0/30 median turn None | median battle turns 26.0
+        pool_stack             loser MM wiped 30/30 median turn 15.0 | winner Lancers wiped  0/30 median turn None | median battle turns 15.0
+        pool_L_diag            loser MM wiped 30/30 median turn 28.0 | winner Lancers wiped  0/30 median turn None | median battle turns 28.0
+        amb_redirect           loser MM wiped 30/30 median turn 18.0 | winner Lancers wiped  0/30 median turn None | median battle turns 18.0
+        no_troop_skills        loser MM wiped 30/30 median turn 23.0 | winner Lancers wiped  0/30 median turn None | median battle turns 23.0
+        no_kits                loser MM wiped 26/30 median turn 52.0 | winner Lancers wiped  0/30 median turn None | median battle turns 52.0
+        D2_no_joiners          loser MM wiped 30/30 median turn 24.0 | winner Lancers wiped  0/30 median turn None | median battle turns 24.0
+        W7_no_passive_stat_rows loser MM wiped 30/30 median turn 25.0 | winner Lancers wiped  0/30 median turn None | median battle turns 25.0
+        W5_no_ambusher_damage  loser MM wiped 30/30 median turn 17.0 | winner Lancers wiped  0/30 median turn None | median battle turns 17.0
+        W1_ae_spread_count     loser MM wiped 30/30 median turn 18.0 | winner Lancers wiped  0/30 median turn None | median battle turns 18.0
+        W2_ae_spread_equal     loser MM wiped 23/30 median turn 19 | winner Lancers wiped  0/30 median turn None | median battle turns 20.0
+        W3_ae_full_each_class  loser MM wiped 27/30 median turn 9 | winner Lancers wiped  0/30 median turn None | median battle turns 18.0
+        W4_all_spread_count    loser MM wiped 30/30 median turn 6.0 | winner Lancers wiped  0/30 median turn None | median battle turns 23.5
+        W6_W1_plus_no_amb      loser MM wiped 30/30 median turn 18.0 | winner Lancers wiped  0/30 median turn None | median battle turns 18.0
+        W8_W1_plus_no_stat_rows loser MM wiped 28/30 median turn 28.5 | winner Lancers wiped  0/30 median turn None | median battle turns 30.0
+        W9_W4_plus_no_stat_rows loser MM wiped 30/30 median turn 18.0 | winner Lancers wiped  0/30 median turn None | median battle turns 45.0
+        W11_W1_plus_hold_GlMM  loser MM wiped 30/30 median turn 18.0 | winner Lancers wiped  0/30 median turn None | median battle turns 18.0
+        W10_W4_plus_hold_GlMM  loser MM wiped 30/30 median turn 18.0 | winner Lancers wiped  0/30 median turn None | median battle turns 21.0
+        D1_all_tiers_T10       loser MM wiped 30/30 median turn 18.5 | winner Lancers wiped  0/30 median turn None | median battle turns 18.5
+        D3_all_tiers_T12       loser MM wiped 30/30 median turn 18.0 | winner Lancers wiped  0/30 median turn None | median battle turns 18.0
+        D4_hold_GlMM_T6        loser MM wiped 30/30 median turn 18.0 | winner Lancers wiped  0/30 median turn None | median battle turns 18.0
+        D5_hold_Gl_all         loser MM wiped 30/30 median turn 18.0 | winner Lancers wiped  0/30 median turn None | median battle turns 18.0
+
+TABLE 5: per-class survivors (percent) of the side that wins IN THE LAB, median over those runs; and of the real winner over the runs it won (k)
+B00009 REPORT real winner attacker: Inf   7.7 Lan   0.0 Mar  12.1
+        default                  real winner won  0                                | real LOSER won 30: Inf  22.1 Lan 100.0 Mar  73.5
+        comp_front_hp            real winner won  0                                | real LOSER won 30: Inf  22.1 Lan 100.0 Mar  73.5
+        comp_hp_limited          real winner won  0                                | real LOSER won 30: Inf  15.3 Lan 100.0 Mar 100.0
+        pool_side                real winner won  0                                | real LOSER won 30: Inf  23.5 Lan 100.0 Mar  88.6
+        pool_stack               real winner won 14: Inf   0.0 Lan  32.6 Mar  82.0 | real LOSER won 16: Inf   6.2 Lan 100.0 Mar  70.8
+        pool_L_diag              real winner won  0                                | real LOSER won 30: Inf  29.5 Lan 100.0 Mar  89.4
+        amb_redirect             real winner won  0                                | real LOSER won 30: Inf  22.3 Lan 100.0 Mar  73.6
+        no_troop_skills          real winner won  0                                | real LOSER won 30: Inf  27.7 Lan 100.0 Mar 100.0
+        no_kits                  real winner won  0                                | real LOSER won 30: Inf  19.1 Lan 100.0 Mar  72.3
+        D2_no_joiners            real winner won  0                                | real LOSER won 30: Inf  27.3 Lan 100.0 Mar  84.9
+        W7_no_passive_stat_rows  real winner won  0                                | real LOSER won 30: Inf  45.6 Lan 100.0 Mar  79.2
+        W5_no_ambusher_damage    real winner won  0                                | real LOSER won 30: Inf  24.1 Lan 100.0 Mar 100.0
+        W1_ae_spread_count       real winner won  7: Inf  19.5 Lan  90.2 Mar   8.7 | real LOSER won 23: Inf  47.4 Lan  94.4 Mar  36.0
+        W2_ae_spread_equal       real winner won  8: Inf  23.0 Lan  77.5 Mar  32.8 | real LOSER won 22: Inf  44.0 Lan  63.4 Mar  42.1
+        W3_ae_full_each_class    real winner won 11: Inf  68.4 Lan  74.6 Mar  30.2 | real LOSER won 19: Inf  73.9 Lan  88.0 Mar  61.2
+        W4_all_spread_count      real winner won 12: Inf  46.4 Lan  31.7 Mar   0.0 | real LOSER won 18: Inf  53.8 Lan  27.2 Mar   0.0
+        W6_W1_plus_no_amb        real winner won  1: Inf  10.6 Lan  87.6 Mar  20.9 | real LOSER won 29: Inf  44.4 Lan  94.1 Mar  56.0
+        W8_W1_plus_no_stat_rows  real winner won  0                                | real LOSER won 30: Inf  63.6 Lan  97.0 Mar  52.2
+        W9_W4_plus_no_stat_rows  real winner won  1: Inf   7.4 Lan   1.5 Mar   0.0 | real LOSER won 29: Inf  86.7 Lan  73.7 Mar   4.8
+        W11_W1_plus_hold_GlMM    real winner won  0                                | real LOSER won 30: Inf  24.5 Lan  88.9 Mar  73.0
+        W10_W4_plus_hold_GlMM    real winner won  1: Inf  14.0 Lan   5.0 Mar   0.0 | real LOSER won 29: Inf  62.9 Lan  39.6 Mar  13.2
+        D1_all_tiers_T10         real winner won  2: Inf   0.0 Lan  47.2 Mar  74.4 | real LOSER won 28: Inf  19.6 Lan 100.0 Mar  68.6
+        D3_all_tiers_T12         real winner won  2: Inf   0.0 Lan   0.0 Mar   0.0 | real LOSER won 28: Inf  20.2 Lan 100.0 Mar  72.9
+        D4_hold_GlMM_T6          real winner won  0                                | real LOSER won 30: Inf  20.0 Lan 100.0 Mar  94.0
+        D5_hold_Gl_all           real winner won  0                                | real LOSER won 30: Inf  21.4 Lan 100.0 Mar  94.2
+B00014 REPORT real winner attacker: Inf  27.6 Lan   0.0 Mar  32.1
+        default                  real winner won  0                                | real LOSER won 30: Inf  25.7 Lan 100.0 Mar  83.3
+        comp_front_hp            real winner won  0                                | real LOSER won 30: Inf  25.7 Lan 100.0 Mar  83.3
+        comp_hp_limited          real winner won  0                                | real LOSER won 30: Inf  15.7 Lan 100.0 Mar 100.0
+        pool_side                real winner won  0                                | real LOSER won 30: Inf  15.0 Lan 100.0 Mar  92.3
+        pool_stack               real winner won  0                                | real LOSER won 30: Inf  23.4 Lan 100.0 Mar  76.8
+        pool_L_diag              real winner won  0                                | real LOSER won 30: Inf  22.6 Lan 100.0 Mar  92.7
+        amb_redirect             real winner won  0                                | real LOSER won 30: Inf  26.3 Lan 100.0 Mar  83.3
+        no_troop_skills          real winner won  0                                | real LOSER won 30: Inf  18.7 Lan 100.0 Mar 100.0
+        no_kits                  real winner won 20: Inf   0.0 Lan  76.2 Mar  66.0 | real LOSER won 10: Inf   0.0 Lan  15.9 Mar  61.9
+        D2_no_joiners            real winner won  6: Inf   0.0 Lan  22.5 Mar  73.6 | real LOSER won 24: Inf   0.0 Lan  50.8 Mar  81.5
+        W7_no_passive_stat_rows  real winner won 24: Inf   0.9 Lan 100.0 Mar  77.6 | real LOSER won  6: Inf   0.6 Lan  73.8 Mar  76.5
+        W5_no_ambusher_damage    real winner won  0                                | real LOSER won 30: Inf  23.2 Lan 100.0 Mar 100.0
+        W1_ae_spread_count       real winner won  1: Inf  12.1 Lan  89.3 Mar   2.9 | real LOSER won 29: Inf  35.6 Lan  88.9 Mar  17.4
+        W2_ae_spread_equal       real winner won  4: Inf   9.4 Lan  67.2 Mar  19.9 | real LOSER won 26: Inf  30.9 Lan  77.5 Mar   8.6
+        W3_ae_full_each_class    real winner won 10: Inf  46.6 Lan  54.1 Mar   8.8 | real LOSER won 20: Inf  37.6 Lan  50.5 Mar   0.0
+        W4_all_spread_count      real winner won  3: Inf  50.9 Lan  34.8 Mar   0.0 | real LOSER won 27: Inf  56.2 Lan  27.5 Mar   0.0
+        W6_W1_plus_no_amb        real winner won  0                                | real LOSER won 30: Inf  28.0 Lan  86.6 Mar  24.0
+        W8_W1_plus_no_stat_rows  real winner won 26: Inf  26.7 Lan  91.2 Mar  20.8 | real LOSER won  4: Inf   9.7 Lan  81.7 Mar   3.6
+        W9_W4_plus_no_stat_rows  real winner won 28: Inf  72.6 Lan  61.2 Mar   1.0 | real LOSER won  2: Inf  39.5 Lan  21.9 Mar   0.0
+        W11_W1_plus_hold_GlMM    real winner won  0                                | real LOSER won 30: Inf  20.8 Lan  86.6 Mar  68.9
+        W10_W4_plus_hold_GlMM    real winner won  7: Inf  25.7 Lan  12.0 Mar   1.7 | real LOSER won 23: Inf  47.5 Lan  20.2 Mar   2.6
+        D1_all_tiers_T10         real winner won  0                                | real LOSER won 30: Inf  26.2 Lan 100.0 Mar  78.6
+        D3_all_tiers_T12         real winner won  0                                | real LOSER won 30: Inf  24.7 Lan 100.0 Mar  82.0
+        D4_hold_GlMM_T6          real winner won  0                                | real LOSER won 30: Inf  17.0 Lan 100.0 Mar  96.1
+        D5_hold_Gl_all           real winner won  0                                | real LOSER won 30: Inf  18.2 Lan 100.0 Mar  96.2
+B00016 REPORT real winner attacker: Inf  70.6 Lan 100.0 Mar  67.6
+        default                  real winner won  1: Inf  24.5 Lan 100.0 Mar  19.0 | real LOSER won 29: Inf  36.5 Lan 100.0 Mar  25.6
+        comp_front_hp            real winner won  1: Inf  24.5 Lan 100.0 Mar  19.0 | real LOSER won 29: Inf  36.5 Lan 100.0 Mar  25.6
+        comp_hp_limited          real winner won  0                                | real LOSER won 30: Inf  24.1 Lan 100.0 Mar 100.0
+        pool_side                real winner won  2: Inf   0.7 Lan  57.3 Mar  46.1 | real LOSER won 28: Inf   6.9 Lan 100.0 Mar  41.3
+        pool_stack               real winner won  3: Inf  21.9 Lan 100.0 Mar  19.2 | real LOSER won 27: Inf  27.4 Lan 100.0 Mar  28.2
+        pool_L_diag              real winner won  2: Inf   9.4 Lan 100.0 Mar  50.2 | real LOSER won 28: Inf  11.7 Lan 100.0 Mar  47.0
+        amb_redirect             real winner won  1: Inf  27.1 Lan 100.0 Mar  17.5 | real LOSER won 29: Inf  34.8 Lan 100.0 Mar  17.5
+        no_troop_skills          real winner won  0                                | real LOSER won 30: Inf  29.5 Lan 100.0 Mar 100.0
+        no_kits                  real winner won  1: Inf  10.8 Lan  47.6 Mar   0.0 | real LOSER won 29: Inf  28.4 Lan  98.7 Mar   0.0
+        D2_no_joiners            real winner won  1: Inf  26.8 Lan 100.0 Mar   5.8 | real LOSER won 29: Inf  27.3 Lan  99.4 Mar   0.7
+        W7_no_passive_stat_rows  real winner won 25: Inf  23.3 Lan 100.0 Mar  37.2 | real LOSER won  5: Inf   5.7 Lan  94.2 Mar   0.0
+        W5_no_ambusher_damage    real winner won  0                                | real LOSER won 30: Inf  31.0 Lan 100.0 Mar 100.0
+        W1_ae_spread_count       real winner won  2: Inf  24.2 Lan  98.0 Mar  17.3 | real LOSER won 28: Inf  45.6 Lan  91.9 Mar   0.0
+        W2_ae_spread_equal       real winner won  5: Inf  33.6 Lan  96.1 Mar  28.6 | real LOSER won 25: Inf  30.7 Lan  81.6 Mar   0.0
+        W3_ae_full_each_class    real winner won  8: Inf  47.2 Lan  95.9 Mar  30.6 | real LOSER won 22: Inf  34.1 Lan  68.9 Mar   0.0
+        W4_all_spread_count      real winner won  0                                | real LOSER won 30: Inf  82.2 Lan  79.0 Mar   3.3
+        W6_W1_plus_no_amb        real winner won  0                                | real LOSER won 30: Inf  32.5 Lan  90.7 Mar  26.0
+        W8_W1_plus_no_stat_rows  real winner won 25: Inf  41.7 Lan  96.1 Mar  16.3 | real LOSER won  5: Inf  22.1 Lan  95.2 Mar   0.0
+        W9_W4_plus_no_stat_rows  real winner won  0                                | real LOSER won 30: Inf  52.0 Lan  54.0 Mar   0.0
+        W11_W1_plus_hold_GlMM    real winner won  0                                | real LOSER won 30: Inf  28.5 Lan  90.7 Mar  60.4
+        W10_W4_plus_hold_GlMM    real winner won  0                                | real LOSER won 30: Inf  64.5 Lan  59.7 Mar  20.2
+        D1_all_tiers_T10         real winner won  4: Inf   8.6 Lan 100.0 Mar  20.3 | real LOSER won 26: Inf  29.0 Lan 100.0 Mar   1.4
+        D3_all_tiers_T12         real winner won  3: Inf   1.6 Lan 100.0 Mar  37.0 | real LOSER won 27: Inf  25.7 Lan 100.0 Mar  17.6
+        D4_hold_GlMM_T6          real winner won  0                                | real LOSER won 30: Inf  28.0 Lan 100.0 Mar  85.4
+        D5_hold_Gl_all           real winner won  0                                | real LOSER won 30: Inf  28.2 Lan 100.0 Mar  85.4
+B00022 REPORT real winner attacker: Inf  60.0 Lan  19.2 Mar  66.9
+        default                  real winner won  1: Inf   0.0 Lan  66.2 Mar  23.3 | real LOSER won 29: Inf  19.0 Lan 100.0 Mar  58.2
+        comp_front_hp            real winner won  1: Inf   0.0 Lan  66.2 Mar  23.3 | real LOSER won 29: Inf  19.0 Lan 100.0 Mar  58.2
+        comp_hp_limited          real winner won  0                                | real LOSER won 30: Inf  16.5 Lan 100.0 Mar 100.0
+        pool_side                real winner won  0                                | real LOSER won 30: Inf  10.6 Lan 100.0 Mar  73.5
+        pool_stack               real winner won 15: Inf   0.0 Lan  67.3 Mar  65.2 | real LOSER won 15: Inf   3.5 Lan 100.0 Mar  42.2
+        pool_L_diag              real winner won  5: Inf   0.0 Lan  18.3 Mar  70.9 | real LOSER won 25: Inf   1.9 Lan 100.0 Mar  75.0
+        amb_redirect             real winner won  1: Inf   0.0 Lan  86.3 Mar  18.1 | real LOSER won 29: Inf  19.2 Lan 100.0 Mar  58.2
+        no_troop_skills          real winner won  0                                | real LOSER won 30: Inf  11.8 Lan 100.0 Mar 100.0
+        no_kits                  real winner won 20: Inf   0.0 Lan  75.5 Mar  53.2 | real LOSER won 10: Inf   0.0 Lan  61.7 Mar  25.7
+        D2_no_joiners            real winner won  0                                | real LOSER won 30: Inf   9.2 Lan 100.0 Mar  63.7
+        W7_no_passive_stat_rows  real winner won 26: Inf   3.7 Lan 100.0 Mar  71.4 | real LOSER won  4: Inf   0.0 Lan  52.7 Mar  50.7
+        W5_no_ambusher_damage    real winner won  0                                | real LOSER won 30: Inf  21.3 Lan 100.0 Mar 100.0
+        W1_ae_spread_count       real winner won  5: Inf   9.3 Lan  74.1 Mar   0.0 | real LOSER won 25: Inf  35.4 Lan  68.4 Mar   0.0
+        W2_ae_spread_equal       real winner won 22: Inf  37.0 Lan  84.1 Mar   1.5 | real LOSER won  8: Inf  32.0 Lan   3.0 Mar   0.0
+        W3_ae_full_each_class    real winner won 28: Inf  62.9 Lan  79.2 Mar  16.1 | real LOSER won  2: Inf  34.9 Lan   0.5 Mar   0.0
+        W4_all_spread_count      real winner won  0                                | real LOSER won 30: Inf  64.3 Lan  26.4 Mar   0.0
+        W6_W1_plus_no_amb        real winner won  0                                | real LOSER won 30: Inf  32.9 Lan  81.8 Mar  22.4
+        W8_W1_plus_no_stat_rows  real winner won 25: Inf  34.8 Lan  90.2 Mar  13.9 | real LOSER won  5: Inf  14.9 Lan  48.5 Mar   0.0
+        W9_W4_plus_no_stat_rows  real winner won 20: Inf  48.9 Lan  21.0 Mar   0.0 | real LOSER won 10: Inf  39.1 Lan  10.7 Mar   0.0
+        W11_W1_plus_hold_GlMM    real winner won  0                                | real LOSER won 30: Inf  19.3 Lan  78.0 Mar  58.2
+        W10_W4_plus_hold_GlMM    real winner won  0                                | real LOSER won 30: Inf  54.7 Lan  17.5 Mar   5.0
+        D1_all_tiers_T10         real winner won  5: Inf   0.1 Lan  99.1 Mar  42.3 | real LOSER won 25: Inf  19.8 Lan 100.0 Mar  47.3
+        D3_all_tiers_T12         real winner won  2: Inf   2.4 Lan  50.0 Mar  24.0 | real LOSER won 28: Inf  16.9 Lan 100.0 Mar  55.5
+        D4_hold_GlMM_T6          real winner won  0                                | real LOSER won 30: Inf  15.9 Lan 100.0 Mar  90.7
+        D5_hold_Gl_all           real winner won  0                                | real LOSER won 30: Inf  17.1 Lan 100.0 Mar  90.8
+B00023 REPORT real winner attacker: Inf  52.0 Lan   0.0 Mar  76.9
+        default                  real winner won  0                                | real LOSER won 30: Inf  41.1 Lan 100.0 Mar  70.4
+        comp_front_hp            real winner won  0                                | real LOSER won 30: Inf  41.1 Lan 100.0 Mar  70.4
+        comp_hp_limited          real winner won  0                                | real LOSER won 30: Inf  40.3 Lan 100.0 Mar 100.0
+        pool_side                real winner won  0                                | real LOSER won 30: Inf  24.5 Lan 100.0 Mar  85.2
+        pool_stack               real winner won  1: Inf   0.6 Lan 100.0 Mar  52.4 | real LOSER won 29: Inf  24.6 Lan 100.0 Mar  57.3
+        pool_L_diag              real winner won  0                                | real LOSER won 30: Inf  27.1 Lan 100.0 Mar  85.6
+        amb_redirect             real winner won  0                                | real LOSER won 30: Inf  40.8 Lan 100.0 Mar  70.0
+        no_troop_skills          real winner won  0                                | real LOSER won 30: Inf  41.4 Lan 100.0 Mar 100.0
+        no_kits                  real winner won  0                                | real LOSER won 30: Inf  18.5 Lan 100.0 Mar  53.7
+        D2_no_joiners            real winner won  0                                | real LOSER won 30: Inf  28.8 Lan 100.0 Mar  74.6
+        W7_no_passive_stat_rows  real winner won 10: Inf   0.0 Lan  55.2 Mar  68.4 | real LOSER won 20: Inf   7.4 Lan 100.0 Mar  68.4
+        W5_no_ambusher_damage    real winner won  0                                | real LOSER won 30: Inf  42.9 Lan 100.0 Mar 100.0
+        W1_ae_spread_count       real winner won  1: Inf   4.4 Lan  79.0 Mar   0.0 | real LOSER won 29: Inf  45.1 Lan  79.5 Mar   0.0
+        W2_ae_spread_equal       real winner won 30: Inf  45.4 Lan  76.7 Mar  50.2 
+        W3_ae_full_each_class    real winner won 30: Inf  69.2 Lan  71.6 Mar  54.0 
+        W4_all_spread_count      real winner won  0                                | real LOSER won 30: Inf  74.4 Lan  34.6 Mar   0.0
+        W6_W1_plus_no_amb        real winner won  0                                | real LOSER won 30: Inf  46.0 Lan  81.1 Mar  20.2
+        W8_W1_plus_no_stat_rows  real winner won 22: Inf  23.5 Lan  88.1 Mar  13.3 | real LOSER won  8: Inf  22.3 Lan  64.5 Mar   0.0
+        W9_W4_plus_no_stat_rows  real winner won  3: Inf  62.2 Lan  38.2 Mar   0.0 | real LOSER won 27: Inf  46.1 Lan  16.1 Mar   0.0
+        W11_W1_plus_hold_GlMM    real winner won  0                                | real LOSER won 30: Inf  37.9 Lan  78.8 Mar  60.9
+        W10_W4_plus_hold_GlMM    real winner won  0                                | real LOSER won 30: Inf  57.7 Lan  14.9 Mar   3.5
+        D1_all_tiers_T10         real winner won  0                                | real LOSER won 30: Inf  39.6 Lan 100.0 Mar  59.7
+        D3_all_tiers_T12         real winner won  0                                | real LOSER won 30: Inf  39.3 Lan 100.0 Mar  68.0
+        D4_hold_GlMM_T6          real winner won  0                                | real LOSER won 30: Inf  37.3 Lan 100.0 Mar  93.2
+        D5_hold_Gl_all           real winner won  0                                | real LOSER won 30: Inf  37.8 Lan 100.0 Mar  93.2
+B00024 REPORT real winner attacker: Inf  40.7 Lan   0.0 Mar  65.9
+        default                  real winner won  0                                | real LOSER won 30: Inf  10.6 Lan 100.0 Mar  88.3
+        comp_front_hp            real winner won  0                                | real LOSER won 30: Inf  10.6 Lan 100.0 Mar  88.3
+        comp_hp_limited          real winner won  2: Inf   0.0 Lan   0.0 Mar  41.0 | real LOSER won 28: Inf   6.4 Lan 100.0 Mar 100.0
+        pool_side                real winner won  3: Inf   0.0 Lan  99.6 Mar  91.8 | real LOSER won 27: Inf   0.0 Lan  87.7 Mar  97.4
+        pool_stack               real winner won  0                                | real LOSER won 30: Inf   9.3 Lan 100.0 Mar  85.5
+        pool_L_diag              real winner won  4: Inf   0.9 Lan  50.0 Mar  71.9 | real LOSER won 26: Inf   2.2 Lan 100.0 Mar  97.2
+        amb_redirect             real winner won  1: Inf   0.0 Lan   0.0 Mar  13.0 | real LOSER won 29: Inf   9.9 Lan 100.0 Mar  88.4
+        no_troop_skills          real winner won  0                                | real LOSER won 30: Inf  11.1 Lan 100.0 Mar 100.0
+        no_kits                  real winner won  0                                | real LOSER won 30: Inf  15.0 Lan 100.0 Mar  85.1
+        D2_no_joiners            real winner won  0                                | real LOSER won 30: Inf  19.3 Lan 100.0 Mar  91.3
+        W7_no_passive_stat_rows  real winner won  5: Inf   0.0 Lan   0.0 Mar   1.7 | real LOSER won 25: Inf   3.7 Lan 100.0 Mar  89.9
+        W5_no_ambusher_damage    real winner won  3: Inf   0.0 Lan   0.0 Mar   3.5 | real LOSER won 27: Inf  10.4 Lan 100.0 Mar 100.0
+        W1_ae_spread_count       real winner won  7: Inf   6.7 Lan  79.1 Mar   6.6 | real LOSER won 23: Inf  20.7 Lan  76.4 Mar   5.3
+        W2_ae_spread_equal       real winner won 24: Inf  19.0 Lan   0.0 Mar  18.8 | real LOSER won  6: Inf  18.9 Lan  47.5 Mar   2.8
+        W3_ae_full_each_class    real winner won 30: Inf  64.3 Lan   0.0 Mar  31.5 
+        W4_all_spread_count      real winner won 13: Inf  42.5 Lan  19.7 Mar   0.0 | real LOSER won 17: Inf  46.0 Lan  10.3 Mar   0.0
+        W6_W1_plus_no_amb        real winner won 13: Inf   3.8 Lan  77.8 Mar  12.2 | real LOSER won 17: Inf  10.6 Lan  68.2 Mar   4.6
+        W8_W1_plus_no_stat_rows  real winner won  2: Inf   5.3 Lan  77.4 Mar   4.9 | real LOSER won 28: Inf  20.7 Lan  81.7 Mar  14.2
+        W9_W4_plus_no_stat_rows  real winner won  3: Inf  69.7 Lan  49.8 Mar   0.3 | real LOSER won 27: Inf  61.2 Lan  31.9 Mar   0.0
+        W11_W1_plus_hold_GlMM    real winner won  4: Inf   0.0 Lan   0.0 Mar  32.8 | real LOSER won 26: Inf   2.9 Lan  73.8 Mar  57.0
+        W10_W4_plus_hold_GlMM    real winner won 24: Inf  44.9 Lan  23.2 Mar   6.1 | real LOSER won  6: Inf  38.4 Lan   6.7 Mar   0.9
+        D1_all_tiers_T10         real winner won  0                                | real LOSER won 30: Inf  10.7 Lan 100.0 Mar  85.9
+        D3_all_tiers_T12         real winner won  0                                | real LOSER won 30: Inf  10.5 Lan 100.0 Mar  88.1
+        D4_hold_GlMM_T6          real winner won  4: Inf   0.0 Lan   0.0 Mar  29.0 | real LOSER won 26: Inf   0.9 Lan 100.0 Mar  97.1
+        D5_hold_Gl_all           real winner won  4: Inf   0.0 Lan   0.0 Mar  32.6 | real LOSER won 26: Inf   1.1 Lan 100.0 Mar  97.0
+B00025 REPORT real winner attacker: Inf  58.1 Lan   0.0 Mar  67.6
+        default                  real winner won  0                                | real LOSER won 30: Inf  34.8 Lan 100.0 Mar  60.8
+        comp_front_hp            real winner won  0                                | real LOSER won 30: Inf  34.8 Lan 100.0 Mar  60.8
+        comp_hp_limited          real winner won  0                                | real LOSER won 30: Inf  35.8 Lan 100.0 Mar 100.0
+        pool_side                real winner won  0                                | real LOSER won 30: Inf  14.6 Lan 100.0 Mar  78.4
+        pool_stack               real winner won  1: Inf   0.0 Lan  27.8 Mar  39.2 | real LOSER won 29: Inf  45.1 Lan 100.0 Mar  57.1
+        pool_L_diag              real winner won  0                                | real LOSER won 30: Inf  14.4 Lan 100.0 Mar  79.2
+        amb_redirect             real winner won  0                                | real LOSER won 30: Inf  34.8 Lan 100.0 Mar  60.4
+        no_troop_skills          real winner won  0                                | real LOSER won 30: Inf  38.2 Lan 100.0 Mar 100.0
+        no_kits                  real winner won  8: Inf  12.6 Lan 100.0 Mar  51.5 | real LOSER won 22: Inf   8.3 Lan 100.0 Mar  30.3
+        D2_no_joiners            real winner won  0                                | real LOSER won 30: Inf  20.7 Lan 100.0 Mar  61.8
+        W7_no_passive_stat_rows  real winner won 22: Inf   2.2 Lan 100.0 Mar  73.6 | real LOSER won  8: Inf   2.2 Lan 100.0 Mar  45.3
+        W5_no_ambusher_damage    real winner won  0                                | real LOSER won 30: Inf  37.8 Lan 100.0 Mar 100.0
+        W1_ae_spread_count       real winner won  3: Inf  22.0 Lan  88.3 Mar   0.0 | real LOSER won 27: Inf  43.3 Lan  57.6 Mar   0.0
+        W2_ae_spread_equal       real winner won 30: Inf  53.1 Lan  80.5 Mar  51.5 
+        W3_ae_full_each_class    real winner won 30: Inf  72.1 Lan  76.5 Mar  54.3 
+        W4_all_spread_count      real winner won  0                                | real LOSER won 30: Inf  75.8 Lan  44.2 Mar   0.1
+        W6_W1_plus_no_amb        real winner won  0                                | real LOSER won 30: Inf  45.8 Lan  83.3 Mar  25.7
+        W8_W1_plus_no_stat_rows  real winner won 28: Inf  37.3 Lan  91.4 Mar  17.4 | real LOSER won  2: Inf   7.0 Lan   8.4 Mar   0.0
+        W9_W4_plus_no_stat_rows  real winner won 10: Inf  30.4 Lan   8.4 Mar   0.0 | real LOSER won 20: Inf  37.0 Lan   9.9 Mar   0.0
+        W11_W1_plus_hold_GlMM    real winner won  0                                | real LOSER won 30: Inf  35.4 Lan  79.6 Mar  59.7
+        W10_W4_plus_hold_GlMM    real winner won  0                                | real LOSER won 30: Inf  60.7 Lan  24.2 Mar   7.7
+        D1_all_tiers_T10         real winner won  2: Inf   5.7 Lan  50.0 Mar  26.8 | real LOSER won 28: Inf  36.6 Lan 100.0 Mar  51.3
+        D3_all_tiers_T12         real winner won  0                                | real LOSER won 30: Inf  35.7 Lan 100.0 Mar  60.5
+        D4_hold_GlMM_T6          real winner won  0                                | real LOSER won 30: Inf  33.1 Lan 100.0 Mar  91.3
+        D5_hold_Gl_all           real winner won  0                                | real LOSER won 30: Inf  33.5 Lan 100.0 Mar  91.3
+B00026 REPORT real winner attacker: Inf  48.0 Lan   0.0 Mar  69.7
+        default                  real winner won  1: Inf   0.0 Lan   0.0 Mar   0.0 | real LOSER won 29: Inf  11.7 Lan 100.0 Mar  73.6
+        comp_front_hp            real winner won  1: Inf   0.0 Lan   0.0 Mar   0.0 | real LOSER won 29: Inf  11.7 Lan 100.0 Mar  73.6
+        comp_hp_limited          real winner won  2: Inf   0.0 Lan   0.0 Mar  13.9 | real LOSER won 28: Inf  13.2 Lan 100.0 Mar 100.0
+        pool_side                real winner won 20: Inf   0.0 Lan  26.8 Mar  92.2 | real LOSER won 10: Inf   2.6 Lan 100.0 Mar  89.8
+        pool_stack               real winner won  0                                | real LOSER won 30: Inf  29.9 Lan 100.0 Mar  77.3
+        pool_L_diag              real winner won 27: Inf   4.7 Lan 100.0 Mar  95.2 | real LOSER won  3: Inf   0.0 Lan  21.4 Mar  88.9
+        amb_redirect             real winner won  1: Inf   0.0 Lan   0.0 Mar   0.0 | real LOSER won 29: Inf  11.0 Lan 100.0 Mar  73.5
+        no_troop_skills          real winner won  0                                | real LOSER won 30: Inf  26.0 Lan 100.0 Mar 100.0
+        no_kits                  real winner won  0                                | real LOSER won 30: Inf  15.9 Lan 100.0 Mar  61.2
+        D2_no_joiners            real winner won  0                                | real LOSER won 30: Inf  20.6 Lan 100.0 Mar  78.6
+        W7_no_passive_stat_rows  real winner won  0                                | real LOSER won 30: Inf  19.5 Lan 100.0 Mar  80.1
+        W5_no_ambusher_damage    real winner won  2: Inf   0.0 Lan   0.0 Mar  34.2 | real LOSER won 28: Inf  15.6 Lan 100.0 Mar 100.0
+        W1_ae_spread_count       real winner won 25: Inf  21.7 Lan  87.9 Mar  12.9 | real LOSER won  5: Inf  16.3 Lan   6.8 Mar   0.0
+        W2_ae_spread_equal       real winner won 30: Inf  56.2 Lan  69.4 Mar  62.0 
+        W3_ae_full_each_class    real winner won 30: Inf  76.4 Lan  61.0 Mar  59.1 
+        W4_all_spread_count      real winner won  3: Inf  30.4 Lan   9.6 Mar   0.0 | real LOSER won 27: Inf  46.6 Lan  10.5 Mar   0.0
+        W6_W1_plus_no_amb        real winner won 21: Inf   7.7 Lan  79.4 Mar  11.8 | real LOSER won  9: Inf  13.1 Lan  59.0 Mar   1.0
+        W8_W1_plus_no_stat_rows  real winner won  3: Inf  11.5 Lan  84.3 Mar   3.4 | real LOSER won 27: Inf  34.8 Lan  82.0 Mar   6.8
+        W9_W4_plus_no_stat_rows  real winner won  0                                | real LOSER won 30: Inf  76.7 Lan  53.5 Mar   0.7
+        W11_W1_plus_hold_GlMM    real winner won  6: Inf   0.0 Lan   0.0 Mar  40.6 | real LOSER won 24: Inf   9.9 Lan  64.3 Mar  43.7
+        W10_W4_plus_hold_GlMM    real winner won 23: Inf  43.1 Lan  19.7 Mar   3.0 | real LOSER won  7: Inf  35.7 Lan   5.3 Mar   0.4
+        D1_all_tiers_T10         real winner won  0                                | real LOSER won 30: Inf  13.5 Lan 100.0 Mar  68.8
+        D3_all_tiers_T12         real winner won  0                                | real LOSER won 30: Inf  14.6 Lan 100.0 Mar  74.7
+        D4_hold_GlMM_T6          real winner won  2: Inf   0.0 Lan   0.0 Mar  58.7 | real LOSER won 28: Inf   7.2 Lan 100.0 Mar  94.0
+        D5_hold_Gl_all           real winner won  2: Inf   0.0 Lan   0.0 Mar  54.4 | real LOSER won 28: Inf   7.7 Lan 100.0 Mar  94.0
+B00002 REPORT real winner defender: Inf  61.7 Lan    -- Mar  47.0
+        default                  real winner won 30: Inf  39.5 Lan    -- Mar  85.4 
+        comp_front_hp            real winner won 30: Inf  39.5 Lan    -- Mar  85.4 
+        comp_hp_limited          real winner won 30: Inf  31.3 Lan    -- Mar 100.0 
+        pool_side                real winner won 30: Inf  39.8 Lan    -- Mar  92.5 
+        pool_stack               real winner won 30: Inf  32.4 Lan    -- Mar  83.1 
+        pool_L_diag              real winner won 30: Inf  42.8 Lan    -- Mar  92.9 
+        amb_redirect             real winner won 30: Inf  40.3 Lan    -- Mar  85.4 
+        no_troop_skills          real winner won 30: Inf  40.1 Lan    -- Mar 100.0 
+        no_kits                  real winner won 30: Inf  30.0 Lan    -- Mar  70.5 
+        D2_no_joiners            real winner won 30: Inf  52.9 Lan    -- Mar  87.4 
+        W7_no_passive_stat_rows  real winner won 28: Inf  22.9 Lan    -- Mar  77.7 | real LOSER won  2: Inf   0.0 Lan   0.0 Mar  34.2
+        W5_no_ambusher_damage    real winner won 30: Inf  42.6 Lan    -- Mar 100.0 
+        W1_ae_spread_count       real winner won 26: Inf  54.2 Lan    -- Mar  47.2 | real LOSER won  4: Inf   7.7 Lan  59.2 Mar  24.0
+        W2_ae_spread_equal       real winner won 20: Inf  49.2 Lan    -- Mar  35.7 | real LOSER won 10: Inf  37.9 Lan  77.0 Mar  66.2
+        W3_ae_full_each_class    real winner won 22: Inf  76.6 Lan    -- Mar  60.1 | real LOSER won  8: Inf  66.0 Lan  74.7 Mar  62.9
+        W4_all_spread_count      real winner won 30: Inf  83.9 Lan    -- Mar   8.6 
+        W6_W1_plus_no_amb        real winner won 30: Inf  53.8 Lan    -- Mar  58.4 
+        W8_W1_plus_no_stat_rows  real winner won 23: Inf  36.4 Lan    -- Mar  25.1 | real LOSER won  7: Inf  34.3 Lan  90.3 Mar  49.5
+        W9_W4_plus_no_stat_rows  real winner won 20: Inf  77.3 Lan    -- Mar   2.1 | real LOSER won 10: Inf  48.5 Lan  28.4 Mar   0.0
+        W11_W1_plus_hold_GlMM    real winner won 30: Inf  39.7 Lan    -- Mar  82.9 
+        W10_W4_plus_hold_GlMM    real winner won 30: Inf  69.6 Lan    -- Mar  36.8 
+        D1_all_tiers_T10         real winner won 30: Inf  32.5 Lan    -- Mar  74.6 
+        D3_all_tiers_T12         real winner won 30: Inf  31.3 Lan    -- Mar  78.3 
+        D4_hold_GlMM_T6          real winner won 30: Inf  36.5 Lan    -- Mar  96.5 
+        D5_hold_Gl_all           real winner won 30: Inf  37.2 Lan    -- Mar  96.6 
+B00005 REPORT real winner defender: Inf  76.4 Lan  55.0 Mar  84.6
+        default                  real winner won 30: Inf  60.0 Lan 100.0 Mar  85.9 
+        comp_front_hp            real winner won 30: Inf  60.0 Lan 100.0 Mar  85.9 
+        comp_hp_limited          real winner won 30: Inf  52.3 Lan 100.0 Mar 100.0 
+        pool_side                real winner won 30: Inf  53.6 Lan 100.0 Mar  93.6 
+        pool_stack               real winner won 30: Inf  44.4 Lan 100.0 Mar  79.9 
+        pool_L_diag              real winner won 30: Inf  61.3 Lan 100.0 Mar  94.4 
+        amb_redirect             real winner won 30: Inf  60.9 Lan 100.0 Mar  85.9 
+        no_troop_skills          real winner won 30: Inf  53.7 Lan 100.0 Mar 100.0 
+        no_kits                  real winner won 30: Inf  45.1 Lan 100.0 Mar  77.6 
+        D2_no_joiners            real winner won 30: Inf  57.5 Lan 100.0 Mar  88.1 
+        W7_no_passive_stat_rows  real winner won 30: Inf  50.0 Lan 100.0 Mar  84.9 
+        W5_no_ambusher_damage    real winner won 30: Inf  60.0 Lan 100.0 Mar 100.0 
+        W1_ae_spread_count       real winner won 30: Inf  74.0 Lan  98.1 Mar  70.6 
+        W2_ae_spread_equal       real winner won 30: Inf  72.6 Lan  92.8 Mar  71.1 
+        W3_ae_full_each_class    real winner won 29: Inf  86.6 Lan  89.0 Mar  70.2 | real LOSER won  1: Inf  35.4 Lan  67.5 Mar   5.4
+        W4_all_spread_count      real winner won 30: Inf  93.8 Lan  88.1 Mar  34.8 
+        W6_W1_plus_no_amb        real winner won 30: Inf  72.1 Lan  97.7 Mar  83.2 
+        W8_W1_plus_no_stat_rows  real winner won 30: Inf  67.3 Lan  97.4 Mar  63.0 
+        W9_W4_plus_no_stat_rows  real winner won 30: Inf  91.4 Lan  83.7 Mar  21.7 
+        W11_W1_plus_hold_GlMM    real winner won 30: Inf  61.5 Lan  96.0 Mar  89.2 
+        W10_W4_plus_hold_GlMM    real winner won 30: Inf  87.6 Lan  78.2 Mar  63.1 
+        D1_all_tiers_T10         real winner won 30: Inf  55.0 Lan 100.0 Mar  81.1 
+        D3_all_tiers_T12         real winner won 30: Inf  53.8 Lan 100.0 Mar  84.1 
+        D4_hold_GlMM_T6          real winner won 30: Inf  57.2 Lan 100.0 Mar  96.6 
+        D5_hold_Gl_all           real winner won 30: Inf  57.9 Lan 100.0 Mar  96.6 
+B00012 REPORT real winner defender: Inf  75.6 Lan  46.2 Mar  81.5
+        default                  real winner won 30: Inf  69.1 Lan 100.0 Mar  94.5 
+        comp_front_hp            real winner won 30: Inf  69.1 Lan 100.0 Mar  94.5 
+        comp_hp_limited          real winner won 30: Inf  61.0 Lan 100.0 Mar 100.0 
+        pool_side                real winner won 30: Inf  66.9 Lan 100.0 Mar  98.2 
+        pool_stack               real winner won 30: Inf  67.9 Lan 100.0 Mar  93.9 
+        pool_L_diag              real winner won 30: Inf  74.2 Lan 100.0 Mar  98.7 
+        amb_redirect             real winner won 30: Inf  69.3 Lan 100.0 Mar  94.4 
+        no_troop_skills          real winner won 30: Inf  61.3 Lan 100.0 Mar 100.0 
+        no_kits                  real winner won 30: Inf  46.6 Lan 100.0 Mar  91.5 
+        D2_no_joiners            real winner won 30: Inf  54.6 Lan 100.0 Mar  91.6 
+        W7_no_passive_stat_rows  real winner won 30: Inf  36.6 Lan 100.0 Mar  89.2 
+        W5_no_ambusher_damage    real winner won 30: Inf  64.7 Lan 100.0 Mar 100.0 
+        W1_ae_spread_count       real winner won 30: Inf  84.7 Lan  98.8 Mar  83.7 
+        W2_ae_spread_equal       real winner won 30: Inf  86.4 Lan  98.1 Mar  88.6 
+        W3_ae_full_each_class    real winner won 30: Inf  91.7 Lan  96.7 Mar  84.4 
+        W4_all_spread_count      real winner won 30: Inf  97.6 Lan  95.3 Mar  58.0 
+        W6_W1_plus_no_amb        real winner won 30: Inf  80.8 Lan  98.4 Mar  83.7 
+        W8_W1_plus_no_stat_rows  real winner won 30: Inf  66.4 Lan  97.3 Mar  64.6 
+        W9_W4_plus_no_stat_rows  real winner won 30: Inf  93.9 Lan  88.4 Mar  22.3 
+        W11_W1_plus_hold_GlMM    real winner won 30: Inf  70.3 Lan  97.4 Mar  92.2 
+        W10_W4_plus_hold_GlMM    real winner won 30: Inf  94.4 Lan  89.8 Mar  75.5 
+        D1_all_tiers_T10         real winner won 30: Inf  65.6 Lan 100.0 Mar  92.6 
+        D3_all_tiers_T12         real winner won 30: Inf  64.7 Lan 100.0 Mar  93.6 
+        D4_hold_GlMM_T6          real winner won 30: Inf  64.8 Lan 100.0 Mar  98.7 
+        D5_hold_Gl_all           real winner won 30: Inf  65.0 Lan 100.0 Mar  98.7 
+B00021 REPORT real winner defender: Inf  64.9 Lan    -- Mar  49.7
+        default                  real winner won 30: Inf  59.2 Lan    -- Mar  85.1 
+        comp_front_hp            real winner won 30: Inf  59.2 Lan    -- Mar  85.1 
+        comp_hp_limited          real winner won 30: Inf  54.9 Lan    -- Mar 100.0 
+        pool_side                real winner won 30: Inf  54.4 Lan    -- Mar  91.8 
+        pool_stack               real winner won 30: Inf  53.6 Lan    -- Mar  87.3 
+        pool_L_diag              real winner won 30: Inf  41.4 Lan    -- Mar  89.7 
+        amb_redirect             real winner won 30: Inf  59.7 Lan    -- Mar  85.1 
+        no_troop_skills          real winner won 30: Inf  59.0 Lan    -- Mar 100.0 
+        no_kits                  real winner won 26: Inf  18.4 Lan    -- Mar  55.8 | real LOSER won  4: Inf   0.0 Lan  25.9 Mar 100.0
+        D2_no_joiners            real winner won 30: Inf  53.3 Lan    -- Mar  77.2 
+        W7_no_passive_stat_rows  real winner won 30: Inf  41.0 Lan    -- Mar  78.5 
+        W5_no_ambusher_damage    real winner won 30: Inf  60.1 Lan    -- Mar 100.0 
+        W1_ae_spread_count       real winner won 30: Inf  69.5 Lan    -- Mar  63.8 
+        W2_ae_spread_equal       real winner won 23: Inf  67.1 Lan    -- Mar  48.4 | real LOSER won  7: Inf  15.6 Lan  70.2 Mar  43.5
+        W3_ae_full_each_class    real winner won 27: Inf  85.6 Lan    -- Mar  59.8 | real LOSER won  3: Inf  57.2 Lan  76.6 Mar  55.8
+        W4_all_spread_count      real winner won 30: Inf  91.0 Lan    -- Mar  31.5 
+        W6_W1_plus_no_amb        real winner won 30: Inf  70.3 Lan    -- Mar  79.0 
+        W8_W1_plus_no_stat_rows  real winner won 28: Inf  51.8 Lan    -- Mar  39.3 | real LOSER won  2: Inf  18.0 Lan  86.3 Mar  32.6
+        W9_W4_plus_no_stat_rows  real winner won 30: Inf  83.1 Lan    -- Mar  10.0 
+        W11_W1_plus_hold_GlMM    real winner won 30: Inf  60.2 Lan    -- Mar  87.5 
+        W10_W4_plus_hold_GlMM    real winner won 30: Inf  81.2 Lan    -- Mar  57.7 
+        D1_all_tiers_T10         real winner won 30: Inf  49.1 Lan    -- Mar  74.8 
+        D3_all_tiers_T12         real winner won 30: Inf  49.0 Lan    -- Mar  79.4 
+        D4_hold_GlMM_T6          real winner won 30: Inf  56.7 Lan    -- Mar  96.5 
+        D5_hold_Gl_all           real winner won 30: Inf  58.2 Lan    -- Mar  96.5 
+
+TABLE 6: the real loser's Aisling S2 / S3 firings in the lab (median) vs the report
+B00009 REPORT loser (defender) Aisling S2 22 S3 10
+        default                  S2 6.0 S3 6.0  runs with S3 < S2: 0/30
+        comp_front_hp            S2 6.0 S3 6.0  runs with S3 < S2: 0/30
+        comp_hp_limited          S2 6.0 S3 6.0  runs with S3 < S2: 0/30
+        pool_side                S2 8.0 S3 8.0  runs with S3 < S2: 0/30
+        pool_stack               S2 6.0 S3 6.0  runs with S3 < S2: 0/30
+        pool_L_diag              S2 9.0 S3 9.0  runs with S3 < S2: 0/30
+        amb_redirect             S2 6.5 S3 6.5  runs with S3 < S2: 0/30
+        no_troop_skills          S2 8.0 S3 8.0  runs with S3 < S2: 0/30
+        no_kits                  S2 0.0 S3 0.0  runs with S3 < S2: 0/30
+        D2_no_joiners            S2 8.0 S3 8.0  runs with S3 < S2: 0/30
+        W7_no_passive_stat_rows  S2 5.0 S3 5.0  runs with S3 < S2: 0/30
+        W5_no_ambusher_damage    S2 6.0 S3 6.0  runs with S3 < S2: 0/30
+        W1_ae_spread_count       S2 8.0 S3 8.0  runs with S3 < S2: 0/30
+        W2_ae_spread_equal       S2 7.0 S3 7.0  runs with S3 < S2: 0/30
+        W3_ae_full_each_class    S2 7.0 S3 7.0  runs with S3 < S2: 0/30
+        W4_all_spread_count      S2 43.0 S3 43.0  runs with S3 < S2: 0/30
+        W6_W1_plus_no_amb        S2 7.0 S3 7.0  runs with S3 < S2: 0/30
+        W8_W1_plus_no_stat_rows  S2 5.0 S3 5.0  runs with S3 < S2: 0/30
+        W9_W4_plus_no_stat_rows  S2 10.0 S3 10.0  runs with S3 < S2: 0/30
+        W11_W1_plus_hold_GlMM    S2 7.0 S3 7.0  runs with S3 < S2: 0/30
+        W10_W4_plus_hold_GlMM    S2 11.0 S3 11.0  runs with S3 < S2: 0/30
+        D1_all_tiers_T10         S2 7.0 S3 7.0  runs with S3 < S2: 0/30
+        D3_all_tiers_T12         S2 6.0 S3 6.0  runs with S3 < S2: 0/30
+        D4_hold_GlMM_T6          S2 7.0 S3 7.0  runs with S3 < S2: 0/30
+        D5_hold_Gl_all           S2 7.0 S3 7.0  runs with S3 < S2: 0/30
+B00014 REPORT loser (defender) Aisling S2 15 S3 13
+        default                  S2 8.0 S3 8.0  runs with S3 < S2: 0/30
+        comp_front_hp            S2 8.0 S3 8.0  runs with S3 < S2: 0/30
+        comp_hp_limited          S2 8.0 S3 8.0  runs with S3 < S2: 0/30
+        pool_side                S2 11.0 S3 11.0  runs with S3 < S2: 0/30
+        pool_stack               S2 8.0 S3 8.0  runs with S3 < S2: 0/30
+        pool_L_diag              S2 12.0 S3 12.0  runs with S3 < S2: 0/30
+        amb_redirect             S2 8.0 S3 8.0  runs with S3 < S2: 0/30
+        no_troop_skills          S2 11.0 S3 11.0  runs with S3 < S2: 0/30
+        no_kits                  S2 0.0 S3 0.0  runs with S3 < S2: 0/30
+        D2_no_joiners            S2 11.0 S3 11.0  runs with S3 < S2: 0/30
+        W7_no_passive_stat_rows  S2 6.0 S3 6.0  runs with S3 < S2: 0/30
+        W5_no_ambusher_damage    S2 8.0 S3 8.0  runs with S3 < S2: 0/30
+        W1_ae_spread_count       S2 10.0 S3 10.0  runs with S3 < S2: 0/30
+        W2_ae_spread_equal       S2 11.0 S3 11.0  runs with S3 < S2: 0/30
+        W3_ae_full_each_class    S2 40.0 S3 40.0  runs with S3 < S2: 0/30
+        W4_all_spread_count      S2 49.5 S3 49.5  runs with S3 < S2: 0/30
+        W6_W1_plus_no_amb        S2 9.0 S3 9.0  runs with S3 < S2: 0/30
+        W8_W1_plus_no_stat_rows  S2 8.0 S3 8.0  runs with S3 < S2: 0/30
+        W9_W4_plus_no_stat_rows  S2 17.5 S3 17.5  runs with S3 < S2: 0/30
+        W11_W1_plus_hold_GlMM    S2 9.0 S3 9.0  runs with S3 < S2: 0/30
+        W10_W4_plus_hold_GlMM    S2 19.5 S3 19.5  runs with S3 < S2: 0/30
+        D1_all_tiers_T10         S2 8.0 S3 8.0  runs with S3 < S2: 0/30
+        D3_all_tiers_T12         S2 8.0 S3 8.0  runs with S3 < S2: 0/30
+        D4_hold_GlMM_T6          S2 8.0 S3 8.0  runs with S3 < S2: 0/30
+        D5_hold_Gl_all           S2 8.0 S3 8.0  runs with S3 < S2: 0/30
+B00022 REPORT loser (defender) Aisling S2 14 S3 6
+        default                  S2 13.0 S3 13.0  runs with S3 < S2: 0/30
+        comp_front_hp            S2 13.0 S3 13.0  runs with S3 < S2: 0/30
+        comp_hp_limited          S2 13.0 S3 13.0  runs with S3 < S2: 0/30
+        pool_side                S2 19.0 S3 19.0  runs with S3 < S2: 0/30
+        pool_stack               S2 14.0 S3 14.0  runs with S3 < S2: 0/30
+        pool_L_diag              S2 23.0 S3 23.0  runs with S3 < S2: 0/30
+        amb_redirect             S2 13.0 S3 13.0  runs with S3 < S2: 0/30
+        no_troop_skills          S2 19.0 S3 19.0  runs with S3 < S2: 0/30
+        no_kits                  S2 0.0 S3 0.0  runs with S3 < S2: 0/30
+        D2_no_joiners            S2 13.0 S3 13.0  runs with S3 < S2: 0/30
+        W7_no_passive_stat_rows  S2 9.5 S3 9.5  runs with S3 < S2: 0/30
+        W5_no_ambusher_damage    S2 12.0 S3 12.0  runs with S3 < S2: 0/30
+        W1_ae_spread_count       S2 34.5 S3 34.5  runs with S3 < S2: 0/30
+        W2_ae_spread_equal       S2 41.5 S3 41.5  runs with S3 < S2: 0/30
+        W3_ae_full_each_class    S2 27.5 S3 27.5  runs with S3 < S2: 0/30
+        W4_all_spread_count      S2 63.5 S3 63.5  runs with S3 < S2: 0/30
+        W6_W1_plus_no_amb        S2 16.0 S3 16.0  runs with S3 < S2: 0/30
+        W8_W1_plus_no_stat_rows  S2 14.0 S3 14.0  runs with S3 < S2: 0/30
+        W9_W4_plus_no_stat_rows  S2 69.0 S3 69.0  runs with S3 < S2: 0/30
+        W11_W1_plus_hold_GlMM    S2 14.0 S3 14.0  runs with S3 < S2: 0/30
+        W10_W4_plus_hold_GlMM    S2 25.5 S3 25.5  runs with S3 < S2: 0/30
+        D1_all_tiers_T10         S2 14.0 S3 14.0  runs with S3 < S2: 0/30
+        D3_all_tiers_T12         S2 13.0 S3 13.0  runs with S3 < S2: 0/30
+        D4_hold_GlMM_T6          S2 13.0 S3 13.0  runs with S3 < S2: 0/30
+        D5_hold_Gl_all           S2 13.0 S3 13.0  runs with S3 < S2: 0/30
+B00023 REPORT loser (defender) Aisling S2 20 S3 7
+        default                  S2 13.0 S3 13.0  runs with S3 < S2: 0/30
+        comp_front_hp            S2 13.0 S3 13.0  runs with S3 < S2: 0/30
+        comp_hp_limited          S2 12.0 S3 12.0  runs with S3 < S2: 0/30
+        pool_side                S2 19.0 S3 19.0  runs with S3 < S2: 0/30
+        pool_stack               S2 13.0 S3 13.0  runs with S3 < S2: 0/30
+        pool_L_diag              S2 22.0 S3 22.0  runs with S3 < S2: 0/30
+        amb_redirect             S2 13.0 S3 13.0  runs with S3 < S2: 0/30
+        no_troop_skills          S2 18.0 S3 18.0  runs with S3 < S2: 0/30
+        no_kits                  S2 0.0 S3 0.0  runs with S3 < S2: 0/30
+        D2_no_joiners            S2 11.0 S3 11.0  runs with S3 < S2: 0/30
+        W7_no_passive_stat_rows  S2 9.0 S3 9.0  runs with S3 < S2: 0/30
+        W5_no_ambusher_damage    S2 11.5 S3 11.5  runs with S3 < S2: 0/30
+        W1_ae_spread_count       S2 23.0 S3 23.0  runs with S3 < S2: 0/30
+        W2_ae_spread_equal       S2 23.0 S3 23.0  runs with S3 < S2: 0/30
+        W3_ae_full_each_class    S2 23.0 S3 23.0  runs with S3 < S2: 0/30
+        W4_all_spread_count      S2 53.5 S3 53.5  runs with S3 < S2: 0/30
+        W6_W1_plus_no_amb        S2 15.0 S3 15.0  runs with S3 < S2: 0/30
+        W8_W1_plus_no_stat_rows  S2 13.5 S3 13.5  runs with S3 < S2: 0/30
+        W9_W4_plus_no_stat_rows  S2 52.5 S3 52.5  runs with S3 < S2: 0/30
+        W11_W1_plus_hold_GlMM    S2 14.0 S3 14.0  runs with S3 < S2: 0/30
+        W10_W4_plus_hold_GlMM    S2 27.0 S3 27.0  runs with S3 < S2: 0/30
+        D1_all_tiers_T10         S2 13.0 S3 13.0  runs with S3 < S2: 0/30
+        D3_all_tiers_T12         S2 13.0 S3 13.0  runs with S3 < S2: 0/30
+        D4_hold_GlMM_T6          S2 13.0 S3 13.0  runs with S3 < S2: 0/30
+        D5_hold_Gl_all           S2 13.0 S3 13.0  runs with S3 < S2: 0/30
+B00024 REPORT loser (defender) Aisling S2 16 S3 9
+        default                  S2 11.0 S3 11.0  runs with S3 < S2: 0/30
+        comp_front_hp            S2 11.0 S3 11.0  runs with S3 < S2: 0/30
+        comp_hp_limited          S2 11.0 S3 11.0  runs with S3 < S2: 0/30
+        pool_side                S2 14.0 S3 14.0  runs with S3 < S2: 0/30
+        pool_stack               S2 11.0 S3 11.0  runs with S3 < S2: 0/30
+        pool_L_diag              S2 16.0 S3 16.0  runs with S3 < S2: 0/30
+        amb_redirect             S2 11.0 S3 11.0  runs with S3 < S2: 0/30
+        no_troop_skills          S2 15.0 S3 15.0  runs with S3 < S2: 0/30
+        no_kits                  S2 0.0 S3 0.0  runs with S3 < S2: 0/30
+        D2_no_joiners            S2 10.0 S3 10.0  runs with S3 < S2: 0/30
+        W7_no_passive_stat_rows  S2 7.0 S3 7.0  runs with S3 < S2: 0/30
+        W5_no_ambusher_damage    S2 10.0 S3 10.0  runs with S3 < S2: 0/30
+        W1_ae_spread_count       S2 16.5 S3 16.5  runs with S3 < S2: 0/30
+        W2_ae_spread_equal       S2 16.0 S3 16.0  runs with S3 < S2: 0/30
+        W3_ae_full_each_class    S2 16.0 S3 16.0  runs with S3 < S2: 0/30
+        W4_all_spread_count      S2 91.0 S3 91.0  runs with S3 < S2: 0/30
+        W6_W1_plus_no_amb        S2 15.0 S3 15.0  runs with S3 < S2: 0/30
+        W8_W1_plus_no_stat_rows  S2 10.0 S3 10.0  runs with S3 < S2: 0/30
+        W9_W4_plus_no_stat_rows  S2 34.5 S3 34.5  runs with S3 < S2: 0/30
+        W11_W1_plus_hold_GlMM    S2 13.0 S3 13.0  runs with S3 < S2: 0/30
+        W10_W4_plus_hold_GlMM    S2 25.0 S3 25.0  runs with S3 < S2: 0/30
+        D1_all_tiers_T10         S2 11.0 S3 11.0  runs with S3 < S2: 0/30
+        D3_all_tiers_T12         S2 11.0 S3 11.0  runs with S3 < S2: 0/30
+        D4_hold_GlMM_T6          S2 12.0 S3 12.0  runs with S3 < S2: 0/30
+        D5_hold_Gl_all           S2 12.0 S3 12.0  runs with S3 < S2: 0/30
+B00025 REPORT loser (defender) Aisling S2 20 S3 6
+        default                  S2 15.0 S3 15.0  runs with S3 < S2: 0/30
+        comp_front_hp            S2 15.0 S3 15.0  runs with S3 < S2: 0/30
+        comp_hp_limited          S2 14.0 S3 14.0  runs with S3 < S2: 0/30
+        pool_side                S2 25.0 S3 25.0  runs with S3 < S2: 0/30
+        pool_stack               S2 13.0 S3 13.0  runs with S3 < S2: 0/30
+        pool_L_diag              S2 29.0 S3 29.0  runs with S3 < S2: 0/30
+        amb_redirect             S2 16.0 S3 16.0  runs with S3 < S2: 0/30
+        no_troop_skills          S2 22.0 S3 22.0  runs with S3 < S2: 0/30
+        no_kits                  S2 0.0 S3 0.0  runs with S3 < S2: 0/30
+        D2_no_joiners            S2 13.5 S3 13.5  runs with S3 < S2: 0/30
+        W7_no_passive_stat_rows  S2 11.0 S3 11.0  runs with S3 < S2: 0/30
+        W5_no_ambusher_damage    S2 14.0 S3 14.0  runs with S3 < S2: 0/30
+        W1_ae_spread_count       S2 39.0 S3 39.0  runs with S3 < S2: 0/30
+        W2_ae_spread_equal       S2 26.0 S3 26.0  runs with S3 < S2: 0/30
+        W3_ae_full_each_class    S2 25.0 S3 25.0  runs with S3 < S2: 0/30
+        W4_all_spread_count      S2 53.5 S3 53.5  runs with S3 < S2: 0/30
+        W6_W1_plus_no_amb        S2 18.0 S3 18.0  runs with S3 < S2: 0/30
+        W8_W1_plus_no_stat_rows  S2 14.0 S3 14.0  runs with S3 < S2: 0/30
+        W9_W4_plus_no_stat_rows  S2 83.5 S3 83.5  runs with S3 < S2: 0/30
+        W11_W1_plus_hold_GlMM    S2 17.0 S3 17.0  runs with S3 < S2: 0/30
+        W10_W4_plus_hold_GlMM    S2 28.0 S3 28.0  runs with S3 < S2: 0/30
+        D1_all_tiers_T10         S2 16.0 S3 16.0  runs with S3 < S2: 0/30
+        D3_all_tiers_T12         S2 15.0 S3 15.0  runs with S3 < S2: 0/30
+        D4_hold_GlMM_T6          S2 16.0 S3 16.0  runs with S3 < S2: 0/30
+        D5_hold_Gl_all           S2 15.5 S3 15.5  runs with S3 < S2: 0/30
+B00026 REPORT loser (defender) Aisling S2 23 S3 9
+        default                  S2 15.0 S3 15.0  runs with S3 < S2: 0/30
+        comp_front_hp            S2 15.0 S3 15.0  runs with S3 < S2: 0/30
+        comp_hp_limited          S2 14.5 S3 14.5  runs with S3 < S2: 0/30
+        pool_side                S2 20.0 S3 20.0  runs with S3 < S2: 0/30
+        pool_stack               S2 13.0 S3 13.0  runs with S3 < S2: 0/30
+        pool_L_diag              S2 23.5 S3 23.5  runs with S3 < S2: 0/30
+        amb_redirect             S2 15.0 S3 15.0  runs with S3 < S2: 0/30
+        no_troop_skills          S2 22.0 S3 22.0  runs with S3 < S2: 0/30
+        no_kits                  S2 0.0 S3 0.0  runs with S3 < S2: 0/30
+        D2_no_joiners            S2 12.0 S3 12.0  runs with S3 < S2: 0/30
+        W7_no_passive_stat_rows  S2 9.0 S3 9.0  runs with S3 < S2: 0/30
+        W5_no_ambusher_damage    S2 14.0 S3 14.0  runs with S3 < S2: 0/30
+        W1_ae_spread_count       S2 25.0 S3 25.0  runs with S3 < S2: 0/30
+        W2_ae_spread_equal       S2 19.0 S3 19.0  runs with S3 < S2: 0/30
+        W3_ae_full_each_class    S2 19.0 S3 19.0  runs with S3 < S2: 0/30
+        W4_all_spread_count      S2 128.0 S3 128.0  runs with S3 < S2: 0/30
+        W6_W1_plus_no_amb        S2 24.0 S3 24.0  runs with S3 < S2: 0/30
+        W8_W1_plus_no_stat_rows  S2 13.5 S3 13.5  runs with S3 < S2: 0/30
+        W9_W4_plus_no_stat_rows  S2 28.0 S3 28.0  runs with S3 < S2: 0/30
+        W11_W1_plus_hold_GlMM    S2 18.0 S3 18.0  runs with S3 < S2: 0/30
+        W10_W4_plus_hold_GlMM    S2 38.0 S3 38.0  runs with S3 < S2: 0/30
+        D1_all_tiers_T10         S2 15.0 S3 15.0  runs with S3 < S2: 0/30
+        D3_all_tiers_T12         S2 15.0 S3 15.0  runs with S3 < S2: 0/30
+        D4_hold_GlMM_T6          S2 16.0 S3 16.0  runs with S3 < S2: 0/30
+        D5_hold_Gl_all           S2 16.0 S3 16.0  runs with S3 < S2: 0/30
+B00012 REPORT loser (attacker) Aisling S2 6 S3 4
+        default                  S2 6.0 S3 6.0  runs with S3 < S2: 0/30
+        comp_front_hp            S2 6.0 S3 6.0  runs with S3 < S2: 0/30
+        comp_hp_limited          S2 6.0 S3 6.0  runs with S3 < S2: 0/30
+        pool_side                S2 9.0 S3 9.0  runs with S3 < S2: 0/30
+        pool_stack               S2 5.0 S3 5.0  runs with S3 < S2: 0/30
+        pool_L_diag              S2 9.0 S3 9.0  runs with S3 < S2: 0/30
+        amb_redirect             S2 6.0 S3 6.0  runs with S3 < S2: 0/30
+        no_troop_skills          S2 9.0 S3 9.0  runs with S3 < S2: 0/30
+        no_kits                  S2 0.0 S3 0.0  runs with S3 < S2: 0/30
+        D2_no_joiners            S2 8.0 S3 8.0  runs with S3 < S2: 0/30
+        W7_no_passive_stat_rows  S2 7.0 S3 7.0  runs with S3 < S2: 0/30
+        W5_no_ambusher_damage    S2 6.0 S3 6.0  runs with S3 < S2: 0/30
+        W1_ae_spread_count       S2 6.0 S3 6.0  runs with S3 < S2: 0/30
+        W2_ae_spread_equal       S2 6.0 S3 6.0  runs with S3 < S2: 0/30
+        W3_ae_full_each_class    S2 6.0 S3 6.0  runs with S3 < S2: 0/30
+        W4_all_spread_count      S2 7.0 S3 7.0  runs with S3 < S2: 0/30
+        W6_W1_plus_no_amb        S2 6.0 S3 6.0  runs with S3 < S2: 0/30
+        W8_W1_plus_no_stat_rows  S2 8.0 S3 8.0  runs with S3 < S2: 0/30
+        W9_W4_plus_no_stat_rows  S2 10.0 S3 10.0  runs with S3 < S2: 0/30
+        W11_W1_plus_hold_GlMM    S2 7.0 S3 7.0  runs with S3 < S2: 0/30
+        W10_W4_plus_hold_GlMM    S2 7.0 S3 7.0  runs with S3 < S2: 0/30
+        D1_all_tiers_T10         S2 6.5 S3 6.5  runs with S3 < S2: 0/30
+        D3_all_tiers_T12         S2 6.0 S3 6.0  runs with S3 < S2: 0/30
+        D4_hold_GlMM_T6          S2 7.0 S3 7.0  runs with S3 < S2: 0/30
+        D5_hold_Gl_all           S2 6.5 S3 6.5  runs with S3 < S2: 0/30
+
+TABLE 7: troops killed per turn, averaged over the battle (report: troops - survivors over the S2 window's middle turn; lab: median over runs)
+B00009 REPORT rally kills   27,694/turn, garrison kills   24,247/turn (turn 67)
+        default                  rally kills   50,669/turn, garrison kills   91,306/turn (median turns 19.5)
+        comp_front_hp            rally kills   50,669/turn, garrison kills   91,306/turn (median turns 19.5)
+        comp_hp_limited          rally kills   41,112/turn, garrison kills   88,964/turn (median turns 20.0)
+        pool_side                rally kills   34,569/turn, garrison kills   71,172/turn (median turns 25.0)
+        pool_stack               rally kills   70,328/turn, garrison kills   80,877/turn (median turns 19.5)
+        pool_L_diag              rally kills   28,975/turn, garrison kills   65,900/turn (median turns 27.0)
+        amb_redirect             rally kills   50,553/turn, garrison kills   86,846/turn (median turns 20.5)
+        no_troop_skills          rally kills   30,146/turn, garrison kills   74,137/turn (median turns 24.0)
+        no_kits                  rally kills   30,760/turn, garrison kills   54,760/turn (median turns 32.5)
+        D2_no_joiners            rally kills   32,959/turn, garrison kills   69,803/turn (median turns 25.5)
+        W7_no_passive_stat_rows  rally kills   47,374/turn, garrison kills  118,619/turn (median turns 15.0)
+        W5_no_ambusher_damage    rally kills   41,088/turn, garrison kills   98,849/turn (median turns 18.0)
+        W1_ae_spread_count       rally kills   46,309/turn, garrison kills   74,137/turn (median turns 24.0)
+        W2_ae_spread_equal       rally kills   49,352/turn, garrison kills   77,360/turn (median turns 23.0)
+        W3_ae_full_each_class    rally kills   36,971/turn, garrison kills   75,749/turn (median turns 22.5)
+        W4_all_spread_count      rally kills   12,669/turn, garrison kills   11,838/turn (median turns 131.0)
+        W6_W1_plus_no_amb        rally kills   44,271/turn, garrison kills   84,728/turn (median turns 21.0)
+        W8_W1_plus_no_stat_rows  rally kills   44,428/turn, garrison kills  104,664/turn (median turns 17.0)
+        W9_W4_plus_no_stat_rows  rally kills   29,867/turn, garrison kills   59,310/turn (median turns 30.0)
+        W11_W1_plus_hold_GlMM    rally kills   45,350/turn, garrison kills   80,877/turn (median turns 22.0)
+        W10_W4_plus_hold_GlMM    rally kills   32,791/turn, garrison kills   53,125/turn (median turns 33.5)
+        D1_all_tiers_T10         rally kills   53,752/turn, garrison kills   84,728/turn (median turns 21.0)
+        D3_all_tiers_T12         rally kills   52,825/turn, garrison kills   88,964/turn (median turns 20.0)
+        D4_hold_GlMM_T6          rally kills   41,813/turn, garrison kills   84,728/turn (median turns 21.0)
+        D5_hold_Gl_all           rally kills   40,904/turn, garrison kills   84,728/turn (median turns 21.0)
+B00014 REPORT rally kills   38,680/turn, garrison kills   29,244/turn (turn 46)
+        default                  rally kills   33,918/turn, garrison kills   77,311/turn (median turns 24.0)
+        comp_front_hp            rally kills   33,918/turn, garrison kills   77,311/turn (median turns 24.0)
+        comp_hp_limited          rally kills   31,348/turn, garrison kills   74,219/turn (median turns 25.0)
+        pool_side                rally kills   24,464/turn, garrison kills   54,573/turn (median turns 34.0)
+        pool_stack               rally kills   35,618/turn, garrison kills   77,311/turn (median turns 24.0)
+        pool_L_diag              rally kills   20,799/turn, garrison kills   50,148/turn (median turns 37.0)
+        amb_redirect             rally kills   33,998/turn, garrison kills   77,311/turn (median turns 24.0)
+        no_troop_skills          rally kills   21,921/turn, garrison kills   53,013/turn (median turns 35.0)
+        no_kits                  rally kills   43,397/turn, garrison kills   34,319/turn (median turns 39.0)
+        D2_no_joiners            rally kills   36,129/turn, garrison kills   56,226/turn (median turns 33.0)
+        W7_no_passive_stat_rows  rally kills   93,647/turn, garrison kills   67,659/turn (median turns 18.5)
+        W5_no_ambusher_damage    rally kills   31,312/turn, garrison kills   77,311/turn (median turns 24.0)
+        W1_ae_spread_count       rally kills   37,024/turn, garrison kills   61,849/turn (median turns 30.0)
+        W2_ae_spread_equal       rally kills   36,109/turn, garrison kills   56,226/turn (median turns 33.0)
+        W3_ae_full_each_class    rally kills   10,392/turn, garrison kills   14,592/turn (median turns 121.5)
+        W4_all_spread_count      rally kills    8,288/turn, garrison kills   12,412/turn (median turns 149.5)
+        W6_W1_plus_no_amb        rally kills   40,538/turn, garrison kills   63,982/turn (median turns 29.0)
+        W8_W1_plus_no_stat_rows  rally kills   72,654/turn, garrison kills   55,277/turn (median turns 24.5)
+        W9_W4_plus_no_stat_rows  rally kills   33,583/turn, garrison kills   19,889/turn (median turns 53.0)
+        W11_W1_plus_hold_GlMM    rally kills   35,187/turn, garrison kills   66,267/turn (median turns 28.0)
+        W10_W4_plus_hold_GlMM    rally kills   23,911/turn, garrison kills   31,239/turn (median turns 58.5)
+        D1_all_tiers_T10         rally kills   33,812/turn, garrison kills   77,311/turn (median turns 24.0)
+        D3_all_tiers_T12         rally kills   34,292/turn, garrison kills   77,311/turn (median turns 24.0)
+        D4_hold_GlMM_T6          rally kills   31,038/turn, garrison kills   71,364/turn (median turns 26.0)
+        D5_hold_Gl_all           rally kills   31,133/turn, garrison kills   71,364/turn (median turns 26.0)
+B00016 REPORT (no turn count) rally killed 1,526,560 garrison killed 441,865
+        default                  rally kills   26,839/turn, garrison kills   51,651/turn (median turns 30.0)
+        comp_front_hp            rally kills   26,839/turn, garrison kills   51,651/turn (median turns 30.0)
+        comp_hp_limited          rally kills   27,831/turn, garrison kills   55,340/turn (median turns 28.0)
+        pool_side                rally kills   18,303/turn, garrison kills   26,716/turn (median turns 58.0)
+        pool_stack               rally kills   36,952/turn, garrison kills   64,564/turn (median turns 24.0)
+        pool_L_diag              rally kills   13,321/turn, garrison kills   20,800/turn (median turns 74.0)
+        amb_redirect             rally kills   26,018/turn, garrison kills   49,204/turn (median turns 31.5)
+        no_troop_skills          rally kills   22,640/turn, garrison kills   48,423/turn (median turns 32.0)
+        no_kits                  rally kills   15,075/turn, garrison kills   25,409/turn (median turns 61.0)
+        D2_no_joiners            rally kills   18,519/turn, garrison kills   30,991/turn (median turns 50.0)
+        W7_no_passive_stat_rows  rally kills   58,714/turn, garrison kills   38,387/turn (median turns 26.0)
+        W5_no_ambusher_damage    rally kills   27,685/turn, garrison kills   59,597/turn (median turns 26.0)
+        W1_ae_spread_count       rally kills   17,128/turn, garrison kills   32,969/turn (median turns 47.0)
+        W2_ae_spread_equal       rally kills   15,806/turn, garrison kills   22,136/turn (median turns 66.5)
+        W3_ae_full_each_class    rally kills   13,257/turn, garrison kills   19,206/turn (median turns 73.0)
+        W4_all_spread_count      rally kills    9,162/turn, garrison kills   32,282/turn (median turns 48.0)
+        W6_W1_plus_no_amb        rally kills   27,478/turn, garrison kills   47,689/turn (median turns 32.5)
+        W8_W1_plus_no_stat_rows  rally kills   41,831/turn, garrison kills   29,827/turn (median turns 34.0)
+        W9_W4_plus_no_stat_rows  rally kills   11,594/turn, garrison kills   21,374/turn (median turns 72.5)
+        W11_W1_plus_hold_GlMM    rally kills   27,495/turn, garrison kills   49,204/turn (median turns 31.5)
+        W10_W4_plus_hold_GlMM    rally kills   15,219/turn, garrison kills   36,894/turn (median turns 42.0)
+        D1_all_tiers_T10         rally kills   28,170/turn, garrison kills   43,042/turn (median turns 36.0)
+        D3_all_tiers_T12         rally kills   29,647/turn, garrison kills   49,985/turn (median turns 31.0)
+        D4_hold_GlMM_T6          rally kills   27,154/turn, garrison kills   52,542/turn (median turns 29.5)
+        D5_hold_Gl_all           rally kills   27,068/turn, garrison kills   52,542/turn (median turns 29.5)
+B00022 REPORT rally kills   34,853/turn, garrison kills   18,340/turn (turn 43)
+        default                  rally kills   23,542/turn, garrison kills   46,387/turn (median turns 40.0)
+        comp_front_hp            rally kills   23,542/turn, garrison kills   46,387/turn (median turns 40.0)
+        comp_hp_limited          rally kills   20,421/turn, garrison kills   47,576/turn (median turns 39.0)
+        pool_side                rally kills   16,641/turn, garrison kills   31,991/turn (median turns 58.0)
+        pool_stack               rally kills   34,061/turn, garrison kills   42,136/turn (median turns 42.0)
+        pool_L_diag              rally kills   14,974/turn, garrison kills   26,507/turn (median turns 70.0)
+        amb_redirect             rally kills   23,444/turn, garrison kills   46,387/turn (median turns 40.0)
+        no_troop_skills          rally kills   14,243/turn, garrison kills   31,449/turn (median turns 59.0)
+        no_kits                  rally kills   28,277/turn, garrison kills   27,210/turn (median turns 52.0)
+        D2_no_joiners            rally kills   25,386/turn, garrison kills   46,387/turn (median turns 40.0)
+        W7_no_passive_stat_rows  rally kills   50,817/turn, garrison kills   40,070/turn (median turns 29.5)
+        W5_no_ambusher_damage    rally kills   20,643/turn, garrison kills   51,541/turn (median turns 36.0)
+        W1_ae_spread_count       rally kills    9,925/turn, garrison kills   17,110/turn (median turns 105.0)
+        W2_ae_spread_equal       rally kills   10,455/turn, garrison kills   12,805/turn (median turns 126.5)
+        W3_ae_full_each_class    rally kills   17,954/turn, garrison kills   11,452/turn (median turns 83.5)
+        W4_all_spread_count      rally kills    4,433/turn, garrison kills    9,689/turn (median turns 191.5)
+        W6_W1_plus_no_amb        rally kills   20,626/turn, garrison kills   38,656/turn (median turns 48.0)
+        W8_W1_plus_no_stat_rows  rally kills   34,566/turn, garrison kills   27,675/turn (median turns 43.5)
+        W9_W4_plus_no_stat_rows  rally kills    6,636/turn, garrison kills    7,217/turn (median turns 208.0)
+        W11_W1_plus_hold_GlMM    rally kills   22,307/turn, garrison kills   43,150/turn (median turns 43.0)
+        W10_W4_plus_hold_GlMM    rally kills   12,076/turn, garrison kills   23,943/turn (median turns 77.5)
+        D1_all_tiers_T10         rally kills   23,811/turn, garrison kills   44,178/turn (median turns 42.0)
+        D3_all_tiers_T12         rally kills   24,292/turn, garrison kills   45,821/turn (median turns 40.5)
+        D4_hold_GlMM_T6          rally kills   20,730/turn, garrison kills   46,387/turn (median turns 40.0)
+        D5_hold_Gl_all           rally kills   20,878/turn, garrison kills   46,387/turn (median turns 40.0)
+B00023 REPORT rally kills   30,320/turn, garrison kills   12,629/turn (turn 61)
+        default                  rally kills   24,254/turn, garrison kills   47,576/turn (median turns 39.0)
+        comp_front_hp            rally kills   24,254/turn, garrison kills   47,576/turn (median turns 39.0)
+        comp_hp_limited          rally kills   21,274/turn, garrison kills   48,828/turn (median turns 38.0)
+        pool_side                rally kills   17,930/turn, garrison kills   31,991/turn (median turns 58.0)
+        pool_stack               rally kills   30,283/turn, garrison kills   47,576/turn (median turns 39.0)
+        pool_L_diag              rally kills   15,169/turn, garrison kills   27,903/turn (median turns 66.5)
+        amb_redirect             rally kills   24,284/turn, garrison kills   47,576/turn (median turns 39.0)
+        no_troop_skills          rally kills   13,923/turn, garrison kills   33,736/turn (median turns 55.0)
+        no_kits                  rally kills   28,916/turn, garrison kills   43,150/turn (median turns 43.0)
+        D2_no_joiners            rally kills   30,717/turn, garrison kills   53,013/turn (median turns 35.0)
+        W7_no_passive_stat_rows  rally kills   54,987/turn, garrison kills   68,721/turn (median turns 27.0)
+        W5_no_ambusher_damage    rally kills   21,144/turn, garrison kills   52,277/turn (median turns 35.5)
+        W1_ae_spread_count       rally kills   16,127/turn, garrison kills   26,512/turn (median turns 70.0)
+        W2_ae_spread_equal       rally kills   26,050/turn, garrison kills   13,177/turn (median turns 71.0)
+        W3_ae_full_each_class    rally kills   26,805/turn, garrison kills    9,795/turn (median turns 69.0)
+        W4_all_spread_count      rally kills    5,162/turn, garrison kills   11,490/turn (median turns 161.5)
+        W6_W1_plus_no_amb        rally kills   22,937/turn, garrison kills   40,336/turn (median turns 46.0)
+        W8_W1_plus_no_stat_rows  rally kills   43,524/turn, garrison kills   32,582/turn (median turns 41.5)
+        W9_W4_plus_no_stat_rows  rally kills    7,410/turn, garrison kills   10,436/turn (median turns 158.5)
+        W11_W1_plus_hold_GlMM    rally kills   23,039/turn, garrison kills   43,664/turn (median turns 42.5)
+        W10_W4_plus_hold_GlMM    rally kills   13,109/turn, garrison kills   22,907/turn (median turns 81.0)
+        D1_all_tiers_T10         rally kills   24,666/turn, garrison kills   47,576/turn (median turns 39.0)
+        D3_all_tiers_T12         rally kills   24,876/turn, garrison kills   47,576/turn (median turns 39.0)
+        D4_hold_GlMM_T6          rally kills   21,345/turn, garrison kills   46,387/turn (median turns 40.0)
+        D5_hold_Gl_all           rally kills   21,212/turn, garrison kills   46,981/turn (median turns 39.5)
+B00024 REPORT rally kills   36,906/turn, garrison kills   18,666/turn (turn 49)
+        default                  rally kills   30,340/turn, garrison kills   56,226/turn (median turns 33.0)
+        comp_front_hp            rally kills   30,340/turn, garrison kills   56,226/turn (median turns 33.0)
+        comp_hp_limited          rally kills   29,713/turn, garrison kills   56,226/turn (median turns 33.0)
+        pool_side                rally kills   24,369/turn, garrison kills   43,150/turn (median turns 42.5)
+        pool_stack               rally kills   31,441/turn, garrison kills   56,226/turn (median turns 33.0)
+        pool_L_diag              rally kills   20,839/turn, garrison kills   37,488/turn (median turns 49.0)
+        amb_redirect             rally kills   30,673/turn, garrison kills   56,226/turn (median turns 33.0)
+        no_troop_skills          rally kills   18,961/turn, garrison kills   39,478/turn (median turns 47.0)
+        no_kits                  rally kills   28,652/turn, garrison kills   54,573/turn (median turns 34.0)
+        D2_no_joiners            rally kills   29,701/turn, garrison kills   61,849/turn (median turns 30.0)
+        W7_no_passive_stat_rows  rally kills   47,663/turn, garrison kills   80,673/turn (median turns 23.0)
+        W5_no_ambusher_damage    rally kills   29,859/turn, garrison kills   57,983/turn (median turns 32.0)
+        W1_ae_spread_count       rally kills   29,738/turn, garrison kills   35,695/turn (median turns 50.5)
+        W2_ae_spread_equal       rally kills   36,168/turn, garrison kills   30,175/turn (median turns 49.0)
+        W3_ae_full_each_class    rally kills   37,675/turn, garrison kills   19,701/turn (median turns 48.0)
+        W4_all_spread_count      rally kills    5,556/turn, garrison kills    5,645/turn (median turns 273.5)
+        W6_W1_plus_no_amb        rally kills   34,780/turn, garrison kills   37,210/turn (median turns 47.0)
+        W8_W1_plus_no_stat_rows  rally kills   45,164/turn, garrison kills   60,851/turn (median turns 30.0)
+        W9_W4_plus_no_stat_rows  rally kills   10,667/turn, garrison kills   15,110/turn (median turns 105.0)
+        W11_W1_plus_hold_GlMM    rally kills   33,854/turn, garrison kills   47,576/turn (median turns 39.0)
+        W10_W4_plus_hold_GlMM    rally kills   23,795/turn, garrison kills   18,362/turn (median turns 75.0)
+        D1_all_tiers_T10         rally kills   30,448/turn, garrison kills   56,226/turn (median turns 33.0)
+        D3_all_tiers_T12         rally kills   30,380/turn, garrison kills   56,226/turn (median turns 33.0)
+        D4_hold_GlMM_T6          rally kills   29,308/turn, garrison kills   51,541/turn (median turns 36.0)
+        D5_hold_Gl_all           rally kills   29,246/turn, garrison kills   51,541/turn (median turns 36.0)
+B00025 REPORT rally kills   30,320/turn, garrison kills   12,890/turn (turn 61)
+        default                  rally kills   23,133/turn, garrison kills   39,478/turn (median turns 47.0)
+        comp_front_hp            rally kills   23,133/turn, garrison kills   39,478/turn (median turns 47.0)
+        comp_hp_limited          rally kills   20,452/turn, garrison kills   42,170/turn (median turns 44.0)
+        pool_side                rally kills   17,394/turn, garrison kills   24,740/turn (median turns 75.0)
+        pool_stack               rally kills   23,467/turn, garrison kills   46,387/turn (median turns 40.0)
+        pool_L_diag              rally kills   14,608/turn, garrison kills   20,848/turn (median turns 89.0)
+        amb_redirect             rally kills   22,930/turn, garrison kills   38,656/turn (median turns 48.0)
+        no_troop_skills          rally kills   13,319/turn, garrison kills   28,113/turn (median turns 66.0)
+        no_kits                  rally kills   28,877/turn, garrison kills   33,736/turn (median turns 55.0)
+        D2_no_joiners            rally kills   30,923/turn, garrison kills   44,717/turn (median turns 41.5)
+        W7_no_passive_stat_rows  rally kills   56,046/turn, garrison kills   40,335/turn (median turns 33.0)
+        W5_no_ambusher_damage    rally kills   20,593/turn, garrison kills   44,178/turn (median turns 42.0)
+        W1_ae_spread_count       rally kills    9,684/turn, garrison kills   15,334/turn (median turns 117.5)
+        W2_ae_spread_equal       rally kills   23,712/turn, garrison kills   10,713/turn (median turns 78.0)
+        W3_ae_full_each_class    rally kills   24,178/turn, garrison kills    8,265/turn (median turns 76.5)
+        W4_all_spread_count      rally kills    4,529/turn, garrison kills   11,419/turn (median turns 162.5)
+        W6_W1_plus_no_amb        rally kills   19,016/turn, garrison kills   33,736/turn (median turns 55.0)
+        W8_W1_plus_no_stat_rows  rally kills   43,524/turn, garrison kills   26,005/turn (median turns 42.5)
+        W9_W4_plus_no_stat_rows  rally kills    5,722/turn, garrison kills    7,379/turn (median turns 251.5)
+        W11_W1_plus_hold_GlMM    rally kills   21,199/turn, garrison kills   36,382/turn (median turns 51.0)
+        W10_W4_plus_hold_GlMM    rally kills   11,112/turn, garrison kills   21,959/turn (median turns 84.5)
+        D1_all_tiers_T10         rally kills   22,924/turn, garrison kills   38,656/turn (median turns 48.0)
+        D3_all_tiers_T12         rally kills   22,928/turn, garrison kills   40,336/turn (median turns 46.0)
+        D4_hold_GlMM_T6          rally kills   20,433/turn, garrison kills   38,656/turn (median turns 48.0)
+        D5_hold_Gl_all           rally kills   20,558/turn, garrison kills   39,067/turn (median turns 47.5)
+B00026 REPORT rally kills   26,422/turn, garrison kills   11,959/turn (turn 70)
+        default                  rally kills   28,363/turn, garrison kills   40,332/turn (median turns 46.0)
+        comp_front_hp            rally kills   28,363/turn, garrison kills   40,332/turn (median turns 46.0)
+        comp_hp_limited          rally kills   26,660/turn, garrison kills   41,697/turn (median turns 44.5)
+        pool_side                rally kills   29,352/turn, garrison kills   24,845/turn (median turns 62.0)
+        pool_stack               rally kills   28,020/turn, garrison kills   47,571/turn (median turns 39.0)
+        pool_L_diag              rally kills   25,863/turn, garrison kills   13,829/turn (median turns 71.5)
+        amb_redirect             rally kills   28,435/turn, garrison kills   40,332/turn (median turns 46.0)
+        no_troop_skills          rally kills   14,664/turn, garrison kills   27,284/turn (median turns 68.0)
+        no_kits                  rally kills   30,398/turn, garrison kills   43,146/turn (median turns 43.0)
+        D2_no_joiners            rally kills   33,083/turn, garrison kills   51,536/turn (median turns 36.0)
+        W7_no_passive_stat_rows  rally kills   42,468/turn, garrison kills   65,118/turn (median turns 28.5)
+        W5_no_ambusher_damage    rally kills   26,276/turn, garrison kills   43,146/turn (median turns 43.0)
+        W1_ae_spread_count       rally kills   24,655/turn, garrison kills   18,838/turn (median turns 75.0)
+        W2_ae_spread_equal       rally kills   32,441/turn, garrison kills   12,980/turn (median turns 57.0)
+        W3_ae_full_each_class    rally kills   32,441/turn, garrison kills   10,183/turn (median turns 57.0)
+        W4_all_spread_count      rally kills    3,369/turn, garrison kills    4,820/turn (median turns 385.0)
+        W6_W1_plus_no_amb        rally kills   24,469/turn, garrison kills   22,446/turn (median turns 72.0)
+        W8_W1_plus_no_stat_rows  rally kills   31,109/turn, garrison kills   45,278/turn (median turns 41.0)
+        W9_W4_plus_no_stat_rows  rally kills    9,186/turn, garrison kills   21,830/turn (median turns 85.0)
+        W11_W1_plus_hold_GlMM    rally kills   28,369/turn, garrison kills   34,045/turn (median turns 54.0)
+        W10_W4_plus_hold_GlMM    rally kills   15,805/turn, garrison kills   12,449/turn (median turns 114.0)
+        D1_all_tiers_T10         rally kills   28,204/turn, garrison kills   39,903/turn (median turns 46.5)
+        D3_all_tiers_T12         rally kills   28,086/turn, garrison kills   41,228/turn (median turns 45.0)
+        D4_hold_GlMM_T6          rally kills   26,103/turn, garrison kills   38,652/turn (median turns 48.0)
+        D5_hold_Gl_all           rally kills   26,149/turn, garrison kills   38,652/turn (median turns 48.0)
+B00002 REPORT rally kills   49,411/turn, garrison kills  123,666/turn (turn 13)
+        default                  rally kills   44,978/turn, garrison kills  107,177/turn (median turns 15.0)
+        comp_front_hp            rally kills   44,978/turn, garrison kills  107,177/turn (median turns 15.0)
+        comp_hp_limited          rally kills   38,484/turn, garrison kills   94,568/turn (median turns 17.0)
+        pool_side                rally kills   32,439/turn, garrison kills   84,614/turn (median turns 19.0)
+        pool_stack               rally kills   61,326/turn, garrison kills  133,972/turn (median turns 12.0)
+        pool_L_diag              rally kills   27,954/turn, garrison kills   76,555/turn (median turns 21.0)
+        amb_redirect             rally kills   44,687/turn, garrison kills  107,177/turn (median turns 15.0)
+        no_troop_skills          rally kills   31,693/turn, garrison kills   89,315/turn (median turns 18.0)
+        no_kits                  rally kills   23,813/turn, garrison kills   45,933/turn (median turns 35.0)
+        D2_no_joiners            rally kills   31,056/turn, garrison kills   91,941/turn (median turns 17.5)
+        W7_no_passive_stat_rows  rally kills   51,530/turn, garrison kills  100,479/turn (median turns 16.0)
+        W5_no_ambusher_damage    rally kills   39,334/turn, garrison kills  114,833/turn (median turns 14.0)
+        W1_ae_spread_count       rally kills   44,894/turn, garrison kills   94,568/turn (median turns 17.0)
+        W2_ae_spread_equal       rally kills   51,659/turn, garrison kills   89,315/turn (median turns 18.0)
+        W3_ae_full_each_class    rally kills   34,973/turn, garrison kills  111,005/turn (median turns 14.5)
+        W4_all_spread_count      rally kills   23,441/turn, garrison kills   60,688/turn (median turns 26.5)
+        W6_W1_plus_no_amb        rally kills   41,931/turn, garrison kills  107,177/turn (median turns 15.0)
+        W8_W1_plus_no_stat_rows  rally kills   53,901/turn, garrison kills   76,555/turn (median turns 20.5)
+        W9_W4_plus_no_stat_rows  rally kills   16,625/turn, garrison kills   23,881/turn (median turns 62.0)
+        W11_W1_plus_hold_GlMM    rally kills   38,666/turn, garrison kills   97,524/turn (median turns 16.5)
+        W10_W4_plus_hold_GlMM    rally kills   30,500/turn, garrison kills   78,469/turn (median turns 20.5)
+        D1_all_tiers_T10         rally kills   48,595/turn, garrison kills  107,177/turn (median turns 15.0)
+        D3_all_tiers_T12         rally kills   49,254/turn, garrison kills  107,177/turn (median turns 15.0)
+        D4_hold_GlMM_T6          rally kills   37,457/turn, garrison kills  100,479/turn (median turns 16.0)
+        D5_hold_Gl_all           rally kills   37,657/turn, garrison kills  107,177/turn (median turns 15.0)
+B00005 REPORT rally kills   25,795/turn, garrison kills  105,095/turn (turn 16)
+        default                  rally kills   32,994/turn, garrison kills  112,101/turn (median turns 15.0)
+        comp_front_hp            rally kills   32,994/turn, garrison kills  112,101/turn (median turns 15.0)
+        comp_hp_limited          rally kills   28,127/turn, garrison kills   98,913/turn (median turns 17.0)
+        pool_side                rally kills   23,044/turn, garrison kills   73,109/turn (median turns 23.0)
+        pool_stack               rally kills   45,310/turn, garrison kills  112,101/turn (median turns 15.0)
+        pool_L_diag              rally kills   19,248/turn, garrison kills   73,109/turn (median turns 23.0)
+        amb_redirect             rally kills   32,721/turn, garrison kills  112,101/turn (median turns 15.0)
+        no_troop_skills          rally kills   23,482/turn, garrison kills   84,076/turn (median turns 20.0)
+        no_kits                  rally kills   22,777/turn, garrison kills   54,242/turn (median turns 31.0)
+        D2_no_joiners            rally kills   21,094/turn, garrison kills   70,063/turn (median turns 24.0)
+        W7_no_passive_stat_rows  rally kills   47,183/turn, garrison kills  129,347/turn (median turns 13.0)
+        W5_no_ambusher_damage    rally kills   28,878/turn, garrison kills  112,101/turn (median turns 15.0)
+        W1_ae_spread_count       rally kills   29,123/turn, garrison kills  112,101/turn (median turns 15.0)
+        W2_ae_spread_equal       rally kills   31,189/turn, garrison kills  108,598/turn (median turns 15.5)
+        W3_ae_full_each_class    rally kills   26,523/turn, garrison kills  112,101/turn (median turns 15.0)
+        W4_all_spread_count      rally kills   26,448/turn, garrison kills   86,288/turn (median turns 19.5)
+        W6_W1_plus_no_amb        rally kills   26,719/turn, garrison kills  112,101/turn (median turns 15.0)
+        W8_W1_plus_no_stat_rows  rally kills   41,606/turn, garrison kills  116,105/turn (median turns 14.5)
+        W9_W4_plus_no_stat_rows  rally kills   33,189/turn, garrison kills   93,418/turn (median turns 18.0)
+        W11_W1_plus_hold_GlMM    rally kills   28,839/turn, garrison kills   98,913/turn (median turns 17.0)
+        W10_W4_plus_hold_GlMM    rally kills   22,165/turn, garrison kills   93,418/turn (median turns 18.0)
+        D1_all_tiers_T10         rally kills   35,927/turn, garrison kills  105,095/turn (median turns 16.0)
+        D3_all_tiers_T12         rally kills   35,284/turn, garrison kills  105,095/turn (median turns 16.0)
+        D4_hold_GlMM_T6          rally kills   28,072/turn, garrison kills   98,913/turn (median turns 17.0)
+        D5_hold_Gl_all           rally kills   27,885/turn, garrison kills  102,004/turn (median turns 16.5)
+B00012 REPORT rally kills   24,214/turn, garrison kills   90,272/turn (turn 19)
+        default                  rally kills   13,522/turn, garrison kills   92,780/turn (median turns 18.5)
+        comp_front_hp            rally kills   13,522/turn, garrison kills   92,780/turn (median turns 18.5)
+        comp_hp_limited          rally kills   13,833/turn, garrison kills   85,759/turn (median turns 20.0)
+        pool_side                rally kills    9,261/turn, garrison kills   62,391/turn (median turns 27.5)
+        pool_stack               rally kills   18,718/turn, garrison kills  114,345/turn (median turns 15.0)
+        pool_L_diag              rally kills    7,243/turn, garrison kills   61,256/turn (median turns 28.0)
+        amb_redirect             rally kills   13,458/turn, garrison kills   90,272/turn (median turns 19.0)
+        no_troop_skills          rally kills   10,292/turn, garrison kills   63,525/turn (median turns 27.0)
+        no_kits                  rally kills   17,073/turn, garrison kills   65,968/turn (median turns 26.0)
+        D2_no_joiners            rally kills   16,483/turn, garrison kills   71,466/turn (median turns 24.0)
+        W7_no_passive_stat_rows  rally kills   23,848/turn, garrison kills   74,573/turn (median turns 23.0)
+        W5_no_ambusher_damage    rally kills   13,401/turn, garrison kills   92,780/turn (median turns 18.5)
+        W1_ae_spread_count       rally kills   12,321/turn, garrison kills   85,759/turn (median turns 20.0)
+        W2_ae_spread_equal       rally kills    9,445/turn, garrison kills   90,272/turn (median turns 19.0)
+        W3_ae_full_each_class    rally kills   10,318/turn, garrison kills   92,780/turn (median turns 18.5)
+        W4_all_spread_count      rally kills   15,593/turn, garrison kills   76,268/turn (median turns 22.5)
+        W6_W1_plus_no_amb        rally kills   13,374/turn, garrison kills   85,759/turn (median turns 20.0)
+        W8_W1_plus_no_stat_rows  rally kills   21,094/turn, garrison kills   71,466/turn (median turns 24.0)
+        W9_W4_plus_no_stat_rows  rally kills   20,601/turn, garrison kills   53,599/turn (median turns 32.0)
+        W11_W1_plus_hold_GlMM    rally kills   13,892/turn, garrison kills   81,675/turn (median turns 21.0)
+        W10_W4_plus_hold_GlMM    rally kills   11,481/turn, garrison kills   77,962/turn (median turns 22.0)
+        D1_all_tiers_T10         rally kills   14,745/turn, garrison kills   83,717/turn (median turns 20.5)
+        D3_all_tiers_T12         rally kills   15,309/turn, garrison kills   85,759/turn (median turns 20.0)
+        D4_hold_GlMM_T6          rally kills   13,503/turn, garrison kills   81,675/turn (median turns 21.0)
+        D5_hold_Gl_all           rally kills   13,483/turn, garrison kills   83,717/turn (median turns 20.5)
+B00021 REPORT rally kills   15,018/turn, garrison kills   72,037/turn (turn 22)
+        default                  rally kills   15,823/turn, garrison kills   88,046/turn (median turns 18.0)
+        comp_front_hp            rally kills   15,823/turn, garrison kills   88,046/turn (median turns 18.0)
+        comp_hp_limited          rally kills   13,743/turn, garrison kills   79,241/turn (median turns 20.0)
+        pool_side                rally kills   11,184/turn, garrison kills   60,955/turn (median turns 26.0)
+        pool_stack               rally kills   21,268/turn, garrison kills  105,655/turn (median turns 15.0)
+        pool_L_diag              rally kills   13,200/turn, garrison kills   56,601/turn (median turns 28.0)
+        amb_redirect             rally kills   15,594/turn, garrison kills   88,046/turn (median turns 18.0)
+        no_troop_skills          rally kills   10,444/turn, garrison kills   68,905/turn (median turns 23.0)
+        no_kits                  rally kills   11,349/turn, garrison kills   30,477/turn (median turns 52.0)
+        D2_no_joiners            rally kills   13,791/turn, garrison kills   66,034/turn (median turns 24.0)
+        W7_no_passive_stat_rows  rally kills   16,324/turn, garrison kills   63,393/turn (median turns 25.0)
+        W5_no_ambusher_damage    rally kills   14,079/turn, garrison kills   93,225/turn (median turns 17.0)
+        W1_ae_spread_count       rally kills   14,054/turn, garrison kills   88,046/turn (median turns 18.0)
+        W2_ae_spread_equal       rally kills   16,686/turn, garrison kills   79,241/turn (median turns 20.0)
+        W3_ae_full_each_class    rally kills   11,078/turn, garrison kills   88,046/turn (median turns 18.0)
+        W4_all_spread_count      rally kills    9,422/turn, garrison kills   67,470/turn (median turns 23.5)
+        W6_W1_plus_no_amb        rally kills   13,124/turn, garrison kills   88,046/turn (median turns 18.0)
+        W8_W1_plus_no_stat_rows  rally kills   14,672/turn, garrison kills   52,827/turn (median turns 30.0)
+        W9_W4_plus_no_stat_rows  rally kills    6,977/turn, garrison kills   35,218/turn (median turns 45.0)
+        W11_W1_plus_hold_GlMM    rally kills   13,896/turn, garrison kills   88,046/turn (median turns 18.0)
+        W10_W4_plus_hold_GlMM    rally kills    9,855/turn, garrison kills   75,468/turn (median turns 21.0)
+        D1_all_tiers_T10         rally kills   18,701/turn, garrison kills   85,729/turn (median turns 18.5)
+        D3_all_tiers_T12         rally kills   18,311/turn, garrison kills   88,046/turn (median turns 18.0)
+        D4_hold_GlMM_T6          rally kills   13,802/turn, garrison kills   88,046/turn (median turns 18.0)
+        D5_hold_Gl_all           rally kills   13,803/turn, garrison kills   88,046/turn (median turns 18.0)
+
+TABLE 4b: does a side's Marksman class die while its Infantry still stands?  Per run: the REAL LOSER's Marksmen wiped before its Infantry (k/n) and the median of (that wipe turn / battle end); REPORT: loser Aisling S3 stop turn / end
+B00009 REPORT loser MM gone at ~0.46 of the battle
+        default                  loser MM before its Infantry  0/30  median wipe/end --
+        comp_front_hp            loser MM before its Infantry  0/30  median wipe/end --
+        comp_hp_limited          loser MM before its Infantry  0/30  median wipe/end --
+        pool_side                loser MM before its Infantry  0/30  median wipe/end --
+        pool_stack               loser MM before its Infantry  0/30  median wipe/end --
+        pool_L_diag              loser MM before its Infantry  0/30  median wipe/end --
+        amb_redirect             loser MM before its Infantry  0/30  median wipe/end --
+        no_troop_skills          loser MM before its Infantry  0/30  median wipe/end --
+        no_kits                  loser MM before its Infantry  0/30  median wipe/end --
+        D2_no_joiners            loser MM before its Infantry  0/30  median wipe/end --
+        W7_no_passive_stat_rows  loser MM before its Infantry  0/30  median wipe/end --
+        W5_no_ambusher_damage    loser MM before its Infantry  0/30  median wipe/end --
+        W1_ae_spread_count       loser MM before its Infantry  8/30  median wipe/end 0.4715041128084606
+        W2_ae_spread_equal       loser MM before its Infantry  9/30  median wipe/end 0.5142857142857142
+        W3_ae_full_each_class    loser MM before its Infantry 11/30  median wipe/end 0.20689655172413793
+        W4_all_spread_count      loser MM before its Infantry 20/30  median wipe/end 0.3140590752531051
+        W6_W1_plus_no_amb        loser MM before its Infantry  1/30  median wipe/end 0.7777777777777778
+        W8_W1_plus_no_stat_rows  loser MM before its Infantry  2/30  median wipe/end 0.4416360294117647
+        W9_W4_plus_no_stat_rows  loser MM before its Infantry  2/30  median wipe/end 0.4484691088026244
+        W11_W1_plus_hold_GlMM    loser MM before its Infantry  0/30  median wipe/end --
+        W10_W4_plus_hold_GlMM    loser MM before its Infantry  1/30  median wipe/end 0.8640776699029126
+        D1_all_tiers_T10         loser MM before its Infantry  0/30  median wipe/end --
+        D3_all_tiers_T12         loser MM before its Infantry  0/30  median wipe/end --
+        D4_hold_GlMM_T6          loser MM before its Infantry  0/30  median wipe/end --
+        D5_hold_Gl_all           loser MM before its Infantry  0/30  median wipe/end --
+B00014 REPORT loser MM gone at ~0.87 of the battle
+        default                  loser MM before its Infantry  0/30  median wipe/end --
+        comp_front_hp            loser MM before its Infantry  0/30  median wipe/end --
+        comp_hp_limited          loser MM before its Infantry  0/30  median wipe/end --
+        pool_side                loser MM before its Infantry  0/30  median wipe/end --
+        pool_stack               loser MM before its Infantry  0/30  median wipe/end --
+        pool_L_diag              loser MM before its Infantry  0/30  median wipe/end --
+        amb_redirect             loser MM before its Infantry  0/30  median wipe/end --
+        no_troop_skills          loser MM before its Infantry  0/30  median wipe/end --
+        no_kits                  loser MM before its Infantry  0/30  median wipe/end --
+        D2_no_joiners            loser MM before its Infantry  0/30  median wipe/end --
+        W7_no_passive_stat_rows  loser MM before its Infantry  0/30  median wipe/end --
+        W5_no_ambusher_damage    loser MM before its Infantry  0/30  median wipe/end --
+        W1_ae_spread_count       loser MM before its Infantry  3/30  median wipe/end 0.7209302325581395
+        W2_ae_spread_equal       loser MM before its Infantry 11/30  median wipe/end 0.6136363636363636
+        W3_ae_full_each_class    loser MM before its Infantry 29/30  median wipe/end 0.12096774193548387
+        W4_all_spread_count      loser MM before its Infantry 14/30  median wipe/end 0.33256041524846836
+        W6_W1_plus_no_amb        loser MM before its Infantry  0/30  median wipe/end --
+        W8_W1_plus_no_stat_rows  loser MM before its Infantry 10/30  median wipe/end 0.7663043478260869
+        W9_W4_plus_no_stat_rows  loser MM before its Infantry 29/30  median wipe/end 0.26666666666666666
+        W11_W1_plus_hold_GlMM    loser MM before its Infantry  0/30  median wipe/end --
+        W10_W4_plus_hold_GlMM    loser MM before its Infantry  7/30  median wipe/end 0.890625
+        D1_all_tiers_T10         loser MM before its Infantry  0/30  median wipe/end --
+        D3_all_tiers_T12         loser MM before its Infantry  0/30  median wipe/end --
+        D4_hold_GlMM_T6          loser MM before its Infantry  0/30  median wipe/end --
+        D5_hold_Gl_all           loser MM before its Infantry  0/30  median wipe/end --
+B00016 REPORT loser MM gone at ~n/a of the battle
+        default                  loser MM before its Infantry 10/30  median wipe/end 0.5149051490514904
+        comp_front_hp            loser MM before its Infantry 10/30  median wipe/end 0.5149051490514904
+        comp_hp_limited          loser MM before its Infantry  0/30  median wipe/end --
+        pool_side                loser MM before its Infantry  5/30  median wipe/end 0.8923076923076924
+        pool_stack               loser MM before its Infantry 10/30  median wipe/end 0.41811414392059554
+        pool_L_diag              loser MM before its Infantry  0/30  median wipe/end --
+        amb_redirect             loser MM before its Infantry 11/30  median wipe/end 0.5581395348837209
+        no_troop_skills          loser MM before its Infantry  0/30  median wipe/end --
+        no_kits                  loser MM before its Infantry 17/30  median wipe/end 0.6666666666666666
+        D2_no_joiners            loser MM before its Infantry 15/30  median wipe/end 0.5166666666666667
+        W7_no_passive_stat_rows  loser MM before its Infantry 13/30  median wipe/end 0.46
+        W5_no_ambusher_damage    loser MM before its Infantry  0/30  median wipe/end --
+        W1_ae_spread_count       loser MM before its Infantry 24/30  median wipe/end 0.4409722222222222
+        W2_ae_spread_equal       loser MM before its Infantry 28/30  median wipe/end 0.16340228873239437
+        W3_ae_full_each_class    loser MM before its Infantry 26/30  median wipe/end 0.07894736842105263
+        W4_all_spread_count      loser MM before its Infantry  0/30  median wipe/end --
+        W6_W1_plus_no_amb        loser MM before its Infantry  0/30  median wipe/end --
+        W8_W1_plus_no_stat_rows  loser MM before its Infantry 23/30  median wipe/end 0.28205128205128205
+        W9_W4_plus_no_stat_rows  loser MM before its Infantry  6/30  median wipe/end 0.8659906823787339
+        W11_W1_plus_hold_GlMM    loser MM before its Infantry  0/30  median wipe/end --
+        W10_W4_plus_hold_GlMM    loser MM before its Infantry  0/30  median wipe/end --
+        D1_all_tiers_T10         loser MM before its Infantry 17/30  median wipe/end 0.6190476190476191
+        D3_all_tiers_T12         loser MM before its Infantry 11/30  median wipe/end 0.5454545454545454
+        D4_hold_GlMM_T6          loser MM before its Infantry  0/30  median wipe/end --
+        D5_hold_Gl_all           loser MM before its Infantry  0/30  median wipe/end --
+B00022 REPORT loser MM gone at ~0.44 of the battle
+        default                  loser MM before its Infantry  1/30  median wipe/end 0.7966101694915254
+        comp_front_hp            loser MM before its Infantry  1/30  median wipe/end 0.7966101694915254
+        comp_hp_limited          loser MM before its Infantry  0/30  median wipe/end --
+        pool_side                loser MM before its Infantry  0/30  median wipe/end --
+        pool_stack               loser MM before its Infantry  2/30  median wipe/end 0.8068181818181819
+        pool_L_diag              loser MM before its Infantry  0/30  median wipe/end --
+        amb_redirect             loser MM before its Infantry  1/30  median wipe/end 0.7833333333333333
+        no_troop_skills          loser MM before its Infantry  0/30  median wipe/end --
+        no_kits                  loser MM before its Infantry  4/30  median wipe/end 0.7735849056603774
+        D2_no_joiners            loser MM before its Infantry  0/30  median wipe/end --
+        W7_no_passive_stat_rows  loser MM before its Infantry  1/30  median wipe/end 0.9666666666666667
+        W5_no_ambusher_damage    loser MM before its Infantry  0/30  median wipe/end --
+        W1_ae_spread_count       loser MM before its Infantry 23/30  median wipe/end 0.352
+        W2_ae_spread_equal       loser MM before its Infantry 30/30  median wipe/end 0.28399323657883613
+        W3_ae_full_each_class    loser MM before its Infantry 30/30  median wipe/end 0.14694122351059574
+        W4_all_spread_count      loser MM before its Infantry  8/30  median wipe/end 0.6773062928082192
+        W6_W1_plus_no_amb        loser MM before its Infantry  0/30  median wipe/end --
+        W8_W1_plus_no_stat_rows  loser MM before its Infantry 29/30  median wipe/end 0.5058823529411764
+        W9_W4_plus_no_stat_rows  loser MM before its Infantry 26/30  median wipe/end 0.28834033613445376
+        W11_W1_plus_hold_GlMM    loser MM before its Infantry  0/30  median wipe/end --
+        W10_W4_plus_hold_GlMM    loser MM before its Infantry  0/30  median wipe/end --
+        D1_all_tiers_T10         loser MM before its Infantry  4/30  median wipe/end 0.8504542278127184
+        D3_all_tiers_T12         loser MM before its Infantry  1/30  median wipe/end 0.75
+        D4_hold_GlMM_T6          loser MM before its Infantry  0/30  median wipe/end --
+        D5_hold_Gl_all           loser MM before its Infantry  0/30  median wipe/end --
+B00023 REPORT loser MM gone at ~0.36 of the battle
+        default                  loser MM before its Infantry  0/30  median wipe/end --
+        comp_front_hp            loser MM before its Infantry  0/30  median wipe/end --
+        comp_hp_limited          loser MM before its Infantry  0/30  median wipe/end --
+        pool_side                loser MM before its Infantry  0/30  median wipe/end --
+        pool_stack               loser MM before its Infantry  1/30  median wipe/end 0.8867924528301887
+        pool_L_diag              loser MM before its Infantry  0/30  median wipe/end --
+        amb_redirect             loser MM before its Infantry  0/30  median wipe/end --
+        no_troop_skills          loser MM before its Infantry  0/30  median wipe/end --
+        no_kits                  loser MM before its Infantry  1/30  median wipe/end 0.5949367088607594
+        D2_no_joiners            loser MM before its Infantry  0/30  median wipe/end --
+        W7_no_passive_stat_rows  loser MM before its Infantry  0/30  median wipe/end --
+        W5_no_ambusher_damage    loser MM before its Infantry  0/30  median wipe/end --
+        W1_ae_spread_count       loser MM before its Infantry 18/30  median wipe/end 0.5054354247902635
+        W2_ae_spread_equal       loser MM before its Infantry 30/30  median wipe/end 0.33105022831050224
+        W3_ae_full_each_class    loser MM before its Infantry 30/30  median wipe/end 0.13043478260869565
+        W4_all_spread_count      loser MM before its Infantry  3/30  median wipe/end 0.486013986013986
+        W6_W1_plus_no_amb        loser MM before its Infantry  0/30  median wipe/end --
+        W8_W1_plus_no_stat_rows  loser MM before its Infantry 29/30  median wipe/end 0.5918367346938775
+        W9_W4_plus_no_stat_rows  loser MM before its Infantry 17/30  median wipe/end 0.31496062992125984
+        W11_W1_plus_hold_GlMM    loser MM before its Infantry  0/30  median wipe/end --
+        W10_W4_plus_hold_GlMM    loser MM before its Infantry  0/30  median wipe/end --
+        D1_all_tiers_T10         loser MM before its Infantry  0/30  median wipe/end --
+        D3_all_tiers_T12         loser MM before its Infantry  0/30  median wipe/end --
+        D4_hold_GlMM_T6          loser MM before its Infantry  0/30  median wipe/end --
+        D5_hold_Gl_all           loser MM before its Infantry  0/30  median wipe/end --
+B00024 REPORT loser MM gone at ~0.57 of the battle
+        default                  loser MM before its Infantry  0/30  median wipe/end --
+        comp_front_hp            loser MM before its Infantry  0/30  median wipe/end --
+        comp_hp_limited          loser MM before its Infantry  0/30  median wipe/end --
+        pool_side                loser MM before its Infantry  0/30  median wipe/end --
+        pool_stack               loser MM before its Infantry  0/30  median wipe/end --
+        pool_L_diag              loser MM before its Infantry  0/30  median wipe/end --
+        amb_redirect             loser MM before its Infantry  0/30  median wipe/end --
+        no_troop_skills          loser MM before its Infantry  0/30  median wipe/end --
+        no_kits                  loser MM before its Infantry  0/30  median wipe/end --
+        D2_no_joiners            loser MM before its Infantry  0/30  median wipe/end --
+        W7_no_passive_stat_rows  loser MM before its Infantry  0/30  median wipe/end --
+        W5_no_ambusher_damage    loser MM before its Infantry  0/30  median wipe/end --
+        W1_ae_spread_count       loser MM before its Infantry  9/30  median wipe/end 0.7777777777777778
+        W2_ae_spread_equal       loser MM before its Infantry 27/30  median wipe/end 0.7333333333333333
+        W3_ae_full_each_class    loser MM before its Infantry 30/30  median wipe/end 0.3030612244897959
+        W4_all_spread_count      loser MM before its Infantry 23/30  median wipe/end 0.2
+        W6_W1_plus_no_amb        loser MM before its Infantry  0/30  median wipe/end --
+        W8_W1_plus_no_stat_rows  loser MM before its Infantry  1/30  median wipe/end 0.8157894736842105
+        W9_W4_plus_no_stat_rows  loser MM before its Infantry 11/30  median wipe/end 0.3907563025210084
+        W11_W1_plus_hold_GlMM    loser MM before its Infantry  0/30  median wipe/end --
+        W10_W4_plus_hold_GlMM    loser MM before its Infantry 24/30  median wipe/end 0.8953802416488984
+        D1_all_tiers_T10         loser MM before its Infantry  0/30  median wipe/end --
+        D3_all_tiers_T12         loser MM before its Infantry  0/30  median wipe/end --
+        D4_hold_GlMM_T6          loser MM before its Infantry  0/30  median wipe/end --
+        D5_hold_Gl_all           loser MM before its Infantry  0/30  median wipe/end --
+B00025 REPORT loser MM gone at ~0.31 of the battle
+        default                  loser MM before its Infantry  0/30  median wipe/end --
+        comp_front_hp            loser MM before its Infantry  0/30  median wipe/end --
+        comp_hp_limited          loser MM before its Infantry  0/30  median wipe/end --
+        pool_side                loser MM before its Infantry  0/30  median wipe/end --
+        pool_stack               loser MM before its Infantry  1/30  median wipe/end 0.6351351351351351
+        pool_L_diag              loser MM before its Infantry  0/30  median wipe/end --
+        amb_redirect             loser MM before its Infantry  0/30  median wipe/end --
+        no_troop_skills          loser MM before its Infantry  0/30  median wipe/end --
+        no_kits                  loser MM before its Infantry  6/30  median wipe/end 0.678125
+        D2_no_joiners            loser MM before its Infantry  0/30  median wipe/end --
+        W7_no_passive_stat_rows  loser MM before its Infantry  3/30  median wipe/end 0.8529411764705882
+        W5_no_ambusher_damage    loser MM before its Infantry  0/30  median wipe/end --
+        W1_ae_spread_count       loser MM before its Infantry 26/30  median wipe/end 0.41693121693121693
+        W2_ae_spread_equal       loser MM before its Infantry 30/30  median wipe/end 0.3038461538461539
+        W3_ae_full_each_class    loser MM before its Infantry 30/30  median wipe/end 0.12
+        W4_all_spread_count      loser MM before its Infantry  0/30  median wipe/end --
+        W6_W1_plus_no_amb        loser MM before its Infantry  0/30  median wipe/end --
+        W8_W1_plus_no_stat_rows  loser MM before its Infantry 30/30  median wipe/end 0.5121951219512195
+        W9_W4_plus_no_stat_rows  loser MM before its Infantry 24/30  median wipe/end 0.22439709529928578
+        W11_W1_plus_hold_GlMM    loser MM before its Infantry  0/30  median wipe/end --
+        W10_W4_plus_hold_GlMM    loser MM before its Infantry  0/30  median wipe/end --
+        D1_all_tiers_T10         loser MM before its Infantry  2/30  median wipe/end 0.717948717948718
+        D3_all_tiers_T12         loser MM before its Infantry  0/30  median wipe/end --
+        D4_hold_GlMM_T6          loser MM before its Infantry  0/30  median wipe/end --
+        D5_hold_Gl_all           loser MM before its Infantry  0/30  median wipe/end --
+B00026 REPORT loser MM gone at ~0.40 of the battle
+        default                  loser MM before its Infantry  0/30  median wipe/end --
+        comp_front_hp            loser MM before its Infantry  0/30  median wipe/end --
+        comp_hp_limited          loser MM before its Infantry  0/30  median wipe/end --
+        pool_side                loser MM before its Infantry  0/30  median wipe/end --
+        pool_stack               loser MM before its Infantry  0/30  median wipe/end --
+        pool_L_diag              loser MM before its Infantry  0/30  median wipe/end --
+        amb_redirect             loser MM before its Infantry  0/30  median wipe/end --
+        no_troop_skills          loser MM before its Infantry  0/30  median wipe/end --
+        no_kits                  loser MM before its Infantry  0/30  median wipe/end --
+        D2_no_joiners            loser MM before its Infantry  0/30  median wipe/end --
+        W7_no_passive_stat_rows  loser MM before its Infantry  0/30  median wipe/end --
+        W5_no_ambusher_damage    loser MM before its Infantry  0/30  median wipe/end --
+        W1_ae_spread_count       loser MM before its Infantry 30/30  median wipe/end 0.6381944444444444
+        W2_ae_spread_equal       loser MM before its Infantry 30/30  median wipe/end 0.45
+        W3_ae_full_each_class    loser MM before its Infantry 30/30  median wipe/end 0.20689655172413793
+        W4_all_spread_count      loser MM before its Infantry 21/30  median wipe/end 0.321256038647343
+        W6_W1_plus_no_amb        loser MM before its Infantry 21/30  median wipe/end 0.935064935064935
+        W8_W1_plus_no_stat_rows  loser MM before its Infantry 10/30  median wipe/end 0.5578041993422717
+        W9_W4_plus_no_stat_rows  loser MM before its Infantry  3/30  median wipe/end 0.7348837209302326
+        W11_W1_plus_hold_GlMM    loser MM before its Infantry  0/30  median wipe/end --
+        W10_W4_plus_hold_GlMM    loser MM before its Infantry 23/30  median wipe/end 0.875
+        D1_all_tiers_T10         loser MM before its Infantry  0/30  median wipe/end --
+        D3_all_tiers_T12         loser MM before its Infantry  0/30  median wipe/end --
+        D4_hold_GlMM_T6          loser MM before its Infantry  0/30  median wipe/end --
+        D5_hold_Gl_all           loser MM before its Infantry  0/30  median wipe/end --
+B00002 REPORT loser MM gone at ~n/a of the battle
+        default                  loser MM before its Infantry  0/30  median wipe/end --
+        comp_front_hp            loser MM before its Infantry  0/30  median wipe/end --
+        comp_hp_limited          loser MM before its Infantry  0/30  median wipe/end --
+        pool_side                loser MM before its Infantry  0/30  median wipe/end --
+        pool_stack               loser MM before its Infantry  0/30  median wipe/end --
+        pool_L_diag              loser MM before its Infantry  0/30  median wipe/end --
+        amb_redirect             loser MM before its Infantry  0/30  median wipe/end --
+        no_troop_skills          loser MM before its Infantry  0/30  median wipe/end --
+        no_kits                  loser MM before its Infantry  0/30  median wipe/end --
+        D2_no_joiners            loser MM before its Infantry  0/30  median wipe/end --
+        W7_no_passive_stat_rows  loser MM before its Infantry  0/30  median wipe/end --
+        W5_no_ambusher_damage    loser MM before its Infantry  0/30  median wipe/end --
+        W1_ae_spread_count       loser MM before its Infantry  0/30  median wipe/end --
+        W2_ae_spread_equal       loser MM before its Infantry  0/30  median wipe/end --
+        W3_ae_full_each_class    loser MM before its Infantry 22/30  median wipe/end 0.5727272727272728
+        W4_all_spread_count      loser MM before its Infantry 30/30  median wipe/end 0.20714285714285713
+        W6_W1_plus_no_amb        loser MM before its Infantry  0/30  median wipe/end --
+        W8_W1_plus_no_stat_rows  loser MM before its Infantry  0/30  median wipe/end --
+        W9_W4_plus_no_stat_rows  loser MM before its Infantry 24/30  median wipe/end 0.2946808510638298
+        W11_W1_plus_hold_GlMM    loser MM before its Infantry  0/30  median wipe/end --
+        W10_W4_plus_hold_GlMM    loser MM before its Infantry 27/30  median wipe/end 0.875
+        D1_all_tiers_T10         loser MM before its Infantry  0/30  median wipe/end --
+        D3_all_tiers_T12         loser MM before its Infantry  0/30  median wipe/end --
+        D4_hold_GlMM_T6          loser MM before its Infantry  0/30  median wipe/end --
+        D5_hold_Gl_all           loser MM before its Infantry  0/30  median wipe/end --
+B00005 REPORT loser MM gone at ~n/a of the battle
+        default                  loser MM before its Infantry  0/30  median wipe/end --
+        comp_front_hp            loser MM before its Infantry  0/30  median wipe/end --
+        comp_hp_limited          loser MM before its Infantry  0/30  median wipe/end --
+        pool_side                loser MM before its Infantry  0/30  median wipe/end --
+        pool_stack               loser MM before its Infantry  0/30  median wipe/end --
+        pool_L_diag              loser MM before its Infantry  0/30  median wipe/end --
+        amb_redirect             loser MM before its Infantry  0/30  median wipe/end --
+        no_troop_skills          loser MM before its Infantry  0/30  median wipe/end --
+        no_kits                  loser MM before its Infantry  0/30  median wipe/end --
+        D2_no_joiners            loser MM before its Infantry  0/30  median wipe/end --
+        W7_no_passive_stat_rows  loser MM before its Infantry  0/30  median wipe/end --
+        W5_no_ambusher_damage    loser MM before its Infantry  0/30  median wipe/end --
+        W1_ae_spread_count       loser MM before its Infantry 18/30  median wipe/end 0.8333333333333334
+        W2_ae_spread_equal       loser MM before its Infantry 18/30  median wipe/end 0.8333333333333334
+        W3_ae_full_each_class    loser MM before its Infantry 29/30  median wipe/end 0.4
+        W4_all_spread_count      loser MM before its Infantry 30/30  median wipe/end 0.1539473684210526
+        W6_W1_plus_no_amb        loser MM before its Infantry  6/30  median wipe/end 0.8333333333333334
+        W8_W1_plus_no_stat_rows  loser MM before its Infantry 13/30  median wipe/end 0.8
+        W9_W4_plus_no_stat_rows  loser MM before its Infantry 30/30  median wipe/end 0.16666666666666666
+        W11_W1_plus_hold_GlMM    loser MM before its Infantry  0/30  median wipe/end --
+        W10_W4_plus_hold_GlMM    loser MM before its Infantry 30/30  median wipe/end 0.8284313725490196
+        D1_all_tiers_T10         loser MM before its Infantry  0/30  median wipe/end --
+        D3_all_tiers_T12         loser MM before its Infantry  0/30  median wipe/end --
+        D4_hold_GlMM_T6          loser MM before its Infantry  0/30  median wipe/end --
+        D5_hold_Gl_all           loser MM before its Infantry  0/30  median wipe/end --
+B00012 REPORT loser MM gone at ~0.68 of the battle
+        default                  loser MM before its Infantry  6/30  median wipe/end 0.6934210526315789
+        comp_front_hp            loser MM before its Infantry  6/30  median wipe/end 0.6934210526315789
+        comp_hp_limited          loser MM before its Infantry  0/30  median wipe/end --
+        pool_side                loser MM before its Infantry  0/30  median wipe/end --
+        pool_stack               loser MM before its Infantry  8/30  median wipe/end 0.8666666666666667
+        pool_L_diag              loser MM before its Infantry  0/30  median wipe/end --
+        amb_redirect             loser MM before its Infantry  6/30  median wipe/end 0.6595238095238095
+        no_troop_skills          loser MM before its Infantry  0/30  median wipe/end --
+        no_kits                  loser MM before its Infantry  2/30  median wipe/end 0.6733333333333333
+        D2_no_joiners            loser MM before its Infantry  2/30  median wipe/end 0.7141666666666666
+        W7_no_passive_stat_rows  loser MM before its Infantry  6/30  median wipe/end 0.8043478260869565
+        W5_no_ambusher_damage    loser MM before its Infantry  0/30  median wipe/end --
+        W1_ae_spread_count       loser MM before its Infantry 30/30  median wipe/end 0.6904761904761905
+        W2_ae_spread_equal       loser MM before its Infantry 30/30  median wipe/end 0.5714285714285714
+        W3_ae_full_each_class    loser MM before its Infantry 30/30  median wipe/end 0.3
+        W4_all_spread_count      loser MM before its Infantry 30/30  median wipe/end 0.13043478260869565
+        W6_W1_plus_no_amb        loser MM before its Infantry 28/30  median wipe/end 0.8333333333333334
+        W8_W1_plus_no_stat_rows  loser MM before its Infantry 30/30  median wipe/end 0.6055555555555556
+        W9_W4_plus_no_stat_rows  loser MM before its Infantry 30/30  median wipe/end 0.0967741935483871
+        W11_W1_plus_hold_GlMM    loser MM before its Infantry  0/30  median wipe/end --
+        W10_W4_plus_hold_GlMM    loser MM before its Infantry 30/30  median wipe/end 0.7142857142857143
+        D1_all_tiers_T10         loser MM before its Infantry  7/30  median wipe/end 0.6666666666666666
+        D3_all_tiers_T12         loser MM before its Infantry  4/30  median wipe/end 0.7309523809523809
+        D4_hold_GlMM_T6          loser MM before its Infantry  0/30  median wipe/end --
+        D5_hold_Gl_all           loser MM before its Infantry  0/30  median wipe/end --
+B00021 REPORT loser MM gone at ~n/a of the battle
+        default                  loser MM before its Infantry  0/30  median wipe/end --
+        comp_front_hp            loser MM before its Infantry  0/30  median wipe/end --
+        comp_hp_limited          loser MM before its Infantry  0/30  median wipe/end --
+        pool_side                loser MM before its Infantry  0/30  median wipe/end --
+        pool_stack               loser MM before its Infantry  0/30  median wipe/end --
+        pool_L_diag              loser MM before its Infantry  0/30  median wipe/end --
+        amb_redirect             loser MM before its Infantry  0/30  median wipe/end --
+        no_troop_skills          loser MM before its Infantry  0/30  median wipe/end --
+        no_kits                  loser MM before its Infantry  0/30  median wipe/end --
+        D2_no_joiners            loser MM before its Infantry  0/30  median wipe/end --
+        W7_no_passive_stat_rows  loser MM before its Infantry  0/30  median wipe/end --
+        W5_no_ambusher_damage    loser MM before its Infantry  0/30  median wipe/end --
+        W1_ae_spread_count       loser MM before its Infantry  0/30  median wipe/end --
+        W2_ae_spread_equal       loser MM before its Infantry  0/30  median wipe/end --
+        W3_ae_full_each_class    loser MM before its Infantry 27/30  median wipe/end 0.42857142857142855
+        W4_all_spread_count      loser MM before its Infantry 30/30  median wipe/end 0.2353846153846154
+        W6_W1_plus_no_amb        loser MM before its Infantry  0/30  median wipe/end --
+        W8_W1_plus_no_stat_rows  loser MM before its Infantry  0/30  median wipe/end --
+        W9_W4_plus_no_stat_rows  loser MM before its Infantry 30/30  median wipe/end 0.4
+        W11_W1_plus_hold_GlMM    loser MM before its Infantry  0/30  median wipe/end --
+        W10_W4_plus_hold_GlMM    loser MM before its Infantry 30/30  median wipe/end 0.8571428571428571
+        D1_all_tiers_T10         loser MM before its Infantry  0/30  median wipe/end --
+        D3_all_tiers_T12         loser MM before its Infantry  0/30  median wipe/end --
+        D4_hold_GlMM_T6          loser MM before its Infantry  0/30  median wipe/end --
+        D5_hold_Gl_all           loser MM before its Infantry  0/30  median wipe/end --

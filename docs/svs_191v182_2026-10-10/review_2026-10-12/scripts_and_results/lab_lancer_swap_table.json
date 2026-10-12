@@ -1,0 +1,1560 @@
+{
+ "rows": [
+  {
+   "id": "B00002",
+   "krs": "garrison",
+   "real_winner": "defender",
+   "krs_lancer_share": 0.0,
+   "joiners": [
+    "Elif",
+    "Ligeia",
+    "Wu Ming"
+   ],
+   "enemy_leads": {
+    "Infantry": "Hank",
+    "Lancer": "Ursar",
+    "Marksman": "Viveca"
+   },
+   "karol": {
+    "win": 1.0,
+    "turns": 15,
+    "killed": 1607662,
+    "lost": 643758,
+    "enemy_start": 1607662,
+    "krs_start": 1476648
+   },
+   "Dominic": {
+    "win": 1.0,
+    "d_win": 0.0,
+    "turns": 15,
+    "d_turns": 0,
+    "killed_rel": 1.0,
+    "lost_rel": 1.2657,
+    "triggers": {}
+   },
+   "Ursar": {
+    "win": 1.0,
+    "d_win": 0.0,
+    "turns": 14,
+    "d_turns": -1,
+    "killed_rel": 1.0,
+    "lost_rel": 1.0316,
+    "triggers": {
+     "captain Ursar skill_2": 6.533333333333333
+    }
+   },
+   "Estrella": {
+    "win": 1.0,
+    "d_win": 0.0,
+    "turns": 15,
+    "d_turns": 0,
+    "killed_rel": 1.0,
+    "lost_rel": 0.9862,
+    "triggers": {}
+   },
+   "Flora": {
+    "win": 1.0,
+    "d_win": 0.0,
+    "turns": 15,
+    "d_turns": 0,
+    "killed_rel": 1.0,
+    "lost_rel": 1.0365,
+    "triggers": {
+     "captain Flora skill_1": 14.4,
+     "captain Flora skill_3": 3
+    }
+   },
+   "NONE": {
+    "win": 0.5,
+    "turns": 18,
+    "killed_rel": 0.843,
+    "lost_rel": 1.9186
+   },
+   "KAROL_S2CAT": {
+    "win": 1.0,
+    "turns": 14,
+    "killed_rel": 1.0,
+    "lost_rel": 0.9423
+   }
+  },
+  {
+   "id": "B00003",
+   "krs": "garrison",
+   "real_winner": "defender",
+   "krs_lancer_share": 0.06,
+   "joiners": [
+    "Elif",
+    "Ligeia",
+    "Nora",
+    "Wu Ming"
+   ],
+   "enemy_leads": {
+    "Infantry": "Seigel",
+    "Lancer": "Ursar",
+    "Marksman": "Viveca"
+   },
+   "karol": {
+    "win": 1.0,
+    "turns": 18,
+    "killed": 1611288,
+    "lost": 436361,
+    "enemy_start": 1611288,
+    "krs_start": 1827412
+   },
+   "Dominic": {
+    "win": 1.0,
+    "d_win": 0.0,
+    "turns": 17,
+    "d_turns": -1,
+    "killed_rel": 1.0,
+    "lost_rel": 0.9845,
+    "triggers": {
+     "captain Dominic skill_2": 16.266666666666666
+    }
+   },
+   "Ursar": {
+    "win": 1.0,
+    "d_win": 0.0,
+    "turns": 15,
+    "d_turns": -3,
+    "killed_rel": 1.0,
+    "lost_rel": 0.9112,
+    "triggers": {
+     "captain Ursar skill_2": 7.533333333333333,
+     "captain Ursar skill_3": 7.533333333333333
+    }
+   },
+   "Estrella": {
+    "win": 1.0,
+    "d_win": 0.0,
+    "turns": 18,
+    "d_turns": 0,
+    "killed_rel": 1.0,
+    "lost_rel": 0.9807,
+    "triggers": {}
+   },
+   "Flora": {
+    "win": 1.0,
+    "d_win": 0.0,
+    "turns": 18,
+    "d_turns": 0,
+    "killed_rel": 1.0,
+    "lost_rel": 1.0388,
+    "triggers": {
+     "captain Flora skill_1": 27.266666666666666,
+     "captain Flora skill_3": 4.1
+    }
+   },
+   "NONE": {
+    "win": 1.0,
+    "turns": 24,
+    "killed_rel": 1.0,
+    "lost_rel": 1.6433
+   },
+   "KAROL_S2CAT": {
+    "win": 1.0,
+    "turns": 17,
+    "killed_rel": 1.0,
+    "lost_rel": 0.9294
+   }
+  },
+  {
+   "id": "B00005",
+   "krs": "garrison",
+   "real_winner": "defender",
+   "krs_lancer_share": 0.088,
+   "joiners": [
+    "Nora",
+    "Jessie",
+    "Bradley",
+    "Seo-yoon"
+   ],
+   "enemy_leads": {
+    "Infantry": "Seigel",
+    "Lancer": "Ursar",
+    "Marksman": "Viveca"
+   },
+   "karol": {
+    "win": 1.0,
+    "turns": 15,
+    "killed": 1681516,
+    "lost": 499857,
+    "enemy_start": 1681516,
+    "krs_start": 1827412
+   },
+   "Dominic": {
+    "win": 1.0,
+    "d_win": 0.0,
+    "turns": 13,
+    "d_turns": -2,
+    "killed_rel": 1.0,
+    "lost_rel": 0.9569,
+    "triggers": {
+     "captain Dominic skill_2": 12.933333333333334
+    }
+   },
+   "Ursar": {
+    "win": 1.0,
+    "d_win": 0.0,
+    "turns": 12,
+    "d_turns": -3,
+    "killed_rel": 1.0,
+    "lost_rel": 0.7923,
+    "triggers": {
+     "captain Ursar skill_2": 5.733333333333333,
+     "captain Ursar skill_3": 5.733333333333333
+    }
+   },
+   "Estrella": {
+    "win": 1.0,
+    "d_win": 0.0,
+    "turns": 14,
+    "d_turns": -1,
+    "killed_rel": 1.0,
+    "lost_rel": 0.9036,
+    "triggers": {}
+   },
+   "Flora": {
+    "win": 1.0,
+    "d_win": 0.0,
+    "turns": 14,
+    "d_turns": -1,
+    "killed_rel": 1.0,
+    "lost_rel": 0.9783,
+    "triggers": {
+     "captain Flora skill_1": 21.566666666666666,
+     "captain Flora skill_3": 3
+    }
+   },
+   "NONE": {
+    "win": 1.0,
+    "turns": 18,
+    "killed_rel": 1.0,
+    "lost_rel": 1.5605
+   },
+   "KAROL_S2CAT": {
+    "win": 1.0,
+    "turns": 14,
+    "killed_rel": 1.0,
+    "lost_rel": 0.9132
+   }
+  },
+  {
+   "id": "B00006",
+   "krs": "garrison",
+   "real_winner": "defender",
+   "krs_lancer_share": 0.063,
+   "joiners": [
+    "Nora",
+    "Jessie",
+    "Bradley",
+    "Seo-yoon"
+   ],
+   "enemy_leads": {
+    "Infantry": "Seigel",
+    "Lancer": "Ursar",
+    "Marksman": "Viveca"
+   },
+   "karol": {
+    "win": 1.0,
+    "turns": 18,
+    "killed": 1809100,
+    "lost": 745855,
+    "enemy_start": 1809100,
+    "krs_start": 1414698
+   },
+   "Dominic": {
+    "win": 1.0,
+    "d_win": 0.0,
+    "turns": 15,
+    "d_turns": -3,
+    "killed_rel": 1.0,
+    "lost_rel": 0.9826,
+    "triggers": {
+     "captain Dominic skill_2": 15.533333333333333
+    }
+   },
+   "Ursar": {
+    "win": 1.0,
+    "d_win": 0.0,
+    "turns": 14,
+    "d_turns": -4,
+    "killed_rel": 1.0,
+    "lost_rel": 0.8053,
+    "triggers": {
+     "captain Ursar skill_2": 6.733333333333333,
+     "captain Ursar skill_3": 6.733333333333333
+    }
+   },
+   "Estrella": {
+    "win": 1.0,
+    "d_win": 0.0,
+    "turns": 17,
+    "d_turns": -1,
+    "killed_rel": 1.0,
+    "lost_rel": 0.8936,
+    "triggers": {}
+   },
+   "Flora": {
+    "win": 1.0,
+    "d_win": 0.0,
+    "turns": 16,
+    "d_turns": -2,
+    "killed_rel": 1.0,
+    "lost_rel": 0.9264,
+    "triggers": {
+     "captain Flora skill_1": 24.966666666666665,
+     "captain Flora skill_3": 3.7
+    }
+   },
+   "NONE": {
+    "win": 0.13333333333333333,
+    "turns": 19,
+    "killed_rel": 0.6247,
+    "lost_rel": 1.8142
+   },
+   "KAROL_S2CAT": {
+    "win": 1.0,
+    "turns": 17,
+    "killed_rel": 1.0,
+    "lost_rel": 0.9035
+   }
+  },
+  {
+   "id": "B00007",
+   "krs": "garrison",
+   "real_winner": "defender",
+   "krs_lancer_share": 0.005,
+   "joiners": [
+    "Wu Ming",
+    "Ligeia",
+    "Bradley",
+    "Jessie"
+   ],
+   "enemy_leads": {
+    "Infantry": "Seigel",
+    "Lancer": "Ursar",
+    "Marksman": "Viveca"
+   },
+   "karol": {
+    "win": 1.0,
+    "turns": 15,
+    "killed": 1611288,
+    "lost": 538934,
+    "enemy_start": 1611288,
+    "krs_start": 1827412
+   },
+   "Dominic": {
+    "win": 1.0,
+    "d_win": 0.0,
+    "turns": 13,
+    "d_turns": -2,
+    "killed_rel": 1.0,
+    "lost_rel": 0.9578,
+    "triggers": {
+     "captain Dominic skill_2": 12.866666666666667
+    }
+   },
+   "Ursar": {
+    "win": 1.0,
+    "d_win": 0.0,
+    "turns": 12,
+    "d_turns": -3,
+    "killed_rel": 1.0,
+    "lost_rel": 0.8456,
+    "triggers": {
+     "captain Ursar skill_2": 5.833333333333333,
+     "captain Ursar skill_3": 5.833333333333333
+    }
+   },
+   "Estrella": {
+    "win": 1.0,
+    "d_win": 0.0,
+    "turns": 15,
+    "d_turns": 0,
+    "killed_rel": 1.0,
+    "lost_rel": 0.9835,
+    "triggers": {}
+   },
+   "Flora": {
+    "win": 1.0,
+    "d_win": 0.0,
+    "turns": 14,
+    "d_turns": -1,
+    "killed_rel": 1.0,
+    "lost_rel": 0.9931,
+    "triggers": {
+     "captain Flora skill_1": 22,
+     "captain Flora skill_3": 2.933333333333333
+    }
+   },
+   "NONE": {
+    "win": 1.0,
+    "turns": 18,
+    "killed_rel": 1.0,
+    "lost_rel": 1.609
+   },
+   "KAROL_S2CAT": {
+    "win": 1.0,
+    "turns": 14,
+    "killed_rel": 1.0,
+    "lost_rel": 0.9169
+   }
+  },
+  {
+   "id": "B00008",
+   "krs": "garrison",
+   "real_winner": "defender",
+   "krs_lancer_share": 0.0,
+   "joiners": [
+    "Ligeia",
+    "Jessie",
+    "Jessie",
+    "Jessie"
+   ],
+   "enemy_leads": {
+    "Infantry": "Hank",
+    "Lancer": "Ursar",
+    "Marksman": "Viveca"
+   },
+   "karol": {
+    "win": 0.2,
+    "turns": 15,
+    "killed": 1118069,
+    "lost": 881698,
+    "enemy_start": 1779813,
+    "krs_start": 939170
+   },
+   "Dominic": {
+    "win": 0.03333333333333333,
+    "d_win": -0.167,
+    "turns": 13,
+    "d_turns": -2,
+    "killed_rel": 0.7015,
+    "lost_rel": 1.0557,
+    "triggers": {}
+   },
+   "Ursar": {
+    "win": 0.26666666666666666,
+    "d_win": 0.067,
+    "turns": 14,
+    "d_turns": -1,
+    "killed_rel": 1.1147,
+    "lost_rel": 0.9705,
+    "triggers": {
+     "captain Ursar skill_2": 6.7
+    }
+   },
+   "Estrella": {
+    "win": 0.36666666666666664,
+    "d_win": 0.167,
+    "turns": 15,
+    "d_turns": 0,
+    "killed_rel": 1.1831,
+    "lost_rel": 0.9478,
+    "triggers": {}
+   },
+   "Flora": {
+    "win": 0.26666666666666666,
+    "d_win": 0.067,
+    "turns": 15,
+    "d_turns": 0,
+    "killed_rel": 1.1485,
+    "lost_rel": 0.9584,
+    "triggers": {
+     "captain Flora skill_1": 14.533333333333333,
+     "captain Flora skill_3": 3.1666666666666665
+    }
+   },
+   "NONE": {
+    "win": 0.0,
+    "turns": 12,
+    "killed_rel": 0.5387,
+    "lost_rel": 1.0652
+   },
+   "KAROL_S2CAT": {
+    "win": 0.43333333333333335,
+    "turns": 15,
+    "killed_rel": 1.2719,
+    "lost_rel": 0.9235
+   }
+  },
+  {
+   "id": "B00009",
+   "krs": "garrison",
+   "real_winner": "attacker",
+   "krs_lancer_share": 0.038,
+   "joiners": [
+    "Wu Ming",
+    "Ligeia",
+    "Wu Ming",
+    "Jessie"
+   ],
+   "enemy_leads": {
+    "Infantry": "Seigel",
+    "Lancer": "Ursar",
+    "Marksman": "Viveca"
+   },
+   "karol": {
+    "win": 1.0,
+    "turns": 20,
+    "killed": 1779288,
+    "lost": 1017491,
+    "enemy_start": 1779288,
+    "krs_start": 1855468
+   },
+   "Dominic": {
+    "win": 0.9666666666666667,
+    "d_win": -0.033,
+    "turns": 18,
+    "d_turns": -2,
+    "killed_rel": 0.9993,
+    "lost_rel": 1.0309,
+    "triggers": {
+     "captain Dominic skill_2": 17.966666666666665
+    }
+   },
+   "Ursar": {
+    "win": 1.0,
+    "d_win": 0.0,
+    "turns": 17,
+    "d_turns": -3,
+    "killed_rel": 1.0,
+    "lost_rel": 0.8644,
+    "triggers": {
+     "captain Ursar skill_2": 8.1,
+     "captain Ursar skill_3": 8.1
+    }
+   },
+   "Estrella": {
+    "win": 0.9666666666666667,
+    "d_win": -0.033,
+    "turns": 19,
+    "d_turns": -1,
+    "killed_rel": 1.0,
+    "lost_rel": 0.9928,
+    "triggers": {}
+   },
+   "Flora": {
+    "win": 0.8666666666666667,
+    "d_win": -0.133,
+    "turns": 19,
+    "d_turns": -1,
+    "killed_rel": 0.9742,
+    "lost_rel": 1.1085,
+    "triggers": {
+     "captain Flora skill_1": 29.5,
+     "captain Flora skill_3": 4.533333333333333
+    }
+   },
+   "NONE": {
+    "win": 0.0,
+    "turns": 21,
+    "killed_rel": 0.5329,
+    "lost_rel": 1.8236
+   },
+   "KAROL_S2CAT": {
+    "win": 1.0,
+    "turns": 18,
+    "killed_rel": 1.0,
+    "lost_rel": 0.9207
+   }
+  },
+  {
+   "id": "B00010",
+   "krs": "garrison",
+   "real_winner": "defender",
+   "krs_lancer_share": 0.0,
+   "joiners": [
+    "Ligeia",
+    "Ligeia",
+    "Seigel",
+    "Wu Ming"
+   ],
+   "enemy_leads": {
+    "Infantry": "Hank",
+    "Lancer": "Ursar",
+    "Marksman": "Viveca"
+   },
+   "karol": {
+    "win": 1.0,
+    "turns": 9,
+    "killed": 1611812,
+    "lost": 244173,
+    "enemy_start": 1611812,
+    "krs_start": 1855468
+   },
+   "Dominic": {
+    "win": 1.0,
+    "d_win": 0.0,
+    "turns": 9,
+    "d_turns": 0,
+    "killed_rel": 1.0,
+    "lost_rel": 1.2295,
+    "triggers": {}
+   },
+   "Ursar": {
+    "win": 1.0,
+    "d_win": 0.0,
+    "turns": 9,
+    "d_turns": 0,
+    "killed_rel": 1.0,
+    "lost_rel": 1.0189,
+    "triggers": {
+     "captain Ursar skill_2": 3.9
+    }
+   },
+   "Estrella": {
+    "win": 1.0,
+    "d_win": 0.0,
+    "turns": 9,
+    "d_turns": 0,
+    "killed_rel": 1.0,
+    "lost_rel": 1.0295,
+    "triggers": {}
+   },
+   "Flora": {
+    "win": 1.0,
+    "d_win": 0.0,
+    "turns": 9,
+    "d_turns": 0,
+    "killed_rel": 1.0,
+    "lost_rel": 1.0752,
+    "triggers": {
+     "captain Flora skill_1": 8.833333333333334,
+     "captain Flora skill_3": 1.8666666666666667
+    }
+   },
+   "NONE": {
+    "win": 1.0,
+    "turns": 12,
+    "killed_rel": 1.0,
+    "lost_rel": 1.7178
+   },
+   "KAROL_S2CAT": {
+    "win": 1.0,
+    "turns": 8,
+    "killed_rel": 1.0,
+    "lost_rel": 0.9158
+   }
+  },
+  {
+   "id": "B00018",
+   "krs": "garrison",
+   "real_winner": "defender",
+   "krs_lancer_share": 0.0,
+   "joiners": [
+    "Lynn",
+    "Elif",
+    "Ligeia",
+    "Elif"
+   ],
+   "enemy_leads": {
+    "Infantry": "Hank",
+    "Lancer": "Estrella",
+    "Marksman": "Viveca"
+   },
+   "karol": {
+    "win": 1.0,
+    "turns": 9,
+    "killed": 1470584,
+    "lost": 235004,
+    "enemy_start": 1470584,
+    "krs_start": 1544270
+   },
+   "Dominic": {
+    "win": 1.0,
+    "d_win": 0.0,
+    "turns": 10,
+    "d_turns": 1,
+    "killed_rel": 1.0,
+    "lost_rel": 1.2423,
+    "triggers": {}
+   },
+   "Ursar": {
+    "win": 1.0,
+    "d_win": 0.0,
+    "turns": 9,
+    "d_turns": 0,
+    "killed_rel": 1.0,
+    "lost_rel": 1.0863,
+    "triggers": {
+     "captain Ursar skill_2": 4.166666666666667
+    }
+   },
+   "Estrella": {
+    "win": 1.0,
+    "d_win": 0.0,
+    "turns": 9,
+    "d_turns": 0,
+    "killed_rel": 1.0,
+    "lost_rel": 0.9831,
+    "triggers": {}
+   },
+   "Flora": {
+    "win": 1.0,
+    "d_win": 0.0,
+    "turns": 9,
+    "d_turns": 0,
+    "killed_rel": 1.0,
+    "lost_rel": 1.0285,
+    "triggers": {
+     "captain Flora skill_1": 9.466666666666667,
+     "captain Flora skill_3": 1.9666666666666666
+    }
+   },
+   "NONE": {
+    "win": 1.0,
+    "turns": 12,
+    "killed_rel": 1.0,
+    "lost_rel": 1.7293
+   },
+   "KAROL_S2CAT": {
+    "win": 1.0,
+    "turns": 9,
+    "killed_rel": 1.0,
+    "lost_rel": 0.9464
+   }
+  },
+  {
+   "id": "B00019",
+   "krs": "garrison",
+   "real_winner": "defender",
+   "krs_lancer_share": 0.0,
+   "joiners": [
+    "Elif",
+    "Lynn",
+    "Jeronimo",
+    "Jessie"
+   ],
+   "enemy_leads": {
+    "Infantry": "Hank",
+    "Lancer": "Estrella",
+    "Marksman": "Viveca"
+   },
+   "karol": {
+    "win": 1.0,
+    "turns": 12,
+    "killed": 1596680,
+    "lost": 355277,
+    "enemy_start": 1596680,
+    "krs_start": 1235340
+   },
+   "Dominic": {
+    "win": 1.0,
+    "d_win": 0.0,
+    "turns": 13,
+    "d_turns": 1,
+    "killed_rel": 1.0,
+    "lost_rel": 1.2747,
+    "triggers": {}
+   },
+   "Ursar": {
+    "win": 1.0,
+    "d_win": 0.0,
+    "turns": 10,
+    "d_turns": -2,
+    "killed_rel": 1.0,
+    "lost_rel": 0.9806,
+    "triggers": {
+     "captain Ursar skill_2": 5.066666666666666
+    }
+   },
+   "Estrella": {
+    "win": 1.0,
+    "d_win": 0.0,
+    "turns": 11,
+    "d_turns": -1,
+    "killed_rel": 1.0,
+    "lost_rel": 0.8918,
+    "triggers": {}
+   },
+   "Flora": {
+    "win": 1.0,
+    "d_win": 0.0,
+    "turns": 12,
+    "d_turns": 0,
+    "killed_rel": 1.0,
+    "lost_rel": 1.0055,
+    "triggers": {
+     "captain Flora skill_1": 11.4,
+     "captain Flora skill_3": 2.533333333333333
+    }
+   },
+   "NONE": {
+    "win": 1.0,
+    "turns": 15,
+    "killed_rel": 1.0,
+    "lost_rel": 1.7419
+   },
+   "KAROL_S2CAT": {
+    "win": 1.0,
+    "turns": 11,
+    "killed_rel": 1.0,
+    "lost_rel": 0.8844
+   }
+  },
+  {
+   "id": "B00020",
+   "krs": "garrison",
+   "real_winner": "defender",
+   "krs_lancer_share": 0.051,
+   "joiners": [
+    "Nora",
+    "Jessie",
+    "Bradley",
+    "Seo-yoon"
+   ],
+   "enemy_leads": {
+    "Infantry": "Hank",
+    "Lancer": "Ursar",
+    "Marksman": "Viveca"
+   },
+   "karol": {
+    "win": 1.0,
+    "turns": 12,
+    "killed": 1742720,
+    "lost": 694578,
+    "enemy_start": 1742720,
+    "krs_start": 1385685
+   },
+   "Dominic": {
+    "win": 1.0,
+    "d_win": 0.0,
+    "turns": 10,
+    "d_turns": -2,
+    "killed_rel": 1.0,
+    "lost_rel": 0.9038,
+    "triggers": {
+     "captain Dominic skill_2": 9.9
+    }
+   },
+   "Ursar": {
+    "win": 1.0,
+    "d_win": 0.0,
+    "turns": 9,
+    "d_turns": -3,
+    "killed_rel": 1.0,
+    "lost_rel": 0.7658,
+    "triggers": {
+     "captain Ursar skill_2": 4.266666666666667,
+     "captain Ursar skill_3": 4.266666666666667
+    }
+   },
+   "Estrella": {
+    "win": 1.0,
+    "d_win": 0.0,
+    "turns": 11,
+    "d_turns": -1,
+    "killed_rel": 1.0,
+    "lost_rel": 0.8731,
+    "triggers": {}
+   },
+   "Flora": {
+    "win": 1.0,
+    "d_win": 0.0,
+    "turns": 11,
+    "d_turns": -1,
+    "killed_rel": 1.0,
+    "lost_rel": 0.9484,
+    "triggers": {
+     "captain Flora skill_1": 17.766666666666666,
+     "captain Flora skill_3": 2.4
+    }
+   },
+   "NONE": {
+    "win": 0.13333333333333333,
+    "turns": 12,
+    "killed_rel": 0.6471,
+    "lost_rel": 1.9066
+   },
+   "KAROL_S2CAT": {
+    "win": 1.0,
+    "turns": 11,
+    "killed_rel": 1.0,
+    "lost_rel": 0.8879
+   }
+  },
+  {
+   "id": "B00021",
+   "krs": "garrison",
+   "real_winner": "defender",
+   "krs_lancer_share": 0.0,
+   "joiners": [
+    "Elif",
+    "Ligeia",
+    "Nora",
+    "Ligeia"
+   ],
+   "enemy_leads": {
+    "Infantry": "Hank",
+    "Lancer": "Estrella",
+    "Marksman": "Viveca"
+   },
+   "karol": {
+    "win": 1.0,
+    "turns": 18,
+    "killed": 1584820,
+    "lost": 276092,
+    "enemy_start": 1584820,
+    "krs_start": 834307
+   },
+   "Dominic": {
+    "win": 1.0,
+    "d_win": 0.0,
+    "turns": 18,
+    "d_turns": 0,
+    "killed_rel": 1.0,
+    "lost_rel": 1.2479,
+    "triggers": {}
+   },
+   "Ursar": {
+    "win": 1.0,
+    "d_win": 0.0,
+    "turns": 17,
+    "d_turns": -1,
+    "killed_rel": 1.0,
+    "lost_rel": 1.0537,
+    "triggers": {
+     "captain Ursar skill_2": 8.033333333333333
+    }
+   },
+   "Estrella": {
+    "win": 1.0,
+    "d_win": 0.0,
+    "turns": 18,
+    "d_turns": 0,
+    "killed_rel": 1.0,
+    "lost_rel": 1.0042,
+    "triggers": {}
+   },
+   "Flora": {
+    "win": 1.0,
+    "d_win": 0.0,
+    "turns": 18,
+    "d_turns": 0,
+    "killed_rel": 1.0,
+    "lost_rel": 1.0274,
+    "triggers": {
+     "captain Flora skill_1": 16.866666666666667,
+     "captain Flora skill_3": 3.7
+    }
+   },
+   "NONE": {
+    "win": 1.0,
+    "turns": 23,
+    "killed_rel": 1.0,
+    "lost_rel": 1.7025
+   },
+   "KAROL_S2CAT": {
+    "win": 1.0,
+    "turns": 17,
+    "killed_rel": 1.0,
+    "lost_rel": 0.939
+   }
+  },
+  {
+   "id": "B00014",
+   "krs": "rally",
+   "real_winner": "attacker",
+   "krs_lancer_share": 0.068,
+   "joiners": [
+    "Lynn",
+    "Elif",
+    "Jeronimo"
+   ],
+   "enemy_leads": {
+    "Infantry": "Seigel",
+    "Lancer": "Estrella",
+    "Marksman": "Aisling"
+   },
+   "karol": {
+    "win": 0.0,
+    "turns": 24,
+    "killed": 809622,
+    "lost": 1855468,
+    "enemy_start": 1779288,
+    "krs_start": 1855468
+   },
+   "Dominic": {
+    "win": 0.0,
+    "d_win": 0.0,
+    "turns": 22,
+    "d_turns": -2,
+    "killed_rel": 1.0464,
+    "lost_rel": 1.0,
+    "triggers": {
+     "captain Dominic skill_2": 21.433333333333334
+    }
+   },
+   "Ursar": {
+    "win": 0.06666666666666667,
+    "d_win": 0.067,
+    "turns": 23,
+    "d_turns": -1,
+    "killed_rel": 1.2741,
+    "lost_rel": 0.9835,
+    "triggers": {
+     "captain Ursar skill_2": 11.133333333333333,
+     "captain Ursar skill_3": 10.733333333333333
+    }
+   },
+   "Estrella": {
+    "win": 0.0,
+    "d_win": 0.0,
+    "turns": 24,
+    "d_turns": 0,
+    "killed_rel": 1.1948,
+    "lost_rel": 1.0,
+    "triggers": {}
+   },
+   "Flora": {
+    "win": 0.0,
+    "d_win": 0.0,
+    "turns": 24,
+    "d_turns": 0,
+    "killed_rel": 1.1035,
+    "lost_rel": 1.0,
+    "triggers": {
+     "captain Flora skill_1": 34.2,
+     "captain Flora skill_3": 5.633333333333334
+    }
+   },
+   "NONE": {
+    "win": 0.0,
+    "turns": 19,
+    "killed_rel": 0.6188,
+    "lost_rel": 1.0
+   },
+   "KAROL_S2CAT": {
+    "win": 0.0,
+    "turns": 24,
+    "killed_rel": 1.0997,
+    "lost_rel": 1.0
+   }
+  },
+  {
+   "id": "B00022",
+   "krs": "rally",
+   "real_winner": "attacker",
+   "krs_lancer_share": 0.12,
+   "joiners": [
+    "Hank",
+    "Jessie",
+    "Wu Ming",
+    "Jessie"
+   ],
+   "enemy_leads": {
+    "Infantry": "Seigel",
+    "Lancer": "Estrella",
+    "Marksman": "Aisling"
+   },
+   "karol": {
+    "win": 0.03333333333333333,
+    "turns": 40,
+    "killed": 955129,
+    "lost": 1845501,
+    "enemy_start": 1498672,
+    "krs_start": 1855468
+   },
+   "Dominic": {
+    "win": 0.06666666666666667,
+    "d_win": 0.033,
+    "turns": 36,
+    "d_turns": -4,
+    "killed_rel": 1.0619,
+    "lost_rel": 0.9845,
+    "triggers": {
+     "captain Dominic skill_2": 36.833333333333336
+    }
+   },
+   "Ursar": {
+    "win": 0.3333333333333333,
+    "d_win": 0.3,
+    "turns": 39,
+    "d_turns": -1,
+    "killed_rel": 1.2866,
+    "lost_rel": 0.9068,
+    "triggers": {
+     "captain Ursar skill_2": 19.333333333333332,
+     "captain Ursar skill_3": 19.066666666666666
+    }
+   },
+   "Estrella": {
+    "win": 0.23333333333333334,
+    "d_win": 0.2,
+    "turns": 42,
+    "d_turns": 2,
+    "killed_rel": 1.244,
+    "lost_rel": 0.9289,
+    "triggers": {}
+   },
+   "Flora": {
+    "win": 0.16666666666666666,
+    "d_win": 0.133,
+    "turns": 40,
+    "d_turns": 0,
+    "killed_rel": 1.1431,
+    "lost_rel": 0.9621,
+    "triggers": {
+     "captain Flora skill_1": 62.86666666666667,
+     "captain Flora skill_3": 10.166666666666666
+    }
+   },
+   "NONE": {
+    "win": 0.0,
+    "turns": 33,
+    "killed_rel": 0.603,
+    "lost_rel": 1.0054
+   },
+   "KAROL_S2CAT": {
+    "win": 0.06666666666666667,
+    "turns": 40,
+    "killed_rel": 1.0965,
+    "lost_rel": 0.9958
+   }
+  },
+  {
+   "id": "B00023",
+   "krs": "rally",
+   "real_winner": "attacker",
+   "krs_lancer_share": 0.067,
+   "joiners": [
+    "Nora",
+    "Jessie",
+    "Jessie",
+    "Elif"
+   ],
+   "enemy_leads": {
+    "Infantry": "Seigel",
+    "Lancer": "Estrella",
+    "Marksman": "Aisling"
+   },
+   "karol": {
+    "win": 0.0,
+    "turns": 39,
+    "killed": 900192,
+    "lost": 1855468,
+    "enemy_start": 1849516,
+    "krs_start": 1855468
+   },
+   "Dominic": {
+    "win": 0.0,
+    "d_win": 0.0,
+    "turns": 35,
+    "d_turns": -4,
+    "killed_rel": 1.0336,
+    "lost_rel": 1.0,
+    "triggers": {
+     "captain Dominic skill_2": 33.333333333333336
+    }
+   },
+   "Ursar": {
+    "win": 0.0,
+    "d_win": 0.0,
+    "turns": 36,
+    "d_turns": -3,
+    "killed_rel": 1.2585,
+    "lost_rel": 1.0,
+    "triggers": {
+     "captain Ursar skill_2": 17.933333333333334,
+     "captain Ursar skill_3": 17.233333333333334
+    }
+   },
+   "Estrella": {
+    "win": 0.03333333333333333,
+    "d_win": 0.033,
+    "turns": 40,
+    "d_turns": 1,
+    "killed_rel": 1.2613,
+    "lost_rel": 0.9917,
+    "triggers": {}
+   },
+   "Flora": {
+    "win": 0.0,
+    "d_win": 0.0,
+    "turns": 38,
+    "d_turns": -1,
+    "killed_rel": 1.1439,
+    "lost_rel": 1.0,
+    "triggers": {
+     "captain Flora skill_1": 56.233333333333334,
+     "captain Flora skill_3": 9.2
+    }
+   },
+   "NONE": {
+    "win": 0.0,
+    "turns": 30,
+    "killed_rel": 0.6188,
+    "lost_rel": 1.0
+   },
+   "KAROL_S2CAT": {
+    "win": 0.0,
+    "turns": 39,
+    "killed_rel": 1.1102,
+    "lost_rel": 1.0
+   }
+  },
+  {
+   "id": "B00024",
+   "krs": "rally",
+   "real_winner": "attacker",
+   "krs_lancer_share": 0.023,
+   "joiners": [
+    "Nora",
+    "Ligeia",
+    "Elif",
+    "Jessie"
+   ],
+   "enemy_leads": {
+    "Infantry": "Seigel",
+    "Lancer": "Estrella",
+    "Marksman": "Aisling"
+   },
+   "karol": {
+    "win": 0.0,
+    "turns": 33,
+    "killed": 1018816,
+    "lost": 1855468,
+    "enemy_start": 1808407,
+    "krs_start": 1855468
+   },
+   "Dominic": {
+    "win": 0.0,
+    "d_win": 0.0,
+    "turns": 30,
+    "d_turns": -3,
+    "killed_rel": 1.0048,
+    "lost_rel": 1.0,
+    "triggers": {
+     "captain Dominic skill_2": 28.133333333333333
+    }
+   },
+   "Ursar": {
+    "win": 0.4,
+    "d_win": 0.4,
+    "turns": 30,
+    "d_turns": -3,
+    "killed_rel": 1.3999,
+    "lost_rel": 0.8984,
+    "triggers": {
+     "captain Ursar skill_2": 14.533333333333333,
+     "captain Ursar skill_3": 14.233333333333333
+    }
+   },
+   "Estrella": {
+    "win": 0.16666666666666666,
+    "d_win": 0.167,
+    "turns": 33,
+    "d_turns": 0,
+    "killed_rel": 1.2029,
+    "lost_rel": 0.9493,
+    "triggers": {}
+   },
+   "Flora": {
+    "win": 0.1,
+    "d_win": 0.1,
+    "turns": 32,
+    "d_turns": -1,
+    "killed_rel": 1.1212,
+    "lost_rel": 0.9729,
+    "triggers": {
+     "captain Flora skill_1": 47.96666666666667,
+     "captain Flora skill_3": 7.566666666666666
+    }
+   },
+   "NONE": {
+    "win": 0.0,
+    "turns": 27,
+    "killed_rel": 0.5918,
+    "lost_rel": 1.0
+   },
+   "KAROL_S2CAT": {
+    "win": 0.23333333333333334,
+    "turns": 33,
+    "killed_rel": 1.2193,
+    "lost_rel": 0.9598
+   }
+  },
+  {
+   "id": "B00025",
+   "krs": "rally",
+   "real_winner": "attacker",
+   "krs_lancer_share": 0.07,
+   "joiners": [
+    "Elif",
+    "Jessie",
+    "Wu Ming",
+    "Jessie"
+   ],
+   "enemy_leads": {
+    "Infantry": "Seigel",
+    "Lancer": "Estrella",
+    "Marksman": "Aisling"
+   },
+   "karol": {
+    "win": 0.0,
+    "turns": 47,
+    "killed": 1083639,
+    "lost": 1855468,
+    "enemy_start": 1849516,
+    "krs_start": 1855468
+   },
+   "Dominic": {
+    "win": 0.06666666666666667,
+    "d_win": 0.067,
+    "turns": 42,
+    "d_turns": -5,
+    "killed_rel": 1.0615,
+    "lost_rel": 0.9873,
+    "triggers": {
+     "captain Dominic skill_2": 43.266666666666666
+    }
+   },
+   "Ursar": {
+    "win": 0.13333333333333333,
+    "d_win": 0.133,
+    "turns": 45,
+    "d_turns": -2,
+    "killed_rel": 1.2878,
+    "lost_rel": 0.9658,
+    "triggers": {
+     "captain Ursar skill_2": 22.966666666666665,
+     "captain Ursar skill_3": 22.5
+    }
+   },
+   "Estrella": {
+    "win": 0.2,
+    "d_win": 0.2,
+    "turns": 51,
+    "d_turns": 4,
+    "killed_rel": 1.2906,
+    "lost_rel": 0.9315,
+    "triggers": {}
+   },
+   "Flora": {
+    "win": 0.16666666666666666,
+    "d_win": 0.167,
+    "turns": 48,
+    "d_turns": 1,
+    "killed_rel": 1.193,
+    "lost_rel": 0.9705,
+    "triggers": {
+     "captain Flora skill_1": 74.6,
+     "captain Flora skill_3": 12.3
+    }
+   },
+   "NONE": {
+    "win": 0.0,
+    "turns": 39,
+    "killed_rel": 0.6077,
+    "lost_rel": 1.0
+   },
+   "KAROL_S2CAT": {
+    "win": 0.0,
+    "turns": 48,
+    "killed_rel": 1.1076,
+    "lost_rel": 1.0
+   }
+  },
+  {
+   "id": "B00026",
+   "krs": "rally",
+   "real_winner": "attacker",
+   "krs_lancer_share": 0.047,
+   "joiners": [
+    "Elif",
+    "Seo-yoon",
+    "Wu Ming",
+    "Elif"
+   ],
+   "enemy_leads": {
+    "Infantry": "Seigel",
+    "Lancer": "Estrella",
+    "Marksman": "Aisling"
+   },
+   "karol": {
+    "win": 0.03333333333333333,
+    "turns": 46,
+    "killed": 1318969,
+    "lost": 1855282,
+    "enemy_start": 1849146,
+    "krs_start": 1855282
+   },
+   "Dominic": {
+    "win": 0.2,
+    "d_win": 0.167,
+    "turns": 42,
+    "d_turns": -4,
+    "killed_rel": 1.1075,
+    "lost_rel": 0.9484,
+    "triggers": {
+     "captain Dominic skill_2": 40.96666666666667
+    }
+   },
+   "Ursar": {
+    "win": 0.7,
+    "d_win": 0.667,
+    "turns": 41,
+    "d_turns": -5,
+    "killed_rel": 1.3172,
+    "lost_rel": 0.7698,
+    "triggers": {
+     "captain Ursar skill_2": 20.166666666666668,
+     "captain Ursar skill_3": 19.9
+    }
+   },
+   "Estrella": {
+    "win": 0.5,
+    "d_win": 0.467,
+    "turns": 48,
+    "d_turns": 2,
+    "killed_rel": 1.2556,
+    "lost_rel": 0.8503,
+    "triggers": {}
+   },
+   "Flora": {
+    "win": 0.43333333333333335,
+    "d_win": 0.4,
+    "turns": 46,
+    "d_turns": 0,
+    "killed_rel": 1.2171,
+    "lost_rel": 0.8864,
+    "triggers": {
+     "captain Flora skill_1": 67.8,
+     "captain Flora skill_3": 11
+    }
+   },
+   "NONE": {
+    "win": 0.0,
+    "turns": 38,
+    "killed_rel": 0.6051,
+    "lost_rel": 1.0
+   },
+   "KAROL_S2CAT": {
+    "win": 0.23333333333333334,
+    "turns": 46,
+    "killed_rel": 1.1206,
+    "lost_rel": 0.9283
+   }
+  }
+ ],
+ "summary": {
+  "garrison Dominic": {
+   "n": 12,
+   "mean_win": 0.917,
+   "karol_mean_win": 0.933,
+   "median_killed_rel": 1.0,
+   "median_lost_rel": 1.0433,
+   "battles_killed_up": 0,
+   "battles_lost_down": 5,
+   "median_d_turns": -1.5
+  },
+  "garrison Ursar": {
+   "n": 12,
+   "mean_win": 0.939,
+   "karol_mean_win": 0.933,
+   "median_killed_rel": 1.0,
+   "median_lost_rel": 0.9408,
+   "battles_killed_up": 1,
+   "battles_lost_down": 8,
+   "median_d_turns": -2.5
+  },
+  "garrison Estrella": {
+   "n": 12,
+   "mean_win": 0.944,
+   "karol_mean_win": 0.933,
+   "median_killed_rel": 1.0,
+   "median_lost_rel": 0.9819,
+   "battles_killed_up": 1,
+   "battles_lost_down": 10,
+   "median_d_turns": 0.0
+  },
+  "garrison Flora": {
+   "n": 12,
+   "mean_win": 0.928,
+   "karol_mean_win": 0.933,
+   "median_killed_rel": 1.0,
+   "median_lost_rel": 1.0165,
+   "battles_killed_up": 1,
+   "battles_lost_down": 5,
+   "median_d_turns": 0.0
+  },
+  "garrison NONE": {
+   "n": 12,
+   "mean_win": 0.647,
+   "karol_mean_win": 0.933,
+   "median_killed_rel": 1.0,
+   "median_lost_rel": 1.7235,
+   "battles_killed_up": 0,
+   "battles_lost_down": 0
+  },
+  "garrison KAROL_S2CAT": {
+   "n": 12,
+   "mean_win": 0.953,
+   "karol_mean_win": 0.933,
+   "median_killed_rel": 1.0,
+   "median_lost_rel": 0.9188,
+   "battles_killed_up": 1,
+   "battles_lost_down": 12
+  },
+  "rally Dominic": {
+   "n": 6,
+   "mean_win": 0.056,
+   "karol_mean_win": 0.011,
+   "median_killed_rel": 1.0539,
+   "median_lost_rel": 0.9936,
+   "battles_killed_up": 6,
+   "battles_lost_down": 3,
+   "median_d_turns": -4.0
+  },
+  "rally Ursar": {
+   "n": 6,
+   "mean_win": 0.272,
+   "karol_mean_win": 0.011,
+   "median_killed_rel": 1.2872,
+   "median_lost_rel": 0.9363,
+   "battles_killed_up": 6,
+   "battles_lost_down": 5,
+   "median_d_turns": -2.5
+  },
+  "rally Estrella": {
+   "n": 6,
+   "mean_win": 0.189,
+   "karol_mean_win": 0.011,
+   "median_killed_rel": 1.2498,
+   "median_lost_rel": 0.9404,
+   "battles_killed_up": 6,
+   "battles_lost_down": 5,
+   "median_d_turns": 1.5
+  },
+  "rally Flora": {
+   "n": 6,
+   "mean_win": 0.144,
+   "karol_mean_win": 0.011,
+   "median_killed_rel": 1.1435,
+   "median_lost_rel": 0.9717,
+   "battles_killed_up": 6,
+   "battles_lost_down": 4,
+   "median_d_turns": 0.0
+  },
+  "rally NONE": {
+   "n": 6,
+   "mean_win": 0.0,
+   "karol_mean_win": 0.011,
+   "median_killed_rel": 0.6064,
+   "median_lost_rel": 1.0,
+   "battles_killed_up": 0,
+   "battles_lost_down": 0
+  },
+  "rally KAROL_S2CAT": {
+   "n": 6,
+   "mean_win": 0.089,
+   "karol_mean_win": 0.011,
+   "median_killed_rel": 1.1089,
+   "median_lost_rel": 0.9979,
+   "battles_killed_up": 6,
+   "battles_lost_down": 3
+  }
+ }
+}

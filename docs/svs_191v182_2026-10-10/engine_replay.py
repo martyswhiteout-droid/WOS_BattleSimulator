@@ -6,9 +6,11 @@ wins 0 of the runs (the 2026-07-09 rule).
 
 Input reading, per side (every assumption printed in the output's `notes`):
   * class counts: the report's Composition counts when all three are known (B00014-B00025); the shares x total
-    (B00026); the three Troop Power Comparison groups in screen order Infantry / Lancer / Marksman (B00002-B00007:
-    the groups sum exactly to the side's total, the class icons were cropped: ASSUMED order); the visible participants'
-    class rows scaled to the total (B00008-B00013: ASSUMED representative).
+    (B00026); the Troop Power Comparison groups with the class read from the matched T12 icon (B00008-B00013; fixed
+    2026-10-13, the first run scaled the visible participants instead); the three groups in screen order Infantry /
+    Lancer / Marksman (B00002-B00007: the groups sum exactly to the side's total, the class icons were cropped: ASSUMED
+    order, corroborated by the class-labelled participant rows); the visible participants' class rows scaled to the
+    total only as a last resort (ASSUMED representative).
   * tiers: the displayed class average (Lv 11.x = a T11 / T12 mix); FC from the badge (10 when unread).
   * T12 levels as recorded (Indomitable Wall -> Infantry, Meridian Phalanx -> Lancer, Starfire -> Marksman).
   * panel: the displayed Stat Bonuses (final: specials and widgets inside), as every reference battle.
@@ -63,12 +65,19 @@ def build():
     for r in _csv("COMPOSITION.csv"):
         comp[(r["report_id"], r["side"])][r["class"]] = r
     groups = defaultdict(dict)
+    icon_groups = defaultdict(dict)
     parts = defaultdict(lambda: defaultdict(float))
     for r in _csv("TROOP_GROUPS.csv"):
         key = (r["report_id"], r["side"])
         if r.get("visible_position") and r.get("displayed_count"):
             groups[key][int(r["visible_position"])] = (int(r["displayed_count"]), r.get("average_tier_display") or "",
                                                        r.get("displayed_fc_badge") or "")
+        # 2026-10-13 fix: B00008-B00013 carry the Troop Power Comparison groups as display_position / count with the
+        # class read from the matched T12 icon (t12_skill_class); the first build() missed them and fell back to the
+        # visible participants (B00008 garrison 64-0-36 instead of the report's 46-0-54).
+        if r.get("display_position") and r.get("count") and r.get("t12_skill_class") in CLASSES:
+            icon_groups[key][r["t12_skill_class"]] = (int(r["count"]), r.get("tier_display") or "",
+                                                      r.get("fc_badge") or "")
         if r.get("class_name") and r.get("observed_start_from_complete_casualty_row"):
             parts[key][r["class_name"]] += float(r["observed_start_from_complete_casualty_row"])
     joiners = defaultdict(list)
@@ -97,6 +106,15 @@ def build():
             elif c and all((c.get(k) or {}).get("share") not in (None, "") for k in CLASSES):
                 counts = {k: float(c[k]["share"]) * total for k in CLASSES}
                 how = "composition shares x total"
+            elif icon_groups.get(key) and sum(v[0] for v in icon_groups[key].values()) == total:
+                for cls, (n, tdisp, fc) in icon_groups[key].items():
+                    counts[cls] = float(n)
+                    m = re.search(r"([0-9]+\.[0-9])", tdisp or "")
+                    if m:
+                        tiers[cls] = float(m.group(1))
+                    if fc:
+                        fcs[cls] = int(fc)
+                how = "troop groups, class from the matched T12 icon (sum = total)"
             elif groups.get(key) and sum(v[0] for v in groups[key].values()) == total:
                 for pos, (n, tdisp, fc) in groups[key].items():
                     cls = CLASSES[pos - 1]

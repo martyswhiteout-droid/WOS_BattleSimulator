@@ -6,12 +6,12 @@
 | B00005 | 191 191 rally Seigel/Ursar/Viveca vs 182 KRS garrison Seigel/Karol/Aisling | defender | 15 | 100 | 100 | 100 | 15 |
 | B00006 | 191 191 rally Seigel/Ursar/Viveca vs 182 KRS garrison Seigel/Karol/Aisling | defender | 21 | 0 | 0 | 100 | 18 |
 | B00007 | 191 191 rally Seigel/Ursar/Viveca vs 182 KRS garrison Seigel/Karol/Aisling | defender | 15 | 100 | 100 | 100 | 15 |
-| B00008 | 191 191 rally Hank/Ursar/Viveca vs 182 KRS garrison Seigel/Karol/Aisling | defender | 15 | 0 | 0 | 34 | 15 |
-| B00009 | 191 RFJ rally Seigel/Ursar/Viveca vs 182 KRS garrison Seigel/Karol/Aisling | attacker | 66 | 100 | 100 | 2 | 19 |
-| B00010 | 191 191 rally Hank/Ursar/Viveca vs 182 KRS garrison Seigel/Karol/Aisling | defender | 9 | 100 | 100 | 100 | 9 |
-| B00011 | 182 UNI rally Seigel/Ursar/Viveca vs 191 RFJ garrison Seigel/Estrella/Aisling | defender | 21 | 0 | 0 | 100 | 23 |
-| B00012 | 182 UNI rally Seigel/Estrella/Aisling vs 191 RFJ garrison Seigel/Estrella/Aisling | defender | 18 | 100 | 98 | 100 | 18 |
-| B00013 | 191 RFJ rally Seigel/Ursar/Viveca vs 182 KRS garrison Seigel/Karol/Aisling | attacker | 66 | 92 | 100 | 0 | 19 |
+| B00008 | 191 191 rally Hank/Ursar/Viveca vs 182 KRS garrison Seigel/Karol/Aisling | defender | 15 | 0 | 0 | 24 | 11 |
+| B00009 | 191 RFJ rally Seigel/Ursar/Viveca vs 182 KRS garrison Seigel/Karol/Aisling | attacker | 66 | 100 | 100 | 2 | 21 |
+| B00010 | 191 191 rally Hank/Ursar/Viveca vs 182 KRS garrison Seigel/Karol/Aisling | defender | 9 | 100 | 100 | 100 | 7 |
+| B00011 | 182 UNI rally Seigel/Ursar/Viveca vs 191 RFJ garrison Seigel/Estrella/Aisling | defender | 21 | 0 | 0 | 98 | 20 |
+| B00012 | 182 UNI rally Seigel/Estrella/Aisling vs 191 RFJ garrison Seigel/Estrella/Aisling | defender | 18 | 100 | 100 | 100 | 17 |
+| B00013 | 191 RFJ rally Seigel/Ursar/Viveca vs 182 KRS garrison Seigel/Karol/Aisling | attacker | 66 | 96 | 100 | 0 | 21 |
 | B00014 | 182 KRS rally Seigel/Karol/Aisling vs 191 RFJ garrison Seigel/Estrella/Aisling | attacker | 45 | 100 | 100 | 0 | 24 |
 | B00015 | 182 UNI rally Seigel/Ursar/Viveca vs 191 RFJ garrison Seigel/Ursar/Viveca | defender |  | 21 | 100 | 98 | 15 |
 | B00016 | 182 UNI rally Seigel/Dominic/Viveca vs 191 RFJ garrison Seigel/Ursar/Viveca | attacker |  | 100 | 100 | 2 | 30 |

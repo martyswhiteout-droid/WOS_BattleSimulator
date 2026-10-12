@@ -1,0 +1,5 @@
+B00022 real winner attacker; attacker (rally) Lancer captain Karol
+   Karol -> Estrella skills + widget ['-Karol widget Attack +0.150']: real-winner fraction 0.00, median turns 39, mean survivors att 0.0% def 41.0%
+   Karol -> Ursar    skills + widget ['-Karol widget Attack +0.150', '+Ursar widget Attack +0.150']: real-winner fraction 0.00, median turns 38, mean survivors att 0.0% def 28.1%
+   Karol -> Dominic  skills + widget ['-Karol widget Attack +0.150', '+Dominic widget Lethality +0.150']: real-winner fraction 0.00, median turns 34, mean survivors att 0.0% def 43.0%
+   Karol -> Flora    skills + widget ['-Karol widget Attack +0.150']: real-winner fraction 0.00, median turns 37, mean survivors att 0.0% def 48.7%

@@ -1,0 +1,6866 @@
+[
+ {
+  "args": [
+   "KarolPile",
+   "rally",
+   "58-0-42",
+   "G191",
+   "70-5-25",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": -0.3932437646705362
+ },
+ {
+  "args": [
+   "KarolPile",
+   "rally",
+   "58-0-42",
+   "G191",
+   "70-5-25",
+   "side",
+   true,
+   true
+  ],
+  "lnB": -0.22295687376540568
+ },
+ {
+  "args": [
+   "KarolPile",
+   "rally",
+   "58-0-42",
+   "G191",
+   "55-10-35",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": -0.36788570811033966
+ },
+ {
+  "args": [
+   "KarolPile",
+   "rally",
+   "58-0-42",
+   "G191",
+   "55-10-35",
+   "side",
+   true,
+   true
+  ],
+  "lnB": -0.24989612991575175
+ },
+ {
+  "args": [
+   "KarolPile",
+   "garrison",
+   "58-0-42",
+   "R191a",
+   "50-10-40",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": 0.0181905612943866
+ },
+ {
+  "args": [
+   "KarolPile",
+   "garrison",
+   "58-0-42",
+   "R191a",
+   "50-10-40",
+   "side",
+   true,
+   true
+  ],
+  "lnB": 0.13585292424676768
+ },
+ {
+  "args": [
+   "KarolPile",
+   "garrison",
+   "58-0-42",
+   "R191b",
+   "50-10-40",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": 0.1508399865794436
+ },
+ {
+  "args": [
+   "KarolPile",
+   "garrison",
+   "58-0-42",
+   "R191b",
+   "50-10-40",
+   "side",
+   true,
+   true
+  ],
+  "lnB": 0.2644970670206987
+ },
+ {
+  "args": [
+   "KarolPile",
+   "rally",
+   "58-0-42",
+   "G191",
+   "70-5-25",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.3932437646705362
+ },
+ {
+  "args": [
+   "KarolPile",
+   "rally",
+   "58-0-42",
+   "G191",
+   "70-5-25",
+   "side",
+   false,
+   true
+  ],
+  "lnB": -0.22295687376540568
+ },
+ {
+  "args": [
+   "KarolPile",
+   "rally",
+   "58-0-42",
+   "G191",
+   "55-10-35",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.36788570811033966
+ },
+ {
+  "args": [
+   "KarolPile",
+   "rally",
+   "58-0-42",
+   "G191",
+   "55-10-35",
+   "side",
+   false,
+   true
+  ],
+  "lnB": -0.24989612991575175
+ },
+ {
+  "args": [
+   "KarolPile",
+   "garrison",
+   "58-0-42",
+   "R191a",
+   "50-10-40",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": 0.0181905612943866
+ },
+ {
+  "args": [
+   "KarolPile",
+   "garrison",
+   "58-0-42",
+   "R191a",
+   "50-10-40",
+   "side",
+   false,
+   true
+  ],
+  "lnB": 0.13585292424676768
+ },
+ {
+  "args": [
+   "KarolPile",
+   "garrison",
+   "58-0-42",
+   "R191b",
+   "50-10-40",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": 0.1508399865794436
+ },
+ {
+  "args": [
+   "KarolPile",
+   "garrison",
+   "58-0-42",
+   "R191b",
+   "50-10-40",
+   "side",
+   false,
+   true
+  ],
+  "lnB": 0.2644970670206987
+ },
+ {
+  "args": [
+   "KarolPile",
+   "rally",
+   "55-5-40",
+   "G191",
+   "70-5-25",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": -0.33470857733864223
+ },
+ {
+  "args": [
+   "KarolPile",
+   "rally",
+   "55-5-40",
+   "G191",
+   "70-5-25",
+   "side",
+   true,
+   true
+  ],
+  "lnB": -0.23975095566898547
+ },
+ {
+  "args": [
+   "KarolPile",
+   "rally",
+   "55-5-40",
+   "G191",
+   "55-10-35",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": -0.3291639976007375
+ },
+ {
+  "args": [
+   "KarolPile",
+   "rally",
+   "55-5-40",
+   "G191",
+   "55-10-35",
+   "side",
+   true,
+   true
+  ],
+  "lnB": -0.2789199385352365
+ },
+ {
+  "args": [
+   "KarolPile",
+   "garrison",
+   "55-5-40",
+   "R191a",
+   "50-10-40",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": 0.04645570141923846
+ },
+ {
+  "args": [
+   "KarolPile",
+   "garrison",
+   "55-5-40",
+   "R191a",
+   "50-10-40",
+   "side",
+   true,
+   true
+  ],
+  "lnB": 0.10125428241428369
+ },
+ {
+  "args": [
+   "KarolPile",
+   "garrison",
+   "55-5-40",
+   "R191b",
+   "50-10-40",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": 0.18550443340649928
+ },
+ {
+  "args": [
+   "KarolPile",
+   "garrison",
+   "55-5-40",
+   "R191b",
+   "50-10-40",
+   "side",
+   true,
+   true
+  ],
+  "lnB": 0.23388621244192942
+ },
+ {
+  "args": [
+   "KarolPile",
+   "rally",
+   "55-5-40",
+   "G191",
+   "70-5-25",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.33470857733864223
+ },
+ {
+  "args": [
+   "KarolPile",
+   "rally",
+   "55-5-40",
+   "G191",
+   "70-5-25",
+   "side",
+   false,
+   true
+  ],
+  "lnB": -0.23975095566898547
+ },
+ {
+  "args": [
+   "KarolPile",
+   "rally",
+   "55-5-40",
+   "G191",
+   "55-10-35",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.3291639976007375
+ },
+ {
+  "args": [
+   "KarolPile",
+   "rally",
+   "55-5-40",
+   "G191",
+   "55-10-35",
+   "side",
+   false,
+   true
+  ],
+  "lnB": -0.2789199385352365
+ },
+ {
+  "args": [
+   "KarolPile",
+   "garrison",
+   "55-5-40",
+   "R191a",
+   "50-10-40",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": 0.04645570141923846
+ },
+ {
+  "args": [
+   "KarolPile",
+   "garrison",
+   "55-5-40",
+   "R191a",
+   "50-10-40",
+   "side",
+   false,
+   true
+  ],
+  "lnB": 0.10125428241428369
+ },
+ {
+  "args": [
+   "KarolPile",
+   "garrison",
+   "55-5-40",
+   "R191b",
+   "50-10-40",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": 0.18550443340649928
+ },
+ {
+  "args": [
+   "KarolPile",
+   "garrison",
+   "55-5-40",
+   "R191b",
+   "50-10-40",
+   "side",
+   false,
+   true
+  ],
+  "lnB": 0.23388621244192942
+ },
+ {
+  "args": [
+   "KarolPile",
+   "rally",
+   "53-10-37",
+   "G191",
+   "70-5-25",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": -0.3314667625737601
+ },
+ {
+  "args": [
+   "KarolPile",
+   "rally",
+   "53-10-37",
+   "G191",
+   "70-5-25",
+   "side",
+   true,
+   true
+  ],
+  "lnB": -0.2558645648207808
+ },
+ {
+  "args": [
+   "KarolPile",
+   "rally",
+   "53-10-37",
+   "G191",
+   "55-10-35",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": -0.3367447828978064
+ },
+ {
+  "args": [
+   "KarolPile",
+   "rally",
+   "53-10-37",
+   "G191",
+   "55-10-35",
+   "side",
+   true,
+   true
+  ],
+  "lnB": -0.3101554100992192
+ },
+ {
+  "args": [
+   "KarolPile",
+   "garrison",
+   "53-10-37",
+   "R191a",
+   "50-10-40",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": 0.03380598707999051
+ },
+ {
+  "args": [
+   "KarolPile",
+   "garrison",
+   "53-10-37",
+   "R191a",
+   "50-10-40",
+   "side",
+   true,
+   true
+  ],
+  "lnB": 0.06333545601835093
+ },
+ {
+  "args": [
+   "KarolPile",
+   "garrison",
+   "53-10-37",
+   "R191b",
+   "50-10-40",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": 0.1757587110442457
+ },
+ {
+  "args": [
+   "KarolPile",
+   "garrison",
+   "53-10-37",
+   "R191b",
+   "50-10-40",
+   "side",
+   true,
+   true
+  ],
+  "lnB": 0.19890685877644138
+ },
+ {
+  "args": [
+   "KarolPile",
+   "rally",
+   "53-10-37",
+   "G191",
+   "70-5-25",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.3314667625737601
+ },
+ {
+  "args": [
+   "KarolPile",
+   "rally",
+   "53-10-37",
+   "G191",
+   "70-5-25",
+   "side",
+   false,
+   true
+  ],
+  "lnB": -0.2558645648207808
+ },
+ {
+  "args": [
+   "KarolPile",
+   "rally",
+   "53-10-37",
+   "G191",
+   "55-10-35",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.3367447828978064
+ },
+ {
+  "args": [
+   "KarolPile",
+   "rally",
+   "53-10-37",
+   "G191",
+   "55-10-35",
+   "side",
+   false,
+   true
+  ],
+  "lnB": -0.3101554100992192
+ },
+ {
+  "args": [
+   "KarolPile",
+   "garrison",
+   "53-10-37",
+   "R191a",
+   "50-10-40",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": 0.03380598707999051
+ },
+ {
+  "args": [
+   "KarolPile",
+   "garrison",
+   "53-10-37",
+   "R191a",
+   "50-10-40",
+   "side",
+   false,
+   true
+  ],
+  "lnB": 0.06333545601835093
+ },
+ {
+  "args": [
+   "KarolPile",
+   "garrison",
+   "53-10-37",
+   "R191b",
+   "50-10-40",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": 0.1757587110442457
+ },
+ {
+  "args": [
+   "KarolPile",
+   "garrison",
+   "53-10-37",
+   "R191b",
+   "50-10-40",
+   "side",
+   false,
+   true
+  ],
+  "lnB": 0.19890685877644138
+ },
+ {
+  "args": [
+   "KarolPile",
+   "rally",
+   "50-15-35",
+   "G191",
+   "70-5-25",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": -0.3408290249444846
+ },
+ {
+  "args": [
+   "KarolPile",
+   "rally",
+   "50-15-35",
+   "G191",
+   "70-5-25",
+   "side",
+   true,
+   true
+  ],
+  "lnB": -0.2663557370884303
+ },
+ {
+  "args": [
+   "KarolPile",
+   "rally",
+   "50-15-35",
+   "G191",
+   "55-10-35",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": -0.3557712373584881
+ },
+ {
+  "args": [
+   "KarolPile",
+   "rally",
+   "50-15-35",
+   "G191",
+   "55-10-35",
+   "side",
+   true,
+   true
+  ],
+  "lnB": -0.33808480979831607
+ },
+ {
+  "args": [
+   "KarolPile",
+   "garrison",
+   "50-15-35",
+   "R191a",
+   "50-10-40",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": 0.010569475240615724
+ },
+ {
+  "args": [
+   "KarolPile",
+   "garrison",
+   "50-15-35",
+   "R191a",
+   "50-10-40",
+   "side",
+   true,
+   true
+  ],
+  "lnB": 0.02781116684889984
+ },
+ {
+  "args": [
+   "KarolPile",
+   "garrison",
+   "50-15-35",
+   "R191b",
+   "50-10-40",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": 0.155289901510394
+ },
+ {
+  "args": [
+   "KarolPile",
+   "garrison",
+   "50-15-35",
+   "R191b",
+   "50-10-40",
+   "side",
+   true,
+   true
+  ],
+  "lnB": 0.16683306073284826
+ },
+ {
+  "args": [
+   "KarolPile",
+   "rally",
+   "50-15-35",
+   "G191",
+   "70-5-25",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.3408290249444846
+ },
+ {
+  "args": [
+   "KarolPile",
+   "rally",
+   "50-15-35",
+   "G191",
+   "70-5-25",
+   "side",
+   false,
+   true
+  ],
+  "lnB": -0.2663557370884303
+ },
+ {
+  "args": [
+   "KarolPile",
+   "rally",
+   "50-15-35",
+   "G191",
+   "55-10-35",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.3557712373584881
+ },
+ {
+  "args": [
+   "KarolPile",
+   "rally",
+   "50-15-35",
+   "G191",
+   "55-10-35",
+   "side",
+   false,
+   true
+  ],
+  "lnB": -0.33808480979831607
+ },
+ {
+  "args": [
+   "KarolPile",
+   "garrison",
+   "50-15-35",
+   "R191a",
+   "50-10-40",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": 0.010569475240615724
+ },
+ {
+  "args": [
+   "KarolPile",
+   "garrison",
+   "50-15-35",
+   "R191a",
+   "50-10-40",
+   "side",
+   false,
+   true
+  ],
+  "lnB": 0.02781116684889984
+ },
+ {
+  "args": [
+   "KarolPile",
+   "garrison",
+   "50-15-35",
+   "R191b",
+   "50-10-40",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": 0.155289901510394
+ },
+ {
+  "args": [
+   "KarolPile",
+   "garrison",
+   "50-15-35",
+   "R191b",
+   "50-10-40",
+   "side",
+   false,
+   true
+  ],
+  "lnB": 0.16683306073284826
+ },
+ {
+  "args": [
+   "KarolPile",
+   "rally",
+   "45-20-35",
+   "G191",
+   "70-5-25",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": -0.3652741535739337
+ },
+ {
+  "args": [
+   "KarolPile",
+   "rally",
+   "45-20-35",
+   "G191",
+   "70-5-25",
+   "side",
+   true,
+   true
+  ],
+  "lnB": -0.27508353582723666
+ },
+ {
+  "args": [
+   "KarolPile",
+   "rally",
+   "45-20-35",
+   "G191",
+   "55-10-35",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": -0.3875180728425579
+ },
+ {
+  "args": [
+   "KarolPile",
+   "rally",
+   "45-20-35",
+   "G191",
+   "55-10-35",
+   "side",
+   true,
+   true
+  ],
+  "lnB": -0.3630564750609701
+ },
+ {
+  "args": [
+   "KarolPile",
+   "garrison",
+   "45-20-35",
+   "R191a",
+   "50-10-40",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": -0.024689144350150766
+ },
+ {
+  "args": [
+   "KarolPile",
+   "garrison",
+   "45-20-35",
+   "R191a",
+   "50-10-40",
+   "side",
+   true,
+   true
+  ],
+  "lnB": -0.004821095411993904
+ },
+ {
+  "args": [
+   "KarolPile",
+   "garrison",
+   "45-20-35",
+   "R191b",
+   "50-10-40",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": 0.12293961191537206
+ },
+ {
+  "args": [
+   "KarolPile",
+   "garrison",
+   "45-20-35",
+   "R191b",
+   "50-10-40",
+   "side",
+   true,
+   true
+  ],
+  "lnB": 0.138070695881962
+ },
+ {
+  "args": [
+   "KarolPile",
+   "rally",
+   "45-20-35",
+   "G191",
+   "70-5-25",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.3652741535739337
+ },
+ {
+  "args": [
+   "KarolPile",
+   "rally",
+   "45-20-35",
+   "G191",
+   "70-5-25",
+   "side",
+   false,
+   true
+  ],
+  "lnB": -0.27508353582723666
+ },
+ {
+  "args": [
+   "KarolPile",
+   "rally",
+   "45-20-35",
+   "G191",
+   "55-10-35",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.3875180728425579
+ },
+ {
+  "args": [
+   "KarolPile",
+   "rally",
+   "45-20-35",
+   "G191",
+   "55-10-35",
+   "side",
+   false,
+   true
+  ],
+  "lnB": -0.3630564750609701
+ },
+ {
+  "args": [
+   "KarolPile",
+   "garrison",
+   "45-20-35",
+   "R191a",
+   "50-10-40",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.024689144350150766
+ },
+ {
+  "args": [
+   "KarolPile",
+   "garrison",
+   "45-20-35",
+   "R191a",
+   "50-10-40",
+   "side",
+   false,
+   true
+  ],
+  "lnB": -0.004821095411993904
+ },
+ {
+  "args": [
+   "KarolPile",
+   "garrison",
+   "45-20-35",
+   "R191b",
+   "50-10-40",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": 0.12293961191537206
+ },
+ {
+  "args": [
+   "KarolPile",
+   "garrison",
+   "45-20-35",
+   "R191b",
+   "50-10-40",
+   "side",
+   false,
+   true
+  ],
+  "lnB": 0.138070695881962
+ },
+ {
+  "args": [
+   "KarolCat",
+   "rally",
+   "58-0-42",
+   "G191",
+   "70-5-25",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": -0.344975732094813
+ },
+ {
+  "args": [
+   "KarolCat",
+   "rally",
+   "58-0-42",
+   "G191",
+   "70-5-25",
+   "side",
+   true,
+   true
+  ],
+  "lnB": -0.17706826507970794
+ },
+ {
+  "args": [
+   "KarolCat",
+   "rally",
+   "58-0-42",
+   "G191",
+   "55-10-35",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": -0.32215992769856194
+ },
+ {
+  "args": [
+   "KarolCat",
+   "rally",
+   "58-0-42",
+   "G191",
+   "55-10-35",
+   "side",
+   true,
+   true
+  ],
+  "lnB": -0.20768632268589432
+ },
+ {
+  "args": [
+   "KarolCat",
+   "garrison",
+   "58-0-42",
+   "R191a",
+   "50-10-40",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": 0.0616368121282269
+ },
+ {
+  "args": [
+   "KarolCat",
+   "garrison",
+   "58-0-42",
+   "R191a",
+   "50-10-40",
+   "side",
+   true,
+   true
+  ],
+  "lnB": 0.17475584859752877
+ },
+ {
+  "args": [
+   "KarolCat",
+   "garrison",
+   "58-0-42",
+   "R191b",
+   "50-10-40",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": 0.19230903936430124
+ },
+ {
+  "args": [
+   "KarolCat",
+   "garrison",
+   "58-0-42",
+   "R191b",
+   "50-10-40",
+   "side",
+   true,
+   true
+  ],
+  "lnB": 0.30058917694145715
+ },
+ {
+  "args": [
+   "KarolCat",
+   "rally",
+   "58-0-42",
+   "G191",
+   "70-5-25",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.344975732094813
+ },
+ {
+  "args": [
+   "KarolCat",
+   "rally",
+   "58-0-42",
+   "G191",
+   "70-5-25",
+   "side",
+   false,
+   true
+  ],
+  "lnB": -0.17706826507970794
+ },
+ {
+  "args": [
+   "KarolCat",
+   "rally",
+   "58-0-42",
+   "G191",
+   "55-10-35",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.32215992769856194
+ },
+ {
+  "args": [
+   "KarolCat",
+   "rally",
+   "58-0-42",
+   "G191",
+   "55-10-35",
+   "side",
+   false,
+   true
+  ],
+  "lnB": -0.20768632268589432
+ },
+ {
+  "args": [
+   "KarolCat",
+   "garrison",
+   "58-0-42",
+   "R191a",
+   "50-10-40",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": 0.0616368121282269
+ },
+ {
+  "args": [
+   "KarolCat",
+   "garrison",
+   "58-0-42",
+   "R191a",
+   "50-10-40",
+   "side",
+   false,
+   true
+  ],
+  "lnB": 0.17475584859752877
+ },
+ {
+  "args": [
+   "KarolCat",
+   "garrison",
+   "58-0-42",
+   "R191b",
+   "50-10-40",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": 0.19230903936430124
+ },
+ {
+  "args": [
+   "KarolCat",
+   "garrison",
+   "58-0-42",
+   "R191b",
+   "50-10-40",
+   "side",
+   false,
+   true
+  ],
+  "lnB": 0.30058917694145715
+ },
+ {
+  "args": [
+   "KarolCat",
+   "rally",
+   "55-5-40",
+   "G191",
+   "70-5-25",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": -0.2975471247562382
+ },
+ {
+  "args": [
+   "KarolCat",
+   "rally",
+   "55-5-40",
+   "G191",
+   "70-5-25",
+   "side",
+   true,
+   true
+  ],
+  "lnB": -0.19985013167817461
+ },
+ {
+  "args": [
+   "KarolCat",
+   "rally",
+   "55-5-40",
+   "G191",
+   "55-10-35",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": -0.28964259625750804
+ },
+ {
+  "args": [
+   "KarolCat",
+   "rally",
+   "55-5-40",
+   "G191",
+   "55-10-35",
+   "side",
+   true,
+   true
+  ],
+  "lnB": -0.23979542174749438
+ },
+ {
+  "args": [
+   "KarolCat",
+   "garrison",
+   "55-5-40",
+   "R191a",
+   "50-10-40",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": 0.08651423820157249
+ },
+ {
+  "args": [
+   "KarolCat",
+   "garrison",
+   "55-5-40",
+   "R191a",
+   "50-10-40",
+   "side",
+   true,
+   true
+  ],
+  "lnB": 0.13852527729976133
+ },
+ {
+  "args": [
+   "KarolCat",
+   "garrison",
+   "55-5-40",
+   "R191b",
+   "50-10-40",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": 0.22379195367422733
+ },
+ {
+  "args": [
+   "KarolCat",
+   "garrison",
+   "55-5-40",
+   "R191b",
+   "50-10-40",
+   "side",
+   true,
+   true
+  ],
+  "lnB": 0.26803222752412553
+ },
+ {
+  "args": [
+   "KarolCat",
+   "rally",
+   "55-5-40",
+   "G191",
+   "70-5-25",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.2975471247562382
+ },
+ {
+  "args": [
+   "KarolCat",
+   "rally",
+   "55-5-40",
+   "G191",
+   "70-5-25",
+   "side",
+   false,
+   true
+  ],
+  "lnB": -0.19985013167817461
+ },
+ {
+  "args": [
+   "KarolCat",
+   "rally",
+   "55-5-40",
+   "G191",
+   "55-10-35",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.28964259625750804
+ },
+ {
+  "args": [
+   "KarolCat",
+   "rally",
+   "55-5-40",
+   "G191",
+   "55-10-35",
+   "side",
+   false,
+   true
+  ],
+  "lnB": -0.23979542174749438
+ },
+ {
+  "args": [
+   "KarolCat",
+   "garrison",
+   "55-5-40",
+   "R191a",
+   "50-10-40",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": 0.08651423820157249
+ },
+ {
+  "args": [
+   "KarolCat",
+   "garrison",
+   "55-5-40",
+   "R191a",
+   "50-10-40",
+   "side",
+   false,
+   true
+  ],
+  "lnB": 0.13852527729976133
+ },
+ {
+  "args": [
+   "KarolCat",
+   "garrison",
+   "55-5-40",
+   "R191b",
+   "50-10-40",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": 0.22379195367422733
+ },
+ {
+  "args": [
+   "KarolCat",
+   "garrison",
+   "55-5-40",
+   "R191b",
+   "50-10-40",
+   "side",
+   false,
+   true
+  ],
+  "lnB": 0.26803222752412553
+ },
+ {
+  "args": [
+   "KarolCat",
+   "rally",
+   "53-10-37",
+   "G191",
+   "70-5-25",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": -0.3002383963272585
+ },
+ {
+  "args": [
+   "KarolCat",
+   "rally",
+   "53-10-37",
+   "G191",
+   "70-5-25",
+   "side",
+   true,
+   true
+  ],
+  "lnB": -0.2231277801376919
+ },
+ {
+  "args": [
+   "KarolCat",
+   "rally",
+   "53-10-37",
+   "G191",
+   "55-10-35",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": -0.30018984945325455
+ },
+ {
+  "args": [
+   "KarolCat",
+   "rally",
+   "53-10-37",
+   "G191",
+   "55-10-35",
+   "side",
+   true,
+   true
+  ],
+  "lnB": -0.2746589305432058
+ },
+ {
+  "args": [
+   "KarolCat",
+   "garrison",
+   "53-10-37",
+   "R191a",
+   "50-10-40",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": 0.07213562979985208
+ },
+ {
+  "args": [
+   "KarolCat",
+   "garrison",
+   "53-10-37",
+   "R191a",
+   "50-10-40",
+   "side",
+   true,
+   true
+  ],
+  "lnB": 0.09848685882039639
+ },
+ {
+  "args": [
+   "KarolCat",
+   "garrison",
+   "53-10-37",
+   "R191b",
+   "50-10-40",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": 0.21270447202112394
+ },
+ {
+  "args": [
+   "KarolCat",
+   "garrison",
+   "53-10-37",
+   "R191b",
+   "50-10-40",
+   "side",
+   true,
+   true
+  ],
+  "lnB": 0.23134143255686762
+ },
+ {
+  "args": [
+   "KarolCat",
+   "rally",
+   "53-10-37",
+   "G191",
+   "70-5-25",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.3002383963272585
+ },
+ {
+  "args": [
+   "KarolCat",
+   "rally",
+   "53-10-37",
+   "G191",
+   "70-5-25",
+   "side",
+   false,
+   true
+  ],
+  "lnB": -0.2231277801376919
+ },
+ {
+  "args": [
+   "KarolCat",
+   "rally",
+   "53-10-37",
+   "G191",
+   "55-10-35",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.30018984945325455
+ },
+ {
+  "args": [
+   "KarolCat",
+   "rally",
+   "53-10-37",
+   "G191",
+   "55-10-35",
+   "side",
+   false,
+   true
+  ],
+  "lnB": -0.2746589305432058
+ },
+ {
+  "args": [
+   "KarolCat",
+   "garrison",
+   "53-10-37",
+   "R191a",
+   "50-10-40",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": 0.07213562979985208
+ },
+ {
+  "args": [
+   "KarolCat",
+   "garrison",
+   "53-10-37",
+   "R191a",
+   "50-10-40",
+   "side",
+   false,
+   true
+  ],
+  "lnB": 0.09848685882039639
+ },
+ {
+  "args": [
+   "KarolCat",
+   "garrison",
+   "53-10-37",
+   "R191b",
+   "50-10-40",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": 0.21270447202112394
+ },
+ {
+  "args": [
+   "KarolCat",
+   "garrison",
+   "53-10-37",
+   "R191b",
+   "50-10-40",
+   "side",
+   false,
+   true
+  ],
+  "lnB": 0.23134143255686762
+ },
+ {
+  "args": [
+   "KarolCat",
+   "rally",
+   "50-15-35",
+   "G191",
+   "70-5-25",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": -0.3149664592388518
+ },
+ {
+  "args": [
+   "KarolCat",
+   "rally",
+   "50-15-35",
+   "G191",
+   "70-5-25",
+   "side",
+   true,
+   true
+  ],
+  "lnB": -0.2423118537380527
+ },
+ {
+  "args": [
+   "KarolCat",
+   "rally",
+   "50-15-35",
+   "G191",
+   "55-10-35",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": -0.3215349588389192
+ },
+ {
+  "args": [
+   "KarolCat",
+   "rally",
+   "50-15-35",
+   "G191",
+   "55-10-35",
+   "side",
+   true,
+   true
+  ],
+  "lnB": -0.3068154391244785
+ },
+ {
+  "args": [
+   "KarolCat",
+   "garrison",
+   "50-15-35",
+   "R191a",
+   "50-10-40",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": 0.04773414718085696
+ },
+ {
+  "args": [
+   "KarolCat",
+   "garrison",
+   "50-15-35",
+   "R191a",
+   "50-10-40",
+   "side",
+   true,
+   true
+  ],
+  "lnB": 0.06057042974674201
+ },
+ {
+  "args": [
+   "KarolCat",
+   "garrison",
+   "50-15-35",
+   "R191b",
+   "50-10-40",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": 0.19127938947549403
+ },
+ {
+  "args": [
+   "KarolCat",
+   "garrison",
+   "50-15-35",
+   "R191b",
+   "50-10-40",
+   "side",
+   true,
+   true
+  ],
+  "lnB": 0.1973683933534497
+ },
+ {
+  "args": [
+   "KarolCat",
+   "rally",
+   "50-15-35",
+   "G191",
+   "70-5-25",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.3149664592388518
+ },
+ {
+  "args": [
+   "KarolCat",
+   "rally",
+   "50-15-35",
+   "G191",
+   "70-5-25",
+   "side",
+   false,
+   true
+  ],
+  "lnB": -0.2423118537380527
+ },
+ {
+  "args": [
+   "KarolCat",
+   "rally",
+   "50-15-35",
+   "G191",
+   "55-10-35",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.3215349588389192
+ },
+ {
+  "args": [
+   "KarolCat",
+   "rally",
+   "50-15-35",
+   "G191",
+   "55-10-35",
+   "side",
+   false,
+   true
+  ],
+  "lnB": -0.3068154391244785
+ },
+ {
+  "args": [
+   "KarolCat",
+   "garrison",
+   "50-15-35",
+   "R191a",
+   "50-10-40",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": 0.04773414718085696
+ },
+ {
+  "args": [
+   "KarolCat",
+   "garrison",
+   "50-15-35",
+   "R191a",
+   "50-10-40",
+   "side",
+   false,
+   true
+  ],
+  "lnB": 0.06057042974674201
+ },
+ {
+  "args": [
+   "KarolCat",
+   "garrison",
+   "50-15-35",
+   "R191b",
+   "50-10-40",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": 0.19127938947549403
+ },
+ {
+  "args": [
+   "KarolCat",
+   "garrison",
+   "50-15-35",
+   "R191b",
+   "50-10-40",
+   "side",
+   false,
+   true
+  ],
+  "lnB": 0.1973683933534497
+ },
+ {
+  "args": [
+   "KarolCat",
+   "rally",
+   "45-20-35",
+   "G191",
+   "70-5-25",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": -0.3438294427829397
+ },
+ {
+  "args": [
+   "KarolCat",
+   "rally",
+   "45-20-35",
+   "G191",
+   "70-5-25",
+   "side",
+   true,
+   true
+  ],
+  "lnB": -0.25983929906358105
+ },
+ {
+  "args": [
+   "KarolCat",
+   "rally",
+   "45-20-35",
+   "G191",
+   "55-10-35",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": -0.35505040188594167
+ },
+ {
+  "args": [
+   "KarolCat",
+   "rally",
+   "45-20-35",
+   "G191",
+   "55-10-35",
+   "side",
+   true,
+   true
+  ],
+  "lnB": -0.3357680508199217
+ },
+ {
+  "args": [
+   "KarolCat",
+   "garrison",
+   "45-20-35",
+   "R191a",
+   "50-10-40",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": 0.011456069344856509
+ },
+ {
+  "args": [
+   "KarolCat",
+   "garrison",
+   "45-20-35",
+   "R191a",
+   "50-10-40",
+   "side",
+   true,
+   true
+  ],
+  "lnB": 0.026050300896276933
+ },
+ {
+  "args": [
+   "KarolCat",
+   "garrison",
+   "45-20-35",
+   "R191b",
+   "50-10-40",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": 0.15787116489592457
+ },
+ {
+  "args": [
+   "KarolCat",
+   "garrison",
+   "45-20-35",
+   "R191b",
+   "50-10-40",
+   "side",
+   true,
+   true
+  ],
+  "lnB": 0.1670152226198229
+ },
+ {
+  "args": [
+   "KarolCat",
+   "rally",
+   "45-20-35",
+   "G191",
+   "70-5-25",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.3438294427829397
+ },
+ {
+  "args": [
+   "KarolCat",
+   "rally",
+   "45-20-35",
+   "G191",
+   "70-5-25",
+   "side",
+   false,
+   true
+  ],
+  "lnB": -0.25983929906358105
+ },
+ {
+  "args": [
+   "KarolCat",
+   "rally",
+   "45-20-35",
+   "G191",
+   "55-10-35",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.35505040188594167
+ },
+ {
+  "args": [
+   "KarolCat",
+   "rally",
+   "45-20-35",
+   "G191",
+   "55-10-35",
+   "side",
+   false,
+   true
+  ],
+  "lnB": -0.3357680508199217
+ },
+ {
+  "args": [
+   "KarolCat",
+   "garrison",
+   "45-20-35",
+   "R191a",
+   "50-10-40",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": 0.011456069344856509
+ },
+ {
+  "args": [
+   "KarolCat",
+   "garrison",
+   "45-20-35",
+   "R191a",
+   "50-10-40",
+   "side",
+   false,
+   true
+  ],
+  "lnB": 0.026050300896276933
+ },
+ {
+  "args": [
+   "KarolCat",
+   "garrison",
+   "45-20-35",
+   "R191b",
+   "50-10-40",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": 0.15787116489592457
+ },
+ {
+  "args": [
+   "KarolCat",
+   "garrison",
+   "45-20-35",
+   "R191b",
+   "50-10-40",
+   "side",
+   false,
+   true
+  ],
+  "lnB": 0.1670152226198229
+ },
+ {
+  "args": [
+   "Dominic",
+   "rally",
+   "58-0-42",
+   "G191",
+   "70-5-25",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": -0.5364893287800101
+ },
+ {
+  "args": [
+   "Dominic",
+   "rally",
+   "58-0-42",
+   "G191",
+   "70-5-25",
+   "side",
+   true,
+   true
+  ],
+  "lnB": -0.36629746546125797
+ },
+ {
+  "args": [
+   "Dominic",
+   "rally",
+   "58-0-42",
+   "G191",
+   "55-10-35",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": -0.5112571702579426
+ },
+ {
+  "args": [
+   "Dominic",
+   "rally",
+   "58-0-42",
+   "G191",
+   "55-10-35",
+   "side",
+   true,
+   true
+  ],
+  "lnB": -0.39311161137523537
+ },
+ {
+  "args": [
+   "Dominic",
+   "garrison",
+   "58-0-42",
+   "R191a",
+   "50-10-40",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": -0.1252018683697631
+ },
+ {
+  "args": [
+   "Dominic",
+   "garrison",
+   "58-0-42",
+   "R191a",
+   "50-10-40",
+   "side",
+   true,
+   true
+  ],
+  "lnB": -0.007416595826482802
+ },
+ {
+  "args": [
+   "Dominic",
+   "garrison",
+   "58-0-42",
+   "R191b",
+   "50-10-40",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": 0.00777949708280224
+ },
+ {
+  "args": [
+   "Dominic",
+   "garrison",
+   "58-0-42",
+   "R191b",
+   "50-10-40",
+   "side",
+   true,
+   true
+  ],
+  "lnB": 0.12118178048009415
+ },
+ {
+  "args": [
+   "Dominic",
+   "rally",
+   "58-0-42",
+   "G191",
+   "70-5-25",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.5364893287800101
+ },
+ {
+  "args": [
+   "Dominic",
+   "rally",
+   "58-0-42",
+   "G191",
+   "70-5-25",
+   "side",
+   false,
+   true
+  ],
+  "lnB": -0.36629746546125797
+ },
+ {
+  "args": [
+   "Dominic",
+   "rally",
+   "58-0-42",
+   "G191",
+   "55-10-35",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.5112571702579426
+ },
+ {
+  "args": [
+   "Dominic",
+   "rally",
+   "58-0-42",
+   "G191",
+   "55-10-35",
+   "side",
+   false,
+   true
+  ],
+  "lnB": -0.39311161137523537
+ },
+ {
+  "args": [
+   "Dominic",
+   "garrison",
+   "58-0-42",
+   "R191a",
+   "50-10-40",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.1252018683697631
+ },
+ {
+  "args": [
+   "Dominic",
+   "garrison",
+   "58-0-42",
+   "R191a",
+   "50-10-40",
+   "side",
+   false,
+   true
+  ],
+  "lnB": -0.007416595826482802
+ },
+ {
+  "args": [
+   "Dominic",
+   "garrison",
+   "58-0-42",
+   "R191b",
+   "50-10-40",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": 0.00777949708280224
+ },
+ {
+  "args": [
+   "Dominic",
+   "garrison",
+   "58-0-42",
+   "R191b",
+   "50-10-40",
+   "side",
+   false,
+   true
+  ],
+  "lnB": 0.12118178048009415
+ },
+ {
+  "args": [
+   "Dominic",
+   "rally",
+   "55-5-40",
+   "G191",
+   "70-5-25",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": -0.30034478177434604
+ },
+ {
+  "args": [
+   "Dominic",
+   "rally",
+   "55-5-40",
+   "G191",
+   "70-5-25",
+   "side",
+   true,
+   true
+  ],
+  "lnB": -0.22306735236995734
+ },
+ {
+  "args": [
+   "Dominic",
+   "rally",
+   "55-5-40",
+   "G191",
+   "55-10-35",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": -0.2948442493371582
+ },
+ {
+  "args": [
+   "Dominic",
+   "rally",
+   "55-5-40",
+   "G191",
+   "55-10-35",
+   "side",
+   true,
+   true
+  ],
+  "lnB": -0.2624109956436244
+ },
+ {
+  "args": [
+   "Dominic",
+   "garrison",
+   "55-5-40",
+   "R191a",
+   "50-10-40",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": 0.08107465225617942
+ },
+ {
+  "args": [
+   "Dominic",
+   "garrison",
+   "55-5-40",
+   "R191a",
+   "50-10-40",
+   "side",
+   true,
+   true
+  ],
+  "lnB": 0.11783560830123253
+ },
+ {
+  "args": [
+   "Dominic",
+   "garrison",
+   "55-5-40",
+   "R191b",
+   "50-10-40",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": 0.22302774863693792
+ },
+ {
+  "args": [
+   "Dominic",
+   "garrison",
+   "55-5-40",
+   "R191b",
+   "50-10-40",
+   "side",
+   true,
+   true
+  ],
+  "lnB": 0.25141115996529306
+ },
+ {
+  "args": [
+   "Dominic",
+   "rally",
+   "55-5-40",
+   "G191",
+   "70-5-25",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.4726408613861689
+ },
+ {
+  "args": [
+   "Dominic",
+   "rally",
+   "55-5-40",
+   "G191",
+   "70-5-25",
+   "side",
+   false,
+   true
+  ],
+  "lnB": -0.3807099308065756
+ },
+ {
+  "args": [
+   "Dominic",
+   "rally",
+   "55-5-40",
+   "G191",
+   "55-10-35",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.46833131352241186
+ },
+ {
+  "args": [
+   "Dominic",
+   "rally",
+   "55-5-40",
+   "G191",
+   "55-10-35",
+   "side",
+   false,
+   true
+  ],
+  "lnB": -0.42048097609818724
+ },
+ {
+  "args": [
+   "Dominic",
+   "garrison",
+   "55-5-40",
+   "R191a",
+   "50-10-40",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.09313291342639474
+ },
+ {
+  "args": [
+   "Dominic",
+   "garrison",
+   "55-5-40",
+   "R191a",
+   "50-10-40",
+   "side",
+   false,
+   true
+  ],
+  "lnB": -0.040690275900727935
+ },
+ {
+  "args": [
+   "Dominic",
+   "garrison",
+   "55-5-40",
+   "R191b",
+   "50-10-40",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": 0.04600632598148508
+ },
+ {
+  "args": [
+   "Dominic",
+   "garrison",
+   "55-5-40",
+   "R191b",
+   "50-10-40",
+   "side",
+   false,
+   true
+  ],
+  "lnB": 0.09184884413010992
+ },
+ {
+  "args": [
+   "Dominic",
+   "rally",
+   "53-10-37",
+   "G191",
+   "70-5-25",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": -0.28672369674780745
+ },
+ {
+  "args": [
+   "Dominic",
+   "rally",
+   "53-10-37",
+   "G191",
+   "70-5-25",
+   "side",
+   true,
+   true
+  ],
+  "lnB": -0.22790115318348178
+ },
+ {
+  "args": [
+   "Dominic",
+   "rally",
+   "53-10-37",
+   "G191",
+   "55-10-35",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": -0.29139240390725035
+ },
+ {
+  "args": [
+   "Dominic",
+   "rally",
+   "53-10-37",
+   "G191",
+   "55-10-35",
+   "side",
+   true,
+   true
+  ],
+  "lnB": -0.28212858033993793
+ },
+ {
+  "args": [
+   "Dominic",
+   "garrison",
+   "53-10-37",
+   "R191a",
+   "50-10-40",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": 0.07957723259335336
+ },
+ {
+  "args": [
+   "Dominic",
+   "garrison",
+   "53-10-37",
+   "R191a",
+   "50-10-40",
+   "side",
+   true,
+   true
+  ],
+  "lnB": 0.09117157762413604
+ },
+ {
+  "args": [
+   "Dominic",
+   "garrison",
+   "53-10-37",
+   "R191b",
+   "50-10-40",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": 0.22580917104665005
+ },
+ {
+  "args": [
+   "Dominic",
+   "garrison",
+   "53-10-37",
+   "R191b",
+   "50-10-40",
+   "side",
+   true,
+   true
+  ],
+  "lnB": 0.2289682820118814
+ },
+ {
+  "args": [
+   "Dominic",
+   "rally",
+   "53-10-37",
+   "G191",
+   "70-5-25",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.4669458406979192
+ },
+ {
+  "args": [
+   "Dominic",
+   "rally",
+   "53-10-37",
+   "G191",
+   "70-5-25",
+   "side",
+   false,
+   true
+  ],
+  "lnB": -0.3940435328925884
+ },
+ {
+  "args": [
+   "Dominic",
+   "rally",
+   "53-10-37",
+   "G191",
+   "55-10-35",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.4742185365868459
+ },
+ {
+  "args": [
+   "Dominic",
+   "rally",
+   "53-10-37",
+   "G191",
+   "55-10-35",
+   "side",
+   false,
+   true
+  ],
+  "lnB": -0.44974844506758743
+ },
+ {
+  "args": [
+   "Dominic",
+   "garrison",
+   "53-10-37",
+   "R191a",
+   "50-10-40",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.10440563624128375
+ },
+ {
+  "args": [
+   "Dominic",
+   "garrison",
+   "53-10-37",
+   "R191a",
+   "50-10-40",
+   "side",
+   false,
+   true
+  ],
+  "lnB": -0.0771548614854244
+ },
+ {
+  "args": [
+   "Dominic",
+   "garrison",
+   "53-10-37",
+   "R191b",
+   "50-10-40",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": 0.037998742036457804
+ },
+ {
+  "args": [
+   "Dominic",
+   "garrison",
+   "53-10-37",
+   "R191b",
+   "50-10-40",
+   "side",
+   false,
+   true
+  ],
+  "lnB": 0.0588691107978404
+ },
+ {
+  "args": [
+   "Dominic",
+   "rally",
+   "50-15-35",
+   "G191",
+   "70-5-25",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": -0.28931088282712386
+ },
+ {
+  "args": [
+   "Dominic",
+   "rally",
+   "50-15-35",
+   "G191",
+   "70-5-25",
+   "side",
+   true,
+   true
+  ],
+  "lnB": -0.22876119085342309
+ },
+ {
+  "args": [
+   "Dominic",
+   "rally",
+   "50-15-35",
+   "G191",
+   "55-10-35",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": -0.3025162626011689
+ },
+ {
+  "args": [
+   "Dominic",
+   "rally",
+   "50-15-35",
+   "G191",
+   "55-10-35",
+   "side",
+   true,
+   true
+  ],
+  "lnB": -0.29979384818779875
+ },
+ {
+  "args": [
+   "Dominic",
+   "garrison",
+   "50-15-35",
+   "R191a",
+   "50-10-40",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": 0.06463719040603612
+ },
+ {
+  "args": [
+   "Dominic",
+   "garrison",
+   "50-15-35",
+   "R191a",
+   "50-10-40",
+   "side",
+   true,
+   true
+  ],
+  "lnB": 0.06604552050552577
+ },
+ {
+  "args": [
+   "Dominic",
+   "garrison",
+   "50-15-35",
+   "R191b",
+   "50-10-40",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": 0.21416354730759346
+ },
+ {
+  "args": [
+   "Dominic",
+   "garrison",
+   "50-15-35",
+   "R191b",
+   "50-10-40",
+   "side",
+   true,
+   true
+  ],
+  "lnB": 0.207972148360958
+ },
+ {
+  "args": [
+   "Dominic",
+   "rally",
+   "50-15-35",
+   "G191",
+   "70-5-25",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.47432737735450414
+ },
+ {
+  "args": [
+   "Dominic",
+   "rally",
+   "50-15-35",
+   "G191",
+   "70-5-25",
+   "side",
+   false,
+   true
+  ],
+  "lnB": -0.4014617492365527
+ },
+ {
+  "args": [
+   "Dominic",
+   "rally",
+   "50-15-35",
+   "G191",
+   "55-10-35",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.4918851608512893
+ },
+ {
+  "args": [
+   "Dominic",
+   "rally",
+   "50-15-35",
+   "G191",
+   "55-10-35",
+   "side",
+   false,
+   true
+  ],
+  "lnB": -0.47576210695056204
+ },
+ {
+  "args": [
+   "Dominic",
+   "garrison",
+   "50-15-35",
+   "R191a",
+   "50-10-40",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.12653535041433123
+ },
+ {
+  "args": [
+   "Dominic",
+   "garrison",
+   "50-15-35",
+   "R191a",
+   "50-10-40",
+   "side",
+   false,
+   true
+  ],
+  "lnB": -0.11120770104609135
+ },
+ {
+  "args": [
+   "Dominic",
+   "garrison",
+   "50-15-35",
+   "R191b",
+   "50-10-40",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": 0.018331976804624985
+ },
+ {
+  "args": [
+   "Dominic",
+   "garrison",
+   "50-15-35",
+   "R191b",
+   "50-10-40",
+   "side",
+   false,
+   true
+  ],
+  "lnB": 0.027749686491413465
+ },
+ {
+  "args": [
+   "Dominic",
+   "rally",
+   "45-20-35",
+   "G191",
+   "70-5-25",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": -0.30998866381170065
+ },
+ {
+  "args": [
+   "Dominic",
+   "rally",
+   "45-20-35",
+   "G191",
+   "70-5-25",
+   "side",
+   true,
+   true
+  ],
+  "lnB": -0.23125453559946074
+ },
+ {
+  "args": [
+   "Dominic",
+   "rally",
+   "45-20-35",
+   "G191",
+   "55-10-35",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": -0.3294985039812781
+ },
+ {
+  "args": [
+   "Dominic",
+   "rally",
+   "45-20-35",
+   "G191",
+   "55-10-35",
+   "side",
+   true,
+   true
+  ],
+  "lnB": -0.31743400515040127
+ },
+ {
+  "args": [
+   "Dominic",
+   "garrison",
+   "45-20-35",
+   "R191a",
+   "50-10-40",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": 0.03410202177046997
+ },
+ {
+  "args": [
+   "Dominic",
+   "garrison",
+   "45-20-35",
+   "R191a",
+   "50-10-40",
+   "side",
+   true,
+   true
+  ],
+  "lnB": 0.04134756437621192
+ },
+ {
+  "args": [
+   "Dominic",
+   "garrison",
+   "45-20-35",
+   "R191b",
+   "50-10-40",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": 0.18702922796387067
+ },
+ {
+  "args": [
+   "Dominic",
+   "garrison",
+   "45-20-35",
+   "R191b",
+   "50-10-40",
+   "side",
+   true,
+   true
+  ],
+  "lnB": 0.1878350605497968
+ },
+ {
+  "args": [
+   "Dominic",
+   "rally",
+   "45-20-35",
+   "G191",
+   "70-5-25",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.4973320797624699
+ },
+ {
+  "args": [
+   "Dominic",
+   "rally",
+   "45-20-35",
+   "G191",
+   "70-5-25",
+   "side",
+   false,
+   true
+  ],
+  "lnB": -0.407461396791824
+ },
+ {
+  "args": [
+   "Dominic",
+   "rally",
+   "45-20-35",
+   "G191",
+   "55-10-35",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.5229189173173261
+ },
+ {
+  "args": [
+   "Dominic",
+   "rally",
+   "45-20-35",
+   "G191",
+   "55-10-35",
+   "side",
+   false,
+   true
+  ],
+  "lnB": -0.4992788153092258
+ },
+ {
+  "args": [
+   "Dominic",
+   "garrison",
+   "45-20-35",
+   "R191a",
+   "50-10-40",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.16131039988793927
+ },
+ {
+  "args": [
+   "Dominic",
+   "garrison",
+   "45-20-35",
+   "R191a",
+   "50-10-40",
+   "side",
+   false,
+   true
+  ],
+  "lnB": -0.14241792754092364
+ },
+ {
+  "args": [
+   "Dominic",
+   "garrison",
+   "45-20-35",
+   "R191b",
+   "50-10-40",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.013457255128057545
+ },
+ {
+  "args": [
+   "Dominic",
+   "garrison",
+   "45-20-35",
+   "R191b",
+   "50-10-40",
+   "side",
+   false,
+   true
+  ],
+  "lnB": 0.00045875503499885135
+ },
+ {
+  "args": [
+   "Ursar",
+   "rally",
+   "58-0-42",
+   "G191",
+   "70-5-25",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": -0.4117506399554706
+ },
+ {
+  "args": [
+   "Ursar",
+   "rally",
+   "58-0-42",
+   "G191",
+   "70-5-25",
+   "side",
+   true,
+   true
+  ],
+  "lnB": -0.23850720191014946
+ },
+ {
+  "args": [
+   "Ursar",
+   "rally",
+   "58-0-42",
+   "G191",
+   "55-10-35",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": -0.38707686376851225
+ },
+ {
+  "args": [
+   "Ursar",
+   "rally",
+   "58-0-42",
+   "G191",
+   "55-10-35",
+   "side",
+   true,
+   true
+  ],
+  "lnB": -0.26641793913753414
+ },
+ {
+  "args": [
+   "Ursar",
+   "garrison",
+   "58-0-42",
+   "R191a",
+   "50-10-40",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": -0.0011096707302543781
+ },
+ {
+  "args": [
+   "Ursar",
+   "garrison",
+   "58-0-42",
+   "R191a",
+   "50-10-40",
+   "side",
+   true,
+   true
+  ],
+  "lnB": 0.11914249293277708
+ },
+ {
+  "args": [
+   "Ursar",
+   "garrison",
+   "58-0-42",
+   "R191b",
+   "50-10-40",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": 0.13457550369861349
+ },
+ {
+  "args": [
+   "Ursar",
+   "garrison",
+   "58-0-42",
+   "R191b",
+   "50-10-40",
+   "side",
+   true,
+   true
+  ],
+  "lnB": 0.25018273205904595
+ },
+ {
+  "args": [
+   "Ursar",
+   "rally",
+   "58-0-42",
+   "G191",
+   "70-5-25",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.4117506399554706
+ },
+ {
+  "args": [
+   "Ursar",
+   "rally",
+   "58-0-42",
+   "G191",
+   "70-5-25",
+   "side",
+   false,
+   true
+  ],
+  "lnB": -0.23850720191014946
+ },
+ {
+  "args": [
+   "Ursar",
+   "rally",
+   "58-0-42",
+   "G191",
+   "55-10-35",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.38707686376851225
+ },
+ {
+  "args": [
+   "Ursar",
+   "rally",
+   "58-0-42",
+   "G191",
+   "55-10-35",
+   "side",
+   false,
+   true
+  ],
+  "lnB": -0.26641793913753414
+ },
+ {
+  "args": [
+   "Ursar",
+   "garrison",
+   "58-0-42",
+   "R191a",
+   "50-10-40",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.0011096707302543781
+ },
+ {
+  "args": [
+   "Ursar",
+   "garrison",
+   "58-0-42",
+   "R191a",
+   "50-10-40",
+   "side",
+   false,
+   true
+  ],
+  "lnB": 0.11914249293277708
+ },
+ {
+  "args": [
+   "Ursar",
+   "garrison",
+   "58-0-42",
+   "R191b",
+   "50-10-40",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": 0.13457550369861349
+ },
+ {
+  "args": [
+   "Ursar",
+   "garrison",
+   "58-0-42",
+   "R191b",
+   "50-10-40",
+   "side",
+   false,
+   true
+  ],
+  "lnB": 0.25018273205904595
+ },
+ {
+  "args": [
+   "Ursar",
+   "rally",
+   "55-5-40",
+   "G191",
+   "70-5-25",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": -0.21800298248182437
+ },
+ {
+  "args": [
+   "Ursar",
+   "rally",
+   "55-5-40",
+   "G191",
+   "70-5-25",
+   "side",
+   true,
+   true
+  ],
+  "lnB": -0.15053783818467648
+ },
+ {
+  "args": [
+   "Ursar",
+   "rally",
+   "55-5-40",
+   "G191",
+   "55-10-35",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": -0.2184096195392524
+ },
+ {
+  "args": [
+   "Ursar",
+   "rally",
+   "55-5-40",
+   "G191",
+   "55-10-35",
+   "side",
+   true,
+   true
+  ],
+  "lnB": -0.1937961110316795
+ },
+ {
+  "args": [
+   "Ursar",
+   "garrison",
+   "55-5-40",
+   "R191a",
+   "50-10-40",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": 0.15465006425679725
+ },
+ {
+  "args": [
+   "Ursar",
+   "garrison",
+   "55-5-40",
+   "R191a",
+   "50-10-40",
+   "side",
+   true,
+   true
+  ],
+  "lnB": 0.1844940335557701
+ },
+ {
+  "args": [
+   "Ursar",
+   "garrison",
+   "55-5-40",
+   "R191b",
+   "50-10-40",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": 0.3005093192142182
+ },
+ {
+  "args": [
+   "Ursar",
+   "garrison",
+   "55-5-40",
+   "R191b",
+   "50-10-40",
+   "side",
+   true,
+   true
+  ],
+  "lnB": 0.3212030207294554
+ },
+ {
+  "args": [
+   "Ursar",
+   "rally",
+   "55-5-40",
+   "G191",
+   "70-5-25",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.31972603322852305
+ },
+ {
+  "args": [
+   "Ursar",
+   "rally",
+   "55-5-40",
+   "G191",
+   "70-5-25",
+   "side",
+   false,
+   true
+  ],
+  "lnB": -0.2381446726320705
+ },
+ {
+  "args": [
+   "Ursar",
+   "rally",
+   "55-5-40",
+   "G191",
+   "55-10-35",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.3217863610680609
+ },
+ {
+  "args": [
+   "Ursar",
+   "rally",
+   "55-5-40",
+   "G191",
+   "55-10-35",
+   "side",
+   false,
+   true
+  ],
+  "lnB": -0.2820214333516187
+ },
+ {
+  "args": [
+   "Ursar",
+   "garrison",
+   "55-5-40",
+   "R191a",
+   "50-10-40",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": 0.05045407026224091
+ },
+ {
+  "args": [
+   "Ursar",
+   "garrison",
+   "55-5-40",
+   "R191a",
+   "50-10-40",
+   "side",
+   false,
+   true
+  ],
+  "lnB": 0.09620017561001931
+ },
+ {
+  "args": [
+   "Ursar",
+   "garrison",
+   "55-5-40",
+   "R191b",
+   "50-10-40",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": 0.19349112541385463
+ },
+ {
+  "args": [
+   "Ursar",
+   "garrison",
+   "55-5-40",
+   "R191b",
+   "50-10-40",
+   "side",
+   false,
+   true
+  ],
+  "lnB": 0.23166415719199787
+ },
+ {
+  "args": [
+   "Ursar",
+   "rally",
+   "53-10-37",
+   "G191",
+   "70-5-25",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": -0.19119166116789577
+ },
+ {
+  "args": [
+   "Ursar",
+   "rally",
+   "53-10-37",
+   "G191",
+   "70-5-25",
+   "side",
+   true,
+   true
+  ],
+  "lnB": -0.13952306693534317
+ },
+ {
+  "args": [
+   "Ursar",
+   "rally",
+   "53-10-37",
+   "G191",
+   "55-10-35",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": -0.2051625261414028
+ },
+ {
+  "args": [
+   "Ursar",
+   "rally",
+   "53-10-37",
+   "G191",
+   "55-10-35",
+   "side",
+   true,
+   true
+  ],
+  "lnB": -0.20184232621509535
+ },
+ {
+  "args": [
+   "Ursar",
+   "garrison",
+   "53-10-37",
+   "R191a",
+   "50-10-40",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": 0.16181335781617695
+ },
+ {
+  "args": [
+   "Ursar",
+   "garrison",
+   "53-10-37",
+   "R191a",
+   "50-10-40",
+   "side",
+   true,
+   true
+  ],
+  "lnB": 0.16798534387503491
+ },
+ {
+  "args": [
+   "Ursar",
+   "garrison",
+   "53-10-37",
+   "R191b",
+   "50-10-40",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": 0.3123028663179049
+ },
+ {
+  "args": [
+   "Ursar",
+   "garrison",
+   "53-10-37",
+   "R191b",
+   "50-10-40",
+   "side",
+   true,
+   true
+  ],
+  "lnB": 0.3094954818943922
+ },
+ {
+  "args": [
+   "Ursar",
+   "rally",
+   "53-10-37",
+   "G191",
+   "70-5-25",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.2997823602527394
+ },
+ {
+  "args": [
+   "Ursar",
+   "rally",
+   "53-10-37",
+   "G191",
+   "70-5-25",
+   "side",
+   false,
+   true
+  ],
+  "lnB": -0.23496764104769902
+ },
+ {
+  "args": [
+   "Ursar",
+   "rally",
+   "53-10-37",
+   "G191",
+   "55-10-35",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.3173779117060105
+ },
+ {
+  "args": [
+   "Ursar",
+   "rally",
+   "53-10-37",
+   "G191",
+   "55-10-35",
+   "side",
+   false,
+   true
+  ],
+  "lnB": -0.29921177811339306
+ },
+ {
+  "args": [
+   "Ursar",
+   "garrison",
+   "53-10-37",
+   "R191a",
+   "50-10-40",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": 0.04815727126948405
+ },
+ {
+  "args": [
+   "Ursar",
+   "garrison",
+   "53-10-37",
+   "R191a",
+   "50-10-40",
+   "side",
+   false,
+   true
+  ],
+  "lnB": 0.07003890367362511
+ },
+ {
+  "args": [
+   "Ursar",
+   "garrison",
+   "53-10-37",
+   "R191b",
+   "50-10-40",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": 0.19488453381527643
+ },
+ {
+  "args": [
+   "Ursar",
+   "garrison",
+   "53-10-37",
+   "R191b",
+   "50-10-40",
+   "side",
+   false,
+   true
+  ],
+  "lnB": 0.20921555720311646
+ },
+ {
+  "args": [
+   "Ursar",
+   "rally",
+   "50-15-35",
+   "G191",
+   "70-5-25",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": -0.18235737843673588
+ },
+ {
+  "args": [
+   "Ursar",
+   "rally",
+   "50-15-35",
+   "G191",
+   "70-5-25",
+   "side",
+   true,
+   true
+  ],
+  "lnB": -0.12309656319014366
+ },
+ {
+  "args": [
+   "Ursar",
+   "rally",
+   "50-15-35",
+   "G191",
+   "55-10-35",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": -0.20802356434981598
+ },
+ {
+  "args": [
+   "Ursar",
+   "rally",
+   "50-15-35",
+   "G191",
+   "55-10-35",
+   "side",
+   true,
+   true
+  ],
+  "lnB": -0.20709626341405676
+ },
+ {
+  "args": [
+   "Ursar",
+   "garrison",
+   "50-15-35",
+   "R191a",
+   "50-10-40",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": 0.15396002608828202
+ },
+ {
+  "args": [
+   "Ursar",
+   "garrison",
+   "50-15-35",
+   "R191a",
+   "50-10-40",
+   "side",
+   true,
+   true
+  ],
+  "lnB": 0.1532699844804245
+ },
+ {
+  "args": [
+   "Ursar",
+   "garrison",
+   "50-15-35",
+   "R191b",
+   "50-10-40",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": 0.3079073658576947
+ },
+ {
+  "args": [
+   "Ursar",
+   "garrison",
+   "50-15-35",
+   "R191b",
+   "50-10-40",
+   "side",
+   true,
+   true
+  ],
+  "lnB": 0.2991686006339882
+ },
+ {
+  "args": [
+   "Ursar",
+   "rally",
+   "50-15-35",
+   "G191",
+   "70-5-25",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.2943807341055672
+ },
+ {
+  "args": [
+   "Ursar",
+   "rally",
+   "50-15-35",
+   "G191",
+   "70-5-25",
+   "side",
+   false,
+   true
+  ],
+  "lnB": -0.22405383197934867
+ },
+ {
+  "args": [
+   "Ursar",
+   "rally",
+   "50-15-35",
+   "G191",
+   "55-10-35",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.32627036556822675
+ },
+ {
+  "args": [
+   "Ursar",
+   "rally",
+   "50-15-35",
+   "G191",
+   "55-10-35",
+   "side",
+   false,
+   true
+  ],
+  "lnB": -0.3124705873736795
+ },
+ {
+  "args": [
+   "Ursar",
+   "garrison",
+   "50-15-35",
+   "R191a",
+   "50-10-40",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": 0.033602363672380293
+ },
+ {
+  "args": [
+   "Ursar",
+   "garrison",
+   "50-15-35",
+   "R191a",
+   "50-10-40",
+   "side",
+   false,
+   true
+  ],
+  "lnB": 0.0464860147178167
+ },
+ {
+  "args": [
+   "Ursar",
+   "garrison",
+   "50-15-35",
+   "R191b",
+   "50-10-40",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": 0.18330471735351808
+ },
+ {
+  "args": [
+   "Ursar",
+   "garrison",
+   "50-15-35",
+   "R191b",
+   "50-10-40",
+   "side",
+   false,
+   true
+  ],
+  "lnB": 0.18938325822644872
+ },
+ {
+  "args": [
+   "Ursar",
+   "rally",
+   "45-20-35",
+   "G191",
+   "70-5-25",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": -0.19303073824541753
+ },
+ {
+  "args": [
+   "Ursar",
+   "rally",
+   "45-20-35",
+   "G191",
+   "70-5-25",
+   "side",
+   true,
+   true
+  ],
+  "lnB": -0.10934988056759477
+ },
+ {
+  "args": [
+   "Ursar",
+   "rally",
+   "45-20-35",
+   "G191",
+   "55-10-35",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": -0.2277337138904925
+ },
+ {
+  "args": [
+   "Ursar",
+   "rally",
+   "45-20-35",
+   "G191",
+   "55-10-35",
+   "side",
+   true,
+   true
+  ],
+  "lnB": -0.21329314425119553
+ },
+ {
+  "args": [
+   "Ursar",
+   "garrison",
+   "45-20-35",
+   "R191a",
+   "50-10-40",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": 0.13051443793898393
+ },
+ {
+  "args": [
+   "Ursar",
+   "garrison",
+   "45-20-35",
+   "R191a",
+   "50-10-40",
+   "side",
+   true,
+   true
+  ],
+  "lnB": 0.13859903155022144
+ },
+ {
+  "args": [
+   "Ursar",
+   "garrison",
+   "45-20-35",
+   "R191b",
+   "50-10-40",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": 0.2879180617729693
+ },
+ {
+  "args": [
+   "Ursar",
+   "garrison",
+   "45-20-35",
+   "R191b",
+   "50-10-40",
+   "side",
+   true,
+   true
+  ],
+  "lnB": 0.28882367902716455
+ },
+ {
+  "args": [
+   "Ursar",
+   "rally",
+   "45-20-35",
+   "G191",
+   "70-5-25",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.306001043495483
+ },
+ {
+  "args": [
+   "Ursar",
+   "rally",
+   "45-20-35",
+   "G191",
+   "70-5-25",
+   "side",
+   false,
+   true
+  ],
+  "lnB": -0.21217540659977538
+ },
+ {
+  "args": [
+   "Ursar",
+   "rally",
+   "45-20-35",
+   "G191",
+   "55-10-35",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.34921776464583026
+ },
+ {
+  "args": [
+   "Ursar",
+   "rally",
+   "45-20-35",
+   "G191",
+   "55-10-35",
+   "side",
+   false,
+   true
+  ],
+  "lnB": -0.3236381952375883
+ },
+ {
+  "args": [
+   "Ursar",
+   "garrison",
+   "45-20-35",
+   "R191a",
+   "50-10-40",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": 0.005996365801437096
+ },
+ {
+  "args": [
+   "Ursar",
+   "garrison",
+   "45-20-35",
+   "R191a",
+   "50-10-40",
+   "side",
+   false,
+   true
+  ],
+  "lnB": 0.025620065905989656
+ },
+ {
+  "args": [
+   "Ursar",
+   "garrison",
+   "45-20-35",
+   "R191b",
+   "50-10-40",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": 0.15872743274417792
+ },
+ {
+  "args": [
+   "Ursar",
+   "garrison",
+   "45-20-35",
+   "R191b",
+   "50-10-40",
+   "side",
+   false,
+   true
+  ],
+  "lnB": 0.17253429370479026
+ },
+ {
+  "args": [
+   "Estrella",
+   "rally",
+   "58-0-42",
+   "G191",
+   "70-5-25",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": -0.43576614157048366
+ },
+ {
+  "args": [
+   "Estrella",
+   "rally",
+   "58-0-42",
+   "G191",
+   "70-5-25",
+   "side",
+   true,
+   true
+  ],
+  "lnB": -0.2660017877776161
+ },
+ {
+  "args": [
+   "Estrella",
+   "rally",
+   "58-0-42",
+   "G191",
+   "55-10-35",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": -0.4117130153786024
+ },
+ {
+  "args": [
+   "Estrella",
+   "rally",
+   "58-0-42",
+   "G191",
+   "55-10-35",
+   "side",
+   true,
+   true
+  ],
+  "lnB": -0.2945940161808102
+ },
+ {
+  "args": [
+   "Estrella",
+   "garrison",
+   "58-0-42",
+   "R191a",
+   "50-10-40",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": 0.11488113088044319
+ },
+ {
+  "args": [
+   "Estrella",
+   "garrison",
+   "58-0-42",
+   "R191a",
+   "50-10-40",
+   "side",
+   true,
+   true
+  ],
+  "lnB": 0.23171291397817978
+ },
+ {
+  "args": [
+   "Estrella",
+   "garrison",
+   "58-0-42",
+   "R191b",
+   "50-10-40",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": 0.24721545256883845
+ },
+ {
+  "args": [
+   "Estrella",
+   "garrison",
+   "58-0-42",
+   "R191b",
+   "50-10-40",
+   "side",
+   true,
+   true
+  ],
+  "lnB": 0.35948519850236754
+ },
+ {
+  "args": [
+   "Estrella",
+   "rally",
+   "58-0-42",
+   "G191",
+   "70-5-25",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.43576614157048366
+ },
+ {
+  "args": [
+   "Estrella",
+   "rally",
+   "58-0-42",
+   "G191",
+   "70-5-25",
+   "side",
+   false,
+   true
+  ],
+  "lnB": -0.2660017877776161
+ },
+ {
+  "args": [
+   "Estrella",
+   "rally",
+   "58-0-42",
+   "G191",
+   "55-10-35",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.4117130153786024
+ },
+ {
+  "args": [
+   "Estrella",
+   "rally",
+   "58-0-42",
+   "G191",
+   "55-10-35",
+   "side",
+   false,
+   true
+  ],
+  "lnB": -0.2945940161808102
+ },
+ {
+  "args": [
+   "Estrella",
+   "garrison",
+   "58-0-42",
+   "R191a",
+   "50-10-40",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": 0.11488113088044319
+ },
+ {
+  "args": [
+   "Estrella",
+   "garrison",
+   "58-0-42",
+   "R191a",
+   "50-10-40",
+   "side",
+   false,
+   true
+  ],
+  "lnB": 0.23171291397817978
+ },
+ {
+  "args": [
+   "Estrella",
+   "garrison",
+   "58-0-42",
+   "R191b",
+   "50-10-40",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": 0.24721545256883845
+ },
+ {
+  "args": [
+   "Estrella",
+   "garrison",
+   "58-0-42",
+   "R191b",
+   "50-10-40",
+   "side",
+   false,
+   true
+  ],
+  "lnB": 0.35948519850236754
+ },
+ {
+  "args": [
+   "Estrella",
+   "rally",
+   "55-5-40",
+   "G191",
+   "70-5-25",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": -0.334193679119983
+ },
+ {
+  "args": [
+   "Estrella",
+   "rally",
+   "55-5-40",
+   "G191",
+   "70-5-25",
+   "side",
+   true,
+   true
+  ],
+  "lnB": -0.26326097271295074
+ },
+ {
+  "args": [
+   "Estrella",
+   "rally",
+   "55-5-40",
+   "G191",
+   "55-10-35",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": -0.33920619534440943
+ },
+ {
+  "args": [
+   "Estrella",
+   "rally",
+   "55-5-40",
+   "G191",
+   "55-10-35",
+   "side",
+   true,
+   true
+  ],
+  "lnB": -0.309093002772655
+ },
+ {
+  "args": [
+   "Estrella",
+   "garrison",
+   "55-5-40",
+   "R191a",
+   "50-10-40",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": 0.17285757259247037
+ },
+ {
+  "args": [
+   "Estrella",
+   "garrison",
+   "55-5-40",
+   "R191a",
+   "50-10-40",
+   "side",
+   true,
+   true
+  ],
+  "lnB": 0.20959843956636529
+ },
+ {
+  "args": [
+   "Estrella",
+   "garrison",
+   "55-5-40",
+   "R191b",
+   "50-10-40",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": 0.313508051375667
+ },
+ {
+  "args": [
+   "Estrella",
+   "garrison",
+   "55-5-40",
+   "R191b",
+   "50-10-40",
+   "side",
+   true,
+   true
+  ],
+  "lnB": 0.34175267786702085
+ },
+ {
+  "args": [
+   "Estrella",
+   "rally",
+   "55-5-40",
+   "G191",
+   "70-5-25",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.35531826336780004
+ },
+ {
+  "args": [
+   "Estrella",
+   "rally",
+   "55-5-40",
+   "G191",
+   "70-5-25",
+   "side",
+   false,
+   true
+  ],
+  "lnB": -0.273196287142737
+ },
+ {
+  "args": [
+   "Estrella",
+   "rally",
+   "55-5-40",
+   "G191",
+   "55-10-35",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.35550262177190006
+ },
+ {
+  "args": [
+   "Estrella",
+   "rally",
+   "55-5-40",
+   "G191",
+   "55-10-35",
+   "side",
+   false,
+   true
+  ],
+  "lnB": -0.31643269490820003
+ },
+ {
+  "args": [
+   "Estrella",
+   "garrison",
+   "55-5-40",
+   "R191a",
+   "50-10-40",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": 0.1589168550735197
+ },
+ {
+  "args": [
+   "Estrella",
+   "garrison",
+   "55-5-40",
+   "R191a",
+   "50-10-40",
+   "side",
+   false,
+   true
+  ],
+  "lnB": 0.2035235024695586
+ },
+ {
+  "args": [
+   "Estrella",
+   "garrison",
+   "55-5-40",
+   "R191b",
+   "50-10-40",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": 0.2986514421931447
+ },
+ {
+  "args": [
+   "Estrella",
+   "garrison",
+   "55-5-40",
+   "R191b",
+   "50-10-40",
+   "side",
+   false,
+   true
+  ],
+  "lnB": 0.335105857995829
+ },
+ {
+  "args": [
+   "Estrella",
+   "rally",
+   "53-10-37",
+   "G191",
+   "70-5-25",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": -0.3105200762861214
+ },
+ {
+  "args": [
+   "Estrella",
+   "rally",
+   "53-10-37",
+   "G191",
+   "70-5-25",
+   "side",
+   true,
+   true
+  ],
+  "lnB": -0.2564600168484157
+ },
+ {
+  "args": [
+   "Estrella",
+   "rally",
+   "53-10-37",
+   "G191",
+   "55-10-35",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": -0.3329470355799367
+ },
+ {
+  "args": [
+   "Estrella",
+   "rally",
+   "53-10-37",
+   "G191",
+   "55-10-35",
+   "side",
+   true,
+   true
+  ],
+  "lnB": -0.32437394446714923
+ },
+ {
+  "args": [
+   "Estrella",
+   "garrison",
+   "53-10-37",
+   "R191a",
+   "50-10-40",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": 0.17224888646833428
+ },
+ {
+  "args": [
+   "Estrella",
+   "garrison",
+   "53-10-37",
+   "R191a",
+   "50-10-40",
+   "side",
+   true,
+   true
+  ],
+  "lnB": 0.1846619744402818
+ },
+ {
+  "args": [
+   "Estrella",
+   "garrison",
+   "53-10-37",
+   "R191b",
+   "50-10-40",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": 0.3164141152915753
+ },
+ {
+  "args": [
+   "Estrella",
+   "garrison",
+   "53-10-37",
+   "R191b",
+   "50-10-40",
+   "side",
+   true,
+   true
+  ],
+  "lnB": 0.3205842052714915
+ },
+ {
+  "args": [
+   "Estrella",
+   "rally",
+   "53-10-37",
+   "G191",
+   "70-5-25",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.34171348306800553
+ },
+ {
+  "args": [
+   "Estrella",
+   "rally",
+   "53-10-37",
+   "G191",
+   "70-5-25",
+   "side",
+   false,
+   true
+  ],
+  "lnB": -0.2777468446658895
+ },
+ {
+  "args": [
+   "Estrella",
+   "rally",
+   "53-10-37",
+   "G191",
+   "55-10-35",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.35590167452535515
+ },
+ {
+  "args": [
+   "Estrella",
+   "rally",
+   "53-10-37",
+   "G191",
+   "55-10-35",
+   "side",
+   false,
+   true
+  ],
+  "lnB": -0.33961311733623817
+ },
+ {
+  "args": [
+   "Estrella",
+   "garrison",
+   "53-10-37",
+   "R191a",
+   "50-10-40",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": 0.15265008860491558
+ },
+ {
+  "args": [
+   "Estrella",
+   "garrison",
+   "53-10-37",
+   "R191a",
+   "50-10-40",
+   "side",
+   false,
+   true
+  ],
+  "lnB": 0.17231897356234815
+ },
+ {
+  "args": [
+   "Estrella",
+   "garrison",
+   "53-10-37",
+   "R191b",
+   "50-10-40",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": 0.29570334864877496
+ },
+ {
+  "args": [
+   "Estrella",
+   "garrison",
+   "53-10-37",
+   "R191b",
+   "50-10-40",
+   "side",
+   false,
+   true
+  ],
+  "lnB": 0.3076100455102388
+ },
+ {
+  "args": [
+   "Estrella",
+   "rally",
+   "50-15-35",
+   "G191",
+   "70-5-25",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": -0.30243850436755176
+ },
+ {
+  "args": [
+   "Estrella",
+   "rally",
+   "50-15-35",
+   "G191",
+   "70-5-25",
+   "side",
+   true,
+   true
+  ],
+  "lnB": -0.24146531811095634
+ },
+ {
+  "args": [
+   "Estrella",
+   "rally",
+   "50-15-35",
+   "G191",
+   "55-10-35",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": -0.34144500687489404
+ },
+ {
+  "args": [
+   "Estrella",
+   "rally",
+   "50-15-35",
+   "G191",
+   "55-10-35",
+   "side",
+   true,
+   true
+  ],
+  "lnB": -0.33638875167177673
+ },
+ {
+  "args": [
+   "Estrella",
+   "garrison",
+   "50-15-35",
+   "R191a",
+   "50-10-40",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": 0.15785010060324708
+ },
+ {
+  "args": [
+   "Estrella",
+   "garrison",
+   "50-15-35",
+   "R191a",
+   "50-10-40",
+   "side",
+   true,
+   true
+  ],
+  "lnB": 0.1616304645701114
+ },
+ {
+  "args": [
+   "Estrella",
+   "garrison",
+   "50-15-35",
+   "R191b",
+   "50-10-40",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": 0.30483779217332174
+ },
+ {
+  "args": [
+   "Estrella",
+   "garrison",
+   "50-15-35",
+   "R191b",
+   "50-10-40",
+   "side",
+   true,
+   true
+  ],
+  "lnB": 0.3013169295551294
+ },
+ {
+  "args": [
+   "Estrella",
+   "rally",
+   "50-15-35",
+   "G191",
+   "70-5-25",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.3425710381116902
+ },
+ {
+  "args": [
+   "Estrella",
+   "rally",
+   "50-15-35",
+   "G191",
+   "70-5-25",
+   "side",
+   false,
+   true
+  ],
+  "lnB": -0.2756083489654333
+ },
+ {
+  "args": [
+   "Estrella",
+   "rally",
+   "50-15-35",
+   "G191",
+   "55-10-35",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.3694112538997678
+ },
+ {
+  "args": [
+   "Estrella",
+   "rally",
+   "50-15-35",
+   "G191",
+   "55-10-35",
+   "side",
+   false,
+   true
+  ],
+  "lnB": -0.3595330412941235
+ },
+ {
+  "args": [
+   "Estrella",
+   "garrison",
+   "50-15-35",
+   "R191a",
+   "50-10-40",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": 0.1338975878478701
+ },
+ {
+  "args": [
+   "Estrella",
+   "garrison",
+   "50-15-35",
+   "R191a",
+   "50-10-40",
+   "side",
+   false,
+   true
+  ],
+  "lnB": 0.14280433635723136
+ },
+ {
+  "args": [
+   "Estrella",
+   "garrison",
+   "50-15-35",
+   "R191b",
+   "50-10-40",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": 0.2799287787690267
+ },
+ {
+  "args": [
+   "Estrella",
+   "garrison",
+   "50-15-35",
+   "R191b",
+   "50-10-40",
+   "side",
+   false,
+   true
+  ],
+  "lnB": 0.28186516117388377
+ },
+ {
+  "args": [
+   "Estrella",
+   "rally",
+   "45-20-35",
+   "G191",
+   "70-5-25",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": -0.31319323729000914
+ },
+ {
+  "args": [
+   "Estrella",
+   "rally",
+   "45-20-35",
+   "G191",
+   "70-5-25",
+   "side",
+   true,
+   true
+  ],
+  "lnB": -0.22684779649530498
+ },
+ {
+  "args": [
+   "Estrella",
+   "rally",
+   "45-20-35",
+   "G191",
+   "55-10-35",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": -0.3660358701841276
+ },
+ {
+  "args": [
+   "Estrella",
+   "rally",
+   "45-20-35",
+   "G191",
+   "55-10-35",
+   "side",
+   true,
+   true
+  ],
+  "lnB": -0.34852076075614596
+ },
+ {
+  "args": [
+   "Estrella",
+   "garrison",
+   "45-20-35",
+   "R191a",
+   "50-10-40",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": 0.12801085486299976
+ },
+ {
+  "args": [
+   "Estrella",
+   "garrison",
+   "45-20-35",
+   "R191a",
+   "50-10-40",
+   "side",
+   true,
+   true
+  ],
+  "lnB": 0.13871366588491216
+ },
+ {
+  "args": [
+   "Estrella",
+   "garrison",
+   "45-20-35",
+   "R191b",
+   "50-10-40",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": 0.27774003705786476
+ },
+ {
+  "args": [
+   "Estrella",
+   "garrison",
+   "45-20-35",
+   "R191b",
+   "50-10-40",
+   "side",
+   true,
+   true
+  ],
+  "lnB": 0.28171720182920035
+ },
+ {
+  "args": [
+   "Estrella",
+   "rally",
+   "45-20-35",
+   "G191",
+   "70-5-25",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.3605071053276631
+ },
+ {
+  "args": [
+   "Estrella",
+   "rally",
+   "45-20-35",
+   "G191",
+   "70-5-25",
+   "side",
+   false,
+   true
+  ],
+  "lnB": -0.27299028987176394
+ },
+ {
+  "args": [
+   "Estrella",
+   "rally",
+   "45-20-35",
+   "G191",
+   "55-10-35",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.3975913126575899
+ },
+ {
+  "args": [
+   "Estrella",
+   "rally",
+   "45-20-35",
+   "G191",
+   "55-10-35",
+   "side",
+   false,
+   true
+  ],
+  "lnB": -0.378208144494124
+ },
+ {
+  "args": [
+   "Estrella",
+   "garrison",
+   "45-20-35",
+   "R191a",
+   "50-10-40",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": 0.1014044592807846
+ },
+ {
+  "args": [
+   "Estrella",
+   "garrison",
+   "45-20-35",
+   "R191a",
+   "50-10-40",
+   "side",
+   false,
+   true
+  ],
+  "lnB": 0.11497522753276809
+ },
+ {
+  "args": [
+   "Estrella",
+   "garrison",
+   "45-20-35",
+   "R191b",
+   "50-10-40",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": 0.25024760775537996
+ },
+ {
+  "args": [
+   "Estrella",
+   "garrison",
+   "45-20-35",
+   "R191b",
+   "50-10-40",
+   "side",
+   false,
+   true
+  ],
+  "lnB": 0.25784693456403546
+ },
+ {
+  "args": [
+   "Flora",
+   "rally",
+   "58-0-42",
+   "G191",
+   "70-5-25",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": -0.4197993184114528
+ },
+ {
+  "args": [
+   "Flora",
+   "rally",
+   "58-0-42",
+   "G191",
+   "70-5-25",
+   "side",
+   true,
+   true
+  ],
+  "lnB": -0.24690556318882023
+ },
+ {
+  "args": [
+   "Flora",
+   "rally",
+   "58-0-42",
+   "G191",
+   "55-10-35",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": -0.3986605125069182
+ },
+ {
+  "args": [
+   "Flora",
+   "rally",
+   "58-0-42",
+   "G191",
+   "55-10-35",
+   "side",
+   true,
+   true
+  ],
+  "lnB": -0.27803493260812806
+ },
+ {
+  "args": [
+   "Flora",
+   "garrison",
+   "58-0-42",
+   "R191a",
+   "50-10-40",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": 0.12541188188964966
+ },
+ {
+  "args": [
+   "Flora",
+   "garrison",
+   "58-0-42",
+   "R191a",
+   "50-10-40",
+   "side",
+   true,
+   true
+  ],
+  "lnB": 0.2475983525855466
+ },
+ {
+  "args": [
+   "Flora",
+   "garrison",
+   "58-0-42",
+   "R191b",
+   "50-10-40",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": 0.2559696328676851
+ },
+ {
+  "args": [
+   "Flora",
+   "garrison",
+   "58-0-42",
+   "R191b",
+   "50-10-40",
+   "side",
+   true,
+   true
+  ],
+  "lnB": 0.372514198100031
+ },
+ {
+  "args": [
+   "Flora",
+   "rally",
+   "58-0-42",
+   "G191",
+   "70-5-25",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.4197993184114528
+ },
+ {
+  "args": [
+   "Flora",
+   "rally",
+   "58-0-42",
+   "G191",
+   "70-5-25",
+   "side",
+   false,
+   true
+  ],
+  "lnB": -0.24690556318882023
+ },
+ {
+  "args": [
+   "Flora",
+   "rally",
+   "58-0-42",
+   "G191",
+   "55-10-35",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.3986605125069182
+ },
+ {
+  "args": [
+   "Flora",
+   "rally",
+   "58-0-42",
+   "G191",
+   "55-10-35",
+   "side",
+   false,
+   true
+  ],
+  "lnB": -0.27803493260812806
+ },
+ {
+  "args": [
+   "Flora",
+   "garrison",
+   "58-0-42",
+   "R191a",
+   "50-10-40",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": 0.12541188188964966
+ },
+ {
+  "args": [
+   "Flora",
+   "garrison",
+   "58-0-42",
+   "R191a",
+   "50-10-40",
+   "side",
+   false,
+   true
+  ],
+  "lnB": 0.2475983525855466
+ },
+ {
+  "args": [
+   "Flora",
+   "garrison",
+   "58-0-42",
+   "R191b",
+   "50-10-40",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": 0.2559696328676851
+ },
+ {
+  "args": [
+   "Flora",
+   "garrison",
+   "58-0-42",
+   "R191b",
+   "50-10-40",
+   "side",
+   false,
+   true
+  ],
+  "lnB": 0.372514198100031
+ },
+ {
+  "args": [
+   "Flora",
+   "rally",
+   "55-5-40",
+   "G191",
+   "70-5-25",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": -0.34612650417029667
+ },
+ {
+  "args": [
+   "Flora",
+   "rally",
+   "55-5-40",
+   "G191",
+   "70-5-25",
+   "side",
+   true,
+   true
+  ],
+  "lnB": -0.25890319518425736
+ },
+ {
+  "args": [
+   "Flora",
+   "rally",
+   "55-5-40",
+   "G191",
+   "55-10-35",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": -0.34496669719061956
+ },
+ {
+  "args": [
+   "Flora",
+   "rally",
+   "55-5-40",
+   "G191",
+   "55-10-35",
+   "side",
+   true,
+   true
+  ],
+  "lnB": -0.3023809582112453
+ },
+ {
+  "args": [
+   "Flora",
+   "garrison",
+   "55-5-40",
+   "R191a",
+   "50-10-40",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": 0.16867059671945497
+ },
+ {
+  "args": [
+   "Flora",
+   "garrison",
+   "55-5-40",
+   "R191a",
+   "50-10-40",
+   "side",
+   true,
+   true
+  ],
+  "lnB": 0.21747633355387921
+ },
+ {
+  "args": [
+   "Flora",
+   "garrison",
+   "55-5-40",
+   "R191b",
+   "50-10-40",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": 0.3068376777704086
+ },
+ {
+  "args": [
+   "Flora",
+   "garrison",
+   "55-5-40",
+   "R191b",
+   "50-10-40",
+   "side",
+   true,
+   true
+  ],
+  "lnB": 0.3467229091098746
+ },
+ {
+  "args": [
+   "Flora",
+   "rally",
+   "55-5-40",
+   "G191",
+   "70-5-25",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.3630997205741073
+ },
+ {
+  "args": [
+   "Flora",
+   "rally",
+   "55-5-40",
+   "G191",
+   "70-5-25",
+   "side",
+   false,
+   true
+  ],
+  "lnB": -0.2667612322837496
+ },
+ {
+  "args": [
+   "Flora",
+   "rally",
+   "55-5-40",
+   "G191",
+   "55-10-35",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.358777226691547
+ },
+ {
+  "args": [
+   "Flora",
+   "rally",
+   "55-5-40",
+   "G191",
+   "55-10-35",
+   "side",
+   false,
+   true
+  ],
+  "lnB": -0.3084577295591813
+ },
+ {
+  "args": [
+   "Flora",
+   "garrison",
+   "55-5-40",
+   "R191a",
+   "50-10-40",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": 0.1563754273471187
+ },
+ {
+  "args": [
+   "Flora",
+   "garrison",
+   "55-5-40",
+   "R191a",
+   "50-10-40",
+   "side",
+   false,
+   true
+  ],
+  "lnB": 0.21226793983956418
+ },
+ {
+  "args": [
+   "Flora",
+   "garrison",
+   "55-5-40",
+   "R191b",
+   "50-10-40",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": 0.29370633707847055
+ },
+ {
+  "args": [
+   "Flora",
+   "garrison",
+   "55-5-40",
+   "R191b",
+   "50-10-40",
+   "side",
+   false,
+   true
+  ],
+  "lnB": 0.34110399394980345
+ },
+ {
+  "args": [
+   "Flora",
+   "rally",
+   "53-10-37",
+   "G191",
+   "70-5-25",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": -0.33760767104649647
+ },
+ {
+  "args": [
+   "Flora",
+   "rally",
+   "53-10-37",
+   "G191",
+   "70-5-25",
+   "side",
+   true,
+   true
+  ],
+  "lnB": -0.2697278476557023
+ },
+ {
+  "args": [
+   "Flora",
+   "rally",
+   "53-10-37",
+   "G191",
+   "55-10-35",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": -0.3477665342766271
+ },
+ {
+  "args": [
+   "Flora",
+   "rally",
+   "53-10-37",
+   "G191",
+   "55-10-35",
+   "side",
+   true,
+   true
+  ],
+  "lnB": -0.3289937434556561
+ },
+ {
+  "args": [
+   "Flora",
+   "garrison",
+   "53-10-37",
+   "R191a",
+   "50-10-40",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": 0.16099235036681384
+ },
+ {
+  "args": [
+   "Flora",
+   "garrison",
+   "53-10-37",
+   "R191a",
+   "50-10-40",
+   "side",
+   true,
+   true
+  ],
+  "lnB": 0.18433490391257493
+ },
+ {
+  "args": [
+   "Flora",
+   "garrison",
+   "53-10-37",
+   "R191b",
+   "50-10-40",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": 0.30283685657101544
+ },
+ {
+  "args": [
+   "Flora",
+   "garrison",
+   "53-10-37",
+   "R191b",
+   "50-10-40",
+   "side",
+   true,
+   true
+  ],
+  "lnB": 0.3173412693300657
+ },
+ {
+  "args": [
+   "Flora",
+   "rally",
+   "53-10-37",
+   "G191",
+   "70-5-25",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.36218433045956344
+ },
+ {
+  "args": [
+   "Flora",
+   "rally",
+   "53-10-37",
+   "G191",
+   "70-5-25",
+   "side",
+   false,
+   true
+  ],
+  "lnB": -0.28642216608036825
+ },
+ {
+  "args": [
+   "Flora",
+   "rally",
+   "53-10-37",
+   "G191",
+   "55-10-35",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.36712777916365885
+ },
+ {
+  "args": [
+   "Flora",
+   "rally",
+   "53-10-37",
+   "G191",
+   "55-10-35",
+   "side",
+   false,
+   true
+  ],
+  "lnB": -0.34160840081720906
+ },
+ {
+  "args": [
+   "Flora",
+   "garrison",
+   "53-10-37",
+   "R191a",
+   "50-10-40",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": 0.14392954376506115
+ },
+ {
+  "args": [
+   "Flora",
+   "garrison",
+   "53-10-37",
+   "R191a",
+   "50-10-40",
+   "side",
+   false,
+   true
+  ],
+  "lnB": 0.1737004676198678
+ },
+ {
+  "args": [
+   "Flora",
+   "garrison",
+   "53-10-37",
+   "R191b",
+   "50-10-40",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": 0.28454643722429457
+ },
+ {
+  "args": [
+   "Flora",
+   "garrison",
+   "53-10-37",
+   "R191b",
+   "50-10-40",
+   "side",
+   false,
+   true
+  ],
+  "lnB": 0.3058833527289781
+ },
+ {
+  "args": [
+   "Flora",
+   "rally",
+   "50-15-35",
+   "G191",
+   "70-5-25",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": -0.34345426285218017
+ },
+ {
+  "args": [
+   "Flora",
+   "rally",
+   "50-15-35",
+   "G191",
+   "70-5-25",
+   "side",
+   true,
+   true
+  ],
+  "lnB": -0.275409333914076
+ },
+ {
+  "args": [
+   "Flora",
+   "rally",
+   "50-15-35",
+   "G191",
+   "55-10-35",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": -0.3634352406551752
+ },
+ {
+  "args": [
+   "Flora",
+   "rally",
+   "50-15-35",
+   "G191",
+   "55-10-35",
+   "side",
+   true,
+   true
+  ],
+  "lnB": -0.35248486004977025
+ },
+ {
+  "args": [
+   "Flora",
+   "garrison",
+   "50-15-35",
+   "R191a",
+   "50-10-40",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": 0.14098554144944037
+ },
+ {
+  "args": [
+   "Flora",
+   "garrison",
+   "50-15-35",
+   "R191a",
+   "50-10-40",
+   "side",
+   true,
+   true
+  ],
+  "lnB": 0.15280244481096475
+ },
+ {
+  "args": [
+   "Flora",
+   "garrison",
+   "50-15-35",
+   "R191b",
+   "50-10-40",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": 0.2858809904007625
+ },
+ {
+  "args": [
+   "Flora",
+   "garrison",
+   "50-15-35",
+   "R191b",
+   "50-10-40",
+   "side",
+   true,
+   true
+  ],
+  "lnB": 0.2897588125516704
+ },
+ {
+  "args": [
+   "Flora",
+   "rally",
+   "50-15-35",
+   "G191",
+   "70-5-25",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.3741870645296912
+ },
+ {
+  "args": [
+   "Flora",
+   "rally",
+   "50-15-35",
+   "G191",
+   "70-5-25",
+   "side",
+   false,
+   true
+  ],
+  "lnB": -0.3015334270712416
+ },
+ {
+  "args": [
+   "Flora",
+   "rally",
+   "50-15-35",
+   "G191",
+   "55-10-35",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.38706442306385236
+ },
+ {
+  "args": [
+   "Flora",
+   "rally",
+   "50-15-35",
+   "G191",
+   "55-10-35",
+   "side",
+   false,
+   true
+  ],
+  "lnB": -0.3718034456207166
+ },
+ {
+  "args": [
+   "Flora",
+   "garrison",
+   "50-15-35",
+   "R191a",
+   "50-10-40",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": 0.12018412312685216
+ },
+ {
+  "args": [
+   "Flora",
+   "garrison",
+   "50-15-35",
+   "R191a",
+   "50-10-40",
+   "side",
+   false,
+   true
+  ],
+  "lnB": 0.13697539997900998
+ },
+ {
+  "args": [
+   "Flora",
+   "garrison",
+   "50-15-35",
+   "R191b",
+   "50-10-40",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": 0.264037621554186
+ },
+ {
+  "args": [
+   "Flora",
+   "garrison",
+   "50-15-35",
+   "R191b",
+   "50-10-40",
+   "side",
+   false,
+   true
+  ],
+  "lnB": 0.27306100517707743
+ },
+ {
+  "args": [
+   "Flora",
+   "rally",
+   "45-20-35",
+   "G191",
+   "70-5-25",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": -0.3662769849527857
+ },
+ {
+  "args": [
+   "Flora",
+   "rally",
+   "45-20-35",
+   "G191",
+   "70-5-25",
+   "side",
+   true,
+   true
+  ],
+  "lnB": -0.2812269252524259
+ },
+ {
+  "args": [
+   "Flora",
+   "rally",
+   "45-20-35",
+   "G191",
+   "55-10-35",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": -0.3936543078266108
+ },
+ {
+  "args": [
+   "Flora",
+   "rally",
+   "45-20-35",
+   "G191",
+   "55-10-35",
+   "side",
+   true,
+   true
+  ],
+  "lnB": -0.37503667104555305
+ },
+ {
+  "args": [
+   "Flora",
+   "garrison",
+   "45-20-35",
+   "R191a",
+   "50-10-40",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": 0.1071103751095611
+ },
+ {
+  "args": [
+   "Flora",
+   "garrison",
+   "45-20-35",
+   "R191a",
+   "50-10-40",
+   "side",
+   true,
+   true
+  ],
+  "lnB": 0.12277789588180835
+ },
+ {
+  "args": [
+   "Flora",
+   "garrison",
+   "45-20-35",
+   "R191b",
+   "50-10-40",
+   "stack",
+   true,
+   true
+  ],
+  "lnB": 0.2547865018480215
+ },
+ {
+  "args": [
+   "Flora",
+   "garrison",
+   "45-20-35",
+   "R191b",
+   "50-10-40",
+   "side",
+   true,
+   true
+  ],
+  "lnB": 0.26350358186396017
+ },
+ {
+  "args": [
+   "Flora",
+   "rally",
+   "45-20-35",
+   "G191",
+   "70-5-25",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.40144779647235584
+ },
+ {
+  "args": [
+   "Flora",
+   "rally",
+   "45-20-35",
+   "G191",
+   "70-5-25",
+   "side",
+   false,
+   true
+  ],
+  "lnB": -0.3159409683789798
+ },
+ {
+  "args": [
+   "Flora",
+   "rally",
+   "45-20-35",
+   "G191",
+   "55-10-35",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": -0.4201305433023233
+ },
+ {
+  "args": [
+   "Flora",
+   "rally",
+   "45-20-35",
+   "G191",
+   "55-10-35",
+   "side",
+   false,
+   true
+  ],
+  "lnB": -0.39960472622671434
+ },
+ {
+  "args": [
+   "Flora",
+   "garrison",
+   "45-20-35",
+   "R191a",
+   "50-10-40",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": 0.08399413302537587
+ },
+ {
+  "args": [
+   "Flora",
+   "garrison",
+   "45-20-35",
+   "R191a",
+   "50-10-40",
+   "side",
+   false,
+   true
+  ],
+  "lnB": 0.10233387660946379
+ },
+ {
+  "args": [
+   "Flora",
+   "garrison",
+   "45-20-35",
+   "R191b",
+   "50-10-40",
+   "stack",
+   false,
+   true
+  ],
+  "lnB": 0.23033751092268803
+ },
+ {
+  "args": [
+   "Flora",
+   "garrison",
+   "45-20-35",
+   "R191b",
+   "50-10-40",
+   "side",
+   false,
+   true
+  ],
+  "lnB": 0.24264460496488652
+ },
+ {
+  "args": [
+   "KarolPile",
+   "rally",
+   "55-5-40",
+   "G191",
+   "70-5-25",
+   "stack",
+   true,
+   false
+  ],
+  "lnB": -0.8179247136061736
+ },
+ {
+  "args": [
+   "KarolPile",
+   "rally",
+   "55-5-40",
+   "G191",
+   "70-5-25",
+   "side",
+   true,
+   false
+  ],
+  "lnB": -0.7280212619697186
+ },
+ {
+  "args": [
+   "KarolPile",
+   "rally",
+   "55-5-40",
+   "G191",
+   "55-10-35",
+   "stack",
+   true,
+   false
+  ],
+  "lnB": -0.8140290567941928
+ },
+ {
+  "args": [
+   "KarolPile",
+   "rally",
+   "55-5-40",
+   "G191",
+   "55-10-35",
+   "side",
+   true,
+   false
+  ],
+  "lnB": -0.7675463650010635
+ },
+ {
+  "args": [
+   "KarolPile",
+   "garrison",
+   "55-5-40",
+   "R191a",
+   "50-10-40",
+   "stack",
+   true,
+   false
+  ],
+  "lnB": -0.43906204881700683
+ },
+ {
+  "args": [
+   "KarolPile",
+   "garrison",
+   "55-5-40",
+   "R191a",
+   "50-10-40",
+   "side",
+   true,
+   false
+  ],
+  "lnB": -0.38764530409096887
+ },
+ {
+  "args": [
+   "KarolPile",
+   "garrison",
+   "55-5-40",
+   "R191b",
+   "50-10-40",
+   "stack",
+   true,
+   false
+  ],
+  "lnB": -0.3013179613276565
+ },
+ {
+  "args": [
+   "KarolPile",
+   "garrison",
+   "55-5-40",
+   "R191b",
+   "50-10-40",
+   "side",
+   true,
+   false
+  ],
+  "lnB": -0.25637816290805976
+ },
+ {
+  "args": [
+   "KarolCat",
+   "rally",
+   "55-5-40",
+   "G191",
+   "70-5-25",
+   "stack",
+   true,
+   false
+  ],
+  "lnB": -0.8099071352231849
+ },
+ {
+  "args": [
+   "KarolCat",
+   "rally",
+   "55-5-40",
+   "G191",
+   "70-5-25",
+   "side",
+   true,
+   false
+  ],
+  "lnB": -0.7172473589347672
+ },
+ {
+  "args": [
+   "KarolCat",
+   "rally",
+   "55-5-40",
+   "G191",
+   "55-10-35",
+   "stack",
+   true,
+   false
+  ],
+  "lnB": -0.8032589258330958
+ },
+ {
+  "args": [
+   "KarolCat",
+   "rally",
+   "55-5-40",
+   "G191",
+   "55-10-35",
+   "side",
+   true,
+   false
+  ],
+  "lnB": -0.7576458132261901
+ },
+ {
+  "args": [
+   "KarolCat",
+   "garrison",
+   "55-5-40",
+   "R191a",
+   "50-10-40",
+   "stack",
+   true,
+   false
+  ],
+  "lnB": -0.42785389111444
+ },
+ {
+  "args": [
+   "KarolCat",
+   "garrison",
+   "55-5-40",
+   "R191a",
+   "50-10-40",
+   "side",
+   true,
+   false
+  ],
+  "lnB": -0.37953884474537414
+ },
+ {
+  "args": [
+   "KarolCat",
+   "garrison",
+   "55-5-40",
+   "R191b",
+   "50-10-40",
+   "stack",
+   true,
+   false
+  ],
+  "lnB": -0.29156784425164706
+ },
+ {
+  "args": [
+   "KarolCat",
+   "garrison",
+   "55-5-40",
+   "R191b",
+   "50-10-40",
+   "side",
+   true,
+   false
+  ],
+  "lnB": -0.251003058099653
+ },
+ {
+  "args": [
+   "Dominic",
+   "rally",
+   "55-5-40",
+   "G191",
+   "70-5-25",
+   "stack",
+   true,
+   false
+  ],
+  "lnB": -0.7769807585386875
+ },
+ {
+  "args": [
+   "Dominic",
+   "rally",
+   "55-5-40",
+   "G191",
+   "70-5-25",
+   "side",
+   true,
+   false
+  ],
+  "lnB": -0.7043942415450511
+ },
+ {
+  "args": [
+   "Dominic",
+   "rally",
+   "55-5-40",
+   "G191",
+   "55-10-35",
+   "stack",
+   true,
+   false
+  ],
+  "lnB": -0.7724616283887569
+ },
+ {
+  "args": [
+   "Dominic",
+   "rally",
+   "55-5-40",
+   "G191",
+   "55-10-35",
+   "side",
+   true,
+   false
+  ],
+  "lnB": -0.7437124439950205
+ },
+ {
+  "args": [
+   "Dominic",
+   "garrison",
+   "55-5-40",
+   "R191a",
+   "50-10-40",
+   "stack",
+   true,
+   false
+  ],
+  "lnB": -0.39715154766244537
+ },
+ {
+  "args": [
+   "Dominic",
+   "garrison",
+   "55-5-40",
+   "R191a",
+   "50-10-40",
+   "side",
+   true,
+   false
+  ],
+  "lnB": -0.3638898569280009
+ },
+ {
+  "args": [
+   "Dominic",
+   "garrison",
+   "55-5-40",
+   "R191b",
+   "50-10-40",
+   "stack",
+   true,
+   false
+  ],
+  "lnB": -0.2561832596048804
+ },
+ {
+  "args": [
+   "Dominic",
+   "garrison",
+   "55-5-40",
+   "R191b",
+   "50-10-40",
+   "side",
+   true,
+   false
+  ],
+  "lnB": -0.23165176801138704
+ },
+ {
+  "args": [
+   "Ursar",
+   "rally",
+   "55-5-40",
+   "G191",
+   "70-5-25",
+   "stack",
+   true,
+   false
+  ],
+  "lnB": -0.7032415867767837
+ },
+ {
+  "args": [
+   "Ursar",
+   "rally",
+   "55-5-40",
+   "G191",
+   "70-5-25",
+   "side",
+   true,
+   false
+  ],
+  "lnB": -0.644186821392585
+ },
+ {
+  "args": [
+   "Ursar",
+   "rally",
+   "55-5-40",
+   "G191",
+   "55-10-35",
+   "stack",
+   true,
+   false
+  ],
+  "lnB": -0.7064864729365269
+ },
+ {
+  "args": [
+   "Ursar",
+   "rally",
+   "55-5-40",
+   "G191",
+   "55-10-35",
+   "side",
+   true,
+   false
+  ],
+  "lnB": -0.6885646746907703
+ },
+ {
+  "args": [
+   "Ursar",
+   "garrison",
+   "55-5-40",
+   "R191a",
+   "50-10-40",
+   "stack",
+   true,
+   false
+  ],
+  "lnB": -0.3345734775385025
+ },
+ {
+  "args": [
+   "Ursar",
+   "garrison",
+   "55-5-40",
+   "R191a",
+   "50-10-40",
+   "side",
+   true,
+   false
+  ],
+  "lnB": -0.31105593267156156
+ },
+ {
+  "args": [
+   "Ursar",
+   "garrison",
+   "55-5-40",
+   "R191b",
+   "50-10-40",
+   "stack",
+   true,
+   false
+  ],
+  "lnB": -0.188789578819299
+ },
+ {
+  "args": [
+   "Ursar",
+   "garrison",
+   "55-5-40",
+   "R191b",
+   "50-10-40",
+   "side",
+   true,
+   false
+  ],
+  "lnB": -0.17480853244105055
+ },
+ {
+  "args": [
+   "Estrella",
+   "rally",
+   "55-5-40",
+   "G191",
+   "70-5-25",
+   "stack",
+   true,
+   false
+  ],
+  "lnB": -0.8084385501236879
+ },
+ {
+  "args": [
+   "Estrella",
+   "rally",
+   "55-5-40",
+   "G191",
+   "70-5-25",
+   "side",
+   true,
+   false
+  ],
+  "lnB": -0.7482713241144496
+ },
+ {
+  "args": [
+   "Estrella",
+   "rally",
+   "55-5-40",
+   "G191",
+   "55-10-35",
+   "stack",
+   true,
+   false
+  ],
+  "lnB": -0.8180496595655453
+ },
+ {
+  "args": [
+   "Estrella",
+   "rally",
+   "55-5-40",
+   "G191",
+   "55-10-35",
+   "side",
+   true,
+   false
+  ],
+  "lnB": -0.7961200359325786
+ },
+ {
+  "args": [
+   "Estrella",
+   "garrison",
+   "55-5-40",
+   "R191a",
+   "50-10-40",
+   "stack",
+   true,
+   false
+  ],
+  "lnB": -0.3073678411570872
+ },
+ {
+  "args": [
+   "Estrella",
+   "garrison",
+   "55-5-40",
+   "R191a",
+   "50-10-40",
+   "side",
+   true,
+   false
+  ],
+  "lnB": -0.27816530631341
+ },
+ {
+  "args": [
+   "Estrella",
+   "garrison",
+   "55-5-40",
+   "R191b",
+   "50-10-40",
+   "stack",
+   true,
+   false
+  ],
+  "lnB": -0.16783788094443727
+ },
+ {
+  "args": [
+   "Estrella",
+   "garrison",
+   "55-5-40",
+   "R191b",
+   "50-10-40",
+   "side",
+   true,
+   false
+  ],
+  "lnB": -0.1473263988426143
+ },
+ {
+  "args": [
+   "Flora",
+   "rally",
+   "55-5-40",
+   "G191",
+   "70-5-25",
+   "stack",
+   true,
+   false
+  ],
+  "lnB": -0.8518912314686297
+ },
+ {
+  "args": [
+   "Flora",
+   "rally",
+   "55-5-40",
+   "G191",
+   "70-5-25",
+   "side",
+   true,
+   false
+  ],
+  "lnB": -0.7734378752994779
+ },
+ {
+  "args": [
+   "Flora",
+   "rally",
+   "55-5-40",
+   "G191",
+   "55-10-35",
+   "stack",
+   true,
+   false
+  ],
+  "lnB": -0.8536887482358051
+ },
+ {
+  "args": [
+   "Flora",
+   "rally",
+   "55-5-40",
+   "G191",
+   "55-10-35",
+   "side",
+   true,
+   false
+  ],
+  "lnB": -0.8182301513192727
+ },
+ {
+  "args": [
+   "Flora",
+   "garrison",
+   "55-5-40",
+   "R191a",
+   "50-10-40",
+   "stack",
+   true,
+   false
+  ],
+  "lnB": -0.34115958190711765
+ },
+ {
+  "args": [
+   "Flora",
+   "garrison",
+   "55-5-40",
+   "R191a",
+   "50-10-40",
+   "side",
+   true,
+   false
+  ],
+  "lnB": -0.2986897785158959
+ },
+ {
+  "args": [
+   "Flora",
+   "garrison",
+   "55-5-40",
+   "R191b",
+   "50-10-40",
+   "stack",
+   true,
+   false
+  ],
+  "lnB": -0.20392329599123546
+ },
+ {
+  "args": [
+   "Flora",
+   "garrison",
+   "55-5-40",
+   "R191b",
+   "50-10-40",
+   "side",
+   true,
+   false
+  ],
+  "lnB": -0.17075977934207978
+ }
+]

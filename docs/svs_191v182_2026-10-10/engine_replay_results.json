@@ -320,24 +320,24 @@
   "state_att": 191,
   "state_def": 182,
   "notes": [
-   "attacker: counts from visible participants' class rows scaled to the total (607,429 of 1,779,812 visible; ASSUMED representative); tiers {'Infantry': 11.4, 'Lancer': 10.9, 'Marksman': 11.1}; joiners used ['Mia', 'Hendrik', 'Hendrik', 'Jessie'] of 4 identified",
-   "defender: counts from visible participants' class rows scaled to the total (335,436 of 939,170 visible; ASSUMED representative); tiers {'Infantry': 12.0, 'Lancer': None, 'Marksman': 12.0}; joiners used ['Ligeia', 'Jessie', 'Jessie', 'Jessie'] of 4 identified"
+   "attacker: counts from troop groups, class from the matched T12 icon (sum = total); tiers {'Infantry': 11.4, 'Lancer': 10.9, 'Marksman': 11.1}; joiners used ['Mia', 'Hendrik', 'Hendrik', 'Jessie'] of 4 identified",
+   "defender: counts from troop groups, class from the matched T12 icon (sum = total); tiers {'Infantry': 12.0, 'Lancer': None, 'Marksman': 12.0}; joiners used ['Ligeia', 'Jessie', 'Jessie', 'Jessie'] of 4 identified"
   ],
   "surv_att": 0,
   "surv_def": 142678,
   "att_formation": {
-   "Infantry": 0.5,
+   "Infantry": 0.492,
    "Lancer": 0.1,
-   "Marksman": 0.4
+   "Marksman": 0.408
   },
   "def_formation": {
-   "Infantry": 0.638,
+   "Infantry": 0.46,
    "Lancer": 0.0,
-   "Marksman": 0.362
+   "Marksman": 0.54
   },
   "prod": {
    "real_frac": 0.0,
-   "displayed": 1.0,
+   "displayed": 0.9705882352941176,
    "median_turns": null,
    "confidence": "directional"
   },
@@ -348,18 +348,18 @@
    "confidence": "directional"
   },
   "lab": {
-   "real_frac": 0.34,
-   "median_turns": 15,
+   "real_frac": 0.24,
+   "median_turns": 11,
    "n": 50,
    "notes": [
     "Infantry T11: displayed base from troop_catalog (the law's table ends at T10)",
     "Infantry T12: displayed base from troop_catalog (the law's table ends at T10)",
-    "Infantry tier 11.4: read as 533943 at T11 + 355962 at T12 (ASSUMED)",
+    "Infantry tier 11.4: read as 525698 at T11 + 350466 at T12 (ASSUMED)",
     "Lancer T11: displayed base from troop_catalog (the law's table ends at T10)",
-    "Lancer tier 10.9: read as 17798 at T10 + 160181 at T11 (ASSUMED)",
+    "Lancer tier 10.9: read as 17798 at T10 + 160182 at T11 (ASSUMED)",
     "Marksman T11: displayed base from troop_catalog (the law's table ends at T10)",
     "Marksman T12: displayed base from troop_catalog (the law's table ends at T10)",
-    "Marksman tier 11.1: read as 640736 at T11 + 71193 at T12 (ASSUMED)",
+    "Marksman tier 11.1: read as 653101 at T11 + 72567 at T12 (ASSUMED)",
     "att T12 levels {'indomitable_wall': 8, 'meridian_phalanx': 3, 'starfire': 3} read as recorded (the army engine's tier gate keeps none)"
    ]
   }
@@ -370,8 +370,8 @@
   "state_att": 191,
   "state_def": 182,
   "notes": [
-   "attacker: counts from visible participants' class rows scaled to the total (720,888 of 1,779,288 visible; ASSUMED representative); tiers {'Infantry': 12.0, 'Lancer': 11.9, 'Marksman': 11.8}; joiners used ['Jasser', 'Blanchette', 'Hendrik', 'Jessie'] of 4 identified",
-   "defender: counts from visible participants' class rows scaled to the total (721,625 of 1,855,468 visible; ASSUMED representative); tiers {'Infantry': 12.0, 'Lancer': 12.0, 'Marksman': 12.0}; joiners used ['Wu Ming', 'Ligeia', 'Wu Ming', 'Jessie'] of 4 identified"
+   "attacker: counts from troop groups, class from the matched T12 icon (sum = total); tiers {'Infantry': 12.0, 'Lancer': 11.9, 'Marksman': 11.8}; joiners used ['Jasser', 'Blanchette', 'Hendrik', 'Jessie'] of 4 identified",
+   "defender: counts from troop groups, class from the matched T12 icon (sum = total); tiers {'Infantry': 12.0, 'Lancer': 12.0, 'Marksman': 12.0}; joiners used ['Wu Ming', 'Ligeia', 'Wu Ming', 'Jessie'] of 4 identified"
   ],
   "surv_att": 154733,
   "surv_def": 0,
@@ -381,9 +381,9 @@
    "Marksman": 0.4
   },
   "def_formation": {
-   "Infantry": 0.539,
-   "Lancer": 0.038,
-   "Marksman": 0.423
+   "Infantry": 0.555,
+   "Lancer": 0.078,
+   "Marksman": 0.367
   },
   "prod": {
    "real_frac": 1.0,
@@ -392,23 +392,23 @@
    "confidence": "coin_flip"
   },
   "prod_nojoin": {
-   "real_frac": 0.995,
+   "real_frac": 1.0,
    "displayed": 0.6323529411764706,
-   "median_turns": 32,
+   "median_turns": 33.0,
    "confidence": "coin_flip"
   },
   "lab": {
    "real_frac": 0.02,
-   "median_turns": 19,
+   "median_turns": 21,
    "n": 50,
    "notes": [
     "Infantry T12: displayed base from troop_catalog (the law's table ends at T10)",
     "Lancer T11: displayed base from troop_catalog (the law's table ends at T10)",
     "Lancer T12: displayed base from troop_catalog (the law's table ends at T10)",
-    "Lancer tier 11.9: read as 17793 at T11 + 160134 at T12 (ASSUMED)",
+    "Lancer tier 11.9: read as 17792 at T11 + 160132 at T12 (ASSUMED)",
     "Marksman T11: displayed base from troop_catalog (the law's table ends at T10)",
     "Marksman T12: displayed base from troop_catalog (the law's table ends at T10)",
-    "Marksman tier 11.8: read as 142343 at T11 + 569374 at T12 (ASSUMED)",
+    "Marksman tier 11.8: read as 142344 at T11 + 569376 at T12 (ASSUMED)",
     "att T12 levels {'indomitable_wall': 23, 'meridian_phalanx': 21, 'starfire': 20} read as recorded (the army engine's tier gate keeps {'indomitable_wall': 23, 'meridian_phalanx': 0, 'starfire': 0})"
    ]
   }
@@ -419,49 +419,48 @@
   "state_att": 191,
   "state_def": 182,
   "notes": [
-   "attacker: counts from visible participants' class rows scaled to the total (590,597 of 1,611,812 visible; ASSUMED representative); tiers {'Infantry': 11.4, 'Lancer': 11.3, 'Marksman': 11.6}; joiners used ['Mia', 'Wu Ming', 'Estrella', 'Jessie'] of 4 identified",
-   "defender: counts from visible participants' class rows scaled to the total (417,477 of 1,855,468 visible; ASSUMED representative); tiers {'Infantry': 12.0, 'Lancer': None, 'Marksman': 12.0}; joiners used ['Ligeia', 'Ligeia', 'Seigel', 'Wu Ming'] of 4 identified"
+   "attacker: counts from troop groups, class from the matched T12 icon (sum = total); tiers {'Infantry': 11.4, 'Lancer': 11.3, 'Marksman': 11.6}; joiners used ['Mia', 'Wu Ming', 'Estrella', 'Jessie'] of 4 identified",
+   "defender: counts from troop groups, class from the matched T12 icon (sum = total); tiers {'Infantry': 12.0, 'Lancer': 12.0, 'Marksman': 12.0}; joiners used ['Ligeia', 'Ligeia', 'Seigel', 'Wu Ming'] of 4 identified"
   ],
   "surv_att": 0,
   "surv_def": 1581804,
   "att_formation": {
-   "Infantry": 0.5,
+   "Infantry": 0.492,
    "Lancer": 0.1,
-   "Marksman": 0.4
+   "Marksman": 0.408
   },
   "def_formation": {
-   "Infantry": 0.593,
-   "Lancer": 0.0,
-   "Marksman": 0.407
+   "Infantry": 0.576,
+   "Lancer": 0.044,
+   "Marksman": 0.381
   },
   "prod": {
    "real_frac": 1.0,
    "displayed": 0.0,
-   "median_turns": 12.0,
+   "median_turns": 10.0,
    "confidence": "directional"
   },
   "prod_nojoin": {
    "real_frac": 1.0,
    "displayed": 0.0,
-   "median_turns": 17.0,
+   "median_turns": 14.0,
    "confidence": "directional"
   },
   "lab": {
    "real_frac": 1.0,
-   "median_turns": 9,
+   "median_turns": 7,
    "n": 50,
    "notes": [
     "Infantry T11: displayed base from troop_catalog (the law's table ends at T10)",
     "Infantry T12: displayed base from troop_catalog (the law's table ends at T10)",
-    "Infantry tier 11.4: read as 483543 at T11 + 322362 at T12 (ASSUMED)",
+    "Infantry tier 11.4: read as 475838 at T11 + 317226 at T12 (ASSUMED)",
     "Lancer T11: displayed base from troop_catalog (the law's table ends at T10)",
     "Lancer T12: displayed base from troop_catalog (the law's table ends at T10)",
-    "Lancer tier 11.3: read as 112825 at T11 + 48354 at T12 (ASSUMED)",
+    "Lancer tier 11.3: read as 112826 at T11 + 48354 at T12 (ASSUMED)",
     "Marksman T11: displayed base from troop_catalog (the law's table ends at T10)",
     "Marksman T12: displayed base from troop_catalog (the law's table ends at T10)",
-    "Marksman tier 11.6: read as 257891 at T11 + 386837 at T12 (ASSUMED)",
-    "att T12 levels {'indomitable_wall': 6, 'meridian_phalanx': 3, 'starfire': 16} read as recorded (the army engine's tier gate keeps none)",
-    "def T12 levels {'indomitable_wall': 24, 'meridian_phalanx': 3, 'starfire': 24} read as recorded (the army engine's tier gate keeps {'indomitable_wall': 24, 'meridian_phalanx': 0, 'starfire': 24})"
+    "Marksman tier 11.6: read as 263027 at T11 + 394541 at T12 (ASSUMED)",
+    "att T12 levels {'indomitable_wall': 6, 'meridian_phalanx': 3, 'starfire': 16} read as recorded (the army engine's tier gate keeps none)"
    ]
   }
  },
@@ -471,48 +470,48 @@
   "state_att": 182,
   "state_def": 191,
   "notes": [
-   "attacker: counts from visible participants' class rows scaled to the total (510,592 of 1,729,980 visible; ASSUMED representative); tiers {'Infantry': 11.6, 'Lancer': 11.3, 'Marksman': 11.6}; joiners used ['Jessie', 'Jessie'] of 2 identified",
-   "defender: counts from visible participants' class rows scaled to the total (342,663 of 1,483,169 visible; ASSUMED representative); tiers {'Infantry': 12.0, 'Lancer': 12.0, 'Marksman': 11.9}; joiners used ['Hank', 'Wu Ming'] of 2 identified"
+   "attacker: counts from troop groups, class from the matched T12 icon (sum = total); tiers {'Infantry': 11.6, 'Lancer': 11.3, 'Marksman': 11.6}; joiners used ['Jessie', 'Jessie'] of 2 identified",
+   "defender: counts from troop groups, class from the matched T12 icon (sum = total); tiers {'Infantry': 12.0, 'Lancer': 12.0, 'Marksman': 11.9}; joiners used ['Hank', 'Wu Ming'] of 2 identified"
   ],
   "surv_att": 0,
   "surv_def": 755898,
   "att_formation": {
-   "Infantry": 0.617,
-   "Lancer": 0.077,
-   "Marksman": 0.306
+   "Infantry": 0.45,
+   "Lancer": 0.142,
+   "Marksman": 0.408
   },
   "def_formation": {
-   "Infantry": 0.478,
-   "Lancer": 0.074,
-   "Marksman": 0.448
+   "Infantry": 0.607,
+   "Lancer": 0.055,
+   "Marksman": 0.338
   },
   "prod": {
    "real_frac": 0.0,
-   "displayed": 0.6911764705882353,
+   "displayed": 0.6029411764705883,
    "median_turns": null,
    "confidence": "coin_flip"
   },
   "prod_nojoin": {
    "real_frac": 0.0,
-   "displayed": 0.6911764705882353,
+   "displayed": 0.6323529411764706,
    "median_turns": null,
    "confidence": "coin_flip"
   },
   "lab": {
-   "real_frac": 1.0,
-   "median_turns": 23,
+   "real_frac": 0.98,
+   "median_turns": 20,
    "n": 50,
    "notes": [
     "Infantry T11: displayed base from troop_catalog (the law's table ends at T10)",
     "Infantry T12: displayed base from troop_catalog (the law's table ends at T10)",
-    "Infantry tier 11.6: read as 426792 at T11 + 640188 at T12 (ASSUMED)",
+    "Infantry tier 11.6: read as 311278 at T11 + 466916 at T12 (ASSUMED)",
     "Lancer T11: displayed base from troop_catalog (the law's table ends at T10)",
     "Lancer T12: displayed base from troop_catalog (the law's table ends at T10)",
-    "Lancer tier 11.3: read as 92953 at T11 + 39837 at T12 (ASSUMED)",
+    "Lancer tier 11.3: read as 171737 at T11 + 73602 at T12 (ASSUMED)",
     "Marksman T11: displayed base from troop_catalog (the law's table ends at T10)",
     "Marksman T12: displayed base from troop_catalog (the law's table ends at T10)",
-    "Marksman tier 11.6: read as 212084 at T11 + 318126 at T12 (ASSUMED)",
-    "Marksman tier 11.9: read as 66472 at T11 + 598252 at T12 (ASSUMED)",
+    "Marksman tier 11.6: read as 282579 at T11 + 423868 at T12 (ASSUMED)",
+    "Marksman tier 11.9: read as 50181 at T11 + 451627 at T12 (ASSUMED)",
     "att T12 levels {'indomitable_wall': 6, 'meridian_phalanx': 3, 'starfire': 9} read as recorded (the army engine's tier gate keeps none)",
     "def T12 levels {'indomitable_wall': 24, 'meridian_phalanx': 24, 'starfire': 21} read as recorded (the army engine's tier gate keeps {'indomitable_wall': 24, 'meridian_phalanx': 24, 'starfire': 0})"
    ]
@@ -524,50 +523,50 @@
   "state_att": 182,
   "state_def": 191,
   "notes": [
-   "attacker: counts from visible participants' class rows scaled to the total (515,232 of 1,715,172 visible; ASSUMED representative); tiers {'Infantry': 11.6, 'Lancer': 11.4, 'Marksman': 11.4}; joiners used ['Jessie', 'Wu Ming'] of 2 identified",
-   "defender: counts from visible participants' class rows scaled to the total (679,819 of 1,786,452 visible; ASSUMED representative); tiers {'Infantry': 11.9, 'Lancer': 11.8, 'Marksman': 11.8}; joiners used ['Seigel', 'Hank', 'Hervor', 'Seigel'] of 5 identified"
+   "attacker: counts from troop groups, class from the matched T12 icon (sum = total); tiers {'Infantry': 11.6, 'Lancer': 11.4, 'Marksman': 11.4}; joiners used ['Jessie', 'Wu Ming'] of 2 identified",
+   "defender: counts from troop groups, class from the matched T12 icon (sum = total); tiers {'Infantry': 11.9, 'Lancer': 11.8, 'Marksman': 11.8}; joiners used ['Seigel', 'Hank', 'Hervor', 'Seigel'] of 5 identified"
   ],
   "surv_att": 0,
   "surv_def": 1326384,
   "att_formation": {
-   "Infantry": 0.576,
-   "Lancer": 0.031,
-   "Marksman": 0.393
+   "Infantry": 0.519,
+   "Lancer": 0.09,
+   "Marksman": 0.391
   },
   "def_formation": {
-   "Infantry": 0.402,
-   "Lancer": 0.18,
-   "Marksman": 0.419
+   "Infantry": 0.437,
+   "Lancer": 0.133,
+   "Marksman": 0.43
   },
   "prod": {
    "real_frac": 1.0,
-   "displayed": 0.25,
-   "median_turns": 29.0,
-   "confidence": "coin_flip"
+   "displayed": 0.02941176470588236,
+   "median_turns": 25.0,
+   "confidence": "directional"
   },
   "prod_nojoin": {
-   "real_frac": 0.98,
-   "displayed": 0.26,
-   "median_turns": 40.0,
-   "confidence": "coin_flip"
+   "real_frac": 1.0,
+   "displayed": 0.1470588235294118,
+   "median_turns": 32.0,
+   "confidence": "directional"
   },
   "lab": {
    "real_frac": 1.0,
-   "median_turns": 18,
+   "median_turns": 17,
    "n": 50,
    "notes": [
     "Infantry T11: displayed base from troop_catalog (the law's table ends at T10)",
     "Infantry T12: displayed base from troop_catalog (the law's table ends at T10)",
-    "Infantry tier 11.6: read as 395102 at T11 + 592652 at T12 (ASSUMED)",
-    "Infantry tier 11.9: read as 71785 at T11 + 646061 at T12 (ASSUMED)",
+    "Infantry tier 11.6: read as 356104 at T11 + 534157 at T12 (ASSUMED)",
+    "Infantry tier 11.9: read as 78041 at T11 + 702367 at T12 (ASSUMED)",
     "Lancer T11: displayed base from troop_catalog (the law's table ends at T10)",
     "Lancer T12: displayed base from troop_catalog (the law's table ends at T10)",
-    "Lancer tier 11.4: read as 31608 at T11 + 21072 at T12 (ASSUMED)",
-    "Lancer tier 11.8: read as 64166 at T11 + 256664 at T12 (ASSUMED)",
+    "Lancer tier 11.4: read as 92599 at T11 + 61732 at T12 (ASSUMED)",
+    "Lancer tier 11.8: read as 47477 at T11 + 189909 at T12 (ASSUMED)",
     "Marksman T11: displayed base from troop_catalog (the law's table ends at T10)",
     "Marksman T12: displayed base from troop_catalog (the law's table ends at T10)",
-    "Marksman tier 11.4: read as 404843 at T11 + 269895 at T12 (ASSUMED)",
-    "Marksman tier 11.8: read as 149555 at T11 + 598222 at T12 (ASSUMED)",
+    "Marksman tier 11.4: read as 402348 at T11 + 268232 at T12 (ASSUMED)",
+    "Marksman tier 11.8: read as 153732 at T11 + 614926 at T12 (ASSUMED)",
     "att T12 levels {'indomitable_wall': 9, 'meridian_phalanx': 6, 'starfire': 9} read as recorded (the army engine's tier gate keeps none)",
     "def T12 levels {'indomitable_wall': 21, 'meridian_phalanx': 17, 'starfire': 20} read as recorded (the army engine's tier gate keeps none)"
    ]
@@ -579,8 +578,8 @@
   "state_att": 191,
   "state_def": 182,
   "notes": [
-   "attacker: counts from visible participants' class rows scaled to the total (467,916 of 1,779,288 visible; ASSUMED representative); tiers {'Infantry': 12.0, 'Lancer': 11.9, 'Marksman': 11.8}; joiners used ['Jasser', 'Blanchette', 'Hendrik'] of 3 identified",
-   "defender: counts from visible participants' class rows scaled to the total (721,625 of 1,855,468 visible; ASSUMED representative); tiers {'Infantry': 12.0, 'Lancer': 12.0, 'Marksman': 12.0}; joiners used ['Wu Ming', 'Ligeia', 'Wu Ming', 'Jessie'] of 4 identified"
+   "attacker: counts from troop groups, class from the matched T12 icon (sum = total); tiers {'Infantry': 12.0, 'Lancer': 11.9, 'Marksman': 11.8}; joiners used ['Jasser', 'Blanchette', 'Hendrik'] of 3 identified",
+   "defender: counts from troop groups, class from the matched T12 icon (sum = total); tiers {'Infantry': 12.0, 'Lancer': 12.0, 'Marksman': 12.0}; joiners used ['Wu Ming', 'Ligeia', 'Wu Ming', 'Jessie'] of 4 identified"
   ],
   "surv_att": 154733,
   "surv_def": 0,
@@ -590,34 +589,34 @@
    "Marksman": 0.4
   },
   "def_formation": {
-   "Infantry": 0.539,
-   "Lancer": 0.038,
-   "Marksman": 0.423
+   "Infantry": 0.555,
+   "Lancer": 0.078,
+   "Marksman": 0.367
   },
   "prod": {
-   "real_frac": 0.915,
+   "real_frac": 0.965,
    "displayed": 0.6029411764705883,
    "median_turns": 22,
    "confidence": "coin_flip"
   },
   "prod_nojoin": {
-   "real_frac": 0.995,
+   "real_frac": 1.0,
    "displayed": 0.6323529411764706,
-   "median_turns": 32,
+   "median_turns": 33.0,
    "confidence": "coin_flip"
   },
   "lab": {
    "real_frac": 0.0,
-   "median_turns": 19,
+   "median_turns": 21,
    "n": 50,
    "notes": [
     "Infantry T12: displayed base from troop_catalog (the law's table ends at T10)",
     "Lancer T11: displayed base from troop_catalog (the law's table ends at T10)",
     "Lancer T12: displayed base from troop_catalog (the law's table ends at T10)",
-    "Lancer tier 11.9: read as 17793 at T11 + 160134 at T12 (ASSUMED)",
+    "Lancer tier 11.9: read as 17792 at T11 + 160132 at T12 (ASSUMED)",
     "Marksman T11: displayed base from troop_catalog (the law's table ends at T10)",
     "Marksman T12: displayed base from troop_catalog (the law's table ends at T10)",
-    "Marksman tier 11.8: read as 142343 at T11 + 569374 at T12 (ASSUMED)",
+    "Marksman tier 11.8: read as 142344 at T11 + 569376 at T12 (ASSUMED)",
     "att T12 levels {'indomitable_wall': 23, 'meridian_phalanx': 21, 'starfire': 20} read as recorded (the army engine's tier gate keeps {'indomitable_wall': 23, 'meridian_phalanx': 0, 'starfire': 0})"
    ]
   }

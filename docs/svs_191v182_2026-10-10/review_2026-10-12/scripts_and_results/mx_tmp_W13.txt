@@ -1,0 +1,231 @@
+TABLE 1: real winner wins k of n (uncertain answers in brackets)
+variant                     009    013    014    016    022    023    024    025    026    002    005    012    021   rally sum   ctrl sum
+W13_W3_plus_hold_GlMM      1/30   0/30   0/30  24/30  27/30  30/30  22/30  30/30  30/30  30/30  30/30  30/30  30/30    164/240    120/120 
+W12_W2_plus_hold_GlMM      0/30   0/30   0/30   4/30   0/30   0/30   4/30   0/30  22/30  30/30  30/30  30/30  30/30     30/240    120/120 
+
+TABLE 2: median turns (all runs) vs the report's window from Aisling S2 (n triggers -> 3n .. 3n+2)
+variant                      009     013     014     016     022     023     024     025     026     002     005     012     021
+REPORT                     66-68   66-68   45-47       ?   42-44   60-62   48-50   60-62   69-71   12-14   15-17   18-20   21-23
+W13_W3_plus_hold_GlMM       18.5    18.0    27.0    41.0    60.0    65.0    39.0    73.5    54.5    15.0    14.5    18.5    17.0
+W12_W2_plus_hold_GlMM       22.0    21.0    27.5    35.0    44.0    45.0    38.0    56.5    55.0    17.0    17.0    21.0    19.0
+
+TABLE 3: real winner's survivors per class, percent of its start (median over runs; report = visible participant rows)
+B00009 winner attacker REPORT Inf   7.7 Lan   0.0 Mar  12.1
+        W13_W3_plus_hold_GlMM  Inf   0.0 Lan   0.0 Mar   0.0
+        W12_W2_plus_hold_GlMM  Inf   0.0 Lan   0.0 Mar   0.0
+B00014 winner attacker REPORT Inf  27.6 Lan   0.0 Mar  32.1
+        W13_W3_plus_hold_GlMM  Inf   0.0 Lan   0.0 Mar   0.0
+        W12_W2_plus_hold_GlMM  Inf   0.0 Lan   0.0 Mar   0.0
+B00016 winner attacker REPORT Inf  70.6 Lan 100.0 Mar  67.6
+        W13_W3_plus_hold_GlMM  Inf  23.0 Lan  50.5 Mar  63.4
+        W12_W2_plus_hold_GlMM  Inf   0.0 Lan   0.0 Mar   0.0
+B00022 winner attacker REPORT Inf  60.0 Lan  19.2 Mar  66.9
+        W13_W3_plus_hold_GlMM  Inf   2.3 Lan   5.4 Mar  32.4
+        W12_W2_plus_hold_GlMM  Inf   0.0 Lan   0.0 Mar   0.0
+B00023 winner attacker REPORT Inf  52.0 Lan   0.0 Mar  76.9
+        W13_W3_plus_hold_GlMM  Inf  22.8 Lan   0.0 Mar  64.0
+        W12_W2_plus_hold_GlMM  Inf   0.0 Lan   0.0 Mar   0.0
+B00024 winner attacker REPORT Inf  40.7 Lan   0.0 Mar  65.9
+        W13_W3_plus_hold_GlMM  Inf   0.0 Lan   0.0 Mar  29.2
+        W12_W2_plus_hold_GlMM  Inf   0.0 Lan   0.0 Mar   0.0
+B00025 winner attacker REPORT Inf  58.1 Lan   0.0 Mar  67.6
+        W13_W3_plus_hold_GlMM  Inf  33.9 Lan   4.6 Mar  61.8
+        W12_W2_plus_hold_GlMM  Inf   0.0 Lan   0.0 Mar   0.0
+B00026 winner attacker REPORT Inf  48.0 Lan   0.0 Mar  69.7
+        W13_W3_plus_hold_GlMM  Inf  36.3 Lan   0.0 Mar  66.4
+        W12_W2_plus_hold_GlMM  Inf   0.0 Lan   0.0 Mar  36.7
+B00002 winner defender REPORT Inf  61.7 Lan    -- Mar  47.0
+        W13_W3_plus_hold_GlMM  Inf  49.6 Lan    -- Mar  69.7
+        W12_W2_plus_hold_GlMM  Inf  38.8 Lan    -- Mar  79.9
+B00005 winner defender REPORT Inf  76.4 Lan  55.0 Mar  84.6
+        W13_W3_plus_hold_GlMM  Inf  68.5 Lan  72.0 Mar  85.5
+        W12_W2_plus_hold_GlMM  Inf  61.3 Lan  86.7 Mar  90.4
+B00012 winner defender REPORT Inf  75.6 Lan  46.2 Mar  81.5
+        W13_W3_plus_hold_GlMM  Inf  77.0 Lan  89.7 Mar  88.5
+        W12_W2_plus_hold_GlMM  Inf  70.3 Lan  95.4 Mar  94.3
+B00021 winner defender REPORT Inf  64.9 Lan    -- Mar  49.7
+        W13_W3_plus_hold_GlMM  Inf  65.7 Lan    -- Mar  75.7
+        W12_W2_plus_hold_GlMM  Inf  59.8 Lan    -- Mar  82.9
+
+TABLE 4: the REAL LOSER's Marksmen: turn they were wiped (median of runs where wiped, wiped k/n) vs the report window from the loser's Aisling S3 stopping early; and the real winner's Lancers wiped (k/n, median turn)
+B00009 REPORT loser MM gone by turn (30, 32)
+        W13_W3_plus_hold_GlMM  loser MM wiped  1/30 median turn 20 | winner Lancers wiped 29/30 median turn 18 | median battle turns 18.5
+        W12_W2_plus_hold_GlMM  loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 19.5 | median battle turns 22.0
+B00014 REPORT loser MM gone by turn (39, 41)
+        W13_W3_plus_hold_GlMM  loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 21.0 | median battle turns 27.0
+        W12_W2_plus_hold_GlMM  loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 24.0 | median battle turns 27.5
+B00016 REPORT loser MM gone by turn (no S3 gap / no Aisling)
+        W13_W3_plus_hold_GlMM  loser MM wiped 27/30 median turn 16 | winner Lancers wiped  6/30 median turn 21.0 | median battle turns 41.0
+        W12_W2_plus_hold_GlMM  loser MM wiped  7/30 median turn 31 | winner Lancers wiped 28/30 median turn 30.5 | median battle turns 35.0
+B00022 REPORT loser MM gone by turn (18, 20)
+        W13_W3_plus_hold_GlMM  loser MM wiped 29/30 median turn 45 | winner Lancers wiped 10/30 median turn 45.0 | median battle turns 60.0
+        W12_W2_plus_hold_GlMM  loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 40.5 | median battle turns 44.0
+B00023 REPORT loser MM gone by turn (21, 23)
+        W13_W3_plus_hold_GlMM  loser MM wiped 30/30 median turn 33.0 | winner Lancers wiped 30/30 median turn 27.0 | median battle turns 65.0
+        W12_W2_plus_hold_GlMM  loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 39.0 | median battle turns 45.0
+B00024 REPORT loser MM gone by turn (27, 29)
+        W13_W3_plus_hold_GlMM  loser MM wiped 22/30 median turn 39.0 | winner Lancers wiped 30/30 median turn 9.0 | median battle turns 39.0
+        W12_W2_plus_hold_GlMM  loser MM wiped  4/30 median turn 39.0 | winner Lancers wiped 30/30 median turn 21.0 | median battle turns 38.0
+B00025 REPORT loser MM gone by turn (18, 20)
+        W13_W3_plus_hold_GlMM  loser MM wiped 30/30 median turn 36.0 | winner Lancers wiped  1/30 median turn 36 | median battle turns 73.5
+        W12_W2_plus_hold_GlMM  loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 49.5 | median battle turns 56.5
+B00026 REPORT loser MM gone by turn (27, 29)
+        W13_W3_plus_hold_GlMM  loser MM wiped 30/30 median turn 36.0 | winner Lancers wiped 30/30 median turn 24.0 | median battle turns 54.5
+        W12_W2_plus_hold_GlMM  loser MM wiped 22/30 median turn 54.5 | winner Lancers wiped 26/30 median turn 50.0 | median battle turns 55.0
+B00002 REPORT loser MM gone by turn (no S3 gap / no Aisling)
+        W13_W3_plus_hold_GlMM  loser MM wiped 30/30 median turn 15.0 | winner Lancers wiped  0/30 median turn None | median battle turns 15.0
+        W12_W2_plus_hold_GlMM  loser MM wiped 30/30 median turn 17.0 | winner Lancers wiped  0/30 median turn None | median battle turns 17.0
+B00005 REPORT loser MM gone by turn (no S3 gap / no Aisling)
+        W13_W3_plus_hold_GlMM  loser MM wiped 30/30 median turn 14.5 | winner Lancers wiped  0/30 median turn None | median battle turns 14.5
+        W12_W2_plus_hold_GlMM  loser MM wiped 30/30 median turn 17.0 | winner Lancers wiped  0/30 median turn None | median battle turns 17.0
+B00012 REPORT loser MM gone by turn (12, 14)
+        W13_W3_plus_hold_GlMM  loser MM wiped 30/30 median turn 18.0 | winner Lancers wiped  0/30 median turn None | median battle turns 18.5
+        W12_W2_plus_hold_GlMM  loser MM wiped 30/30 median turn 21.0 | winner Lancers wiped  0/30 median turn None | median battle turns 21.0
+B00021 REPORT loser MM gone by turn (no S3 gap / no Aisling)
+        W13_W3_plus_hold_GlMM  loser MM wiped 30/30 median turn 17.0 | winner Lancers wiped  0/30 median turn None | median battle turns 17.0
+        W12_W2_plus_hold_GlMM  loser MM wiped 30/30 median turn 19.0 | winner Lancers wiped  0/30 median turn None | median battle turns 19.0
+
+TABLE 5: per-class survivors (percent) of the side that wins IN THE LAB, median over those runs; and of the real winner over the runs it won (k)
+B00009 REPORT real winner attacker: Inf   7.7 Lan   0.0 Mar  12.1
+        W13_W3_plus_hold_GlMM    real winner won  1: Inf   2.4 Lan  18.9 Mar  50.0 | real LOSER won 29: Inf  35.9 Lan   0.0 Mar  67.4
+        W12_W2_plus_hold_GlMM    real winner won  0                                | real LOSER won 30: Inf  24.3 Lan  23.9 Mar  80.0
+B00014 REPORT real winner attacker: Inf  27.6 Lan   0.0 Mar  32.1
+        W13_W3_plus_hold_GlMM    real winner won  0                                | real LOSER won 30: Inf  24.5 Lan  28.6 Mar  40.6
+        W12_W2_plus_hold_GlMM    real winner won  0                                | real LOSER won 30: Inf  21.2 Lan  72.5 Mar  75.2
+B00016 REPORT real winner attacker: Inf  70.6 Lan 100.0 Mar  67.6
+        W13_W3_plus_hold_GlMM    real winner won 24: Inf  31.1 Lan  62.3 Mar  65.3 | real LOSER won  6: Inf  24.3 Lan  71.6 Mar  13.8
+        W12_W2_plus_hold_GlMM    real winner won  4: Inf   2.1 Lan  41.0 Mar  45.2 | real LOSER won 26: Inf  24.2 Lan  86.1 Mar  30.9
+B00022 REPORT real winner attacker: Inf  60.0 Lan  19.2 Mar  66.9
+        W13_W3_plus_hold_GlMM    real winner won 27: Inf   3.3 Lan   7.8 Mar  33.4 | real LOSER won  3: Inf  24.7 Lan   0.0 Mar   0.0
+        W12_W2_plus_hold_GlMM    real winner won  0                                | real LOSER won 30: Inf  19.5 Lan  43.2 Mar  57.1
+B00023 REPORT real winner attacker: Inf  52.0 Lan   0.0 Mar  76.9
+        W13_W3_plus_hold_GlMM    real winner won 30: Inf  22.8 Lan   0.0 Mar  64.0 
+        W12_W2_plus_hold_GlMM    real winner won  0                                | real LOSER won 30: Inf  36.2 Lan  13.1 Mar  47.9
+B00024 REPORT real winner attacker: Inf  40.7 Lan   0.0 Mar  65.9
+        W13_W3_plus_hold_GlMM    real winner won 22: Inf   0.0 Lan   0.0 Mar  49.2 | real LOSER won  8: Inf   3.4 Lan   0.0 Mar  15.9
+        W12_W2_plus_hold_GlMM    real winner won  4: Inf   0.0 Lan   0.0 Mar  40.0 | real LOSER won 26: Inf   5.1 Lan  34.9 Mar  69.8
+B00025 REPORT real winner attacker: Inf  58.1 Lan   0.0 Mar  67.6
+        W13_W3_plus_hold_GlMM    real winner won 30: Inf  33.9 Lan   4.6 Mar  61.8 
+        W12_W2_plus_hold_GlMM    real winner won  0                                | real LOSER won 30: Inf  30.3 Lan   0.0 Mar  33.2
+B00026 REPORT real winner attacker: Inf  48.0 Lan   0.0 Mar  69.7
+        W13_W3_plus_hold_GlMM    real winner won 30: Inf  36.3 Lan   0.0 Mar  66.4 
+        W12_W2_plus_hold_GlMM    real winner won 22: Inf   0.0 Lan   0.0 Mar  53.9 | real LOSER won  8: Inf   6.0 Lan   0.0 Mar  24.3
+B00002 REPORT real winner defender: Inf  61.7 Lan    -- Mar  47.0
+        W13_W3_plus_hold_GlMM    real winner won 30: Inf  49.6 Lan    -- Mar  69.7 
+        W12_W2_plus_hold_GlMM    real winner won 30: Inf  38.8 Lan    -- Mar  79.9 
+B00005 REPORT real winner defender: Inf  76.4 Lan  55.0 Mar  84.6
+        W13_W3_plus_hold_GlMM    real winner won 30: Inf  68.5 Lan  72.0 Mar  85.5 
+        W12_W2_plus_hold_GlMM    real winner won 30: Inf  61.3 Lan  86.7 Mar  90.4 
+B00012 REPORT real winner defender: Inf  75.6 Lan  46.2 Mar  81.5
+        W13_W3_plus_hold_GlMM    real winner won 30: Inf  77.0 Lan  89.7 Mar  88.5 
+        W12_W2_plus_hold_GlMM    real winner won 30: Inf  70.3 Lan  95.4 Mar  94.3 
+B00021 REPORT real winner defender: Inf  64.9 Lan    -- Mar  49.7
+        W13_W3_plus_hold_GlMM    real winner won 30: Inf  65.7 Lan    -- Mar  75.7 
+        W12_W2_plus_hold_GlMM    real winner won 30: Inf  59.8 Lan    -- Mar  82.9 
+
+TABLE 6: the real loser's Aisling S2 / S3 firings in the lab (median) vs the report
+B00009 REPORT loser (defender) Aisling S2 22 S3 10
+        W13_W3_plus_hold_GlMM    S2 6.0 S3 6.0  runs with S3 < S2: 0/30
+        W12_W2_plus_hold_GlMM    S2 7.0 S3 7.0  runs with S3 < S2: 0/30
+B00014 REPORT loser (defender) Aisling S2 15 S3 13
+        W13_W3_plus_hold_GlMM    S2 9.0 S3 9.0  runs with S3 < S2: 0/30
+        W12_W2_plus_hold_GlMM    S2 9.0 S3 9.0  runs with S3 < S2: 0/30
+B00022 REPORT loser (defender) Aisling S2 14 S3 6
+        W13_W3_plus_hold_GlMM    S2 20.0 S3 20.0  runs with S3 < S2: 0/30
+        W12_W2_plus_hold_GlMM    S2 14.0 S3 14.0  runs with S3 < S2: 0/30
+B00023 REPORT loser (defender) Aisling S2 20 S3 7
+        W13_W3_plus_hold_GlMM    S2 21.5 S3 21.5  runs with S3 < S2: 0/30
+        W12_W2_plus_hold_GlMM    S2 15.0 S3 15.0  runs with S3 < S2: 0/30
+B00024 REPORT loser (defender) Aisling S2 16 S3 9
+        W13_W3_plus_hold_GlMM    S2 13.0 S3 13.0  runs with S3 < S2: 0/30
+        W12_W2_plus_hold_GlMM    S2 12.0 S3 12.0  runs with S3 < S2: 0/30
+B00025 REPORT loser (defender) Aisling S2 20 S3 6
+        W13_W3_plus_hold_GlMM    S2 24.0 S3 24.0  runs with S3 < S2: 0/30
+        W12_W2_plus_hold_GlMM    S2 18.5 S3 18.5  runs with S3 < S2: 0/30
+B00026 REPORT loser (defender) Aisling S2 23 S3 9
+        W13_W3_plus_hold_GlMM    S2 18.0 S3 18.0  runs with S3 < S2: 0/30
+        W12_W2_plus_hold_GlMM    S2 18.0 S3 18.0  runs with S3 < S2: 0/30
+B00012 REPORT loser (attacker) Aisling S2 6 S3 4
+        W13_W3_plus_hold_GlMM    S2 6.0 S3 6.0  runs with S3 < S2: 0/30
+        W12_W2_plus_hold_GlMM    S2 7.0 S3 7.0  runs with S3 < S2: 0/30
+
+TABLE 7: troops killed per turn, averaged over the battle (report: troops - survivors over the S2 window's middle turn; lab: median over runs)
+B00009 REPORT rally kills   27,694/turn, garrison kills   24,247/turn (turn 67)
+        W13_W3_plus_hold_GlMM    rally kills   52,474/turn, garrison kills   96,248/turn (median turns 18.5)
+        W12_W2_plus_hold_GlMM    rally kills   45,067/turn, garrison kills   80,877/turn (median turns 22.0)
+B00014 REPORT rally kills   38,680/turn, garrison kills   29,244/turn (turn 46)
+        W13_W3_plus_hold_GlMM    rally kills   46,276/turn, garrison kills   68,721/turn (median turns 27.0)
+        W12_W2_plus_hold_GlMM    rally kills   35,141/turn, garrison kills   67,494/turn (median turns 27.5)
+B00016 REPORT (no turn count) rally killed 1,526,560 garrison killed 441,865
+        W13_W3_plus_hold_GlMM    rally kills   35,501/turn, garrison kills   20,876/turn (median turns 41.0)
+        W12_W2_plus_hold_GlMM    rally kills   28,742/turn, garrison kills   44,272/turn (median turns 35.0)
+B00022 REPORT rally kills   34,853/turn, garrison kills   18,340/turn (turn 43)
+        W13_W3_plus_hold_GlMM    rally kills   24,978/turn, garrison kills   26,580/turn (median turns 60.0)
+        W12_W2_plus_hold_GlMM    rally kills   23,229/turn, garrison kills   42,170/turn (median turns 44.0)
+B00023 REPORT rally kills   30,320/turn, garrison kills   12,629/turn (turn 61)
+        W13_W3_plus_hold_GlMM    rally kills   28,461/turn, garrison kills   17,771/turn (median turns 65.0)
+        W12_W2_plus_hold_GlMM    rally kills   25,490/turn, garrison kills   41,233/turn (median turns 45.0)
+B00024 REPORT rally kills   36,906/turn, garrison kills   18,666/turn (turn 49)
+        W13_W3_plus_hold_GlMM    rally kills   45,790/turn, garrison kills   40,169/turn (median turns 39.0)
+        W12_W2_plus_hold_GlMM    rally kills   33,330/turn, garrison kills   47,576/turn (median turns 38.0)
+B00025 REPORT rally kills   30,320/turn, garrison kills   12,890/turn (turn 61)
+        W13_W3_plus_hold_GlMM    rally kills   25,165/turn, garrison kills   14,397/turn (median turns 73.5)
+        W12_W2_plus_hold_GlMM    rally kills   23,456/turn, garrison kills   32,843/turn (median turns 56.5)
+B00026 REPORT rally kills   26,422/turn, garrison kills   11,959/turn (turn 70)
+        W13_W3_plus_hold_GlMM    rally kills   33,932/turn, garrison kills   18,027/turn (median turns 54.5)
+        W12_W2_plus_hold_GlMM    rally kills   33,031/turn, garrison kills   27,786/turn (median turns 55.0)
+B00002 REPORT rally kills   49,411/turn, garrison kills  123,666/turn (turn 13)
+        W13_W3_plus_hold_GlMM    rally kills   44,353/turn, garrison kills  107,177/turn (median turns 15.0)
+        W12_W2_plus_hold_GlMM    rally kills   39,850/turn, garrison kills   94,568/turn (median turns 17.0)
+B00005 REPORT rally kills   25,795/turn, garrison kills  105,095/turn (turn 16)
+        W13_W3_plus_hold_GlMM    rally kills   32,969/turn, garrison kills  116,105/turn (median turns 14.5)
+        W12_W2_plus_hold_GlMM    rally kills   29,220/turn, garrison kills   98,913/turn (median turns 17.0)
+B00012 REPORT rally kills   24,214/turn, garrison kills   90,272/turn (turn 19)
+        W13_W3_plus_hold_GlMM    rally kills   15,270/turn, garrison kills   92,780/turn (median turns 18.5)
+        W12_W2_plus_hold_GlMM    rally kills   13,694/turn, garrison kills   81,675/turn (median turns 21.0)
+B00021 REPORT rally kills   15,018/turn, garrison kills   72,037/turn (turn 22)
+        W13_W3_plus_hold_GlMM    rally kills   15,394/turn, garrison kills   93,225/turn (median turns 17.0)
+        W12_W2_plus_hold_GlMM    rally kills   14,369/turn, garrison kills   83,412/turn (median turns 19.0)
+
+TABLE 4b: does a side's Marksman class die while its Infantry still stands?  Per run: the REAL LOSER's Marksmen wiped before its Infantry (k/n) and the median of (that wipe turn / battle end); REPORT: loser Aisling S3 stop turn / end
+B00009 REPORT loser MM gone at ~0.46 of the battle
+        W13_W3_plus_hold_GlMM    loser MM before its Infantry  1/30  median wipe/end 0.7692307692307693
+        W12_W2_plus_hold_GlMM    loser MM before its Infantry  0/30  median wipe/end --
+B00014 REPORT loser MM gone at ~0.87 of the battle
+        W13_W3_plus_hold_GlMM    loser MM before its Infantry  0/30  median wipe/end --
+        W12_W2_plus_hold_GlMM    loser MM before its Infantry  0/30  median wipe/end --
+B00016 REPORT loser MM gone at ~n/a of the battle
+        W13_W3_plus_hold_GlMM    loser MM before its Infantry 27/30  median wipe/end 0.37777777777777777
+        W12_W2_plus_hold_GlMM    loser MM before its Infantry  6/30  median wipe/end 0.6625379170879677
+B00022 REPORT loser MM gone at ~0.44 of the battle
+        W13_W3_plus_hold_GlMM    loser MM before its Infantry 29/30  median wipe/end 0.7619047619047619
+        W12_W2_plus_hold_GlMM    loser MM before its Infantry  0/30  median wipe/end --
+B00023 REPORT loser MM gone at ~0.36 of the battle
+        W13_W3_plus_hold_GlMM    loser MM before its Infantry 30/30  median wipe/end 0.5238095238095238
+        W12_W2_plus_hold_GlMM    loser MM before its Infantry  0/30  median wipe/end --
+B00024 REPORT loser MM gone at ~0.57 of the battle
+        W13_W3_plus_hold_GlMM    loser MM before its Infantry  0/30  median wipe/end --
+        W12_W2_plus_hold_GlMM    loser MM before its Infantry  0/30  median wipe/end --
+B00025 REPORT loser MM gone at ~0.31 of the battle
+        W13_W3_plus_hold_GlMM    loser MM before its Infantry 30/30  median wipe/end 0.48
+        W12_W2_plus_hold_GlMM    loser MM before its Infantry  0/30  median wipe/end --
+B00026 REPORT loser MM gone at ~0.40 of the battle
+        W13_W3_plus_hold_GlMM    loser MM before its Infantry 30/30  median wipe/end 0.6606060606060606
+        W12_W2_plus_hold_GlMM    loser MM before its Infantry  0/30  median wipe/end --
+B00002 REPORT loser MM gone at ~n/a of the battle
+        W13_W3_plus_hold_GlMM    loser MM before its Infantry  0/30  median wipe/end --
+        W12_W2_plus_hold_GlMM    loser MM before its Infantry  0/30  median wipe/end --
+B00005 REPORT loser MM gone at ~n/a of the battle
+        W13_W3_plus_hold_GlMM    loser MM before its Infantry  0/30  median wipe/end --
+        W12_W2_plus_hold_GlMM    loser MM before its Infantry  0/30  median wipe/end --
+B00012 REPORT loser MM gone at ~0.68 of the battle
+        W13_W3_plus_hold_GlMM    loser MM before its Infantry 14/30  median wipe/end 0.9
+        W12_W2_plus_hold_GlMM    loser MM before its Infantry  0/30  median wipe/end --
+B00021 REPORT loser MM gone at ~n/a of the battle
+        W13_W3_plus_hold_GlMM    loser MM before its Infantry  0/30  median wipe/end --
+        W12_W2_plus_hold_GlMM    loser MM before its Infantry  0/30  median wipe/end --
+
+TABLE 8: mean absolute difference, in percentage points, between the real winner's per-class survivors in the lab (median over the runs it WON) and the report's visible rows; per class present; '-' = the real winner never won
+variant                   controls Inf   Lan   Mar  | rally wins Inf   Lan   Mar   (battles scored)
+W13_W3_plus_hold_GlMM                5.6  30.2  14.2  |             29.6  10.3  16.0   (4 ctrl, 7 rally)
+W12_W2_plus_hold_GlMM               12.1  40.5  21.2  |             52.4  19.7  21.3   (4 ctrl, 3 rally)

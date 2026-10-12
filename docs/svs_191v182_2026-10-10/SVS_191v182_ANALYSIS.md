@@ -1,5 +1,12 @@
 # State 191 vs state 182, SvS of 10-11 October 2026: what the 25 reports say
 
+> **Superseded 2026-10-13.** Section 1 is replaced by `ANALYSIS_1_IMPOSSIBLE_BATTLES.md` and section 2 by
+> `ANALYSIS_2_KAROL.md`. Corrections include: B00002 is 0 of 200 in production (1 of 200 without joiners), not 2; the
+> class counts of B00008 to B00013 now come from the reports' own troop tiles (B00008's garrison is 46-0-54, B00010's had
+> 80,900 Lancers); Aisling S3 stopping early on the losing sides is not an OCR error and dates the death of those sides'
+> Marksmen (the Crystal Gunpowder counts stop at the same point); the pet column of the features table now reads the
+> values. The numbers below are left as first written.
+
 Data: `wos_sim/data/experiments/191v182 SvS/` (25 reports B00002-B00026, Codex OCR, all Type 2, registered as records).
 Scripts here: `engine_replay.py` (both engines, report only), `features.py` (descriptive table), `make_report.py`;
 joiner model `docs/joiner_redteam_2026-10-07/final/karol_joiners_20261012.py`. Nothing is fitted; real battles are

@@ -1,0 +1,79 @@
+===== Estrella
+   skill_1 | Corrosive Color | Splatters paint made from mysterious crystals that corrode enemy armor, reducing the Defense of all enemy troops by 5%/10%/15%/20%/25% .
+   skill_2 | Dawn Canvas | Encourages troops with an inspiring painting, increasing the Attack of all allied troops by 3%/6%/9%/12%/15% and their Defense by 2%/4%/6%/8%/10% .
+   skill_3 | Splendid Scene | Boosts morale with a vibrant painting, reducing the damage taken by Infantry by 5%/10%/15%/20%/25% and increasing the damage dealt by Lancers by 5%/10%/15%/20%/25% .
+===== Flora
+   skill_1 | Enmiring Vines | Flora litters the ground with sharp vines to hobble enemy soldiers, granting all troops a 50% chance of increasing enemies' Damage Taken by 10%/20%/30%/40%/50% .
+   skill_2 | Plantage | Flora's defensive foliage reduces Infantry Damage Taken by 5%/10%/15%/20%/25% while better Adoria Rose coordination with Lancers gives joint attacks dealing 5%/10%/15%/20%/25% extra damage.
+   skill_3 | Confusion Pollen | Flora's hallucinatory pollen increases enemy Infantry's Damage Taken by 6%/12%/18%/24%/30% , and decreases enemy Marksmen's Damage Dealt by 6%/12%/18%/24%/30% for 2 turns every 4 turns.
+===== Aisling
+   skill_1 | Songs of the Ancestors | Aisling's knowledge of the tribal harmonies of nature enthrall her troops, increasing their damage dealt by 4%/8%/12%/16%/20% .
+   skill_2 | Rock Storm | An expert in the use of long-range forest warfare, Aisling's Marksmen deal 30%/60%/90%/120%/150% extra damage every 3 turns while exhausted enemies are forced to reduce their damage by 6%/12%/18%/24%/30% for 1 turn.
+   skill_3 | Forest Fury | Aisling embodies the fury of the forest at a distance, granting Marksman attacks 8%/16%/24%/32%/40% extra damage against all enemy troops every 3 turns.
+===== Seigel
+   skill_1 | Armor of Night | Seigel will always seek to bring the most advanced weapons and armor of the Night's Guard to his outfit, increasing Health by 5%/10%/15%/20%/25% for all troops.
+   skill_2 | Night's Defense | Seigel would rather blunt an enemy's spear than sharpen his own. His Infantry suffer 4%/8%/12%/16%/20% reduced Attack, but the additional protection reduces enemy Marksman and Lancer Attack by 7%/14%/21%/28%/35% .
+   skill_3 | Vanguard of Eternity | Seigel's inhuman defenses and iron will are transferred to Infantry under his command, reducing damage from normal attacks by 5%/10%/15%/20%/25% or 6%/12%/18%/24%/30% from enemy skills.
+===== Viveca
+   skill_1 | Nightfall Legion | Applies the Night Guard's tactics on the battlefield, increasing the Attack of all allied troops by 5%/10%/15%/20%/25% .
+   skill_2 | Shadow World | Viveca's Marksmen gain tremendous insight from their battles against darkness, allowing them to pinpoint enemy weaknesses. Attacks have a 20% chance to deal 20%/40%/60%/80%/100% extra damage to all enemy troops.
+   skill_3 | Children of the Mist | The formations and tactics of the Night's Guard provide balanced offense and defense, reducing damage taken by allied Infantry by 2%/4%/6%/8%/10% . and increasing damage dealt by allied Marksmen by 2%/4%/6%/8%/10% .
+===== Hank
+   skill_1 | Roaring Rage | Hank's rage and the roaring of his chainsaw ignite the fighting spirit of all troops, boosting all troops' Lethality by 5%/10%/15%/20%/25% .
+   skill_2 | Flying Sparks | The sparks of the chainsaw ignite allied morale. For every 5 attacks Hank's Infantry perform, the damage dealt by all allied troops is increased by 5%/10%/15%/20%/25% , while their damage taken is reduced by 5%/10%/15%/20%/25% .
+   skill_3 | Raging Force | Hank's wild attacks weaken enemy morale. Every 4 turns, the damage taken by enemy Infantry is increased by 6%/12%/18%/24%/30% , while the damage dealt by enemy Marksmen is reduced by 6%/12%/18%/24%/30% . This effect lasts for 2 turns.
+===== Gatot
+   skill_1 | Golden Guard | Gatot commands his troops with imperial guard tactics, increasing his Infantry’s Defense by 6%/12%/18%/24%/30% .
+   skill_2 | King's Bestowal | The great kings blesses Gatot’s Infantry, granting Infantry a Shield with protection equal to Attack* 6%/12%/18%/24%/30% each time they attack, for 1 turn.
+   skill_3 | Royal Legion | Gatot’s formidable legion instills fear in enemies, reducing their Attack by 5%/10%/15%/20%/25% .
+===== Gisela
+   skill_1 | Alloyed Defense | Gisela's advanced tech increases Infantry Defense by 6%/12%/18%/24%/30% .
+   skill_2 | Scavengeworks | Gisela is a master of defensive scavenging. Infantry under Gisela's command have a 40% chance of increasing all Troops' Defense by 10%/20%/30%/40%/50% for 1 turn.
+   skill_3 | Trial Shield | Gisela provides an experimental version of her shield to all troops, granting a 40% chance of reducing Damage Taken by 10%/20%/30%/40%/50% for all troops.
+===== Nora
+   skill_1 | Combined Arms | Norah is well trained in combined arms tactics, decreasing Damage Taken by 3%/6%/9%/12%/15% and boosting Damage Dealt by 3%/6%/9%/12%/15% for Infantry and Marksman.
+   skill_2 | Sneak Strike | Norah has an eye for weaknesses, granting her Lancers a 20% chance of dealing 20%/40%/60%/80%/100% extra damage to all enemies on attack.
+   skill_3 | Momentum | Norah motivates our troops, increasing all troops' Damage Dealt by 5%/10%/15%/20%/25% and reducing their damage taken by 5%/10%/15%/20%/25% every 5 attack made by lancer for 2 turns.
+===== Elif
+   skill_1 | Shackling Veil Lv.5 | Elif entangles enemy weapons with her veil, reducing all enemy Troops' Attack by 5/10/15/20/25% .
+   skill_2 | Slash Formation Lv.5 | Elif applies an exotic formation on the tundra, increasing Troops' Attack by 3/6/9/12/15% and Troops' Defense by 2/4/6/8/10% .
+   skill_3 | Enchanting Tapestry Lv.5 | Elif weaves ribbons into a curtain when her Infantry attacks, granting them a Shield with protection equal to Attack* 6/12/18/24/30% for 1 turn.
+===== Ligeia
+   skill_1 | Nerf Poison | Ligeia unleashes a swarm of biting Mech-spiders against well-armored foes, reducing all enemy Defense by 5%/10%/15%/20%/25% .
+   skill_2 | Corrosion | Ligeia adds Mech-spiders to Marksmen's fire, dealing 20%/40%/60%/80%/100% extra damage every 2 attacks; spider acid dissolves enemy armor, amplifying target damage received by 5%/10%/15%/20%/25% for 1 turn.
+   skill_3 | Toxic Tip | Ligeia dips Marksmen arrowheads in spider toxin, increasing Marksmen's damage by 20%/40%/60%/80%/100% against the target every 2 attacks while reducing the target's damage dealt by 4%/8%/12%/16%/20% for 1 turn.
+===== Jessie
+   skill_1 | Stand of Arms | Jessie implement advanced weaponry for our troops, increasing damage dealt by 5%/10%/15%/20%/25% for all troops.
+   skill_2 | Bulwarks | With a keen engineering eye, Jessie enhances troops armor, reducing damage taken by 4%/8%/12%/16%/20% for all troops.
+===== Lynn
+   skill_1 | Song of Lion | Lynn uplifts our troops with an enthusiastic rhythm, granting a 40% chance of increasing damage dealt by 10%/20%/30%/40%/50% for all troops.
+   skill_2 | Melancholic Ballad | Lynn demoralizes the enemies with a somber tune, reducing damage dealt by 4%/8%/12%/16%/20% for all enemy troops.
+   skill_3 | Oonai Cadenza | Lynn harnesses the power of music to elevate troops morale, increasing her Marksmen's attack by 1%/2%/3%/4%/5% for every 3 attacks. Stackable and lasts until the end of the battle.
+===== Blanchette
+   skill_1 | Armed to the Teeth | Blanchette works to ensure her forces are at least as well armed as she is, increasing all Troops' Lethality by 5%/10%/15%/20%/25% .
+   skill_2 | Blood Hunter | Blanchette's Marksmen fire a crystal blade every 3 rounds, dealing 15%/30%/45%/60%/75% extra damage to the targets.
+   skill_3 | Crimson Sniper | Thanks to Blanchette's expertise in the art of sniping and her leadership, her Marksmen deal 8%/16%/24%/32%/40% extra damage to enemy Lancers and 4%/8%/12%/16%/20% extra damage to enemy Marksmen every 2 strikes.
+===== Gwen
+   skill_1 | Eagle Vision | Gwen provides unfettered vision of ennemy weakpoint during fligths, increasing target's Damage Taken by 5%/10%/15%/20%/25% .
+   skill_2 | Air Dominance | Gwen dominates the skies, dealing 20%/40%/60%/80%/100% extra damage once every five attacks and grants 5%/7.5%/10%/12.5%/15% extra damage to the next attack from any source.
+   skill_3 | Blastmaster | Gwen equips her troops with grenades, dealing 10%/20%/30%/40%/50% extra damage to all ennemies once every 4 attacks.
+===== Philly
+   skill_1 | Vigor Tactics | Philly's secret remedy strengthens the soldiers, increasing Attack by 3%/6%/9%/12%/15% and Defense by 2%/4%/6%/8%/10% for all troops.
+   skill_2 | Dosage Boost | Philly's uses her secret tonic to enhance the warriors' strength, granting all troops' attack a 25% chance of dealing + 120%/140%/160%/180%/200% damage.
+   skill_3 | Energizing Shot | Phillys special shot improves troops focus, granting a 40% chance of reducing all troops Damage Taken by 10%/20%/30%/40%/50% .
+===== Gregory
+   skill_1 | Legion of the Sun | Gregory nurtures latent talents his troops did not realize they had, increasing Attack by 3%/6%/9%/12%/15% and Defense by 2%/4%/6%/8%/10% for all troops.
+   skill_2 | Charged Assault | Gregory inspires everyone with his valor and enthusiasm, granting all troop's normal attacks a 5%/10%/15%/20%/25% chance of dealing critical damage.
+   skill_3 | Unbroken | Gregory forms unbroken defensive lines, reducing Infantry’s Damage Taken by 4%/8%/12%/16%/20% .
+===== Sonya
+   skill_1 | Treasure Hunter | “Everyone has a share when the legendary ocean treasure is found!” Sonya’s promise inspires everyone, increasing Damage by 4%/8%/12%/16%/20% for all troops.
+   skill_2 | Bounty Temptation | Sonya motivates her Troops with bounty, making her Lancers deal 15%/30%/45%/60%/75% more damage every 2 attacks and increasing Attack by 5%/10%/15%/20%/25% for all troops for 1 turn.
+   skill_3 | Torrential Impact | Sonya’s Lancers will seize every chance to launch a surprise raid like underwater currents. Her Lancers deal 50%/100%/150%/200%/250% damage every 5 turns and stun the target for 1 turn.
+===== Lloyd
+   skill_1 | Bird Invasion | Lloyd summons a large number of mechanical birds to disrupt enemies, reducing their Lethality by 4%/8%/12%/16%/20% .
+   skill_2 | Iceflare Bomb | Lloyd prepares special bomb for all Lancers, which detonates every 3 turns, increases their attack by 30%/60%/90%/120%/150% and releases frosty mist that reduces enemy Lethality by 6%/12%/18%/24%/30% for 1 turn.
+   skill_3 | Ingenious Mastery | Lloyd works to equips his forces with unstable by interesting creations, granting a 40% chance to increase all Troops' Lethality by 10%/20%/30%/40%/50% .
+===== Ahmose
+   skill_1 | Viper Formation | Ahmose revives the lost art of ancient guardians. His Infantry pauses the attack once every four times, reducing damage taken by Lancers and Marksmen by 10%/15%/20%/25%/30% and Infantry by 10%/25%/40%/55%/70% for 2 turn.
+   skill_2 | Prayer of Flame | Ahmose amplifies the combat spirit of friendly Infantry with the power of the Fire Crystal, increasing their damage dealt by 20%/40%/60%/80%/100% .
+   skill_3 | Blade of Light | Ahmose infuses friendly Infantry's weapons with the essence of Fire Crystals, increasing his infantries' damage per attack by 12%/24%/36%/48%/60% and the target's damage taken by 5%/10%/15%/20%/25% for 1 turn.

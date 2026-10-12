@@ -1,0 +1,190 @@
+B00002 att Ursar    skill_3 report   3 trig     3148 kills (1,049/trig) | engine K.15 7.2 trig 1,454/trig | K1 6.5 trig 9,803/trig
+B00002 att Viveca   skill_2 report   5 trig   106426 kills (21,285/trig) | engine K.15 3.0 trig 4,693/trig | K1 2.5 trig 32,759/trig
+B00002 att troop    Crystal Gunpowder report   6 trig    24262 kills (4,044/trig) | engine K.15 5.0 trig 25,006/trig | K1 4.8 trig 25,887/trig
+B00002 att troop    Crystal Lance report   1 trig     3782 kills (3,782/trig) | engine K.15 2.0 trig 7,869/trig | K1 2.0 trig 7,476/trig
+B00002 def Aisling  skill_2 report   4 trig        0 kills (0/trig) | engine K.15 4.6 trig 4,802/trig | K1 4.3 trig 35,512/trig
+B00002 def Aisling  skill_3 report   4 trig   240021 kills (60,005/trig) | engine K.15 4.6 trig 1,272/trig | K1 4.3 trig 9,463/trig
+B00002 def troop    Crystal Gunpowder report   6 trig    88079 kills (14,680/trig) | engine K.15 5.3 trig 12,650/trig | K1 4.7 trig 13,140/trig
+B00003 att Ursar    skill_3 report   4 trig     3314 kills (828/trig) | engine K.15 10.3 trig 973/trig | K1 8.7 trig 6,478/trig
+B00003 att Viveca   skill_2 report   4 trig    83008 kills (20,752/trig) | engine K.15 6.0 trig 1,870/trig | K1 5.0 trig 12,788/trig
+B00003 att troop    Crystal Gunpowder report   4 trig     5551 kills (1,388/trig) | engine K.15 8.6 trig 9,660/trig | K1 7.6 trig 9,870/trig
+B00003 att troop    Crystal Lance report   3 trig     1488 kills (496/trig) | engine K.15 3.2 trig 6,730/trig | K1 3.0 trig 6,602/trig
+B00003 def Aisling  skill_2 report   5 trig        0 kills (0/trig) | engine K.15 8.4 trig 4,537/trig | K1 7.2 trig 29,723/trig
+B00003 def Aisling  skill_3 report   5 trig   289401 kills (57,880/trig) | engine K.15 8.4 trig 1,192/trig | K1 7.2 trig 7,919/trig
+B00003 def troop    Crystal Gunpowder report   8 trig    56116 kills (7,014/trig) | engine K.15 9.7 trig 12,145/trig | K1 7.7 trig 12,493/trig
+B00003 def troop    Crystal Lance report   3 trig     1563 kills (521/trig) | engine K.15 3.6 trig 2,711/trig | K1 3.0 trig 2,750/trig
+B00004 att Ursar    skill_3 report   3 trig     5681 kills (1,894/trig) | engine K.15 3.1 trig 3,253/trig | K1 2.9 trig 21,786/trig
+B00004 att Viveca   skill_2 report   1 trig    72028 kills (72,028/trig) | engine K.15 1.3 trig 9,126/trig | K1 1.2 trig 70,007/trig
+B00004 att troop    Crystal Gunpowder report   3 trig    14326 kills (4,775/trig) | engine K.15 2.4 trig 48,087/trig | K1 2.4 trig 46,515/trig
+B00004 att troop    Crystal Lance report     trig          kills (-/trig) | engine K.15 1.1 trig 23,533/trig | K1 1.1 trig 19,067/trig
+B00004 def Aisling  skill_2 report   3 trig        0 kills (0/trig) | engine K.15 1.9 trig 7,073/trig | K1 1.8 trig 46,685/trig
+B00004 def Aisling  skill_3 report   3 trig   241939 kills (80,646/trig) | engine K.15 1.9 trig 1,875/trig | K1 1.8 trig 12,438/trig
+B00004 def troop    Crystal Gunpowder report   3 trig    46611 kills (15,537/trig) | engine K.15 2.8 trig 15,985/trig | K1 2.5 trig 15,817/trig
+B00004 def troop    Crystal Lance report   1 trig     4293 kills (4,293/trig) | engine K.15 0.8 trig 14,130/trig | K1 0.7 trig 14,259/trig
+B00005 att Ursar    skill_3 report   3 trig     2145 kills (715/trig) | engine K.15 7.6 trig 1,007/trig | K1 6.2 trig 6,600/trig
+B00005 att Viveca   skill_2 report   3 trig    62882 kills (20,961/trig) | engine K.15 3.8 trig 3,156/trig | K1 3.3 trig 20,699/trig
+B00005 att troop    Crystal Gunpowder report   4 trig    10176 kills (2,544/trig) | engine K.15 6.3 trig 14,387/trig | K1 5.0 trig 14,058/trig
+B00005 att troop    Crystal Lance report   1 trig     1204 kills (1,204/trig) | engine K.15 2.0 trig 5,544/trig | K1 1.8 trig 5,218/trig
+B00005 def Aisling  skill_2 report   5 trig        0 kills (0/trig) | engine K.15 6.3 trig 7,953/trig | K1 5.2 trig 49,082/trig
+B00005 def Aisling  skill_3 report   5 trig   288606 kills (57,721/trig) | engine K.15 6.3 trig 2,114/trig | K1 5.2 trig 13,065/trig
+B00005 def troop    Crystal Gunpowder report   2 trig    13816 kills (6,908/trig) | engine K.15 6.5 trig 19,697/trig | K1 5.5 trig 20,659/trig
+B00005 def troop    Crystal Lance report   3 trig     4342 kills (1,447/trig) | engine K.15 2.8 trig 5,659/trig | K1 2.9 trig 5,829/trig
+B00006 att Ursar    skill_3 report   4 trig    11061 kills (2,765/trig) | engine K.15 7.0 trig 1,523/trig | K1 6.5 trig 9,261/trig
+B00006 att Viveca   skill_2 report   4 trig    94325 kills (23,581/trig) | engine K.15 3.0 trig 4,884/trig | K1 3.0 trig 35,157/trig
+B00006 att troop    Crystal Gunpowder report   8 trig    23517 kills (2,940/trig) | engine K.15 4.6 trig 24,597/trig | K1 4.3 trig 23,962/trig
+B00006 att troop    Crystal Lance report   1 trig     7866 kills (7,866/trig) | engine K.15 2.4 trig 9,669/trig | K1 2.4 trig 10,034/trig
+B00006 def Aisling  skill_2 report   7 trig        0 kills (0/trig) | engine K.15 4.3 trig 5,324/trig | K1 4.1 trig 34,701/trig
+B00006 def Aisling  skill_3 report   7 trig   345687 kills (49,384/trig) | engine K.15 4.3 trig 1,408/trig | K1 4.1 trig 9,242/trig
+B00006 def troop    Crystal Gunpowder report   6 trig    42485 kills (7,081/trig) | engine K.15 5.1 trig 15,383/trig | K1 4.6 trig 15,183/trig
+B00006 def troop    Crystal Lance report     trig          kills (-/trig) | engine K.15 1.9 trig 2,316/trig | K1 1.7 trig 2,333/trig
+B00007 att Ursar    skill_3 report   3 trig     2817 kills (939/trig) | engine K.15 6.8 trig 1,010/trig | K1 5.8 trig 6,707/trig
+B00007 att Viveca   skill_2 report   4 trig    97413 kills (24,353/trig) | engine K.15 4.2 trig 3,041/trig | K1 3.5 trig 20,422/trig
+B00007 att troop    Crystal Gunpowder report   7 trig    20065 kills (2,866/trig) | engine K.15 6.3 trig 15,830/trig | K1 5.0 trig 15,327/trig
+B00007 att troop    Crystal Lance report     trig          kills (-/trig) | engine K.15 2.6 trig 7,113/trig | K1 2.0 trig 7,116/trig
+B00007 def Aisling  skill_2 report   5 trig        0 kills (0/trig) | engine K.15 6.0 trig 8,049/trig | K1 5.0 trig 49,587/trig
+B00007 def Aisling  skill_3 report   5 trig   306811 kills (61,362/trig) | engine K.15 6.0 trig 2,139/trig | K1 5.0 trig 13,019/trig
+B00007 def troop    Crystal Gunpowder report   7 trig    59087 kills (8,441/trig) | engine K.15 6.3 trig 20,932/trig | K1 5.7 trig 20,190/trig
+B00007 def troop    Crystal Lance report     trig          kills (-/trig) | engine K.15 2.9 trig 431/trig | K1 2.6 trig 444/trig
+B00008 att Ursar    skill_3 report   3 trig     2890 kills (963/trig) | engine K.15 3.8 trig 1,599/trig | K1 3.4 trig 11,986/trig
+B00008 att Viveca   skill_2 report   6 trig   158939 kills (26,490/trig) | engine K.15 1.6 trig 5,790/trig | K1 1.4 trig 31,879/trig
+B00008 att troop    Crystal Gunpowder report     trig          kills (-/trig) | engine K.15 2.6 trig 26,323/trig | K1 2.5 trig 23,410/trig
+B00008 att troop    Crystal Lance report     trig          kills (-/trig) | engine K.15 1.4 trig 12,990/trig | K1 1.2 trig 10,825/trig
+B00008 def Aisling  skill_2 report   5 trig        0 kills (0/trig) | engine K.15 2.1 trig 8,744/trig | K1 2.0 trig 59,467/trig
+B00008 def Aisling  skill_3 report   5 trig   293121 kills (58,624/trig) | engine K.15 2.1 trig 2,323/trig | K1 2.0 trig 15,850/trig
+B00008 def troop    Crystal Gunpowder report     trig          kills (-/trig) | engine K.15 2.8 trig 20,714/trig | K1 2.6 trig 21,076/trig
+B00009 att Ursar    skill_3 report   6 trig    13251 kills (2,208/trig) | engine K.15 8.4 trig 2,463/trig | K1 7.8 trig 15,750/trig
+B00009 att Viveca   skill_2 report  16 trig   314266 kills (19,642/trig) | engine K.15 3.2 trig 5,638/trig | K1 3.0 trig 37,755/trig
+B00009 att troop    Crystal Gunpowder report     trig          kills (-/trig) | engine K.15 5.7 trig 26,330/trig | K1 5.3 trig 25,695/trig
+B00009 att troop    Crystal Lance report     trig          kills (-/trig) | engine K.15 2.6 trig 15,005/trig | K1 2.0 trig 13,109/trig
+B00009 def Aisling  skill_2 report  22 trig        0 kills (0/trig) | engine K.15 5.5 trig 5,527/trig | K1 5.2 trig 37,555/trig
+B00009 def Aisling  skill_3 report  10 trig   309747 kills (30,975/trig) | engine K.15 5.5 trig 1,464/trig | K1 5.2 trig 10,006/trig
+B00009 def troop    Crystal Gunpowder report     trig          kills (-/trig) | engine K.15 5.5 trig 15,220/trig | K1 5.2 trig 15,871/trig
+B00009 def troop    Crystal Lance report     trig          kills (-/trig) | engine K.15 2.5 trig 1,581/trig | K1 2.2 trig 1,575/trig
+B00010 att Ursar    skill_3 report   1 trig     1108 kills (1,108/trig) | engine K.15 4.2 trig 712/trig | K1 3.4 trig 4,607/trig
+B00010 att Viveca   skill_2 report   2 trig    46643 kills (23,322/trig) | engine K.15 2.5 trig 2,280/trig | K1 1.9 trig 14,512/trig
+B00010 att troop    Crystal Gunpowder report     trig          kills (-/trig) | engine K.15 4.2 trig 12,886/trig | K1 3.4 trig 12,349/trig
+B00010 att troop    Crystal Lance report     trig          kills (-/trig) | engine K.15 1.4 trig 4,754/trig | K1 1.2 trig 4,432/trig
+B00010 def Aisling  skill_2 report   3 trig        0 kills (0/trig) | engine K.15 3.6 trig 14,490/trig | K1 2.9 trig 104,589/trig
+B00010 def Aisling  skill_3 report   3 trig   227834 kills (75,945/trig) | engine K.15 3.6 trig 3,749/trig | K1 2.9 trig 25,626/trig
+B00010 def troop    Crystal Gunpowder report     trig          kills (-/trig) | engine K.15 4.1 trig 37,352/trig | K1 3.2 trig 39,313/trig
+B00011 att Ursar    skill_3 report   9 trig    26658 kills (2,962/trig) | engine K.15 10.8 trig 1,409/trig | K1 10.1 trig 8,844/trig
+B00011 att Viveca   skill_2 report   3 trig    89192 kills (29,731/trig) | engine K.15 4.2 trig 3,618/trig | K1 3.8 trig 21,707/trig
+B00011 att troop    Crystal Gunpowder report     trig          kills (-/trig) | engine K.15 7.2 trig 14,878/trig | K1 6.3 trig 14,125/trig
+B00011 att troop    Crystal Lance report     trig          kills (-/trig) | engine K.15 3.4 trig 8,305/trig | K1 3.1 trig 8,400/trig
+B00011 def Aisling  skill_2 report   7 trig        0 kills (0/trig) | engine K.15 7.0 trig 3,331/trig | K1 6.2 trig 22,686/trig
+B00011 def Aisling  skill_3 report   7 trig   293136 kills (41,877/trig) | engine K.15 7.0 trig 880/trig | K1 6.2 trig 6,041/trig
+B00011 def troop    Crystal Gunpowder report     trig          kills (-/trig) | engine K.15 6.8 trig 9,740/trig | K1 6.5 trig 9,785/trig
+B00011 def troop    Crystal Lance report     trig          kills (-/trig) | engine K.15 3.1 trig 2,915/trig | K1 2.8 trig 2,957/trig
+B00012 att Aisling  skill_2 report   6 trig        0 kills (0/trig) | engine K.15 9.1 trig 1,595/trig | K1 7.8 trig 10,636/trig
+B00012 att Aisling  skill_3 report   4 trig    94520 kills (23,630/trig) | engine K.15 9.1 trig 416/trig | K1 7.8 trig 2,828/trig
+B00012 att troop    Crystal Gunpowder report     trig          kills (-/trig) | engine K.15 9.8 trig 5,219/trig | K1 8.2 trig 5,208/trig
+B00012 att troop    Crystal Lance report     trig          kills (-/trig) | engine K.15 4.0 trig 953/trig | K1 3.3 trig 968/trig
+B00012 def Aisling  skill_2 report   6 trig        0 kills (0/trig) | engine K.15 9.1 trig 3,280/trig | K1 7.8 trig 23,930/trig
+B00012 def Aisling  skill_3 report   6 trig   270457 kills (45,076/trig) | engine K.15 9.1 trig 851/trig | K1 7.8 trig 6,113/trig
+B00012 def troop    Crystal Gunpowder report     trig          kills (-/trig) | engine K.15 9.7 trig 10,854/trig | K1 9.0 trig 10,971/trig
+B00012 def troop    Crystal Lance report     trig          kills (-/trig) | engine K.15 5.0 trig 12,223/trig | K1 4.5 trig 11,003/trig
+B00013 att Ursar    skill_3 report   6 trig    13251 kills (2,208/trig) | engine K.15 10.0 trig 1,897/trig | K1 8.3 trig 11,373/trig
+B00013 att Viveca   skill_2 report  16 trig   314266 kills (19,642/trig) | engine K.15 4.4 trig 4,895/trig | K1 3.8 trig 30,558/trig
+B00013 att troop    Crystal Gunpowder report     trig          kills (-/trig) | engine K.15 7.3 trig 22,153/trig | K1 7.2 trig 21,592/trig
+B00013 att troop    Crystal Lance report     trig          kills (-/trig) | engine K.15 3.0 trig 9,444/trig | K1 2.4 trig 10,646/trig
+B00013 def Aisling  skill_2 report  22 trig        0 kills (0/trig) | engine K.15 7.3 trig 6,337/trig | K1 6.8 trig 46,162/trig
+B00013 def Aisling  skill_3 report  10 trig   309747 kills (30,975/trig) | engine K.15 7.3 trig 1,683/trig | K1 6.8 trig 12,148/trig
+B00013 def troop    Crystal Gunpowder report     trig          kills (-/trig) | engine K.15 7.5 trig 17,870/trig | K1 7.3 trig 19,017/trig
+B00013 def troop    Crystal Lance report     trig          kills (-/trig) | engine K.15 3.0 trig 1,643/trig | K1 2.5 trig 1,718/trig
+B00014 att Aisling  skill_2 report  15 trig        0 kills (0/trig) | engine K.15 8.0 trig 6,080/trig | K1 7.1 trig 38,193/trig
+B00014 att Aisling  skill_3 report  15 trig   322733 kills (21,516/trig) | engine K.15 8.0 trig 1,577/trig | K1 7.1 trig 9,644/trig
+B00014 att troop    Crystal Gunpowder report     trig          kills (-/trig) | engine K.15 8.6 trig 18,864/trig | K1 7.2 trig 17,903/trig
+B00014 att troop    Crystal Lance report     trig          kills (-/trig) | engine K.15 3.3 trig 3,673/trig | K1 2.6 trig 4,028/trig
+B00014 def Aisling  skill_2 report  15 trig        0 kills (0/trig) | engine K.15 8.0 trig 2,530/trig | K1 7.1 trig 16,993/trig
+B00014 def Aisling  skill_3 report  13 trig   205831 kills (15,833/trig) | engine K.15 8.0 trig 664/trig | K1 7.1 trig 4,521/trig
+B00014 def troop    Crystal Gunpowder report     trig          kills (-/trig) | engine K.15 8.3 trig 10,376/trig | K1 7.5 trig 10,237/trig
+B00014 def troop    Crystal Lance report     trig          kills (-/trig) | engine K.15 3.5 trig 6,026/trig | K1 3.0 trig 6,265/trig
+B00015 att Ursar    skill_3 report   3 trig    11558 kills (3,853/trig) | engine K.15 6.2 trig 4,072/trig | K1 5.5 trig 25,439/trig
+B00015 att Viveca   skill_2 report   0 trig        0 kills (-/trig) | engine K.15 2.5 trig 7,366/trig | K1 2.6 trig 49,569/trig
+B00015 att troop    Crystal Gunpowder report     trig          kills (-/trig) | engine K.15 4.5 trig 27,474/trig | K1 3.9 trig 25,992/trig
+B00015 att troop    Crystal Lance report     trig          kills (-/trig) | engine K.15 2.1 trig 21,694/trig | K1 1.7 trig 21,107/trig
+B00015 def Ursar    skill_3 report   6 trig    21013 kills (3,502/trig) | engine K.15 5.5 trig 2,636/trig | K1 4.9 trig 17,670/trig
+B00015 def Viveca   skill_2 report   5 trig   308605 kills (61,721/trig) | engine K.15 2.9 trig 4,972/trig | K1 2.9 trig 33,992/trig
+B00015 def troop    Crystal Gunpowder report     trig          kills (-/trig) | engine K.15 4.7 trig 26,359/trig | K1 4.2 trig 23,178/trig
+B00015 def troop    Crystal Lance report     trig          kills (-/trig) | engine K.15 2.4 trig 18,273/trig | K1 2.2 trig 18,961/trig
+B00016 att Viveca   skill_2 report   8 trig   193925 kills (24,241/trig) | engine K.15 4.0 trig 2,140/trig | K1 4.0 trig 13,568/trig
+B00016 att troop    Crystal Gunpowder report     trig          kills (-/trig) | engine K.15 6.9 trig 16,934/trig | K1 6.8 trig 16,412/trig
+B00016 att troop    Crystal Lance report     trig          kills (-/trig) | engine K.15 2.7 trig 4,052/trig | K1 2.8 trig 4,321/trig
+B00016 def Ursar    skill_3 report   9 trig    24303 kills (2,700/trig) | engine K.15 9.7 trig 1,391/trig | K1 9.5 trig 9,353/trig
+B00016 def Viveca   skill_2 report   0 trig        0 kills (-/trig) | engine K.15 4.2 trig 738/trig | K1 4.5 trig 5,131/trig
+B00016 def troop    Crystal Gunpowder report     trig          kills (-/trig) | engine K.15 7.2 trig 4,057/trig | K1 6.9 trig 4,062/trig
+B00016 def troop    Crystal Lance report     trig          kills (-/trig) | engine K.15 2.3 trig 9,088/trig | K1 2.2 trig 8,988/trig
+B00017 att Ursar    skill_3 report   9 trig    26658 kills (2,962/trig) | engine K.15 9.6 trig 2,049/trig | K1 8.4 trig 14,225/trig
+B00017 att Viveca   skill_2 report   3 trig    89192 kills (29,731/trig) | engine K.15 4.0 trig 4,249/trig | K1 3.5 trig 24,270/trig
+B00017 att troop    Crystal Gunpowder report     trig          kills (-/trig) | engine K.15 6.2 trig 16,284/trig | K1 5.3 trig 15,127/trig
+B00017 att troop    Crystal Lance report     trig          kills (-/trig) | engine K.15 2.5 trig 11,974/trig | K1 2.1 trig 10,885/trig
+B00017 def Aisling  skill_2 report   7 trig        0 kills (0/trig) | engine K.15 6.0 trig 3,658/trig | K1 5.5 trig 26,454/trig
+B00017 def Aisling  skill_3 report   7 trig   293136 kills (41,877/trig) | engine K.15 6.0 trig 966/trig | K1 5.5 trig 7,045/trig
+B00017 def troop    Crystal Gunpowder report     trig          kills (-/trig) | engine K.15 6.8 trig 9,990/trig | K1 6.3 trig 11,025/trig
+B00017 def troop    Crystal Lance report     trig          kills (-/trig) | engine K.15 3.1 trig 3,017/trig | K1 2.8 trig 3,256/trig
+B00018 att Viveca   skill_2 report   2 trig    23177 kills (11,588/trig) | engine K.15 2.6 trig 2,222/trig | K1 2.3 trig 13,993/trig
+B00018 att troop    Crystal Gunpowder report     trig          kills (-/trig) | engine K.15 4.5 trig 11,493/trig | K1 4.1 trig 11,403/trig
+B00018 att troop    Crystal Lance report     trig          kills (-/trig) | engine K.15 1.9 trig 5,471/trig | K1 1.2 trig 5,332/trig
+B00018 def Aisling  skill_2 report   3 trig        0 kills (0/trig) | engine K.15 4.2 trig 12,082/trig | K1 3.4 trig 81,566/trig
+B00018 def Aisling  skill_3 report   3 trig   249604 kills (83,201/trig) | engine K.15 4.2 trig 3,215/trig | K1 3.4 trig 20,858/trig
+B00018 def troop    Crystal Gunpowder report     trig          kills (-/trig) | engine K.15 4.8 trig 30,490/trig | K1 3.6 trig 30,517/trig
+B00019 att Viveca   skill_2 report   1 trig    11476 kills (11,476/trig) | engine K.15 3.1 trig 3,619/trig | K1 2.5 trig 21,267/trig
+B00019 att troop    Crystal Gunpowder report     trig          kills (-/trig) | engine K.15 5.2 trig 18,054/trig | K1 4.2 trig 17,126/trig
+B00019 att troop    Crystal Lance report     trig          kills (-/trig) | engine K.15 2.1 trig 8,768/trig | K1 1.5 trig 8,275/trig
+B00019 def Aisling  skill_2 report   5 trig        0 kills (0/trig) | engine K.15 4.8 trig 12,225/trig | K1 4.0 trig 75,629/trig
+B00019 def Aisling  skill_3 report   5 trig   276428 kills (55,286/trig) | engine K.15 4.8 trig 3,220/trig | K1 4.0 trig 19,303/trig
+B00019 def troop    Crystal Gunpowder report     trig          kills (-/trig) | engine K.15 5.4 trig 30,755/trig | K1 4.7 trig 31,377/trig
+B00020 att Ursar    skill_3 report   4 trig    15856 kills (3,964/trig) | engine K.15 4.1 trig 2,731/trig | K1 3.8 trig 19,797/trig
+B00020 att Viveca   skill_2 report   1 trig    38995 kills (38,995/trig) | engine K.15 1.6 trig 7,139/trig | K1 1.4 trig 36,229/trig
+B00020 att troop    Crystal Gunpowder report     trig          kills (-/trig) | engine K.15 3.2 trig 35,955/trig | K1 2.7 trig 37,034/trig
+B00020 att troop    Crystal Lance report     trig          kills (-/trig) | engine K.15 1.5 trig 23,698/trig | K1 1.5 trig 19,303/trig
+B00020 def Aisling  skill_2 report   3 trig        0 kills (0/trig) | engine K.15 2.5 trig 8,602/trig | K1 2.1 trig 59,401/trig
+B00020 def Aisling  skill_3 report   3 trig   252104 kills (84,035/trig) | engine K.15 2.5 trig 2,286/trig | K1 2.1 trig 15,830/trig
+B00020 def troop    Crystal Gunpowder report     trig          kills (-/trig) | engine K.15 3.4 trig 21,542/trig | K1 3.1 trig 21,939/trig
+B00020 def troop    Crystal Lance report     trig          kills (-/trig) | engine K.15 1.2 trig 3,374/trig | K1 1.0 trig 3,357/trig
+B00021 att Viveca   skill_2 report   3 trig    41003 kills (13,668/trig) | engine K.15 3.6 trig 2,064/trig | K1 3.6 trig 14,730/trig
+B00021 att troop    Crystal Gunpowder report     trig          kills (-/trig) | engine K.15 6.8 trig 10,698/trig | K1 6.9 trig 10,098/trig
+B00021 att troop    Crystal Lance report     trig          kills (-/trig) | engine K.15 2.4 trig 4,514/trig | K1 2.4 trig 5,047/trig
+B00021 def Aisling  skill_2 report   7 trig        0 kills (0/trig) | engine K.15 6.0 trig 3,849/trig | K1 6.0 trig 28,387/trig
+B00021 def Aisling  skill_3 report   7 trig   297979 kills (42,568/trig) | engine K.15 6.0 trig 1,017/trig | K1 6.0 trig 7,561/trig
+B00021 def troop    Crystal Gunpowder report     trig          kills (-/trig) | engine K.15 6.4 trig 10,154/trig | K1 6.5 trig 10,818/trig
+B00022 att Aisling  skill_2 report  14 trig        0 kills (0/trig) | engine K.15 11.4 trig 2,803/trig | K1 10.0 trig 18,364/trig
+B00022 att Aisling  skill_3 report  14 trig   185441 kills (13,246/trig) | engine K.15 11.4 trig 739/trig | K1 10.0 trig 4,758/trig
+B00022 att troop    Crystal Gunpowder report     trig          kills (-/trig) | engine K.15 12.2 trig 8,277/trig | K1 10.1 trig 8,847/trig
+B00022 att troop    Crystal Lance report     trig          kills (-/trig) | engine K.15 4.7 trig 4,133/trig | K1 4.7 trig 4,400/trig
+B00022 def Aisling  skill_2 report  14 trig        0 kills (0/trig) | engine K.15 11.4 trig 1,707/trig | K1 10.0 trig 11,148/trig
+B00022 def Aisling  skill_3 report   6 trig   141078 kills (23,513/trig) | engine K.15 11.4 trig 443/trig | K1 10.0 trig 2,961/trig
+B00022 def troop    Crystal Gunpowder report     trig          kills (-/trig) | engine K.15 11.4 trig 5,812/trig | K1 10.9 trig 5,761/trig
+B00022 def troop    Crystal Lance report     trig          kills (-/trig) | engine K.15 5.8 trig 2,293/trig | K1 5.0 trig 2,282/trig
+B00023 att Aisling  skill_2 report  20 trig        0 kills (0/trig) | engine K.15 17.8 trig 2,334/trig | K1 15.5 trig 17,809/trig
+B00023 att Aisling  skill_3 report  20 trig   227797 kills (11,390/trig) | engine K.15 17.8 trig 613/trig | K1 15.5 trig 4,704/trig
+B00023 att troop    Crystal Gunpowder report     trig          kills (-/trig) | engine K.15 18.1 trig 7,880/trig | K1 16.3 trig 8,598/trig
+B00023 att troop    Crystal Lance report     trig          kills (-/trig) | engine K.15 6.2 trig 1,468/trig | K1 5.5 trig 1,453/trig
+B00023 def Aisling  skill_2 report  20 trig        0 kills (0/trig) | engine K.15 17.8 trig 2,452/trig | K1 15.5 trig 15,716/trig
+B00023 def Aisling  skill_3 report   7 trig   108618 kills (15,517/trig) | engine K.15 17.8 trig 645/trig | K1 15.5 trig 4,182/trig
+B00023 def troop    Crystal Gunpowder report     trig          kills (-/trig) | engine K.15 18.1 trig 8,077/trig | K1 15.9 trig 7,774/trig
+B00023 def troop    Crystal Lance report     trig          kills (-/trig) | engine K.15 9.2 trig 2,683/trig | K1 7.2 trig 2,228/trig
+B00024 att Aisling  skill_2 report  16 trig        0 kills (0/trig) | engine K.15 8.7 trig 6,836/trig | K1 7.2 trig 42,755/trig
+B00024 att Aisling  skill_3 report  16 trig   314993 kills (19,687/trig) | engine K.15 8.7 trig 1,802/trig | K1 7.2 trig 11,336/trig
+B00024 att troop    Crystal Gunpowder report     trig          kills (-/trig) | engine K.15 9.2 trig 20,198/trig | K1 8.0 trig 19,615/trig
+B00024 att troop    Crystal Lance report     trig          kills (-/trig) | engine K.15 4.2 trig 1,052/trig | K1 3.6 trig 1,072/trig
+B00024 def Aisling  skill_2 report  16 trig        0 kills (0/trig) | engine K.15 8.7 trig 2,186/trig | K1 7.2 trig 14,283/trig
+B00024 def Aisling  skill_3 report   9 trig   122938 kills (13,660/trig) | engine K.15 8.7 trig 572/trig | K1 7.2 trig 3,798/trig
+B00024 def troop    Crystal Gunpowder report     trig          kills (-/trig) | engine K.15 9.2 trig 7,288/trig | K1 8.1 trig 7,042/trig
+B00024 def troop    Crystal Lance report     trig          kills (-/trig) | engine K.15 4.2 trig 2,310/trig | K1 3.8 trig 2,286/trig
+B00025 att Aisling  skill_2 report  20 trig        0 kills (0/trig) | engine K.15 15.2 trig 3,458/trig | K1 12.9 trig 23,249/trig
+B00025 att Aisling  skill_3 report  20 trig   182961 kills (9,148/trig) | engine K.15 15.2 trig 912/trig | K1 12.9 trig 6,058/trig
+B00025 att troop    Crystal Gunpowder report     trig          kills (-/trig) | engine K.15 15.7 trig 10,701/trig | K1 13.6 trig 10,118/trig
+B00025 att troop    Crystal Lance report     trig          kills (-/trig) | engine K.15 6.8 trig 2,073/trig | K1 5.7 trig 2,205/trig
+B00025 def Aisling  skill_2 report  20 trig        0 kills (0/trig) | engine K.15 15.2 trig 798/trig | K1 12.9 trig 5,433/trig
+B00025 def Aisling  skill_3 report   6 trig   113656 kills (18,943/trig) | engine K.15 15.2 trig 201/trig | K1 12.9 trig 1,437/trig
+B00025 def troop    Crystal Gunpowder report     trig          kills (-/trig) | engine K.15 15.0 trig 2,799/trig | K1 13.0 trig 2,791/trig
+B00025 def troop    Crystal Lance report     trig          kills (-/trig) | engine K.15 7.5 trig 1,073/trig | K1 6.5 trig 1,068/trig
+B00026 att Aisling  skill_2 report  23 trig        0 kills (0/trig) | engine K.15 14.2 trig 4,058/trig | K1 11.9 trig 27,155/trig
+B00026 att Aisling  skill_3 report  23 trig   214270 kills (9,316/trig) | engine K.15 14.2 trig 1,060/trig | K1 11.9 trig 7,002/trig
+B00026 att troop    Crystal Gunpowder report     trig          kills (-/trig) | engine K.15 14.8 trig 13,516/trig | K1 12.8 trig 12,853/trig
+B00026 att troop    Crystal Lance report     trig          kills (-/trig) | engine K.15 6.3 trig 1,493/trig | K1 5.3 trig 1,370/trig
+B00026 def Aisling  skill_2 report  23 trig        0 kills (0/trig) | engine K.15 14.2 trig 863/trig | K1 11.9 trig 5,857/trig
+B00026 def Aisling  skill_3 report   9 trig   120798 kills (13,422/trig) | engine K.15 14.2 trig 218/trig | K1 11.9 trig 1,550/trig
+B00026 def troop    Crystal Gunpowder report     trig          kills (-/trig) | engine K.15 14.0 trig 2,983/trig | K1 12.0 trig 2,949/trig
+B00026 def troop    Crystal Lance report     trig          kills (-/trig) | engine K.15 6.8 trig 653/trig | K1 6.0 trig 648/trig

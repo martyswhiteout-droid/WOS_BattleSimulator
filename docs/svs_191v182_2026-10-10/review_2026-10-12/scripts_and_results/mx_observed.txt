@@ -1,0 +1,65 @@
+== B00009 winner attacker | att ["Seigel", "Ursar", "Viveca"] vs def ["Seigel", "Karol", "Aisling"]
+   attacker troops 1,779,288 survivors   154,733 (9%) | Inf vis  360,444 kept  7.7% kills  13,165 | Lan vis   72,088 kept  0.0% kills  12,467 | Mar vis  288,356 kept 12.1% kills 230,791
+          Viveca S2 16 kills 314266 Ursar:skill_2 34 Ursar:skill_3 6
+   defender troops 1,855,468 survivors         0 (0%) | Inf vis  388,993 kept  0.0% kills  25,526 | Lan vis   27,320 kept  0.0% kills     449 | Mar vis  305,312 kept  0.0% kills 223,836
+         Aisling S2 22 (turns 66-68), S3 10 kills 309747  -> S3 stopped: last S3 turn 30, next due 33 (Marksmen gone by then?)
+== B00013 winner attacker | att ["Seigel", "Ursar", "Viveca"] vs def ["Seigel", "Karol", "Aisling"]
+   attacker troops 1,779,288 survivors   154,733 (9%) | Inf vis  233,958 kept  7.7% kills   8,545 | Lan vis   46,791 kept  0.0% kills   8,092 | Mar vis  187,167 kept 12.1% kills 145,814
+          Viveca S2 16 kills 314266 Ursar:skill_2 34 Ursar:skill_3 6
+   defender troops 1,855,468 survivors         0 (0%) | Inf vis  388,993 kept  0.0% kills  25,526 | Lan vis   27,320 kept  0.0% kills     449 | Mar vis  305,312 kept  0.0% kills 223,836
+         Aisling S2 22 (turns 66-68), S3 10 kills 309747  -> S3 stopped: last S3 turn 30, next due 33 (Marksmen gone by then?)
+== B00014 winner attacker | att ["Seigel", "Karol", "Aisling"] vs def ["Seigel", "Estrella", "Aisling"]
+   attacker troops 1,855,468 survivors   510,242 (27%) | Inf vis  286,288 kept 27.6% kills   9,858 | Lan vis    5,204 kept  0.0% kills     413 | Mar vis  229,032 kept 32.1% kills 185,469
+         Aisling S2 15 (turns 45-47), S3 15 kills 322733
+   defender troops 1,779,288 survivors         0 (0%) | Inf vis  189,277 kept  0.0% kills   5,824 | Lan vis   23,053 kept  0.0% kills   4,252 | Mar vis  111,691 kept  0.0% kills  71,400
+         Aisling S2 15 (turns 45-47), S3 13 kills 205831  -> S3 stopped: last S3 turn 39, next due 42 (Marksmen gone by then?)
+== B00016 winner attacker | att ["Seigel", "Dominic", "Viveca"] vs def ["Seigel", "Ursar", "Viveca"]
+   attacker troops 1,549,530 survivors 1,107,665 (71%) | Inf vis  247,451 kept 70.6% kills  14,165 | Lan vis   22,849 kept 100.0% kills   8,493 | Mar vis  295,932 kept 67.6% kills 192,651
+          Viveca S2 8 kills 193925
+   defender troops 1,526,560 survivors         0 (0%) | Inf vis  114,181 kept  0.0% kills   3,851 | Lan vis  164,475 kept  0.0% kills  60,829 | Mar vis   41,822 kept  0.0% kills   3,303
+          Viveca S2 0 kills 0 Ursar:skill_2 20 Ursar:skill_3 9
+== B00022 winner attacker | att ["Seigel", "Karol", "Aisling"] vs def ["Seigel", "Estrella", "Aisling"]
+   attacker troops 1,855,468 survivors 1,066,835 (57%) | Inf vis  369,179 kept 60.0% kills  13,095 | Lan vis   97,690 kept 19.2% kills  21,985 | Mar vis  314,227 kept 66.9% kills 209,088
+         Aisling S2 14 (turns 42-44), S3 14 kills 185441
+   defender troops 1,498,672 survivors         0 (0%) | Inf vis  338,462 kept  0.0% kills  15,064 | Lan vis   22,568 kept  0.0% kills   2,514 | Mar vis   83,574 kept  0.0% kills  45,118
+         Aisling S2 14 (turns 42-44), S3 6 kills 141078  -> S3 stopped: last S3 turn 18, next due 21 (Marksmen gone by then?)
+== B00023 winner attacker | att ["Seigel", "Karol", "Aisling"] vs def ["Seigel", "Estrella", "Aisling"]
+   attacker troops 1,855,468 survivors 1,085,118 (58%) | Inf vis  381,936 kept 52.0% kills  15,697 | Lan vis   66,590 kept  0.0% kills   3,523 | Mar vis  254,261 kept 76.9% kills 202,526
+         Aisling S2 20 (turns 60-62), S3 20 kills 227797
+   defender troops 1,849,516 survivors         0 (0%) | Inf vis  411,221 kept  0.0% kills  17,967 | Lan vis   11,224 kept  0.0% kills     846 | Mar vis   51,914 kept  0.0% kills  25,270
+         Aisling S2 20 (turns 60-62), S3 7 kills 108618  -> S3 stopped: last S3 turn 21, next due 24 (Marksmen gone by then?)
+== B00024 winner attacker | att ["Seigel", "Karol", "Aisling"] vs def ["Seigel", "Estrella", "Aisling"]
+   attacker troops 1,855,468 survivors   940,811 (51%) | Inf vis  376,030 kept 40.7% kills  12,119 | Lan vis    6,836 kept  0.0% kills     186 | Mar vis  416,311 kept 65.9% kills 309,605
+         Aisling S2 16 (turns 48-50), S3 16 kills 314993
+   defender troops 1,808,407 survivors         0 (0%) | Inf vis  400,720 kept  0.0% kills  14,676 | Lan vis    4,186 kept  0.0% kills     288 | Mar vis  149,626 kept  0.0% kills  63,415
+         Aisling S2 16 (turns 48-50), S3 9 kills 122938  -> S3 stopped: last S3 turn 27, next due 30 (Marksmen gone by then?)
+== B00025 winner attacker | att ["Seigel", "Karol", "Aisling"] vs def ["Seigel", "Estrella", "Aisling"]
+   attacker troops 1,855,468 survivors 1,069,194 (58%) | Inf vis  390,718 kept 58.1% kills  18,732 | Lan vis   74,673 kept  0.0% kills  12,230 | Mar vis  285,393 kept 67.6% kills 235,070
+         Aisling S2 20 (turns 60-62), S3 20 kills 182961
+   defender troops 1,849,516 survivors         0 (0%) | Inf vis  575,288 kept  0.0% kills  27,339 | Lan vis    1,911 kept  0.0% kills   1,018 | Mar vis    1,943 kept  0.0% kills   1,036
+         Aisling S2 20 (turns 60-62), S3 6 kills 113656  -> S3 stopped: last S3 turn 18, next due 21 (Marksmen gone by then?)
+== B00026 winner attacker | att ["Seigel", "Karol", "Aisling"] vs def ["Seigel", "Estrella", "Aisling"]
+   attacker troops 1,855,468 survivors 1,018,355 (55%) | Inf vis  398,077 kept 48.0% kills  14,998 | Lan vis   53,368 kept  0.0% kills   5,212 | Mar vis  318,463 kept 69.7% kills 243,826
+         Aisling S2 23 (turns 69-71), S3 23 kills 214270
+   defender troops 1,849,516 survivors         0 (0%) | Inf vis  471,385 kept  0.0% kills  20,782 | Lan vis   24,415 kept  0.0% kills   3,003 | Mar vis   36,326 kept  0.0% kills  18,794
+         Aisling S2 23 (turns 69-71), S3 9 kills 120798  -> S3 stopped: last S3 turn 27, next due 30 (Marksmen gone by then?)
+== B00002 winner defender | att ["Hank", "Ursar", "Viveca"] vs def ["Seigel", "Karol", "Aisling"]
+   attacker troops 1,607,662 survivors         0 (0%) | Inf vis  318,742 kept  0.0% kills   4,813 | Lan vis   63,748 kept  0.0% kills   7,414 | Mar vis  254,994 kept  0.0% kills  69,961
+          Viveca S2 5 kills 106426 Ursar:skill_2 7 Ursar:skill_3 3 Hank:skill_2 2 Hank:skill_3 3
+   defender troops 1,476,648 survivors   834,307 (57%) | Inf vis  279,880 kept 61.7% kills  14,949 | Mar vis  107,930 kept 47.0% kills 105,897
+         Aisling S2 4 (turns 12-14), S3 4 kills 240021
+== B00005 winner defender | att ["Seigel", "Ursar", "Viveca"] vs def ["Seigel", "Karol", "Aisling"]
+   attacker troops 1,681,516 survivors         0 (0%) | Inf vis  209,070 kept  0.0% kills   3,053 | Lan vis   41,814 kept  0.0% kills   2,588 | Mar vis  167,256 kept  0.0% kills  31,674
+          Viveca S2 3 kills 62882 Ursar:skill_2 8 Ursar:skill_3 3
+   defender troops 1,827,412 survivors 1,414,698 (77%) | Inf vis  407,586 kept 76.4% kills  15,322 | Lan vis   17,959 kept 55.0% kills   6,011 | Mar vis  262,770 kept 84.6% kills 200,154
+         Aisling S2 5 (turns 15-17), S3 5 kills 288606
+== B00012 winner defender | att ["Seigel", "Estrella", "Aisling"] vs def ["Seigel", "Estrella", "Aisling"]
+   attacker troops 1,715,172 survivors         0 (0%) | Inf vis  296,718 kept  0.0% kills   4,285 | Lan vis   15,825 kept  0.0% kills   1,169 | Mar vis  202,689 kept  0.0% kills  47,222
+         Aisling S2 6 (turns 18-20), S3 4 kills 94520  -> S3 stopped: last S3 turn 12, next due 15 (Marksmen gone by then?)
+   defender troops 1,786,452 survivors 1,326,384 (74%) | Inf vis  273,170 kept 75.6% kills  11,367 | Lan vis  122,089 kept 46.2% kills  40,860 | Mar vis  284,560 kept 81.5% kills 172,755
+         Aisling S2 6 (turns 18-20), S3 6 kills 270457
+== B00021 winner defender | att ["Hank", "Estrella", "Viveca"] vs def ["Seigel", "Karol", "Aisling"]
+   attacker troops 1,584,820 survivors         0 (0%) | Inf vis  212,085 kept  0.0% kills   2,661 | Lan vis   42,417 kept  0.0% kills   2,361 | Mar vis  169,668 kept  0.0% kills  23,869
+          Viveca S2 3 kills 41003 Hank:skill_2 4 Hank:skill_3 5
+   defender troops   834,307 survivors   503,903 (60%) | Inf vis  266,683 kept 64.9% kills  23,294 | Mar vis   64,920 kept 49.7% kills 133,240
+         Aisling S2 7 (turns 21-23), S3 7 kills 297979

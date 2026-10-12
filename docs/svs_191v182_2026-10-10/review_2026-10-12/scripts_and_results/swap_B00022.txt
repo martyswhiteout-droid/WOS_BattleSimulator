@@ -1,0 +1,10 @@
+B00022 real winner attacker; recorded caps att {'Infantry': 'Seigel', 'Lancer': 'Karol', 'Marksman': 'Aisling'} def {'Infantry': 'Seigel', 'Lancer': 'Estrella', 'Marksman': 'Aisling'}
+   recorded: real-winner fraction 0.00, median turns 38, mean survivors att 0.0% def 44.8%  (100s)
+   att Lancer Karol -> Estrella: real-winner fraction 0.00, median turns 41, mean survivors att 0.0% def 30.5%
+   att Lancer Karol -> Ursar   : real-winner fraction 0.00, median turns 38, mean survivors att 0.0% def 28.1%
+   att Lancer Karol -> Dominic : real-winner fraction 0.00, median turns 34, mean survivors att 0.0% def 43.0%
+   att Lancer Karol -> Flora   : real-winner fraction 0.00, median turns 38, mean survivors att 0.0% def 39.5%
+   def Lancer Estrella -> Karol   : real-winner fraction 0.00, median turns 41, mean survivors att 0.0% def 37.2%
+   def Lancer Estrella -> Ursar   : real-winner fraction 0.00, median turns 32, mean survivors att 0.0% def 50.0%
+   def Lancer Estrella -> Dominic : real-winner fraction 0.00, median turns 37, mean survivors att 0.0% def 39.8%
+   def Lancer Estrella -> Flora   : real-winner fraction 0.00, median turns 40, mean survivors att 0.0% def 41.1%

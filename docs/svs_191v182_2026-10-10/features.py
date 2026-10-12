@@ -27,7 +27,7 @@ def main():
         skills.setdefault((r["report_id"], r["side"]), {})[f"{r['hero']}{r['slot'][-1]}"] = (r["triggers"], r["kills"])
     specials = {}
     for r in E._csv("SPECIAL_BONUSES.csv"):
-        specials.setdefault((r["report_id"], r["side"]), []).append(r["label"])
+        specials.setdefault((r["report_id"], r["side"]), []).append((r["label"], r.get("value")))
     tot = {(r["report_id"], r["side"]): r for r in E._csv("SIDE_TOTALS.csv")}
     rows = []
     for bid, b in sorted(battles.items()):
@@ -47,7 +47,12 @@ def main():
         ta, td = tot[(bid, "attacker")], tot[(bid, "defender")]
 
         def pets(side):
-            return any("Pet Skill" in l for l in specials.get((bid, side), []))
+            # 2026-10-13: the own pet rows ("Attack Bonus (Pet Skill)" ...) must carry a non-zero value; the first version
+            # only checked that the label was present and read "yes" for six rallies whose pets were 0
+            vals = [v for l, v in specials.get((bid, side), []) if "Pet Skill" in l and "Bonus" in l]
+            if not vals or all(v in (None, "") for v in vals):
+                return "unread"
+            return "yes" if any(v not in (None, "") and float(v) != 0 for v in vals) else "no"
 
         def tier(s):
             n = sum(s["formation_counts"].values()) or 1
@@ -68,7 +73,7 @@ def main():
             "form": f"{form(a)} v {form(d)}",
             "tier": f"{tier(a):.2f} v {tier(d):.2f}",
             "t12": f"{t12(a)} v {t12(d)}",
-            "pets": f"{'yes' if pets('attacker') else 'no'} v {'yes' if pets('defender') else 'no'}",
+            "pets": f"{pets('attacker')} v {pets('defender')}",
             "edge": edge, "turns": turns,
         })
     hdr = ("| Battle | Winner | Attacker | Defender | Captains attacker | Captains defender | Troops | Survivors percent | "

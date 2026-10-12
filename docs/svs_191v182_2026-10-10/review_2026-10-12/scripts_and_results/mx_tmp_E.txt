@@ -1,0 +1,444 @@
+TABLE 1: real winner wins k of n (uncertain answers in brackets)
+variant                     009    013    014    016    022    023    024    025    026    002    005    012    021   rally sum   ctrl sum
+default                    0/30   0/30   0/30   1/30   1/30   0/30   0/30   0/30   1/30  30/30  30/30  30/30  30/30      3/240    120/120 
+W4_all_spread_count       12/30   3/30   3/30   0/30   0/30   0/30  13/30   0/30   3/30  30/30  30/30  30/30  30/30     31/240    120/120 
+W19_all_spread_equal       6/30   1/30   5/30   0/30   3/30   0/30  14/30   0/30  13/30  24/30  30/30  30/30  30/30     41/240    114/120 
+W20_W19_plus_hold_GlMM     4/30   1/30  15/30   5/30  25/30  30/30  28/30  29/30  30/30  27/30  30/30  30/30  30/30    166/240    117/120 
+W13_W3_plus_hold_GlMM      1/30   0/30   0/30  24/30  27/30  30/30  22/30  30/30  30/30  30/30  30/30  30/30  30/30    164/240    120/120 
+
+TABLE 2: median turns (all runs) vs the report's window from Aisling S2 (n triggers -> 3n .. 3n+2)
+variant                      009     013     014     016     022     023     024     025     026     002     005     012     021
+REPORT                     66-68   66-68   45-47       ?   42-44   60-62   48-50   60-62   69-71   12-14   15-17   18-20   21-23
+default                     19.5    19.0    24.0    30.0    40.0    39.0    33.0    47.0    46.0    15.0    15.0    18.5    18.0
+W4_all_spread_count        131.0    69.0   149.5    48.0   191.5   161.5   273.5   162.5   385.0    26.5    19.5    22.5    23.5
+W19_all_spread_equal       266.0   202.5   339.0    90.5   551.5   470.5   490.5   466.0   654.5   177.0    18.5    21.0   175.0
+W20_W19_plus_hold_GlMM      40.5    30.0   161.5   297.5    86.5    79.5    59.0    95.0    63.0    27.0    18.0    21.0    24.0
+W13_W3_plus_hold_GlMM       18.5    18.0    27.0    41.0    60.0    65.0    39.0    73.5    54.5    15.0    14.5    18.5    17.0
+
+TABLE 3: real winner's survivors per class, percent of its start (median over runs; report = visible participant rows)
+B00009 winner attacker REPORT Inf   7.7 Lan   0.0 Mar  12.1
+        default                Inf   0.0 Lan   0.0 Mar   0.0
+        W4_all_spread_count    Inf   0.0 Lan   0.0 Mar   0.0
+        W19_all_spread_equal   Inf   0.0 Lan   0.0 Mar   0.0
+        W20_W19_plus_hold_GlMM Inf   0.0 Lan   0.0 Mar   0.0
+        W13_W3_plus_hold_GlMM  Inf   0.0 Lan   0.0 Mar   0.0
+B00014 winner attacker REPORT Inf  27.6 Lan   0.0 Mar  32.1
+        default                Inf   0.0 Lan   0.0 Mar   0.0
+        W4_all_spread_count    Inf   0.0 Lan   0.0 Mar   0.0
+        W19_all_spread_equal   Inf   0.0 Lan   0.0 Mar   0.0
+        W20_W19_plus_hold_GlMM Inf   5.2 Lan   0.0 Mar   0.0
+        W13_W3_plus_hold_GlMM  Inf   0.0 Lan   0.0 Mar   0.0
+B00016 winner attacker REPORT Inf  70.6 Lan 100.0 Mar  67.6
+        default                Inf   0.0 Lan   0.0 Mar   0.0
+        W4_all_spread_count    Inf   0.0 Lan   0.0 Mar   0.0
+        W19_all_spread_equal   Inf   0.0 Lan   0.0 Mar   0.0
+        W20_W19_plus_hold_GlMM Inf   0.0 Lan   0.0 Mar   0.0
+        W13_W3_plus_hold_GlMM  Inf  23.0 Lan  50.5 Mar  63.4
+B00022 winner attacker REPORT Inf  60.0 Lan  19.2 Mar  66.9
+        default                Inf   0.0 Lan   0.0 Mar   0.0
+        W4_all_spread_count    Inf   0.0 Lan   0.0 Mar   0.0
+        W19_all_spread_equal   Inf   0.0 Lan   0.0 Mar   0.0
+        W20_W19_plus_hold_GlMM Inf  85.5 Lan   0.0 Mar   8.4
+        W13_W3_plus_hold_GlMM  Inf   2.3 Lan   5.4 Mar  32.4
+B00023 winner attacker REPORT Inf  52.0 Lan   0.0 Mar  76.9
+        default                Inf   0.0 Lan   0.0 Mar   0.0
+        W4_all_spread_count    Inf   0.0 Lan   0.0 Mar   0.0
+        W19_all_spread_equal   Inf   0.0 Lan   0.0 Mar   0.0
+        W20_W19_plus_hold_GlMM Inf  85.9 Lan   0.0 Mar  34.8
+        W13_W3_plus_hold_GlMM  Inf  22.8 Lan   0.0 Mar  64.0
+B00024 winner attacker REPORT Inf  40.7 Lan   0.0 Mar  65.9
+        default                Inf   0.0 Lan   0.0 Mar   0.0
+        W4_all_spread_count    Inf   0.0 Lan   0.0 Mar   0.0
+        W19_all_spread_equal   Inf   0.0 Lan   0.0 Mar   0.0
+        W20_W19_plus_hold_GlMM Inf  80.7 Lan   0.0 Mar  19.0
+        W13_W3_plus_hold_GlMM  Inf   0.0 Lan   0.0 Mar  29.2
+B00025 winner attacker REPORT Inf  58.1 Lan   0.0 Mar  67.6
+        default                Inf   0.0 Lan   0.0 Mar   0.0
+        W4_all_spread_count    Inf   0.0 Lan   0.0 Mar   0.0
+        W19_all_spread_equal   Inf   0.0 Lan   0.0 Mar   0.0
+        W20_W19_plus_hold_GlMM Inf  87.0 Lan   0.0 Mar  20.9
+        W13_W3_plus_hold_GlMM  Inf  33.9 Lan   4.6 Mar  61.8
+B00026 winner attacker REPORT Inf  48.0 Lan   0.0 Mar  69.7
+        default                Inf   0.0 Lan   0.0 Mar   0.0
+        W4_all_spread_count    Inf   0.0 Lan   0.0 Mar   0.0
+        W19_all_spread_equal   Inf   0.0 Lan   0.0 Mar   0.0
+        W20_W19_plus_hold_GlMM Inf  89.5 Lan   0.0 Mar  46.8
+        W13_W3_plus_hold_GlMM  Inf  36.3 Lan   0.0 Mar  66.4
+B00002 winner defender REPORT Inf  61.7 Lan    -- Mar  47.0
+        default                Inf  39.5 Lan    -- Mar  85.4
+        W4_all_spread_count    Inf  83.9 Lan    -- Mar   8.6
+        W19_all_spread_equal   Inf  52.7 Lan    -- Mar   0.0
+        W20_W19_plus_hold_GlMM Inf  83.4 Lan    -- Mar  14.2
+        W13_W3_plus_hold_GlMM  Inf  49.6 Lan    -- Mar  69.7
+B00005 winner defender REPORT Inf  76.4 Lan  55.0 Mar  84.6
+        default                Inf  60.0 Lan 100.0 Mar  85.9
+        W4_all_spread_count    Inf  93.8 Lan  88.1 Mar  34.8
+        W19_all_spread_equal   Inf  97.5 Lan  68.6 Mar  38.9
+        W20_W19_plus_hold_GlMM Inf  95.0 Lan  39.5 Mar  72.2
+        W13_W3_plus_hold_GlMM  Inf  68.5 Lan  72.0 Mar  85.5
+B00012 winner defender REPORT Inf  75.6 Lan  46.2 Mar  81.5
+        default                Inf  69.1 Lan 100.0 Mar  94.5
+        W4_all_spread_count    Inf  97.6 Lan  95.3 Mar  58.0
+        W19_all_spread_equal   Inf  98.5 Lan  93.7 Mar  70.5
+        W20_W19_plus_hold_GlMM Inf  97.2 Lan  88.1 Mar  86.8
+        W13_W3_plus_hold_GlMM  Inf  77.0 Lan  89.7 Mar  88.5
+B00021 winner defender REPORT Inf  64.9 Lan    -- Mar  49.7
+        default                Inf  59.2 Lan    -- Mar  85.1
+        W4_all_spread_count    Inf  91.0 Lan    -- Mar  31.5
+        W19_all_spread_equal   Inf  70.4 Lan    -- Mar   0.0
+        W20_W19_plus_hold_GlMM Inf  90.1 Lan    -- Mar  38.8
+        W13_W3_plus_hold_GlMM  Inf  65.7 Lan    -- Mar  75.7
+
+TABLE 4: the REAL LOSER's Marksmen: turn they were wiped (median of runs where wiped, wiped k/n) vs the report window from the loser's Aisling S3 stopping early; and the real winner's Lancers wiped (k/n, median turn)
+B00009 REPORT loser MM gone by turn (30, 32)
+        default                loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 18.0 | median battle turns 19.5
+        W4_all_spread_count    loser MM wiped 20/30 median turn 48.5 | winner Lancers wiped 18/30 median turn 115.5 | median battle turns 131.0
+        W19_all_spread_equal   loser MM wiped 30/30 median turn 7.0 | winner Lancers wiped 30/30 median turn 30.5 | median battle turns 266.0
+        W20_W19_plus_hold_GlMM loser MM wiped 14/30 median turn 14.5 | winner Lancers wiped 30/30 median turn 9.0 | median battle turns 40.5
+        W13_W3_plus_hold_GlMM  loser MM wiped  1/30 median turn 20 | winner Lancers wiped 29/30 median turn 18 | median battle turns 18.5
+B00014 REPORT loser MM gone by turn (39, 41)
+        default                loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 24.0 | median battle turns 24.0
+        W4_all_spread_count    loser MM wiped 14/30 median turn 72.0 | winner Lancers wiped 27/30 median turn 148 | median battle turns 149.5
+        W19_all_spread_equal   loser MM wiped 30/30 median turn 5.0 | winner Lancers wiped 30/30 median turn 18.5 | median battle turns 339.0
+        W20_W19_plus_hold_GlMM loser MM wiped 25/30 median turn 17 | winner Lancers wiped 30/30 median turn 7.0 | median battle turns 161.5
+        W13_W3_plus_hold_GlMM  loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 21.0 | median battle turns 27.0
+B00016 REPORT loser MM gone by turn (no S3 gap / no Aisling)
+        default                loser MM wiped 11/30 median turn 23 | winner Lancers wiped 29/30 median turn 30 | median battle turns 30.0
+        W4_all_spread_count    loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 47.5 | median battle turns 48.0
+        W19_all_spread_equal   loser MM wiped 30/30 median turn 2.0 | winner Lancers wiped 30/30 median turn 11.5 | median battle turns 90.5
+        W20_W19_plus_hold_GlMM loser MM wiped 30/30 median turn 8.0 | winner Lancers wiped 30/30 median turn 7.0 | median battle turns 297.5
+        W13_W3_plus_hold_GlMM  loser MM wiped 27/30 median turn 16 | winner Lancers wiped  6/30 median turn 21.0 | median battle turns 41.0
+B00022 REPORT loser MM gone by turn (18, 20)
+        default                loser MM wiped  1/30 median turn 47 | winner Lancers wiped 29/30 median turn 39 | median battle turns 40.0
+        W4_all_spread_count    loser MM wiped  8/30 median turn 183.5 | winner Lancers wiped 30/30 median turn 190.0 | median battle turns 191.5
+        W19_all_spread_equal   loser MM wiped 30/30 median turn 5.0 | winner Lancers wiped 30/30 median turn 72.5 | median battle turns 551.5
+        W20_W19_plus_hold_GlMM loser MM wiped 30/30 median turn 15.0 | winner Lancers wiped 26/30 median turn 34.0 | median battle turns 86.5
+        W13_W3_plus_hold_GlMM  loser MM wiped 29/30 median turn 45 | winner Lancers wiped 10/30 median turn 45.0 | median battle turns 60.0
+B00023 REPORT loser MM gone by turn (21, 23)
+        default                loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 37.0 | median battle turns 39.0
+        W4_all_spread_count    loser MM wiped  3/30 median turn 139 | winner Lancers wiped 30/30 median turn 160.0 | median battle turns 161.5
+        W19_all_spread_equal   loser MM wiped 30/30 median turn 4.0 | winner Lancers wiped 30/30 median turn 44.0 | median battle turns 470.5
+        W20_W19_plus_hold_GlMM loser MM wiped 30/30 median turn 12.0 | winner Lancers wiped 30/30 median turn 9.5 | median battle turns 79.5
+        W13_W3_plus_hold_GlMM  loser MM wiped 30/30 median turn 33.0 | winner Lancers wiped 30/30 median turn 27.0 | median battle turns 65.0
+B00024 REPORT loser MM gone by turn (27, 29)
+        default                loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 31.0 | median battle turns 33.0
+        W4_all_spread_count    loser MM wiped 23/30 median turn 69 | winner Lancers wiped 17/30 median turn 264 | median battle turns 273.5
+        W19_all_spread_equal   loser MM wiped 30/30 median turn 5.5 | winner Lancers wiped 30/30 median turn 3.0 | median battle turns 490.5
+        W20_W19_plus_hold_GlMM loser MM wiped 30/30 median turn 15.0 | winner Lancers wiped 30/30 median turn 3.0 | median battle turns 59.0
+        W13_W3_plus_hold_GlMM  loser MM wiped 22/30 median turn 39.0 | winner Lancers wiped 30/30 median turn 9.0 | median battle turns 39.0
+B00025 REPORT loser MM gone by turn (18, 20)
+        default                loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 46.0 | median battle turns 47.0
+        W4_all_spread_count    loser MM wiped  0/30 median turn None | winner Lancers wiped 30/30 median turn 161.0 | median battle turns 162.5
+        W19_all_spread_equal   loser MM wiped 30/30 median turn 4.0 | winner Lancers wiped 30/30 median turn 47.0 | median battle turns 466.0
+        W20_W19_plus_hold_GlMM loser MM wiped 30/30 median turn 12.0 | winner Lancers wiped 30/30 median turn 19.5 | median battle turns 95.0
+        W13_W3_plus_hold_GlMM  loser MM wiped 30/30 median turn 36.0 | winner Lancers wiped  1/30 median turn 36 | median battle turns 73.5
+B00026 REPORT loser MM gone by turn (27, 29)
+        default                loser MM wiped  1/30 median turn 48 | winner Lancers wiped 30/30 median turn 45.0 | median battle turns 46.0
+        W4_all_spread_count    loser MM wiped 21/30 median turn 133 | winner Lancers wiped 27/30 median turn 363 | median battle turns 385.0
+        W19_all_spread_equal   loser MM wiped 30/30 median turn 4.0 | winner Lancers wiped 30/30 median turn 43.0 | median battle turns 654.5
+        W20_W19_plus_hold_GlMM loser MM wiped 30/30 median turn 12.0 | winner Lancers wiped 30/30 median turn 9.0 | median battle turns 63.0
+        W13_W3_plus_hold_GlMM  loser MM wiped 30/30 median turn 36.0 | winner Lancers wiped 30/30 median turn 24.0 | median battle turns 54.5
+B00002 REPORT loser MM gone by turn (no S3 gap / no Aisling)
+        default                loser MM wiped 30/30 median turn 15.0 | winner Lancers wiped  0/30 median turn None | median battle turns 15.0
+        W4_all_spread_count    loser MM wiped 30/30 median turn 6.0 | winner Lancers wiped  0/30 median turn None | median battle turns 26.5
+        W19_all_spread_equal   loser MM wiped 30/30 median turn 6.5 | winner Lancers wiped  0/30 median turn None | median battle turns 177.0
+        W20_W19_plus_hold_GlMM loser MM wiped 29/30 median turn 12 | winner Lancers wiped  0/30 median turn None | median battle turns 27.0
+        W13_W3_plus_hold_GlMM  loser MM wiped 30/30 median turn 15.0 | winner Lancers wiped  0/30 median turn None | median battle turns 15.0
+B00005 REPORT loser MM gone by turn (no S3 gap / no Aisling)
+        default                loser MM wiped 30/30 median turn 15.0 | winner Lancers wiped  0/30 median turn None | median battle turns 15.0
+        W4_all_spread_count    loser MM wiped 30/30 median turn 3.0 | winner Lancers wiped  0/30 median turn None | median battle turns 19.5
+        W19_all_spread_equal   loser MM wiped 30/30 median turn 3.0 | winner Lancers wiped  0/30 median turn None | median battle turns 18.5
+        W20_W19_plus_hold_GlMM loser MM wiped 30/30 median turn 8.0 | winner Lancers wiped  0/30 median turn None | median battle turns 18.0
+        W13_W3_plus_hold_GlMM  loser MM wiped 30/30 median turn 14.5 | winner Lancers wiped  0/30 median turn None | median battle turns 14.5
+B00012 REPORT loser MM gone by turn (12, 14)
+        default                loser MM wiped 30/30 median turn 18.0 | winner Lancers wiped  0/30 median turn None | median battle turns 18.5
+        W4_all_spread_count    loser MM wiped 30/30 median turn 3.0 | winner Lancers wiped  0/30 median turn None | median battle turns 22.5
+        W19_all_spread_equal   loser MM wiped 30/30 median turn 2.0 | winner Lancers wiped  0/30 median turn None | median battle turns 21.0
+        W20_W19_plus_hold_GlMM loser MM wiped 30/30 median turn 6.0 | winner Lancers wiped  0/30 median turn None | median battle turns 21.0
+        W13_W3_plus_hold_GlMM  loser MM wiped 30/30 median turn 18.0 | winner Lancers wiped  0/30 median turn None | median battle turns 18.5
+B00021 REPORT loser MM gone by turn (no S3 gap / no Aisling)
+        default                loser MM wiped 30/30 median turn 18.0 | winner Lancers wiped  0/30 median turn None | median battle turns 18.0
+        W4_all_spread_count    loser MM wiped 30/30 median turn 6.0 | winner Lancers wiped  0/30 median turn None | median battle turns 23.5
+        W19_all_spread_equal   loser MM wiped 30/30 median turn 4.0 | winner Lancers wiped  0/30 median turn None | median battle turns 175.0
+        W20_W19_plus_hold_GlMM loser MM wiped 30/30 median turn 11.0 | winner Lancers wiped  0/30 median turn None | median battle turns 24.0
+        W13_W3_plus_hold_GlMM  loser MM wiped 30/30 median turn 17.0 | winner Lancers wiped  0/30 median turn None | median battle turns 17.0
+
+TABLE 5: per-class survivors (percent) of the side that wins IN THE LAB, median over those runs; and of the real winner over the runs it won (k)
+B00009 REPORT real winner attacker: Inf   7.7 Lan   0.0 Mar  12.1
+        default                  real winner won  0                                | real LOSER won 30: Inf  22.1 Lan 100.0 Mar  73.5
+        W4_all_spread_count      real winner won 12: Inf  46.4 Lan  31.7 Mar   0.0 | real LOSER won 18: Inf  53.8 Lan  27.2 Mar   0.0
+        W19_all_spread_equal     real winner won  6: Inf  38.7 Lan   0.0 Mar   0.0 | real LOSER won 24: Inf  49.1 Lan   0.0 Mar   0.0
+        W20_W19_plus_hold_GlMM   real winner won  4: Inf  24.6 Lan   0.0 Mar   0.0 | real LOSER won 26: Inf  82.4 Lan   0.0 Mar   5.4
+        W13_W3_plus_hold_GlMM    real winner won  1: Inf   2.4 Lan  18.9 Mar  50.0 | real LOSER won 29: Inf  35.9 Lan   0.0 Mar  67.4
+B00014 REPORT real winner attacker: Inf  27.6 Lan   0.0 Mar  32.1
+        default                  real winner won  0                                | real LOSER won 30: Inf  25.7 Lan 100.0 Mar  83.3
+        W4_all_spread_count      real winner won  3: Inf  50.9 Lan  34.8 Mar   0.0 | real LOSER won 27: Inf  56.2 Lan  27.5 Mar   0.0
+        W19_all_spread_equal     real winner won  5: Inf  38.4 Lan   0.0 Mar   0.0 | real LOSER won 25: Inf  52.8 Lan   0.0 Mar   0.0
+        W20_W19_plus_hold_GlMM   real winner won 15: Inf  65.0 Lan   0.0 Mar   0.0 | real LOSER won 15: Inf  72.4 Lan   0.0 Mar   0.0
+        W13_W3_plus_hold_GlMM    real winner won  0                                | real LOSER won 30: Inf  24.5 Lan  28.6 Mar  40.6
+B00016 REPORT real winner attacker: Inf  70.6 Lan 100.0 Mar  67.6
+        default                  real winner won  1: Inf  24.5 Lan 100.0 Mar  19.0 | real LOSER won 29: Inf  36.5 Lan 100.0 Mar  25.6
+        W4_all_spread_count      real winner won  0                                | real LOSER won 30: Inf  82.2 Lan  79.0 Mar   3.3
+        W19_all_spread_equal     real winner won  0                                | real LOSER won 30: Inf  86.9 Lan  35.0 Mar   0.0
+        W20_W19_plus_hold_GlMM   real winner won  5: Inf  29.5 Lan   0.0 Mar   0.0 | real LOSER won 25: Inf  39.0 Lan   0.0 Mar   0.0
+        W13_W3_plus_hold_GlMM    real winner won 24: Inf  31.1 Lan  62.3 Mar  65.3 | real LOSER won  6: Inf  24.3 Lan  71.6 Mar  13.8
+B00022 REPORT real winner attacker: Inf  60.0 Lan  19.2 Mar  66.9
+        default                  real winner won  1: Inf   0.0 Lan  66.2 Mar  23.3 | real LOSER won 29: Inf  19.0 Lan 100.0 Mar  58.2
+        W4_all_spread_count      real winner won  0                                | real LOSER won 30: Inf  64.3 Lan  26.4 Mar   0.0
+        W19_all_spread_equal     real winner won  3: Inf  19.5 Lan   0.0 Mar   0.0 | real LOSER won 27: Inf  36.7 Lan   0.0 Mar   0.0
+        W20_W19_plus_hold_GlMM   real winner won 25: Inf  86.2 Lan   0.0 Mar  12.8 | real LOSER won  5: Inf  15.7 Lan   0.0 Mar   0.0
+        W13_W3_plus_hold_GlMM    real winner won 27: Inf   3.3 Lan   7.8 Mar  33.4 | real LOSER won  3: Inf  24.7 Lan   0.0 Mar   0.0
+B00023 REPORT real winner attacker: Inf  52.0 Lan   0.0 Mar  76.9
+        default                  real winner won  0                                | real LOSER won 30: Inf  41.1 Lan 100.0 Mar  70.4
+        W4_all_spread_count      real winner won  0                                | real LOSER won 30: Inf  74.4 Lan  34.6 Mar   0.0
+        W19_all_spread_equal     real winner won  0                                | real LOSER won 30: Inf  43.4 Lan   0.0 Mar   0.0
+        W20_W19_plus_hold_GlMM   real winner won 30: Inf  85.9 Lan   0.0 Mar  34.8 
+        W13_W3_plus_hold_GlMM    real winner won 30: Inf  22.8 Lan   0.0 Mar  64.0 
+B00024 REPORT real winner attacker: Inf  40.7 Lan   0.0 Mar  65.9
+        default                  real winner won  0                                | real LOSER won 30: Inf  10.6 Lan 100.0 Mar  88.3
+        W4_all_spread_count      real winner won 13: Inf  42.5 Lan  19.7 Mar   0.0 | real LOSER won 17: Inf  46.0 Lan  10.3 Mar   0.0
+        W19_all_spread_equal     real winner won 14: Inf  33.3 Lan   0.0 Mar   0.0 | real LOSER won 16: Inf  37.2 Lan   0.0 Mar   0.0
+        W20_W19_plus_hold_GlMM   real winner won 28: Inf  80.9 Lan   0.0 Mar  21.1 | real LOSER won  2: Inf  45.5 Lan   0.0 Mar   0.0
+        W13_W3_plus_hold_GlMM    real winner won 22: Inf   0.0 Lan   0.0 Mar  49.2 | real LOSER won  8: Inf   3.4 Lan   0.0 Mar  15.9
+B00025 REPORT real winner attacker: Inf  58.1 Lan   0.0 Mar  67.6
+        default                  real winner won  0                                | real LOSER won 30: Inf  34.8 Lan 100.0 Mar  60.8
+        W4_all_spread_count      real winner won  0                                | real LOSER won 30: Inf  75.8 Lan  44.2 Mar   0.1
+        W19_all_spread_equal     real winner won  0                                | real LOSER won 30: Inf  53.1 Lan   0.0 Mar   0.0
+        W20_W19_plus_hold_GlMM   real winner won 29: Inf  87.2 Lan   0.0 Mar  22.5 | real LOSER won  1: Inf  16.8 Lan   0.0 Mar   0.0
+        W13_W3_plus_hold_GlMM    real winner won 30: Inf  33.9 Lan   4.6 Mar  61.8 
+B00026 REPORT real winner attacker: Inf  48.0 Lan   0.0 Mar  69.7
+        default                  real winner won  1: Inf   0.0 Lan   0.0 Mar   0.0 | real LOSER won 29: Inf  11.7 Lan 100.0 Mar  73.6
+        W4_all_spread_count      real winner won  3: Inf  30.4 Lan   9.6 Mar   0.0 | real LOSER won 27: Inf  46.6 Lan  10.5 Mar   0.0
+        W19_all_spread_equal     real winner won 13: Inf  33.2 Lan   0.0 Mar   0.0 | real LOSER won 17: Inf  21.8 Lan   0.0 Mar   0.0
+        W20_W19_plus_hold_GlMM   real winner won 30: Inf  89.5 Lan   0.0 Mar  46.8 
+        W13_W3_plus_hold_GlMM    real winner won 30: Inf  36.3 Lan   0.0 Mar  66.4 
+B00002 REPORT real winner defender: Inf  61.7 Lan    -- Mar  47.0
+        default                  real winner won 30: Inf  39.5 Lan    -- Mar  85.4 
+        W4_all_spread_count      real winner won 30: Inf  83.9 Lan    -- Mar   8.6 
+        W19_all_spread_equal     real winner won 24: Inf  57.7 Lan    -- Mar   0.0 | real LOSER won  6: Inf  46.0 Lan   0.0 Mar   0.0
+        W20_W19_plus_hold_GlMM   real winner won 27: Inf  83.9 Lan    -- Mar  14.2 | real LOSER won  3: Inf  66.5 Lan   0.0 Mar   0.0
+        W13_W3_plus_hold_GlMM    real winner won 30: Inf  49.6 Lan    -- Mar  69.7 
+B00005 REPORT real winner defender: Inf  76.4 Lan  55.0 Mar  84.6
+        default                  real winner won 30: Inf  60.0 Lan 100.0 Mar  85.9 
+        W4_all_spread_count      real winner won 30: Inf  93.8 Lan  88.1 Mar  34.8 
+        W19_all_spread_equal     real winner won 30: Inf  97.5 Lan  68.6 Mar  38.9 
+        W20_W19_plus_hold_GlMM   real winner won 30: Inf  95.0 Lan  39.5 Mar  72.2 
+        W13_W3_plus_hold_GlMM    real winner won 30: Inf  68.5 Lan  72.0 Mar  85.5 
+B00012 REPORT real winner defender: Inf  75.6 Lan  46.2 Mar  81.5
+        default                  real winner won 30: Inf  69.1 Lan 100.0 Mar  94.5 
+        W4_all_spread_count      real winner won 30: Inf  97.6 Lan  95.3 Mar  58.0 
+        W19_all_spread_equal     real winner won 30: Inf  98.5 Lan  93.7 Mar  70.5 
+        W20_W19_plus_hold_GlMM   real winner won 30: Inf  97.2 Lan  88.1 Mar  86.8 
+        W13_W3_plus_hold_GlMM    real winner won 30: Inf  77.0 Lan  89.7 Mar  88.5 
+B00021 REPORT real winner defender: Inf  64.9 Lan    -- Mar  49.7
+        default                  real winner won 30: Inf  59.2 Lan    -- Mar  85.1 
+        W4_all_spread_count      real winner won 30: Inf  91.0 Lan    -- Mar  31.5 
+        W19_all_spread_equal     real winner won 30: Inf  70.4 Lan    -- Mar   0.0 
+        W20_W19_plus_hold_GlMM   real winner won 30: Inf  90.1 Lan    -- Mar  38.8 
+        W13_W3_plus_hold_GlMM    real winner won 30: Inf  65.7 Lan    -- Mar  75.7 
+
+TABLE 6: the real loser's Aisling S2 / S3 firings in the lab (median) vs the report
+B00009 REPORT loser (defender) Aisling S2 22 S3 10
+        default                  S2 6.0 S3 6.0  runs with S3 < S2: 0/30
+        W4_all_spread_count      S2 43.0 S3 43.0  runs with S3 < S2: 0/30
+        W19_all_spread_equal     S2 88.5 S3 88.5  runs with S3 < S2: 0/30
+        W20_W19_plus_hold_GlMM   S2 13.0 S3 13.0  runs with S3 < S2: 0/30
+        W13_W3_plus_hold_GlMM    S2 6.0 S3 6.0  runs with S3 < S2: 0/30
+B00014 REPORT loser (defender) Aisling S2 15 S3 13
+        default                  S2 8.0 S3 8.0  runs with S3 < S2: 0/30
+        W4_all_spread_count      S2 49.5 S3 49.5  runs with S3 < S2: 0/30
+        W19_all_spread_equal     S2 112.5 S3 112.5  runs with S3 < S2: 0/30
+        W20_W19_plus_hold_GlMM   S2 53.5 S3 53.5  runs with S3 < S2: 0/30
+        W13_W3_plus_hold_GlMM    S2 9.0 S3 9.0  runs with S3 < S2: 0/30
+B00022 REPORT loser (defender) Aisling S2 14 S3 6
+        default                  S2 13.0 S3 13.0  runs with S3 < S2: 0/30
+        W4_all_spread_count      S2 63.5 S3 63.5  runs with S3 < S2: 0/30
+        W19_all_spread_equal     S2 183.5 S3 183.5  runs with S3 < S2: 0/30
+        W20_W19_plus_hold_GlMM   S2 28.5 S3 28.5  runs with S3 < S2: 0/30
+        W13_W3_plus_hold_GlMM    S2 20.0 S3 20.0  runs with S3 < S2: 0/30
+B00023 REPORT loser (defender) Aisling S2 20 S3 7
+        default                  S2 13.0 S3 13.0  runs with S3 < S2: 0/30
+        W4_all_spread_count      S2 53.5 S3 53.5  runs with S3 < S2: 0/30
+        W19_all_spread_equal     S2 156.5 S3 156.5  runs with S3 < S2: 0/30
+        W20_W19_plus_hold_GlMM   S2 26.0 S3 26.0  runs with S3 < S2: 0/30
+        W13_W3_plus_hold_GlMM    S2 21.5 S3 21.5  runs with S3 < S2: 0/30
+B00024 REPORT loser (defender) Aisling S2 16 S3 9
+        default                  S2 11.0 S3 11.0  runs with S3 < S2: 0/30
+        W4_all_spread_count      S2 91.0 S3 91.0  runs with S3 < S2: 0/30
+        W19_all_spread_equal     S2 163.0 S3 163.0  runs with S3 < S2: 0/30
+        W20_W19_plus_hold_GlMM   S2 19.0 S3 19.0  runs with S3 < S2: 0/30
+        W13_W3_plus_hold_GlMM    S2 13.0 S3 13.0  runs with S3 < S2: 0/30
+B00025 REPORT loser (defender) Aisling S2 20 S3 6
+        default                  S2 15.0 S3 15.0  runs with S3 < S2: 0/30
+        W4_all_spread_count      S2 53.5 S3 53.5  runs with S3 < S2: 0/30
+        W19_all_spread_equal     S2 155.0 S3 155.0  runs with S3 < S2: 0/30
+        W20_W19_plus_hold_GlMM   S2 31.5 S3 31.5  runs with S3 < S2: 0/30
+        W13_W3_plus_hold_GlMM    S2 24.0 S3 24.0  runs with S3 < S2: 0/30
+B00026 REPORT loser (defender) Aisling S2 23 S3 9
+        default                  S2 15.0 S3 15.0  runs with S3 < S2: 0/30
+        W4_all_spread_count      S2 128.0 S3 128.0  runs with S3 < S2: 0/30
+        W19_all_spread_equal     S2 217.5 S3 217.5  runs with S3 < S2: 0/30
+        W20_W19_plus_hold_GlMM   S2 21.0 S3 21.0  runs with S3 < S2: 0/30
+        W13_W3_plus_hold_GlMM    S2 18.0 S3 18.0  runs with S3 < S2: 0/30
+B00012 REPORT loser (attacker) Aisling S2 6 S3 4
+        default                  S2 6.0 S3 6.0  runs with S3 < S2: 0/30
+        W4_all_spread_count      S2 7.0 S3 7.0  runs with S3 < S2: 0/30
+        W19_all_spread_equal     S2 7.0 S3 7.0  runs with S3 < S2: 0/30
+        W20_W19_plus_hold_GlMM   S2 7.0 S3 7.0  runs with S3 < S2: 0/30
+        W13_W3_plus_hold_GlMM    S2 6.0 S3 6.0  runs with S3 < S2: 0/30
+
+TABLE 7: troops killed per turn, averaged over the battle (report: troops - survivors over the S2 window's middle turn; lab: median over runs)
+B00009 REPORT rally kills   27,694/turn, garrison kills   24,247/turn (turn 67)
+        default                  rally kills   50,669/turn, garrison kills   91,306/turn (median turns 19.5)
+        W4_all_spread_count      rally kills   12,669/turn, garrison kills   11,838/turn (median turns 131.0)
+        W19_all_spread_equal     rally kills    5,284/turn, garrison kills    6,589/turn (median turns 266.0)
+        W20_W19_plus_hold_GlMM   rally kills   24,558/turn, garrison kills   42,881/turn (median turns 40.5)
+        W13_W3_plus_hold_GlMM    rally kills   52,474/turn, garrison kills   96,248/turn (median turns 18.5)
+B00014 REPORT rally kills   38,680/turn, garrison kills   29,244/turn (turn 46)
+        default                  rally kills   33,918/turn, garrison kills   77,311/turn (median turns 24.0)
+        W4_all_spread_count      rally kills    8,288/turn, garrison kills   12,412/turn (median turns 149.5)
+        W19_all_spread_equal     rally kills    3,979/turn, garrison kills    5,264/turn (median turns 339.0)
+        W20_W19_plus_hold_GlMM   rally kills    8,478/turn, garrison kills    9,349/turn (median turns 161.5)
+        W13_W3_plus_hold_GlMM    rally kills   46,276/turn, garrison kills   68,721/turn (median turns 27.0)
+B00016 REPORT (no turn count) rally killed 1,526,560 garrison killed 441,865
+        default                  rally kills   26,839/turn, garrison kills   51,651/turn (median turns 30.0)
+        W4_all_spread_count      rally kills    9,162/turn, garrison kills   32,282/turn (median turns 48.0)
+        W19_all_spread_equal     rally kills    5,710/turn, garrison kills   17,122/turn (median turns 90.5)
+        W20_W19_plus_hold_GlMM   rally kills    3,905/turn, garrison kills    5,123/turn (median turns 297.5)
+        W13_W3_plus_hold_GlMM    rally kills   35,501/turn, garrison kills   20,876/turn (median turns 41.0)
+B00022 REPORT rally kills   34,853/turn, garrison kills   18,340/turn (turn 43)
+        default                  rally kills   23,542/turn, garrison kills   46,387/turn (median turns 40.0)
+        W4_all_spread_count      rally kills    4,433/turn, garrison kills    9,689/turn (median turns 191.5)
+        W19_all_spread_equal     rally kills    2,151/turn, garrison kills    3,364/turn (median turns 551.5)
+        W20_W19_plus_hold_GlMM   rally kills   17,326/turn, garrison kills   10,771/turn (median turns 86.5)
+        W13_W3_plus_hold_GlMM    rally kills   24,978/turn, garrison kills   26,580/turn (median turns 60.0)
+B00023 REPORT rally kills   30,320/turn, garrison kills   12,629/turn (turn 61)
+        default                  rally kills   24,254/turn, garrison kills   47,576/turn (median turns 39.0)
+        W4_all_spread_count      rally kills    5,162/turn, garrison kills   11,490/turn (median turns 161.5)
+        W19_all_spread_equal     rally kills    2,716/turn, garrison kills    3,944/turn (median turns 470.5)
+        W20_W19_plus_hold_GlMM   rally kills   23,265/turn, garrison kills    9,436/turn (median turns 79.5)
+        W13_W3_plus_hold_GlMM    rally kills   28,461/turn, garrison kills   17,771/turn (median turns 65.0)
+B00024 REPORT rally kills   36,906/turn, garrison kills   18,666/turn (turn 49)
+        default                  rally kills   30,340/turn, garrison kills   56,226/turn (median turns 33.0)
+        W4_all_spread_count      rally kills    5,556/turn, garrison kills    5,645/turn (median turns 273.5)
+        W19_all_spread_equal     rally kills    2,970/turn, garrison kills    3,452/turn (median turns 490.5)
+        W20_W19_plus_hold_GlMM   rally kills   30,651/turn, garrison kills   14,259/turn (median turns 59.0)
+        W13_W3_plus_hold_GlMM    rally kills   45,790/turn, garrison kills   40,169/turn (median turns 39.0)
+B00025 REPORT rally kills   30,320/turn, garrison kills   12,890/turn (turn 61)
+        default                  rally kills   23,133/turn, garrison kills   39,478/turn (median turns 47.0)
+        W4_all_spread_count      rally kills    4,529/turn, garrison kills   11,419/turn (median turns 162.5)
+        W19_all_spread_equal     rally kills    2,350/turn, garrison kills    3,982/turn (median turns 466.0)
+        W20_W19_plus_hold_GlMM   rally kills   19,471/turn, garrison kills    8,443/turn (median turns 95.0)
+        W13_W3_plus_hold_GlMM    rally kills   25,165/turn, garrison kills   14,397/turn (median turns 73.5)
+B00026 REPORT rally kills   26,422/turn, garrison kills   11,959/turn (turn 70)
+        default                  rally kills   28,363/turn, garrison kills   40,332/turn (median turns 46.0)
+        W4_all_spread_count      rally kills    3,369/turn, garrison kills    4,820/turn (median turns 385.0)
+        W19_all_spread_equal     rally kills    2,327/turn, garrison kills    2,590/turn (median turns 654.5)
+        W20_W19_plus_hold_GlMM   rally kills   29,352/turn, garrison kills    9,588/turn (median turns 63.0)
+        W13_W3_plus_hold_GlMM    rally kills   33,932/turn, garrison kills   18,027/turn (median turns 54.5)
+B00002 REPORT rally kills   49,411/turn, garrison kills  123,666/turn (turn 13)
+        default                  rally kills   44,978/turn, garrison kills  107,177/turn (median turns 15.0)
+        W4_all_spread_count      rally kills   23,441/turn, garrison kills   60,688/turn (median turns 26.5)
+        W19_all_spread_equal     rally kills    5,384/turn, garrison kills    9,084/turn (median turns 177.0)
+        W20_W19_plus_hold_GlMM   rally kills   21,778/turn, garrison kills   59,543/turn (median turns 27.0)
+        W13_W3_plus_hold_GlMM    rally kills   44,353/turn, garrison kills  107,177/turn (median turns 15.0)
+B00005 REPORT rally kills   25,795/turn, garrison kills  105,095/turn (turn 16)
+        default                  rally kills   32,994/turn, garrison kills  112,101/turn (median turns 15.0)
+        W4_all_spread_count      rally kills   26,448/turn, garrison kills   86,288/turn (median turns 19.5)
+        W19_all_spread_equal     rally kills   25,673/turn, garrison kills   90,959/turn (median turns 18.5)
+        W20_W19_plus_hold_GlMM   rally kills   18,428/turn, garrison kills   93,418/turn (median turns 18.0)
+        W13_W3_plus_hold_GlMM    rally kills   32,969/turn, garrison kills  116,105/turn (median turns 14.5)
+B00012 REPORT rally kills   24,214/turn, garrison kills   90,272/turn (turn 19)
+        default                  rally kills   13,522/turn, garrison kills   92,780/turn (median turns 18.5)
+        W4_all_spread_count      rally kills   15,593/turn, garrison kills   76,268/turn (median turns 22.5)
+        W19_all_spread_equal     rally kills   11,984/turn, garrison kills   81,675/turn (median turns 21.0)
+        W20_W19_plus_hold_GlMM   rally kills    7,266/turn, garrison kills   81,675/turn (median turns 21.0)
+        W13_W3_plus_hold_GlMM    rally kills   15,270/turn, garrison kills   92,780/turn (median turns 18.5)
+B00021 REPORT rally kills   15,018/turn, garrison kills   72,037/turn (turn 22)
+        default                  rally kills   15,823/turn, garrison kills   88,046/turn (median turns 18.0)
+        W4_all_spread_count      rally kills    9,422/turn, garrison kills   67,470/turn (median turns 23.5)
+        W19_all_spread_equal     rally kills    2,421/turn, garrison kills    9,067/turn (median turns 175.0)
+        W20_W19_plus_hold_GlMM   rally kills    8,508/turn, garrison kills   66,034/turn (median turns 24.0)
+        W13_W3_plus_hold_GlMM    rally kills   15,394/turn, garrison kills   93,225/turn (median turns 17.0)
+
+TABLE 4b: does a side's Marksman class die while its Infantry still stands?  Per run: the REAL LOSER's Marksmen wiped before its Infantry (k/n) and the median of (that wipe turn / battle end); REPORT: loser Aisling S3 stop turn / end
+B00009 REPORT loser MM gone at ~0.46 of the battle
+        default                  loser MM before its Infantry  0/30  median wipe/end --
+        W4_all_spread_count      loser MM before its Infantry 20/30  median wipe/end 0.3140590752531051
+        W19_all_spread_equal     loser MM before its Infantry 30/30  median wipe/end 0.025594919786096258
+        W20_W19_plus_hold_GlMM   loser MM before its Infantry 14/30  median wipe/end 0.06583694083694083
+        W13_W3_plus_hold_GlMM    loser MM before its Infantry  1/30  median wipe/end 0.7692307692307693
+B00014 REPORT loser MM gone at ~0.87 of the battle
+        default                  loser MM before its Infantry  0/30  median wipe/end --
+        W4_all_spread_count      loser MM before its Infantry 14/30  median wipe/end 0.33256041524846836
+        W19_all_spread_equal     loser MM before its Infantry 30/30  median wipe/end 0.014124406495631011
+        W20_W19_plus_hold_GlMM   loser MM before its Infantry 25/30  median wipe/end 0.10074626865671642
+        W13_W3_plus_hold_GlMM    loser MM before its Infantry  0/30  median wipe/end --
+B00016 REPORT loser MM gone at ~n/a of the battle
+        default                  loser MM before its Infantry 10/30  median wipe/end 0.5149051490514904
+        W4_all_spread_count      loser MM before its Infantry  0/30  median wipe/end --
+        W19_all_spread_equal     loser MM before its Infantry 30/30  median wipe/end 0.022224966045190767
+        W20_W19_plus_hold_GlMM   loser MM before its Infantry 30/30  median wipe/end 0.0273511466442247
+        W13_W3_plus_hold_GlMM    loser MM before its Infantry 27/30  median wipe/end 0.37777777777777777
+B00022 REPORT loser MM gone at ~0.44 of the battle
+        default                  loser MM before its Infantry  1/30  median wipe/end 0.7966101694915254
+        W4_all_spread_count      loser MM before its Infantry  8/30  median wipe/end 0.6773062928082192
+        W19_all_spread_equal     loser MM before its Infantry 30/30  median wipe/end 0.00892859989987213
+        W20_W19_plus_hold_GlMM   loser MM before its Infantry 30/30  median wipe/end 0.16472868217054265
+        W13_W3_plus_hold_GlMM    loser MM before its Infantry 29/30  median wipe/end 0.7619047619047619
+B00023 REPORT loser MM gone at ~0.36 of the battle
+        default                  loser MM before its Infantry  0/30  median wipe/end --
+        W4_all_spread_count      loser MM before its Infantry  3/30  median wipe/end 0.486013986013986
+        W19_all_spread_equal     loser MM before its Infantry 30/30  median wipe/end 0.008352041149931344
+        W20_W19_plus_hold_GlMM   loser MM before its Infantry 30/30  median wipe/end 0.14201680672268907
+        W13_W3_plus_hold_GlMM    loser MM before its Infantry 30/30  median wipe/end 0.5238095238095238
+B00024 REPORT loser MM gone at ~0.57 of the battle
+        default                  loser MM before its Infantry  0/30  median wipe/end --
+        W4_all_spread_count      loser MM before its Infantry 23/30  median wipe/end 0.2
+        W19_all_spread_equal     loser MM before its Infantry 30/30  median wipe/end 0.011204569706860838
+        W20_W19_plus_hold_GlMM   loser MM before its Infantry 30/30  median wipe/end 0.2559065228556754
+        W13_W3_plus_hold_GlMM    loser MM before its Infantry  0/30  median wipe/end --
+B00025 REPORT loser MM gone at ~0.31 of the battle
+        default                  loser MM before its Infantry  0/30  median wipe/end --
+        W4_all_spread_count      loser MM before its Infantry  0/30  median wipe/end --
+        W19_all_spread_equal     loser MM before its Infantry 30/30  median wipe/end 0.00855615951975695
+        W20_W19_plus_hold_GlMM   loser MM before its Infantry 30/30  median wipe/end 0.1144345238095238
+        W13_W3_plus_hold_GlMM    loser MM before its Infantry 30/30  median wipe/end 0.48
+B00026 REPORT loser MM gone at ~0.40 of the battle
+        default                  loser MM before its Infantry  0/30  median wipe/end --
+        W4_all_spread_count      loser MM before its Infantry 21/30  median wipe/end 0.321256038647343
+        W19_all_spread_equal     loser MM before its Infantry 30/30  median wipe/end 0.0065292730733176145
+        W20_W19_plus_hold_GlMM   loser MM before its Infantry 30/30  median wipe/end 0.18321678321678322
+        W13_W3_plus_hold_GlMM    loser MM before its Infantry 30/30  median wipe/end 0.6606060606060606
+B00002 REPORT loser MM gone at ~n/a of the battle
+        default                  loser MM before its Infantry  0/30  median wipe/end --
+        W4_all_spread_count      loser MM before its Infantry 30/30  median wipe/end 0.20714285714285713
+        W19_all_spread_equal     loser MM before its Infantry 30/30  median wipe/end 0.03626854020296644
+        W20_W19_plus_hold_GlMM   loser MM before its Infantry 29/30  median wipe/end 0.42857142857142855
+        W13_W3_plus_hold_GlMM    loser MM before its Infantry  0/30  median wipe/end --
+B00005 REPORT loser MM gone at ~n/a of the battle
+        default                  loser MM before its Infantry  0/30  median wipe/end --
+        W4_all_spread_count      loser MM before its Infantry 30/30  median wipe/end 0.1539473684210526
+        W19_all_spread_equal     loser MM before its Infantry 30/30  median wipe/end 0.16228070175438597
+        W20_W19_plus_hold_GlMM   loser MM before its Infantry 30/30  median wipe/end 0.42857142857142855
+        W13_W3_plus_hold_GlMM    loser MM before its Infantry  0/30  median wipe/end --
+B00012 REPORT loser MM gone at ~0.68 of the battle
+        default                  loser MM before its Infantry  6/30  median wipe/end 0.6934210526315789
+        W4_all_spread_count      loser MM before its Infantry 30/30  median wipe/end 0.13043478260869565
+        W19_all_spread_equal     loser MM before its Infantry 30/30  median wipe/end 0.10526315789473684
+        W20_W19_plus_hold_GlMM   loser MM before its Infantry 30/30  median wipe/end 0.2727272727272727
+        W13_W3_plus_hold_GlMM    loser MM before its Infantry 14/30  median wipe/end 0.9
+B00021 REPORT loser MM gone at ~n/a of the battle
+        default                  loser MM before its Infantry  0/30  median wipe/end --
+        W4_all_spread_count      loser MM before its Infantry 30/30  median wipe/end 0.2353846153846154
+        W19_all_spread_equal     loser MM before its Infantry 30/30  median wipe/end 0.025000625015625392
+        W20_W19_plus_hold_GlMM   loser MM before its Infantry 30/30  median wipe/end 0.446360153256705
+        W13_W3_plus_hold_GlMM    loser MM before its Infantry  0/30  median wipe/end --
+
+TABLE 8: mean absolute difference, in percentage points, between the real winner's per-class survivors in the lab (median over the runs it WON) and the report's visible rows; per class present; '-' = the real winner never won
+variant                   controls Inf   Lan   Mar  | rally wins Inf   Lan   Mar   (battles scored)
+default                             12.7  49.4  22.0  |             51.4  15.7  54.0   (4 ctrl, 3 rally)
+W4_all_spread_count                 21.9  41.1  32.5  |             20.3  24.0  44.9   (4 ctrl, 4 rally)
+W19_all_spread_equal                13.4  30.6  38.4  |             20.9   3.8  49.3   (4 ctrl, 5 rally)
+W20_W19_plus_hold_GlMM              21.9  28.7  15.3  |             33.3  14.9  40.1   (4 ctrl, 8 rally)
+W13_W3_plus_hold_GlMM                5.6  30.2  14.2  |             29.6  10.3  16.0   (4 ctrl, 7 rally)

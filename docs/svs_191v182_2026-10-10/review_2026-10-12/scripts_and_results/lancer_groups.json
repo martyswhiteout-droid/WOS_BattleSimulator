@@ -1,0 +1,6661 @@
+[
+ {
+  "id": "B00002",
+  "side": "attacker",
+  "role": "rally",
+  "alliance": "191",
+  "state": "191",
+  "name": "",
+  "coords": "X:592 Y:604",
+  "time": "2026-10-10 20:17:55",
+  "caps": "Hank/Ursar/Viveca",
+  "lancer_cap": "Ursar",
+  "won": false,
+  "troops": 1607662,
+  "surv_pct": 0.0,
+  "enemy_cas": 642341,
+  "enemy_kills": 224831,
+  "form": "49-10-42",
+  "lancer_count": 158017,
+  "tier": 11.56,
+  "t12": "7/4/12",
+  "pet_atk": "10",
+  "widgets": {
+   "Rally Attack": "12.5",
+   "Rally Lethality": "15",
+   "Defender Defense": "0",
+   "Defender Lethality": "0"
+  },
+  "own_edge": 0.628,
+  "panel_I": {
+   "Attack": 4159.4,
+   "Defense": 3526.4,
+   "Lethality": 3095.9,
+   "Health": 2774.4
+  },
+  "panel_L": {
+   "Attack": 4323.7,
+   "Defense": 3662.7,
+   "Lethality": 2925.0,
+   "Health": 2601.8
+  },
+  "panel_M": {
+   "Attack": 4147.5,
+   "Defense": 3499.4,
+   "Lethality": 3030.8,
+   "Health": 2689.6
+  },
+  "lan_over_inf": {
+   "Attack": 1.039,
+   "Defense": 1.038,
+   "Lethality": 0.947,
+   "Health": 0.94
+  },
+  "lancer_skills": {
+   "S1": [
+    "1",
+    "0"
+   ],
+   "S2": [
+    "7",
+    "0"
+   ],
+   "S3": [
+    "3",
+    "3148"
+   ]
+  },
+  "all_skills": {
+   "Hank1": [
+    "1",
+    "0"
+   ],
+   "Hank2": [
+    "2",
+    "0"
+   ],
+   "Hank3": [
+    "3",
+    "0"
+   ],
+   "Ursar1": [
+    "1",
+    "0"
+   ],
+   "Ursar2": [
+    "7",
+    "0"
+   ],
+   "Ursar3": [
+    "3",
+    "3148"
+   ],
+   "Viveca1": [
+    "1",
+    "0"
+   ],
+   "Viveca2": [
+    "5",
+    "106426"
+   ],
+   "Viveca3": [
+    "1",
+    "0"
+   ]
+  },
+  "lancer_troop": {
+   "Ambusher": [
+    "",
+    "3",
+    "0"
+   ],
+   "Crystal Lance": [
+    "",
+    "1",
+    "3782"
+   ],
+   "Meridian Phalanx": [
+    "4",
+    "2",
+    "0"
+   ]
+  },
+  "lancer_rows_visible": [
+   63748.0,
+   0.0,
+   7414.0
+  ],
+  "visible_rows": {
+   "Infantry": [
+    318742.0,
+    0.0,
+    4813.0
+   ],
+   "Lancer": [
+    63748.0,
+    0.0,
+    7414.0
+   ],
+   "Marksman": [
+    254994.0,
+    0.0,
+    69961.0
+   ]
+  },
+  "turns_aisling": 12
+ },
+ {
+  "id": "B00002",
+  "side": "defender",
+  "role": "garrison",
+  "alliance": "KRS",
+  "state": "182",
+  "name": "[KRS]솔찬이",
+  "coords": "X:598 Y:592",
+  "time": "2026-10-10 20:17:55",
+  "caps": "Seigel/Karol/Aisling",
+  "lancer_cap": "Karol",
+  "won": true,
+  "troops": 1476648,
+  "surv_pct": 56.5,
+  "enemy_cas": 1607662,
+  "enemy_kills": 562697,
+  "form": "64-0-36",
+  "lancer_count": 0,
+  "tier": 11.9,
+  "t12": "24/0/24",
+  "pet_atk": "10",
+  "widgets": {
+   "Rally Attack": "0",
+   "Rally Lethality": "0",
+   "Defender Defense": "15",
+   "Defender Lethality": "15"
+  },
+  "own_edge": 1.592,
+  "panel_I": {
+   "Attack": 4222.7,
+   "Defense": 4373.4,
+   "Lethality": 3625.8,
+   "Health": 3259.3
+  },
+  "panel_L": {
+   "Attack": 3062.0,
+   "Defense": 3178.3,
+   "Lethality": 2384.8,
+   "Health": 2124.5
+  },
+  "panel_M": {
+   "Attack": 4038.6,
+   "Defense": 4182.7,
+   "Lethality": 3448.5,
+   "Health": 3086.2
+  },
+  "lan_over_inf": {
+   "Attack": 0.731,
+   "Defense": 0.733,
+   "Lethality": 0.667,
+   "Health": 0.662
+  },
+  "lancer_skills": {
+   "S1": [
+    "1",
+    "0"
+   ],
+   "S2": [
+    "1",
+    "0"
+   ],
+   "S3": [
+    "1",
+    "0"
+   ]
+  },
+  "all_skills": {
+   "Seigel1": [
+    "1",
+    "0"
+   ],
+   "Seigel2": [
+    "1",
+    "0"
+   ],
+   "Seigel3": [
+    "1",
+    "0"
+   ],
+   "Karol1": [
+    "1",
+    "0"
+   ],
+   "Karol2": [
+    "1",
+    "0"
+   ],
+   "Karol3": [
+    "1",
+    "0"
+   ],
+   "Aisling1": [
+    "1",
+    "0"
+   ],
+   "Aisling2": [
+    "4",
+    "0"
+   ],
+   "Aisling3": [
+    "4",
+    "240021"
+   ]
+  },
+  "lancer_troop": {
+   "Ambusher": null,
+   "Crystal Lance": null,
+   "Meridian Phalanx": null
+  },
+  "lancer_rows_visible": null,
+  "visible_rows": {
+   "Infantry": [
+    279880.0,
+    172782.0,
+    14949.0
+   ],
+   "Marksman": [
+    107930.0,
+    50743.0,
+    105897.0
+   ]
+  },
+  "turns_aisling": 12
+ },
+ {
+  "id": "B00003",
+  "side": "attacker",
+  "role": "rally",
+  "alliance": "191",
+  "state": "191",
+  "name": "[191]choppie",
+  "coords": "X:592 Y:600",
+  "time": "2026-10-10 20:21:44",
+  "caps": "Seigel/Ursar/Viveca",
+  "lancer_cap": "Ursar",
+  "won": false,
+  "troops": 1611288,
+  "surv_pct": 0.0,
+  "enemy_cas": 414429,
+  "enemy_kills": 145066,
+  "form": "50-13-37",
+  "lancer_count": 204028,
+  "tier": 11.4,
+  "t12": "8/3/3",
+  "pet_atk": "",
+  "widgets": {
+   "Rally Attack": "",
+   "Rally Lethality": "15",
+   "Defender Lethality": "0"
+  },
+  "own_edge": 0.46,
+  "panel_I": {
+   "Attack": 4174.2,
+   "Defense": 3452.7,
+   "Lethality": 3058.4,
+   "Health": 2716.1
+  },
+  "panel_L": {
+   "Attack": 4142.7,
+   "Defense": 3422.2,
+   "Lethality": 3070.8,
+   "Health": 2744.3
+  },
+  "panel_M": {
+   "Attack": 3870.0,
+   "Defense": 3199.4,
+   "Lethality": 2929.0,
+   "Health": 2569.6
+  },
+  "lan_over_inf": {
+   "Attack": 0.993,
+   "Defense": 0.991,
+   "Lethality": 1.004,
+   "Health": 1.01
+  },
+  "lancer_skills": {
+   "S1": [
+    "1",
+    "0"
+   ],
+   "S2": [
+    "8",
+    "0"
+   ],
+   "S3": [
+    "4",
+    "3314"
+   ]
+  },
+  "all_skills": {
+   "Seigel1": [
+    "1",
+    "0"
+   ],
+   "Seigel2": [
+    "1",
+    "0"
+   ],
+   "Seigel3": [
+    "1",
+    "0"
+   ],
+   "Ursar1": [
+    "1",
+    "0"
+   ],
+   "Ursar2": [
+    "8",
+    "0"
+   ],
+   "Ursar3": [
+    "4",
+    "3314"
+   ],
+   "Viveca1": [
+    "1",
+    "0"
+   ],
+   "Viveca2": [
+    "4",
+    "83008"
+   ],
+   "Viveca3": [
+    "1",
+    "0"
+   ]
+  },
+  "lancer_troop": {
+   "Ambusher": null,
+   "Crystal Lance": [
+    "",
+    "3",
+    "1488"
+   ],
+   "Meridian Phalanx": [
+    "3",
+    "1",
+    "0"
+   ]
+  },
+  "lancer_rows_visible": [
+   77629.0,
+   0.0,
+   4344.0
+  ],
+  "visible_rows": {
+   "Infantry": [
+    288520.0,
+    0.0,
+    2622.0
+   ],
+   "Lancer": [
+    77629.0,
+    0.0,
+    4344.0
+   ],
+   "Marksman": [
+    210891.0,
+    0.0,
+    41295.0
+   ]
+  },
+  "turns_aisling": 15
+ },
+ {
+  "id": "B00003",
+  "side": "defender",
+  "role": "garrison",
+  "alliance": "KRS",
+  "state": "182",
+  "name": "[KRS]솔찬이",
+  "coords": "X:598 Y:592",
+  "time": "2026-10-10 20:21:44",
+  "caps": "Seigel/Karol/Aisling",
+  "lancer_cap": "Karol",
+  "won": true,
+  "troops": 1827412,
+  "surv_pct": 77.3,
+  "enemy_cas": 1611288,
+  "enemy_kills": 563962,
+  "form": "66-6-28",
+  "lancer_count": 108908,
+  "tier": 11.91,
+  "t12": "24/21/23",
+  "pet_atk": "10",
+  "widgets": {
+   "Rally Attack": "0",
+   "Rally Lethality": "0",
+   "Defender Lethality": "15"
+  },
+  "own_edge": 2.174,
+  "panel_I": {
+   "Attack": 4222.7,
+   "Defense": 4746.2,
+   "Lethality": 3781.4,
+   "Health": 3427.3
+  },
+  "panel_L": {
+   "Attack": 3062.0,
+   "Defense": 3451.5,
+   "Lethality": 2488.6,
+   "Health": 2235.7
+  },
+  "panel_M": {
+   "Attack": 4038.6,
+   "Defense": 4539.5,
+   "Lethality": 3596.7,
+   "Health": 3245.5
+  },
+  "lan_over_inf": {
+   "Attack": 0.731,
+   "Defense": 0.733,
+   "Lethality": 0.667,
+   "Health": 0.662
+  },
+  "lancer_skills": {
+   "S1": [
+    "1",
+    "0"
+   ],
+   "S2": [
+    "1",
+    "0"
+   ],
+   "S3": [
+    "1",
+    "0"
+   ]
+  },
+  "all_skills": {
+   "Seigel1": [
+    "1",
+    "0"
+   ],
+   "Seigel2": [
+    "1",
+    "0"
+   ],
+   "Seigel3": [
+    "1",
+    "0"
+   ],
+   "Karol1": [
+    "1",
+    "0"
+   ],
+   "Karol2": [
+    "1",
+    "0"
+   ],
+   "Karol3": [
+    "1",
+    "0"
+   ],
+   "Aisling1": [
+    "1",
+    "0"
+   ],
+   "Aisling2": [
+    "5",
+    "0"
+   ],
+   "Aisling3": [
+    "5",
+    "289401"
+   ]
+  },
+  "lancer_troop": {
+   "Ambusher": [
+    "",
+    "1",
+    "0"
+   ],
+   "Crystal Lance": [
+    "",
+    "3",
+    "1563"
+   ],
+   "Meridian Phalanx": [
+    "21",
+    "7",
+    "0"
+   ]
+  },
+  "lancer_rows_visible": [
+   2445.0,
+   0.0,
+   150.0
+  ],
+  "visible_rows": {
+   "Infantry": [
+    244241.0,
+    204663.0,
+    9759.0
+   ],
+   "Marksman": [
+    65426.0,
+    51319.0,
+    66065.0
+   ],
+   "Lancer": [
+    2445.0,
+    0.0,
+    150.0
+   ]
+  },
+  "turns_aisling": 15
+ },
+ {
+  "id": "B00004",
+  "side": "attacker",
+  "role": "rally",
+  "alliance": "RFJ",
+  "state": "191",
+  "name": "",
+  "coords": "X:592 Y:604",
+  "time": "2026-10-10 20:28:34",
+  "caps": "Hank/Ursar/Viveca",
+  "lancer_cap": "Ursar",
+  "won": false,
+  "troops": 1779812,
+  "surv_pct": 0.0,
+  "enemy_cas": 593697,
+  "enemy_kills": 207810,
+  "form": "49-10-41",
+  "lancer_count": 175231,
+  "tier": 11.91,
+  "t12": "12/7/10",
+  "pet_atk": "10",
+  "widgets": {
+   "Rally Attack": "12.5",
+   "Rally Lethality": "15",
+   "Defender Attack": "0",
+   "Defender Defense": "0",
+   "Defender Lethality": "0"
+  },
+  "own_edge": 0.867,
+  "panel_I": {
+   "Attack": 4159.4,
+   "Defense": 3526.4,
+   "Lethality": 3126.4,
+   "Health": 2774.4
+  },
+  "panel_L": {
+   "Attack": 4323.7,
+   "Defense": 3662.7,
+   "Lethality": 2953.8,
+   "Health": 2601.8
+  },
+  "panel_M": {
+   "Attack": 4147.5,
+   "Defense": 3499.4,
+   "Lethality": 3060.6,
+   "Health": 2689.6
+  },
+  "lan_over_inf": {
+   "Attack": 1.039,
+   "Defense": 1.038,
+   "Lethality": 0.947,
+   "Health": 0.94
+  },
+  "lancer_skills": {
+   "S1": [
+    "1",
+    "0"
+   ],
+   "S2": [
+    "5",
+    "0"
+   ],
+   "S3": [
+    "3",
+    "5681"
+   ]
+  },
+  "all_skills": {
+   "Hank1": [
+    "1",
+    "0"
+   ],
+   "Hank2": [
+    "2",
+    "0"
+   ],
+   "Hank3": [
+    "2",
+    "0"
+   ],
+   "Ursar1": [
+    "1",
+    "0"
+   ],
+   "Ursar2": [
+    "5",
+    "0"
+   ],
+   "Ursar3": [
+    "3",
+    "5681"
+   ],
+   "Viveca1": [
+    "1",
+    "0"
+   ],
+   "Viveca2": [
+    "1",
+    "72028"
+   ],
+   "Viveca3": [
+    "1",
+    "0"
+   ]
+  },
+  "lancer_troop": {
+   "Ambusher": null,
+   "Crystal Lance": null,
+   "Meridian Phalanx": [
+    "7",
+    "3",
+    "0"
+   ]
+  },
+  "lancer_rows_visible": [
+   91476.0,
+   0.0,
+   8411.0
+  ],
+  "visible_rows": {
+   "Infantry": [
+    457388.0,
+    0.0,
+    9132.0
+   ],
+   "Lancer": [
+    91476.0,
+    0.0,
+    8411.0
+   ],
+   "Marksman": [
+    365912.0,
+    0.0,
+    88216.0
+   ]
+  },
+  "turns_aisling": 9
+ },
+ {
+  "id": "B00004",
+  "side": "defender",
+  "role": "garrison",
+  "alliance": "UNI",
+  "state": "182",
+  "name": "[UNI]Hachuling",
+  "coords": "X:606 Y:600",
+  "time": "2026-10-10 20:28:34",
+  "caps": "Seigel/Estrella/Aisling",
+  "lancer_cap": "Estrella",
+  "won": true,
+  "troops": 1660844,
+  "surv_pct": 64.3,
+  "enemy_cas": 1779812,
+  "enemy_kills": 622946,
+  "form": "47-13-40",
+  "lancer_count": 214785,
+  "tier": 11.55,
+  "t12": "9/8/14",
+  "pet_atk": "10",
+  "widgets": {
+   "Rally Attack": "0",
+   "Rally Lethality": "0",
+   "Defender Attack": "15",
+   "Defender Defense": "0",
+   "Defender Lethality": "0"
+  },
+  "own_edge": 1.153,
+  "panel_I": {
+   "Attack": 4523.2,
+   "Defense": 4162.1,
+   "Lethality": 3239.1,
+   "Health": 2859.5
+  },
+  "panel_L": {
+   "Attack": 4139.8,
+   "Defense": 3860.5,
+   "Lethality": 2871.3,
+   "Health": 2552.3
+  },
+  "panel_M": {
+   "Attack": 3909.9,
+   "Defense": 3648.3,
+   "Lethality": 3090.3,
+   "Health": 2752.6
+  },
+  "lan_over_inf": {
+   "Attack": 0.917,
+   "Defense": 0.929,
+   "Lethality": 0.89,
+   "Health": 0.896
+  },
+  "lancer_skills": {
+   "S1": [
+    "1",
+    "0"
+   ],
+   "S2": [
+    "1",
+    "0"
+   ],
+   "S3": [
+    "1",
+    "0"
+   ]
+  },
+  "all_skills": {
+   "Seigel1": [
+    "1",
+    "0"
+   ],
+   "Seigel2": [
+    "1",
+    "0"
+   ],
+   "Seigel3": [
+    "1",
+    "0"
+   ],
+   "Estrella1": [
+    "1",
+    "0"
+   ],
+   "Estrella2": [
+    "1",
+    "0"
+   ],
+   "Estrella3": [
+    "1",
+    "0"
+   ],
+   "Aisling1": [
+    "1",
+    "0"
+   ],
+   "Aisling2": [
+    "3",
+    "0"
+   ],
+   "Aisling3": [
+    "3",
+    "241939"
+   ]
+  },
+  "lancer_troop": {
+   "Ambusher": [
+    "",
+    "2",
+    "0"
+   ],
+   "Crystal Lance": [
+    "",
+    "1",
+    "4293"
+   ],
+   "Meridian Phalanx": [
+    "8",
+    "3",
+    "0"
+   ]
+  },
+  "lancer_rows_visible": null,
+  "visible_rows": {
+   "Marksman": [
+    42104.0,
+    35801.0,
+    29695.0
+   ]
+  },
+  "turns_aisling": 9
+ },
+ {
+  "id": "B00005",
+  "side": "attacker",
+  "role": "rally",
+  "alliance": "191",
+  "state": "191",
+  "name": "[191]童虎Marty 191",
+  "coords": "X:592 Y:596",
+  "time": "2026-10-10 20:31:21",
+  "caps": "Seigel/Ursar/Viveca",
+  "lancer_cap": "Ursar",
+  "won": false,
+  "troops": 1681516,
+  "surv_pct": 0.0,
+  "enemy_cas": 412714,
+  "enemy_kills": 144462,
+  "form": "50-10-40",
+  "lancer_count": 168150,
+  "tier": 11.67,
+  "t12": "6/3/6",
+  "pet_atk": "0",
+  "widgets": {
+   "Rally Attack": "7.5",
+   "Rally Lethality": "15",
+   "Defender Defense": "0",
+   "Defender Lethality": "0"
+  },
+  "own_edge": 0.639,
+  "panel_I": {
+   "Attack": 4188.3,
+   "Defense": 3690.7,
+   "Lethality": 3456.6,
+   "Health": 3148.1
+  },
+  "panel_L": {
+   "Attack": 4052.8,
+   "Defense": 3496.4,
+   "Lethality": 2949.6,
+   "Health": 2589.1
+  },
+  "panel_M": {
+   "Attack": 3866.2,
+   "Defense": 3347.2,
+   "Lethality": 3341.0,
+   "Health": 2936.4
+  },
+  "lan_over_inf": {
+   "Attack": 0.968,
+   "Defense": 0.949,
+   "Lethality": 0.857,
+   "Health": 0.828
+  },
+  "lancer_skills": {
+   "S1": [
+    "1",
+    "0"
+   ],
+   "S2": [
+    "8",
+    "0"
+   ],
+   "S3": [
+    "3",
+    "2145"
+   ]
+  },
+  "all_skills": {
+   "Seigel1": [
+    "1",
+    "0"
+   ],
+   "Seigel2": [
+    "1",
+    "0"
+   ],
+   "Seigel3": [
+    "1",
+    "0"
+   ],
+   "Ursar1": [
+    "1",
+    "0"
+   ],
+   "Ursar2": [
+    "8",
+    "0"
+   ],
+   "Ursar3": [
+    "3",
+    "2145"
+   ],
+   "Viveca1": [
+    "1",
+    "0"
+   ],
+   "Viveca2": [
+    "3",
+    "62882"
+   ],
+   "Viveca3": [
+    "1",
+    "0"
+   ]
+  },
+  "lancer_troop": {
+   "Ambusher": [
+    "",
+    "2",
+    "0"
+   ],
+   "Crystal Lance": [
+    "",
+    "1",
+    "1204"
+   ],
+   "Meridian Phalanx": [
+    "3",
+    "1",
+    "0"
+   ]
+  },
+  "lancer_rows_visible": [
+   41814.0,
+   0.0,
+   2588.0
+  ],
+  "visible_rows": {
+   "Infantry": [
+    209070.0,
+    0.0,
+    3053.0
+   ],
+   "Lancer": [
+    41814.0,
+    0.0,
+    2588.0
+   ],
+   "Marksman": [
+    167256.0,
+    0.0,
+    31674.0
+   ]
+  },
+  "turns_aisling": 15
+ },
+ {
+  "id": "B00005",
+  "side": "defender",
+  "role": "garrison",
+  "alliance": "KRS",
+  "state": "182",
+  "name": "[KRS]솔찬이",
+  "coords": "X:598 Y:592",
+  "time": "2026-10-10 20:31:21",
+  "caps": "Seigel/Karol/Aisling",
+  "lancer_cap": "Karol",
+  "won": true,
+  "troops": 1827412,
+  "surv_pct": 77.4,
+  "enemy_cas": 1681516,
+  "enemy_kills": 588538,
+  "form": "56-9-36",
+  "lancer_count": 161426,
+  "tier": 12.0,
+  "t12": "24/21/24",
+  "pet_atk": "10",
+  "widgets": {
+   "Rally Attack": "0",
+   "Rally Lethality": "0",
+   "Defender Defense": "15",
+   "Defender Lethality": "15"
+  },
+  "own_edge": 1.564,
+  "panel_I": {
+   "Attack": 4222.7,
+   "Defense": 4746.2,
+   "Lethality": 3800.6,
+   "Health": 3427.3
+  },
+  "panel_L": {
+   "Attack": 3278.7,
+   "Defense": 3693.2,
+   "Lethality": 3353.0,
+   "Health": 3008.8
+  },
+  "panel_M": {
+   "Attack": 4038.6,
+   "Defense": 4539.5,
+   "Lethality": 3614.9,
+   "Health": 3245.5
+  },
+  "lan_over_inf": {
+   "Attack": 0.782,
+   "Defense": 0.783,
+   "Lethality": 0.885,
+   "Health": 0.881
+  },
+  "lancer_skills": {
+   "S1": [
+    "1",
+    "0"
+   ],
+   "S2": [
+    "1",
+    "0"
+   ],
+   "S3": [
+    "1",
+    "0"
+   ]
+  },
+  "all_skills": {
+   "Seigel1": [
+    "1",
+    "0"
+   ],
+   "Seigel2": [
+    "1",
+    "0"
+   ],
+   "Seigel3": [
+    "1",
+    "0"
+   ],
+   "Karol1": [
+    "1",
+    "0"
+   ],
+   "Karol2": [
+    "1",
+    "0"
+   ],
+   "Karol3": [
+    "1",
+    "0"
+   ],
+   "Aisling1": [
+    "1",
+    "0"
+   ],
+   "Aisling2": [
+    "5",
+    "0"
+   ],
+   "Aisling3": [
+    "5",
+    "288606"
+   ]
+  },
+  "lancer_troop": {
+   "Ambusher": [
+    "",
+    "4",
+    "0"
+   ],
+   "Crystal Lance": [
+    "",
+    "3",
+    "4342"
+   ],
+   "Meridian Phalanx": [
+    "21",
+    "7",
+    "0"
+   ]
+  },
+  "lancer_rows_visible": [
+   17959.0,
+   9881.0,
+   6011.0
+  ],
+  "visible_rows": {
+   "Infantry": [
+    407586.0,
+    311369.0,
+    15322.0
+   ],
+   "Lancer": [
+    17959.0,
+    9881.0,
+    6011.0
+   ],
+   "Marksman": [
+    262770.0,
+    222190.0,
+    200154.0
+   ]
+  },
+  "turns_aisling": 15
+ },
+ {
+  "id": "B00006",
+  "side": "attacker",
+  "role": "rally",
+  "alliance": "191",
+  "state": "191",
+  "name": "[191]JAMac8",
+  "coords": "X:592 Y:602",
+  "time": "2026-10-10 20:31:21",
+  "caps": "Seigel/Ursar/Viveca",
+  "lancer_cap": "Ursar",
+  "won": false,
+  "troops": 1809100,
+  "surv_pct": 0.0,
+  "enemy_cas": 741911,
+  "enemy_kills": 259681,
+  "form": "50-10-40",
+  "lancer_count": 180908,
+  "tier": 11.57,
+  "t12": "12/3/4",
+  "pet_atk": null,
+  "widgets": {},
+  "own_edge": 0.663,
+  "panel_I": {
+   "Attack": 4469.3,
+   "Defense": 3721.4,
+   "Lethality": 3110.7,
+   "Health": 2756.1
+  },
+  "panel_L": {
+   "Attack": 4356.4,
+   "Defense": 3632.9,
+   "Lethality": 2996.5,
+   "Health": 2653.8
+  },
+  "panel_M": {
+   "Attack": 4235.4,
+   "Defense": 3542.8,
+   "Lethality": 2990.0,
+   "Health": 2657.5
+  },
+  "lan_over_inf": {
+   "Attack": 0.975,
+   "Defense": 0.977,
+   "Lethality": 0.964,
+   "Health": 0.964
+  },
+  "lancer_skills": {
+   "S1": [
+    "1",
+    "0"
+   ],
+   "S2": [
+    "10",
+    "0"
+   ],
+   "S3": [
+    "4",
+    "11061"
+   ]
+  },
+  "all_skills": {
+   "Seigel1": [
+    "1",
+    "0"
+   ],
+   "Seigel2": [
+    "1",
+    "0"
+   ],
+   "Seigel3": [
+    "1",
+    "0"
+   ],
+   "Ursar1": [
+    "1",
+    "0"
+   ],
+   "Ursar2": [
+    "10",
+    "0"
+   ],
+   "Ursar3": [
+    "4",
+    "11061"
+   ],
+   "Viveca1": [
+    "1",
+    "0"
+   ],
+   "Viveca2": [
+    "4",
+    "94325"
+   ],
+   "Viveca3": [
+    "1",
+    "0"
+   ]
+  },
+  "lancer_troop": {
+   "Ambusher": [
+    "",
+    "6",
+    "0"
+   ],
+   "Crystal Lance": [
+    "",
+    "1",
+    "7866"
+   ],
+   "Meridian Phalanx": [
+    "3",
+    "1",
+    "0"
+   ]
+  },
+  "lancer_rows_visible": [
+   60331.0,
+   0.0,
+   13545.0
+  ],
+  "visible_rows": {
+   "Infantry": [
+    301659.0,
+    0.0,
+    5867.0
+   ],
+   "Lancer": [
+    60331.0,
+    0.0,
+    13545.0
+   ],
+   "Marksman": [
+    241329.0,
+    0.0,
+    59705.0
+   ]
+  },
+  "turns_aisling": 21
+ },
+ {
+  "id": "B00006",
+  "side": "defender",
+  "role": "garrison",
+  "alliance": "KRS",
+  "state": "182",
+  "name": "[KRS]솔찬이",
+  "coords": "X:598 Y:592",
+  "time": "2026-10-10 20:31:21",
+  "caps": "Seigel/Karol/Aisling",
+  "lancer_cap": "Karol",
+  "won": true,
+  "troops": 1414698,
+  "surv_pct": 47.6,
+  "enemy_cas": 1809100,
+  "enemy_kills": 633200,
+  "form": "55-6-39",
+  "lancer_count": 88808,
+  "tier": 12.0,
+  "t12": "24/21/24",
+  "pet_atk": null,
+  "widgets": {},
+  "own_edge": 1.509,
+  "panel_I": {
+   "Attack": 4222.7,
+   "Defense": 4373.4,
+   "Lethality": 3625.8,
+   "Health": 3259.3
+  },
+  "panel_L": {
+   "Attack": 3278.7,
+   "Defense": 3401.4,
+   "Lethality": 3198.3,
+   "Health": 2860.8
+  },
+  "panel_M": {
+   "Attack": 4038.6,
+   "Defense": 4182.7,
+   "Lethality": 3448.5,
+   "Health": 3086.2
+  },
+  "lan_over_inf": {
+   "Attack": 0.782,
+   "Defense": 0.783,
+   "Lethality": 0.885,
+   "Health": 0.881
+  },
+  "lancer_skills": {
+   "S1": [
+    "1",
+    "0"
+   ],
+   "S2": [
+    "1",
+    "0"
+   ],
+   "S3": [
+    "1",
+    "0"
+   ]
+  },
+  "all_skills": {
+   "Seigel1": [
+    "1",
+    "0"
+   ],
+   "Seigel2": [
+    "1",
+    "0"
+   ],
+   "Seigel3": [
+    "1",
+    "0"
+   ],
+   "Karol1": [
+    "1",
+    "0"
+   ],
+   "Karol2": [
+    "1",
+    "0"
+   ],
+   "Karol3": [
+    "1",
+    "0"
+   ],
+   "Aisling1": [
+    "1",
+    "0"
+   ],
+   "Aisling2": [
+    "7",
+    "0"
+   ],
+   "Aisling3": [
+    "7",
+    "345687"
+   ]
+  },
+  "lancer_troop": {
+   "Ambusher": [
+    "",
+    "4",
+    "0"
+   ],
+   "Crystal Lance": null,
+   "Meridian Phalanx": [
+    "21",
+    "7",
+    "0"
+   ]
+  },
+  "lancer_rows_visible": [
+   9881.0,
+   0.0,
+   1707.0
+  ],
+  "visible_rows": {
+   "Infantry": [
+    311369.0,
+    149876.0,
+    15247.0
+   ],
+   "Lancer": [
+    9881.0,
+    0.0,
+    1707.0
+   ],
+   "Marksman": [
+    222190.0,
+    120898.0,
+    233842.0
+   ]
+  },
+  "turns_aisling": 21
+ },
+ {
+  "id": "B00007",
+  "side": "attacker",
+  "role": "rally",
+  "alliance": "191",
+  "state": "191",
+  "name": "[191]choppie",
+  "coords": "X:592 Y:600",
+  "time": "2026-10-10 20:36:03",
+  "caps": "Seigel/Ursar/Viveca",
+  "lancer_cap": "Ursar",
+  "won": false,
+  "troops": 1611288,
+  "surv_pct": 0.0,
+  "enemy_cas": 524798,
+  "enemy_kills": 183694,
+  "form": "50-10-40",
+  "lancer_count": 161127,
+  "tier": 11.73,
+  "t12": "9/4/4",
+  "pet_atk": "0",
+  "widgets": {
+   "Rally Attack": "15",
+   "Rally Lethality": "15",
+   "Defender Defense": "0",
+   "Defender Lethality": "0"
+  },
+  "own_edge": 0.491,
+  "panel_I": {
+   "Attack": 4174.2,
+   "Defense": 3452.7,
+   "Lethality": 3058.4,
+   "Health": 2716.1
+  },
+  "panel_L": {
+   "Attack": 4142.7,
+   "Defense": 3422.2,
+   "Lethality": 3070.8,
+   "Health": 2744.3
+  },
+  "panel_M": {
+   "Attack": 3982.5,
+   "Defense": 3291.7,
+   "Lethality": 3043.3,
+   "Health": 2702.9
+  },
+  "lan_over_inf": {
+   "Attack": 0.993,
+   "Defense": 0.991,
+   "Lethality": 1.004,
+   "Health": 1.01
+  },
+  "lancer_skills": {
+   "S1": [
+    "1",
+    "0"
+   ],
+   "S2": [
+    "7",
+    "0"
+   ],
+   "S3": [
+    "3",
+    "2817"
+   ]
+  },
+  "all_skills": {
+   "Seigel1": [
+    "1",
+    "0"
+   ],
+   "Seigel2": [
+    "1",
+    "0"
+   ],
+   "Seigel3": [
+    "1",
+    "0"
+   ],
+   "Ursar1": [
+    "1",
+    "0"
+   ],
+   "Ursar2": [
+    "7",
+    "0"
+   ],
+   "Ursar3": [
+    "3",
+    "2817"
+   ],
+   "Viveca1": [
+    "1",
+    "0"
+   ],
+   "Viveca2": [
+    "4",
+    "97413"
+   ],
+   "Viveca3": [
+    "1",
+    "0"
+   ]
+  },
+  "lancer_troop": {
+   "Ambusher": [
+    "",
+    "1",
+    "0"
+   ],
+   "Crystal Lance": null,
+   "Meridian Phalanx": [
+    "4",
+    "2",
+    "0"
+   ]
+  },
+  "lancer_rows_visible": [
+   87976.0,
+   0.0,
+   4473.0
+  ],
+  "visible_rows": {
+   "Infantry": [
+    439884.0,
+    0.0,
+    5493.0
+   ],
+   "Lancer": [
+    87976.0,
+    0.0,
+    4473.0
+   ],
+   "Marksman": [
+    351908.0,
+    0.0,
+    87226.0
+   ]
+  },
+  "turns_aisling": 15
+ },
+ {
+  "id": "B00007",
+  "side": "defender",
+  "role": "garrison",
+  "alliance": "KRS",
+  "state": "182",
+  "name": "[KRS]솔찬이",
+  "coords": "X:598 Y:592",
+  "time": "2026-10-10 20:36:03",
+  "caps": "Seigel/Karol/Aisling",
+  "lancer_cap": "Karol",
+  "won": true,
+  "troops": 1827412,
+  "surv_pct": 71.3,
+  "enemy_cas": 1611288,
+  "enemy_kills": 563960,
+  "form": "68-0-32",
+  "lancer_count": 8565,
+  "tier": 12.0,
+  "t12": "24/9/23",
+  "pet_atk": "10",
+  "widgets": {
+   "Rally Attack": "0",
+   "Rally Lethality": "0",
+   "Defender Defense": "15",
+   "Defender Lethality": "15"
+  },
+  "own_edge": 2.037,
+  "panel_I": {
+   "Attack": 4222.7,
+   "Defense": 4746.2,
+   "Lethality": 3781.4,
+   "Health": 3427.3
+  },
+  "panel_L": {
+   "Attack": 3278.7,
+   "Defense": 3693.2,
+   "Lethality": 3336.1,
+   "Health": 3008.8
+  },
+  "panel_M": {
+   "Attack": 4038.6,
+   "Defense": 4539.5,
+   "Lethality": 3596.7,
+   "Health": 3245.5
+  },
+  "lan_over_inf": {
+   "Attack": 0.782,
+   "Defense": 0.783,
+   "Lethality": 0.885,
+   "Health": 0.881
+  },
+  "lancer_skills": {
+   "S1": [
+    "1",
+    "0"
+   ],
+   "S2": [
+    "1",
+    "0"
+   ],
+   "S3": [
+    "1",
+    "0"
+   ]
+  },
+  "all_skills": {
+   "Seigel1": [
+    "1",
+    "0"
+   ],
+   "Seigel2": [
+    "1",
+    "0"
+   ],
+   "Seigel3": [
+    "1",
+    "0"
+   ],
+   "Karol1": [
+    "1",
+    "0"
+   ],
+   "Karol2": [
+    "1",
+    "0"
+   ],
+   "Karol3": [
+    "1",
+    "0"
+   ],
+   "Aisling1": [
+    "1",
+    "0"
+   ],
+   "Aisling2": [
+    "5",
+    "0"
+   ],
+   "Aisling3": [
+    "5",
+    "306811"
+   ]
+  },
+  "lancer_troop": {
+   "Ambusher": [
+    "",
+    "2",
+    "0"
+   ],
+   "Crystal Lance": null,
+   "Meridian Phalanx": [
+    "9",
+    "3",
+    "0"
+   ]
+  },
+  "lancer_rows_visible": [
+   3040.0,
+   0.0,
+   666.0
+  ],
+  "visible_rows": {
+   "Infantry": [
+    384398.0,
+    295369.0,
+    12269.0
+   ],
+   "Lancer": [
+    3040.0,
+    0.0,
+    666.0
+   ],
+   "Marksman": [
+    197764.0,
+    119520.0,
+    178495.0
+   ]
+  },
+  "turns_aisling": 15
+ },
+ {
+  "id": "B00008",
+  "side": "attacker",
+  "role": "rally",
+  "alliance": "191",
+  "state": "191",
+  "name": "Starfire",
+  "coords": "X:592 Y:604",
+  "time": "2026-10-10 20:46:07",
+  "caps": "Hank/Ursar/Viveca",
+  "lancer_cap": "Ursar",
+  "won": false,
+  "troops": 1779812,
+  "surv_pct": 0.0,
+  "enemy_cas": 796492,
+  "enemy_kills": 278780,
+  "form": "50-10-40",
+  "lancer_count": 177979,
+  "tier": 11.23,
+  "t12": "8/3/3",
+  "pet_atk": "10.0",
+  "widgets": {
+   "Rally Attack": "12.5",
+   "Rally Lethality": "15.0",
+   "Defender Defense": "0.0",
+   "Defender Lethality": "0.0"
+  },
+  "own_edge": 0.628,
+  "panel_I": {
+   "Attack": 4159.4,
+   "Defense": 3526.4,
+   "Lethality": 3095.9,
+   "Health": 2774.4
+  },
+  "panel_L": {
+   "Attack": 4323.7,
+   "Defense": 3662.7,
+   "Lethality": 2925.0,
+   "Health": 2601.8
+  },
+  "panel_M": {
+   "Attack": 4147.5,
+   "Defense": 3499.4,
+   "Lethality": 3030.8,
+   "Health": 2689.6
+  },
+  "lan_over_inf": {
+   "Attack": 1.039,
+   "Defense": 1.038,
+   "Lethality": 0.947,
+   "Health": 0.94
+  },
+  "lancer_skills": {
+   "S1": [
+    "1",
+    "0"
+   ],
+   "S2": [
+    "8",
+    "0"
+   ],
+   "S3": [
+    "3",
+    "2890"
+   ]
+  },
+  "all_skills": {
+   "Hank1": [
+    "1",
+    "0"
+   ],
+   "Hank2": [
+    "3",
+    "0"
+   ],
+   "Hank3": [
+    "4",
+    "0"
+   ],
+   "Ursar1": [
+    "1",
+    "0"
+   ],
+   "Ursar2": [
+    "8",
+    "0"
+   ],
+   "Ursar3": [
+    "3",
+    "2890"
+   ],
+   "Viveca1": [
+    "1",
+    "0"
+   ],
+   "Viveca2": [
+    "6",
+    "158939"
+   ],
+   "Viveca3": [
+    "1",
+    "0"
+   ]
+  },
+  "lancer_troop": {
+   "Ambusher": null,
+   "Crystal Lance": null,
+   "Meridian Phalanx": null
+  },
+  "lancer_rows_visible": [
+   60742.0,
+   0.0,
+   3952.0
+  ],
+  "visible_rows": {
+   "Infantry": [
+    303714.0,
+    0.0,
+    5624.0
+   ],
+   "Lancer": [
+    60742.0,
+    0.0,
+    3952.0
+   ],
+   "Marksman": [
+    242973.0,
+    0.0,
+    81449.0
+   ]
+  },
+  "turns_aisling": 15
+ },
+ {
+  "id": "B00008",
+  "side": "defender",
+  "role": "garrison",
+  "alliance": "KRS",
+  "state": "182",
+  "name": "Starfire",
+  "coords": "X:604 Y:580",
+  "time": "2026-10-10 20:46:07",
+  "caps": "Seigel/Karol/Aisling",
+  "lancer_cap": "Karol",
+  "won": true,
+  "troops": 939170,
+  "surv_pct": 15.2,
+  "enemy_cas": 1779812,
+  "enemy_kills": 622947,
+  "form": "64-0-36",
+  "lancer_count": 0,
+  "tier": 12.0,
+  "t12": "24/0/21",
+  "pet_atk": "10.0",
+  "widgets": {
+   "Rally Attack": "0.0",
+   "Rally Lethality": "0.0",
+   "Defender Defense": "15.0",
+   "Defender Lethality": "15.0"
+  },
+  "own_edge": 1.592,
+  "panel_I": {
+   "Attack": 4222.7,
+   "Defense": 4373.4,
+   "Lethality": 3625.8,
+   "Health": 3259.3
+  },
+  "panel_L": {
+   "Attack": 3278.7,
+   "Defense": 3401.4,
+   "Lethality": 3198.3,
+   "Health": 2860.8
+  },
+  "panel_M": {
+   "Attack": 4038.6,
+   "Defense": 4182.7,
+   "Lethality": 3448.5,
+   "Health": 3086.2
+  },
+  "lan_over_inf": {
+   "Attack": 0.782,
+   "Defense": 0.783,
+   "Lethality": 0.885,
+   "Health": 0.881
+  },
+  "lancer_skills": {
+   "S1": [
+    "1",
+    "0"
+   ],
+   "S2": [
+    "1",
+    "0"
+   ],
+   "S3": [
+    "1",
+    "0"
+   ]
+  },
+  "all_skills": {
+   "Seigel1": [
+    "1",
+    "0"
+   ],
+   "Seigel2": [
+    "1",
+    "0"
+   ],
+   "Seigel3": [
+    "1",
+    "0"
+   ],
+   "Karol1": [
+    "1",
+    "0"
+   ],
+   "Karol2": [
+    "1",
+    "0"
+   ],
+   "Karol3": [
+    "1",
+    "0"
+   ],
+   "Aisling1": [
+    "1",
+    "0"
+   ],
+   "Aisling2": [
+    "5",
+    "0"
+   ],
+   "Aisling3": [
+    "5",
+    "293121"
+   ]
+  },
+  "lancer_troop": {
+   "Ambusher": null,
+   "Crystal Lance": null,
+   "Meridian Phalanx": null
+  },
+  "lancer_rows_visible": null,
+  "visible_rows": {
+   "Infantry": [
+    213938.0,
+    0.0,
+    11722.0
+   ],
+   "Marksman": [
+    121498.0,
+    34174.0,
+    143535.0
+   ]
+  },
+  "turns_aisling": 15
+ },
+ {
+  "id": "B00009",
+  "side": "attacker",
+  "role": "rally",
+  "alliance": "RFJ",
+  "state": "191",
+  "name": "Starfire",
+  "coords": "X:592 Y:600",
+  "time": "2026-10-10 22:15:16",
+  "caps": "Seigel/Ursar/Viveca",
+  "lancer_cap": "Ursar",
+  "won": true,
+  "troops": 1779288,
+  "surv_pct": 8.7,
+  "enemy_cas": 1855468,
+  "enemy_kills": 649425,
+  "form": "50-10-40",
+  "lancer_count": 177927,
+  "tier": 11.91,
+  "t12": "23/21/20",
+  "pet_atk": "10.0",
+  "widgets": {
+   "Rally Attack": "15",
+   "Rally Lethality": "15.0",
+   "Defender Defense": "0.0",
+   "Defender Lethality": "0.0"
+  },
+  "own_edge": 0.711,
+  "panel_I": {
+   "Attack": 4490.9,
+   "Defense": 3748.8,
+   "Lethality": 3260.6,
+   "Health": 2950.8
+  },
+  "panel_L": {
+   "Attack": 4457.0,
+   "Defense": 3715.8,
+   "Lethality": 3273.9,
+   "Health": 2981.3
+  },
+  "panel_M": {
+   "Attack": 4284.9,
+   "Defense": 3574.3,
+   "Lethality": 3244.5,
+   "Health": 2936.5
+  },
+  "lan_over_inf": {
+   "Attack": 0.993,
+   "Defense": 0.991,
+   "Lethality": 1.004,
+   "Health": 1.01
+  },
+  "lancer_skills": {
+   "S1": [
+    "1",
+    "0"
+   ],
+   "S2": [
+    "34",
+    "0"
+   ],
+   "S3": [
+    "6",
+    "13251"
+   ]
+  },
+  "all_skills": {
+   "Seigel1": [
+    "1",
+    "0"
+   ],
+   "Seigel2": [
+    "1",
+    "0"
+   ],
+   "Seigel3": [
+    "1",
+    "0"
+   ],
+   "Ursar1": [
+    "1",
+    "0"
+   ],
+   "Ursar2": [
+    "34",
+    "0"
+   ],
+   "Ursar3": [
+    "6",
+    "13251"
+   ],
+   "Viveca1": [
+    "1",
+    "0"
+   ],
+   "Viveca2": [
+    "16",
+    "314266"
+   ],
+   "Viveca3": [
+    "1",
+    "0"
+   ]
+  },
+  "lancer_troop": {
+   "Ambusher": null,
+   "Crystal Lance": null,
+   "Meridian Phalanx": null
+  },
+  "lancer_rows_visible": [
+   72088.0,
+   0.0,
+   12467.0
+  ],
+  "visible_rows": {
+   "Infantry": [
+    360444.0,
+    27781.0,
+    13165.0
+   ],
+   "Lancer": [
+    72088.0,
+    0.0,
+    12467.0
+   ],
+   "Marksman": [
+    288356.0,
+    34912.0,
+    230791.0
+   ]
+  },
+  "turns_aisling": 66
+ },
+ {
+  "id": "B00009",
+  "side": "defender",
+  "role": "garrison",
+  "alliance": "KRS",
+  "state": "182",
+  "name": "Starfire",
+  "coords": "X:600 Y:592",
+  "time": "2026-10-10 22:15:16",
+  "caps": "Seigel/Karol/Aisling",
+  "lancer_cap": "Karol",
+  "won": false,
+  "troops": 1855468,
+  "surv_pct": 0.0,
+  "enemy_cas": 1624555,
+  "enemy_kills": 568608,
+  "form": "54-4-42",
+  "lancer_count": 70246,
+  "tier": 12.0,
+  "t12": "24/9/21",
+  "pet_atk": "10.0",
+  "widgets": {
+   "Rally Attack": "0.0",
+   "Rally Lethality": "0.0",
+   "Defender Defense": "15.0",
+   "Defender Lethality": "15.0"
+  },
+  "own_edge": 1.407,
+  "panel_I": {
+   "Attack": 4115.7,
+   "Defense": 4294.1,
+   "Lethality": 3730.5,
+   "Health": 3393.7
+  },
+  "panel_L": {
+   "Attack": 3362.2,
+   "Defense": 3523.9,
+   "Lethality": 3413.0,
+   "Health": 3103.4
+  },
+  "panel_M": {
+   "Attack": 4104.9,
+   "Defense": 4282.9,
+   "Lethality": 3654.0,
+   "Health": 3317.6
+  },
+  "lan_over_inf": {
+   "Attack": 0.821,
+   "Defense": 0.825,
+   "Lethality": 0.917,
+   "Health": 0.917
+  },
+  "lancer_skills": {
+   "S1": [
+    "1",
+    "0"
+   ],
+   "S2": [
+    "1",
+    "0"
+   ],
+   "S3": [
+    "1",
+    "0"
+   ]
+  },
+  "all_skills": {
+   "Seigel1": [
+    "1",
+    "0"
+   ],
+   "Seigel2": [
+    "1",
+    "0"
+   ],
+   "Seigel3": [
+    "1",
+    "0"
+   ],
+   "Karol1": [
+    "1",
+    "0"
+   ],
+   "Karol2": [
+    "1",
+    "0"
+   ],
+   "Karol3": [
+    "1",
+    "0"
+   ],
+   "Aisling1": [
+    "1",
+    "0"
+   ],
+   "Aisling2": [
+    "22",
+    "0"
+   ],
+   "Aisling3": [
+    "10",
+    "309747"
+   ]
+  },
+  "lancer_troop": {
+   "Ambusher": null,
+   "Crystal Lance": null,
+   "Meridian Phalanx": null
+  },
+  "lancer_rows_visible": [
+   27320.0,
+   0.0,
+   449.0
+  ],
+  "visible_rows": {
+   "Infantry": [
+    388993.0,
+    0.0,
+    25526.0
+   ],
+   "Lancer": [
+    27320.0,
+    0.0,
+    449.0
+   ],
+   "Marksman": [
+    305312.0,
+    0.0,
+    223836.0
+   ]
+  },
+  "turns_aisling": 66
+ },
+ {
+  "id": "B00010",
+  "side": "attacker",
+  "role": "rally",
+  "alliance": "191",
+  "state": "191",
+  "name": "Starfire",
+  "coords": "X:592 Y:604",
+  "time": "2026-10-10 22:50:31",
+  "caps": "Hank/Ursar/Viveca",
+  "lancer_cap": "Ursar",
+  "won": false,
+  "troops": 1611812,
+  "surv_pct": 0.0,
+  "enemy_cas": 273664,
+  "enemy_kills": 95797,
+  "form": "50-10-40",
+  "lancer_count": 161179,
+  "tier": 11.47,
+  "t12": "6/3/16",
+  "pet_atk": "0.0",
+  "widgets": {
+   "Rally Attack": "12.5",
+   "Rally Lethality": "15.0",
+   "Defender Defense": "0.0",
+   "Defender Lethality": "0.0"
+  },
+  "own_edge": 0.348,
+  "panel_I": {
+   "Attack": 3860.5,
+   "Defense": 3247.4,
+   "Lethality": 2847.7,
+   "Health": 2553.3
+  },
+  "panel_L": {
+   "Attack": 4013.3,
+   "Defense": 3373.3,
+   "Lethality": 2690.1,
+   "Health": 2394.0
+  },
+  "panel_M": {
+   "Attack": 3849.5,
+   "Defense": 3222.5,
+   "Lethality": 2787.7,
+   "Health": 2475.0
+  },
+  "lan_over_inf": {
+   "Attack": 1.039,
+   "Defense": 1.038,
+   "Lethality": 0.947,
+   "Health": 0.94
+  },
+  "lancer_skills": {
+   "S1": [
+    "1",
+    "0"
+   ],
+   "S2": [
+    "4",
+    "0"
+   ],
+   "S3": [
+    "1",
+    "1108"
+   ]
+  },
+  "all_skills": {
+   "Hank1": [
+    "1",
+    "0"
+   ],
+   "Hank2": [
+    "1",
+    "0"
+   ],
+   "Hank3": [
+    "2",
+    "0"
+   ],
+   "Ursar1": [
+    "1",
+    "0"
+   ],
+   "Ursar2": [
+    "4",
+    "0"
+   ],
+   "Ursar3": [
+    "1",
+    "1108"
+   ],
+   "Viveca1": [
+    "1",
+    "0"
+   ],
+   "Viveca2": [
+    "2",
+    "46643"
+   ],
+   "Viveca3": [
+    "1",
+    "0"
+   ]
+  },
+  "lancer_troop": {
+   "Ambusher": null,
+   "Crystal Lance": null,
+   "Meridian Phalanx": null
+  },
+  "lancer_rows_visible": [
+   59059.0,
+   0.0,
+   1360.0
+  ],
+  "visible_rows": {
+   "Infantry": [
+    295298.0,
+    0.0,
+    2225.0
+   ],
+   "Lancer": [
+    59059.0,
+    0.0,
+    1360.0
+   ],
+   "Marksman": [
+    236240.0,
+    0.0,
+    27443.0
+   ]
+  },
+  "turns_aisling": 9
+ },
+ {
+  "id": "B00010",
+  "side": "defender",
+  "role": "garrison",
+  "alliance": "KRS",
+  "state": "182",
+  "name": "Starfire",
+  "coords": "X:600 Y:592",
+  "time": "2026-10-10 22:50:31",
+  "caps": "Seigel/Karol/Aisling",
+  "lancer_cap": "Karol",
+  "won": true,
+  "troops": 1855468,
+  "surv_pct": 85.3,
+  "enemy_cas": 1611812,
+  "enemy_kills": 564152,
+  "form": "59-0-41",
+  "lancer_count": 0,
+  "tier": 12.0,
+  "t12": "24/3/24",
+  "pet_atk": "10.0",
+  "widgets": {
+   "Rally Attack": "0.0",
+   "Rally Lethality": "0.0",
+   "Defender Defense": "15.0",
+   "Defender Lethality": "15.0"
+  },
+  "own_edge": 2.876,
+  "panel_I": {
+   "Attack": 4115.7,
+   "Defense": 4660.3,
+   "Lethality": 3948.5,
+   "Health": 3568.4
+  },
+  "panel_L": {
+   "Attack": 3362.2,
+   "Defense": 3825.9,
+   "Lethality": 3613.0,
+   "Health": 3263.6
+  },
+  "panel_M": {
+   "Attack": 4104.9,
+   "Defense": 4648.2,
+   "Lethality": 3867.7,
+   "Health": 3488.4
+  },
+  "lan_over_inf": {
+   "Attack": 0.821,
+   "Defense": 0.825,
+   "Lethality": 0.917,
+   "Health": 0.917
+  },
+  "lancer_skills": {
+   "S1": [
+    "1",
+    "0"
+   ],
+   "S2": [
+    "1",
+    "0"
+   ],
+   "S3": [
+    "1",
+    "0"
+   ]
+  },
+  "all_skills": {
+   "Seigel1": [
+    "1",
+    "0"
+   ],
+   "Seigel2": [
+    "1",
+    "0"
+   ],
+   "Seigel3": [
+    "1",
+    "0"
+   ],
+   "Karol1": [
+    "1",
+    "0"
+   ],
+   "Karol2": [
+    "1",
+    "0"
+   ],
+   "Karol3": [
+    "1",
+    "0"
+   ],
+   "Aisling1": [
+    "1",
+    "0"
+   ],
+   "Aisling2": [
+    "3",
+    "0"
+   ],
+   "Aisling3": [
+    "3",
+    "227834"
+   ]
+  },
+  "lancer_troop": {
+   "Ambusher": null,
+   "Crystal Lance": null,
+   "Meridian Phalanx": null
+  },
+  "lancer_rows_visible": null,
+  "visible_rows": {
+   "Infantry": [
+    247462.0,
+    211887.0,
+    12119.0
+   ],
+   "Marksman": [
+    170015.0,
+    156145.0,
+    115917.0
+   ]
+  },
+  "turns_aisling": 9
+ },
+ {
+  "id": "B00011",
+  "side": "attacker",
+  "role": "rally",
+  "alliance": "UNI",
+  "state": "182",
+  "name": "Starfire",
+  "coords": "X:596 Y:592",
+  "time": "2026-10-10 22:46:10",
+  "caps": "Seigel/Ursar/Viveca",
+  "lancer_cap": "Ursar",
+  "won": false,
+  "troops": 1729980,
+  "surv_pct": 0.0,
+  "enemy_cas": 727271,
+  "enemy_kills": 254558,
+  "form": "62-8-31",
+  "lancer_count": 132790,
+  "tier": 11.58,
+  "t12": "6/3/9",
+  "pet_atk": "10.0",
+  "widgets": {
+   "Rally Attack": "15",
+   "Rally Lethality": "15.0",
+   "Defender Attack": "0.0",
+   "Defender Defense": "0.0",
+   "Defender Lethality": "0.0"
+  },
+  "own_edge": 0.739,
+  "panel_I": {
+   "Attack": 4371.4,
+   "Defense": 3670.1,
+   "Lethality": 3069.9,
+   "Health": 2775.8
+  },
+  "panel_L": {
+   "Attack": 4348.5,
+   "Defense": 3651.1,
+   "Lethality": 3062.7,
+   "Health": 2763.3
+  },
+  "panel_M": {
+   "Attack": 4145.3,
+   "Defense": 3483.0,
+   "Lethality": 3003.0,
+   "Health": 2713.1
+  },
+  "lan_over_inf": {
+   "Attack": 0.995,
+   "Defense": 0.995,
+   "Lethality": 0.998,
+   "Health": 0.996
+  },
+  "lancer_skills": {
+   "S1": [
+    "1",
+    "0"
+   ],
+   "S2": [
+    "11",
+    "0"
+   ],
+   "S3": [
+    "9",
+    "26658"
+   ]
+  },
+  "all_skills": {
+   "Seigel1": [
+    "1",
+    "0"
+   ],
+   "Seigel2": [
+    "1",
+    "0"
+   ],
+   "Seigel3": [
+    "1",
+    "0"
+   ],
+   "Ursar1": [
+    "1",
+    "0"
+   ],
+   "Ursar2": [
+    "11",
+    "0"
+   ],
+   "Ursar3": [
+    "9",
+    "26658"
+   ],
+   "Viveca1": [
+    "1",
+    "0"
+   ],
+   "Viveca2": [
+    "3",
+    "89192"
+   ],
+   "Viveca3": [
+    "1",
+    "0"
+   ]
+  },
+  "lancer_troop": {
+   "Ambusher": null,
+   "Crystal Lance": null,
+   "Meridian Phalanx": null
+  },
+  "lancer_rows_visible": [
+   39192.0,
+   0.0,
+   11919.0
+  ],
+  "visible_rows": {
+   "Infantry": [
+    314912.0,
+    0.0,
+    4434.0
+   ],
+   "Lancer": [
+    39192.0,
+    0.0,
+    11919.0
+   ],
+   "Marksman": [
+    156488.0,
+    0.0,
+    39223.0
+   ]
+  },
+  "turns_aisling": 21
+ },
+ {
+  "id": "B00011",
+  "side": "defender",
+  "role": "garrison",
+  "alliance": "RFJ",
+  "state": "191",
+  "name": "Starfire",
+  "coords": "X:592 Y:600",
+  "time": "2026-10-10 22:46:10",
+  "caps": "Seigel/Estrella/Aisling",
+  "lancer_cap": "Estrella",
+  "won": true,
+  "troops": 1483169,
+  "surv_pct": 51.0,
+  "enemy_cas": 1729980,
+  "enemy_kills": 605504,
+  "form": "48-7-45",
+  "lancer_count": 110049,
+  "tier": 11.96,
+  "t12": "24/24/21",
+  "pet_atk": "10.0",
+  "widgets": {
+   "Rally Attack": "0.0",
+   "Rally Lethality": "0.0",
+   "Defender Attack": "15.0",
+   "Defender Defense": "15.0",
+   "Defender Lethality": "15.0"
+  },
+  "own_edge": 1.354,
+  "panel_I": {
+   "Attack": 4490.9,
+   "Defense": 4192.9,
+   "Lethality": 3284.4,
+   "Health": 2950.8
+  },
+  "panel_L": {
+   "Attack": 4009.8,
+   "Defense": 3743.2,
+   "Lethality": 2666.5,
+   "Health": 2396.3
+  },
+  "panel_M": {
+   "Attack": 4369.7,
+   "Defense": 4076.5,
+   "Lethality": 3203.7,
+   "Health": 2844.6
+  },
+  "lan_over_inf": {
+   "Attack": 0.895,
+   "Defense": 0.895,
+   "Lethality": 0.817,
+   "Health": 0.818
+  },
+  "lancer_skills": {
+   "S1": [
+    "1",
+    "0"
+   ],
+   "S2": [
+    "1",
+    "0"
+   ],
+   "S3": [
+    "1",
+    "0"
+   ]
+  },
+  "all_skills": {
+   "Seigel1": [
+    "1",
+    "0"
+   ],
+   "Seigel2": [
+    "1",
+    "0"
+   ],
+   "Seigel3": [
+    "1",
+    "0"
+   ],
+   "Estrella1": [
+    "1",
+    "0"
+   ],
+   "Estrella2": [
+    "1",
+    "0"
+   ],
+   "Estrella3": [
+    "1",
+    "0"
+   ],
+   "Aisling1": [
+    "1",
+    "0"
+   ],
+   "Aisling2": [
+    "7",
+    "0"
+   ],
+   "Aisling3": [
+    "7",
+    "293136"
+   ]
+  },
+  "lancer_troop": {
+   "Ambusher": null,
+   "Crystal Lance": null,
+   "Meridian Phalanx": null
+  },
+  "lancer_rows_visible": [
+   25425.0,
+   0.0,
+   13160.0
+  ],
+  "visible_rows": {
+   "Infantry": [
+    163664.0,
+    107408.0,
+    8102.0
+   ],
+   "Lancer": [
+    25425.0,
+    0.0,
+    13160.0
+   ],
+   "Marksman": [
+    153574.0,
+    50667.0,
+    161303.0
+   ]
+  },
+  "turns_aisling": 21
+ },
+ {
+  "id": "B00012",
+  "side": "attacker",
+  "role": "rally",
+  "alliance": "UNI",
+  "state": "182",
+  "name": "Starfire",
+  "coords": "X:606 Y:600",
+  "time": "2026-10-10 21:55:50",
+  "caps": "Seigel/Estrella/Aisling",
+  "lancer_cap": "Estrella",
+  "won": false,
+  "troops": 1715172,
+  "surv_pct": 0.0,
+  "enemy_cas": 460068,
+  "enemy_kills": 161034,
+  "form": "58-3-39",
+  "lancer_count": 52680,
+  "tier": 11.52,
+  "t12": "9/6/9",
+  "pet_atk": "10.0",
+  "widgets": {
+   "Defender Attack": "0.0",
+   "Defender Defense": "0.0",
+   "Defender Lethality": "0.0"
+  },
+  "own_edge": 0.514,
+  "panel_I": {
+   "Attack": 4050.4,
+   "Defense": 3721.2,
+   "Lethality": 2886.6,
+   "Health": 2859.5
+  },
+  "panel_L": {
+   "Attack": 3706.6,
+   "Defense": 3450.8,
+   "Lethality": 2557.6,
+   "Health": 2552.3
+  },
+  "panel_M": {
+   "Attack": 3500.5,
+   "Defense": 3260.6,
+   "Lethality": 2753.6,
+   "Health": 2752.6
+  },
+  "lan_over_inf": {
+   "Attack": 0.917,
+   "Defense": 0.929,
+   "Lethality": 0.89,
+   "Health": 0.896
+  },
+  "lancer_skills": {
+   "S1": [
+    "1",
+    "0"
+   ],
+   "S2": [
+    "1",
+    "0"
+   ],
+   "S3": [
+    "1",
+    "0"
+   ]
+  },
+  "all_skills": {
+   "Seigel1": [
+    "1",
+    "0"
+   ],
+   "Seigel2": [
+    "1",
+    "0"
+   ],
+   "Seigel3": [
+    "1",
+    "0"
+   ],
+   "Estrella1": [
+    "1",
+    "0"
+   ],
+   "Estrella2": [
+    "1",
+    "0"
+   ],
+   "Estrella3": [
+    "1",
+    "0"
+   ],
+   "Aisling1": [
+    "1",
+    "0"
+   ],
+   "Aisling2": [
+    "6",
+    "0"
+   ],
+   "Aisling3": [
+    "4",
+    "94520"
+   ]
+  },
+  "lancer_troop": {
+   "Ambusher": null,
+   "Crystal Lance": null,
+   "Meridian Phalanx": null
+  },
+  "lancer_rows_visible": [
+   15825.0,
+   0.0,
+   1169.0
+  ],
+  "visible_rows": {
+   "Infantry": [
+    296718.0,
+    0.0,
+    4285.0
+   ],
+   "Lancer": [
+    15825.0,
+    0.0,
+    1169.0
+   ],
+   "Marksman": [
+    202689.0,
+    0.0,
+    47222.0
+   ]
+  },
+  "turns_aisling": 18
+ },
+ {
+  "id": "B00012",
+  "side": "defender",
+  "role": "garrison",
+  "alliance": "RFJ",
+  "state": "191",
+  "name": "Starfire",
+  "coords": "X:592 Y:598",
+  "time": "2026-10-10 21:55:50",
+  "caps": "Seigel/Estrella/Aisling",
+  "lancer_cap": "Estrella",
+  "won": true,
+  "troops": 1786452,
+  "surv_pct": 74.2,
+  "enemy_cas": 1715172,
+  "enemy_kills": 600319,
+  "form": "40-18-42",
+  "lancer_count": 320830,
+  "tier": 11.84,
+  "t12": "21/17/20",
+  "pet_atk": "10.0",
+  "widgets": {
+   "Defender Attack": "15.0",
+   "Defender Defense": "15.0",
+   "Defender Lethality": "15.0"
+  },
+  "own_edge": 1.947,
+  "panel_I": {
+   "Attack": 4628.4,
+   "Defense": 4301.4,
+   "Lethality": 3447.6,
+   "Health": 3101.0
+  },
+  "panel_L": {
+   "Attack": 4357.1,
+   "Defense": 3995.1,
+   "Lethality": 3272.1,
+   "Health": 2825.7
+  },
+  "panel_M": {
+   "Attack": 4562.7,
+   "Defense": 4179.3,
+   "Lethality": 3343.1,
+   "Health": 2882.1
+  },
+  "lan_over_inf": {
+   "Attack": 0.943,
+   "Defense": 0.93,
+   "Lethality": 0.951,
+   "Health": 0.914
+  },
+  "lancer_skills": {
+   "S1": [
+    "1",
+    "0"
+   ],
+   "S2": [
+    "1",
+    "0"
+   ],
+   "S3": [
+    "1",
+    "0"
+   ]
+  },
+  "all_skills": {
+   "Seigel1": [
+    "1",
+    "0"
+   ],
+   "Seigel2": [
+    "1",
+    "0"
+   ],
+   "Seigel3": [
+    "1",
+    "0"
+   ],
+   "Estrella1": [
+    "1",
+    "0"
+   ],
+   "Estrella2": [
+    "1",
+    "0"
+   ],
+   "Estrella3": [
+    "1",
+    "0"
+   ],
+   "Aisling1": [
+    "1",
+    "0"
+   ],
+   "Aisling2": [
+    "6",
+    "0"
+   ],
+   "Aisling3": [
+    "6",
+    "270457"
+   ]
+  },
+  "lancer_troop": {
+   "Ambusher": null,
+   "Crystal Lance": null,
+   "Meridian Phalanx": null
+  },
+  "lancer_rows_visible": [
+   122089.0,
+   56364.0,
+   40860.0
+  ],
+  "visible_rows": {
+   "Infantry": [
+    273170.0,
+    206563.0,
+    11367.0
+   ],
+   "Lancer": [
+    122089.0,
+    56364.0,
+    40860.0
+   ],
+   "Marksman": [
+    284560.0,
+    231998.0,
+    172755.0
+   ]
+  },
+  "turns_aisling": 18
+ },
+ {
+  "id": "B00013",
+  "side": "attacker",
+  "role": "rally",
+  "alliance": "RFJ",
+  "state": "191",
+  "name": "Starfire",
+  "coords": "X:592 Y:600",
+  "time": "2026-10-10 22:15:16",
+  "caps": "Seigel/Ursar/Viveca",
+  "lancer_cap": "Ursar",
+  "won": true,
+  "troops": 1779288,
+  "surv_pct": 8.7,
+  "enemy_cas": 1855468,
+  "enemy_kills": 649425,
+  "form": "50-10-40",
+  "lancer_count": 177927,
+  "tier": 11.91,
+  "t12": "23/21/20",
+  "pet_atk": "10.0",
+  "widgets": {
+   "Rally Attack": "15",
+   "Rally Lethality": "15.0",
+   "Defender Defense": "0.0",
+   "Defender Lethality": "0.0"
+  },
+  "own_edge": 0.711,
+  "panel_I": {
+   "Attack": 4490.9,
+   "Defense": 3748.8,
+   "Lethality": 3260.6,
+   "Health": 2950.8
+  },
+  "panel_L": {
+   "Attack": 4457.0,
+   "Defense": 3715.8,
+   "Lethality": 3273.9,
+   "Health": 2981.3
+  },
+  "panel_M": {
+   "Attack": 4284.9,
+   "Defense": 3574.3,
+   "Lethality": 3244.5,
+   "Health": 2936.5
+  },
+  "lan_over_inf": {
+   "Attack": 0.993,
+   "Defense": 0.991,
+   "Lethality": 1.004,
+   "Health": 1.01
+  },
+  "lancer_skills": {
+   "S1": [
+    "1",
+    "0"
+   ],
+   "S2": [
+    "34",
+    "0"
+   ],
+   "S3": [
+    "6",
+    "13251"
+   ]
+  },
+  "all_skills": {
+   "Seigel1": [
+    "1",
+    "0"
+   ],
+   "Seigel2": [
+    "1",
+    "0"
+   ],
+   "Seigel3": [
+    "1",
+    "0"
+   ],
+   "Ursar1": [
+    "1",
+    "0"
+   ],
+   "Ursar2": [
+    "34",
+    "0"
+   ],
+   "Ursar3": [
+    "6",
+    "13251"
+   ],
+   "Viveca1": [
+    "1",
+    "0"
+   ],
+   "Viveca2": [
+    "16",
+    "314266"
+   ],
+   "Viveca3": [
+    "1",
+    "0"
+   ]
+  },
+  "lancer_troop": {
+   "Ambusher": null,
+   "Crystal Lance": null,
+   "Meridian Phalanx": null
+  },
+  "lancer_rows_visible": [
+   46791.0,
+   0.0,
+   8092.0
+  ],
+  "visible_rows": {
+   "Infantry": [
+    233958.0,
+    18032.0,
+    8545.0
+   ],
+   "Lancer": [
+    46791.0,
+    0.0,
+    8092.0
+   ],
+   "Marksman": [
+    187167.0,
+    22661.0,
+    145814.0
+   ]
+  },
+  "turns_aisling": 66
+ },
+ {
+  "id": "B00013",
+  "side": "defender",
+  "role": "garrison",
+  "alliance": "KRS",
+  "state": "182",
+  "name": "Starfire",
+  "coords": "X:600 Y:592",
+  "time": "2026-10-10 22:15:16",
+  "caps": "Seigel/Karol/Aisling",
+  "lancer_cap": "Karol",
+  "won": false,
+  "troops": 1855468,
+  "surv_pct": 0.0,
+  "enemy_cas": 1624555,
+  "enemy_kills": 568608,
+  "form": "54-4-42",
+  "lancer_count": 70246,
+  "tier": 12.0,
+  "t12": "24/9/21",
+  "pet_atk": "10.0",
+  "widgets": {
+   "Rally Attack": "0.0",
+   "Rally Lethality": "0.0",
+   "Defender Defense": "15.0",
+   "Defender Lethality": "15.0"
+  },
+  "own_edge": 1.407,
+  "panel_I": {
+   "Attack": 4115.7,
+   "Defense": 4294.1,
+   "Lethality": 3730.5,
+   "Health": 3393.7
+  },
+  "panel_L": {
+   "Attack": 3362.2,
+   "Defense": 3523.9,
+   "Lethality": 3413.0,
+   "Health": 3103.4
+  },
+  "panel_M": {
+   "Attack": 4104.9,
+   "Defense": 4282.9,
+   "Lethality": 3654.0,
+   "Health": 3317.6
+  },
+  "lan_over_inf": {
+   "Attack": 0.821,
+   "Defense": 0.825,
+   "Lethality": 0.917,
+   "Health": 0.917
+  },
+  "lancer_skills": {
+   "S1": [
+    "1",
+    "0"
+   ],
+   "S2": [
+    "1",
+    "0"
+   ],
+   "S3": [
+    "1",
+    "0"
+   ]
+  },
+  "all_skills": {
+   "Seigel1": [
+    "1",
+    "0"
+   ],
+   "Seigel2": [
+    "1",
+    "0"
+   ],
+   "Seigel3": [
+    "1",
+    "0"
+   ],
+   "Karol1": [
+    "1",
+    "0"
+   ],
+   "Karol2": [
+    "1",
+    "0"
+   ],
+   "Karol3": [
+    "1",
+    "0"
+   ],
+   "Aisling1": [
+    "1",
+    "0"
+   ],
+   "Aisling2": [
+    "22",
+    "0"
+   ],
+   "Aisling3": [
+    "10",
+    "309747"
+   ]
+  },
+  "lancer_troop": {
+   "Ambusher": null,
+   "Crystal Lance": null,
+   "Meridian Phalanx": null
+  },
+  "lancer_rows_visible": [
+   27320.0,
+   0.0,
+   449.0
+  ],
+  "visible_rows": {
+   "Infantry": [
+    388993.0,
+    0.0,
+    25526.0
+   ],
+   "Lancer": [
+    27320.0,
+    0.0,
+    449.0
+   ],
+   "Marksman": [
+    305312.0,
+    0.0,
+    223836.0
+   ]
+  },
+  "turns_aisling": 66
+ },
+ {
+  "id": "B00014",
+  "side": "attacker",
+  "role": "rally",
+  "alliance": "KRS",
+  "state": "182",
+  "name": "",
+  "coords": "X:600 Y:592",
+  "time": "2026-10-10 22:22:02",
+  "caps": "Seigel/Karol/Aisling",
+  "lancer_cap": "Karol",
+  "won": true,
+  "troops": 1855468,
+  "surv_pct": 27.5,
+  "enemy_cas": 1779288,
+  "enemy_kills": 622766,
+  "form": "55-7-38",
+  "lancer_count": 125558,
+  "tier": 11.97,
+  "t12": "19/18/18",
+  "pet_atk": "10.0",
+  "widgets": {
+   "Rally Attack": "15.0",
+   "Defender Attack": "0.0",
+   "Defender Defense": "0.0",
+   "Defender Lethality": "0.0"
+  },
+  "own_edge": 1.062,
+  "panel_I": {
+   "Attack": 4602.1,
+   "Defense": 3839.5,
+   "Lethality": 3334.2,
+   "Health": 3393.7
+  },
+  "panel_L": {
+   "Attack": 3761.7,
+   "Defense": 3149.0,
+   "Lethality": 3049.6,
+   "Health": 3103.4
+  },
+  "panel_M": {
+   "Attack": 4590.1,
+   "Defense": 3829.5,
+   "Lethality": 3265.6,
+   "Health": 3317.6
+  },
+  "lan_over_inf": {
+   "Attack": 0.821,
+   "Defense": 0.825,
+   "Lethality": 0.917,
+   "Health": 0.917
+  },
+  "lancer_skills": {
+   "S1": [
+    "1",
+    "0"
+   ],
+   "S2": [
+    "1",
+    "0"
+   ],
+   "S3": [
+    "1",
+    "0"
+   ]
+  },
+  "all_skills": {
+   "Seigel1": [
+    "1",
+    "0"
+   ],
+   "Seigel2": [
+    "1",
+    "0"
+   ],
+   "Seigel3": [
+    "1",
+    "0"
+   ],
+   "Karol1": [
+    "1",
+    "0"
+   ],
+   "Karol2": [
+    "1",
+    "0"
+   ],
+   "Karol3": [
+    "1",
+    "0"
+   ],
+   "Aisling1": [
+    "1",
+    "0"
+   ],
+   "Aisling2": [
+    "15",
+    "0"
+   ],
+   "Aisling3": [
+    "15",
+    "322733"
+   ]
+  },
+  "lancer_troop": {
+   "Ambusher": null,
+   "Crystal Lance": null,
+   "Meridian Phalanx": null
+  },
+  "lancer_rows_visible": [
+   5204.0,
+   0.0,
+   413.0
+  ],
+  "visible_rows": {
+   "Infantry": [
+    286288.0,
+    79110.0,
+    9858.0
+   ],
+   "Lancer": [
+    5204.0,
+    0.0,
+    413.0
+   ],
+   "Marksman": [
+    229032.0,
+    73621.0,
+    185469.0
+   ]
+  },
+  "turns_aisling": 45
+ },
+ {
+  "id": "B00014",
+  "side": "defender",
+  "role": "garrison",
+  "alliance": "RFJ",
+  "state": "191",
+  "name": "[RFJ]choppie",
+  "coords": "X:592 Y:600",
+  "time": "2026-10-10 22:22:02",
+  "caps": "Seigel/Estrella/Aisling",
+  "lancer_cap": "Estrella",
+  "won": false,
+  "troops": 1779288,
+  "surv_pct": 0.0,
+  "enemy_cas": 1345226,
+  "enemy_kills": 470838,
+  "form": "52-12-35",
+  "lancer_count": 221528,
+  "tier": 12.0,
+  "t12": "24/24/24",
+  "pet_atk": "10.0",
+  "widgets": {
+   "Rally Attack": "0.0",
+   "Defender Attack": "15.0",
+   "Defender Defense": "15.0",
+   "Defender Lethality": "15.0"
+  },
+  "own_edge": 0.941,
+  "panel_I": {
+   "Attack": 4490.9,
+   "Defense": 4192.9,
+   "Lethality": 3260.6,
+   "Health": 2950.8
+  },
+  "panel_L": {
+   "Attack": 4251.4,
+   "Defense": 3966.3,
+   "Lethality": 3216.3,
+   "Health": 2928.7
+  },
+  "panel_M": {
+   "Attack": 4490.5,
+   "Defense": 4188.1,
+   "Lethality": 3302.1,
+   "Health": 2989.1
+  },
+  "lan_over_inf": {
+   "Attack": 0.948,
+   "Defense": 0.947,
+   "Lethality": 0.987,
+   "Health": 0.993
+  },
+  "lancer_skills": {
+   "S1": [
+    "1",
+    "0"
+   ],
+   "S2": [
+    "1",
+    "0"
+   ],
+   "S3": [
+    "1",
+    "0"
+   ]
+  },
+  "all_skills": {
+   "Seigel1": [
+    "1",
+    "0"
+   ],
+   "Seigel2": [
+    "1",
+    "0"
+   ],
+   "Seigel3": [
+    "1",
+    "0"
+   ],
+   "Estrella1": [
+    "1",
+    "0"
+   ],
+   "Estrella2": [
+    "1",
+    "0"
+   ],
+   "Estrella3": [
+    "1",
+    "0"
+   ],
+   "Aisling1": [
+    "1",
+    "0"
+   ],
+   "Aisling2": [
+    "15",
+    "0"
+   ],
+   "Aisling3": [
+    "13",
+    "205831"
+   ]
+  },
+  "lancer_troop": {
+   "Ambusher": null,
+   "Crystal Lance": null,
+   "Meridian Phalanx": null
+  },
+  "lancer_rows_visible": [
+   23053.0,
+   0.0,
+   4252.0
+  ],
+  "visible_rows": {
+   "Infantry": [
+    189277.0,
+    0.0,
+    5824.0
+   ],
+   "Marksman": [
+    111691.0,
+    0.0,
+    71400.0
+   ],
+   "Lancer": [
+    23053.0,
+    0.0,
+    4252.0
+   ]
+  },
+  "turns_aisling": 45
+ },
+ {
+  "id": "B00015",
+  "side": "attacker",
+  "role": "rally",
+  "alliance": "UNI",
+  "state": "182",
+  "name": "",
+  "coords": "X:596 Y:592",
+  "time": "2026-10-10 22:39:13",
+  "caps": "Seigel/Ursar/Viveca",
+  "lancer_cap": "Ursar",
+  "won": false,
+  "troops": 1729980,
+  "surv_pct": 0.0,
+  "enemy_cas": 260318,
+  "enemy_kills": 91119,
+  "form": "50-13-36",
+  "lancer_count": 232272,
+  "tier": 11.41,
+  "t12": "4/3/4",
+  "pet_atk": "10.0",
+  "widgets": {
+   "Rally Attack": "15.0",
+   "Rally Lethality": "15.0",
+   "Defender Lethality": "0.0"
+  },
+  "own_edge": 0.919,
+  "panel_I": {
+   "Attack": 4371.4,
+   "Defense": 3670.1,
+   "Lethality": 3069.9,
+   "Health": 2775.8
+  },
+  "panel_L": {
+   "Attack": 4348.5,
+   "Defense": 3651.1,
+   "Lethality": 3062.7,
+   "Health": 2763.3
+  },
+  "panel_M": {
+   "Attack": 4145.3,
+   "Defense": 3483.0,
+   "Lethality": 3003.0,
+   "Health": 2713.1
+  },
+  "lan_over_inf": {
+   "Attack": 0.995,
+   "Defense": 0.995,
+   "Lethality": 0.998,
+   "Health": 0.996
+  },
+  "lancer_skills": {
+   "S1": [
+    "1",
+    "0"
+   ],
+   "S2": [
+    "6",
+    "0"
+   ],
+   "S3": [
+    "3",
+    "11558"
+   ]
+  },
+  "all_skills": {
+   "Seigel1": [
+    "1",
+    "0"
+   ],
+   "Seigel2": [
+    "1",
+    "0"
+   ],
+   "Seigel3": [
+    "1",
+    "0"
+   ],
+   "Ursar1": [
+    "1",
+    "0"
+   ],
+   "Ursar2": [
+    "6",
+    "0"
+   ],
+   "Ursar3": [
+    "3",
+    "11558"
+   ],
+   "Viveca1": [
+    "1",
+    "0"
+   ],
+   "Viveca2": [
+    "0",
+    "0"
+   ],
+   "Viveca3": [
+    "1",
+    "0"
+   ]
+  },
+  "lancer_troop": {
+   "Ambusher": null,
+   "Crystal Lance": null,
+   "Meridian Phalanx": null
+  },
+  "lancer_rows_visible": [
+   64495.0,
+   0.0,
+   9720.0
+  ],
+  "visible_rows": {
+   "Infantry": [
+    327467.0,
+    0.0,
+    4020.0
+   ],
+   "Marksman": [
+    247657.0,
+    0.0,
+    17508.0
+   ],
+   "Lancer": [
+    64495.0,
+    0.0,
+    9720.0
+   ]
+  },
+  "turns_aisling": null
+ },
+ {
+  "id": "B00015",
+  "side": "defender",
+  "role": "garrison",
+  "alliance": "RFJ",
+  "state": "191",
+  "name": "[RFJ]choppie",
+  "coords": "X:592 Y:600",
+  "time": "2026-10-10 22:39:13",
+  "caps": "Seigel/Ursar/Viveca",
+  "lancer_cap": "Ursar",
+  "won": true,
+  "troops": 1779288,
+  "surv_pct": 85.4,
+  "enemy_cas": 1729980,
+  "enemy_kills": 605502,
+  "form": "45-20-35",
+  "lancer_count": 355392,
+  "tier": 11.96,
+  "t12": "24/24/24",
+  "pet_atk": "10.0",
+  "widgets": {
+   "Rally Attack": "0.0",
+   "Rally Lethality": "0.0",
+   "Defender Lethality": "15.0"
+  },
+  "own_edge": 1.089,
+  "panel_I": {
+   "Attack": 4015.9,
+   "Defense": 3748.8,
+   "Lethality": 3284.4,
+   "Health": 2950.8
+  },
+  "panel_L": {
+   "Attack": 3985.6,
+   "Defense": 3715.8,
+   "Lethality": 3297.7,
+   "Health": 2981.3
+  },
+  "panel_M": {
+   "Attack": 3831.3,
+   "Defense": 3574.3,
+   "Lethality": 3268.1,
+   "Health": 2936.5
+  },
+  "lan_over_inf": {
+   "Attack": 0.993,
+   "Defense": 0.991,
+   "Lethality": 1.004,
+   "Health": 1.01
+  },
+  "lancer_skills": {
+   "S1": [
+    "1",
+    "0"
+   ],
+   "S2": [
+    "6",
+    "0"
+   ],
+   "S3": [
+    "6",
+    "21013"
+   ]
+  },
+  "all_skills": {
+   "Seigel1": [
+    "1",
+    "0"
+   ],
+   "Seigel2": [
+    "1",
+    "0"
+   ],
+   "Seigel3": [
+    "1",
+    "0"
+   ],
+   "Ursar1": [
+    "1",
+    "0"
+   ],
+   "Ursar2": [
+    "6",
+    "0"
+   ],
+   "Ursar3": [
+    "6",
+    "21013"
+   ],
+   "Viveca1": [
+    "1",
+    "0"
+   ],
+   "Viveca2": [
+    "5",
+    "308605"
+   ],
+   "Viveca3": [
+    "1",
+    "0"
+   ]
+  },
+  "lancer_troop": {
+   "Ambusher": null,
+   "Crystal Lance": null,
+   "Meridian Phalanx": null
+  },
+  "lancer_rows_visible": [
+   40531.0,
+   40531.0,
+   12709.0
+  ],
+  "visible_rows": {
+   "Infantry": [
+    186605.0,
+    144237.0,
+    5959.0
+   ],
+   "Lancer": [
+    40531.0,
+    40531.0,
+    12709.0
+   ],
+   "Marksman": [
+    161458.0,
+    141090.0,
+    121260.0
+   ]
+  },
+  "turns_aisling": null
+ },
+ {
+  "id": "B00016",
+  "side": "attacker",
+  "role": "rally",
+  "alliance": "UNI",
+  "state": "182",
+  "name": "[UNI]Kuhmuk Jin",
+  "coords": "X:606 Y:596",
+  "time": "2026-10-10 22:41:03",
+  "caps": "Seigel/Dominic/Viveca",
+  "lancer_cap": "Dominic",
+  "won": true,
+  "troops": 1549530,
+  "surv_pct": 71.5,
+  "enemy_cas": 1526560,
+  "enemy_kills": 534311,
+  "form": "51-7-41",
+  "lancer_count": 112078,
+  "tier": 11.66,
+  "t12": "7/5/8",
+  "pet_atk": "10.0",
+  "widgets": {
+   "Rally Lethality": "30.0",
+   "Defender Lethality": "0.0"
+  },
+  "own_edge": 1.015,
+  "panel_I": {
+   "Attack": 3908.9,
+   "Defense": 3655.7,
+   "Lethality": 3550.5,
+   "Health": 2911.2
+  },
+  "panel_L": {
+   "Attack": 3317.7,
+   "Defense": 3098.9,
+   "Lethality": 2519.1,
+   "Health": 2048.1
+  },
+  "panel_M": {
+   "Attack": 3741.2,
+   "Defense": 3481.8,
+   "Lethality": 3533.1,
+   "Health": 2875.2
+  },
+  "lan_over_inf": {
+   "Attack": 0.853,
+   "Defense": 0.852,
+   "Lethality": 0.717,
+   "Health": 0.713
+  },
+  "lancer_skills": {
+   "S1": [
+    "1",
+    "0"
+   ],
+   "S2": [
+    "1",
+    "0"
+   ],
+   "S3": [
+    "1",
+    "0"
+   ]
+  },
+  "all_skills": {
+   "Seigel1": [
+    "1",
+    "0"
+   ],
+   "Seigel2": [
+    "1",
+    "0"
+   ],
+   "Seigel3": [
+    "1",
+    "0"
+   ],
+   "Dominic1": [
+    "1",
+    "0"
+   ],
+   "Dominic2": [
+    "1",
+    "0"
+   ],
+   "Dominic3": [
+    "1",
+    "0"
+   ],
+   "Viveca1": [
+    "1",
+    "0"
+   ],
+   "Viveca2": [
+    "8",
+    "193925"
+   ],
+   "Viveca3": [
+    "1",
+    "0"
+   ]
+  },
+  "lancer_troop": {
+   "Ambusher": null,
+   "Crystal Lance": null,
+   "Meridian Phalanx": null
+  },
+  "lancer_rows_visible": [
+   22849.0,
+   22849.0,
+   8493.0
+  ],
+  "visible_rows": {
+   "Infantry": [
+    247451.0,
+    174736.0,
+    14165.0
+   ],
+   "Lancer": [
+    22849.0,
+    22849.0,
+    8493.0
+   ],
+   "Marksman": [
+    295932.0,
+    200009.0,
+    192651.0
+   ]
+  },
+  "turns_aisling": null
+ },
+ {
+  "id": "B00016",
+  "side": "defender",
+  "role": "garrison",
+  "alliance": "RFJ",
+  "state": "191",
+  "name": "[RFJ]choppie",
+  "coords": "X:592 Y:600",
+  "time": "2026-10-10 22:41:03",
+  "caps": "Seigel/Ursar/Viveca",
+  "lancer_cap": "Ursar",
+  "won": false,
+  "troops": 1526560,
+  "surv_pct": 0.0,
+  "enemy_cas": 441865,
+  "enemy_kills": 154658,
+  "form": "69-18-14",
+  "lancer_count": 268395,
+  "tier": 11.89,
+  "t12": "24/24/5",
+  "pet_atk": "10.0",
+  "widgets": {
+   "Rally Lethality": "0.0",
+   "Defender Lethality": "15.0"
+  },
+  "own_edge": 0.985,
+  "panel_I": {
+   "Attack": 4015.9,
+   "Defense": 3748.8,
+   "Lethality": 3284.4,
+   "Health": 2950.8
+  },
+  "panel_L": {
+   "Attack": 3985.6,
+   "Defense": 3715.8,
+   "Lethality": 3297.7,
+   "Health": 2981.3
+  },
+  "panel_M": {
+   "Attack": 3831.3,
+   "Defense": 3574.3,
+   "Lethality": 3268.1,
+   "Health": 2936.5
+  },
+  "lan_over_inf": {
+   "Attack": 0.993,
+   "Defense": 0.991,
+   "Lethality": 1.004,
+   "Health": 1.01
+  },
+  "lancer_skills": {
+   "S1": [
+    "1",
+    "0"
+   ],
+   "S2": [
+    "20",
+    "0"
+   ],
+   "S3": [
+    "9",
+    "24303"
+   ]
+  },
+  "all_skills": {
+   "Seigel1": [
+    "1",
+    "0"
+   ],
+   "Seigel2": [
+    "1",
+    "0"
+   ],
+   "Seigel3": [
+    "1",
+    "0"
+   ],
+   "Ursar1": [
+    "1",
+    "0"
+   ],
+   "Ursar2": [
+    "20",
+    "0"
+   ],
+   "Ursar3": [
+    "9",
+    "24303"
+   ],
+   "Viveca1": [
+    "1",
+    "0"
+   ],
+   "Viveca2": [
+    "0",
+    "0"
+   ],
+   "Viveca3": [
+    "1",
+    "0"
+   ]
+  },
+  "lancer_troop": {
+   "Ambusher": null,
+   "Crystal Lance": null,
+   "Meridian Phalanx": null
+  },
+  "lancer_rows_visible": [
+   164475.0,
+   0.0,
+   60829.0
+  ],
+  "visible_rows": {
+   "Infantry": [
+    114181.0,
+    0.0,
+    3851.0
+   ],
+   "Lancer": [
+    164475.0,
+    0.0,
+    60829.0
+   ],
+   "Marksman": [
+    41822.0,
+    0.0,
+    3303.0
+   ]
+  },
+  "turns_aisling": null
+ },
+ {
+  "id": "B00017",
+  "side": "attacker",
+  "role": "rally",
+  "alliance": "UNI",
+  "state": "182",
+  "name": "",
+  "coords": "X:596 Y:592",
+  "time": "2026-10-10 22:46:10",
+  "caps": "Seigel/Ursar/Viveca",
+  "lancer_cap": "Ursar",
+  "won": false,
+  "troops": 1729980,
+  "surv_pct": 0.0,
+  "enemy_cas": 727271,
+  "enemy_kills": 254558,
+  "form": "45-14-41",
+  "lancer_count": 245339,
+  "tier": 11.56,
+  "t12": "6/3/5",
+  "pet_atk": "10.0",
+  "widgets": {
+   "Rally Attack": "15.0",
+   "Rally Lethality": "15.0",
+   "Defender Attack": "0.0",
+   "Defender Defense": "0.0",
+   "Defender Lethality": "0.0"
+  },
+  "own_edge": 0.739,
+  "panel_I": {
+   "Attack": 4371.4,
+   "Defense": 3670.1,
+   "Lethality": 3069.9,
+   "Health": 2775.8
+  },
+  "panel_L": {
+   "Attack": 4348.5,
+   "Defense": 3651.1,
+   "Lethality": 3062.7,
+   "Health": 2763.3
+  },
+  "panel_M": {
+   "Attack": 4145.3,
+   "Defense": 3483.0,
+   "Lethality": 3003.0,
+   "Health": 2713.1
+  },
+  "lan_over_inf": {
+   "Attack": 0.995,
+   "Defense": 0.995,
+   "Lethality": 0.998,
+   "Health": 0.996
+  },
+  "lancer_skills": {
+   "S1": [
+    "1",
+    "0"
+   ],
+   "S2": [
+    "11",
+    "0"
+   ],
+   "S3": [
+    "9",
+    "26658"
+   ]
+  },
+  "all_skills": {
+   "Seigel1": [
+    "1",
+    "0"
+   ],
+   "Seigel2": [
+    "1",
+    "0"
+   ],
+   "Seigel3": [
+    "1",
+    "0"
+   ],
+   "Ursar1": [
+    "1",
+    "0"
+   ],
+   "Ursar2": [
+    "11",
+    "0"
+   ],
+   "Ursar3": [
+    "9",
+    "26658"
+   ],
+   "Viveca1": [
+    "1",
+    "0"
+   ],
+   "Viveca2": [
+    "3",
+    "89192"
+   ],
+   "Viveca3": [
+    "1",
+    "0"
+   ]
+  },
+  "lancer_troop": {
+   "Ambusher": null,
+   "Crystal Lance": null,
+   "Meridian Phalanx": null
+  },
+  "lancer_rows_visible": [
+   63915.0,
+   0.0,
+   19438.0
+  ],
+  "visible_rows": {
+   "Infantry": [
+    438530.0,
+    0.0,
+    6271.0
+   ],
+   "Lancer": [
+    63915.0,
+    0.0,
+    19438.0
+   ],
+   "Marksman": [
+    255383.0,
+    0.0,
+    64010.0
+   ]
+  },
+  "turns_aisling": 21
+ },
+ {
+  "id": "B00017",
+  "side": "defender",
+  "role": "garrison",
+  "alliance": "RFJ",
+  "state": "191",
+  "name": "[RFJ]choppie",
+  "coords": "X:592 Y:600",
+  "time": "2026-10-10 22:46:10",
+  "caps": "Seigel/Estrella/Aisling",
+  "lancer_cap": "Estrella",
+  "won": true,
+  "troops": 1483169,
+  "surv_pct": 51.0,
+  "enemy_cas": 1729980,
+  "enemy_kills": 605504,
+  "form": "61-6-34",
+  "lancer_count": 81804,
+  "tier": 11.97,
+  "t12": "24/24/21",
+  "pet_atk": "10.0",
+  "widgets": {
+   "Rally Attack": "0.0",
+   "Rally Lethality": "0.0",
+   "Defender Attack": "15.0",
+   "Defender Defense": "15.0",
+   "Defender Lethality": "15.0"
+  },
+  "own_edge": 1.354,
+  "panel_I": {
+   "Attack": 4490.9,
+   "Defense": 4192.9,
+   "Lethality": 3284.4,
+   "Health": 2950.8
+  },
+  "panel_L": {
+   "Attack": 4009.8,
+   "Defense": 3743.2,
+   "Lethality": 2666.5,
+   "Health": 2396.3
+  },
+  "panel_M": {
+   "Attack": 4369.7,
+   "Defense": 4076.5,
+   "Lethality": 3203.7,
+   "Health": 2844.6
+  },
+  "lan_over_inf": {
+   "Attack": 0.895,
+   "Defense": 0.895,
+   "Lethality": 0.817,
+   "Health": 0.818
+  },
+  "lancer_skills": {
+   "S1": [
+    "1",
+    "0"
+   ],
+   "S2": [
+    "1",
+    "0"
+   ],
+   "S3": [
+    "1",
+    "0"
+   ]
+  },
+  "all_skills": {
+   "Seigel1": [
+    "1",
+    "0"
+   ],
+   "Seigel2": [
+    "1",
+    "0"
+   ],
+   "Seigel3": [
+    "1",
+    "0"
+   ],
+   "Estrella1": [
+    "1",
+    "0"
+   ],
+   "Estrella2": [
+    "1",
+    "0"
+   ],
+   "Estrella3": [
+    "1",
+    "0"
+   ],
+   "Aisling1": [
+    "1",
+    "0"
+   ],
+   "Aisling2": [
+    "7",
+    "0"
+   ],
+   "Aisling3": [
+    "7",
+    "293136"
+   ]
+  },
+  "lancer_troop": {
+   "Ambusher": null,
+   "Crystal Lance": null,
+   "Meridian Phalanx": null
+  },
+  "lancer_rows_visible": [
+   16217.0,
+   0.0,
+   8394.0
+  ],
+  "visible_rows": {
+   "Infantry": [
+    184374.0,
+    120999.0,
+    9128.0
+   ],
+   "Lancer": [
+    16217.0,
+    0.0,
+    8394.0
+   ],
+   "Marksman": [
+    100451.0,
+    33141.0,
+    105506.0
+   ]
+  },
+  "turns_aisling": 21
+ },
+ {
+  "id": "B00018",
+  "side": "attacker",
+  "role": "rally",
+  "alliance": "191",
+  "state": "191",
+  "name": "[191]Cafe",
+  "coords": "X:598 Y:606",
+  "time": "2026-10-10 22:36:15",
+  "caps": "Hank/Estrella/Viveca",
+  "lancer_cap": "Estrella",
+  "won": false,
+  "troops": 1470584,
+  "surv_pct": 0.0,
+  "enemy_cas": 221190,
+  "enemy_kills": 77425,
+  "form": "50-10-40",
+  "lancer_count": 147057,
+  "tier": 11.5,
+  "t12": "9/9/9",
+  "pet_atk": "0.0",
+  "widgets": {
+   "Rally Lethality": "15.0",
+   "Defender Defense": "0.0",
+   "Defender Lethality": "0.0"
+  },
+  "own_edge": 0.358,
+  "panel_I": {
+   "Attack": 3470.7,
+   "Defense": 3255.0,
+   "Lethality": 2976.9,
+   "Health": 2666.1
+  },
+  "panel_L": {
+   "Attack": 3460.5,
+   "Defense": 3245.6,
+   "Lethality": 2741.9,
+   "Health": 2455.3
+  },
+  "panel_M": {
+   "Attack": 3472.7,
+   "Defense": 3256.9,
+   "Lethality": 3062.5,
+   "Health": 2750.8
+  },
+  "lan_over_inf": {
+   "Attack": 0.997,
+   "Defense": 0.997,
+   "Lethality": 0.924,
+   "Health": 0.924
+  },
+  "lancer_skills": {
+   "S1": [
+    "1",
+    "0"
+   ],
+   "S2": [
+    "1",
+    "0"
+   ],
+   "S3": [
+    "1",
+    "0"
+   ]
+  },
+  "all_skills": {
+   "Hank1": [
+    "1",
+    "0"
+   ],
+   "Hank2": [
+    "1",
+    "0"
+   ],
+   "Hank3": [
+    "2",
+    "0"
+   ],
+   "Estrella1": [
+    "1",
+    "0"
+   ],
+   "Estrella2": [
+    "1",
+    "0"
+   ],
+   "Estrella3": [
+    "1",
+    "0"
+   ],
+   "Viveca1": [
+    "1",
+    "0"
+   ],
+   "Viveca2": [
+    "2",
+    "23177"
+   ],
+   "Viveca3": [
+    "1",
+    "0"
+   ]
+  },
+  "lancer_troop": {
+   "Ambusher": null,
+   "Crystal Lance": null,
+   "Meridian Phalanx": null
+  },
+  "lancer_rows_visible": [
+   58273.0,
+   0.0,
+   884.0
+  ],
+  "visible_rows": {
+   "Infantry": [
+    291365.0,
+    0.0,
+    2099.0
+   ],
+   "Lancer": [
+    58273.0,
+    0.0,
+    884.0
+   ],
+   "Marksman": [
+    233092.0,
+    0.0,
+    25296.0
+   ]
+  },
+  "turns_aisling": 9
+ },
+ {
+  "id": "B00018",
+  "side": "defender",
+  "role": "garrison",
+  "alliance": "KRS",
+  "state": "182",
+  "name": "",
+  "coords": "X:600 Y:592",
+  "time": "2026-10-10 22:36:15",
+  "caps": "Seigel/Karol/Aisling",
+  "lancer_cap": "Karol",
+  "won": true,
+  "troops": 1544270,
+  "surv_pct": 85.7,
+  "enemy_cas": 1470584,
+  "enemy_kills": 514714,
+  "form": "61-0-39",
+  "lancer_count": 0,
+  "tier": 12.0,
+  "t12": "24/0/24",
+  "pet_atk": "10.0",
+  "widgets": {
+   "Rally Lethality": "0.0",
+   "Defender Defense": "15.0",
+   "Defender Lethality": "15.0"
+  },
+  "own_edge": 2.792,
+  "panel_I": {
+   "Attack": 4115.7,
+   "Defense": 4660.3,
+   "Lethality": 3968.7,
+   "Health": 3568.4
+  },
+  "panel_L": {
+   "Attack": 3362.2,
+   "Defense": 3825.9,
+   "Lethality": 3631.4,
+   "Health": 3263.6
+  },
+  "panel_M": {
+   "Attack": 4104.9,
+   "Defense": 4648.2,
+   "Lethality": 3887.4,
+   "Health": 3488.4
+  },
+  "lan_over_inf": {
+   "Attack": 0.821,
+   "Defense": 0.825,
+   "Lethality": 0.917,
+   "Health": 0.917
+  },
+  "lancer_skills": {
+   "S1": [
+    "1",
+    "0"
+   ],
+   "S2": [
+    "1",
+    "0"
+   ],
+   "S3": [
+    "1",
+    "0"
+   ]
+  },
+  "all_skills": {
+   "Seigel1": [
+    "1",
+    "0"
+   ],
+   "Seigel2": [
+    "1",
+    "0"
+   ],
+   "Seigel3": [
+    "1",
+    "0"
+   ],
+   "Karol1": [
+    "1",
+    "0"
+   ],
+   "Karol2": [
+    "1",
+    "0"
+   ],
+   "Karol3": [
+    "1",
+    "0"
+   ],
+   "Aisling1": [
+    "1",
+    "0"
+   ],
+   "Aisling2": [
+    "3",
+    "0"
+   ],
+   "Aisling3": [
+    "3",
+    "249604"
+   ]
+  },
+  "lancer_troop": {
+   "Ambusher": null,
+   "Crystal Lance": null,
+   "Meridian Phalanx": null
+  },
+  "lancer_rows_visible": null,
+  "visible_rows": {
+   "Infantry": [
+    239777.0,
+    196944.0,
+    9298.0
+   ],
+   "Marksman": [
+    142345.0,
+    129983.0,
+    114190.0
+   ]
+  },
+  "turns_aisling": 9
+ },
+ {
+  "id": "B00019",
+  "side": "attacker",
+  "role": "rally",
+  "alliance": "191",
+  "state": "191",
+  "name": "[191]Cafe",
+  "coords": "X:598 Y:606",
+  "time": "2026-10-10 22:22:18",
+  "caps": "Hank/Estrella/Viveca",
+  "lancer_cap": "Estrella",
+  "won": false,
+  "troops": 1596680,
+  "surv_pct": 0.0,
+  "enemy_cas": 239203,
+  "enemy_kills": 83732,
+  "form": "50-11-39",
+  "lancer_count": 170385,
+  "tier": 11.73,
+  "t12": "7/6/9",
+  "pet_atk": "0.0",
+  "widgets": {
+   "Rally Lethality": "15.0",
+   "Defender Defense": "0.0",
+   "Defender Lethality": "0.0"
+  },
+  "own_edge": 0.358,
+  "panel_I": {
+   "Attack": 3470.7,
+   "Defense": 3255.0,
+   "Lethality": 2976.9,
+   "Health": 2666.1
+  },
+  "panel_L": {
+   "Attack": 3460.5,
+   "Defense": 3245.6,
+   "Lethality": 2741.9,
+   "Health": 2455.3
+  },
+  "panel_M": {
+   "Attack": 3472.7,
+   "Defense": 3256.9,
+   "Lethality": 3062.5,
+   "Health": 2750.8
+  },
+  "lan_over_inf": {
+   "Attack": 0.997,
+   "Defense": 0.997,
+   "Lethality": 0.924,
+   "Health": 0.924
+  },
+  "lancer_skills": {
+   "S1": [
+    "1",
+    "0"
+   ],
+   "S2": [
+    "1",
+    "0"
+   ],
+   "S3": [
+    "1",
+    "0"
+   ]
+  },
+  "all_skills": {
+   "Hank1": [
+    "1",
+    "0"
+   ],
+   "Hank2": [
+    "2",
+    "0"
+   ],
+   "Hank3": [
+    "3",
+    "0"
+   ],
+   "Estrella1": [
+    "1",
+    "0"
+   ],
+   "Estrella2": [
+    "1",
+    "0"
+   ],
+   "Estrella3": [
+    "1",
+    "0"
+   ],
+   "Viveca1": [
+    "1",
+    "0"
+   ],
+   "Viveca2": [
+    "1",
+    "11476"
+   ],
+   "Viveca3": [
+    "1",
+    "0"
+   ]
+  },
+  "lancer_troop": {
+   "Ambusher": null,
+   "Crystal Lance": null,
+   "Meridian Phalanx": null
+  },
+  "lancer_rows_visible": [
+   63640.0,
+   0.0,
+   2051.0
+  ],
+  "visible_rows": {
+   "Infantry": [
+    318202.0,
+    0.0,
+    3727.0
+   ],
+   "Lancer": [
+    63640.0,
+    0.0,
+    2051.0
+   ],
+   "Marksman": [
+    254562.0,
+    0.0,
+    26902.0
+   ]
+  },
+  "turns_aisling": 15
+ },
+ {
+  "id": "B00019",
+  "side": "defender",
+  "role": "garrison",
+  "alliance": "KRS",
+  "state": "182",
+  "name": "",
+  "coords": "X:600 Y:592",
+  "time": "2026-10-10 22:22:18",
+  "caps": "Seigel/Karol/Aisling",
+  "lancer_cap": "Karol",
+  "won": true,
+  "troops": 1235340,
+  "surv_pct": 80.6,
+  "enemy_cas": 1596680,
+  "enemy_kills": 558848,
+  "form": "57-0-43",
+  "lancer_count": 0,
+  "tier": 12.0,
+  "t12": "24/0/24",
+  "pet_atk": "10.0",
+  "widgets": {
+   "Rally Lethality": "0.0",
+   "Defender Defense": "15.0",
+   "Defender Lethality": "15.0"
+  },
+  "own_edge": 2.792,
+  "panel_I": {
+   "Attack": 4115.7,
+   "Defense": 4660.3,
+   "Lethality": 3968.7,
+   "Health": 3568.4
+  },
+  "panel_L": {
+   "Attack": 3362.2,
+   "Defense": 3825.9,
+   "Lethality": 3631.4,
+   "Health": 3263.6
+  },
+  "panel_M": {
+   "Attack": 4104.9,
+   "Defense": 4648.2,
+   "Lethality": 3887.4,
+   "Health": 3488.4
+  },
+  "lan_over_inf": {
+   "Attack": 0.821,
+   "Defense": 0.825,
+   "Lethality": 0.917,
+   "Health": 0.917
+  },
+  "lancer_skills": {
+   "S1": [
+    "1",
+    "0"
+   ],
+   "S2": [
+    "1",
+    "0"
+   ],
+   "S3": [
+    "1",
+    "0"
+   ]
+  },
+  "all_skills": {
+   "Seigel1": [
+    "1",
+    "0"
+   ],
+   "Seigel2": [
+    "1",
+    "0"
+   ],
+   "Seigel3": [
+    "1",
+    "0"
+   ],
+   "Karol1": [
+    "1",
+    "0"
+   ],
+   "Karol2": [
+    "1",
+    "0"
+   ],
+   "Karol3": [
+    "1",
+    "0"
+   ],
+   "Aisling1": [
+    "1",
+    "0"
+   ],
+   "Aisling2": [
+    "5",
+    "0"
+   ],
+   "Aisling3": [
+    "5",
+    "276428"
+   ]
+  },
+  "lancer_troop": {
+   "Ambusher": null,
+   "Crystal Lance": null,
+   "Meridian Phalanx": null
+  },
+  "lancer_rows_visible": null,
+  "visible_rows": {
+   "Infantry": [
+    93814.0,
+    65585.0,
+    4890.0
+   ],
+   "Marksman": [
+    65935.0,
+    62606.0,
+    65032.0
+   ]
+  },
+  "turns_aisling": 15
+ },
+ {
+  "id": "B00020",
+  "side": "attacker",
+  "role": "rally",
+  "alliance": "191",
+  "state": "191",
+  "name": "",
+  "coords": "X:602 Y:606",
+  "time": "2026-10-10 20:31:22",
+  "caps": "Hank/Ursar/Viveca",
+  "lancer_cap": "Ursar",
+  "won": false,
+  "troops": 1742720,
+  "surv_pct": 0.0,
+  "enemy_cas": 538990,
+  "enemy_kills": 188658,
+  "form": "50-11-39",
+  "lancer_count": 198991,
+  "tier": 11.43,
+  "t12": "7/7/7",
+  "pet_atk": "10",
+  "widgets": {
+   "Rally Attack": "15",
+   "Rally Lethality": "15",
+   "Defender Defense": "0",
+   "Defender Lethality": "0"
+  },
+  "own_edge": 0.701,
+  "panel_I": {
+   "Attack": 4202.3,
+   "Defense": 3514.1,
+   "Lethality": 3207.7,
+   "Health": 2877.1
+  },
+  "panel_L": {
+   "Attack": 4386.1,
+   "Defense": 3666.3,
+   "Lethality": 3181.9,
+   "Health": 2860.9
+  },
+  "panel_M": {
+   "Attack": 4237.3,
+   "Defense": 3542.1,
+   "Lethality": 3220.7,
+   "Health": 2888.8
+  },
+  "lan_over_inf": {
+   "Attack": 1.043,
+   "Defense": 1.042,
+   "Lethality": 0.992,
+   "Health": 0.995
+  },
+  "lancer_skills": {
+   "S1": [
+    "1",
+    "0"
+   ],
+   "S2": [
+    "5",
+    "0"
+   ],
+   "S3": [
+    "4",
+    "15856"
+   ]
+  },
+  "all_skills": {
+   "Hank1": [
+    "1",
+    "0"
+   ],
+   "Hank2": [
+    "2",
+    "0"
+   ],
+   "Hank3": [
+    "2",
+    "0"
+   ],
+   "Ursar1": [
+    "1",
+    "0"
+   ],
+   "Ursar2": [
+    "5",
+    "0"
+   ],
+   "Ursar3": [
+    "4",
+    "15856"
+   ],
+   "Viveca1": [
+    "1",
+    "0"
+   ],
+   "Viveca2": [
+    "1",
+    "38995"
+   ],
+   "Viveca3": [
+    "1",
+    "0"
+   ]
+  },
+  "lancer_troop": {
+   "Ambusher": null,
+   "Crystal Lance": null,
+   "Meridian Phalanx": null
+  },
+  "lancer_rows_visible": [
+   60461.0,
+   0.0,
+   15071.0
+  ],
+  "visible_rows": {
+   "Infantry": [
+    302305.0,
+    0.0,
+    4450.0
+   ],
+   "Lancer": [
+    60461.0,
+    0.0,
+    15071.0
+   ],
+   "Marksman": [
+    241844.0,
+    0.0,
+    44304.0
+   ]
+  },
+  "turns_aisling": 9
+ },
+ {
+  "id": "B00020",
+  "side": "defender",
+  "role": "garrison",
+  "alliance": "KRS",
+  "state": "182",
+  "name": "[KRS]솔찬이",
+  "coords": "X:598 Y:592",
+  "time": "2026-10-10 20:31:22",
+  "caps": "Seigel/Karol/Aisling",
+  "lancer_cap": "Karol",
+  "won": true,
+  "troops": 1385685,
+  "surv_pct": 61.1,
+  "enemy_cas": 1742720,
+  "enemy_kills": 609966,
+  "form": "53-5-42",
+  "lancer_count": 71289,
+  "tier": 11.78,
+  "t12": "24/6/24",
+  "pet_atk": "10",
+  "widgets": {
+   "Rally Attack": "0",
+   "Rally Lethality": "0",
+   "Defender Defense": "15",
+   "Defender Lethality": "15"
+  },
+  "own_edge": 1.427,
+  "panel_I": {
+   "Attack": 4222.7,
+   "Defense": 4373.4,
+   "Lethality": 3634.6,
+   "Health": 3259.3
+  },
+  "panel_L": {
+   "Attack": 3278.7,
+   "Defense": 3401.4,
+   "Lethality": 3206.1,
+   "Health": 2860.8
+  },
+  "panel_M": {
+   "Attack": 4038.6,
+   "Defense": 4182.7,
+   "Lethality": 3456.8,
+   "Health": 3086.2
+  },
+  "lan_over_inf": {
+   "Attack": 0.782,
+   "Defense": 0.783,
+   "Lethality": 0.885,
+   "Health": 0.881
+  },
+  "lancer_skills": {
+   "S1": [
+    "1",
+    "0"
+   ],
+   "S2": [
+    "1",
+    "0"
+   ],
+   "S3": [
+    "1",
+    "0"
+   ]
+  },
+  "all_skills": {
+   "Seigel1": [
+    "1",
+    "0"
+   ],
+   "Seigel2": [
+    "1",
+    "0"
+   ],
+   "Seigel3": [
+    "1",
+    "0"
+   ],
+   "Karol1": [
+    "1",
+    "0"
+   ],
+   "Karol2": [
+    "1",
+    "0"
+   ],
+   "Karol3": [
+    "1",
+    "0"
+   ],
+   "Aisling1": [
+    "1",
+    "0"
+   ],
+   "Aisling2": [
+    "3",
+    "0"
+   ],
+   "Aisling3": [
+    "3",
+    "252104"
+   ]
+  },
+  "lancer_troop": {
+   "Ambusher": null,
+   "Crystal Lance": null,
+   "Meridian Phalanx": null
+  },
+  "lancer_rows_visible": null,
+  "visible_rows": {
+   "Infantry": [
+    149876.0,
+    79499.0,
+    7669.0
+   ],
+   "Marksman": [
+    120898.0,
+    91680.0,
+    112071.0
+   ]
+  },
+  "turns_aisling": 9
+ },
+ {
+  "id": "B00021",
+  "side": "attacker",
+  "role": "rally",
+  "alliance": "191",
+  "state": "191",
+  "name": "",
+  "coords": "X:600 Y:606",
+  "time": "2026-10-10 20:17:56",
+  "caps": "Hank/Estrella/Viveca",
+  "lancer_cap": "Estrella",
+  "won": false,
+  "troops": 1584820,
+  "surv_pct": 0.0,
+  "enemy_cas": 330404,
+  "enemy_kills": 115654,
+  "form": "50-10-40",
+  "lancer_count": 158482,
+  "tier": 11.36,
+  "t12": "3/3/9",
+  "pet_atk": "0",
+  "widgets": {
+   "Rally Lethality": "15",
+   "Defender Defense": "0",
+   "Defender Lethality": "0"
+  },
+  "own_edge": 0.323,
+  "panel_I": {
+   "Attack": 3502.8,
+   "Defense": 3200.7,
+   "Lethality": 2802.0,
+   "Health": 2470.3
+  },
+  "panel_L": {
+   "Attack": 3418.6,
+   "Defense": 3168.2,
+   "Lethality": 2708.2,
+   "Health": 2397.0
+  },
+  "panel_M": {
+   "Attack": 3472.6,
+   "Defense": 3171.9,
+   "Lethality": 2725.1,
+   "Health": 2407.4
+  },
+  "lan_over_inf": {
+   "Attack": 0.977,
+   "Defense": 0.99,
+   "Lethality": 0.968,
+   "Health": 0.971
+  },
+  "lancer_skills": {
+   "S1": [
+    "1",
+    "0"
+   ],
+   "S2": [
+    "1",
+    "0"
+   ],
+   "S3": [
+    "1",
+    "0"
+   ]
+  },
+  "all_skills": {
+   "Hank1": [
+    "1",
+    "0"
+   ],
+   "Hank2": [
+    "4",
+    "0"
+   ],
+   "Hank3": [
+    "5",
+    "0"
+   ],
+   "Estrella1": [
+    "1",
+    "0"
+   ],
+   "Estrella2": [
+    "1",
+    "0"
+   ],
+   "Estrella3": [
+    "1",
+    "0"
+   ],
+   "Viveca1": [
+    "1",
+    "0"
+   ],
+   "Viveca2": [
+    "3",
+    "41003"
+   ],
+   "Viveca3": [
+    "1",
+    "0"
+   ]
+  },
+  "lancer_troop": {
+   "Ambusher": null,
+   "Crystal Lance": null,
+   "Meridian Phalanx": null
+  },
+  "lancer_rows_visible": [
+   42417.0,
+   0.0,
+   2361.0
+  ],
+  "visible_rows": {
+   "Infantry": [
+    212085.0,
+    0.0,
+    2661.0
+   ],
+   "Lancer": [
+    42417.0,
+    0.0,
+    2361.0
+   ],
+   "Marksman": [
+    169668.0,
+    0.0,
+    23869.0
+   ]
+  },
+  "turns_aisling": 21
+ },
+ {
+  "id": "B00021",
+  "side": "defender",
+  "role": "garrison",
+  "alliance": "KRS",
+  "state": "182",
+  "name": "[KRS]솔찬이",
+  "coords": "X:598 Y:592",
+  "time": "2026-10-10 20:17:56",
+  "caps": "Seigel/Karol/Aisling",
+  "lancer_cap": "Karol",
+  "won": true,
+  "troops": 834307,
+  "surv_pct": 60.4,
+  "enemy_cas": 1584820,
+  "enemy_kills": 554696,
+  "form": "70-0-30",
+  "lancer_count": 0,
+  "tier": 11.9,
+  "t12": "24/0/24",
+  "pet_atk": "10",
+  "widgets": {
+   "Rally Lethality": "0",
+   "Defender Defense": "15",
+   "Defender Lethality": "15"
+  },
+  "own_edge": 3.092,
+  "panel_I": {
+   "Attack": 4222.7,
+   "Defense": 4746.2,
+   "Lethality": 3829.7,
+   "Health": 3427.3
+  },
+  "panel_L": {
+   "Attack": 3062.0,
+   "Defense": 3451.5,
+   "Lethality": 2520.8,
+   "Health": 2235.7
+  },
+  "panel_M": {
+   "Attack": 4038.6,
+   "Defense": 4539.5,
+   "Lethality": 3642.6,
+   "Health": 3245.5
+  },
+  "lan_over_inf": {
+   "Attack": 0.731,
+   "Defense": 0.733,
+   "Lethality": 0.667,
+   "Health": 0.662
+  },
+  "lancer_skills": {
+   "S1": [
+    "1",
+    "0"
+   ],
+   "S2": [
+    "1",
+    "0"
+   ],
+   "S3": [
+    "1",
+    "0"
+   ]
+  },
+  "all_skills": {
+   "Seigel1": [
+    "1",
+    "0"
+   ],
+   "Seigel2": [
+    "1",
+    "0"
+   ],
+   "Seigel3": [
+    "1",
+    "0"
+   ],
+   "Karol1": [
+    "1",
+    "0"
+   ],
+   "Karol2": [
+    "1",
+    "0"
+   ],
+   "Karol3": [
+    "1",
+    "0"
+   ],
+   "Aisling1": [
+    "1",
+    "0"
+   ],
+   "Aisling2": [
+    "7",
+    "0"
+   ],
+   "Aisling3": [
+    "7",
+    "297979"
+   ]
+  },
+  "lancer_troop": {
+   "Ambusher": null,
+   "Crystal Lance": null,
+   "Meridian Phalanx": null
+  },
+  "lancer_rows_visible": null,
+  "visible_rows": {
+   "Infantry": [
+    266683.0,
+    173039.0,
+    23294.0
+   ],
+   "Marksman": [
+    64920.0,
+    32278.0,
+    133240.0
+   ]
+  },
+  "turns_aisling": 21
+ },
+ {
+  "id": "B00022",
+  "side": "attacker",
+  "role": "rally",
+  "alliance": "KRS",
+  "state": "182",
+  "name": "",
+  "coords": "X:600 Y:592",
+  "time": "2026-10-10 23:20:25",
+  "caps": "Seigel/Karol/Aisling",
+  "lancer_cap": "Karol",
+  "won": true,
+  "troops": 1855468,
+  "surv_pct": 57.5,
+  "enemy_cas": 1498672,
+  "enemy_kills": 524549,
+  "form": "53-12-35",
+  "lancer_count": 223260,
+  "tier": 11.93,
+  "t12": "14/10/13",
+  "pet_atk": "10",
+  "widgets": {
+   "Rally Attack": "15",
+   "Defender Attack": "0",
+   "Defender Defense": "0",
+   "Defender Lethality": "0"
+  },
+  "own_edge": 0.772,
+  "panel_I": {
+   "Attack": 4602.1,
+   "Defense": 3839.5,
+   "Lethality": 3350.4,
+   "Health": 3393.7
+  },
+  "panel_L": {
+   "Attack": 3761.7,
+   "Defense": 3149.0,
+   "Lethality": 3064.4,
+   "Health": 3103.4
+  },
+  "panel_M": {
+   "Attack": 4590.1,
+   "Defense": 3829.5,
+   "Lethality": 3281.5,
+   "Health": 3317.6
+  },
+  "lan_over_inf": {
+   "Attack": 0.821,
+   "Defense": 0.825,
+   "Lethality": 0.917,
+   "Health": 0.917
+  },
+  "lancer_skills": {
+   "S1": [
+    "1",
+    "0"
+   ],
+   "S2": [
+    "1",
+    "0"
+   ],
+   "S3": [
+    "1",
+    "0"
+   ]
+  },
+  "all_skills": {
+   "Seigel1": [
+    "1",
+    "0"
+   ],
+   "Seigel2": [
+    "1",
+    "0"
+   ],
+   "Seigel3": [
+    "1",
+    "0"
+   ],
+   "Karol1": [
+    "1",
+    "0"
+   ],
+   "Karol2": [
+    "1",
+    "0"
+   ],
+   "Karol3": [
+    "1",
+    "0"
+   ],
+   "Aisling1": [
+    "1",
+    "0"
+   ],
+   "Aisling2": [
+    "14",
+    "0"
+   ],
+   "Aisling3": [
+    "14",
+    "185441"
+   ]
+  },
+  "lancer_troop": {
+   "Ambusher": null,
+   "Crystal Lance": null,
+   "Meridian Phalanx": null
+  },
+  "lancer_rows_visible": [
+   97690.0,
+   18728.0,
+   21985.0
+  ],
+  "visible_rows": {
+   "Infantry": [
+    369179.0,
+    221487.0,
+    13095.0
+   ],
+   "Lancer": [
+    97690.0,
+    18728.0,
+    21985.0
+   ],
+   "Marksman": [
+    314227.0,
+    210224.0,
+    209088.0
+   ]
+  },
+  "turns_aisling": 42
+ },
+ {
+  "id": "B00022",
+  "side": "defender",
+  "role": "garrison",
+  "alliance": "RFJ",
+  "state": "191",
+  "name": "[RFJ]童虎Marty 191",
+  "coords": "X:592 Y:596",
+  "time": "2026-10-10 23:20:25",
+  "caps": "Seigel/Estrella/Aisling",
+  "lancer_cap": "Estrella",
+  "won": false,
+  "troops": 1498672,
+  "surv_pct": 0.0,
+  "enemy_cas": 788633,
+  "enemy_kills": 276032,
+  "form": "64-10-27",
+  "lancer_count": 142934,
+  "tier": 12.0,
+  "t12": "24/21/24",
+  "pet_atk": "10",
+  "widgets": {
+   "Rally Attack": "0",
+   "Defender Attack": "15",
+   "Defender Defense": "15",
+   "Defender Lethality": "15"
+  },
+  "own_edge": 1.295,
+  "panel_I": {
+   "Attack": 4776.9,
+   "Defense": 4480.4,
+   "Lethality": 3684.4,
+   "Health": 3418.8
+  },
+  "panel_L": {
+   "Attack": 4417.3,
+   "Defense": 4055.8,
+   "Lethality": 3520.3,
+   "Health": 3156.1
+  },
+  "panel_M": {
+   "Attack": 4616.2,
+   "Defense": 4255.1,
+   "Lethality": 3618.9,
+   "Health": 3242.1
+  },
+  "lan_over_inf": {
+   "Attack": 0.926,
+   "Defense": 0.907,
+   "Lethality": 0.957,
+   "Health": 0.925
+  },
+  "lancer_skills": {
+   "S1": [
+    "1",
+    "0"
+   ],
+   "S2": [
+    "1",
+    "0"
+   ],
+   "S3": [
+    "1",
+    "0"
+   ]
+  },
+  "all_skills": {
+   "Seigel1": [
+    "1",
+    "0"
+   ],
+   "Seigel2": [
+    "1",
+    "0"
+   ],
+   "Seigel3": [
+    "1",
+    "0"
+   ],
+   "Estrella1": [
+    "1",
+    "0"
+   ],
+   "Estrella2": [
+    "1",
+    "0"
+   ],
+   "Estrella3": [
+    "1",
+    "0"
+   ],
+   "Aisling1": [
+    "1",
+    "0"
+   ],
+   "Aisling2": [
+    "14",
+    "0"
+   ],
+   "Aisling3": [
+    "6",
+    "141078"
+   ]
+  },
+  "lancer_troop": {
+   "Ambusher": null,
+   "Crystal Lance": null,
+   "Meridian Phalanx": null
+  },
+  "lancer_rows_visible": [
+   22568.0,
+   0.0,
+   2514.0
+  ],
+  "visible_rows": {
+   "Infantry": [
+    338462.0,
+    0.0,
+    15064.0
+   ],
+   "Marksman": [
+    83574.0,
+    0.0,
+    45118.0
+   ],
+   "Lancer": [
+    22568.0,
+    0.0,
+    2514.0
+   ]
+  },
+  "turns_aisling": 42
+ },
+ {
+  "id": "B00023",
+  "side": "attacker",
+  "role": "rally",
+  "alliance": "KRS",
+  "state": "182",
+  "name": "",
+  "coords": "X:600 Y:592",
+  "time": "2026-10-10 23:34:18",
+  "caps": "Seigel/Karol/Aisling",
+  "lancer_cap": "Karol",
+  "won": true,
+  "troops": 1855468,
+  "surv_pct": 58.5,
+  "enemy_cas": 1849516,
+  "enemy_kills": 647343,
+  "form": "53-7-40",
+  "lancer_count": 124494,
+  "tier": 11.94,
+  "t12": "22/21/21",
+  "pet_atk": "10",
+  "widgets": {
+   "Rally Attack": "15",
+   "Defender Attack": "0",
+   "Defender Defense": "0",
+   "Defender Lethality": "0"
+  },
+  "own_edge": 0.772,
+  "panel_I": {
+   "Attack": 4602.1,
+   "Defense": 3839.5,
+   "Lethality": 3350.4,
+   "Health": 3393.7
+  },
+  "panel_L": {
+   "Attack": 3761.7,
+   "Defense": 3149.0,
+   "Lethality": 3064.4,
+   "Health": 3103.4
+  },
+  "panel_M": {
+   "Attack": 4590.1,
+   "Defense": 3829.5,
+   "Lethality": 3281.5,
+   "Health": 3317.6
+  },
+  "lan_over_inf": {
+   "Attack": 0.821,
+   "Defense": 0.825,
+   "Lethality": 0.917,
+   "Health": 0.917
+  },
+  "lancer_skills": {
+   "S1": [
+    "1",
+    "0"
+   ],
+   "S2": [
+    "1",
+    "0"
+   ],
+   "S3": [
+    "1",
+    "0"
+   ]
+  },
+  "all_skills": {
+   "Seigel1": [
+    "1",
+    "0"
+   ],
+   "Seigel2": [
+    "1",
+    "0"
+   ],
+   "Seigel3": [
+    "1",
+    "0"
+   ],
+   "Karol1": [
+    "1",
+    "0"
+   ],
+   "Karol2": [
+    "1",
+    "0"
+   ],
+   "Karol3": [
+    "1",
+    "0"
+   ],
+   "Aisling1": [
+    "1",
+    "0"
+   ],
+   "Aisling2": [
+    "20",
+    "0"
+   ],
+   "Aisling3": [
+    "20",
+    "227797"
+   ]
+  },
+  "lancer_troop": {
+   "Ambusher": null,
+   "Crystal Lance": null,
+   "Meridian Phalanx": null
+  },
+  "lancer_rows_visible": [
+   66590.0,
+   0.0,
+   3523.0
+  ],
+  "visible_rows": {
+   "Infantry": [
+    381936.0,
+    198717.0,
+    15697.0
+   ],
+   "Lancer": [
+    66590.0,
+    0.0,
+    3523.0
+   ],
+   "Marksman": [
+    254261.0,
+    195618.0,
+    202526.0
+   ]
+  },
+  "turns_aisling": 60
+ },
+ {
+  "id": "B00023",
+  "side": "defender",
+  "role": "garrison",
+  "alliance": "RFJ",
+  "state": "191",
+  "name": "[RFJ]童虎Marty 191",
+  "coords": "X:592 Y:596",
+  "time": "2026-10-10 23:34:18",
+  "caps": "Seigel/Estrella/Aisling",
+  "lancer_cap": "Estrella",
+  "won": false,
+  "troops": 1849516,
+  "surv_pct": 0.0,
+  "enemy_cas": 770350,
+  "enemy_kills": 269634,
+  "form": "71-7-23",
+  "lancer_count": 126075,
+  "tier": 12.0,
+  "t12": "24/24/24",
+  "pet_atk": "10",
+  "widgets": {
+   "Rally Attack": "0",
+   "Defender Attack": "15",
+   "Defender Defense": "15",
+   "Defender Lethality": "15"
+  },
+  "own_edge": 1.295,
+  "panel_I": {
+   "Attack": 4776.9,
+   "Defense": 4480.4,
+   "Lethality": 3684.4,
+   "Health": 3418.8
+  },
+  "panel_L": {
+   "Attack": 4417.3,
+   "Defense": 4055.8,
+   "Lethality": 3520.3,
+   "Health": 3156.1
+  },
+  "panel_M": {
+   "Attack": 4616.2,
+   "Defense": 4255.1,
+   "Lethality": 3618.9,
+   "Health": 3242.1
+  },
+  "lan_over_inf": {
+   "Attack": 0.926,
+   "Defense": 0.907,
+   "Lethality": 0.957,
+   "Health": 0.925
+  },
+  "lancer_skills": {
+   "S1": [
+    "1",
+    "0"
+   ],
+   "S2": [
+    "1",
+    "0"
+   ],
+   "S3": [
+    "1",
+    "0"
+   ]
+  },
+  "all_skills": {
+   "Seigel1": [
+    "1",
+    "0"
+   ],
+   "Seigel2": [
+    "1",
+    "0"
+   ],
+   "Seigel3": [
+    "1",
+    "0"
+   ],
+   "Estrella1": [
+    "1",
+    "0"
+   ],
+   "Estrella2": [
+    "1",
+    "0"
+   ],
+   "Estrella3": [
+    "1",
+    "0"
+   ],
+   "Aisling1": [
+    "1",
+    "0"
+   ],
+   "Aisling2": [
+    "20",
+    "0"
+   ],
+   "Aisling3": [
+    "7",
+    "108618"
+   ]
+  },
+  "lancer_troop": {
+   "Ambusher": null,
+   "Crystal Lance": null,
+   "Meridian Phalanx": null
+  },
+  "lancer_rows_visible": [
+   11224.0,
+   0.0,
+   846.0
+  ],
+  "visible_rows": {
+   "Infantry": [
+    411221.0,
+    0.0,
+    17967.0
+   ],
+   "Lancer": [
+    11224.0,
+    0.0,
+    846.0
+   ],
+   "Marksman": [
+    51914.0,
+    0.0,
+    25270.0
+   ]
+  },
+  "turns_aisling": 60
+ },
+ {
+  "id": "B00024",
+  "side": "attacker",
+  "role": "rally",
+  "alliance": "KRS",
+  "state": "182",
+  "name": "",
+  "coords": "X:600 Y:592",
+  "time": "2026-10-10 23:45:46",
+  "caps": "Seigel/Karol/Aisling",
+  "lancer_cap": "Karol",
+  "won": true,
+  "troops": 1855468,
+  "surv_pct": 50.7,
+  "enemy_cas": 1808407,
+  "enemy_kills": 632956,
+  "form": "54-2-43",
+  "lancer_count": 42399,
+  "tier": 12.0,
+  "t12": "22/21/21",
+  "pet_atk": "10",
+  "widgets": {
+   "Rally Attack": "15",
+   "Defender Defense": "0",
+   "Defender Lethality": "0"
+  },
+  "own_edge": 0.772,
+  "panel_I": {
+   "Attack": 4602.1,
+   "Defense": 3839.5,
+   "Lethality": 3350.4,
+   "Health": 3393.7
+  },
+  "panel_L": {
+   "Attack": 3761.7,
+   "Defense": 3149.0,
+   "Lethality": 3064.4,
+   "Health": 3103.4
+  },
+  "panel_M": {
+   "Attack": 4590.1,
+   "Defense": 3829.5,
+   "Lethality": 3281.5,
+   "Health": 3317.6
+  },
+  "lan_over_inf": {
+   "Attack": 0.821,
+   "Defense": 0.825,
+   "Lethality": 0.917,
+   "Health": 0.917
+  },
+  "lancer_skills": {
+   "S1": [
+    "1",
+    "0"
+   ],
+   "S2": [
+    "1",
+    "0"
+   ],
+   "S3": [
+    "1",
+    "0"
+   ]
+  },
+  "all_skills": {
+   "Seigel1": [
+    "1",
+    "0"
+   ],
+   "Seigel2": [
+    "1",
+    "0"
+   ],
+   "Seigel3": [
+    "1",
+    "0"
+   ],
+   "Karol1": [
+    "1",
+    "0"
+   ],
+   "Karol2": [
+    "1",
+    "0"
+   ],
+   "Karol3": [
+    "1",
+    "0"
+   ],
+   "Aisling1": [
+    "1",
+    "0"
+   ],
+   "Aisling2": [
+    "16",
+    "0"
+   ],
+   "Aisling3": [
+    "16",
+    "314993"
+   ]
+  },
+  "lancer_troop": {
+   "Ambusher": null,
+   "Crystal Lance": null,
+   "Meridian Phalanx": null
+  },
+  "lancer_rows_visible": [
+   6836.0,
+   0.0,
+   186.0
+  ],
+  "visible_rows": {
+   "Infantry": [
+    376030.0,
+    152982.0,
+    12119.0
+   ],
+   "Lancer": [
+    6836.0,
+    0.0,
+    186.0
+   ],
+   "Marksman": [
+    416311.0,
+    274349.0,
+    309605.0
+   ]
+  },
+  "turns_aisling": 48
+ },
+ {
+  "id": "B00024",
+  "side": "defender",
+  "role": "garrison",
+  "alliance": "RFJ",
+  "state": "191",
+  "name": "[RFJ]童虎Marty 191",
+  "coords": "X:592 Y:596",
+  "time": "2026-10-10 23:45:46",
+  "caps": "Seigel/Estrella/Aisling",
+  "lancer_cap": "Estrella",
+  "won": false,
+  "troops": 1808407,
+  "surv_pct": 0.0,
+  "enemy_cas": 914657,
+  "enemy_kills": 320141,
+  "form": "55-9-36",
+  "lancer_count": 164334,
+  "tier": 12.0,
+  "t12": "24/16/19",
+  "pet_atk": "10",
+  "widgets": {
+   "Rally Attack": "0",
+   "Defender Defense": "15",
+   "Defender Lethality": "15"
+  },
+  "own_edge": 1.295,
+  "panel_I": {
+   "Attack": 4776.9,
+   "Defense": 4480.4,
+   "Lethality": 3684.4,
+   "Health": 3418.8
+  },
+  "panel_L": {
+   "Attack": 4417.3,
+   "Defense": 4055.8,
+   "Lethality": 3520.3,
+   "Health": 3156.1
+  },
+  "panel_M": {
+   "Attack": 4616.2,
+   "Defense": 4255.1,
+   "Lethality": 3618.9,
+   "Health": 3242.1
+  },
+  "lan_over_inf": {
+   "Attack": 0.926,
+   "Defense": 0.907,
+   "Lethality": 0.957,
+   "Health": 0.925
+  },
+  "lancer_skills": {
+   "S1": [
+    "1",
+    "0"
+   ],
+   "S2": [
+    "1",
+    "0"
+   ],
+   "S3": [
+    "1",
+    "0"
+   ]
+  },
+  "all_skills": {
+   "Seigel1": [
+    "1",
+    "0"
+   ],
+   "Seigel2": [
+    "1",
+    "0"
+   ],
+   "Seigel3": [
+    "1",
+    "0"
+   ],
+   "Estrella1": [
+    "1",
+    "0"
+   ],
+   "Estrella2": [
+    "1",
+    "0"
+   ],
+   "Estrella3": [
+    "1",
+    "0"
+   ],
+   "Aisling1": [
+    "1",
+    "0"
+   ],
+   "Aisling2": [
+    "16",
+    "0"
+   ],
+   "Aisling3": [
+    "9",
+    "122938"
+   ]
+  },
+  "lancer_troop": {
+   "Ambusher": null,
+   "Crystal Lance": null,
+   "Meridian Phalanx": null
+  },
+  "lancer_rows_visible": [
+   4186.0,
+   0.0,
+   288.0
+  ],
+  "visible_rows": {
+   "Infantry": [
+    400720.0,
+    0.0,
+    14676.0
+   ],
+   "Marksman": [
+    149626.0,
+    0.0,
+    63415.0
+   ],
+   "Lancer": [
+    4186.0,
+    0.0,
+    288.0
+   ]
+  },
+  "turns_aisling": 48
+ },
+ {
+  "id": "B00025",
+  "side": "attacker",
+  "role": "rally",
+  "alliance": "KRS",
+  "state": "182",
+  "name": "",
+  "coords": "X:600 Y:592",
+  "time": "2026-10-10 23:53:19",
+  "caps": "Seigel/Karol/Aisling",
+  "lancer_cap": "Karol",
+  "won": true,
+  "troops": 1855468,
+  "surv_pct": 57.6,
+  "enemy_cas": 1849516,
+  "enemy_kills": 647341,
+  "form": "55-7-38",
+  "lancer_count": 130236,
+  "tier": 11.99,
+  "t12": "22/18/18",
+  "pet_atk": "10",
+  "widgets": {
+   "Rally Attack": "15",
+   "Defender Attack": "0",
+   "Defender Defense": "0",
+   "Defender Lethality": "0"
+  },
+  "own_edge": 0.772,
+  "panel_I": {
+   "Attack": 4602.1,
+   "Defense": 3839.5,
+   "Lethality": 3350.4,
+   "Health": 3393.7
+  },
+  "panel_L": {
+   "Attack": 3761.7,
+   "Defense": 3149.0,
+   "Lethality": 3064.4,
+   "Health": 3103.4
+  },
+  "panel_M": {
+   "Attack": 4590.1,
+   "Defense": 3829.5,
+   "Lethality": 3281.5,
+   "Health": 3317.6
+  },
+  "lan_over_inf": {
+   "Attack": 0.821,
+   "Defense": 0.825,
+   "Lethality": 0.917,
+   "Health": 0.917
+  },
+  "lancer_skills": {
+   "S1": [
+    "1",
+    "0"
+   ],
+   "S2": [
+    "1",
+    "0"
+   ],
+   "S3": [
+    "1",
+    "0"
+   ]
+  },
+  "all_skills": {
+   "Seigel1": [
+    "1",
+    "0"
+   ],
+   "Seigel2": [
+    "1",
+    "0"
+   ],
+   "Seigel3": [
+    "1",
+    "0"
+   ],
+   "Karol1": [
+    "1",
+    "0"
+   ],
+   "Karol2": [
+    "1",
+    "0"
+   ],
+   "Karol3": [
+    "1",
+    "0"
+   ],
+   "Aisling1": [
+    "1",
+    "0"
+   ],
+   "Aisling2": [
+    "20",
+    "0"
+   ],
+   "Aisling3": [
+    "20",
+    "182961"
+   ]
+  },
+  "lancer_troop": {
+   "Ambusher": null,
+   "Crystal Lance": null,
+   "Meridian Phalanx": null
+  },
+  "lancer_rows_visible": [
+   74673.0,
+   0.0,
+   12230.0
+  ],
+  "visible_rows": {
+   "Infantry": [
+    390718.0,
+    227188.0,
+    18732.0
+   ],
+   "Lancer": [
+    74673.0,
+    0.0,
+    12230.0
+   ],
+   "Marksman": [
+    285393.0,
+    192855.0,
+    235070.0
+   ]
+  },
+  "turns_aisling": 60
+ },
+ {
+  "id": "B00025",
+  "side": "defender",
+  "role": "garrison",
+  "alliance": "RFJ",
+  "state": "191",
+  "name": "[RFJ]童虎Marty 191",
+  "coords": "X:592 Y:596",
+  "time": "2026-10-10 23:53:19",
+  "caps": "Seigel/Estrella/Aisling",
+  "lancer_cap": "Estrella",
+  "won": false,
+  "troops": 1849516,
+  "surv_pct": 0.0,
+  "enemy_cas": 786274,
+  "enemy_kills": 275208,
+  "form": "77-4-19",
+  "lancer_count": 79874,
+  "tier": 11.98,
+  "t12": "24/10/20",
+  "pet_atk": "10",
+  "widgets": {
+   "Rally Attack": "0",
+   "Defender Attack": "15",
+   "Defender Defense": "15",
+   "Defender Lethality": "15"
+  },
+  "own_edge": 1.295,
+  "panel_I": {
+   "Attack": 4776.9,
+   "Defense": 4480.4,
+   "Lethality": 3684.4,
+   "Health": 3418.8
+  },
+  "panel_L": {
+   "Attack": 4417.3,
+   "Defense": 4055.8,
+   "Lethality": 3520.3,
+   "Health": 3156.1
+  },
+  "panel_M": {
+   "Attack": 4616.2,
+   "Defense": 4255.1,
+   "Lethality": 3618.9,
+   "Health": 3242.1
+  },
+  "lan_over_inf": {
+   "Attack": 0.926,
+   "Defense": 0.907,
+   "Lethality": 0.957,
+   "Health": 0.925
+  },
+  "lancer_skills": {
+   "S1": [
+    "1",
+    "0"
+   ],
+   "S2": [
+    "1",
+    "0"
+   ],
+   "S3": [
+    "1",
+    "0"
+   ]
+  },
+  "all_skills": {
+   "Seigel1": [
+    "1",
+    "0"
+   ],
+   "Seigel2": [
+    "1",
+    "0"
+   ],
+   "Seigel3": [
+    "1",
+    "0"
+   ],
+   "Estrella1": [
+    "1",
+    "0"
+   ],
+   "Estrella2": [
+    "1",
+    "0"
+   ],
+   "Estrella3": [
+    "1",
+    "0"
+   ],
+   "Aisling1": [
+    "1",
+    "0"
+   ],
+   "Aisling2": [
+    "20",
+    "0"
+   ],
+   "Aisling3": [
+    "6",
+    "113656"
+   ]
+  },
+  "lancer_troop": {
+   "Ambusher": null,
+   "Crystal Lance": null,
+   "Meridian Phalanx": null
+  },
+  "lancer_rows_visible": [
+   1911.0,
+   0.0,
+   1018.0
+  ],
+  "visible_rows": {
+   "Infantry": [
+    575288.0,
+    0.0,
+    27339.0
+   ],
+   "Lancer": [
+    1911.0,
+    0.0,
+    1018.0
+   ],
+   "Marksman": [
+    1943.0,
+    0.0,
+    1036.0
+   ]
+  },
+  "turns_aisling": 60
+ },
+ {
+  "id": "B00026",
+  "side": "attacker",
+  "role": "rally",
+  "alliance": "KRS",
+  "state": "182",
+  "name": "",
+  "coords": "X:600 Y:592",
+  "time": "2026-10-11 00:00:10",
+  "caps": "Seigel/Karol/Aisling",
+  "lancer_cap": "Karol",
+  "won": true,
+  "troops": 1855468,
+  "surv_pct": 54.9,
+  "enemy_cas": 1849516,
+  "enemy_kills": 647339,
+  "form": "53-5-42",
+  "lancer_count": 87578,
+  "tier": 12.0,
+  "t12": "24/21/24",
+  "pet_atk": "10",
+  "widgets": {
+   "Rally Attack": "15",
+   "Defender Attack": "0",
+   "Defender Defense": "0",
+   "Defender Lethality": "0"
+  },
+  "own_edge": 0.772,
+  "panel_I": {
+   "Attack": 4602.1,
+   "Defense": 3839.5,
+   "Lethality": 3350.4,
+   "Health": 3393.7
+  },
+  "panel_L": {
+   "Attack": 3761.7,
+   "Defense": 3149.0,
+   "Lethality": 3064.4,
+   "Health": 3103.4
+  },
+  "panel_M": {
+   "Attack": 4590.1,
+   "Defense": 3829.5,
+   "Lethality": 3281.5,
+   "Health": 3317.6
+  },
+  "lan_over_inf": {
+   "Attack": 0.821,
+   "Defense": 0.825,
+   "Lethality": 0.917,
+   "Health": 0.917
+  },
+  "lancer_skills": {
+   "S1": [
+    "1",
+    "0"
+   ],
+   "S2": [
+    "1",
+    "0"
+   ],
+   "S3": [
+    "1",
+    "0"
+   ]
+  },
+  "all_skills": {
+   "Seigel1": [
+    "1",
+    "0"
+   ],
+   "Seigel2": [
+    "1",
+    "0"
+   ],
+   "Seigel3": [
+    "1",
+    "0"
+   ],
+   "Karol1": [
+    "1",
+    "0"
+   ],
+   "Karol2": [
+    "1",
+    "0"
+   ],
+   "Karol3": [
+    "1",
+    "0"
+   ],
+   "Aisling1": [
+    "1",
+    "0"
+   ],
+   "Aisling2": [
+    "23",
+    "0"
+   ],
+   "Aisling3": [
+    "23",
+    "214270"
+   ]
+  },
+  "lancer_troop": {
+   "Ambusher": null,
+   "Crystal Lance": null,
+   "Meridian Phalanx": null
+  },
+  "lancer_rows_visible": [
+   53368.0,
+   0.0,
+   5212.0
+  ],
+  "visible_rows": {
+   "Infantry": [
+    398077.0,
+    190904.0,
+    14998.0
+   ],
+   "Lancer": [
+    53368.0,
+    0.0,
+    5212.0
+   ],
+   "Marksman": [
+    318463.0,
+    221825.0,
+    243826.0
+   ]
+  },
+  "turns_aisling": 69
+ },
+ {
+  "id": "B00026",
+  "side": "defender",
+  "role": "garrison",
+  "alliance": "RFJ",
+  "state": "191",
+  "name": "[RFJ]童虎Marty 191",
+  "coords": "X:592 Y:596",
+  "time": "2026-10-11 00:00:10",
+  "caps": "Seigel/Estrella/Aisling",
+  "lancer_cap": "Estrella",
+  "won": false,
+  "troops": 1849516,
+  "surv_pct": 0.0,
+  "enemy_cas": 837113,
+  "enemy_kills": 293001,
+  "form": "73-3-24",
+  "lancer_count": 58630,
+  "tier": 11.98,
+  "t12": "24/15/19",
+  "pet_atk": "10",
+  "widgets": {
+   "Rally Attack": "0",
+   "Defender Attack": "15",
+   "Defender Defense": "15",
+   "Defender Lethality": "15"
+  },
+  "own_edge": 1.295,
+  "panel_I": {
+   "Attack": 4776.9,
+   "Defense": 4480.4,
+   "Lethality": 3684.4,
+   "Health": 3418.8
+  },
+  "panel_L": {
+   "Attack": 4417.3,
+   "Defense": 4055.8,
+   "Lethality": 3520.3,
+   "Health": 3156.1
+  },
+  "panel_M": {
+   "Attack": 4616.2,
+   "Defense": 4255.1,
+   "Lethality": 3618.9,
+   "Health": 3242.1
+  },
+  "lan_over_inf": {
+   "Attack": 0.926,
+   "Defense": 0.907,
+   "Lethality": 0.957,
+   "Health": 0.925
+  },
+  "lancer_skills": {
+   "S1": [
+    "1",
+    "0"
+   ],
+   "S2": [
+    "1",
+    "0"
+   ],
+   "S3": [
+    "1",
+    "0"
+   ]
+  },
+  "all_skills": {
+   "Seigel1": [
+    "1",
+    "0"
+   ],
+   "Seigel2": [
+    "1",
+    "0"
+   ],
+   "Seigel3": [
+    "1",
+    "0"
+   ],
+   "Estrella1": [
+    "1",
+    "0"
+   ],
+   "Estrella2": [
+    "1",
+    "0"
+   ],
+   "Estrella3": [
+    "1",
+    "0"
+   ],
+   "Aisling1": [
+    "1",
+    "0"
+   ],
+   "Aisling2": [
+    "23",
+    "0"
+   ],
+   "Aisling3": [
+    "9",
+    "120798"
+   ]
+  },
+  "lancer_troop": {
+   "Ambusher": null,
+   "Crystal Lance": null,
+   "Meridian Phalanx": null
+  },
+  "lancer_rows_visible": [
+   24415.0,
+   0.0,
+   3003.0
+  ],
+  "visible_rows": {
+   "Infantry": [
+    471385.0,
+    0.0,
+    20782.0
+   ],
+   "Lancer": [
+    24415.0,
+    0.0,
+    3003.0
+   ],
+   "Marksman": [
+    36326.0,
+    0.0,
+    18794.0
+   ]
+  },
+  "turns_aisling": 69
+ }
+]

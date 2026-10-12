@@ -1,0 +1,50 @@
+{
+ "B00008:build": {
+  "as_is": 0.0,
+  "defk1": 0.305,
+  "defk1_K1": 0.505,
+  "defk1_K1_procsoff": 0.66
+ },
+ "B00008:tiles": {
+  "as_is": 0.0,
+  "defk1": 0.46,
+  "defk1_K1": 0.8,
+  "defk1_K1_procsoff": 0.75
+ },
+ "B00009:build": {
+  "as_is": 1.0,
+  "defk1": 0.0,
+  "defk1_K1": 0.0,
+  "defk1_K1_procsoff": 0.0
+ },
+ "B00009:tiles": {
+  "as_is": 1.0,
+  "defk1": 0.0,
+  "defk1_K1": 0.0,
+  "defk1_K1_procsoff": 0.0
+ },
+ "B00010:build": {
+  "as_is": 1.0,
+  "defk1": 1.0,
+  "defk1_K1": 1.0,
+  "defk1_K1_procsoff": 1.0
+ },
+ "B00010:tiles": {
+  "as_is": 1.0,
+  "defk1": 1.0,
+  "defk1_K1": 1.0,
+  "defk1_K1_procsoff": 1.0
+ },
+ "B00011:build": {
+  "as_is": 0.0,
+  "defk1": 0.99,
+  "defk1_K1": 1.0,
+  "defk1_K1_procsoff": 1.0
+ },
+ "B00011:tiles": {
+  "as_is": 0.0,
+  "defk1": 0.985,
+  "defk1_K1": 0.995,
+  "defk1_K1_procsoff": 1.0
+ }
+}

@@ -1,0 +1,3382 @@
+[
+ {
+  "id": "B00008",
+  "v": "A",
+  "real_frac": 0.0,
+  "median_turns_all": 7,
+  "median_turns_realwin": null,
+  "att_surv_mean": 0.6721091372763551,
+  "def_surv_mean": -5.662137425588298e-17,
+  "a_t12": null,
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 0,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 1.485,
+    "kills_per_firing": 6198.536045496547
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 2.035,
+    "kills_per_firing": 3290.441800002975
+   }
+  },
+  "api_check": 0.0
+ },
+ {
+  "id": "B00008",
+  "v": "B",
+  "real_frac": 0.495,
+  "median_turns_all": 7,
+  "median_turns_realwin": 7,
+  "att_surv_mean": 0.1036756719929247,
+  "def_surv_mean": 0.15854420692714075,
+  "a_t12": null,
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 0,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 1.5,
+    "kills_per_firing": 6507.734503636233
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 2.165,
+    "kills_per_firing": 8526.287018363748
+   }
+  }
+ },
+ {
+  "id": "B00008",
+  "v": "BL",
+  "real_frac": 0.55,
+  "median_turns_all": 9,
+  "median_turns_realwin": 9,
+  "att_surv_mean": 0.16315908039742466,
+  "def_surv_mean": 0.2164067589922334,
+  "a_t12": null,
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 0,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 1.915,
+    "kills_per_firing": 5149.947238694431
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 2.7,
+    "kills_per_firing": 6853.387996021908
+   }
+  }
+ },
+ {
+  "id": "B00008",
+  "v": "C",
+  "real_frac": 0.0,
+  "median_turns_all": 7,
+  "median_turns_realwin": null,
+  "att_surv_mean": 0.6946291384464044,
+  "def_surv_mean": -3.1086244689504386e-17,
+  "a_t12": {
+   "indomitable_wall": 8,
+   "meridian_phalanx": 3,
+   "starfire": 3
+  },
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 0,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 1.48,
+    "kills_per_firing": 6820.670630858154
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 2.02,
+    "kills_per_firing": 3149.4087422145803
+   }
+  }
+ },
+ {
+  "id": "B00008",
+  "v": "E",
+  "real_frac": 0.0,
+  "median_turns_all": 7,
+  "median_turns_realwin": null,
+  "att_surv_mean": 0.5933412292650047,
+  "def_surv_mean": 2.7755575615628915e-18,
+  "a_t12": null,
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 0,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 1.4,
+    "kills_per_firing": 41503.58196175612
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 1.985,
+    "kills_per_firing": 21893.964647788882
+   }
+  }
+ },
+ {
+  "id": "B00008",
+  "v": "L",
+  "real_frac": 0.0,
+  "median_turns_all": 8,
+  "median_turns_realwin": null,
+  "att_surv_mean": 0.7148830572187603,
+  "def_surv_mean": -6.106226635438361e-17,
+  "a_t12": null,
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 0,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 1.615,
+    "kills_per_firing": 6324.242551709284
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 2.215,
+    "kills_per_firing": 2828.422299117669
+   }
+  }
+ },
+ {
+  "id": "B00008",
+  "v": "Dr",
+  "real_frac": 0.77,
+  "median_turns_all": 17,
+  "median_turns_realwin": 17,
+  "att_surv_mean": 0.02626951118761867,
+  "def_surv_mean": 0.20256293796397212,
+  "a_t12": null,
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 0,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 3.59,
+    "kills_per_firing": 3370.2133915797535
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 5.285,
+    "kills_per_firing": 3875.0470235878493
+   }
+  }
+ },
+ {
+  "id": "B00008",
+  "v": "Dg",
+  "real_frac": 0.0,
+  "median_turns_all": 7,
+  "median_turns_realwin": null,
+  "att_surv_mean": 0.8750496557318354,
+  "def_surv_mean": -5.662137425588298e-17,
+  "a_t12": null,
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 0,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 1.485,
+    "kills_per_firing": 6198.536045496547
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 2.035,
+    "kills_per_firing": 1247.714274741118
+   }
+  }
+ },
+ {
+  "id": "B00008",
+  "v": "D",
+  "real_frac": 0.0,
+  "median_turns_all": 16,
+  "median_turns_realwin": null,
+  "att_surv_mean": 0.7232962190103339,
+  "def_surv_mean": 4.274358644806853e-17,
+  "a_t12": null,
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 0,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 3.315,
+    "kills_per_firing": 3551.1372705563786
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 4.95,
+    "kills_per_firing": 1164.7570695524762
+   }
+  }
+ },
+ {
+  "id": "B00008",
+  "v": "BC",
+  "real_frac": 0.36,
+  "median_turns_all": 7,
+  "median_turns_realwin": 8,
+  "att_surv_mean": 0.16910926227944356,
+  "def_surv_mean": 0.09373819052068594,
+  "a_t12": {
+   "indomitable_wall": 8,
+   "meridian_phalanx": 3,
+   "starfire": 3
+  },
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 0,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 1.535,
+    "kills_per_firing": 6901.119248803496
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 2.19,
+    "kills_per_firing": 7904.411176534352
+   }
+  }
+ },
+ {
+  "id": "B00008",
+  "v": "BE",
+  "real_frac": 0.865,
+  "median_turns_all": 6,
+  "median_turns_realwin": 6,
+  "att_surv_mean": 0.018490922184927917,
+  "def_surv_mean": 0.32574072215861083,
+  "a_t12": null,
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 0,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 1.3,
+    "kills_per_firing": 38594.56279796249
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 1.9,
+    "kills_per_firing": 40748.07362105958
+   }
+  }
+ },
+ {
+  "id": "B00008",
+  "v": "BCE",
+  "real_frac": 0.675,
+  "median_turns_all": 6,
+  "median_turns_realwin": 6,
+  "att_surv_mean": 0.053650975424569015,
+  "def_surv_mean": 0.24450870774471975,
+  "a_t12": {
+   "indomitable_wall": 8,
+   "meridian_phalanx": 3,
+   "starfire": 3
+  },
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 0,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 1.35,
+    "kills_per_firing": 39793.220643030676
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 1.97,
+    "kills_per_firing": 41262.39301833477
+   }
+  }
+ },
+ {
+  "id": "B00008",
+  "v": "BCEL",
+  "real_frac": 0.645,
+  "median_turns_all": 7,
+  "median_turns_realwin": 6,
+  "att_surv_mean": 0.11676390210930376,
+  "def_surv_mean": 0.2798128816148532,
+  "a_t12": {
+   "indomitable_wall": 8,
+   "meridian_phalanx": 3,
+   "starfire": 3
+  },
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 0,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 1.475,
+    "kills_per_firing": 36421.98497561403
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 2.225,
+    "kills_per_firing": 37746.8471567784
+   }
+  }
+ },
+ {
+  "id": "B00008",
+  "v": "BCEG",
+  "real_frac": 0.5700000000000001,
+  "median_turns_all": 8,
+  "median_turns_realwin": 7,
+  "att_surv_mean": 0.06602828761058091,
+  "def_surv_mean": 0.13421092020580033,
+  "a_t12": {
+   "indomitable_wall": 8,
+   "meridian_phalanx": 3,
+   "starfire": 3
+  },
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 0,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 1.625,
+    "kills_per_firing": 39577.11789860551
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 2.4,
+    "kills_per_firing": 40749.21524125986
+   }
+  }
+ },
+ {
+  "id": "B00008",
+  "v": "BCDEG",
+  "real_frac": 0.5549999999999999,
+  "median_turns_all": 18,
+  "median_turns_realwin": 18,
+  "att_surv_mean": 0.03911397926080372,
+  "def_surv_mean": 0.06863801133225313,
+  "a_t12": {
+   "indomitable_wall": 8,
+   "meridian_phalanx": 3,
+   "starfire": 3
+  },
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 0,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 3.995,
+    "kills_per_firing": 22341.01554414546
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 5.87,
+    "kills_per_firing": 19606.061389757673
+   }
+  }
+ },
+ {
+  "id": "B00008",
+  "v": "BCES",
+  "real_frac": 0.685,
+  "median_turns_all": 6,
+  "median_turns_realwin": 6,
+  "att_surv_mean": 0.04167046895584664,
+  "def_surv_mean": 0.2459357128523116,
+  "a_t12": {
+   "indomitable_wall": 8,
+   "meridian_phalanx": 3,
+   "starfire": 3
+  },
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 0,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 1.26,
+    "kills_per_firing": 81596.9814394671
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 1.855,
+    "kills_per_firing": 143279.62538751244
+   }
+  }
+ },
+ {
+  "id": "B00008",
+  "v": "K0.55",
+  "real_frac": 0.0,
+  "median_turns_all": 7,
+  "median_turns_realwin": null,
+  "att_surv_mean": 0.5956921756208805,
+  "def_surv_mean": -5.495603971894525e-17,
+  "a_t12": null,
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 0,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 1.495,
+    "kills_per_firing": 6176.191155888396
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 2.045,
+    "kills_per_firing": 4046.179983757631
+   }
+  }
+ },
+ {
+  "id": "B00008",
+  "v": "K0.65",
+  "real_frac": 0.0050000000000000044,
+  "median_turns_all": 7,
+  "median_turns_realwin": 11,
+  "att_surv_mean": 0.4896682116739122,
+  "def_surv_mean": 0.0006501367184100087,
+  "a_t12": null,
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 0,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 1.52,
+    "kills_per_firing": 6214.640543748485
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 2.11,
+    "kills_per_firing": 4816.112840894908
+   }
+  }
+ },
+ {
+  "id": "B00008",
+  "v": "K0.75",
+  "real_frac": 0.06999999999999995,
+  "median_turns_all": 8,
+  "median_turns_realwin": 10,
+  "att_surv_mean": 0.37890660915286223,
+  "def_surv_mean": 0.012516324561369783,
+  "a_t12": null,
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 0,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 1.515,
+    "kills_per_firing": 6387.801137301082
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 2.175,
+    "kills_per_firing": 5832.24311151959
+   }
+  }
+ },
+ {
+  "id": "B00008",
+  "v": "K0.85",
+  "real_frac": 0.26,
+  "median_turns_all": 8,
+  "median_turns_realwin": 9,
+  "att_surv_mean": 0.2403958445766275,
+  "def_surv_mean": 0.059059102963243834,
+  "a_t12": null,
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 0,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 1.57,
+    "kills_per_firing": 6435.371438991186
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 2.28,
+    "kills_per_firing": 6736.8020378246365
+   }
+  }
+ },
+ {
+  "id": "B00008",
+  "v": "K0.95",
+  "real_frac": 0.41500000000000004,
+  "median_turns_all": 8,
+  "median_turns_realwin": 7,
+  "att_surv_mean": 0.14003065636262169,
+  "def_surv_mean": 0.12006112496600987,
+  "a_t12": null,
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 0,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 1.535,
+    "kills_per_firing": 6400.634476946646
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 2.22,
+    "kills_per_firing": 7931.392745388474
+   }
+  }
+ },
+ {
+  "id": "B00009",
+  "v": "A",
+  "real_frac": 1.0,
+  "median_turns_all": 18,
+  "median_turns_realwin": 18,
+  "att_surv_mean": 0.5544699418128365,
+  "def_surv_mean": 9.436895709313831e-18,
+  "a_t12": {
+   "indomitable_wall": 23,
+   "meridian_phalanx": 0,
+   "starfire": 0
+  },
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 9,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 3.595,
+    "kills_per_firing": 5716.879815709749
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 5.58,
+    "kills_per_firing": 1259.3126224949929
+   }
+  },
+  "api_check": 1.0
+ },
+ {
+  "id": "B00009",
+  "v": "B",
+  "real_frac": 0.0,
+  "median_turns_all": 14,
+  "median_turns_realwin": null,
+  "att_surv_mean": -3.2751579226442116e-17,
+  "def_surv_mean": 0.4966834335137911,
+  "a_t12": {
+   "indomitable_wall": 23,
+   "meridian_phalanx": 0,
+   "starfire": 0
+  },
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 9,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 2.92,
+    "kills_per_firing": 4370.4733371369275
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 4.255,
+    "kills_per_firing": 3287.8531566669694
+   }
+  }
+ },
+ {
+  "id": "B00009",
+  "v": "BL",
+  "real_frac": 0.01,
+  "median_turns_all": 16,
+  "median_turns_realwin": 26,
+  "att_surv_mean": 0.0021421246286430686,
+  "def_surv_mean": 0.5205447829697646,
+  "a_t12": {
+   "indomitable_wall": 23,
+   "meridian_phalanx": 0,
+   "starfire": 0
+  },
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 9,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 3.2,
+    "kills_per_firing": 3817.8102528023824
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 4.99,
+    "kills_per_firing": 3222.118122450854
+   }
+  }
+ },
+ {
+  "id": "B00009",
+  "v": "C",
+  "real_frac": 1.0,
+  "median_turns_all": 15,
+  "median_turns_realwin": 15,
+  "att_surv_mean": 0.6326627016559991,
+  "def_surv_mean": 4.052314039881821e-17,
+  "a_t12": {
+   "indomitable_wall": 23,
+   "meridian_phalanx": 21,
+   "starfire": 20
+  },
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 9,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 3.18,
+    "kills_per_firing": 33591.78399854876
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 4.685,
+    "kills_per_firing": 6093.743493155647
+   }
+  }
+ },
+ {
+  "id": "B00009",
+  "v": "E",
+  "real_frac": 1.0,
+  "median_turns_all": 16,
+  "median_turns_realwin": 16,
+  "att_surv_mean": 0.5028174900931532,
+  "def_surv_mean": -4.496403249731884e-17,
+  "a_t12": {
+   "indomitable_wall": 23,
+   "meridian_phalanx": 0,
+   "starfire": 0
+  },
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 9,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 3.24,
+    "kills_per_firing": 36675.63685807004
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 4.985,
+    "kills_per_firing": 8554.264578065704
+   }
+  }
+ },
+ {
+  "id": "B00009",
+  "v": "L",
+  "real_frac": 1.0,
+  "median_turns_all": 20,
+  "median_turns_realwin": 20,
+  "att_surv_mean": 0.6113002912888307,
+  "def_surv_mean": 8.326672684688674e-18,
+  "a_t12": {
+   "indomitable_wall": 23,
+   "meridian_phalanx": 0,
+   "starfire": 0
+  },
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 9,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 3.925,
+    "kills_per_firing": 5978.006588462352
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 6.095,
+    "kills_per_firing": 1075.5321936821233
+   }
+  }
+ },
+ {
+  "id": "B00009",
+  "v": "Dr",
+  "real_frac": 0.0,
+  "median_turns_all": 27,
+  "median_turns_realwin": null,
+  "att_surv_mean": -1.6042722705833513e-16,
+  "def_surv_mean": 0.5700644939759715,
+  "a_t12": {
+   "indomitable_wall": 23,
+   "meridian_phalanx": 0,
+   "starfire": 0
+  },
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 9,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 5.605,
+    "kills_per_firing": 1914.3753526826717
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 8.69,
+    "kills_per_firing": 1752.3330590722273
+   }
+  }
+ },
+ {
+  "id": "B00009",
+  "v": "Dg",
+  "real_frac": 1.0,
+  "median_turns_all": 14,
+  "median_turns_realwin": 14,
+  "att_surv_mean": 0.793902098821152,
+  "def_surv_mean": 1.2601031329495527e-16,
+  "a_t12": {
+   "indomitable_wall": 23,
+   "meridian_phalanx": 0,
+   "starfire": 0
+  },
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 9,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 3.055,
+    "kills_per_firing": 7232.432899605512
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 4.44,
+    "kills_per_firing": 717.8991301413564
+   }
+  }
+ },
+ {
+  "id": "B00009",
+  "v": "D",
+  "real_frac": 1.0,
+  "median_turns_all": 33,
+  "median_turns_realwin": 33,
+  "att_surv_mean": 0.4571628918691281,
+  "def_surv_mean": -2.4424906541753444e-17,
+  "a_t12": {
+   "indomitable_wall": 23,
+   "meridian_phalanx": 0,
+   "starfire": 0
+  },
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 9,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 6.765,
+    "kills_per_firing": 3576.4244628139095
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 10.625,
+    "kills_per_firing": 869.7597138742016
+   }
+  }
+ },
+ {
+  "id": "B00009",
+  "v": "BC",
+  "real_frac": 0.185,
+  "median_turns_all": 15,
+  "median_turns_realwin": 17,
+  "att_surv_mean": 0.023770243019098424,
+  "def_surv_mean": 0.2759171281270318,
+  "a_t12": {
+   "indomitable_wall": 23,
+   "meridian_phalanx": 21,
+   "starfire": 20
+  },
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 9,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 3.07,
+    "kills_per_firing": 6731.863271710584
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 4.63,
+    "kills_per_firing": 3235.9522047664977
+   }
+  }
+ },
+ {
+  "id": "B00009",
+  "v": "BE",
+  "real_frac": 0.0,
+  "median_turns_all": 12,
+  "median_turns_realwin": null,
+  "att_surv_mean": 2.0539125955565396e-17,
+  "def_surv_mean": 0.5273109819043871,
+  "a_t12": {
+   "indomitable_wall": 23,
+   "meridian_phalanx": 0,
+   "starfire": 0
+  },
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 9,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 2.45,
+    "kills_per_firing": 28681.78413476134
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 3.63,
+    "kills_per_firing": 18652.86994759384
+   }
+  }
+ },
+ {
+  "id": "B00009",
+  "v": "BCE",
+  "real_frac": 0.06,
+  "median_turns_all": 12,
+  "median_turns_realwin": 14,
+  "att_surv_mean": 0.006587444184919647,
+  "def_surv_mean": 0.3580690480987573,
+  "a_t12": {
+   "indomitable_wall": 23,
+   "meridian_phalanx": 21,
+   "starfire": 20
+  },
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 9,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 2.6,
+    "kills_per_firing": 40544.136921559744
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 3.985,
+    "kills_per_firing": 17721.952715830146
+   }
+  }
+ },
+ {
+  "id": "B00009",
+  "v": "BCEL",
+  "real_frac": 0.115,
+  "median_turns_all": 14,
+  "median_turns_realwin": 16,
+  "att_surv_mean": 0.03067224554924171,
+  "def_surv_mean": 0.37053237567236863,
+  "a_t12": {
+   "indomitable_wall": 23,
+   "meridian_phalanx": 21,
+   "starfire": 20
+  },
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 9,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 3.06,
+    "kills_per_firing": 35486.256071599506
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 4.57,
+    "kills_per_firing": 18512.056236985103
+   }
+  }
+ },
+ {
+  "id": "B00009",
+  "v": "BCEG",
+  "real_frac": 0.005,
+  "median_turns_all": 14,
+  "median_turns_realwin": 16,
+  "att_surv_mean": -2.142730437526552e-16,
+  "def_surv_mean": 0.41248448988231146,
+  "a_t12": {
+   "indomitable_wall": 23,
+   "meridian_phalanx": 21,
+   "starfire": 20
+  },
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 9,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 2.955,
+    "kills_per_firing": 35489.28343113709
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 4.215,
+    "kills_per_firing": 19423.34651443867
+   }
+  }
+ },
+ {
+  "id": "B00009",
+  "v": "BCDEG",
+  "real_frac": 0.0,
+  "median_turns_all": 21,
+  "median_turns_realwin": null,
+  "att_surv_mean": -2.3481216970822063e-16,
+  "def_surv_mean": 0.5081851906994578,
+  "a_t12": {
+   "indomitable_wall": 23,
+   "meridian_phalanx": 21,
+   "starfire": 20
+  },
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 9,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 4.37,
+    "kills_per_firing": 20684.95533303499
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 6.935,
+    "kills_per_firing": 10946.3939444373
+   }
+  }
+ },
+ {
+  "id": "B00009",
+  "v": "BCES",
+  "real_frac": 0.16,
+  "median_turns_all": 12,
+  "median_turns_realwin": 13,
+  "att_surv_mean": 0.012841334694446494,
+  "def_surv_mean": 0.21668688328575894,
+  "a_t12": {
+   "indomitable_wall": 23,
+   "meridian_phalanx": 21,
+   "starfire": 20
+  },
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 9,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 2.425,
+    "kills_per_firing": 180703.45746221923
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 3.875,
+    "kills_per_firing": 65442.684581321475
+   }
+  }
+ },
+ {
+  "id": "B00009",
+  "v": "K0.55",
+  "real_frac": 0.975,
+  "median_turns_all": 18,
+  "median_turns_realwin": 18,
+  "att_surv_mean": 0.40125596485391657,
+  "def_surv_mean": 0.0016597959915878495,
+  "a_t12": {
+   "indomitable_wall": 23,
+   "meridian_phalanx": 0,
+   "starfire": 0
+  },
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 9,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 3.82,
+    "kills_per_firing": 5955.295638332255
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 5.825,
+    "kills_per_firing": 1713.8187814217506
+   }
+  }
+ },
+ {
+  "id": "B00009",
+  "v": "K0.65",
+  "real_frac": 0.695,
+  "median_turns_all": 20,
+  "median_turns_realwin": 19,
+  "att_surv_mean": 0.16190976719205424,
+  "def_surv_mean": 0.057379421373101244,
+  "a_t12": {
+   "indomitable_wall": 23,
+   "meridian_phalanx": 0,
+   "starfire": 0
+  },
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 9,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 3.99,
+    "kills_per_firing": 6103.566713283246
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 6.23,
+    "kills_per_firing": 2299.0752331714257
+   }
+  }
+ },
+ {
+  "id": "B00009",
+  "v": "K0.75",
+  "real_frac": 0.175,
+  "median_turns_all": 18,
+  "median_turns_realwin": 20,
+  "att_surv_mean": 0.023253918156659892,
+  "def_surv_mean": 0.22491413540533337,
+  "a_t12": {
+   "indomitable_wall": 23,
+   "meridian_phalanx": 0,
+   "starfire": 0
+  },
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 9,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 3.785,
+    "kills_per_firing": 5469.7953421119455
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 5.755,
+    "kills_per_firing": 2642.088939346827
+   }
+  }
+ },
+ {
+  "id": "B00009",
+  "v": "K0.85",
+  "real_frac": 0.03,
+  "median_turns_all": 16,
+  "median_turns_realwin": 20,
+  "att_surv_mean": 0.0027421377188932006,
+  "def_surv_mean": 0.38349544071532804,
+  "a_t12": {
+   "indomitable_wall": 23,
+   "meridian_phalanx": 0,
+   "starfire": 0
+  },
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 9,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 3.205,
+    "kills_per_firing": 4763.697013430507
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 5.02,
+    "kills_per_firing": 2944.6452932054026
+   }
+  }
+ },
+ {
+  "id": "B00009",
+  "v": "K0.95",
+  "real_frac": 0.005,
+  "median_turns_all": 14,
+  "median_turns_realwin": 17,
+  "att_surv_mean": 0.0003728515170655589,
+  "def_surv_mean": 0.43561226500734346,
+  "a_t12": {
+   "indomitable_wall": 23,
+   "meridian_phalanx": 0,
+   "starfire": 0
+  },
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 9,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 2.965,
+    "kills_per_firing": 28554.467835993128
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 4.41,
+    "kills_per_firing": 10040.736391097504
+   }
+  }
+ },
+ {
+  "id": "B00010",
+  "v": "A",
+  "real_frac": 1.0,
+  "median_turns_all": 10,
+  "median_turns_realwin": 10,
+  "att_surv_mean": -5.162537064506978e-17,
+  "def_surv_mean": 0.8257744713612247,
+  "a_t12": null,
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 3,
+   "starfire": 24
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 2.095,
+    "kills_per_firing": 1792.6251387950413
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 3.005,
+    "kills_per_firing": 4560.1532299006785
+   }
+  },
+  "api_check": 1.0
+ },
+ {
+  "id": "B00010",
+  "v": "B",
+  "real_frac": 1.0,
+  "median_turns_all": 5,
+  "median_turns_realwin": 5,
+  "att_surv_mean": -1.6653345369377347e-18,
+  "def_surv_mean": 0.9283750749950218,
+  "a_t12": null,
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 3,
+   "starfire": 24
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 0.875,
+    "kills_per_firing": 1519.5235126960247
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 1.16,
+    "kills_per_firing": 7528.063768467867
+   }
+  }
+ },
+ {
+  "id": "B00010",
+  "v": "BL",
+  "real_frac": 1.0,
+  "median_turns_all": 5,
+  "median_turns_realwin": 5,
+  "att_surv_mean": -6.661338147750939e-18,
+  "def_surv_mean": 0.9384522757856258,
+  "a_t12": null,
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 3,
+   "starfire": 24
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 0.88,
+    "kills_per_firing": 1341.8276107675904
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 1.18,
+    "kills_per_firing": 7366.37600664923
+   }
+  }
+ },
+ {
+  "id": "B00010",
+  "v": "C",
+  "real_frac": 1.0,
+  "median_turns_all": 10,
+  "median_turns_realwin": 10,
+  "att_surv_mean": -6.827871601444713e-17,
+  "def_surv_mean": 0.8033162939763354,
+  "a_t12": {
+   "indomitable_wall": 6,
+   "meridian_phalanx": 3,
+   "starfire": 16
+  },
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 3,
+   "starfire": 24
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 2.075,
+    "kills_per_firing": 2078.270504613764
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 3.05,
+    "kills_per_firing": 4574.590300705742
+   }
+  }
+ },
+ {
+  "id": "B00010",
+  "v": "E",
+  "real_frac": 1.0,
+  "median_turns_all": 8,
+  "median_turns_realwin": 8,
+  "att_surv_mean": 0.0,
+  "def_surv_mean": 0.8103663958582571,
+  "a_t12": null,
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 3,
+   "starfire": 24
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 1.495,
+    "kills_per_firing": 59774.854249028635
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 2.37,
+    "kills_per_firing": 91233.36654468314
+   }
+  }
+ },
+ {
+  "id": "B00010",
+  "v": "L",
+  "real_frac": 1.0,
+  "median_turns_all": 10,
+  "median_turns_realwin": 10,
+  "att_surv_mean": -4.163336342344337e-17,
+  "def_surv_mean": 0.8508602579655933,
+  "a_t12": null,
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 3,
+   "starfire": 24
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 2.13,
+    "kills_per_firing": 1522.709985979498
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 3.095,
+    "kills_per_firing": 4488.309590121755
+   }
+  }
+ },
+ {
+  "id": "B00010",
+  "v": "Dr",
+  "real_frac": 1.0,
+  "median_turns_all": 9,
+  "median_turns_realwin": 9,
+  "att_surv_mean": -2.1649348980190553e-17,
+  "def_surv_mean": 0.9276930878828674,
+  "a_t12": null,
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 3,
+   "starfire": 24
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 1.855,
+    "kills_per_firing": 1109.4841145287155
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 2.675,
+    "kills_per_firing": 4902.109085247596
+   }
+  }
+ },
+ {
+  "id": "B00010",
+  "v": "Dg",
+  "real_frac": 1.0,
+  "median_turns_all": 16,
+  "median_turns_realwin": 16,
+  "att_surv_mean": -6.106226635438361e-17,
+  "def_surv_mean": 0.5848787338506658,
+  "a_t12": null,
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 3,
+   "starfire": 24
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 3.295,
+    "kills_per_firing": 2797.7595482550173
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 5.025,
+    "kills_per_firing": 2849.6382895688344
+   }
+  }
+ },
+ {
+  "id": "B00010",
+  "v": "D",
+  "real_frac": 1.0,
+  "median_turns_all": 14,
+  "median_turns_realwin": 14,
+  "att_surv_mean": -8.326672684688674e-17,
+  "def_surv_mean": 0.8234255880138572,
+  "a_t12": null,
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 3,
+   "starfire": 24
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 2.985,
+    "kills_per_firing": 1675.189142100927
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 4.45,
+    "kills_per_firing": 3067.707816539411
+   }
+  }
+ },
+ {
+  "id": "B00010",
+  "v": "BC",
+  "real_frac": 1.0,
+  "median_turns_all": 5,
+  "median_turns_realwin": 5,
+  "att_surv_mean": -4.274358644806853e-17,
+  "def_surv_mean": 0.913759977037821,
+  "a_t12": {
+   "indomitable_wall": 6,
+   "meridian_phalanx": 3,
+   "starfire": 16
+  },
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 3,
+   "starfire": 24
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 0.9,
+    "kills_per_firing": 9351.627881388062
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 1.27,
+    "kills_per_firing": 31602.67341680436
+   }
+  }
+ },
+ {
+  "id": "B00010",
+  "v": "BE",
+  "real_frac": 1.0,
+  "median_turns_all": 4,
+  "median_turns_realwin": 4,
+  "att_surv_mean": -6.106226635438361e-18,
+  "def_surv_mean": 0.9327504455310008,
+  "a_t12": null,
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 3,
+   "starfire": 24
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 0.795,
+    "kills_per_firing": 9842.314313244366
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 1.0,
+    "kills_per_firing": 55655.862069317365
+   }
+  }
+ },
+ {
+  "id": "B00010",
+  "v": "BCE",
+  "real_frac": 1.0,
+  "median_turns_all": 5,
+  "median_turns_realwin": 5,
+  "att_surv_mean": -9.992007221626408e-18,
+  "def_surv_mean": 0.9254327645368976,
+  "a_t12": {
+   "indomitable_wall": 6,
+   "meridian_phalanx": 3,
+   "starfire": 16
+  },
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 3,
+   "starfire": 24
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 0.835,
+    "kills_per_firing": 10946.03110236137
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 1.005,
+    "kills_per_firing": 52578.60319709191
+   }
+  }
+ },
+ {
+  "id": "B00010",
+  "v": "BCEL",
+  "real_frac": 1.0,
+  "median_turns_all": 5,
+  "median_turns_realwin": 5,
+  "att_surv_mean": -2.831068712794149e-17,
+  "def_surv_mean": 0.9358912355489655,
+  "a_t12": {
+   "indomitable_wall": 6,
+   "meridian_phalanx": 3,
+   "starfire": 16
+  },
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 3,
+   "starfire": 24
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 0.835,
+    "kills_per_firing": 9358.332370998096
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 1.005,
+    "kills_per_firing": 52304.955096002195
+   }
+  }
+ },
+ {
+  "id": "B00010",
+  "v": "BCEG",
+  "real_frac": 1.0,
+  "median_turns_all": 5,
+  "median_turns_realwin": 5,
+  "att_surv_mean": -2.886579864025407e-17,
+  "def_surv_mean": 0.9279795599202878,
+  "a_t12": {
+   "indomitable_wall": 6,
+   "meridian_phalanx": 3,
+   "starfire": 16
+  },
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 3,
+   "starfire": 24
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 0.88,
+    "kills_per_firing": 10709.847992995836
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 1.025,
+    "kills_per_firing": 47395.47030037323
+   }
+  }
+ },
+ {
+  "id": "B00010",
+  "v": "BCDEG",
+  "real_frac": 1.0,
+  "median_turns_all": 6,
+  "median_turns_realwin": 6,
+  "att_surv_mean": 4.496403249731884e-17,
+  "def_surv_mean": 0.9202983757526713,
+  "a_t12": {
+   "indomitable_wall": 6,
+   "meridian_phalanx": 3,
+   "starfire": 16
+  },
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 3,
+   "starfire": 24
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 1.385,
+    "kills_per_firing": 11273.007802173786
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 2.0,
+    "kills_per_firing": 38481.59085063805
+   }
+  }
+ },
+ {
+  "id": "B00010",
+  "v": "BCES",
+  "real_frac": 1.0,
+  "median_turns_all": 4,
+  "median_turns_realwin": 4,
+  "att_surv_mean": -2.6645352591003756e-17,
+  "def_surv_mean": 0.9061628682280348,
+  "a_t12": {
+   "indomitable_wall": 6,
+   "meridian_phalanx": 3,
+   "starfire": 16
+  },
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 3,
+   "starfire": 24
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 0.8,
+    "kills_per_firing": 60390.93091787757
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 1.0,
+    "kills_per_firing": 157559.46362070486
+   }
+  }
+ },
+ {
+  "id": "B00010",
+  "v": "K0.55",
+  "real_frac": 1.0,
+  "median_turns_all": 9,
+  "median_turns_realwin": 9,
+  "att_surv_mean": -2.4424906541753444e-17,
+  "def_surv_mean": 0.8577940968280797,
+  "a_t12": null,
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 3,
+   "starfire": 24
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 1.56,
+    "kills_per_firing": 1746.8713003681773
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 2.5,
+    "kills_per_firing": 4931.9892424443005
+   }
+  }
+ },
+ {
+  "id": "B00010",
+  "v": "K0.65",
+  "real_frac": 1.0,
+  "median_turns_all": 7,
+  "median_turns_realwin": 7,
+  "att_surv_mean": 9.658940314238862e-17,
+  "def_surv_mean": 0.8763730918357642,
+  "a_t12": null,
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 3,
+   "starfire": 24
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 1.32,
+    "kills_per_firing": 9003.7009578553
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 1.995,
+    "kills_per_firing": 21791.760899804027
+   }
+  }
+ },
+ {
+  "id": "B00010",
+  "v": "K0.75",
+  "real_frac": 1.0,
+  "median_turns_all": 6,
+  "median_turns_realwin": 6,
+  "att_surv_mean": -1.7763568394002505e-17,
+  "def_surv_mean": 0.8970524186022302,
+  "a_t12": null,
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 3,
+   "starfire": 24
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 1.18,
+    "kills_per_firing": 1647.075448533175
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 1.885,
+    "kills_per_firing": 7164.7125017502485
+   }
+  }
+ },
+ {
+  "id": "B00010",
+  "v": "K0.85",
+  "real_frac": 1.0,
+  "median_turns_all": 6,
+  "median_turns_realwin": 6,
+  "att_surv_mean": 4.440892098500626e-18,
+  "def_surv_mean": 0.912803975865417,
+  "a_t12": null,
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 3,
+   "starfire": 24
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 1.04,
+    "kills_per_firing": 1596.8023427712226
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 1.55,
+    "kills_per_firing": 5927.91099477737
+   }
+  }
+ },
+ {
+  "id": "B00010",
+  "v": "K0.95",
+  "real_frac": 1.0,
+  "median_turns_all": 5,
+  "median_turns_realwin": 5,
+  "att_surv_mean": -7.771561172376097e-18,
+  "def_surv_mean": 0.9215444509849904,
+  "a_t12": null,
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 3,
+   "starfire": 24
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 0.89,
+    "kills_per_firing": 8331.257300231824
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 1.25,
+    "kills_per_firing": 31248.21807188581
+   }
+  }
+ },
+ {
+  "id": "B00011",
+  "v": "A",
+  "real_frac": 0.0,
+  "median_turns_all": 24,
+  "median_turns_realwin": null,
+  "att_surv_mean": 0.5235604246103708,
+  "def_surv_mean": -6.827871601444713e-17,
+  "a_t12": null,
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 24,
+   "starfire": 0
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 4.97,
+    "kills_per_firing": 3220.49685453388
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 7.805,
+    "kills_per_firing": 786.2205937986704
+   }
+  },
+  "api_check": 0.0
+ },
+ {
+  "id": "B00011",
+  "v": "B",
+  "real_frac": 1.0,
+  "median_turns_all": 15,
+  "median_turns_realwin": 15,
+  "att_surv_mean": -2.886579864025407e-17,
+  "def_surv_mean": 0.5846609997639763,
+  "a_t12": null,
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 24,
+   "starfire": 0
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 3.055,
+    "kills_per_firing": 2467.6967637651196
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 4.755,
+    "kills_per_firing": 2414.839189244951
+   }
+  }
+ },
+ {
+  "id": "B00011",
+  "v": "BL",
+  "real_frac": 1.0,
+  "median_turns_all": 18,
+  "median_turns_realwin": 18,
+  "att_surv_mean": 1.27675647831893e-17,
+  "def_surv_mean": 0.5918651074195875,
+  "a_t12": null,
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 24,
+   "starfire": 0
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 3.715,
+    "kills_per_firing": 2154.1463126618582
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 5.67,
+    "kills_per_firing": 2229.8615354168082
+   }
+  }
+ },
+ {
+  "id": "B00011",
+  "v": "C",
+  "real_frac": 0.0,
+  "median_turns_all": 23,
+  "median_turns_realwin": null,
+  "att_surv_mean": 0.44528587949094744,
+  "def_surv_mean": -1.176836406102666e-16,
+  "a_t12": {
+   "indomitable_wall": 6,
+   "meridian_phalanx": 3,
+   "starfire": 9
+  },
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 24,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 4.7,
+    "kills_per_firing": 3908.312044260147
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 7.385,
+    "kills_per_firing": 1131.6002798775717
+   }
+  }
+ },
+ {
+  "id": "B00011",
+  "v": "E",
+  "real_frac": 0.0050000000000000044,
+  "median_turns_all": 20,
+  "median_turns_realwin": 24,
+  "att_surv_mean": 0.43745820495689447,
+  "def_surv_mean": 0.0010529025179197848,
+  "a_t12": null,
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 24,
+   "starfire": 0
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 3.955,
+    "kills_per_firing": 86471.77665952199
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 6.35,
+    "kills_per_firing": 31959.353034867057
+   }
+  }
+ },
+ {
+  "id": "B00011",
+  "v": "L",
+  "real_frac": 0.0,
+  "median_turns_all": 26,
+  "median_turns_realwin": null,
+  "att_surv_mean": 0.6154323466805113,
+  "def_surv_mean": -1.5210055437364646e-16,
+  "a_t12": null,
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 24,
+   "starfire": 0
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 5.34,
+    "kills_per_firing": 3255.4351461280808
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 8.53,
+    "kills_per_firing": 611.3511979483545
+   }
+  }
+ },
+ {
+  "id": "B00011",
+  "v": "Dr",
+  "real_frac": 0.97,
+  "median_turns_all": 34,
+  "median_turns_realwin": 33,
+  "att_surv_mean": 0.0026697972969405414,
+  "def_surv_mean": 0.35304490711595743,
+  "a_t12": null,
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 24,
+   "starfire": 0
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 6.775,
+    "kills_per_firing": 1799.8421499241988
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 10.895,
+    "kills_per_firing": 1081.2466954057209
+   }
+  }
+ },
+ {
+  "id": "B00011",
+  "v": "Dg",
+  "real_frac": 0.0,
+  "median_turns_all": 22,
+  "median_turns_realwin": null,
+  "att_surv_mean": 0.6716925721464019,
+  "def_surv_mean": 1.2045919817182948e-16,
+  "a_t12": null,
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 24,
+   "starfire": 0
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 4.385,
+    "kills_per_firing": 3670.1879763361158
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 6.82,
+    "kills_per_firing": 606.3668192690991
+   }
+  }
+ },
+ {
+  "id": "B00011",
+  "v": "D",
+  "real_frac": 0.0,
+  "median_turns_all": 32,
+  "median_turns_realwin": null,
+  "att_surv_mean": 0.4772517377498629,
+  "def_surv_mean": -5.329070518200751e-17,
+  "a_t12": null,
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 24,
+   "starfire": 0
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 6.44,
+    "kills_per_firing": 12008.944977327685
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 10.44,
+    "kills_per_firing": 3722.6575156185977
+   }
+  }
+ },
+ {
+  "id": "B00011",
+  "v": "BC",
+  "real_frac": 1.0,
+  "median_turns_all": 14,
+  "median_turns_realwin": 14,
+  "att_surv_mean": 7.105427357601002e-17,
+  "def_surv_mean": 0.5924709076419747,
+  "a_t12": {
+   "indomitable_wall": 6,
+   "meridian_phalanx": 3,
+   "starfire": 9
+  },
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 24,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 2.985,
+    "kills_per_firing": 2680.39385100702
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 4.395,
+    "kills_per_firing": 2844.098209446549
+   }
+  }
+ },
+ {
+  "id": "B00011",
+  "v": "BE",
+  "real_frac": 1.0,
+  "median_turns_all": 13,
+  "median_turns_realwin": 13,
+  "att_surv_mean": -1.3322676295501878e-17,
+  "def_surv_mean": 0.6097659751325423,
+  "a_t12": null,
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 24,
+   "starfire": 0
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 2.71,
+    "kills_per_firing": 16118.583025924834
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 4.025,
+    "kills_per_firing": 15342.038927606149
+   }
+  }
+ },
+ {
+  "id": "B00011",
+  "v": "BCE",
+  "real_frac": 1.0,
+  "median_turns_all": 12,
+  "median_turns_realwin": 12,
+  "att_surv_mean": -4.440892098500626e-18,
+  "def_surv_mean": 0.4919975589906438,
+  "a_t12": {
+   "indomitable_wall": 6,
+   "meridian_phalanx": 3,
+   "starfire": 9
+  },
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 24,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 2.345,
+    "kills_per_firing": 101111.72055929175
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 3.745,
+    "kills_per_firing": 66184.29863868265
+   }
+  }
+ },
+ {
+  "id": "B00011",
+  "v": "BCEL",
+  "real_frac": 1.0,
+  "median_turns_all": 13,
+  "median_turns_realwin": 13,
+  "att_surv_mean": 2.831068712794149e-17,
+  "def_surv_mean": 0.6314720126779511,
+  "a_t12": {
+   "indomitable_wall": 6,
+   "meridian_phalanx": 3,
+   "starfire": 9
+  },
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 24,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 2.825,
+    "kills_per_firing": 15572.632059549978
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 4.205,
+    "kills_per_firing": 16828.201320645112
+   }
+  }
+ },
+ {
+  "id": "B00011",
+  "v": "BCEG",
+  "real_frac": 1.0,
+  "median_turns_all": 14,
+  "median_turns_realwin": 14,
+  "att_surv_mean": -2.1094237467877975e-17,
+  "def_surv_mean": 0.6067865093197423,
+  "a_t12": {
+   "indomitable_wall": 6,
+   "meridian_phalanx": 3,
+   "starfire": 9
+  },
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 24,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 2.815,
+    "kills_per_firing": 16931.824089743248
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 4.045,
+    "kills_per_firing": 17958.59193312445
+   }
+  }
+ },
+ {
+  "id": "B00011",
+  "v": "BCDEG",
+  "real_frac": 1.0,
+  "median_turns_all": 17,
+  "median_turns_realwin": 17,
+  "att_surv_mean": -1.6542323066914832e-16,
+  "def_surv_mean": 0.6326116254718722,
+  "a_t12": {
+   "indomitable_wall": 6,
+   "meridian_phalanx": 3,
+   "starfire": 9
+  },
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 24,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 3.5,
+    "kills_per_firing": 13232.883200849894
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 5.025,
+    "kills_per_firing": 14012.90287136519
+   }
+  }
+ },
+ {
+  "id": "B00011",
+  "v": "BCES",
+  "real_frac": 1.0,
+  "median_turns_all": 12,
+  "median_turns_realwin": 12,
+  "att_surv_mean": -4.440892098500626e-18,
+  "def_surv_mean": 0.4919975589906438,
+  "a_t12": {
+   "indomitable_wall": 6,
+   "meridian_phalanx": 3,
+   "starfire": 9
+  },
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 24,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 2.345,
+    "kills_per_firing": 101111.72055929175
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 3.745,
+    "kills_per_firing": 66184.29863868265
+   }
+  }
+ },
+ {
+  "id": "B00011",
+  "v": "K0.55",
+  "real_frac": 0.20999999999999996,
+  "median_turns_all": 27,
+  "median_turns_realwin": 27,
+  "att_surv_mean": 0.2055110480093851,
+  "def_surv_mean": 0.04663454432709693,
+  "a_t12": null,
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 24,
+   "starfire": 0
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 5.445,
+    "kills_per_firing": 3500.9660881289515
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 8.55,
+    "kills_per_firing": 1293.8380714353495
+   }
+  }
+ },
+ {
+  "id": "B00011",
+  "v": "K0.65",
+  "real_frac": 0.87,
+  "median_turns_all": 23,
+  "median_turns_realwin": 23,
+  "att_surv_mean": 0.013260146987006166,
+  "def_surv_mean": 0.24630597090361495,
+  "a_t12": null,
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 24,
+   "starfire": 0
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 4.8,
+    "kills_per_firing": 18550.86876630437
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 7.46,
+    "kills_per_firing": 5886.096792679622
+   }
+  }
+ },
+ {
+  "id": "B00011",
+  "v": "K0.75",
+  "real_frac": 0.995,
+  "median_turns_all": 20,
+  "median_turns_realwin": 20,
+  "att_surv_mean": 0.0007647475262471665,
+  "def_surv_mean": 0.42371965059639266,
+  "a_t12": null,
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 24,
+   "starfire": 0
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 4.06,
+    "kills_per_firing": 2578.845042465868
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 6.44,
+    "kills_per_firing": 1777.0393421580188
+   }
+  }
+ },
+ {
+  "id": "B00011",
+  "v": "K0.85",
+  "real_frac": 1.0,
+  "median_turns_all": 18,
+  "median_turns_realwin": 18,
+  "att_surv_mean": -1.1102230246251565e-16,
+  "def_surv_mean": 0.5028892462683028,
+  "a_t12": null,
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 24,
+   "starfire": 0
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 3.665,
+    "kills_per_firing": 2520.1098150172165
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 5.665,
+    "kills_per_firing": 2000.6916411603388
+   }
+  }
+ },
+ {
+  "id": "B00011",
+  "v": "K0.95",
+  "real_frac": 1.0,
+  "median_turns_all": 16,
+  "median_turns_realwin": 16,
+  "att_surv_mean": 8.215650382226158e-17,
+  "def_surv_mean": 0.5575312901716799,
+  "a_t12": null,
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 24,
+   "starfire": 0
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 3.175,
+    "kills_per_firing": 2492.9257367935847
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 5.01,
+    "kills_per_firing": 2285.477268062305
+   }
+  }
+ },
+ {
+  "id": "B00012",
+  "v": "A",
+  "real_frac": 1.0,
+  "median_turns_all": 25,
+  "median_turns_realwin": 25,
+  "att_surv_mean": -8.049116928532385e-17,
+  "def_surv_mean": 0.733859987947838,
+  "a_t12": null,
+  "d_t12": null,
+  "bursts": {
+   "attacker:Aisling:skill_3": {
+    "triggers_per_run": 7.815,
+    "kills_per_firing": 2109.538805628047
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 7.815,
+    "kills_per_firing": 7255.039517161965
+   }
+  },
+  "api_check": 1.0
+ },
+ {
+  "id": "B00012",
+  "v": "B",
+  "real_frac": 1.0,
+  "median_turns_all": 12,
+  "median_turns_realwin": 12,
+  "att_surv_mean": -3.8857805861880476e-17,
+  "def_surv_mean": 0.8781217284586805,
+  "a_t12": null,
+  "d_t12": null,
+  "bursts": {
+   "attacker:Aisling:skill_3": {
+    "triggers_per_run": 3.545,
+    "kills_per_firing": 322.85379641243713
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 3.545,
+    "kills_per_firing": 2133.9249092291434
+   }
+  }
+ },
+ {
+  "id": "B00012",
+  "v": "BL",
+  "real_frac": 1.0,
+  "median_turns_all": 12,
+  "median_turns_realwin": 12,
+  "att_surv_mean": -2.2759572004815708e-17,
+  "def_surv_mean": 0.9031229219887728,
+  "a_t12": null,
+  "d_t12": null,
+  "bursts": {
+   "attacker:Aisling:skill_3": {
+    "triggers_per_run": 3.67,
+    "kills_per_firing": 245.7436824651415
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 3.67,
+    "kills_per_firing": 2193.0687499241967
+   }
+  }
+ },
+ {
+  "id": "B00012",
+  "v": "C",
+  "real_frac": 1.0,
+  "median_turns_all": 22,
+  "median_turns_realwin": 22,
+  "att_surv_mean": -1.609823385706477e-17,
+  "def_surv_mean": 0.7696287250615085,
+  "a_t12": {
+   "indomitable_wall": 9,
+   "meridian_phalanx": 6,
+   "starfire": 9
+  },
+  "d_t12": {
+   "indomitable_wall": 21,
+   "meridian_phalanx": 17,
+   "starfire": 20
+  },
+  "bursts": {
+   "attacker:Aisling:skill_3": {
+    "triggers_per_run": 6.94,
+    "kills_per_firing": 354.639296395311
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 6.94,
+    "kills_per_firing": 1532.0812156032155
+   }
+  }
+ },
+ {
+  "id": "B00012",
+  "v": "E",
+  "real_frac": 1.0,
+  "median_turns_all": 20,
+  "median_turns_realwin": 20,
+  "att_surv_mean": 2.7755575615628914e-17,
+  "def_surv_mean": 0.7063840388386633,
+  "a_t12": null,
+  "d_t12": null,
+  "bursts": {
+   "attacker:Aisling:skill_3": {
+    "triggers_per_run": 6.39,
+    "kills_per_firing": 14351.19794950734
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 6.39,
+    "kills_per_firing": 48543.1003606763
+   }
+  }
+ },
+ {
+  "id": "B00012",
+  "v": "L",
+  "real_frac": 1.0,
+  "median_turns_all": 26,
+  "median_turns_realwin": 26,
+  "att_surv_mean": 1.3489209749195653e-16,
+  "def_surv_mean": 0.7870150343134278,
+  "a_t12": null,
+  "d_t12": null,
+  "bursts": {
+   "attacker:Aisling:skill_3": {
+    "triggers_per_run": 8.46,
+    "kills_per_firing": 251.62183444401916
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 8.46,
+    "kills_per_firing": 1122.2464390877317
+   }
+  }
+ },
+ {
+  "id": "B00012",
+  "v": "Dr",
+  "real_frac": 1.0,
+  "median_turns_all": 22,
+  "median_turns_realwin": 22,
+  "att_surv_mean": -2.220446049250313e-18,
+  "def_surv_mean": 0.8185481406381419,
+  "a_t12": null,
+  "d_t12": null,
+  "bursts": {
+   "attacker:Aisling:skill_3": {
+    "triggers_per_run": 6.94,
+    "kills_per_firing": 255.3194306257614
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 6.94,
+    "kills_per_firing": 1336.696197240118
+   }
+  }
+ },
+ {
+  "id": "B00012",
+  "v": "Dg",
+  "real_frac": 0.94,
+  "median_turns_all": 39,
+  "median_turns_realwin": 39,
+  "att_surv_mean": 0.007675736349623233,
+  "def_surv_mean": 0.3055570338996882,
+  "a_t12": null,
+  "d_t12": null,
+  "bursts": {
+   "attacker:Aisling:skill_3": {
+    "triggers_per_run": 12.98,
+    "kills_per_firing": 617.4521481584983
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 12.98,
+    "kills_per_firing": 857.0459115665735
+   }
+  }
+ },
+ {
+  "id": "B00012",
+  "v": "D",
+  "real_frac": 1.0,
+  "median_turns_all": 32,
+  "median_turns_realwin": 32,
+  "att_surv_mean": -1.0658141036401502e-16,
+  "def_surv_mean": 0.619105392051515,
+  "a_t12": null,
+  "d_t12": null,
+  "bursts": {
+   "attacker:Aisling:skill_3": {
+    "triggers_per_run": 10.475,
+    "kills_per_firing": 365.4920163140372
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 10.475,
+    "kills_per_firing": 906.6180811258396
+   }
+  }
+ },
+ {
+  "id": "B00012",
+  "v": "BC",
+  "real_frac": 1.0,
+  "median_turns_all": 11,
+  "median_turns_realwin": 11,
+  "att_surv_mean": -1.1934897514720432e-16,
+  "def_surv_mean": 0.8950685057304881,
+  "a_t12": {
+   "indomitable_wall": 9,
+   "meridian_phalanx": 6,
+   "starfire": 9
+  },
+  "d_t12": {
+   "indomitable_wall": 21,
+   "meridian_phalanx": 17,
+   "starfire": 20
+  },
+  "bursts": {
+   "attacker:Aisling:skill_3": {
+    "triggers_per_run": 3.26,
+    "kills_per_firing": 326.8035225011268
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 3.26,
+    "kills_per_firing": 2642.073229507491
+   }
+  }
+ },
+ {
+  "id": "B00012",
+  "v": "BE",
+  "real_frac": 1.0,
+  "median_turns_all": 10,
+  "median_turns_realwin": 10,
+  "att_surv_mean": -1.4988010832439614e-17,
+  "def_surv_mean": 0.8774398854123235,
+  "a_t12": null,
+  "d_t12": null,
+  "bursts": {
+   "attacker:Aisling:skill_3": {
+    "triggers_per_run": 3.03,
+    "kills_per_firing": 2239.9471044954194
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 3.03,
+    "kills_per_firing": 15574.019397932052
+   }
+  }
+ },
+ {
+  "id": "B00012",
+  "v": "BCE",
+  "real_frac": 1.0,
+  "median_turns_all": 9,
+  "median_turns_realwin": 9,
+  "att_surv_mean": -8.382183835919932e-17,
+  "def_surv_mean": 0.8816827111011666,
+  "a_t12": {
+   "indomitable_wall": 9,
+   "meridian_phalanx": 6,
+   "starfire": 9
+  },
+  "d_t12": {
+   "indomitable_wall": 21,
+   "meridian_phalanx": 17,
+   "starfire": 20
+  },
+  "bursts": {
+   "attacker:Aisling:skill_3": {
+    "triggers_per_run": 2.765,
+    "kills_per_firing": 14585.017779116895
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 2.765,
+    "kills_per_firing": 111387.2045586056
+   }
+  }
+ },
+ {
+  "id": "B00012",
+  "v": "BCEL",
+  "real_frac": 1.0,
+  "median_turns_all": 10,
+  "median_turns_realwin": 10,
+  "att_surv_mean": -5.384581669432009e-17,
+  "def_surv_mean": 0.9162375282699797,
+  "a_t12": {
+   "indomitable_wall": 9,
+   "meridian_phalanx": 6,
+   "starfire": 9
+  },
+  "d_t12": {
+   "indomitable_wall": 21,
+   "meridian_phalanx": 17,
+   "starfire": 20
+  },
+  "bursts": {
+   "attacker:Aisling:skill_3": {
+    "triggers_per_run": 2.94,
+    "kills_per_firing": 1794.5200884202773
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 2.94,
+    "kills_per_firing": 18006.799413512563
+   }
+  }
+ },
+ {
+  "id": "B00012",
+  "v": "BCEG",
+  "real_frac": 1.0,
+  "median_turns_all": 10,
+  "median_turns_realwin": 10,
+  "att_surv_mean": -1.63202784619898e-16,
+  "def_surv_mean": 0.8787268511349715,
+  "a_t12": {
+   "indomitable_wall": 9,
+   "meridian_phalanx": 6,
+   "starfire": 9
+  },
+  "d_t12": {
+   "indomitable_wall": 21,
+   "meridian_phalanx": 17,
+   "starfire": 20
+  },
+  "bursts": {
+   "attacker:Aisling:skill_3": {
+    "triggers_per_run": 3.0,
+    "kills_per_firing": 14013.127683359437
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 3.0,
+    "kills_per_firing": 116780.12056435048
+   }
+  }
+ },
+ {
+  "id": "B00012",
+  "v": "BCDEG",
+  "real_frac": 1.0,
+  "median_turns_all": 14,
+  "median_turns_realwin": 14,
+  "att_surv_mean": 9.492406860545088e-17,
+  "def_surv_mean": 0.838428998306674,
+  "a_t12": {
+   "indomitable_wall": 9,
+   "meridian_phalanx": 6,
+   "starfire": 9
+  },
+  "d_t12": {
+   "indomitable_wall": 21,
+   "meridian_phalanx": 17,
+   "starfire": 20
+  },
+  "bursts": {
+   "attacker:Aisling:skill_3": {
+    "triggers_per_run": 4.34,
+    "kills_per_firing": 2427.9134933139967
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 4.34,
+    "kills_per_firing": 11770.18301108555
+   }
+  }
+ },
+ {
+  "id": "B00012",
+  "v": "BCES",
+  "real_frac": 1.0,
+  "median_turns_all": 9,
+  "median_turns_realwin": 9,
+  "att_surv_mean": -8.382183835919932e-17,
+  "def_surv_mean": 0.8816827111011666,
+  "a_t12": {
+   "indomitable_wall": 9,
+   "meridian_phalanx": 6,
+   "starfire": 9
+  },
+  "d_t12": {
+   "indomitable_wall": 21,
+   "meridian_phalanx": 17,
+   "starfire": 20
+  },
+  "bursts": {
+   "attacker:Aisling:skill_3": {
+    "triggers_per_run": 2.765,
+    "kills_per_firing": 14585.017779116895
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 2.765,
+    "kills_per_firing": 111387.2045586056
+   }
+  }
+ },
+ {
+  "id": "B00012",
+  "v": "K0.55",
+  "real_frac": 1.0,
+  "median_turns_all": 20,
+  "median_turns_realwin": 20,
+  "att_surv_mean": 1.0547118733938987e-17,
+  "def_surv_mean": 0.7792043857430622,
+  "a_t12": null,
+  "d_t12": null,
+  "bursts": {
+   "attacker:Aisling:skill_3": {
+    "triggers_per_run": 6.355,
+    "kills_per_firing": 2110.8998736329736
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 6.355,
+    "kills_per_firing": 8818.225617915145
+   }
+  }
+ },
+ {
+  "id": "B00012",
+  "v": "K0.65",
+  "real_frac": 1.0,
+  "median_turns_all": 17,
+  "median_turns_realwin": 17,
+  "att_surv_mean": -2.3314683517128286e-17,
+  "def_surv_mean": 0.8176823671457325,
+  "a_t12": null,
+  "d_t12": null,
+  "bursts": {
+   "attacker:Aisling:skill_3": {
+    "triggers_per_run": 5.4,
+    "kills_per_firing": 324.1769608814813
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 5.4,
+    "kills_per_firing": 1568.0603032018928
+   }
+  }
+ },
+ {
+  "id": "B00012",
+  "v": "K0.75",
+  "real_frac": 1.0,
+  "median_turns_all": 15,
+  "median_turns_realwin": 15,
+  "att_surv_mean": 4.218847493575595e-17,
+  "def_surv_mean": 0.8398252681438986,
+  "a_t12": null,
+  "d_t12": null,
+  "bursts": {
+   "attacker:Aisling:skill_3": {
+    "triggers_per_run": 4.725,
+    "kills_per_firing": 324.2741004919708
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 4.725,
+    "kills_per_firing": 1830.892193112049
+   }
+  }
+ },
+ {
+  "id": "B00012",
+  "v": "K0.85",
+  "real_frac": 1.0,
+  "median_turns_all": 13,
+  "median_turns_realwin": 13,
+  "att_surv_mean": 4.496403249731884e-17,
+  "def_surv_mean": 0.8545038724220954,
+  "a_t12": null,
+  "d_t12": null,
+  "bursts": {
+   "attacker:Aisling:skill_3": {
+    "triggers_per_run": 4.075,
+    "kills_per_firing": 2109.0805561790175
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 4.075,
+    "kills_per_firing": 13478.835200433843
+   }
+  }
+ },
+ {
+  "id": "B00012",
+  "v": "K0.95",
+  "real_frac": 1.0,
+  "median_turns_all": 12,
+  "median_turns_realwin": 12,
+  "att_surv_mean": -3.2751579226442116e-17,
+  "def_surv_mean": 0.8717113633883561,
+  "a_t12": null,
+  "d_t12": null,
+  "bursts": {
+   "attacker:Aisling:skill_3": {
+    "triggers_per_run": 3.77,
+    "kills_per_firing": 324.858038464461
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 3.77,
+    "kills_per_firing": 2266.9740205881003
+   }
+  }
+ },
+ {
+  "id": "B00013",
+  "v": "A",
+  "real_frac": 0.965,
+  "median_turns_all": 22,
+  "median_turns_realwin": 22,
+  "att_surv_mean": 0.3698609244589994,
+  "def_surv_mean": 0.0015906170492855853,
+  "a_t12": {
+   "indomitable_wall": 23,
+   "meridian_phalanx": 0,
+   "starfire": 0
+  },
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 9,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 4.745,
+    "kills_per_firing": 5075.785128044623
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 7.255,
+    "kills_per_firing": 1483.2180846565443
+   }
+  },
+  "api_check": 0.965
+ },
+ {
+  "id": "B00013",
+  "v": "B",
+  "real_frac": 0.0,
+  "median_turns_all": 14,
+  "median_turns_realwin": null,
+  "att_surv_mean": -2.997602166487923e-17,
+  "def_surv_mean": 0.6007556412716504,
+  "a_t12": {
+   "indomitable_wall": 23,
+   "meridian_phalanx": 0,
+   "starfire": 0
+  },
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 9,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 2.915,
+    "kills_per_firing": 3454.0610469590565
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 4.255,
+    "kills_per_firing": 3263.5350969038855
+   }
+  }
+ },
+ {
+  "id": "B00013",
+  "v": "BL",
+  "real_frac": 0.0,
+  "median_turns_all": 16,
+  "median_turns_realwin": null,
+  "att_surv_mean": 0.0,
+  "def_surv_mean": 0.603876837669415,
+  "a_t12": {
+   "indomitable_wall": 23,
+   "meridian_phalanx": 0,
+   "starfire": 0
+  },
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 9,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 3.18,
+    "kills_per_firing": 19950.538465140573
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 4.81,
+    "kills_per_firing": 9937.286105378531
+   }
+  }
+ },
+ {
+  "id": "B00013",
+  "v": "C",
+  "real_frac": 1.0,
+  "median_turns_all": 19,
+  "median_turns_realwin": 19,
+  "att_surv_mean": 0.5458610560064462,
+  "def_surv_mean": 8.049116928532385e-17,
+  "a_t12": {
+   "indomitable_wall": 23,
+   "meridian_phalanx": 21,
+   "starfire": 20
+  },
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 9,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 3.825,
+    "kills_per_firing": 6192.170207855091
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 5.89,
+    "kills_per_firing": 1229.5110899051672
+   }
+  }
+ },
+ {
+  "id": "B00013",
+  "v": "E",
+  "real_frac": 0.815,
+  "median_turns_all": 21,
+  "median_turns_realwin": 20,
+  "att_surv_mean": 0.23348984022330185,
+  "def_surv_mean": 0.022715680638653857,
+  "a_t12": {
+   "indomitable_wall": 23,
+   "meridian_phalanx": 0,
+   "starfire": 0
+  },
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 9,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 4.295,
+    "kills_per_firing": 32838.94702189326
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 6.765,
+    "kills_per_firing": 10230.16275086658
+   }
+  }
+ },
+ {
+  "id": "B00013",
+  "v": "L",
+  "real_frac": 1.0,
+  "median_turns_all": 25,
+  "median_turns_realwin": 25,
+  "att_surv_mean": 0.48935186805450964,
+  "def_surv_mean": -6.661338147750939e-18,
+  "a_t12": {
+   "indomitable_wall": 23,
+   "meridian_phalanx": 0,
+   "starfire": 0
+  },
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 9,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 5.245,
+    "kills_per_firing": 20352.041484048143
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 7.94,
+    "kills_per_firing": 5252.409470539982
+   }
+  }
+ },
+ {
+  "id": "B00013",
+  "v": "Dr",
+  "real_frac": 0.0,
+  "median_turns_all": 27,
+  "median_turns_realwin": null,
+  "att_surv_mean": -1.6042722705833513e-16,
+  "def_surv_mean": 0.5700644939759715,
+  "a_t12": {
+   "indomitable_wall": 23,
+   "meridian_phalanx": 0,
+   "starfire": 0
+  },
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 9,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 5.605,
+    "kills_per_firing": 1914.3753526826717
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 8.69,
+    "kills_per_firing": 1752.3330590722273
+   }
+  }
+ },
+ {
+  "id": "B00013",
+  "v": "Dg",
+  "real_frac": 1.0,
+  "median_turns_all": 18,
+  "median_turns_realwin": 18,
+  "att_surv_mean": 0.7368189583581667,
+  "def_surv_mean": -1.0935696792557792e-16,
+  "a_t12": {
+   "indomitable_wall": 23,
+   "meridian_phalanx": 0,
+   "starfire": 0
+  },
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 9,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 3.595,
+    "kills_per_firing": 22038.970189521795
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 5.51,
+    "kills_per_firing": 3679.5625311273957
+   }
+  }
+ },
+ {
+  "id": "B00013",
+  "v": "D",
+  "real_frac": 1.0,
+  "median_turns_all": 33,
+  "median_turns_realwin": 33,
+  "att_surv_mean": 0.4571628918691281,
+  "def_surv_mean": -2.4424906541753444e-17,
+  "a_t12": {
+   "indomitable_wall": 23,
+   "meridian_phalanx": 0,
+   "starfire": 0
+  },
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 9,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 6.765,
+    "kills_per_firing": 3576.4244628139095
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 10.625,
+    "kills_per_firing": 869.7597138742016
+   }
+  }
+ },
+ {
+  "id": "B00013",
+  "v": "BC",
+  "real_frac": 0.0,
+  "median_turns_all": 15,
+  "median_turns_realwin": null,
+  "att_surv_mean": -1.3489209749195653e-16,
+  "def_surv_mean": 0.4915554566923119,
+  "a_t12": {
+   "indomitable_wall": 23,
+   "meridian_phalanx": 21,
+   "starfire": 20
+  },
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 9,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 3.0,
+    "kills_per_firing": 4539.430857588598
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 4.565,
+    "kills_per_firing": 3129.6594975155867
+   }
+  }
+ },
+ {
+  "id": "B00013",
+  "v": "BE",
+  "real_frac": 0.0,
+  "median_turns_all": 12,
+  "median_turns_realwin": null,
+  "att_surv_mean": 2.0539125955565396e-17,
+  "def_surv_mean": 0.6222513215761251,
+  "a_t12": {
+   "indomitable_wall": 23,
+   "meridian_phalanx": 0,
+   "starfire": 0
+  },
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 9,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 2.45,
+    "kills_per_firing": 22942.664858829474
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 3.63,
+    "kills_per_firing": 18652.86994759384
+   }
+  }
+ },
+ {
+  "id": "B00013",
+  "v": "BCE",
+  "real_frac": 0.0,
+  "median_turns_all": 12,
+  "median_turns_realwin": null,
+  "att_surv_mean": -1.099120794378905e-16,
+  "def_surv_mean": 0.5265909671521323,
+  "a_t12": {
+   "indomitable_wall": 23,
+   "meridian_phalanx": 21,
+   "starfire": 20
+  },
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 9,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 2.55,
+    "kills_per_firing": 29510.165815860866
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 3.935,
+    "kills_per_firing": 17427.599740457594
+   }
+  }
+ },
+ {
+  "id": "B00013",
+  "v": "BCEL",
+  "real_frac": 0.12,
+  "median_turns_all": 15,
+  "median_turns_realwin": 17,
+  "att_surv_mean": 0.03792736865525589,
+  "def_surv_mean": 0.3592562106269423,
+  "a_t12": {
+   "indomitable_wall": 23,
+   "meridian_phalanx": 21,
+   "starfire": 20
+  },
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 9,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 3.31,
+    "kills_per_firing": 121492.98784470781
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 5.04,
+    "kills_per_firing": 53631.167963883854
+   }
+  }
+ },
+ {
+  "id": "B00013",
+  "v": "BCEG",
+  "real_frac": 0.0,
+  "median_turns_all": 13,
+  "median_turns_realwin": null,
+  "att_surv_mean": -1.8207657603852566e-16,
+  "def_surv_mean": 0.38802646649948747,
+  "a_t12": {
+   "indomitable_wall": 23,
+   "meridian_phalanx": 21,
+   "starfire": 20
+  },
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 9,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 2.65,
+    "kills_per_firing": 143670.32433332657
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 4.055,
+    "kills_per_firing": 66789.89526626853
+   }
+  }
+ },
+ {
+  "id": "B00013",
+  "v": "BCDEG",
+  "real_frac": 0.0,
+  "median_turns_all": 21,
+  "median_turns_realwin": null,
+  "att_surv_mean": -2.3481216970822063e-16,
+  "def_surv_mean": 0.5081851906994578,
+  "a_t12": {
+   "indomitable_wall": 23,
+   "meridian_phalanx": 21,
+   "starfire": 20
+  },
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 9,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 4.37,
+    "kills_per_firing": 20684.95533303499
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 6.935,
+    "kills_per_firing": 10946.3939444373
+   }
+  }
+ },
+ {
+  "id": "B00013",
+  "v": "BCES",
+  "real_frac": 0.0,
+  "median_turns_all": 12,
+  "median_turns_realwin": null,
+  "att_surv_mean": -1.1046719095020308e-16,
+  "def_surv_mean": 0.36963621819743814,
+  "a_t12": {
+   "indomitable_wall": 23,
+   "meridian_phalanx": 21,
+   "starfire": 20
+  },
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 9,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 2.44,
+    "kills_per_firing": 156143.96193571688
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 3.89,
+    "kills_per_firing": 64263.63107300083
+   }
+  }
+ },
+ {
+  "id": "B00013",
+  "v": "K0.55",
+  "real_frac": 0.425,
+  "median_turns_all": 24,
+  "median_turns_realwin": 24,
+  "att_surv_mean": 0.07707557390735204,
+  "def_surv_mean": 0.11817687759440842,
+  "a_t12": {
+   "indomitable_wall": 23,
+   "meridian_phalanx": 0,
+   "starfire": 0
+  },
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 9,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 4.87,
+    "kills_per_firing": 4910.391224224945
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 7.585,
+    "kills_per_firing": 2094.1273200045443
+   }
+  }
+ },
+ {
+  "id": "B00013",
+  "v": "K0.65",
+  "real_frac": 0.05,
+  "median_turns_all": 20,
+  "median_turns_realwin": 24,
+  "att_surv_mean": 0.004819170760482225,
+  "def_surv_mean": 0.34749775823385626,
+  "a_t12": {
+   "indomitable_wall": 23,
+   "meridian_phalanx": 0,
+   "starfire": 0
+  },
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 9,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 4.18,
+    "kills_per_firing": 4078.7821222327607
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 6.435,
+    "kills_per_firing": 2353.4528140584466
+   }
+  }
+ },
+ {
+  "id": "B00013",
+  "v": "K0.75",
+  "real_frac": 0.005,
+  "median_turns_all": 18,
+  "median_turns_realwin": 23,
+  "att_surv_mean": 0.0003376331378498537,
+  "def_surv_mean": 0.4705286102199999,
+  "a_t12": {
+   "indomitable_wall": 23,
+   "meridian_phalanx": 0,
+   "starfire": 0
+  },
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 9,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 3.58,
+    "kills_per_firing": 3623.1890214372943
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 5.515,
+    "kills_per_firing": 2539.4644320084767
+   }
+  }
+ },
+ {
+  "id": "B00013",
+  "v": "K0.85",
+  "real_frac": 0.0,
+  "median_turns_all": 16,
+  "median_turns_realwin": null,
+  "att_surv_mean": 1.4988010832439614e-16,
+  "def_surv_mean": 0.535523274617121,
+  "a_t12": {
+   "indomitable_wall": 23,
+   "meridian_phalanx": 0,
+   "starfire": 0
+  },
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 9,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 3.14,
+    "kills_per_firing": 3560.652006257692
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 4.92,
+    "kills_per_firing": 2918.55058357239
+   }
+  }
+ },
+ {
+  "id": "B00013",
+  "v": "K0.95",
+  "real_frac": 0.0,
+  "median_turns_all": 14,
+  "median_turns_realwin": null,
+  "att_surv_mean": -1.2156942119645464e-16,
+  "def_surv_mean": 0.5820378370243801,
+  "a_t12": {
+   "indomitable_wall": 23,
+   "meridian_phalanx": 0,
+   "starfire": 0
+  },
+  "d_t12": {
+   "indomitable_wall": 24,
+   "meridian_phalanx": 9,
+   "starfire": 21
+  },
+  "bursts": {
+   "attacker:Viveca:skill_2": {
+    "triggers_per_run": 3.0,
+    "kills_per_firing": 3464.7300024960055
+   },
+   "defender:Aisling:skill_3": {
+    "triggers_per_run": 4.435,
+    "kills_per_firing": 3139.6653914897097
+   }
+  }
+ }
+]

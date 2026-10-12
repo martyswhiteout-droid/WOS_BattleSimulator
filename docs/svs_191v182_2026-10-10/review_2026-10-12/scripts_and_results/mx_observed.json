@@ -1,0 +1,972 @@
+{
+ "B00009": {
+  "attacker": {
+   "classes": {
+    "Infantry": {
+     "start": 360444.0,
+     "surv_frac": 0.07707438603500127,
+     "kills": 13165.0
+    },
+    "Lancer": {
+     "start": 72088.0,
+     "surv_frac": 0.0,
+     "kills": 12467.0
+    },
+    "Marksman": {
+     "start": 288356.0,
+     "surv_frac": 0.12107256308174617,
+     "kills": 230791.0
+    }
+   },
+   "skills": {
+    "Ursar:skill_1": [
+     "1",
+     "0"
+    ],
+    "Ursar:skill_2": [
+     "34",
+     "0"
+    ],
+    "Ursar:skill_3": [
+     "6",
+     "13251"
+    ],
+    "Viveca:skill_1": [
+     "1",
+     "0"
+    ],
+    "Viveca:skill_2": [
+     "16",
+     "314266"
+    ],
+    "Viveca:skill_3": [
+     "1",
+     "0"
+    ]
+   }
+  },
+  "defender": {
+   "classes": {
+    "Infantry": {
+     "start": 388993.0,
+     "surv_frac": 0.0,
+     "kills": 25526.0
+    },
+    "Lancer": {
+     "start": 27320.0,
+     "surv_frac": 0.0,
+     "kills": 449.0
+    },
+    "Marksman": {
+     "start": 305312.0,
+     "surv_frac": 0.0,
+     "kills": 223836.0
+    }
+   },
+   "skills": {
+    "Aisling:skill_1": [
+     "1",
+     "0"
+    ],
+    "Aisling:skill_2": [
+     "22",
+     "0"
+    ],
+    "Aisling:skill_3": [
+     "10",
+     "309747"
+    ]
+   }
+  }
+ },
+ "B00013": {
+  "attacker": {
+   "classes": {
+    "Infantry": {
+     "start": 233958.0,
+     "surv_frac": 0.07707366279417674,
+     "kills": 8545.0
+    },
+    "Lancer": {
+     "start": 46791.0,
+     "surv_frac": 0.0,
+     "kills": 8092.0
+    },
+    "Marksman": {
+     "start": 187167.0,
+     "surv_frac": 0.12107369354640508,
+     "kills": 145814.0
+    }
+   },
+   "skills": {
+    "Ursar:skill_1": [
+     "1",
+     "0"
+    ],
+    "Ursar:skill_2": [
+     "34",
+     "0"
+    ],
+    "Ursar:skill_3": [
+     "6",
+     "13251"
+    ],
+    "Viveca:skill_1": [
+     "1",
+     "0"
+    ],
+    "Viveca:skill_2": [
+     "16",
+     "314266"
+    ],
+    "Viveca:skill_3": [
+     "1",
+     "0"
+    ]
+   }
+  },
+  "defender": {
+   "classes": {
+    "Infantry": {
+     "start": 388993.0,
+     "surv_frac": 0.0,
+     "kills": 25526.0
+    },
+    "Lancer": {
+     "start": 27320.0,
+     "surv_frac": 0.0,
+     "kills": 449.0
+    },
+    "Marksman": {
+     "start": 305312.0,
+     "surv_frac": 0.0,
+     "kills": 223836.0
+    }
+   },
+   "skills": {
+    "Aisling:skill_1": [
+     "1",
+     "0"
+    ],
+    "Aisling:skill_2": [
+     "22",
+     "0"
+    ],
+    "Aisling:skill_3": [
+     "10",
+     "309747"
+    ]
+   }
+  }
+ },
+ "B00014": {
+  "attacker": {
+   "classes": {
+    "Infantry": {
+     "start": 286288.0,
+     "surv_frac": 0.27633012910076565,
+     "kills": 9858.0
+    },
+    "Lancer": {
+     "start": 5204.0,
+     "surv_frac": 0.0,
+     "kills": 413.0
+    },
+    "Marksman": {
+     "start": 229032.0,
+     "surv_frac": 0.3214441650075099,
+     "kills": 185469.0
+    }
+   },
+   "skills": {
+    "Aisling:skill_1": [
+     "1",
+     "0"
+    ],
+    "Aisling:skill_2": [
+     "15",
+     "0"
+    ],
+    "Aisling:skill_3": [
+     "15",
+     "322733"
+    ]
+   }
+  },
+  "defender": {
+   "classes": {
+    "Infantry": {
+     "start": 189277.0,
+     "surv_frac": 0.0,
+     "kills": 5824.0
+    },
+    "Lancer": {
+     "start": 23053.0,
+     "surv_frac": 0.0,
+     "kills": 4252.0
+    },
+    "Marksman": {
+     "start": 111691.0,
+     "surv_frac": 0.0,
+     "kills": 71400.0
+    }
+   },
+   "skills": {
+    "Aisling:skill_1": [
+     "1",
+     "0"
+    ],
+    "Aisling:skill_2": [
+     "15",
+     "0"
+    ],
+    "Aisling:skill_3": [
+     "13",
+     "205831"
+    ]
+   }
+  }
+ },
+ "B00016": {
+  "attacker": {
+   "classes": {
+    "Infantry": {
+     "start": 247451.0,
+     "surv_frac": 0.7061438426193468,
+     "kills": 14165.0
+    },
+    "Lancer": {
+     "start": 22849.0,
+     "surv_frac": 1.0,
+     "kills": 8493.0
+    },
+    "Marksman": {
+     "start": 295932.0,
+     "surv_frac": 0.6758613465255532,
+     "kills": 192651.0
+    }
+   },
+   "skills": {
+    "Dominic:skill_1": [
+     "1",
+     "0"
+    ],
+    "Dominic:skill_2": [
+     "1",
+     "0"
+    ],
+    "Dominic:skill_3": [
+     "1",
+     "0"
+    ],
+    "Viveca:skill_1": [
+     "1",
+     "0"
+    ],
+    "Viveca:skill_2": [
+     "8",
+     "193925"
+    ],
+    "Viveca:skill_3": [
+     "1",
+     "0"
+    ]
+   }
+  },
+  "defender": {
+   "classes": {
+    "Infantry": {
+     "start": 114181.0,
+     "surv_frac": 0.0,
+     "kills": 3851.0
+    },
+    "Lancer": {
+     "start": 164475.0,
+     "surv_frac": 0.0,
+     "kills": 60829.0
+    },
+    "Marksman": {
+     "start": 41822.0,
+     "surv_frac": 0.0,
+     "kills": 3303.0
+    }
+   },
+   "skills": {
+    "Ursar:skill_1": [
+     "1",
+     "0"
+    ],
+    "Ursar:skill_2": [
+     "20",
+     "0"
+    ],
+    "Ursar:skill_3": [
+     "9",
+     "24303"
+    ],
+    "Viveca:skill_1": [
+     "1",
+     "0"
+    ],
+    "Viveca:skill_2": [
+     "0",
+     "0"
+    ],
+    "Viveca:skill_3": [
+     "1",
+     "0"
+    ]
+   }
+  }
+ },
+ "B00022": {
+  "attacker": {
+   "classes": {
+    "Infantry": {
+     "start": 369179.0,
+     "surv_frac": 0.5999447422524034,
+     "kills": 13095.0
+    },
+    "Lancer": {
+     "start": 97690.0,
+     "surv_frac": 0.19170846555430443,
+     "kills": 21985.0
+    },
+    "Marksman": {
+     "start": 314227.0,
+     "surv_frac": 0.6690195304668282,
+     "kills": 209088.0
+    }
+   },
+   "skills": {
+    "Aisling:skill_1": [
+     "1",
+     "0"
+    ],
+    "Aisling:skill_2": [
+     "14",
+     "0"
+    ],
+    "Aisling:skill_3": [
+     "14",
+     "185441"
+    ]
+   }
+  },
+  "defender": {
+   "classes": {
+    "Infantry": {
+     "start": 338462.0,
+     "surv_frac": 0.0,
+     "kills": 15064.0
+    },
+    "Lancer": {
+     "start": 22568.0,
+     "surv_frac": 0.0,
+     "kills": 2514.0
+    },
+    "Marksman": {
+     "start": 83574.0,
+     "surv_frac": 0.0,
+     "kills": 45118.0
+    }
+   },
+   "skills": {
+    "Aisling:skill_1": [
+     "1",
+     "0"
+    ],
+    "Aisling:skill_2": [
+     "14",
+     "0"
+    ],
+    "Aisling:skill_3": [
+     "6",
+     "141078"
+    ]
+   }
+  }
+ },
+ "B00023": {
+  "attacker": {
+   "classes": {
+    "Infantry": {
+     "start": 381936.0,
+     "surv_frac": 0.5202887394746764,
+     "kills": 15697.0
+    },
+    "Lancer": {
+     "start": 66590.0,
+     "surv_frac": 0.0,
+     "kills": 3523.0
+    },
+    "Marksman": {
+     "start": 254261.0,
+     "surv_frac": 0.7693590444464546,
+     "kills": 202526.0
+    }
+   },
+   "skills": {
+    "Aisling:skill_1": [
+     "1",
+     "0"
+    ],
+    "Aisling:skill_2": [
+     "20",
+     "0"
+    ],
+    "Aisling:skill_3": [
+     "20",
+     "227797"
+    ]
+   }
+  },
+  "defender": {
+   "classes": {
+    "Infantry": {
+     "start": 411221.0,
+     "surv_frac": 0.0,
+     "kills": 17967.0
+    },
+    "Lancer": {
+     "start": 11224.0,
+     "surv_frac": 0.0,
+     "kills": 846.0
+    },
+    "Marksman": {
+     "start": 51914.0,
+     "surv_frac": 0.0,
+     "kills": 25270.0
+    }
+   },
+   "skills": {
+    "Aisling:skill_1": [
+     "1",
+     "0"
+    ],
+    "Aisling:skill_2": [
+     "20",
+     "0"
+    ],
+    "Aisling:skill_3": [
+     "7",
+     "108618"
+    ]
+   }
+  }
+ },
+ "B00024": {
+  "attacker": {
+   "classes": {
+    "Infantry": {
+     "start": 376030.0,
+     "surv_frac": 0.40683456107225485,
+     "kills": 12119.0
+    },
+    "Lancer": {
+     "start": 6836.0,
+     "surv_frac": 0.0,
+     "kills": 186.0
+    },
+    "Marksman": {
+     "start": 416311.0,
+     "surv_frac": 0.6590001225045699,
+     "kills": 309605.0
+    }
+   },
+   "skills": {
+    "Aisling:skill_1": [
+     "1",
+     "0"
+    ],
+    "Aisling:skill_2": [
+     "16",
+     "0"
+    ],
+    "Aisling:skill_3": [
+     "16",
+     "314993"
+    ]
+   }
+  },
+  "defender": {
+   "classes": {
+    "Infantry": {
+     "start": 400720.0,
+     "surv_frac": 0.0,
+     "kills": 14676.0
+    },
+    "Lancer": {
+     "start": 4186.0,
+     "surv_frac": 0.0,
+     "kills": 288.0
+    },
+    "Marksman": {
+     "start": 149626.0,
+     "surv_frac": 0.0,
+     "kills": 63415.0
+    }
+   },
+   "skills": {
+    "Aisling:skill_1": [
+     "1",
+     "0"
+    ],
+    "Aisling:skill_2": [
+     "16",
+     "0"
+    ],
+    "Aisling:skill_3": [
+     "9",
+     "122938"
+    ]
+   }
+  }
+ },
+ "B00025": {
+  "attacker": {
+   "classes": {
+    "Infantry": {
+     "start": 390718.0,
+     "surv_frac": 0.5814628453257848,
+     "kills": 18732.0
+    },
+    "Lancer": {
+     "start": 74673.0,
+     "surv_frac": 0.0,
+     "kills": 12230.0
+    },
+    "Marksman": {
+     "start": 285393.0,
+     "surv_frac": 0.675752383555308,
+     "kills": 235070.0
+    }
+   },
+   "skills": {
+    "Aisling:skill_1": [
+     "1",
+     "0"
+    ],
+    "Aisling:skill_2": [
+     "20",
+     "0"
+    ],
+    "Aisling:skill_3": [
+     "20",
+     "182961"
+    ]
+   }
+  },
+  "defender": {
+   "classes": {
+    "Infantry": {
+     "start": 575288.0,
+     "surv_frac": 0.0,
+     "kills": 27339.0
+    },
+    "Lancer": {
+     "start": 1911.0,
+     "surv_frac": 0.0,
+     "kills": 1018.0
+    },
+    "Marksman": {
+     "start": 1943.0,
+     "surv_frac": 0.0,
+     "kills": 1036.0
+    }
+   },
+   "skills": {
+    "Aisling:skill_1": [
+     "1",
+     "0"
+    ],
+    "Aisling:skill_2": [
+     "20",
+     "0"
+    ],
+    "Aisling:skill_3": [
+     "6",
+     "113656"
+    ]
+   }
+  }
+ },
+ "B00026": {
+  "attacker": {
+   "classes": {
+    "Infantry": {
+     "start": 398077.0,
+     "surv_frac": 0.4795655111950703,
+     "kills": 14998.0
+    },
+    "Lancer": {
+     "start": 53368.0,
+     "surv_frac": 0.0,
+     "kills": 5212.0
+    },
+    "Marksman": {
+     "start": 318463.0,
+     "surv_frac": 0.6965487356458993,
+     "kills": 243826.0
+    }
+   },
+   "skills": {
+    "Aisling:skill_1": [
+     "1",
+     "0"
+    ],
+    "Aisling:skill_2": [
+     "23",
+     "0"
+    ],
+    "Aisling:skill_3": [
+     "23",
+     "214270"
+    ]
+   }
+  },
+  "defender": {
+   "classes": {
+    "Infantry": {
+     "start": 471385.0,
+     "surv_frac": 0.0,
+     "kills": 20782.0
+    },
+    "Lancer": {
+     "start": 24415.0,
+     "surv_frac": 0.0,
+     "kills": 3003.0
+    },
+    "Marksman": {
+     "start": 36326.0,
+     "surv_frac": 0.0,
+     "kills": 18794.0
+    }
+   },
+   "skills": {
+    "Aisling:skill_1": [
+     "1",
+     "0"
+    ],
+    "Aisling:skill_2": [
+     "23",
+     "0"
+    ],
+    "Aisling:skill_3": [
+     "9",
+     "120798"
+    ]
+   }
+  }
+ },
+ "B00002": {
+  "attacker": {
+   "classes": {
+    "Infantry": {
+     "start": 318742.0,
+     "surv_frac": 0.0,
+     "kills": 4813.0
+    },
+    "Lancer": {
+     "start": 63748.0,
+     "surv_frac": 0.0,
+     "kills": 7414.0
+    },
+    "Marksman": {
+     "start": 254994.0,
+     "surv_frac": 0.0,
+     "kills": 69961.0
+    }
+   },
+   "skills": {
+    "Hank:skill_1": [
+     "1",
+     "0"
+    ],
+    "Hank:skill_2": [
+     "2",
+     "0"
+    ],
+    "Hank:skill_3": [
+     "3",
+     "0"
+    ],
+    "Ursar:skill_1": [
+     "1",
+     "0"
+    ],
+    "Ursar:skill_2": [
+     "7",
+     "0"
+    ],
+    "Ursar:skill_3": [
+     "3",
+     "3148"
+    ],
+    "Viveca:skill_1": [
+     "1",
+     "0"
+    ],
+    "Viveca:skill_2": [
+     "5",
+     "106426"
+    ],
+    "Viveca:skill_3": [
+     "1",
+     "0"
+    ]
+   }
+  },
+  "defender": {
+   "classes": {
+    "Infantry": {
+     "start": 279880.0,
+     "surv_frac": 0.6173431470630271,
+     "kills": 14949.0
+    },
+    "Marksman": {
+     "start": 107930.0,
+     "surv_frac": 0.4701473177059205,
+     "kills": 105897.0
+    }
+   },
+   "skills": {
+    "Aisling:skill_1": [
+     "1",
+     "0"
+    ],
+    "Aisling:skill_2": [
+     "4",
+     "0"
+    ],
+    "Aisling:skill_3": [
+     "4",
+     "240021"
+    ]
+   }
+  }
+ },
+ "B00005": {
+  "attacker": {
+   "classes": {
+    "Infantry": {
+     "start": 209070.0,
+     "surv_frac": 0.0,
+     "kills": 3053.0
+    },
+    "Lancer": {
+     "start": 41814.0,
+     "surv_frac": 0.0,
+     "kills": 2588.0
+    },
+    "Marksman": {
+     "start": 167256.0,
+     "surv_frac": 0.0,
+     "kills": 31674.0
+    }
+   },
+   "skills": {
+    "Ursar:skill_1": [
+     "1",
+     "0"
+    ],
+    "Ursar:skill_2": [
+     "8",
+     "0"
+    ],
+    "Ursar:skill_3": [
+     "3",
+     "2145"
+    ],
+    "Viveca:skill_1": [
+     "1",
+     "0"
+    ],
+    "Viveca:skill_2": [
+     "3",
+     "62882"
+    ],
+    "Viveca:skill_3": [
+     "1",
+     "0"
+    ]
+   }
+  },
+  "defender": {
+   "classes": {
+    "Infantry": {
+     "start": 407586.0,
+     "surv_frac": 0.7639344825386544,
+     "kills": 15322.0
+    },
+    "Lancer": {
+     "start": 17959.0,
+     "surv_frac": 0.5501976724761958,
+     "kills": 6011.0
+    },
+    "Marksman": {
+     "start": 262770.0,
+     "surv_frac": 0.845568367774099,
+     "kills": 200154.0
+    }
+   },
+   "skills": {
+    "Aisling:skill_1": [
+     "1",
+     "0"
+    ],
+    "Aisling:skill_2": [
+     "5",
+     "0"
+    ],
+    "Aisling:skill_3": [
+     "5",
+     "288606"
+    ]
+   }
+  }
+ },
+ "B00012": {
+  "attacker": {
+   "classes": {
+    "Infantry": {
+     "start": 296718.0,
+     "surv_frac": 0.0,
+     "kills": 4285.0
+    },
+    "Lancer": {
+     "start": 15825.0,
+     "surv_frac": 0.0,
+     "kills": 1169.0
+    },
+    "Marksman": {
+     "start": 202689.0,
+     "surv_frac": 0.0,
+     "kills": 47222.0
+    }
+   },
+   "skills": {
+    "Aisling:skill_1": [
+     "1",
+     "0"
+    ],
+    "Aisling:skill_2": [
+     "6",
+     "0"
+    ],
+    "Aisling:skill_3": [
+     "4",
+     "94520"
+    ]
+   }
+  },
+  "defender": {
+   "classes": {
+    "Infantry": {
+     "start": 273170.0,
+     "surv_frac": 0.7561701504557602,
+     "kills": 11367.0
+    },
+    "Lancer": {
+     "start": 122089.0,
+     "surv_frac": 0.46166321290206325,
+     "kills": 40860.0
+    },
+    "Marksman": {
+     "start": 284560.0,
+     "surv_frac": 0.8152867585043576,
+     "kills": 172755.0
+    }
+   },
+   "skills": {
+    "Aisling:skill_1": [
+     "1",
+     "0"
+    ],
+    "Aisling:skill_2": [
+     "6",
+     "0"
+    ],
+    "Aisling:skill_3": [
+     "6",
+     "270457"
+    ]
+   }
+  }
+ },
+ "B00021": {
+  "attacker": {
+   "classes": {
+    "Infantry": {
+     "start": 212085.0,
+     "surv_frac": 0.0,
+     "kills": 2661.0
+    },
+    "Lancer": {
+     "start": 42417.0,
+     "surv_frac": 0.0,
+     "kills": 2361.0
+    },
+    "Marksman": {
+     "start": 169668.0,
+     "surv_frac": 0.0,
+     "kills": 23869.0
+    }
+   },
+   "skills": {
+    "Hank:skill_1": [
+     "1",
+     "0"
+    ],
+    "Hank:skill_2": [
+     "4",
+     "0"
+    ],
+    "Hank:skill_3": [
+     "5",
+     "0"
+    ],
+    "Viveca:skill_1": [
+     "1",
+     "0"
+    ],
+    "Viveca:skill_2": [
+     "3",
+     "41003"
+    ],
+    "Viveca:skill_3": [
+     "1",
+     "0"
+    ]
+   }
+  },
+  "defender": {
+   "classes": {
+    "Infantry": {
+     "start": 266683.0,
+     "surv_frac": 0.6488565075389132,
+     "kills": 23294.0
+    },
+    "Marksman": {
+     "start": 64920.0,
+     "surv_frac": 0.4971965495995071,
+     "kills": 133240.0
+    }
+   },
+   "skills": {
+    "Aisling:skill_1": [
+     "1",
+     "0"
+    ],
+    "Aisling:skill_2": [
+     "7",
+     "0"
+    ],
+    "Aisling:skill_3": [
+     "7",
+     "297979"
+    ]
+   }
+  }
+ }
+}

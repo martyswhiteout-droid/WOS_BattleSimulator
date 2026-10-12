@@ -1,0 +1,798 @@
+{
+ "B00002": {
+  "winner": "defender",
+  "krs_role": "def",
+  "krs_formation": {
+   "Infantry": 0.6444711264973101,
+   "Lancer": 0.0,
+   "Marksman": 0.35552887350268986
+  },
+  "krs_leads": {
+   "Infantry": "Seigel",
+   "Lancer": "Karol",
+   "Marksman": "Aisling"
+  },
+  "krs_joiners": [
+   "Elif",
+   "Ligeia",
+   "Wu Ming"
+  ],
+  "enemy_leads": {
+   "Infantry": "Hank",
+   "Lancer": "Ursar",
+   "Marksman": "Viveca"
+  },
+  "variants": {
+   "Karol": {
+    "slot": "Lancer",
+    "krs_side": "defender",
+    "win_share": 1.0,
+    "median_turns": 15,
+    "enemy_killed_mean": 1607662,
+    "krs_lost_mean": 643758.3666666667,
+    "enemy_start": 1607662,
+    "krs_start": 1476648,
+    "triggers_mean": {},
+    "hero_flags": [
+     "ADOPTED: defender captain Karol skill_2 L5: Foe Infantry Damage Taken +0.25 -> damage dealt to a class by wording (FAMILY 2): every friendly class's damage-dealt pile against this enemy class, on both channels, adding with the other damage-dealt rows -- not an enemy da",
+     "ADOPTED: defender captain Karol skill_2 L5: Foe Lancer Damage Taken +0.3 -> damage dealt to a class by wording (FAMILY 2): every friendly class's damage-dealt pile against this enemy class, on both channels, adding with the other damage-dealt rows -- not an enemy damag",
+     "ADOPTED: defender captain Karol skill_3 L5: Friend Infantry Attack +0.15 -> stat increase: one pile per (side, class, stat), face value, multiplying the panel",
+     "ADOPTED: defender captain Karol skill_3 L5: Friend Infantry Defense +0.1 -> stat increase: one pile per (side, class, stat), face value, multiplying the panel",
+     "ADOPTED: defender captain Karol skill_3 L5: Friend Lancer Attack +0.15 -> stat increase: one pile per (side, class, stat), face value, multiplying the panel",
+     "ADOPTED: defender captain Karol skill_3 L5: Friend Lancer Defense +0.1 -> stat increase: one pile per (side, class, stat), face value, multiplying the panel",
+     "ADOPTED: defender captain Karol skill_3 L5: Friend Marksman Attack +0.15 -> stat increase: one pile per (side, class, stat), face value, multiplying the panel",
+     "ADOPTED: defender captain Karol skill_3 L5: Friend Marksman Defense +0.1 -> stat increase: one pile per (side, class, stat), face value, multiplying the panel",
+     "ASSUMED: defender captain Karol skill_1: level not recorded, level 5 used (the catalog's rows)",
+     "ASSUMED: defender captain Karol skill_2: level not recorded, level 5 used (the catalog's rows)",
+     "ASSUMED: defender captain Karol skill_3: level not recorded, level 5 used (the catalog's rows)",
+     "MEASURED: defender captain Karol skill_1 L5: Friend Infantry Damage Taken -0.2 -> damage-taken cut: one pooled divisor per (side, class, channel), per-turn schedule",
+     "MEASURED: defender captain Karol skill_1 L5: Friend Lancer Damage Taken -0.2 -> damage-taken cut: one pooled divisor per (side, class, channel), per-turn schedule",
+     "MEASURED: defender captain Karol skill_1 L5: Friend Marksman Damage Taken -0.2 -> damage-taken cut: one pooled divisor per (side, class, channel), per-turn schedule"
+    ],
+    "notes": [
+     "Infantry T11: displayed base from troop_catalog (the law's table ends at T10)",
+     "Infantry T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Infantry tier 11.6: read as 312738 at T11 + 469108 at T12 (ASSUMED)",
+     "Infantry tier 11.9: read as 95166 at T11 + 856491 at T12 (ASSUMED)",
+     "Lancer T11: displayed base from troop_catalog (the law's table ends at T10)",
+     "Lancer T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Lancer tier 11.2: read as 126414 at T11 + 31603 at T12 (ASSUMED)",
+     "Marksman T11: displayed base from troop_catalog (the law's table ends at T10)",
+     "Marksman T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Marksman tier 11.6: read as 267120 at T11 + 400679 at T12 (ASSUMED)",
+     "Marksman tier 11.9: read as 52499 at T11 + 472492 at T12 (ASSUMED)",
+     "att T12 levels {'indomitable_wall': 7, 'meridian_phalanx': 4, 'starfire': 12} read as recorded (the army engine's tier gate keeps none)",
+     "def T12 levels {'indomitable_wall': 24, 'meridian_phalanx': 0, 'starfire': 24} read as recorded (the army engine's tier gate keeps none)"
+    ],
+    "krs_kit_keys": [
+     "hero_channels",
+     "t12_levels"
+    ]
+   },
+   "Dominic": {
+    "slot": "Lancer",
+    "krs_side": "defender",
+    "win_share": 1.0,
+    "median_turns": 15,
+    "enemy_killed_mean": 1607662,
+    "krs_lost_mean": 814833.6333333333,
+    "enemy_start": 1607662,
+    "krs_start": 1476648,
+    "triggers_mean": {},
+    "hero_flags": [
+     "ADOPTED: defender Dominic skill_2: 'the target' rows act on the struck (front) class only",
+     "ADOPTED: defender Dominic skill_2: tied to the Lancer (its own damage packet or its attack / strike counter) and the side deploys no Lancer: it never triggers and is not counted",
+     "ADOPTED: defender captain Dominic skill_1 L5: Friend Infantry Damage Dealt +0.2 -> damage-dealt increase: one pile per (side, class, channel), 1 + sum",
+     "ADOPTED: defender captain Dominic skill_1 L5: Friend Lancer Damage Dealt +0.2 -> damage-dealt increase: one pile per (side, class, channel), 1 + sum",
+     "ADOPTED: defender captain Dominic skill_1 L5: Friend Marksman Damage Dealt +0.2 -> damage-dealt increase: one pile per (side, class, channel), 1 + sum",
+     "ADOPTED: defender captain Dominic skill_1: its damage-dealt increases read on BOTH channels (the catalog tags them Normal)",
+     "ADOPTED: defender captain Dominic skill_2 L5: Foe Target Damage Taken +0.25 -> damage-taken increase ('takes more'): its own factor while active, multiplying the damage-dealt pile, bursts included (Gwen S1's MEASURED form, generalised)",
+     "ADOPTED: defender captain Dominic skill_2 L5: Friend Lancer Damage Dealt +0.6 -> damage-dealt increase by wording (FAMILY 2): one pile per (side, class, channel), 1 + sum, on BOTH channels while active -- not a packet",
+     "ADOPTED: defender captain Dominic skill_2: its damage-dealt increase read in the damage-dealt pile on BOTH channels while active (FAMILY 2; the catalog: INERT: the row lasts '1 Attacks', so it is never an active status (pvp_turn_engine._row_active_for_effect) and, pair",
+     "ADOPTED: defender captain Dominic skill_2: its target damage-taken increase read on BOTH channels (FAMILY 1; the catalog tags the row Normal: read on both channels)",
+     "ADOPTED: defender captain Dominic skill_3 L5: Friend Infantry Damage Dealt +0.15 -> damage-dealt increase: one pile per (side, class, channel), 1 + sum",
+     "ADOPTED: defender captain Dominic skill_3 L5: Friend Marksman Damage Dealt +0.15 -> damage-dealt increase: one pile per (side, class, channel), 1 + sum",
+     "ADOPTED: defender captain Dominic skill_3: its damage-dealt increases read on BOTH channels (the catalog tags them Normal)",
+     "ASSUMED: defender captain Dominic skill_1: level not recorded, level 5 used (the catalog's rows)",
+     "ASSUMED: defender captain Dominic skill_2: level not recorded, level 5 used (the catalog's rows)",
+     "ASSUMED: defender captain Dominic skill_3: level not recorded, level 5 used (the catalog's rows)",
+     "MEASURED: defender captain Dominic skill_3 L5: Friend Infantry Damage Taken -0.15 -> damage-taken cut: one pooled divisor per (side, class, channel), per-turn schedule",
+     "MEASURED: defender captain Dominic skill_3 L5: Friend Marksman Damage Taken -0.15 -> damage-taken cut: one pooled divisor per (side, class, channel), per-turn schedule"
+    ],
+    "notes": [
+     "Infantry T11: displayed base from troop_catalog (the law's table ends at T10)",
+     "Infantry T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Infantry tier 11.6: read as 312738 at T11 + 469108 at T12 (ASSUMED)",
+     "Infantry tier 11.9: read as 95166 at T11 + 856491 at T12 (ASSUMED)",
+     "Lancer T11: displayed base from troop_catalog (the law's table ends at T10)",
+     "Lancer T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Lancer tier 11.2: read as 126414 at T11 + 31603 at T12 (ASSUMED)",
+     "Marksman T11: displayed base from troop_catalog (the law's table ends at T10)",
+     "Marksman T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Marksman tier 11.6: read as 267120 at T11 + 400679 at T12 (ASSUMED)",
+     "Marksman tier 11.9: read as 52499 at T11 + 472492 at T12 (ASSUMED)",
+     "att T12 levels {'indomitable_wall': 7, 'meridian_phalanx': 4, 'starfire': 12} read as recorded (the army engine's tier gate keeps none)",
+     "def T12 levels {'indomitable_wall': 24, 'meridian_phalanx': 0, 'starfire': 24} read as recorded (the army engine's tier gate keeps none)"
+    ],
+    "krs_kit_keys": [
+     "hero_channels",
+     "t12_levels"
+    ]
+   },
+   "Ursar": {
+    "slot": "Lancer",
+    "krs_side": "defender",
+    "win_share": 1.0,
+    "median_turns": 14,
+    "enemy_killed_mean": 1607662,
+    "krs_lost_mean": 664089.1,
+    "enemy_start": 1607662,
+    "krs_start": 1476648,
+    "triggers_mean": {
+     "captain Ursar skill_2": 6.533333333333333
+    },
+    "hero_flags": [
+     "ADOPTED: defender Ursar skill_3: 'the target' rows act on the struck (front) class only",
+     "ADOPTED: defender Ursar skill_3: an extra-damage BURST of the Lancer: its own Kills row, credited e x (1 + the class's other extra-damage rows active that turn)",
+     "ADOPTED: defender Ursar skill_3: tied to the Lancer (its own damage packet or its attack / strike counter) and the side deploys no Lancer: it never triggers and is not counted",
+     "ADOPTED: defender captain Ursar skill_1 L5: Foe Infantry Attack -0.25 -> stat cut / self-penalty: one divisor 1/(1 + sum)",
+     "ADOPTED: defender captain Ursar skill_1 L5: Foe Lancer Attack -0.25 -> stat cut / self-penalty: one divisor 1/(1 + sum)",
+     "ADOPTED: defender captain Ursar skill_1 L5: Foe Marksman Attack -0.25 -> stat cut / self-penalty: one divisor 1/(1 + sum)",
+     "ADOPTED: defender captain Ursar skill_2 L5: Foe Infantry Defense -0.3 -> stat cut / self-penalty: one divisor 1/(1 + sum)",
+     "ADOPTED: defender captain Ursar skill_2 L5: Foe Lancer Defense -0.3 -> stat cut / self-penalty: one divisor 1/(1 + sum)",
+     "ADOPTED: defender captain Ursar skill_2 L5: Foe Marksman Defense -0.3 -> stat cut / self-penalty: one divisor 1/(1 + sum)",
+     "ADOPTED: defender captain Ursar skill_2 L5: Friend Lancer Lethality +0.3 -> stat increase: one pile per (side, class, stat), face value, multiplying the panel",
+     "ADOPTED: defender captain Ursar skill_2 L5: Friend Marksman Lethality +0.3 -> stat increase: one pile per (side, class, stat), face value, multiplying the panel",
+     "ADOPTED: defender captain Ursar skill_3 L5: Foe Target Damage Taken +0.25 -> damage-taken increase ('takes more'): its own factor while active, multiplying the damage-dealt pile, bursts included (Gwen S1's MEASURED form, generalised)",
+     "ASSUMED: defender captain Ursar skill_1: level not recorded, level 5 used (the catalog's rows)",
+     "ASSUMED: defender captain Ursar skill_2: level not recorded, level 5 used (the catalog's rows)",
+     "ASSUMED: defender captain Ursar skill_3 L5: Friend Lancer Damage Dealt +1 -> damage skill packet in the extra-damage pile: skill % x (1 + the class's other extra-damage rows active that turn) x the stack's law damage on its fire events, no K_skill",
+     "ASSUMED: defender captain Ursar skill_3: level not recorded, level 5 used (the catalog's rows)"
+    ],
+    "notes": [
+     "Infantry T11: displayed base from troop_catalog (the law's table ends at T10)",
+     "Infantry T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Infantry tier 11.6: read as 312738 at T11 + 469108 at T12 (ASSUMED)",
+     "Infantry tier 11.9: read as 95166 at T11 + 856491 at T12 (ASSUMED)",
+     "Lancer T11: displayed base from troop_catalog (the law's table ends at T10)",
+     "Lancer T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Lancer tier 11.2: read as 126414 at T11 + 31603 at T12 (ASSUMED)",
+     "Marksman T11: displayed base from troop_catalog (the law's table ends at T10)",
+     "Marksman T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Marksman tier 11.6: read as 267120 at T11 + 400679 at T12 (ASSUMED)",
+     "Marksman tier 11.9: read as 52499 at T11 + 472492 at T12 (ASSUMED)",
+     "att T12 levels {'indomitable_wall': 7, 'meridian_phalanx': 4, 'starfire': 12} read as recorded (the army engine's tier gate keeps none)",
+     "def T12 levels {'indomitable_wall': 24, 'meridian_phalanx': 0, 'starfire': 24} read as recorded (the army engine's tier gate keeps none)"
+    ],
+    "krs_kit_keys": [
+     "hero_channels",
+     "t12_levels"
+    ]
+   },
+   "Estrella": {
+    "slot": "Lancer",
+    "krs_side": "defender",
+    "win_share": 1.0,
+    "median_turns": 15,
+    "enemy_killed_mean": 1607662,
+    "krs_lost_mean": 634859.3333333334,
+    "enemy_start": 1607662,
+    "krs_start": 1476648,
+    "triggers_mean": {},
+    "hero_flags": [
+     "ADOPTED: defender captain Estrella skill_1 L5: Foe Infantry Defense -0.25 -> stat cut / self-penalty: one divisor 1/(1 + sum)",
+     "ADOPTED: defender captain Estrella skill_1 L5: Foe Lancer Defense -0.25 -> stat cut / self-penalty: one divisor 1/(1 + sum)",
+     "ADOPTED: defender captain Estrella skill_1 L5: Foe Marksman Defense -0.25 -> stat cut / self-penalty: one divisor 1/(1 + sum)",
+     "ADOPTED: defender captain Estrella skill_2 L5: Friend Infantry Attack +0.15 -> stat increase: one pile per (side, class, stat), face value, multiplying the panel",
+     "ADOPTED: defender captain Estrella skill_2 L5: Friend Infantry Defense +0.1 -> stat increase: one pile per (side, class, stat), face value, multiplying the panel",
+     "ADOPTED: defender captain Estrella skill_2 L5: Friend Lancer Attack +0.15 -> stat increase: one pile per (side, class, stat), face value, multiplying the panel",
+     "ADOPTED: defender captain Estrella skill_2 L5: Friend Lancer Defense +0.1 -> stat increase: one pile per (side, class, stat), face value, multiplying the panel",
+     "ADOPTED: defender captain Estrella skill_2 L5: Friend Marksman Attack +0.15 -> stat increase: one pile per (side, class, stat), face value, multiplying the panel",
+     "ADOPTED: defender captain Estrella skill_2 L5: Friend Marksman Defense +0.1 -> stat increase: one pile per (side, class, stat), face value, multiplying the panel",
+     "ADOPTED: defender captain Estrella skill_3 L5: Friend Lancer Damage Dealt +0.25 -> damage-dealt increase: one pile per (side, class, channel), 1 + sum",
+     "ASSUMED: defender captain Estrella skill_1: level not recorded, level 5 used (the catalog's rows)",
+     "ASSUMED: defender captain Estrella skill_2: level not recorded, level 5 used (the catalog's rows)",
+     "ASSUMED: defender captain Estrella skill_3: level not recorded, level 5 used (the catalog's rows)",
+     "MEASURED: defender captain Estrella skill_3 L5: Friend Infantry Damage Taken -0.25 -> damage-taken cut: one pooled divisor per (side, class, channel), per-turn schedule"
+    ],
+    "notes": [
+     "Infantry T11: displayed base from troop_catalog (the law's table ends at T10)",
+     "Infantry T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Infantry tier 11.6: read as 312738 at T11 + 469108 at T12 (ASSUMED)",
+     "Infantry tier 11.9: read as 95166 at T11 + 856491 at T12 (ASSUMED)",
+     "Lancer T11: displayed base from troop_catalog (the law's table ends at T10)",
+     "Lancer T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Lancer tier 11.2: read as 126414 at T11 + 31603 at T12 (ASSUMED)",
+     "Marksman T11: displayed base from troop_catalog (the law's table ends at T10)",
+     "Marksman T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Marksman tier 11.6: read as 267120 at T11 + 400679 at T12 (ASSUMED)",
+     "Marksman tier 11.9: read as 52499 at T11 + 472492 at T12 (ASSUMED)",
+     "att T12 levels {'indomitable_wall': 7, 'meridian_phalanx': 4, 'starfire': 12} read as recorded (the army engine's tier gate keeps none)",
+     "def T12 levels {'indomitable_wall': 24, 'meridian_phalanx': 0, 'starfire': 24} read as recorded (the army engine's tier gate keeps none)"
+    ],
+    "krs_kit_keys": [
+     "hero_channels",
+     "t12_levels"
+    ]
+   },
+   "Flora": {
+    "slot": "Lancer",
+    "krs_side": "defender",
+    "win_share": 1.0,
+    "median_turns": 15,
+    "enemy_killed_mean": 1607662,
+    "krs_lost_mean": 667286.8666666667,
+    "enemy_start": 1607662,
+    "krs_start": 1476648,
+    "triggers_mean": {
+     "captain Flora skill_1": 14.4,
+     "captain Flora skill_3": 3
+    },
+    "hero_flags": [
+     "ADOPTED: defender Flora skill_1: a TARGET CURSE -- a target-damage-taken increase, its own factor on the cursed class's damage, normal hits and bursts (the Kills-row credit) alike, multiplying Gwen S1's factor and the damage-dealt pile",
+     "ADOPTED: defender Flora skill_1: a rolled curse covers the rolling class's own hits on the struck class for the rest of the turn -- its normal attack, its extra attack and its bursts",
+     "ADOPTED: defender Flora skill_1: chance rolled per attacking class (the army engine's reading), CRN-seeded",
+     "ADOPTED: defender captain Flora skill_1 L5: Foe Infantry Damage Taken +0.5 -> target curse (per attack): a class whose attack rolled it curses the struck class for the rest of the turn -- that class's hits on it (normal attack, extra attack, bursts: the Kills-row credi",
+     "ADOPTED: defender captain Flora skill_1 L5: Foe Lancer Damage Taken +0.5 -> target curse (per attack): a class whose attack rolled it curses the struck class for the rest of the turn -- that class's hits on it (normal attack, extra attack, bursts: the Kills-row credit)",
+     "ADOPTED: defender captain Flora skill_1 L5: Foe Marksman Damage Taken +0.5 -> target curse (per attack): a class whose attack rolled it curses the struck class for the rest of the turn -- that class's hits on it (normal attack, extra attack, bursts: the Kills-row credi",
+     "ADOPTED: defender captain Flora skill_2 L5: Friend Lancer Damage Dealt +0.25 -> damage-dealt increase: one pile per (side, class, channel), 1 + sum",
+     "ADOPTED: defender captain Flora skill_3 L5: Foe Infantry Damage Taken +0.3 -> damage-taken increase ('takes more'): its own factor while active, multiplying the damage-dealt pile, bursts included (Gwen S1's MEASURED form, generalised)",
+     "ADOPTED: defender captain Flora skill_3 L5: Foe Marksman Damage Dealt -0.3 -> damage-dealt cut: its own pooled divisor",
+     "ADOPTED: defender captain Flora skill_3: its target damage-taken increase read on BOTH channels (FAMILY 1; the catalog tags the row Normal (Hank S3 / Gordon S3, the same words, Both): read on both channels)",
+     "ASSUMED: defender Flora skill_1: a curse does not cover another class's hits on the cursed class that turn (no cross-class coverage)",
+     "ASSUMED: defender Flora skill_1: the chance arithmetic at face value -- each attacking class rolls on its attack event, once per turn, a roll worth the text's 50% at level 5 (EV 1 + p x on that class's hits); the measured factor is not fitted",
+     "ASSUMED: defender captain Flora skill_1: level not recorded, level 5 used (the catalog's rows)",
+     "ASSUMED: defender captain Flora skill_2: level not recorded, level 5 used (the catalog's rows)",
+     "ASSUMED: defender captain Flora skill_3: level not recorded, level 5 used (the catalog's rows)",
+     "MEASURED: defender captain Flora skill_2 L5: Friend Infantry Damage Taken -0.25 -> damage-taken cut: one pooled divisor per (side, class, channel), per-turn schedule"
+    ],
+    "notes": [
+     "Infantry T11: displayed base from troop_catalog (the law's table ends at T10)",
+     "Infantry T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Infantry tier 11.6: read as 312738 at T11 + 469108 at T12 (ASSUMED)",
+     "Infantry tier 11.9: read as 95166 at T11 + 856491 at T12 (ASSUMED)",
+     "Lancer T11: displayed base from troop_catalog (the law's table ends at T10)",
+     "Lancer T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Lancer tier 11.2: read as 126414 at T11 + 31603 at T12 (ASSUMED)",
+     "Marksman T11: displayed base from troop_catalog (the law's table ends at T10)",
+     "Marksman T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Marksman tier 11.6: read as 267120 at T11 + 400679 at T12 (ASSUMED)",
+     "Marksman tier 11.9: read as 52499 at T11 + 472492 at T12 (ASSUMED)",
+     "att T12 levels {'indomitable_wall': 7, 'meridian_phalanx': 4, 'starfire': 12} read as recorded (the army engine's tier gate keeps none)",
+     "def T12 levels {'indomitable_wall': 24, 'meridian_phalanx': 0, 'starfire': 24} read as recorded (the army engine's tier gate keeps none)"
+    ],
+    "krs_kit_keys": [
+     "hero_channels",
+     "t12_levels"
+    ]
+   }
+  }
+ },
+ "B00003": {
+  "winner": "defender",
+  "krs_role": "def",
+  "krs_formation": {
+   "Infantry": 0.6642645446128186,
+   "Lancer": 0.05959685062810138,
+   "Marksman": 0.27613860475908003
+  },
+  "krs_leads": {
+   "Infantry": "Seigel",
+   "Lancer": "Karol",
+   "Marksman": "Aisling"
+  },
+  "krs_joiners": [
+   "Elif",
+   "Ligeia",
+   "Nora",
+   "Wu Ming"
+  ],
+  "enemy_leads": {
+   "Infantry": "Seigel",
+   "Lancer": "Ursar",
+   "Marksman": "Viveca"
+  },
+  "variants": {
+   "Karol": {
+    "slot": "Lancer",
+    "krs_side": "defender",
+    "win_share": 1.0,
+    "median_turns": 18,
+    "enemy_killed_mean": 1611288,
+    "krs_lost_mean": 436361.2,
+    "enemy_start": 1611288,
+    "krs_start": 1827412,
+    "triggers_mean": {},
+    "hero_flags": [
+     "ADOPTED: defender captain Karol skill_2 L5: Foe Infantry Damage Taken +0.25 -> damage dealt to a class by wording (FAMILY 2): every friendly class's damage-dealt pile against this enemy class, on both channels, adding with the other damage-dealt rows -- not an enemy da",
+     "ADOPTED: defender captain Karol skill_2 L5: Foe Lancer Damage Taken +0.3 -> damage dealt to a class by wording (FAMILY 2): every friendly class's damage-dealt pile against this enemy class, on both channels, adding with the other damage-dealt rows -- not an enemy damag",
+     "ADOPTED: defender captain Karol skill_3 L5: Friend Infantry Attack +0.15 -> stat increase: one pile per (side, class, stat), face value, multiplying the panel",
+     "ADOPTED: defender captain Karol skill_3 L5: Friend Infantry Defense +0.1 -> stat increase: one pile per (side, class, stat), face value, multiplying the panel",
+     "ADOPTED: defender captain Karol skill_3 L5: Friend Lancer Attack +0.15 -> stat increase: one pile per (side, class, stat), face value, multiplying the panel",
+     "ADOPTED: defender captain Karol skill_3 L5: Friend Lancer Defense +0.1 -> stat increase: one pile per (side, class, stat), face value, multiplying the panel",
+     "ADOPTED: defender captain Karol skill_3 L5: Friend Marksman Attack +0.15 -> stat increase: one pile per (side, class, stat), face value, multiplying the panel",
+     "ADOPTED: defender captain Karol skill_3 L5: Friend Marksman Defense +0.1 -> stat increase: one pile per (side, class, stat), face value, multiplying the panel",
+     "ASSUMED: defender captain Karol skill_1: level not recorded, level 5 used (the catalog's rows)",
+     "ASSUMED: defender captain Karol skill_2: level not recorded, level 5 used (the catalog's rows)",
+     "ASSUMED: defender captain Karol skill_3: level not recorded, level 5 used (the catalog's rows)",
+     "MEASURED: defender captain Karol skill_1 L5: Friend Infantry Damage Taken -0.2 -> damage-taken cut: one pooled divisor per (side, class, channel), per-turn schedule",
+     "MEASURED: defender captain Karol skill_1 L5: Friend Lancer Damage Taken -0.2 -> damage-taken cut: one pooled divisor per (side, class, channel), per-turn schedule",
+     "MEASURED: defender captain Karol skill_1 L5: Friend Marksman Damage Taken -0.2 -> damage-taken cut: one pooled divisor per (side, class, channel), per-turn schedule"
+    ],
+    "notes": [
+     "Infantry T11: displayed base from troop_catalog (the law's table ends at T10)",
+     "Infantry T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Infantry tier 11.5: read as 402821 at T11 + 402822 at T12 (ASSUMED)",
+     "Infantry tier 11.9: read as 121388 at T11 + 1092497 at T12 (ASSUMED)",
+     "Lancer T11: displayed base from troop_catalog (the law's table ends at T10)",
+     "Lancer T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Lancer tier 11.3: read as 142820 at T11 + 61208 at T12 (ASSUMED)",
+     "Marksman T11: displayed base from troop_catalog (the law's table ends at T10)",
+     "Marksman T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Marksman tier 11.3: read as 421132 at T11 + 180485 at T12 (ASSUMED)",
+     "Marksman tier 11.9: read as 50462 at T11 + 454157 at T12 (ASSUMED)",
+     "att T12 levels {'indomitable_wall': 8, 'meridian_phalanx': 3, 'starfire': 3} read as recorded (the army engine's tier gate keeps none)",
+     "def T12 levels {'indomitable_wall': 24, 'meridian_phalanx': 21, 'starfire': 23} read as recorded (the army engine's tier gate keeps {'indomitable_wall': 0, 'meridian_phalanx': 21, 'starfire': 0})"
+    ],
+    "krs_kit_keys": [
+     "hero_channels",
+     "t12_levels"
+    ]
+   },
+   "Dominic": {
+    "slot": "Lancer",
+    "krs_side": "defender",
+    "win_share": 1.0,
+    "median_turns": 17,
+    "enemy_killed_mean": 1611288,
+    "krs_lost_mean": 429608.8,
+    "enemy_start": 1611288,
+    "krs_start": 1827412,
+    "triggers_mean": {
+     "captain Dominic skill_2": 16.266666666666666
+    },
+    "hero_flags": [
+     "ADOPTED: defender Dominic skill_2: 'the target' rows act on the struck (front) class only",
+     "ADOPTED: defender captain Dominic skill_1 L5: Friend Infantry Damage Dealt +0.2 -> damage-dealt increase: one pile per (side, class, channel), 1 + sum",
+     "ADOPTED: defender captain Dominic skill_1 L5: Friend Lancer Damage Dealt +0.2 -> damage-dealt increase: one pile per (side, class, channel), 1 + sum",
+     "ADOPTED: defender captain Dominic skill_1 L5: Friend Marksman Damage Dealt +0.2 -> damage-dealt increase: one pile per (side, class, channel), 1 + sum",
+     "ADOPTED: defender captain Dominic skill_1: its damage-dealt increases read on BOTH channels (the catalog tags them Normal)",
+     "ADOPTED: defender captain Dominic skill_2 L5: Foe Target Damage Taken +0.25 -> damage-taken increase ('takes more'): its own factor while active, multiplying the damage-dealt pile, bursts included (Gwen S1's MEASURED form, generalised)",
+     "ADOPTED: defender captain Dominic skill_2 L5: Friend Lancer Damage Dealt +0.6 -> damage-dealt increase by wording (FAMILY 2): one pile per (side, class, channel), 1 + sum, on BOTH channels while active -- not a packet",
+     "ADOPTED: defender captain Dominic skill_2: its damage-dealt increase read in the damage-dealt pile on BOTH channels while active (FAMILY 2; the catalog: INERT: the row lasts '1 Attacks', so it is never an active status (pvp_turn_engine._row_active_for_effect) and, pair",
+     "ADOPTED: defender captain Dominic skill_2: its target damage-taken increase read on BOTH channels (FAMILY 1; the catalog tags the row Normal: read on both channels)",
+     "ADOPTED: defender captain Dominic skill_3 L5: Friend Infantry Damage Dealt +0.15 -> damage-dealt increase: one pile per (side, class, channel), 1 + sum",
+     "ADOPTED: defender captain Dominic skill_3 L5: Friend Marksman Damage Dealt +0.15 -> damage-dealt increase: one pile per (side, class, channel), 1 + sum",
+     "ADOPTED: defender captain Dominic skill_3: its damage-dealt increases read on BOTH channels (the catalog tags them Normal)",
+     "ASSUMED: defender captain Dominic skill_1: level not recorded, level 5 used (the catalog's rows)",
+     "ASSUMED: defender captain Dominic skill_2: level not recorded, level 5 used (the catalog's rows)",
+     "ASSUMED: defender captain Dominic skill_3: level not recorded, level 5 used (the catalog's rows)",
+     "MEASURED: defender captain Dominic skill_3 L5: Friend Infantry Damage Taken -0.15 -> damage-taken cut: one pooled divisor per (side, class, channel), per-turn schedule",
+     "MEASURED: defender captain Dominic skill_3 L5: Friend Marksman Damage Taken -0.15 -> damage-taken cut: one pooled divisor per (side, class, channel), per-turn schedule"
+    ],
+    "notes": [
+     "Infantry T11: displayed base from troop_catalog (the law's table ends at T10)",
+     "Infantry T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Infantry tier 11.5: read as 402821 at T11 + 402822 at T12 (ASSUMED)",
+     "Infantry tier 11.9: read as 121388 at T11 + 1092497 at T12 (ASSUMED)",
+     "Lancer T11: displayed base from troop_catalog (the law's table ends at T10)",
+     "Lancer T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Lancer tier 11.3: read as 142820 at T11 + 61208 at T12 (ASSUMED)",
+     "Marksman T11: displayed base from troop_catalog (the law's table ends at T10)",
+     "Marksman T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Marksman tier 11.3: read as 421132 at T11 + 180485 at T12 (ASSUMED)",
+     "Marksman tier 11.9: read as 50462 at T11 + 454157 at T12 (ASSUMED)",
+     "att T12 levels {'indomitable_wall': 8, 'meridian_phalanx': 3, 'starfire': 3} read as recorded (the army engine's tier gate keeps none)",
+     "def T12 levels {'indomitable_wall': 24, 'meridian_phalanx': 21, 'starfire': 23} read as recorded (the army engine's tier gate keeps {'indomitable_wall': 0, 'meridian_phalanx': 21, 'starfire': 0})"
+    ],
+    "krs_kit_keys": [
+     "hero_channels",
+     "t12_levels"
+    ]
+   },
+   "Ursar": {
+    "slot": "Lancer",
+    "krs_side": "defender",
+    "win_share": 1.0,
+    "median_turns": 15,
+    "enemy_killed_mean": 1611288,
+    "krs_lost_mean": 397592.63333333336,
+    "enemy_start": 1611288,
+    "krs_start": 1827412,
+    "triggers_mean": {
+     "captain Ursar skill_2": 7.533333333333333,
+     "captain Ursar skill_3": 7.533333333333333
+    },
+    "hero_flags": [
+     "ADOPTED: defender Ursar skill_3: 'the target' rows act on the struck (front) class only",
+     "ADOPTED: defender Ursar skill_3: an extra-damage BURST of the Lancer: its own Kills row, credited e x (1 + the class's other extra-damage rows active that turn)",
+     "ADOPTED: defender captain Ursar skill_1 L5: Foe Infantry Attack -0.25 -> stat cut / self-penalty: one divisor 1/(1 + sum)",
+     "ADOPTED: defender captain Ursar skill_1 L5: Foe Lancer Attack -0.25 -> stat cut / self-penalty: one divisor 1/(1 + sum)",
+     "ADOPTED: defender captain Ursar skill_1 L5: Foe Marksman Attack -0.25 -> stat cut / self-penalty: one divisor 1/(1 + sum)",
+     "ADOPTED: defender captain Ursar skill_2 L5: Foe Infantry Defense -0.3 -> stat cut / self-penalty: one divisor 1/(1 + sum)",
+     "ADOPTED: defender captain Ursar skill_2 L5: Foe Lancer Defense -0.3 -> stat cut / self-penalty: one divisor 1/(1 + sum)",
+     "ADOPTED: defender captain Ursar skill_2 L5: Foe Marksman Defense -0.3 -> stat cut / self-penalty: one divisor 1/(1 + sum)",
+     "ADOPTED: defender captain Ursar skill_2 L5: Friend Lancer Lethality +0.3 -> stat increase: one pile per (side, class, stat), face value, multiplying the panel",
+     "ADOPTED: defender captain Ursar skill_2 L5: Friend Marksman Lethality +0.3 -> stat increase: one pile per (side, class, stat), face value, multiplying the panel",
+     "ADOPTED: defender captain Ursar skill_3 L5: Foe Target Damage Taken +0.25 -> damage-taken increase ('takes more'): its own factor while active, multiplying the damage-dealt pile, bursts included (Gwen S1's MEASURED form, generalised)",
+     "ASSUMED: defender captain Ursar skill_1: level not recorded, level 5 used (the catalog's rows)",
+     "ASSUMED: defender captain Ursar skill_2: level not recorded, level 5 used (the catalog's rows)",
+     "ASSUMED: defender captain Ursar skill_3 L5: Friend Lancer Damage Dealt +1 -> damage skill packet in the extra-damage pile: skill % x (1 + the class's other extra-damage rows active that turn) x the stack's law damage on its fire events, no K_skill",
+     "ASSUMED: defender captain Ursar skill_3: level not recorded, level 5 used (the catalog's rows)"
+    ],
+    "notes": [
+     "Infantry T11: displayed base from troop_catalog (the law's table ends at T10)",
+     "Infantry T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Infantry tier 11.5: read as 402821 at T11 + 402822 at T12 (ASSUMED)",
+     "Infantry tier 11.9: read as 121388 at T11 + 1092497 at T12 (ASSUMED)",
+     "Lancer T11: displayed base from troop_catalog (the law's table ends at T10)",
+     "Lancer T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Lancer tier 11.3: read as 142820 at T11 + 61208 at T12 (ASSUMED)",
+     "Marksman T11: displayed base from troop_catalog (the law's table ends at T10)",
+     "Marksman T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Marksman tier 11.3: read as 421132 at T11 + 180485 at T12 (ASSUMED)",
+     "Marksman tier 11.9: read as 50462 at T11 + 454157 at T12 (ASSUMED)",
+     "att T12 levels {'indomitable_wall': 8, 'meridian_phalanx': 3, 'starfire': 3} read as recorded (the army engine's tier gate keeps none)",
+     "def T12 levels {'indomitable_wall': 24, 'meridian_phalanx': 21, 'starfire': 23} read as recorded (the army engine's tier gate keeps {'indomitable_wall': 0, 'meridian_phalanx': 21, 'starfire': 0})"
+    ],
+    "krs_kit_keys": [
+     "hero_channels",
+     "t12_levels"
+    ]
+   },
+   "Estrella": {
+    "slot": "Lancer",
+    "krs_side": "defender",
+    "win_share": 1.0,
+    "median_turns": 18,
+    "enemy_killed_mean": 1611288,
+    "krs_lost_mean": 427919.5,
+    "enemy_start": 1611288,
+    "krs_start": 1827412,
+    "triggers_mean": {},
+    "hero_flags": [
+     "ADOPTED: defender captain Estrella skill_1 L5: Foe Infantry Defense -0.25 -> stat cut / self-penalty: one divisor 1/(1 + sum)",
+     "ADOPTED: defender captain Estrella skill_1 L5: Foe Lancer Defense -0.25 -> stat cut / self-penalty: one divisor 1/(1 + sum)",
+     "ADOPTED: defender captain Estrella skill_1 L5: Foe Marksman Defense -0.25 -> stat cut / self-penalty: one divisor 1/(1 + sum)",
+     "ADOPTED: defender captain Estrella skill_2 L5: Friend Infantry Attack +0.15 -> stat increase: one pile per (side, class, stat), face value, multiplying the panel",
+     "ADOPTED: defender captain Estrella skill_2 L5: Friend Infantry Defense +0.1 -> stat increase: one pile per (side, class, stat), face value, multiplying the panel",
+     "ADOPTED: defender captain Estrella skill_2 L5: Friend Lancer Attack +0.15 -> stat increase: one pile per (side, class, stat), face value, multiplying the panel",
+     "ADOPTED: defender captain Estrella skill_2 L5: Friend Lancer Defense +0.1 -> stat increase: one pile per (side, class, stat), face value, multiplying the panel",
+     "ADOPTED: defender captain Estrella skill_2 L5: Friend Marksman Attack +0.15 -> stat increase: one pile per (side, class, stat), face value, multiplying the panel",
+     "ADOPTED: defender captain Estrella skill_2 L5: Friend Marksman Defense +0.1 -> stat increase: one pile per (side, class, stat), face value, multiplying the panel",
+     "ADOPTED: defender captain Estrella skill_3 L5: Friend Lancer Damage Dealt +0.25 -> damage-dealt increase: one pile per (side, class, channel), 1 + sum",
+     "ASSUMED: defender captain Estrella skill_1: level not recorded, level 5 used (the catalog's rows)",
+     "ASSUMED: defender captain Estrella skill_2: level not recorded, level 5 used (the catalog's rows)",
+     "ASSUMED: defender captain Estrella skill_3: level not recorded, level 5 used (the catalog's rows)",
+     "MEASURED: defender captain Estrella skill_3 L5: Friend Infantry Damage Taken -0.25 -> damage-taken cut: one pooled divisor per (side, class, channel), per-turn schedule"
+    ],
+    "notes": [
+     "Infantry T11: displayed base from troop_catalog (the law's table ends at T10)",
+     "Infantry T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Infantry tier 11.5: read as 402821 at T11 + 402822 at T12 (ASSUMED)",
+     "Infantry tier 11.9: read as 121388 at T11 + 1092497 at T12 (ASSUMED)",
+     "Lancer T11: displayed base from troop_catalog (the law's table ends at T10)",
+     "Lancer T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Lancer tier 11.3: read as 142820 at T11 + 61208 at T12 (ASSUMED)",
+     "Marksman T11: displayed base from troop_catalog (the law's table ends at T10)",
+     "Marksman T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Marksman tier 11.3: read as 421132 at T11 + 180485 at T12 (ASSUMED)",
+     "Marksman tier 11.9: read as 50462 at T11 + 454157 at T12 (ASSUMED)",
+     "att T12 levels {'indomitable_wall': 8, 'meridian_phalanx': 3, 'starfire': 3} read as recorded (the army engine's tier gate keeps none)",
+     "def T12 levels {'indomitable_wall': 24, 'meridian_phalanx': 21, 'starfire': 23} read as recorded (the army engine's tier gate keeps {'indomitable_wall': 0, 'meridian_phalanx': 21, 'starfire': 0})"
+    ],
+    "krs_kit_keys": [
+     "hero_channels",
+     "t12_levels"
+    ]
+   },
+   "Flora": {
+    "slot": "Lancer",
+    "krs_side": "defender",
+    "win_share": 1.0,
+    "median_turns": 18,
+    "enemy_killed_mean": 1611288,
+    "krs_lost_mean": 453309.6666666667,
+    "enemy_start": 1611288,
+    "krs_start": 1827412,
+    "triggers_mean": {
+     "captain Flora skill_1": 27.266666666666666,
+     "captain Flora skill_3": 4.1
+    },
+    "hero_flags": [
+     "ADOPTED: defender Flora skill_1: a TARGET CURSE -- a target-damage-taken increase, its own factor on the cursed class's damage, normal hits and bursts (the Kills-row credit) alike, multiplying Gwen S1's factor and the damage-dealt pile",
+     "ADOPTED: defender Flora skill_1: a rolled curse covers the rolling class's own hits on the struck class for the rest of the turn -- its normal attack, its extra attack and its bursts",
+     "ADOPTED: defender Flora skill_1: chance rolled per attacking class (the army engine's reading), CRN-seeded",
+     "ADOPTED: defender captain Flora skill_1 L5: Foe Infantry Damage Taken +0.5 -> target curse (per attack): a class whose attack rolled it curses the struck class for the rest of the turn -- that class's hits on it (normal attack, extra attack, bursts: the Kills-row credi",
+     "ADOPTED: defender captain Flora skill_1 L5: Foe Lancer Damage Taken +0.5 -> target curse (per attack): a class whose attack rolled it curses the struck class for the rest of the turn -- that class's hits on it (normal attack, extra attack, bursts: the Kills-row credit)",
+     "ADOPTED: defender captain Flora skill_1 L5: Foe Marksman Damage Taken +0.5 -> target curse (per attack): a class whose attack rolled it curses the struck class for the rest of the turn -- that class's hits on it (normal attack, extra attack, bursts: the Kills-row credi",
+     "ADOPTED: defender captain Flora skill_2 L5: Friend Lancer Damage Dealt +0.25 -> damage-dealt increase: one pile per (side, class, channel), 1 + sum",
+     "ADOPTED: defender captain Flora skill_3 L5: Foe Infantry Damage Taken +0.3 -> damage-taken increase ('takes more'): its own factor while active, multiplying the damage-dealt pile, bursts included (Gwen S1's MEASURED form, generalised)",
+     "ADOPTED: defender captain Flora skill_3 L5: Foe Marksman Damage Dealt -0.3 -> damage-dealt cut: its own pooled divisor",
+     "ADOPTED: defender captain Flora skill_3: its target damage-taken increase read on BOTH channels (FAMILY 1; the catalog tags the row Normal (Hank S3 / Gordon S3, the same words, Both): read on both channels)",
+     "ASSUMED: defender Flora skill_1: a curse does not cover another class's hits on the cursed class that turn (no cross-class coverage)",
+     "ASSUMED: defender Flora skill_1: the chance arithmetic at face value -- each attacking class rolls on its attack event, once per turn, a roll worth the text's 50% at level 5 (EV 1 + p x on that class's hits); the measured factor is not fitted",
+     "ASSUMED: defender captain Flora skill_1: level not recorded, level 5 used (the catalog's rows)",
+     "ASSUMED: defender captain Flora skill_2: level not recorded, level 5 used (the catalog's rows)",
+     "ASSUMED: defender captain Flora skill_3: level not recorded, level 5 used (the catalog's rows)",
+     "MEASURED: defender captain Flora skill_2 L5: Friend Infantry Damage Taken -0.25 -> damage-taken cut: one pooled divisor per (side, class, channel), per-turn schedule"
+    ],
+    "notes": [
+     "Infantry T11: displayed base from troop_catalog (the law's table ends at T10)",
+     "Infantry T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Infantry tier 11.5: read as 402821 at T11 + 402822 at T12 (ASSUMED)",
+     "Infantry tier 11.9: read as 121388 at T11 + 1092497 at T12 (ASSUMED)",
+     "Lancer T11: displayed base from troop_catalog (the law's table ends at T10)",
+     "Lancer T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Lancer tier 11.3: read as 142820 at T11 + 61208 at T12 (ASSUMED)",
+     "Marksman T11: displayed base from troop_catalog (the law's table ends at T10)",
+     "Marksman T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Marksman tier 11.3: read as 421132 at T11 + 180485 at T12 (ASSUMED)",
+     "Marksman tier 11.9: read as 50462 at T11 + 454157 at T12 (ASSUMED)",
+     "att T12 levels {'indomitable_wall': 8, 'meridian_phalanx': 3, 'starfire': 3} read as recorded (the army engine's tier gate keeps none)",
+     "def T12 levels {'indomitable_wall': 24, 'meridian_phalanx': 21, 'starfire': 23} read as recorded (the army engine's tier gate keeps {'indomitable_wall': 0, 'meridian_phalanx': 21, 'starfire': 0})"
+    ],
+    "krs_kit_keys": [
+     "hero_channels",
+     "t12_levels"
+    ]
+   }
+  }
+ },
+ "B00005": {
+  "winner": "defender",
+  "krs_role": "def",
+  "krs_formation": {
+   "Infantry": 0.5550691360240603,
+   "Lancer": 0.08833585420255531,
+   "Marksman": 0.35659500977338443
+  },
+  "krs_leads": {
+   "Infantry": "Seigel",
+   "Lancer": "Karol",
+   "Marksman": "Aisling"
+  },
+  "krs_joiners": [
+   "Nora",
+   "Jessie",
+   "Bradley",
+   "Seo-yoon"
+  ],
+  "enemy_leads": {
+   "Infantry": "Seigel",
+   "Lancer": "Ursar",
+   "Marksman": "Viveca"
+  },
+  "variants": {
+   "Karol": {
+    "slot": "Lancer",
+    "krs_side": "defender",
+    "win_share": 1.0,
+    "median_turns": 15,
+    "enemy_killed_mean": 1681516,
+    "krs_lost_mean": 499857.4,
+    "enemy_start": 1681516,
+    "krs_start": 1827412,
+    "triggers_mean": {},
+    "hero_flags": [
+     "ADOPTED: defender captain Karol skill_2 L5: Foe Infantry Damage Taken +0.25 -> damage dealt to a class by wording (FAMILY 2): every friendly class's damage-dealt pile against this enemy class, on both channels, adding with the other damage-dealt rows -- not an enemy da",
+     "ADOPTED: defender captain Karol skill_2 L5: Foe Lancer Damage Taken +0.3 -> damage dealt to a class by wording (FAMILY 2): every friendly class's damage-dealt pile against this enemy class, on both channels, adding with the other damage-dealt rows -- not an enemy damag",
+     "ADOPTED: defender captain Karol skill_3 L5: Friend Infantry Attack +0.15 -> stat increase: one pile per (side, class, stat), face value, multiplying the panel",
+     "ADOPTED: defender captain Karol skill_3 L5: Friend Infantry Defense +0.1 -> stat increase: one pile per (side, class, stat), face value, multiplying the panel",
+     "ADOPTED: defender captain Karol skill_3 L5: Friend Lancer Attack +0.15 -> stat increase: one pile per (side, class, stat), face value, multiplying the panel",
+     "ADOPTED: defender captain Karol skill_3 L5: Friend Lancer Defense +0.1 -> stat increase: one pile per (side, class, stat), face value, multiplying the panel",
+     "ADOPTED: defender captain Karol skill_3 L5: Friend Marksman Attack +0.15 -> stat increase: one pile per (side, class, stat), face value, multiplying the panel",
+     "ADOPTED: defender captain Karol skill_3 L5: Friend Marksman Defense +0.1 -> stat increase: one pile per (side, class, stat), face value, multiplying the panel",
+     "ASSUMED: defender captain Karol skill_1: level not recorded, level 5 used (the catalog's rows)",
+     "ASSUMED: defender captain Karol skill_2: level not recorded, level 5 used (the catalog's rows)",
+     "ASSUMED: defender captain Karol skill_3: level not recorded, level 5 used (the catalog's rows)",
+     "MEASURED: defender captain Karol skill_1 L5: Friend Infantry Damage Taken -0.2 -> damage-taken cut: one pooled divisor per (side, class, channel), per-turn schedule",
+     "MEASURED: defender captain Karol skill_1 L5: Friend Lancer Damage Taken -0.2 -> damage-taken cut: one pooled divisor per (side, class, channel), per-turn schedule",
+     "MEASURED: defender captain Karol skill_1 L5: Friend Marksman Damage Taken -0.2 -> damage-taken cut: one pooled divisor per (side, class, channel), per-turn schedule"
+    ],
+    "notes": [
+     "Infantry T11: displayed base from troop_catalog (the law's table ends at T10)",
+     "Infantry T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Infantry tier 11.7: read as 252227 at T11 + 588530 at T12 (ASSUMED)",
+     "Lancer T11: displayed base from troop_catalog (the law's table ends at T10)",
+     "Lancer T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Lancer tier 11.4: read as 100890 at T11 + 67260 at T12 (ASSUMED)",
+     "Marksman T11: displayed base from troop_catalog (the law's table ends at T10)",
+     "Marksman T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Marksman tier 11.7: read as 201783 at T11 + 470826 at T12 (ASSUMED)",
+     "att T12 levels {'indomitable_wall': 6, 'meridian_phalanx': 3, 'starfire': 6} read as recorded (the army engine's tier gate keeps none)"
+    ],
+    "krs_kit_keys": [
+     "hero_channels",
+     "t12_levels"
+    ]
+   },
+   "Dominic": {
+    "slot": "Lancer",
+    "krs_side": "defender",
+    "win_share": 1.0,
+    "median_turns": 13,
+    "enemy_killed_mean": 1681516,
+    "krs_lost_mean": 478305.73333333334,
+    "enemy_start": 1681516,
+    "krs_start": 1827412,
+    "triggers_mean": {
+     "captain Dominic skill_2": 12.933333333333334
+    },
+    "hero_flags": [
+     "ADOPTED: defender Dominic skill_2: 'the target' rows act on the struck (front) class only",
+     "ADOPTED: defender captain Dominic skill_1 L5: Friend Infantry Damage Dealt +0.2 -> damage-dealt increase: one pile per (side, class, channel), 1 + sum",
+     "ADOPTED: defender captain Dominic skill_1 L5: Friend Lancer Damage Dealt +0.2 -> damage-dealt increase: one pile per (side, class, channel), 1 + sum",
+     "ADOPTED: defender captain Dominic skill_1 L5: Friend Marksman Damage Dealt +0.2 -> damage-dealt increase: one pile per (side, class, channel), 1 + sum",
+     "ADOPTED: defender captain Dominic skill_1: its damage-dealt increases read on BOTH channels (the catalog tags them Normal)",
+     "ADOPTED: defender captain Dominic skill_2 L5: Foe Target Damage Taken +0.25 -> damage-taken increase ('takes more'): its own factor while active, multiplying the damage-dealt pile, bursts included (Gwen S1's MEASURED form, generalised)",
+     "ADOPTED: defender captain Dominic skill_2 L5: Friend Lancer Damage Dealt +0.6 -> damage-dealt increase by wording (FAMILY 2): one pile per (side, class, channel), 1 + sum, on BOTH channels while active -- not a packet",
+     "ADOPTED: defender captain Dominic skill_2: its damage-dealt increase read in the damage-dealt pile on BOTH channels while active (FAMILY 2; the catalog: INERT: the row lasts '1 Attacks', so it is never an active status (pvp_turn_engine._row_active_for_effect) and, pair",
+     "ADOPTED: defender captain Dominic skill_2: its target damage-taken increase read on BOTH channels (FAMILY 1; the catalog tags the row Normal: read on both channels)",
+     "ADOPTED: defender captain Dominic skill_3 L5: Friend Infantry Damage Dealt +0.15 -> damage-dealt increase: one pile per (side, class, channel), 1 + sum",
+     "ADOPTED: defender captain Dominic skill_3 L5: Friend Marksman Damage Dealt +0.15 -> damage-dealt increase: one pile per (side, class, channel), 1 + sum",
+     "ADOPTED: defender captain Dominic skill_3: its damage-dealt increases read on BOTH channels (the catalog tags them Normal)",
+     "ASSUMED: defender captain Dominic skill_1: level not recorded, level 5 used (the catalog's rows)",
+     "ASSUMED: defender captain Dominic skill_2: level not recorded, level 5 used (the catalog's rows)",
+     "ASSUMED: defender captain Dominic skill_3: level not recorded, level 5 used (the catalog's rows)",
+     "MEASURED: defender captain Dominic skill_3 L5: Friend Infantry Damage Taken -0.15 -> damage-taken cut: one pooled divisor per (side, class, channel), per-turn schedule",
+     "MEASURED: defender captain Dominic skill_3 L5: Friend Marksman Damage Taken -0.15 -> damage-taken cut: one pooled divisor per (side, class, channel), per-turn schedule"
+    ],
+    "notes": [
+     "Infantry T11: displayed base from troop_catalog (the law's table ends at T10)",
+     "Infantry T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Infantry tier 11.7: read as 252227 at T11 + 588530 at T12 (ASSUMED)",
+     "Lancer T11: displayed base from troop_catalog (the law's table ends at T10)",
+     "Lancer T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Lancer tier 11.4: read as 100890 at T11 + 67260 at T12 (ASSUMED)",
+     "Marksman T11: displayed base from troop_catalog (the law's table ends at T10)",
+     "Marksman T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Marksman tier 11.7: read as 201783 at T11 + 470826 at T12 (ASSUMED)",
+     "att T12 levels {'indomitable_wall': 6, 'meridian_phalanx': 3, 'starfire': 6} read as recorded (the army engine's tier gate keeps none)"
+    ],
+    "krs_kit_keys": [
+     "hero_channels",
+     "t12_levels"
+    ]
+   },
+   "Ursar": {
+    "slot": "Lancer",
+    "krs_side": "defender",
+    "win_share": 1.0,
+    "median_turns": 12,
+    "enemy_killed_mean": 1681516,
+    "krs_lost_mean": 396018.9666666667,
+    "enemy_start": 1681516,
+    "krs_start": 1827412,
+    "triggers_mean": {
+     "captain Ursar skill_2": 5.733333333333333,
+     "captain Ursar skill_3": 5.733333333333333
+    },
+    "hero_flags": [
+     "ADOPTED: defender Ursar skill_3: 'the target' rows act on the struck (front) class only",
+     "ADOPTED: defender Ursar skill_3: an extra-damage BURST of the Lancer: its own Kills row, credited e x (1 + the class's other extra-damage rows active that turn)",
+     "ADOPTED: defender captain Ursar skill_1 L5: Foe Infantry Attack -0.25 -> stat cut / self-penalty: one divisor 1/(1 + sum)",
+     "ADOPTED: defender captain Ursar skill_1 L5: Foe Lancer Attack -0.25 -> stat cut / self-penalty: one divisor 1/(1 + sum)",
+     "ADOPTED: defender captain Ursar skill_1 L5: Foe Marksman Attack -0.25 -> stat cut / self-penalty: one divisor 1/(1 + sum)",
+     "ADOPTED: defender captain Ursar skill_2 L5: Foe Infantry Defense -0.3 -> stat cut / self-penalty: one divisor 1/(1 + sum)",
+     "ADOPTED: defender captain Ursar skill_2 L5: Foe Lancer Defense -0.3 -> stat cut / self-penalty: one divisor 1/(1 + sum)",
+     "ADOPTED: defender captain Ursar skill_2 L5: Foe Marksman Defense -0.3 -> stat cut / self-penalty: one divisor 1/(1 + sum)",
+     "ADOPTED: defender captain Ursar skill_2 L5: Friend Lancer Lethality +0.3 -> stat increase: one pile per (side, class, stat), face value, multiplying the panel",
+     "ADOPTED: defender captain Ursar skill_2 L5: Friend Marksman Lethality +0.3 -> stat increase: one pile per (side, class, stat), face value, multiplying the panel",
+     "ADOPTED: defender captain Ursar skill_3 L5: Foe Target Damage Taken +0.25 -> damage-taken increase ('takes more'): its own factor while active, multiplying the damage-dealt pile, bursts included (Gwen S1's MEASURED form, generalised)",
+     "ASSUMED: defender captain Ursar skill_1: level not recorded, level 5 used (the catalog's rows)",
+     "ASSUMED: defender captain Ursar skill_2: level not recorded, level 5 used (the catalog's rows)",
+     "ASSUMED: defender captain Ursar skill_3 L5: Friend Lancer Damage Dealt +1 -> damage skill packet in the extra-damage pile: skill % x (1 + the class's other extra-damage rows active that turn) x the stack's law damage on its fire events, no K_skill",
+     "ASSUMED: defender captain Ursar skill_3: level not recorded, level 5 used (the catalog's rows)"
+    ],
+    "notes": [
+     "Infantry T11: displayed base from troop_catalog (the law's table ends at T10)",
+     "Infantry T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Infantry tier 11.7: read as 252227 at T11 + 588530 at T12 (ASSUMED)",
+     "Lancer T11: displayed base from troop_catalog (the law's table ends at T10)",
+     "Lancer T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Lancer tier 11.4: read as 100890 at T11 + 67260 at T12 (ASSUMED)",
+     "Marksman T11: displayed base from troop_catalog (the law's table ends at T10)",
+     "Marksman T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Marksman tier 11.7: read as 201783 at T11 + 470826 at T12 (ASSUMED)",
+     "att T12 levels {'indomitable_wall': 6, 'meridian_phalanx': 3, 'starfire': 6} read as recorded (the army engine's tier gate keeps none)"
+    ],
+    "krs_kit_keys": [
+     "hero_channels",
+     "t12_levels"
+    ]
+   },
+   "Estrella": {
+    "slot": "Lancer",
+    "krs_side": "defender",
+    "win_share": 1.0,
+    "median_turns": 14,
+    "enemy_killed_mean": 1681516,
+    "krs_lost_mean": 451682.9,
+    "enemy_start": 1681516,
+    "krs_start": 1827412,
+    "triggers_mean": {},
+    "hero_flags": [
+     "ADOPTED: defender captain Estrella skill_1 L5: Foe Infantry Defense -0.25 -> stat cut / self-penalty: one divisor 1/(1 + sum)",
+     "ADOPTED: defender captain Estrella skill_1 L5: Foe Lancer Defense -0.25 -> stat cut / self-penalty: one divisor 1/(1 + sum)",
+     "ADOPTED: defender captain Estrella skill_1 L5: Foe Marksman Defense -0.25 -> stat cut / self-penalty: one divisor 1/(1 + sum)",
+     "ADOPTED: defender captain Estrella skill_2 L5: Friend Infantry Attack +0.15 -> stat increase: one pile per (side, class, stat), face value, multiplying the panel",
+     "ADOPTED: defender captain Estrella skill_2 L5: Friend Infantry Defense +0.1 -> stat increase: one pile per (side, class, stat), face value, multiplying the panel",
+     "ADOPTED: defender captain Estrella skill_2 L5: Friend Lancer Attack +0.15 -> stat increase: one pile per (side, class, stat), face value, multiplying the panel",
+     "ADOPTED: defender captain Estrella skill_2 L5: Friend Lancer Defense +0.1 -> stat increase: one pile per (side, class, stat), face value, multiplying the panel",
+     "ADOPTED: defender captain Estrella skill_2 L5: Friend Marksman Attack +0.15 -> stat increase: one pile per (side, class, stat), face value, multiplying the panel",
+     "ADOPTED: defender captain Estrella skill_2 L5: Friend Marksman Defense +0.1 -> stat increase: one pile per (side, class, stat), face value, multiplying the panel",
+     "ADOPTED: defender captain Estrella skill_3 L5: Friend Lancer Damage Dealt +0.25 -> damage-dealt increase: one pile per (side, class, channel), 1 + sum",
+     "ASSUMED: defender captain Estrella skill_1: level not recorded, level 5 used (the catalog's rows)",
+     "ASSUMED: defender captain Estrella skill_2: level not recorded, level 5 used (the catalog's rows)",
+     "ASSUMED: defender captain Estrella skill_3: level not recorded, level 5 used (the catalog's rows)",
+     "MEASURED: defender captain Estrella skill_3 L5: Friend Infantry Damage Taken -0.25 -> damage-taken cut: one pooled divisor per (side, class, channel), per-turn schedule"
+    ],
+    "notes": [
+     "Infantry T11: displayed base from troop_catalog (the law's table ends at T10)",
+     "Infantry T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Infantry tier 11.7: read as 252227 at T11 + 588530 at T12 (ASSUMED)",
+     "Lancer T11: displayed base from troop_catalog (the law's table ends at T10)",
+     "Lancer T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Lancer tier 11.4: read as 100890 at T11 + 67260 at T12 (ASSUMED)",
+     "Marksman T11: displayed base from troop_catalog (the law's table ends at T10)",
+     "Marksman T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Marksman tier 11.7: read as 201783 at T11 + 470826 at T12 (ASSUMED)",
+     "att T12 levels {'indomitable_wall': 6, 'meridian_phalanx': 3, 'starfire': 6} read as recorded (the army engine's tier gate keeps none)"
+    ],
+    "krs_kit_keys": [
+     "hero_channels",
+     "t12_levels"
+    ]
+   },
+   "Flora": {
+    "slot": "Lancer",
+    "krs_side": "defender",
+    "win_share": 1.0,
+    "median_turns": 14,
+    "enemy_killed_mean": 1681516,
+    "krs_lost_mean": 489014.73333333334,
+    "enemy_start": 1681516,
+    "krs_start": 1827412,
+    "triggers_mean": {
+     "captain Flora skill_1": 21.566666666666666,
+     "captain Flora skill_3": 3
+    },
+    "hero_flags": [
+     "ADOPTED: defender Flora skill_1: a TARGET CURSE -- a target-damage-taken increase, its own factor on the cursed class's damage, normal hits and bursts (the Kills-row credit) alike, multiplying Gwen S1's factor and the damage-dealt pile",
+     "ADOPTED: defender Flora skill_1: a rolled curse covers the rolling class's own hits on the struck class for the rest of the turn -- its normal attack, its extra attack and its bursts",
+     "ADOPTED: defender Flora skill_1: chance rolled per attacking class (the army engine's reading), CRN-seeded",
+     "ADOPTED: defender captain Flora skill_1 L5: Foe Infantry Damage Taken +0.5 -> target curse (per attack): a class whose attack rolled it curses the struck class for the rest of the turn -- that class's hits on it (normal attack, extra attack, bursts: the Kills-row credi",
+     "ADOPTED: defender captain Flora skill_1 L5: Foe Lancer Damage Taken +0.5 -> target curse (per attack): a class whose attack rolled it curses the struck class for the rest of the turn -- that class's hits on it (normal attack, extra attack, bursts: the Kills-row credit)",
+     "ADOPTED: defender captain Flora skill_1 L5: Foe Marksman Damage Taken +0.5 -> target curse (per attack): a class whose attack rolled it curses the struck class for the rest of the turn -- that class's hits on it (normal attack, extra attack, bursts: the Kills-row credi",
+     "ADOPTED: defender captain Flora skill_2 L5: Friend Lancer Damage Dealt +0.25 -> damage-dealt increase: one pile per (side, class, channel), 1 + sum",
+     "ADOPTED: defender captain Flora skill_3 L5: Foe Infantry Damage Taken +0.3 -> damage-taken increase ('takes more'): its own factor while active, multiplying the damage-dealt pile, bursts included (Gwen S1's MEASURED form, generalised)",
+     "ADOPTED: defender captain Flora skill_3 L5: Foe Marksman Damage Dealt -0.3 -> damage-dealt cut: its own pooled divisor",
+     "ADOPTED: defender captain Flora skill_3: its target damage-taken increase read on BOTH channels (FAMILY 1; the catalog tags the row Normal (Hank S3 / Gordon S3, the same words, Both): read on both channels)",
+     "ASSUMED: defender Flora skill_1: a curse does not cover another class's hits on the cursed class that turn (no cross-class coverage)",
+     "ASSUMED: defender Flora skill_1: the chance arithmetic at face value -- each attacking class rolls on its attack event, once per turn, a roll worth the text's 50% at level 5 (EV 1 + p x on that class's hits); the measured factor is not fitted",
+     "ASSUMED: defender captain Flora skill_1: level not recorded, level 5 used (the catalog's rows)",
+     "ASSUMED: defender captain Flora skill_2: level not recorded, level 5 used (the catalog's rows)",
+     "ASSUMED: defender captain Flora skill_3: level not recorded, level 5 used (the catalog's rows)",
+     "MEASURED: defender captain Flora skill_2 L5: Friend Infantry Damage Taken -0.25 -> damage-taken cut: one pooled divisor per (side, class, channel), per-turn schedule"
+    ],
+    "notes": [
+     "Infantry T11: displayed base from troop_catalog (the law's table ends at T10)",
+     "Infantry T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Infantry tier 11.7: read as 252227 at T11 + 588530 at T12 (ASSUMED)",
+     "Lancer T11: displayed base from troop_catalog (the law's table ends at T10)",
+     "Lancer T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Lancer tier 11.4: read as 100890 at T11 + 67260 at T12 (ASSUMED)",
+     "Marksman T11: displayed base from troop_catalog (the law's table ends at T10)",
+     "Marksman T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Marksman tier 11.7: read as 201783 at T11 + 470826 at T12 (ASSUMED)",
+     "att T12 levels {'indomitable_wall': 6, 'meridian_phalanx': 3, 'starfire': 6} read as recorded (the army engine's tier gate keeps none)"
+    ],
+    "krs_kit_keys": [
+     "hero_channels",
+     "t12_levels"
+    ]
+   }
+  }
+ }
+}

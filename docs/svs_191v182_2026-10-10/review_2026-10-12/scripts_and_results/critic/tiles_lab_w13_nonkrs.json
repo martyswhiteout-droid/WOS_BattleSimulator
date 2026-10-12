@@ -1,0 +1,162 @@
+[
+ {
+  "id": "B00004",
+  "variant": "W13_W3_plus_hold_GlMM",
+  "wins": 5,
+  "n": 10,
+  "median_turns": 10,
+  "start": {
+   "att": {
+    "Infantry": 867921,
+    "Lancer": 175231,
+    "Marksman": 736660
+   },
+   "def": {
+    "Infantry": 774202,
+    "Lancer": 214785,
+    "Marksman": 671857
+   }
+  },
+  "errors": []
+ },
+ {
+  "id": "B00004",
+  "variant": "default",
+  "wins": 6,
+  "n": 10,
+  "median_turns": 11,
+  "start": {
+   "att": {
+    "Infantry": 867921,
+    "Lancer": 175231,
+    "Marksman": 736660
+   },
+   "def": {
+    "Infantry": 774202,
+    "Lancer": 214785,
+    "Marksman": 671857
+   }
+  },
+  "errors": []
+ },
+ {
+  "id": "B00011",
+  "variant": "W13_W3_plus_hold_GlMM",
+  "wins": 9,
+  "n": 10,
+  "median_turns": 21,
+  "start": {
+   "att": {
+    "Infantry": 778194,
+    "Lancer": 245339,
+    "Marksman": 706447
+   },
+   "def": {
+    "Infantry": 899557,
+    "Lancer": 81804,
+    "Marksman": 501808
+   }
+  },
+  "errors": []
+ },
+ {
+  "id": "B00011",
+  "variant": "default",
+  "wins": 10,
+  "n": 10,
+  "median_turns": 22,
+  "start": {
+   "att": {
+    "Infantry": 778194,
+    "Lancer": 245339,
+    "Marksman": 706447
+   },
+   "def": {
+    "Infantry": 899557,
+    "Lancer": 81804,
+    "Marksman": 501808
+   }
+  },
+  "errors": []
+ },
+ {
+  "id": "B00015",
+  "variant": "W13_W3_plus_hold_GlMM",
+  "wins": 10,
+  "n": 10,
+  "median_turns": 14,
+  "start": {
+   "att": {
+    "Infantry": 872647,
+    "Lancer": 232272,
+    "Marksman": 625061
+   },
+   "def": {
+    "Infantry": 799681,
+    "Lancer": 355392,
+    "Marksman": 624215
+   }
+  },
+  "errors": []
+ },
+ {
+  "id": "B00015",
+  "variant": "default",
+  "wins": 10,
+  "n": 10,
+  "median_turns": 15,
+  "start": {
+   "att": {
+    "Infantry": 872647,
+    "Lancer": 232272,
+    "Marksman": 625061
+   },
+   "def": {
+    "Infantry": 799681,
+    "Lancer": 355392,
+    "Marksman": 624215
+   }
+  },
+  "errors": []
+ },
+ {
+  "id": "B00017",
+  "variant": "W13_W3_plus_hold_GlMM",
+  "wins": 10,
+  "n": 10,
+  "median_turns": 18,
+  "start": {
+   "att": {
+    "Infantry": 778194,
+    "Lancer": 245339,
+    "Marksman": 706447
+   },
+   "def": {
+    "Infantry": 899557,
+    "Lancer": 81804,
+    "Marksman": 501808
+   }
+  },
+  "errors": []
+ },
+ {
+  "id": "B00017",
+  "variant": "default",
+  "wins": 9,
+  "n": 10,
+  "median_turns": 19,
+  "start": {
+   "att": {
+    "Infantry": 778194,
+    "Lancer": 245339,
+    "Marksman": 706447
+   },
+   "def": {
+    "Infantry": 899557,
+    "Lancer": 81804,
+    "Marksman": 501808
+   }
+  },
+  "errors": []
+ }
+]

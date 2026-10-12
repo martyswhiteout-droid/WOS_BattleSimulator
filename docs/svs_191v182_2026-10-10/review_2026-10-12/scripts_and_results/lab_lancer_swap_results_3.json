@@ -1,0 +1,342 @@
+{
+ "B00002": {
+  "winner": "defender",
+  "krs_role": "def",
+  "krs_formation": {
+   "Infantry": 0.6444711264973101,
+   "Lancer": 0.0,
+   "Marksman": 0.35552887350268986
+  },
+  "krs_leads": {
+   "Infantry": "Seigel",
+   "Lancer": "Karol",
+   "Marksman": "Aisling"
+  },
+  "krs_joiners": [
+   "Elif",
+   "Ligeia",
+   "Wu Ming"
+  ],
+  "enemy_leads": {
+   "Infantry": "Hank",
+   "Lancer": "Ursar",
+   "Marksman": "Viveca"
+  },
+  "variants": {
+   "Karol": {
+    "slot": "Lancer",
+    "krs_side": "defender",
+    "win_share": 1.0,
+    "median_turns": 14,
+    "enemy_killed_mean": 1607662,
+    "krs_lost_mean": 614529,
+    "enemy_start": 1607662,
+    "krs_start": 1476648,
+    "triggers_mean": {},
+    "hero_flags": [],
+    "notes": [
+     "Infantry T11: displayed base from troop_catalog (the law's table ends at T10)",
+     "Infantry T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Infantry tier 11.6: read as 312738 at T11 + 469108 at T12 (ASSUMED)",
+     "Infantry tier 11.9: read as 95166 at T11 + 856491 at T12 (ASSUMED)",
+     "Lancer T11: displayed base from troop_catalog (the law's table ends at T10)",
+     "Lancer T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Lancer tier 11.2: read as 126414 at T11 + 31603 at T12 (ASSUMED)",
+     "Marksman T11: displayed base from troop_catalog (the law's table ends at T10)",
+     "Marksman T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Marksman tier 11.6: read as 267120 at T11 + 400679 at T12 (ASSUMED)",
+     "Marksman tier 11.9: read as 52499 at T11 + 472492 at T12 (ASSUMED)",
+     "att T12 levels {'indomitable_wall': 7, 'meridian_phalanx': 4, 'starfire': 12} read as recorded (the army engine's tier gate keeps none)",
+     "def T12 levels {'indomitable_wall': 24, 'meridian_phalanx': 0, 'starfire': 24} read as recorded (the army engine's tier gate keeps none)"
+    ],
+    "krs_kit_keys": [
+     "hero_channels",
+     "t12_levels"
+    ]
+   },
+   "Dominic": {
+    "slot": "Lancer",
+    "krs_side": "defender",
+    "win_share": 1.0,
+    "median_turns": 15,
+    "enemy_killed_mean": 1607662,
+    "krs_lost_mean": 789044.6666666666,
+    "enemy_start": 1607662,
+    "krs_start": 1476648,
+    "triggers_mean": {},
+    "hero_flags": [],
+    "notes": [
+     "Infantry T11: displayed base from troop_catalog (the law's table ends at T10)",
+     "Infantry T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Infantry tier 11.6: read as 312738 at T11 + 469108 at T12 (ASSUMED)",
+     "Infantry tier 11.9: read as 95166 at T11 + 856491 at T12 (ASSUMED)",
+     "Lancer T11: displayed base from troop_catalog (the law's table ends at T10)",
+     "Lancer T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Lancer tier 11.2: read as 126414 at T11 + 31603 at T12 (ASSUMED)",
+     "Marksman T11: displayed base from troop_catalog (the law's table ends at T10)",
+     "Marksman T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Marksman tier 11.6: read as 267120 at T11 + 400679 at T12 (ASSUMED)",
+     "Marksman tier 11.9: read as 52499 at T11 + 472492 at T12 (ASSUMED)",
+     "att T12 levels {'indomitable_wall': 7, 'meridian_phalanx': 4, 'starfire': 12} read as recorded (the army engine's tier gate keeps none)",
+     "def T12 levels {'indomitable_wall': 24, 'meridian_phalanx': 0, 'starfire': 24} read as recorded (the army engine's tier gate keeps none)"
+    ],
+    "krs_kit_keys": [
+     "hero_channels",
+     "t12_levels"
+    ]
+   },
+   "Ursar": {
+    "slot": "Lancer",
+    "krs_side": "defender",
+    "win_share": 1.0,
+    "median_turns": 12,
+    "enemy_killed_mean": 1607662,
+    "krs_lost_mean": 659898.3333333334,
+    "enemy_start": 1607662,
+    "krs_start": 1476648,
+    "triggers_mean": {
+     "captain Ursar skill_2": 6.333333333333333
+    },
+    "hero_flags": [],
+    "notes": [
+     "Infantry T11: displayed base from troop_catalog (the law's table ends at T10)",
+     "Infantry T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Infantry tier 11.6: read as 312738 at T11 + 469108 at T12 (ASSUMED)",
+     "Infantry tier 11.9: read as 95166 at T11 + 856491 at T12 (ASSUMED)",
+     "Lancer T11: displayed base from troop_catalog (the law's table ends at T10)",
+     "Lancer T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Lancer tier 11.2: read as 126414 at T11 + 31603 at T12 (ASSUMED)",
+     "Marksman T11: displayed base from troop_catalog (the law's table ends at T10)",
+     "Marksman T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Marksman tier 11.6: read as 267120 at T11 + 400679 at T12 (ASSUMED)",
+     "Marksman tier 11.9: read as 52499 at T11 + 472492 at T12 (ASSUMED)",
+     "att T12 levels {'indomitable_wall': 7, 'meridian_phalanx': 4, 'starfire': 12} read as recorded (the army engine's tier gate keeps none)",
+     "def T12 levels {'indomitable_wall': 24, 'meridian_phalanx': 0, 'starfire': 24} read as recorded (the army engine's tier gate keeps none)"
+    ],
+    "krs_kit_keys": [
+     "hero_channels",
+     "t12_levels"
+    ]
+   },
+   "Estrella": {
+    "slot": "Lancer",
+    "krs_side": "defender",
+    "win_share": 1.0,
+    "median_turns": 14,
+    "enemy_killed_mean": 1607662,
+    "krs_lost_mean": 623189.6666666666,
+    "enemy_start": 1607662,
+    "krs_start": 1476648,
+    "triggers_mean": {},
+    "hero_flags": [],
+    "notes": [
+     "Infantry T11: displayed base from troop_catalog (the law's table ends at T10)",
+     "Infantry T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Infantry tier 11.6: read as 312738 at T11 + 469108 at T12 (ASSUMED)",
+     "Infantry tier 11.9: read as 95166 at T11 + 856491 at T12 (ASSUMED)",
+     "Lancer T11: displayed base from troop_catalog (the law's table ends at T10)",
+     "Lancer T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Lancer tier 11.2: read as 126414 at T11 + 31603 at T12 (ASSUMED)",
+     "Marksman T11: displayed base from troop_catalog (the law's table ends at T10)",
+     "Marksman T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Marksman tier 11.6: read as 267120 at T11 + 400679 at T12 (ASSUMED)",
+     "Marksman tier 11.9: read as 52499 at T11 + 472492 at T12 (ASSUMED)",
+     "att T12 levels {'indomitable_wall': 7, 'meridian_phalanx': 4, 'starfire': 12} read as recorded (the army engine's tier gate keeps none)",
+     "def T12 levels {'indomitable_wall': 24, 'meridian_phalanx': 0, 'starfire': 24} read as recorded (the army engine's tier gate keeps none)"
+    ],
+    "krs_kit_keys": [
+     "hero_channels",
+     "t12_levels"
+    ]
+   },
+   "Flora": {
+    "slot": "Lancer",
+    "krs_side": "defender",
+    "win_share": 1.0,
+    "median_turns": 15,
+    "enemy_killed_mean": 1607662,
+    "krs_lost_mean": 705554.3333333334,
+    "enemy_start": 1607662,
+    "krs_start": 1476648,
+    "triggers_mean": {
+     "captain Flora skill_1": 14.666666666666666,
+     "captain Flora skill_3": 3
+    },
+    "hero_flags": [],
+    "notes": [
+     "Infantry T11: displayed base from troop_catalog (the law's table ends at T10)",
+     "Infantry T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Infantry tier 11.6: read as 312738 at T11 + 469108 at T12 (ASSUMED)",
+     "Infantry tier 11.9: read as 95166 at T11 + 856491 at T12 (ASSUMED)",
+     "Lancer T11: displayed base from troop_catalog (the law's table ends at T10)",
+     "Lancer T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Lancer tier 11.2: read as 126414 at T11 + 31603 at T12 (ASSUMED)",
+     "Marksman T11: displayed base from troop_catalog (the law's table ends at T10)",
+     "Marksman T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Marksman tier 11.6: read as 267120 at T11 + 400679 at T12 (ASSUMED)",
+     "Marksman tier 11.9: read as 52499 at T11 + 472492 at T12 (ASSUMED)",
+     "att T12 levels {'indomitable_wall': 7, 'meridian_phalanx': 4, 'starfire': 12} read as recorded (the army engine's tier gate keeps none)",
+     "def T12 levels {'indomitable_wall': 24, 'meridian_phalanx': 0, 'starfire': 24} read as recorded (the army engine's tier gate keeps none)"
+    ],
+    "krs_kit_keys": [
+     "hero_channels",
+     "t12_levels"
+    ]
+   }
+  }
+ },
+ "B00014": {
+  "winner": "attacker",
+  "krs_role": "att",
+  "krs_formation": {
+   "Infantry": 0.5473740317806612,
+   "Lancer": 0.0676691810368058,
+   "Marksman": 0.3849567871825329
+  },
+  "krs_leads": {
+   "Infantry": "Seigel",
+   "Lancer": "Karol",
+   "Marksman": "Aisling"
+  },
+  "krs_joiners": [
+   "Lynn",
+   "Elif",
+   "Jeronimo"
+  ],
+  "enemy_leads": {
+   "Infantry": "Seigel",
+   "Lancer": "Estrella",
+   "Marksman": "Aisling"
+  },
+  "variants": {
+   "Karol": {
+    "slot": "Lancer",
+    "krs_side": "attacker",
+    "win_share": 0.0,
+    "median_turns": 24,
+    "enemy_killed_mean": 839897.6666666666,
+    "krs_lost_mean": 1855468,
+    "enemy_start": 1779288,
+    "krs_start": 1855468,
+    "triggers_mean": {},
+    "hero_flags": [],
+    "notes": [
+     "Infantry T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Lancer T11: displayed base from troop_catalog (the law's table ends at T10)",
+     "Lancer T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Lancer tier 11.6: read as 50223 at T11 + 75335 at T12 (ASSUMED)",
+     "Marksman T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "att T12 levels {'indomitable_wall': 19, 'meridian_phalanx': 18, 'starfire': 18} read as recorded (the army engine's tier gate keeps {'indomitable_wall': 19, 'meridian_phalanx': 0, 'starfire': 18})"
+    ],
+    "krs_kit_keys": [
+     "hero_channels",
+     "t12_levels"
+    ]
+   },
+   "Dominic": {
+    "slot": "Lancer",
+    "krs_side": "attacker",
+    "win_share": 0.0,
+    "median_turns": 21,
+    "enemy_killed_mean": 897462.3333333334,
+    "krs_lost_mean": 1855468,
+    "enemy_start": 1779288,
+    "krs_start": 1855468,
+    "triggers_mean": {
+     "captain Dominic skill_2": 21.333333333333332
+    },
+    "hero_flags": [],
+    "notes": [
+     "Infantry T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Lancer T11: displayed base from troop_catalog (the law's table ends at T10)",
+     "Lancer T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Lancer tier 11.6: read as 50223 at T11 + 75335 at T12 (ASSUMED)",
+     "Marksman T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "att T12 levels {'indomitable_wall': 19, 'meridian_phalanx': 18, 'starfire': 18} read as recorded (the army engine's tier gate keeps {'indomitable_wall': 19, 'meridian_phalanx': 0, 'starfire': 18})"
+    ],
+    "krs_kit_keys": [
+     "hero_channels",
+     "t12_levels"
+    ]
+   },
+   "Ursar": {
+    "slot": "Lancer",
+    "krs_side": "attacker",
+    "win_share": 0.0,
+    "median_turns": 22,
+    "enemy_killed_mean": 1018122.6666666666,
+    "krs_lost_mean": 1855468,
+    "enemy_start": 1779288,
+    "krs_start": 1855468,
+    "triggers_mean": {
+     "captain Ursar skill_2": 11.333333333333334,
+     "captain Ursar skill_3": 10.333333333333334
+    },
+    "hero_flags": [],
+    "notes": [
+     "Infantry T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Lancer T11: displayed base from troop_catalog (the law's table ends at T10)",
+     "Lancer T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Lancer tier 11.6: read as 50223 at T11 + 75335 at T12 (ASSUMED)",
+     "Marksman T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "att T12 levels {'indomitable_wall': 19, 'meridian_phalanx': 18, 'starfire': 18} read as recorded (the army engine's tier gate keeps {'indomitable_wall': 19, 'meridian_phalanx': 0, 'starfire': 18})"
+    ],
+    "krs_kit_keys": [
+     "hero_channels",
+     "t12_levels"
+    ]
+   },
+   "Estrella": {
+    "slot": "Lancer",
+    "krs_side": "attacker",
+    "win_share": 0.0,
+    "median_turns": 24,
+    "enemy_killed_mean": 970450.3333333334,
+    "krs_lost_mean": 1855468,
+    "enemy_start": 1779288,
+    "krs_start": 1855468,
+    "triggers_mean": {},
+    "hero_flags": [],
+    "notes": [
+     "Infantry T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Lancer T11: displayed base from troop_catalog (the law's table ends at T10)",
+     "Lancer T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Lancer tier 11.6: read as 50223 at T11 + 75335 at T12 (ASSUMED)",
+     "Marksman T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "att T12 levels {'indomitable_wall': 19, 'meridian_phalanx': 18, 'starfire': 18} read as recorded (the army engine's tier gate keeps {'indomitable_wall': 19, 'meridian_phalanx': 0, 'starfire': 18})"
+    ],
+    "krs_kit_keys": [
+     "hero_channels",
+     "t12_levels"
+    ]
+   },
+   "Flora": {
+    "slot": "Lancer",
+    "krs_side": "attacker",
+    "win_share": 0.0,
+    "median_turns": 24,
+    "enemy_killed_mean": 950762.3333333334,
+    "krs_lost_mean": 1855468,
+    "enemy_start": 1779288,
+    "krs_start": 1855468,
+    "triggers_mean": {
+     "captain Flora skill_1": 34.666666666666664,
+     "captain Flora skill_3": 5.666666666666667
+    },
+    "hero_flags": [],
+    "notes": [
+     "Infantry T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Lancer T11: displayed base from troop_catalog (the law's table ends at T10)",
+     "Lancer T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "Lancer tier 11.6: read as 50223 at T11 + 75335 at T12 (ASSUMED)",
+     "Marksman T12: displayed base from troop_catalog (the law's table ends at T10)",
+     "att T12 levels {'indomitable_wall': 19, 'meridian_phalanx': 18, 'starfire': 18} read as recorded (the army engine's tier gate keeps {'indomitable_wall': 19, 'meridian_phalanx': 0, 'starfire': 18})"
+    ],
+    "krs_kit_keys": [
+     "hero_channels",
+     "t12_levels"
+    ]
+   }
+  }
+ }
+}

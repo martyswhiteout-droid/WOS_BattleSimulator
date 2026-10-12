@@ -1,0 +1,146 @@
+{
+ "B00009": {
+  "NONE": {
+   "win_share": 0.0,
+   "median_turns": 21,
+   "enemy_killed_mean": 948204.8333333334,
+   "krs_lost_mean": 1855468,
+   "enemy_start": 1779288,
+   "krs_start": 1855468,
+   "karol_s2_rules": []
+  },
+  "KAROL_S2CAT": {
+   "win_share": 1.0,
+   "median_turns": 18,
+   "enemy_killed_mean": 1779288,
+   "krs_lost_mean": 936850.3666666667,
+   "enemy_start": 1779288,
+   "krs_start": 1855468,
+   "karol_s2_rules": [
+    "ADOPTED: defender captain Karol skill_2 L5: Foe Infantry Damage Taken +0.25 -> damage-taken increase ('takes more'): its own factor while active, multiplying the damage-dealt pile, bursts included (Gwen S1's M",
+    "ADOPTED: defender captain Karol skill_2 L5: Foe Lancer Damage Taken +0.3 -> damage-taken increase ('takes more'): its own factor while active, multiplying the damage-dealt pile, bursts included (Gwen S1's MEAS",
+    "ASSUMED: defender captain Karol skill_2: level not recorded, level 5 used (the catalog's rows)"
+   ]
+  }
+ },
+ "B00010": {
+  "NONE": {
+   "win_share": 1.0,
+   "median_turns": 12,
+   "enemy_killed_mean": 1611812,
+   "krs_lost_mean": 419445.7,
+   "enemy_start": 1611812,
+   "krs_start": 1855468,
+   "karol_s2_rules": []
+  },
+  "KAROL_S2CAT": {
+   "win_share": 1.0,
+   "median_turns": 8,
+   "enemy_killed_mean": 1611812,
+   "krs_lost_mean": 223611.06666666668,
+   "enemy_start": 1611812,
+   "krs_start": 1855468,
+   "karol_s2_rules": [
+    "ADOPTED: defender captain Karol skill_2 L5: Foe Infantry Damage Taken +0.25 -> damage-taken increase ('takes more'): its own factor while active, multiplying the damage-dealt pile, bursts included (Gwen S1's M",
+    "ADOPTED: defender captain Karol skill_2 L5: Foe Lancer Damage Taken +0.3 -> damage-taken increase ('takes more'): its own factor while active, multiplying the damage-dealt pile, bursts included (Gwen S1's MEAS",
+    "ASSUMED: defender captain Karol skill_2: level not recorded, level 5 used (the catalog's rows)"
+   ]
+  }
+ },
+ "B00018": {
+  "NONE": {
+   "win_share": 1.0,
+   "median_turns": 12,
+   "enemy_killed_mean": 1470584,
+   "krs_lost_mean": 406404.1,
+   "enemy_start": 1470584,
+   "krs_start": 1544270,
+   "karol_s2_rules": []
+  },
+  "KAROL_S2CAT": {
+   "win_share": 1.0,
+   "median_turns": 9,
+   "enemy_killed_mean": 1470584,
+   "krs_lost_mean": 222408.5,
+   "enemy_start": 1470584,
+   "krs_start": 1544270,
+   "karol_s2_rules": [
+    "ADOPTED: defender captain Karol skill_2 L5: Foe Infantry Damage Taken +0.25 -> damage-taken increase ('takes more'): its own factor while active, multiplying the damage-dealt pile, bursts included (Gwen S1's M",
+    "ADOPTED: defender captain Karol skill_2 L5: Foe Lancer Damage Taken +0.3 -> damage-taken increase ('takes more'): its own factor while active, multiplying the damage-dealt pile, bursts included (Gwen S1's MEAS",
+    "ASSUMED: defender captain Karol skill_2: level not recorded, level 5 used (the catalog's rows)"
+   ]
+  }
+ },
+ "B00019": {
+  "NONE": {
+   "win_share": 1.0,
+   "median_turns": 15,
+   "enemy_killed_mean": 1596680,
+   "krs_lost_mean": 618848.0333333333,
+   "enemy_start": 1596680,
+   "krs_start": 1235340,
+   "karol_s2_rules": []
+  },
+  "KAROL_S2CAT": {
+   "win_share": 1.0,
+   "median_turns": 11,
+   "enemy_killed_mean": 1596680,
+   "krs_lost_mean": 314193.2,
+   "enemy_start": 1596680,
+   "krs_start": 1235340,
+   "karol_s2_rules": [
+    "ADOPTED: defender captain Karol skill_2 L5: Foe Infantry Damage Taken +0.25 -> damage-taken increase ('takes more'): its own factor while active, multiplying the damage-dealt pile, bursts included (Gwen S1's M",
+    "ADOPTED: defender captain Karol skill_2 L5: Foe Lancer Damage Taken +0.3 -> damage-taken increase ('takes more'): its own factor while active, multiplying the damage-dealt pile, bursts included (Gwen S1's MEAS",
+    "ASSUMED: defender captain Karol skill_2: level not recorded, level 5 used (the catalog's rows)"
+   ]
+  }
+ },
+ "B00020": {
+  "NONE": {
+   "win_share": 0.13333333333333333,
+   "median_turns": 12,
+   "enemy_killed_mean": 1127749.5,
+   "krs_lost_mean": 1324288.6333333333,
+   "enemy_start": 1742720,
+   "krs_start": 1385685,
+   "karol_s2_rules": []
+  },
+  "KAROL_S2CAT": {
+   "win_share": 1.0,
+   "median_turns": 11,
+   "enemy_killed_mean": 1742720,
+   "krs_lost_mean": 616692.0333333333,
+   "enemy_start": 1742720,
+   "krs_start": 1385685,
+   "karol_s2_rules": [
+    "ADOPTED: defender captain Karol skill_2 L5: Foe Infantry Damage Taken +0.25 -> damage-taken increase ('takes more'): its own factor while active, multiplying the damage-dealt pile, bursts included (Gwen S1's M",
+    "ADOPTED: defender captain Karol skill_2 L5: Foe Lancer Damage Taken +0.3 -> damage-taken increase ('takes more'): its own factor while active, multiplying the damage-dealt pile, bursts included (Gwen S1's MEAS",
+    "ASSUMED: defender captain Karol skill_2: level not recorded, level 5 used (the catalog's rows)"
+   ]
+  }
+ },
+ "B00021": {
+  "NONE": {
+   "win_share": 1.0,
+   "median_turns": 23,
+   "enemy_killed_mean": 1584820,
+   "krs_lost_mean": 470039.76666666666,
+   "enemy_start": 1584820,
+   "krs_start": 834307,
+   "karol_s2_rules": []
+  },
+  "KAROL_S2CAT": {
+   "win_share": 1.0,
+   "median_turns": 17,
+   "enemy_killed_mean": 1584820,
+   "krs_lost_mean": 259244.9,
+   "enemy_start": 1584820,
+   "krs_start": 834307,
+   "karol_s2_rules": [
+    "ADOPTED: defender captain Karol skill_2 L5: Foe Infantry Damage Taken +0.25 -> damage-taken increase ('takes more'): its own factor while active, multiplying the damage-dealt pile, bursts included (Gwen S1's M",
+    "ADOPTED: defender captain Karol skill_2 L5: Foe Lancer Damage Taken +0.3 -> damage-taken increase ('takes more'): its own factor while active, multiplying the damage-dealt pile, bursts included (Gwen S1's MEAS",
+    "ASSUMED: defender captain Karol skill_2: level not recorded, level 5 used (the catalog's rows)"
+   ]
+  }
+ }
+}

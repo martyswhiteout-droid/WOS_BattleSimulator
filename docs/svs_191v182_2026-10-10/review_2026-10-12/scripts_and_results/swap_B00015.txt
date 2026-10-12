@@ -1,0 +1,10 @@
+B00015 real winner defender; recorded caps att {'Infantry': 'Seigel', 'Lancer': 'Ursar', 'Marksman': 'Viveca'} def {'Infantry': 'Seigel', 'Lancer': 'Ursar', 'Marksman': 'Viveca'}
+   recorded: real-winner fraction 1.00, median turns 15, mean survivors att 0.0% def 53.5%  (85s)
+   att Lancer Ursar -> Karol   : real-winner fraction 1.00, median turns 17, mean survivors att 0.0% def 60.2%
+   att Lancer Ursar -> Estrella: real-winner fraction 1.00, median turns 17, mean survivors att 0.0% def 51.8%
+   att Lancer Ursar -> Dominic : real-winner fraction 1.00, median turns 13, mean survivors att 0.0% def 60.2%
+   att Lancer Ursar -> Flora   : real-winner fraction 1.00, median turns 15, mean survivors att 0.0% def 56.3%
+   def Lancer Ursar -> Karol   : real-winner fraction 1.00, median turns 20, mean survivors att 0.0% def 38.9%
+   def Lancer Ursar -> Estrella: real-winner fraction 1.00, median turns 20, mean survivors att 0.0% def 39.2%
+   def Lancer Ursar -> Dominic : real-winner fraction 1.00, median turns 16, mean survivors att 0.0% def 49.2%
+   def Lancer Ursar -> Flora   : real-winner fraction 1.00, median turns 19, mean survivors att 0.0% def 40.5%

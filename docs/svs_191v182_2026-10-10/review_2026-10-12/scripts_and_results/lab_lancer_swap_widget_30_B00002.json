@@ -1,0 +1,146 @@
+{
+ "B00002": {
+  "Estrella_W": {
+   "win_share": 1.0,
+   "median_turns": 13,
+   "enemy_killed_mean": 1607662,
+   "krs_lost_mean": 536998.2666666667,
+   "enemy_start": 1607662,
+   "krs_start": 1476648,
+   "factors": {
+    "Attack": 1.15
+   }
+  },
+  "Flora_W": {
+   "win_share": 1.0,
+   "median_turns": 14,
+   "enemy_killed_mean": 1607662,
+   "krs_lost_mean": 573749.2333333333,
+   "enemy_start": 1607662,
+   "krs_start": 1476648,
+   "factors": {
+    "Health": 1.15
+   }
+  }
+ },
+ "B00003": {
+  "Estrella_W": {
+   "win_share": 1.0,
+   "median_turns": 15,
+   "enemy_killed_mean": 1611288,
+   "krs_lost_mean": 375626.1666666667,
+   "enemy_start": 1611288,
+   "krs_start": 1827412,
+   "factors": {
+    "Attack": 1.15
+   }
+  },
+  "Flora_W": {
+   "win_share": 1.0,
+   "median_turns": 18,
+   "enemy_killed_mean": 1611288,
+   "krs_lost_mean": 389649.26666666666,
+   "enemy_start": 1611288,
+   "krs_start": 1827412,
+   "factors": {
+    "Health": 1.15
+   }
+  }
+ },
+ "B00005": {
+  "Estrella_W": {
+   "win_share": 1.0,
+   "median_turns": 12,
+   "enemy_killed_mean": 1681516,
+   "krs_lost_mean": 382453.56666666665,
+   "enemy_start": 1681516,
+   "krs_start": 1827412,
+   "factors": {
+    "Attack": 1.15
+   }
+  },
+  "Flora_W": {
+   "win_share": 1.0,
+   "median_turns": 14,
+   "enemy_killed_mean": 1681516,
+   "krs_lost_mean": 422196.5,
+   "enemy_start": 1681516,
+   "krs_start": 1827412,
+   "factors": {
+    "Health": 1.15
+   }
+  }
+ },
+ "B00006": {
+  "Estrella_W": {
+   "win_share": 1.0,
+   "median_turns": 15,
+   "enemy_killed_mean": 1809100,
+   "krs_lost_mean": 593503.1333333333,
+   "enemy_start": 1809100,
+   "krs_start": 1414698,
+   "factors": {
+    "Attack": 1.15
+   }
+  },
+  "Flora_W": {
+   "win_share": 1.0,
+   "median_turns": 16,
+   "enemy_killed_mean": 1809100,
+   "krs_lost_mean": 596490.9,
+   "enemy_start": 1809100,
+   "krs_start": 1414698,
+   "factors": {
+    "Health": 1.15
+   }
+  }
+ },
+ "B00007": {
+  "Estrella_W": {
+   "win_share": 1.0,
+   "median_turns": 12,
+   "enemy_killed_mean": 1611288,
+   "krs_lost_mean": 445916,
+   "enemy_start": 1611288,
+   "krs_start": 1827412,
+   "factors": {
+    "Attack": 1.15
+   }
+  },
+  "Flora_W": {
+   "win_share": 1.0,
+   "median_turns": 14,
+   "enemy_killed_mean": 1611288,
+   "krs_lost_mean": 461456.5333333333,
+   "enemy_start": 1611288,
+   "krs_start": 1827412,
+   "factors": {
+    "Health": 1.15
+   }
+  }
+ },
+ "B00008": {
+  "Estrella_W": {
+   "win_share": 0.7,
+   "median_turns": 14,
+   "enemy_killed_mean": 1619145.5666666667,
+   "krs_lost_mean": 723999.1333333333,
+   "enemy_start": 1779813,
+   "krs_start": 939170,
+   "factors": {
+    "Attack": 1.15
+   }
+  },
+  "Flora_W": {
+   "win_share": 0.6,
+   "median_turns": 15,
+   "enemy_killed_mean": 1561085.2666666666,
+   "krs_lost_mean": 746765.5666666667,
+   "enemy_start": 1779813,
+   "krs_start": 939170,
+   "factors": {
+    "Health": 1.15
+   }
+  }
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "B00008:build": {
+  "prod": {
+   "real_frac": 0.0,
+   "displayed": 1.0,
+   "median_turns": null,
+   "confidence": "directional"
+  },
+  "prod_nojoin": {
+   "real_frac": 0.0,
+   "displayed": 1.0,
+   "median_turns": null,
+   "confidence": "directional"
+  },
+  "secs": 2.9
+ },
+ "B00008:tiles": {
+  "prod": {
+   "real_frac": 0.0,
+   "displayed": 0.9705882352941176,
+   "median_turns": null,
+   "confidence": "directional"
+  },
+  "prod_nojoin": {
+   "real_frac": 0.0,
+   "displayed": 1.0,
+   "median_turns": null,
+   "confidence": "directional"
+  },
+  "secs": 6.0
+ }
+}
