@@ -45,11 +45,12 @@ against the lab's 5 to 12 percent.
 
 **What would make the rally wins possible.** If the "all enemy troops" bursts hit every standing enemy class and not just
 the front, and the Marksmen's toughness above tier 6 is held at its last measured value, the real winner wins 166 of 240
-lab replays of the rally wins, and every control garrison win stays won. That is a what-if, not a finding, and it is the
-first thing to test.
+lab replays of the rally wins, while the four garrison wins used as controls stay won (B00004 stays about even and
+B00008 rises to 80 percent). That is a what-if, not a finding, and it is the first thing to test.
 
 **The two engines fail on opposite halves.** With its fitted factors switched off, the app's engine fails the same way
-as the lab: garrison wins right, rally wins impossible. So the gap is a missing game mechanic, not a setting.
+as the lab: the garrison wins mostly right, the rally wins impossible or nearly so. So the gap is a missing game
+mechanic, not a setting.
 
 **Neither engine explains** B00004 (the app's engine never, the lab about half the time), B00009 and B00013 (the one 191
 rally win against a KRS garrison: at most 14 of 30 lab replays in any reading) and B00014 (it turns only in readings that
