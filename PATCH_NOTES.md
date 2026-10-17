@@ -2,6 +2,91 @@
 
 Newest first. Engine changes carry their gate results (`py -m wos_sim.backtest` = G12, `py -m pytest wos_sim`, `py -m wos_sim.regression`).
 
+## 2026-10-17 -- Mia's curse covers the struck class for the rest of the turn (cross-class); troop-proc streams measured; the Gatot shield's form measured, its size open; Wayne copies contradicted; Sonya's pile base no longer a pet number (the gap tests of 2026-10-17); lab_engine only
+
+**lab_engine only (`heroes.py`, `engine.py`, `troops.py`, `cells.py`, `battle.py`, `bridge.py`); the catalog, the army
+engine, `wos_sim/predictor/`, the router, the gate and its baseline are unchanged; no fitted number is added.**
+Measurements: `GAME_RULES.md` §6v "The gap tests of 2026-10-17"; data `wos_sim/data/experiments/Lab tests for the eight
+open gaps/` (B00002-B00026, eb21c4f); register `ENGINE_REBUILD/LAB_FINDINGS_REGISTER_2026-10.md` rows 6, 7, 10, 13, 14,
+19 (updated) and 23-31 (new). Design: `STAGE8R_DESIGN.md` v2.9. Owner confirmations (2026-10-17, in chat): test 4 (the 10
+% Lethality item, B00019) was fought with both Wayne L4 joiners still in Mr Garvey's encampment; TaMouThee's Mia is level
+3 ("Bad Luck Streak Lv. 3": 50 %, +30 %).
+
+- **Mia S1 / Flora S1: cross-class coverage is the default** (register row 7): a class whose attack rolled the curse
+  curses the struck class for the REST of the turn -- every later hit on it that turn, by that class and by every friendly
+  class attacking after it, × (1 + x), once (`heroes.curse_covered`, `CURSE_COVERAGES`, `_add_curse` now gets the
+  coverage and the classes that attack this turn; `Channels(curse_coverage=)`, `Options.curse_coverage`; `channel_of`'s
+  label, `_rules_curse`, `TARGET_CURSES[...]["coverage"]`, `CHANCE_FACE_VALUE_OPEN` and the docstrings rewritten). The
+  2026-10-10 reading (the rolling class's own hits only) stays as the branch `curse_coverage="own_class"`. Labels: the
+  coverage SUPPORTED for Mia by 8A (B00024 against S0 B00003: turns ×1.242, Aisling S3 kills per firing ×1.226, against
+  ×1.224 / ×1.225 within 1.9 σ; own-class ×1.15 rejected: 4 σ on the bursts, about 8 σ on the clock), ADOPTED by
+  wording for Flora; the order of the attacks inside a turn (Infantry → Lancer → Marksman: the army engine's ORDER =
+  `engine.CLASS_ORDER`) ASSUMED -- GAME_RULES §4 measures the absorption order only, its comment in `engine.py` now says
+  so; the 9 October ×1.18 (M06 / M07, the attacker's Gatot on) fits neither coverage: OPEN, never fitted. Copies still
+  share one status.
+- **Troop-proc streams MEASURED** (register row 26): checked in code first -- `TroopLayer.begin_turn` rolls Volley and
+  Crystal Gunpowder once per CLASS per turn (Volley's second event re-rolls Gunpowder) and `received` rolls Crystal Shield
+  once per dealer-class event; `troops.STREAMS` Volley / Crystal Gunpowder / Crystal Shield → MEASURED with the 2026-10-17
+  counts (TROOP_SKILL_COUNTERS.csv): Volley 0.075-0.105 and Gunpowder II 0.25-0.29 a turn with five or ten Marksmen,
+  Crystal Shield II 0.37-0.40 a turn on three or one Infantry; every count of the 15 battles with a turn count within 3 σ
+  of the catalog's p (largest B00004's Crystal Shield z +2.1; pooled Crystal Shield z +0.5, Volley -0.5, Gunpowder -1.7
+  with Volley's re-roll / -0.8 without), so no p is flagged or changed. Magnitude note, no engine change: each Gunpowder
+  proc's Kills row is 1.02-1.05 × Aisling S3's kills per firing (1.20 or more at face value if the row credits the +50 %
+  alone): OPEN. Crystal Lance and Incandescent Field unchanged.
+- **The Gatot shield** (register row 10): its form MEASURED again on 3A / 3B / 3C (B00015 / B00016 / B00018: 607 / 502 /
+  304 turns) -- a flat absorb once per turn for the whole shielded class, independent of the troop count, about 0.47 T1
+  Infantry a turn at Mueller's L2. Bounded investigation (about an hour, report only): the text's "Attack × 12 %" does
+  not give that absorb in the engine's units -- the law fixes only A·L / (D·H), and the Crystal Shield conversion turns
+  12 % of Mueller's Infantry Attack 5.91 into 0.00003 of a troop per turn against the ten T5 Marksmen, 1/18,000 of the
+  measured absorb -- so no absorb is implemented: the abstain and the flag name `gatot_shield_mechanism_unknown` stay;
+  `engine.py` (module docstring, `Options.gatot_budget`, `_gatot_setup`, the two naive-race rule sources), `battle.py`,
+  `bridge.py`, `heroes.FROZEN_CAPTAINS["gatot"]` and the extra-attack shield rule now read "a flat absorb once per turn for
+  the whole shielded class, size law OPEN".
+- **Wayne copies** (register row 6): the engine keeps two copies additive (ASSUMED); `EXTRA_ATTACK_SKILLS["copies"]` now
+  says CONTRADICTED by both measurements (the second copy adds 0.75 of the first on M08, 0.725 on 8C: B00026 against
+  B00025 and S0, (231/178 − 1) / (231/197 − 1) = 1.725); mechanism OPEN, never fitted.
+- **Sonya S1's pile** (register rows 13, 14, 24): code, field names and mechanism unchanged; p is now "the pile's base on
+  that day (identity OPEN)": the 10 → 17 October step of the same +53.3 Marksman Lethality and Health points moved the
+  standard battle exactly as the panel predicts (turns ×1.078, bursts ×1.082, panel ×1.0785), while the 9 → 10 October
+  step ran turns ×1.518 / bursts ×1.896, beyond the panel ×1.357 on the normal hits and ×1.747 on the bursts (bursts over
+  normal ×1.287; Aisling S3 level 4 → 5 would give ×1.25). Texts: `PET_FED_DAMAGE_ROWS`, the FAMILY 7 comment, the module
+  docstring, `SideSpec`, `channel_of`'s label, `_rules_pet`, `_rules_pet_components`; the flag is now "pile base unknown:
+  Sonya S1 upper bound x(1 + x); unvalidated" (was "pet component unknown: ...") and the declared-p rule "the pet-fed pile
+  holds the declared base p = ...".
+- **Recorded, no code change:** the 1,500-turn cap (B00007, B00021) in the cap rule's source and `CAP_TURNS`' comment; no
+  role term (Type 1 B00012 / B00014; the engine keeps 253 where Mueller keeps 164, OPEN) in the engine's docstring; the
+  product law at whale panels (B00021 / B00007: 0.611 = the panels' A·L ratio) at `cells.t_unit`; T11 / T12 dealers
+  (whale FC10 Infantry 2.997 / 3.514 / 4.156 kills a turn: T11 / T10 1.172 against 1.1875, T12 / T11 1.183 against 1.351;
+  FC7 Marksmen T11 / T10 1.235 clock, 1.167 bursts against 1.186) beside the beyond-table option in `cells.py`, not wired;
+  the buff item (a whole-stat factor on the turn count too) at the special pile's label. CONTRADICTION recorded (register
+  section D, `CONTEXT_INDEX.md` stale trap 12): `troop_catalog.troop_base_stats` (T12 = T11 + 3) over-promises T12's
+  damage by about 1.14 for anything that uses it at T12, the production engine included; nothing changed.
+- **Tests:** `test_lab_engine_mia_curse.py` rewritten for the default (8 tests, +2: the exact expected factor -- two
+  classes ×1.225 on the Marksmen, three ×1.2625 / ×1.225 / ×1.15, the branch ×1.15 for every class -- and the 8A replay,
+  Mia read from the folder's JOINERS.csv at level 3, printed beside the observed, no assertion on the observed; the
+  coverage cases; M06 / M07 over 40 seeds now centred on ×1.225: M07 ×1.2245, M06 ×1.4718 against the observed 1.181 /
+  1.419). Updated: `test_lab_engine_more_joiners.py` (the Mia rules, Wayne's CONTRADICTED copies text, the Sonya flag),
+  `test_lab_engine_joiner_controls.py` and `test_lab_engine_extra_damage.py` (the Sonya flag and rules),
+  `test_lab_engine.py` (a docstring). 8A replay (40 seeds): engine ×1.2270 bursts / ×1.2226 clock (own-class branch
+  ×1.1501 / ×1.1495) against the observed ×1.2262 / ×1.2419.
+- **Gates** (baseline: the same commands on the unchanged worktree at 4140c1e): `py -m wos_sim.backtest` PASS, ratchet
+  39/39, output byte-identical; `py -m wos_sim.regression` ALL GREEN, byte-identical;
+  `py -m wos_sim.formula_research.stage6_validate` byte-identical (exit 1: 11 PASS and the standing D6 / W6 FAILs);
+  `py -m wos_sim.formula_research.stage8r_scoreboard` (the module form: `py wos_sim/formula_research/stage8r_scoreboard.py`
+  stops on `ModuleNotFoundError: wos_sim`) sections [1]-[10] identical but [9b]'s printed Gatot reason; [11c] still calls
+  5 of 13 real battles (2 of 13 median turns in the clock band) -- only the six with a Mia or Flora captain move: T12_03
+  47 → 49 of 50 runs, T12_04 3 → 1, RAW_02 49 → 45, T12_05 / RAW_04 / RAW_05 unchanged at 0 / 7 / 0 (with
+  `curse_coverage="own_class"` all six return exactly to the old counts); every `test_lab_engine_*.py` 217 passed, 1
+  skipped (215 + 1 before); `py -m pytest -q` 1515 passed, 8 skipped, 21 xfailed (`wos_sim/data/avatars/manifest.json`
+  restored after the run).
+- **Literal audit:** no new numeric constant in lab_engine: the coverage is an index into the attack order
+  (`pte.ORDER`); the 8A / M-series numbers live in texts and in the tests (the observed values are printed, never asserted);
+  the probe numbers (0.47, 1/18,000) are in texts only.
+- **ASSUMED / OPEN:** the order of the attacks inside a turn (the Lancers' place untested: round 2, 8D / 8E); the 9 October
+  ×1.18 (round 2, 8F / 8G); the Gatot shield's size law; Wayne copies' mechanism; what Sonya's pile base is and the 9 → 10
+  October jump (the owner's checks in the round-2 sheet, `EXPERIMENT_GAP_TESTS_2026-10-12.md` version 5); the Gunpowder
+  Kills-row magnitude; T12's toughness and the tier law above T10 (round 2: 1A battle 2, 1D redone).
+
 ## 2026-10-11 -- Sonya S1 is a pet-fed pile; the Gatot shield is a flat absorb; widgets confirmed; class-tied skills need troops of that class (the joiner controls of 2026-10-10); lab_engine only
 
 **lab_engine only (`heroes.py`, `engine.py`, `battle.py` docstring); the catalog, the army engine, the router, the gate and

@@ -1551,7 +1551,9 @@ today: Marksman Lethality +110.82 %, Marksman Health +105.58 %, Infantry Lethali
 and the rest). Everything written above as "charm sub-pile" reads "a pile fed by the pet Lethality upgrade". It is NOT the
 whole pet Lethality bonus: Sonya's pile is 0.075 on the 9th and ~0.60 today against pet Lethality 0.576 and 1.108 on those
 days (a constant 0.50-0.51 of the pet bonus sits elsewhere, in the big pile); if the whole pet bonus were her pile she would
-read 1.127 on the 9th (observed 1.186). Which component of the pet bonus she shares is OPEN.
+read 1.127 on the 9th (observed 1.186). Which component of the pet bonus she shares is OPEN. [2026-10-17: that the pile is
+fed by the pets at all is REOPENED -- the 10 -> 17 October step of the same +53 points moved the standard battle exactly
+as the panel predicts; see "The gap tests of 2026-10-17".]
 (2) Blanchette L5 added beside A A Ron's Gwen L4 (14:25:48, panels identical to E02; TaMouThee's Blanchette): 166 turns /
 55 firings / 238 kills -> x1.500 on the clock, x1.522 on the burst; Gwen's measured 1.2029 divided out: Blanchette =
 x1.247 on the clock, x1.265 on the burst, against 1.25 for an own hero Lethality pile and 1.156 if hero Lethality rows
@@ -1583,46 +1585,89 @@ widget "Defender Troops' Lethality +5 %" 1.05 = 1.776 against 1.766 observed (0.
   ~60 % if it is the pile, would identify it).
 
 **The gap tests of 2026-10-17 (sheet `wos_sim/formula_research/EXPERIMENT_GAP_TESTS_2026-10-12.md` version 3; data
-`wos_sim/data/experiments/Lab tests for the eight open gaps/`, 22 reports B00002-B00026, Codex OCR, validator PASS).**
+`wos_sim/data/experiments/Lab tests for the eight open gaps/`, 22 reports B00002-B00026, Codex OCR, validator PASS;
+owner confirmations and the lab-engine update the same day, below; round 2: the same sheet, version 5).**
 Standard battle S0 (11:55): 231 turns, Aisling 77 firings, 237 kills.
 - **Gatot shield (gap 3) CLOSED for its form:** Müller WITH Gatot 2/2/2: 607 turns (flat absorb predicted 601-606, share
   628); plus Hendrik L4: 502 (predicted 500 from the absorb fitted on 607); 2,500 instead of 5,000: 304 (predicted 303.5
   = half). Bursts per firing 1.238 / 1.486 / 1.238 = S0 / 2.487, x1.200, same. MEASURED: the shield blocks a fixed amount
   ONCE PER TURN for the whole Infantry class (not per troop): about 0.45 of a T1-Infantry kill per turn here (s = 0.103 of
-  a 9-October normal turn); its growth with skill level and Attack is ADOPTED from the text (no second level fought).
+  a 9-October normal turn; 5,000 / 231 / 2.487 - 5,000 / 607 = 0.47 T1 Infantry removed per turn); its growth with skill
+  level and Attack is ADOPTED from the text (no second level fought). Its SIZE in the lab law's units stays OPEN: the
+  text ("a shield with protection equal to Attack x 12 % for 1 turn" at level 2, 30 % at level 5) does not convert into
+  them -- the law fixes only the ratio Attack x Lethality / (Defense x Health), not an absolute damage scale, and the
+  conversion the engine uses for Crystal Shield's 36 damage turns 12 % of Müller's Infantry Attack (5.91) into about
+  0.00003 of a troop per turn against the ten T5 Marksmen, 1/18,000 of the measured absorb (bounded probe, 2026-10-17).
+  The lab engine therefore applies no absorb and keeps the abstain `gatot_shield_mechanism_unknown` (name unchanged).
 - **Buff item (gap 4):** a 10 percent Lethality item multiplies every Lethality row of the panel (Infantry 417.5 -> 469.2,
   Marksman 631.9 -> 705.1 = (1 + row) x 1.10) and the bursts x1.101: a whole-stat factor like a widget, MEASURED. The
-  clock (162 turns) equals test 8C's 178 / 1.10 = 161.8: the two Wayne joiners were apparently still in the encampment
-  (defender participants not captured): owner to confirm.
+  clock (162 turns) equals test 8C's 178 / 1.10 = 161.8. **Owner confirmed 2026-10-17:** test 4 was fought with BOTH
+  Wayne joiners still in Mr Garvey's encampment (A A Ron's Wayne L4 and TaMouThee's Wayne L4; the defender participant
+  screen was not captured). So the item multiplies the whole stat on the turn count too, as on the stat panel and on
+  Aisling's bursts. MEASURED.
 - **The standard moved one pile:** Mr Garvey's Marksman Lethality 578.6 -> 631.9 (and Health +53.3) between 10 and 17
-  October; the clock moved x1.078 and the bursts x1.083 against one-pile panel arithmetic x1.0785. The SAME size of step
-  between 9 and 10 October gave x1.518 (clock) and x1.895 (bursts): that jump is NOT explained by the panel, and the
-  "pet-fed separate pile" reading built on it (Sonya, 10 October) is REOPENED. Burst / clock = 1.25 on that jump = 40/32,
-  Aisling S3 level 4 -> 5. Aisling's levels 1/1/4 have never been read from a skill page: owner to check.
+  October; the clock moved x1.078, the normal hits x1.077 and the bursts x1.082 against one-pile panel arithmetic
+  x1.0785. The SAME size of step (+53.2) between 9 and 10 October gave turns x1.518, normal hits x1.472 and bursts
+  x1.896 against the panel's x1.0851: beyond the panel x1.357 on the normal hits and x1.747 on the bursts, bursts over
+  normal x1.287 (Aisling S3 level 4 -> 5, 32 -> 40 percent, would give x1.25; numbers from
+  `wos_sim/formula_research/gap_tests_round2_predictions.py`). That jump is NOT explained by the panel, and the "pet-fed
+  separate pile" reading built on it (Sonya, 10 October) is REOPENED: the lab engine keeps Sonya's pile (its code, field
+  names and mechanism -- one pile base per day explains every Sonya clock) but calls p "the pile's base on that day
+  (identity OPEN)", no longer a pet component; its flag now reads "pile base unknown: ...". Aisling's levels 1/1/4 have
+  never been read from a skill page: owner to check (round 2 asks for her three skill pages and what changed that night).
 - **Wayne copies (gap 8):** one Wayne L4 197 turns (predicted 196); two 178: the second adds 0.725 of the first (9 Oct:
-  0.75). MEASURED twice; mechanism open. Bursts untouched (x1.005 / x1.013).
-- **Mia (gap 8):** with TaMouThee's Mia (level 3 per the sheet) 186 turns: x1.242 clock, x1.226 bursts, against face 1.15
-  and 1.18 on 9 October. Fits level 4 (face 1.20). Owner to send the skill page before anything is concluded.
+  0.75). MEASURED twice; mechanism open. Bursts untouched (x1.005 / x1.013). The lab engine keeps two copies ADDITIVE
+  (ASSUMED), now marked CONTRADICTED by both measurements; never fitted.
+- **Mia (gap 8):** with TaMouThee's Mia 186 turns: x1.242 clock, Aisling kills per firing 3.078 -> 3.774 = x1.226.
+  **Owner confirmed 2026-10-17: TaMouThee's Mia is level 3** (skill page "Bad Luck Streak Lv. 3": a 50 percent chance,
+  the target takes 30 percent more damage; ladder 10/20/30/40/50). Reading: the binomial noise on the cursed share is
+  0.3 x sqrt(p (1 - p) / n) (n = 62 firings for the bursts, 186 turns for the clock). Own-class coverage -- only the
+  Marksmen's own roll counts for their hits, x1.15 -- is REJECTED: 4 sigma on the bursts, about 8 sigma on the clock.
+  Cross-class coverage -- a class whose attack rolled the curse curses the struck class for the REST of the turn, and
+  every later hit on that class that turn by any friendly class is x(1 + x); the defender's Infantry attack before its
+  Marksmen, so the Marksmen are covered on 1 - 0.5^2 = 3 turns in 4, x1.225 -- fits the bursts (1.226) and the clock
+  within 1.9 sigma (1.242 against 1.224, the Infantry's 1.9 percent of the normal kills at their own x1.15). SUPPORTED.
+  The 9 October readings (More_Joiner_Tests M06 Gwen + Mia, M07 Wayne + Mia, both with Müller's Gatot on the attacker:
+  Mia's burst factor about x1.18) fit NEITHER coverage: flagged, not fitted. Candidates: hits fully blocked by the
+  attacker's Gatot shield (the defender's three Infantry made 0 kills in every 9 October battle with the attacker's Gatot)
+  do not roll or do not curse; Wayne's extra attacks roll too. **Lab engine (2026-10-17):** cross-class coverage is the
+  default (`heroes.curse_covered`, `Options.curse_coverage`; SUPPORTED for Mia, ADOPTED by wording for Flora S1), the old
+  own-class reading a branch (`curse_coverage="own_class"`); the order of the attacks inside a turn, Infantry -> Lancer ->
+  Marksman, is ASSUMED (section 4 measures the ABSORPTION order, not which class attacks first; 8A supports "Infantry
+  before Marksmen" only together with the coverage). Replayed over 40 seeds (shield-free, the defender dealing) the
+  engine gives 8A x1.2270 on the bursts and x1.2226 on the clock (own-class branch x1.1501 / x1.1495), M07 x1.2245 and
+  M06 x1.4718 on the bursts (observed 1.181 / 1.419). Round 2 (sheet version 5): 8A again; 8D (one T1 Lancer added to the
+  garrison); 8E (8D + Mia: x1.2625 if the Lancer's roll also covers the Marksmen, x1.225 if not); 8F / 8G (Gatot back on
+  the attacker, then + Mia: x1.225 if a blocked hit still curses, x1.15 if not).
 - **Troops above T10 (gap 1):** the whale's single FC10 Infantry with Gatot against Müller's 5,000 (no hero), same panel:
   kills per turn T10 2.997 (stopped by the 1,500-turn cap, 4,496 out), T11 3.514, T12 4.156. T11 / T10 = 1.172 (base
   Attack x Lethality 1.1875); T12 / T11 = 1.183 (base 1.351): MEASURED, T12 gains about half of what its displayed stats
   promise. Marksmen FC7, ten as killers, no shield on the dying side: T10 x3.667 clock and x3.063 bursts over ten T5;
-  T11 x4.529 and x3.574; T11 / T10 1.235 clock, 1.167 bursts (base 1.186).
+  T11 x4.529 and x3.574; T11 / T10 1.235 clock, 1.167 bursts (base 1.186). CONTRADICTION recorded (register section D):
+  `troop_catalog.troop_base_stats` makes T12 = T11 + 3 on every stat, so T12's displayed base over-promises its damage by
+  about 1.14 (1.351 / 1.183) for anything that uses it at T12, the production engine included; nothing changed. Not wired
+  in the lab engine: a tier law above T10 also needs the toughness rungs (round 2: 1A battle 2, 1D redone).
 - **Troop chance skills (gap 5):** Crystal Gunpowder II fired 0.25-0.29 per turn and Volley 0.075-0.105 per turn with
   five or ten Marksmen: ONE roll per Marksman attack per turn, not per troop (MEASURED, three battles). Gunpowder has its
   own Kills row: 1.02-1.05 times Aisling's third-skill kills per firing per proc. Crystal Shield II on Mr Garvey's three
   Infantry: 0.37-0.39 per turn (37.5 percent, one roll per turn). Alpaca's Infantry are FC1 (no Crystal Shield): test 5
-  measured none.
+  measured none. Every count of the battles with a turn count is binomially consistent with the catalog's chance (none
+  beyond 3 sigma; the largest B00004's Crystal Shield, 70 in 153 turns, +2.1 sigma), so the lab engine's streams for
+  Volley, Crystal Gunpowder and Crystal Shield (one roll per class attack event / per received attack event) are
+  MEASURED (`lab_engine/troops.py` STREAMS); the chances are unchanged; the Gunpowder Kills-row ratio stays a magnitude
+  note (OPEN).
 - **Product law at whale panels:** the whale's Infantry without Gatot (Attack 1598.7 / Lethality 1537.5) killed 2,747 in
-  1,500 turns against 4,496 with Gatot (2379.3 / 1735.8): ratio 0.611 = the panels' Attack x Lethality ratio 0.611. MEASURED.
+  1,500 turns against 4,496 with Gatot (2379.3 / 1735.8): ratio 0.611 = the panels' Attack x Lethality ratio 0.611.
+  MEASURED (recorded at the lab engine's per-unit clock, `lab_engine/cells.py` `t_unit`).
 - **Battle cap:** a battle stops at 1,500 turns and the defender is declared the winner with both sides alive (B00007,
-  B00021). MEASURED.
+  B00021). MEASURED (the lab engine's cap rule cites both).
 - **What survives between hits (gap 7):** a second hit 17 seconds later met 2,253 defenders = the first hit's
   survivors: injured AND lightly injured stay out. MEASURED for an encampment.
 - **Role (gap 2):** Alpaca (FC1) and Müller (ordinary) T1 Infantry, 1,000 each, no heroes: identical casualties in both
   roles (Müller keeps 164). NO role term, MEASURED. The lab engine (role-free) gets both winners and keeps 253: the engine
   favours Müller, as in July; the same direction shows in test 5 (Alpaca's troops 1.7 percent tougher per troop than
-  Müller's on the same killers where the panels say 3.4 percent weaker). An account-level difference, OPEN.
+  Müller's on the same killers where the panels say 3.4 percent weaker). An account-level difference, OPEN (register
+  section D; the lab engine's docstring records the role-free rule and this residual).
 - **Garrison lead:** in A A Ron's encampment with Mr Garvey's 11 troops and heroes, the stats and heroes were Mr Garvey's
   (B00005, B00006): the strongest participant leads, not the owner.
 - **Failed or missing:** 1D (whale Marksman against Mr Garvey's garrison) broke the safety stop (5 and 6 defender

@@ -94,3 +94,17 @@ The corpus registration admits only B00012 and B00014 as Type-1 rows. All other 
 Existing corpus limitation: its base-stat lookup uses the FC1 reference row for ordinary unbadged troops. This pre-existing lookup convention was not changed. The source's ordinary-versus-FC1 distinction remains explicit in the canonical tier text and TROOP_GROUPS.csv; generated corpus base-stat columns are not evidence that those troop variants have equal intrinsic stats.
 
 The existing corpus adapter also does not populate `battle_ts` from canonical `battle_date`; the exact dates remain in the canonical files, filenames and REPORT_INDEX.csv. No unrelated corpus adapter behavior was changed. The corpus build retains this pre-existing corrections warning verbatim: `corrections: match_basename_prefix matched 0 rows: NanoMart_1v1_T1LanvT1Inf_SeoYoonlvl3_Vulcanus`.
+
+## Owner confirmations and analysis (2026-10-17)
+
+Two answers from the owner, given in chat after the ingestion (the JSON reports, the CSV tables and the screenshots are unchanged):
+
+- **Test 4 (B00019, the 10 percent Lethality buff item on Mr Garvey)** was fought with BOTH Wayne joiners still in Mr Garvey's encampment: A A Ron's Wayne (first skill level 4) and TaMouThee's Wayne (level 4). The defender participant screen was not captured, so the report itself does not show them. Its 162 turns are test 8C's 178 divided by 1.10 (161.8): the item multiplies the whole stat on the turn count too, as on the stat panel and on Aisling's bursts (x1.101).
+- **TaMouThee's Mia is level 3** (skill page "Bad Luck Streak Lv. 3": a 50 percent chance, the target takes 30 percent more damage). JOINERS.csv already carries level 3 for B00024 (from the sheet); it is now owner-confirmed.
+
+Where the analysis lives:
+
+- the rules: `GAME_RULES.md` section 6v, the block "The gap tests of 2026-10-17" (both confirmations, Mia's reading -- the curse covers the struck class for the rest of the turn, x1.225 on the Marksmen, own-class x1.15 rejected --, the troop-skill streams, the Gatot shield's form and why its size stays open, the 9 to 10 October jump);
+- one row per finding: `ENGINE_REBUILD/LAB_FINDINGS_REGISTER_2026-10.md` rows 6, 7, 10, 13, 14, 19 (updated) and 23-31 (new), with the open items and contradictions in its section D;
+- the lab engine: `wos_sim/formula_research/STAGE8R_DESIGN.md` change log v2.9 and `PATCH_NOTES.md` (2026-10-17); the 8A replay is in `wos_sim/formula_research/test_lab_engine_mia_curse.py` (Mia read from this folder's JOINERS.csv);
+- round 2 (8A again, 8D to 8G, test 9, 1A battle 2, 1D and test 5 redone, test 6): the sheet `wos_sim/formula_research/EXPERIMENT_GAP_TESTS_2026-10-12.md` version 5, with its predictions in `wos_sim/formula_research/gap_tests_round2_predictions.py`.
