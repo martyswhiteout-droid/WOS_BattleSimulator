@@ -595,6 +595,13 @@ solution of damage-per-attack-event, independent of aggregate fitting.
   * Starfire (Marksman): "increases Marksman damage dealt by X% every 5
     turns" - X = 0.5/1/1.5% at L1/2/3 (0.5%/level), STACKABLE every 5
     turns (i.e. +X% at turn 1, +2X at turn 6, +3X at turn 11, ...).
+- RE-CONFIRMED 2026-10-17 (owner screenshots of the Exalted Infantry, Lancer and Marksman research pages, FC10): the
+  three tooltips read 1.8 % (Indomitable Wall), 3 % (Meridian Phalanx) and 1.5 % every 5 turns (Starfire) = the level-3
+  values above; base stats A22 D31 H30 L21 / A31 D24 H23 L29 / A33 D24 H23 L30 = troop_base_stats(12, 10, x) exactly.
+  Wording: only Starfire's tooltip says "its effect stackable"; the other two say "up to 8 rally members can have this
+  skill active at the same time" without that word (the level SUM above is from the July Polar Terror report: measured
+  for Indomitable Wall, ADOPTED for Meridian Phalanx). The battle effect of all three is NOT measured: no lab battle has
+  isolated it (test 6 of EXPERIMENT_GAP_TESTS_2026-10-12.md checks whether Starfire builds up every 5 turns).
 - ACTIVATION RULE (answers the old open Q): each of the three skills
   independently activates on the TOP-8 rally members by that skill's
   level; the active members' levels SUM; applies to rally AND garrison.

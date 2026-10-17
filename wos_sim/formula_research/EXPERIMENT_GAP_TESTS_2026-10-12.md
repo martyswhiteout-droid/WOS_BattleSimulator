@@ -212,10 +212,27 @@ This tells us: the real size of Crystal Shield's protection, which every T10 to 
 
 ## Gap 6: the T12 troop skills
 
-### Screenshots, no battle
+The texts and per-level values were already recorded on 4 July (GAME_RULES section 6e) and your screenshots of 17
+October match them exactly (the level-3 values 1.8, 3 and 1.5 percent). What has never been measured is whether a battle
+applies them as written. Tests 1C and 1D are not affected by them: in 1C only the whale's Infantry deals damage, and in
+1D the whale's Marksman is the victim. Starfire is the one that matters most: summed over 8 rally members it can add
+about 12 percent to Marksman damage every 5 turns.
 
-On your whale: the skill pages of Indomitable Wall, Meridian Phalanx and Starfire, with their full level tables. Tests
-1C and 1D already measure T12 troops with these skills included.
+### Test 6: does Starfire build up every 5 turns
+
+| | Attacker | Defender |
+|---|---|---|
+| Player | your whale | Colonel Müller (encampment) |
+| Troops | 1 T12 Infantry and 1 T12 Marksman | battle 1: 5,000 T1 Infantry, no badge; battle 2: 2,500 T1 Infantry, no badge |
+| Heroes | Gatot only | none |
+| Joiner heroes | none | none |
+
+Start it as a rally led by the whale alone if the game lets you rally an encampment, otherwise as a normal attack, and
+tell me which. Heal Müller between battles. The whale must show 0 injured. If battle 1 lasts under 150 turns, stop: it
+is too short to tell the readings apart.
+Expect: battle 2 lasts exactly half of battle 1, to one turn, if Starfire does not build up (or is not active in this
+kind of march); 52 to 56 percent of battle 1 if it builds up by 1.5 percent every 5 turns, more for longer battles.
+This tells us: whether Starfire's build-up is real, and whether it works outside a rally or garrison.
 
 ---
 
@@ -292,8 +309,8 @@ Xue's first skill page at level 5.
 |---|---|---|
 | 1 | standard battle, 3A, 3B, 3C, 4, 8A, 8B, 8C | no |
 | 2 | standard battle, 1A (2 battles), 1B (2 battles), 5, 2 (2 battles) | no |
-| 3 | standard battle, 1C (3 battles, battle 1 twice for test 7), 1D (2 battles) | yes |
-| any time | all screenshots | for the T12 pages |
+| 3 | standard battle, 1C (3 battles, battle 1 twice for test 7), 1D (2 battles), 6 (2 battles) | yes |
+| any time | all screenshots | no |
 
 ## What each gap gets
 
@@ -304,7 +321,7 @@ Xue's first skill page at level 5.
 | 3 Gatot shield | its size, against a stronger killer, one shield or many | nothing |
 | 4 Buffs and pets | how a buff combines; every account's pet numbers | which part of the pet bonus Sonya uses |
 | 5 Chance skills | Volley, Gunpowder, Crystal Shield sizes | every chance skill at army size stays a spread |
-| 6 T12 skills | their text; T12 troops measured with them | their size alone |
+| 6 T12 skills | whether Starfire builds up; texts and values already confirmed | Indomitable Wall and Meridian Phalanx in a real 8-member rally |
 | 7 Garrisons | what an encampment keeps for the next hit | cities and building garrisons; healing over hours |
 | 8 Heroes | Mia, Wayne copies, widget levels, Ling Xue | nothing |
 
@@ -333,7 +350,7 @@ Record what the SCREENS show; where they differ from the sheet's set-up, record 
 Where: the screenshots Martin gives you for one session. Output folder: wos_sim/data/experiments/GapTests_<YYYY-MM-DD of
 the session>/. File name: <TestId>_<Attacker>_v_<Defender>_<what changed>_<YYYYMMDD_HHMMSS>.json, time from the Battle
 Overview header. TestIds: S0-<session number> for the standard battle; 1A-1, 1A-2, 1B-1, 1B-2, 1C-1, 1C-2, 1C-3, 1D-1,
-1D-2, 2-1, 2-2, 3A, 3B, 3C, 4, 5, 7 (the immediate repeat of 1C-1), 8A, 8B, 8C.
+1D-2, 2-1, 2-2, 3A, 3B, 3C, 4, 5, 6-1, 6-2, 7 (the immediate repeat of 1C-1), 8A, 8B, 8C.
 
 Read every battle in full:
 1. Battle Overview: date-time, both players' names and coordinates, which side is the attacker (swords icon) and which
@@ -362,6 +379,7 @@ Per test, the numbers the analysis needs (check they are captured; if a screen i
 | 1B-1, 1B-2 | turns; Aisling triggers and kills; every troop-skill row under Aisling with its count; kills per player; defender injured = 0 | defender Gatot |
 | 1C-1, 1C-2, 1C-3 | turns; Müller's Injured, Lightly Injured, Survivors; attacker injured = 0 | attacker Gatot (the whale's) |
 | 7 | the defender's Troops in this second report; full report as above | attacker Gatot (the whale's) |
+| 6-1, 6-2 | turns; Müller's Injured, Lightly Injured, Survivors; whether it was a rally or a normal attack; the whale's T12 skill levels if shown; attacker injured = 0 | attacker Gatot (the whale's) |
 | 1D-1, 1D-2 | turns; the whale's single Marksman out; defender injured = 0 (safety stop) | defender Gatot |
 | 2-1, 2-2 | both sides' Troops, Losses, Injured, Lightly Injured, Survivors; both stat panels; no hero, so no turn count | none |
 | 3A, 3B, 3C | turns; Aisling triggers and kills; Müller's Gatot second-skill count as well; Hendrik's level in 3B; defender injured = 0 | defender Gatot |

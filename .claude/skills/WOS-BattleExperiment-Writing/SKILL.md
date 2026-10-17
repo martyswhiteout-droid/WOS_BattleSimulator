@@ -17,7 +17,10 @@ Reference output Martin accepted: `wos_sim/formula_research/EXPERIMENT_GAP_TESTS
    one" feeds the Marksman target factor above T10. If you cannot name the engine number, the test is not needed.
 2. **Check it is not already answered.** Look in `ENGINE_REBUILD/LAB_FINDINGS_REGISTER_2026-10.md`, GAME_RULES.md section
    6v (newest blocks), the Type-1 corpus coverage tables (`wos_sim/data/experiments/_corpus/TYPE1_CORPUS.md`) and the
-   data folders' READMEs. Never ask Martin to fight a battle the record already holds.
+   data folders' READMEs, AND grep the code (`wos_sim/`, `GAME_RULES.md`, `docs/`) with the Grep tool or with the
+   `.venv` folder excluded: on 2026-10-12 a search flooded by library files missed GAME_RULES 6e and `wos_sim/t12.py`,
+   and Martin was asked for T12 skill screenshots the repo had held since July. Never ask Martin to fight a battle or
+   take a screenshot the record already holds.
 3. **Reuse a proven set-up and change one thing.** The standard battle (Part 3) has read exactly to one turn on every
    rung since 9 October. A test is "the standard battle with X changed". Two changes in one battle answer nothing.
 4. **Keep chance out of what you read.** Two rules:
