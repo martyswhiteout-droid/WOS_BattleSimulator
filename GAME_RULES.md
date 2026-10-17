@@ -1586,7 +1586,7 @@ widget "Defender Troops' Lethality +5 %" 1.05 = 1.776 against 1.766 observed (0.
 
 **The gap tests of 2026-10-17 (sheet `wos_sim/formula_research/EXPERIMENT_GAP_TESTS_2026-10-12.md` version 3; data
 `wos_sim/data/experiments/Lab tests for the eight open gaps/`, 22 reports B00002-B00026, Codex OCR, validator PASS;
-owner confirmations and the lab-engine update the same day, below; round 2: the same sheet, version 5).**
+owner confirmations and the lab-engine update the same day, below; round 2: the same sheet, version 6).**
 Standard battle S0 (11:55): 231 turns, Aisling 77 firings, 237 kills.
 - **Gatot shield (gap 3) CLOSED for its form:** Müller WITH Gatot 2/2/2: 607 turns (flat absorb predicted 601-606, share
   628); plus Hendrik L4: 502 (predicted 500 from the absorb fitted on 607); 2,500 instead of 5,000: 304 (predicted 303.5
@@ -1637,9 +1637,9 @@ Standard battle S0 (11:55): 231 turns, Aisling 77 firings, 237 kills.
   Marksman, is ASSUMED (section 4 measures the ABSORPTION order, not which class attacks first; 8A supports "Infantry
   before Marksmen" only together with the coverage). Replayed over 40 seeds (shield-free, the defender dealing) the
   engine gives 8A x1.2270 on the bursts and x1.2226 on the clock (own-class branch x1.1501 / x1.1495), M07 x1.2245 and
-  M06 x1.4718 on the bursts (observed 1.181 / 1.419). Round 2 (sheet version 5): 8A again; 8D (one T1 Lancer added to the
-  garrison); 8E (8D + Mia: x1.2625 if the Lancer's roll also covers the Marksmen, x1.225 if not); 8F / 8G (Gatot back on
-  the attacker, then + Mia: x1.225 if a blocked hit still curses, x1.15 if not).
+  M06 x1.4718 on the bursts (observed 1.181 / 1.419). Round 2 (sheet version 6): 8D (Mia with one T1 Lancer added to
+  the garrison: x1.2625 if the Lancer's roll also covers the Marksmen, x1.225 if not). The 9 October x1.18 is not
+  tested further: a class whose every hit is blocked happens in this small lab set-up, not at army size.
 - **Troops above T10 (gap 1):** the whale's single FC10 Infantry with Gatot against Müller's 5,000 (no hero), same panel:
   kills per turn T10 2.997 (stopped by the 1,500-turn cap, 4,496 out), T11 3.514, T12 4.156. T11 / T10 = 1.172 (base
   Attack x Lethality 1.1875); T12 / T11 = 1.183 (base 1.351): MEASURED, T12 gains about half of what its displayed stats

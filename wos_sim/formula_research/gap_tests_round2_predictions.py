@@ -1,9 +1,8 @@
-"""Frozen predictions for round 2 of the gap tests (sheet EXPERIMENT_GAP_TESTS_2026-10-12.md, version 5, 2026-10-17).
+"""Frozen predictions for round 2 of the gap tests (sheet EXPERIMENT_GAP_TESTS_2026-10-12.md, version 6, 2026-10-17).
 
 Reads the recorded reports only (no engine, no fitted number):
   * the standard battle on 9 October (M05), 10 October (E02) and 17 October (S0), to size the 9 -> 10 October jump;
-  * 17 October S0, 8A (Mia level 3), 3A (Gatot back on the attacker), for the Mia tests;
-  * 17 October S0 per-player kills, for the battle without Aisling.
+  * 17 October S0 and 8A (Mia level 3, the two-class case), for test 8D (Mia with one Lancer added: three classes).
 
 Conventions (GAME_RULES 6v): turns = the defender Gatot's second-skill count; a "kill" is an INJURED troop and the
 5,000 attackers always split 1,750 injured / 3,250 lightly injured, so a skill's kills / 0.35 = troops it removed;
@@ -49,7 +48,6 @@ def main() -> None:
     e02 = observe(load("TestE_Hendrik_2026-10-10/E02_*.json"))
     s0 = observe(load("Lab tests for the eight open gaps/S0-1_*.json"))
     a8 = observe(load("Lab tests for the eight open gaps/8A_*.json"))
-    g3a = observe(load("Lab tests for the eight open gaps/3A_*.json"))
 
     print("== 1. The 9 -> 10 October jump (standard battle, no hero on the attacker)")
     for label, x in (("9 Oct M05", m05), ("10 Oct E02", e02), ("17 Oct S0", s0)):
@@ -88,36 +86,13 @@ def main() -> None:
 
     def turns_factor(mm_rolls: int) -> float:
         # the Infantry attack first: only their own roll covers their hits; the Marksmen's hits are covered by
-        # `mm_rolls` rolls (the Lancer of 8D / 8E adds a tiny share at two rolls, left out)
+        # `mm_rolls` rolls (the Lancer of 8D adds a small share of its own, read from its kills in Battle Details)
         return mm_share * coverage(mm_rolls) + (1 - mm_share) * coverage(1)
 
-    print(f"  8A again: {s0['turns'] / turns_factor(2):.0f} turns (x{turns_factor(2):.3f}) and x{coverage(2):.3f} "
-          f"kills per firing if the 17 Oct reading holds; {s0['turns'] / turns_factor(1):.0f} turns and "
-          f"x{coverage(1):.3f} if only the Marksmen's own roll counts")
-    print(f"  8E against 8D (one Lancer added): turns x{turns_factor(3):.3f} and kills per firing x{coverage(3):.4f} "
-          f"if the Lancer's roll also covers the Marksmen; x{turns_factor(2):.3f} and x{coverage(2):.3f} if it does "
-          f"not -- at a {s0['turns'] - 2}-turn 8D: {(s0['turns'] - 2) / turns_factor(3):.0f} against "
-          f"{(s0['turns'] - 2) / turns_factor(2):.0f} turns")
-    print(f"  Mia with Gatot back on the attacker (3A: {g3a['turns']} turns, {g3a['per_firing']:.3f} per firing): "
-          f"per firing {g3a['per_firing'] * coverage(2):.3f} (x{coverage(2):.3f}, a blocked Infantry hit still curses) "
-          f"or {g3a['per_firing'] * coverage(1):.3f} (x{coverage(1):.3f}, it does not); 9 Oct read x1.18 -> "
-          f"{g3a['per_firing'] * 1.18:.3f}")
-
-    print("\n== 3. The standard battle without Aisling (Gatot only on Mr Garvey's march)")
-    s1, s2 = 0.04, 0.30                              # her first two skills at level 1, the sheet's levels
-    inf_k = sum(v for k, v in s0["kills"].items() if k != "minimart")
-    mm_k = s0["kills"]["minimart"] - 237
-    mm_share = mm_k / (mm_k + inf_k)
-    kit = (1 + s1) * (mm_share * (1 + s2 / 3) + (1 - mm_share))
-    base = s0["normal_per_turn"] / kit
-    print(f"  Marksmen share of the normal kills on 17 Oct: {mm_share:.3f}; Aisling's first two skills at level 1 "
-          f"lift the normal hits x{kit:.4f}")
-    print(f"  without her: {5000 / base:.0f} turns at the 17 Oct stat screen (rescale by the Marksman Attack x "
-          f"Lethality the new screen shows: her own stats leave with her)")
-    jump = (e02["normal_per_turn"] / m05["normal_per_turn"]) / ((100 + e02["mm_lethality"]) /
-                                                                (100 + m05["mm_lethality"]))
-    print(f"  if the 9 -> 10 October jump (x{jump:.3f} on normal hits) sits inside her skills: "
-          f"{5000 / (base / jump):.0f} turns")
+    print(f"  8D (Mia with one Lancer added), Aisling kills per firing against the day's standard battle: "
+          f"x{coverage(3):.4f} if the Lancer's roll also covers the Marksmen; x{coverage(2):.3f} (as 8A) if it does not "
+          f"(the turns need the Lancer's own kills from Battle Details: Marksmen x{turns_factor(3):.3f} or "
+          f"x{turns_factor(2):.3f} before the Lancer's share)")
 
 
 if __name__ == "__main__":

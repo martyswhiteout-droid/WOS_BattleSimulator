@@ -119,7 +119,7 @@ _EPS = Fraction(EPS_TURNS)
 #: earlier class covers the later classes' hits, heroes.curse_covered; a next-attack rider lands on the next class; the
 #: attack counters count in it) ASSUMED: GAME_RULES s.4 says nothing about which class attacks first; 8A 2026-10-17
 #: (B00024) supports Infantry before Marksmen only jointly with the cross-class curse coverage; the Lancers' place is
-#: untested (round 2: 8D / 8E).
+#: untested (round 2: 8D).
 CLASS_ORDER = comp.ABSORB_ORDER
 
 COUNT_LAWS = ("linear_unless_gatot", "legacy")

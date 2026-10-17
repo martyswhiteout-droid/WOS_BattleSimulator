@@ -1,4 +1,4 @@
-# Lab tests for the eight open gaps (version 5, 2026-10-17: round 2 gains the Mia tests, the 9 to 10 October checks and test 9)
+# Lab tests for the eight open gaps (version 6, 2026-10-17: round 2 keeps only what is new)
 
 Written with the skill `.claude/skills/WOS-BattleExperiment-Writing`. This version follows Martin's answers of
 2026-10-17: no battle ever attacks a city, every defender is an encampment; an encampment may have no hero; T10 to T12
@@ -20,7 +20,7 @@ and 10 October with the turn model in `wos_sim/data/experiments/More_Joiner_Test
 
 ## Rules for every session
 
-1. Fight the standard battle first, every session.
+1. Fight the standard battle first in every session that uses Mr Garvey's encampment.
 2. Capture the five screens for every battle.
 3. If a side that is supposed to take no damage shows any injured, stop and send that report.
 4. Where a test says "heal between battles", bring the troops back to the stated number before the next battle.
@@ -339,25 +339,43 @@ Xue's first skill page at level 5.
 
 ---
 
-## Round 2 (after the session of 17 October; version 5)
+## Round 2 (after the session of 17 October; version 6)
 
-Results of round 1 are in GAME_RULES section 6v ("The gap tests of 2026-10-17"). Round 2 repeats what failed or was
-not fought, settles Mia, and finds out what changed between 9 and 10 October. Every expected number comes from
-`wos_sim/formula_research/gap_tests_round2_predictions.py`, which reads the recorded reports only. The numbers assume
-a 231-turn standard battle; on the day they are rescaled to that day's standard battle.
+Version 5 asked again for battles you had already fought and for facts you had already given. This version keeps only
+what is new, and it is the complete list: anything from round 1 that is not listed here is done or no longer needed.
+Expected numbers come from `wos_sim/formula_research/gap_tests_round2_predictions.py`, which reads the recorded reports
+only.
 
-### What the two answers of 17 October mean
+### Already done or answered (not asked again)
+
+| Item | Where it already is |
+|---|---|
+| Mia alone | test 8A, 17 October |
+| Gatot back on the attacker | test 3A, 17 October (607 turns) |
+| Aisling's skill levels | 1, 1 and 4 on the 9 October report tooltips; no hero skill or gear changed since (your answer of 10 October) |
+| What changed between 9 and 10 October | pets, exactly which unknown (your answer of 10 October), with the city stats, the Pet Stat Bonuses page and the charm lists of 9 and 10 October |
+| The two Waynes in test 4, and Mia's level | your answers of 17 October (Answers recorded, above) |
+
+What the two answers of 17 October mean:
 
 - The buff: test 4's 162 turns are test 8C's 178 divided by 1.10. A 10 percent Lethality buff raises the whole stat,
   in the battle exactly as on the stat screen.
 - Mia: at level 3 she made the battle 1.24 times as fast and Aisling's kills per firing 1.23 times as high. If only her
   Marksmen's own roll counted, both would be 1.15. Both match 1.225: the Infantry roll earlier in the same turn, and
-  their curse also counts for the Marksmen's hits, so 3 turns in 4 are cursed instead of 1 in 2. Tests 8A again and 8D
-  to 8G check this. On 9 October she read 1.18 with Gatot on the attacker and Gwen or Wayne beside her; tests 8F and
-  8G check why. Mia's curse is a chance, so every Mia test is read as an average and its expected numbers are
-  averages.
+  their curse also counts for the Marksmen's hits, so 3 turns in 4 are cursed instead of 1 in 2.
 
-### What happened between 9 and 10 October
+### Dropped from version 5
+
+| Dropped | Why |
+|---|---|
+| Mia alone again; Gatot back on the attacker again | already fought on 17 October (tests 8A and 3A) |
+| Mia with Gatot on the attacker | it only matters when every hit of a class is blocked, which happens in this small set-up but not in real battles |
+| The standard battle without Aisling | her levels are known and unchanged, so it cannot find the cause of the 9 to 10 October jump |
+| Aisling's skill pages; everything upgraded on 9 and 10 October | already answered (above) |
+| Test 5 redone (Crystal Shield's size) | it compares two accounts whose troops already differ by more than the effect it looks for |
+| Round 1 screenshots: Bonus Overview and pet pages of seven accounts, widget tables, Ling Xue's first skill page | no open question needs them now |
+
+### The 9 to 10 October jump, in short
 
 | | 9 October 23:18 | 10 October 11:46 | 17 October 11:55 |
 |---|---|---|---|
@@ -366,115 +384,34 @@ a 231-turn standard battle; on the day they are rescaled to that day's standard 
 | Mr Garvey's Marksman Lethality | 525.4 percent | 578.6 percent | 631.9 percent |
 
 Between 10 and 17 October the Marksman Lethality rose 53 points and the battle ran 1.078 times as fast: exactly what
-53 points give. Between 9 and 10 October the same 53-point rise came with a battle 1.52 times as fast. The 53 points
-explain 1.085 of it; the other 1.40 shows nowhere on the stat screen. What the reports say about it:
+53 points give. Between 9 and 10 October the same 53-point rise came with a battle 1.52 times as fast; the other 1.40
+does not show on the stat screen (normal hits 1.36 times and Aisling's kills 1.75 times as strong). No hero changed,
+so it came either with the permanent upgrade of that night or with a timed boost that the stat screen does not show.
+The boost screenshot below tells which.
 
-1. It made the normal hits 1.36 times as strong and Aisling's third skill 1.75 times as strong.
-2. So Aisling's third skill rose 1.29 times more than the normal hits. Her third skill going from level 4 (32 percent)
-   to level 5 (40 percent) gives 1.25. A battle report never shows skill levels.
-3. The three Infantry's kills per turn rose only 1.10 times. The counts are small, so this is only a hint that the
-   rest sits on the Marksmen.
+### Still needed: two checks, no battle
 
-So one of three things changed that night: Aisling's skills; a timed boost that the stat screen does not show (a pet
-skill, a title, an event), active during the 10 and 17 October sessions but not around midnight on 9 October; or
-something on minimart, whose 10 Marksmen make 98 of every 100 kills. It matters because every joiner number of 9
-October was measured before the jump, and the reading of Sonya ("she adds into a part of the bonus that grew that
-night") depends on what that part is.
-
-| Please send or tell me | Why |
+| Please send | Why |
 |---|---|
-| Aisling's three skill pages on Mr Garvey, each showing its level | a third skill at level 5 explains the extra on her kills |
-| Aisling's hero page with her stars, and her exclusive gear page with its level and skill text | anything else on Aisling that could have changed that night |
-| Everything upgraded, unlocked or switched on for Mr Garvey between 9 October 23:33 and 10 October 11:32: pets (which pet, its level before and after, any pet skill used), chief gear, charms, research, hero skills, stars, hero gear, exclusive gear | the stat screen explains only 1.085 of the 1.52 |
-| The same for minimart in that window | its 10 Marksmen make 98 of every 100 kills |
-| Was a pet skill or any other timed boost active during the 10 October and the 17 October sessions? | both 9 October sessions were fought around midnight |
-| Mr Garvey's boost list (the boost icons with their timers), right before the next standard battle | shows what is active when the standard battle is fought |
-| Any screenshot you still have from 9 October or before of Mr Garvey's Bonus Overview, pets or Aisling's skill pages | compared with today it shows what changed |
-| Mr Garvey's Bonus Overview, every line from the top | a damage line that is not one of the 12 stat rows |
+| Mr Garvey's active boosts (the boost icons with their timers), right before the standard battle of session 4 | if none is active and that battle again lasts about 231 turns, the jump came with the permanent upgrade of 9 to 10 October and we stop chasing it |
 | The troop information page (stats) of Colonel Müller's T1 Infantry and of Alpaca's T1 Infantry | the engine favours Müller over Alpaca by more than their stat screens explain |
 
-### Test 8A again: Mia alone
-
-| | Attacker | Defender |
-|---|---|---|
-| Player | Colonel Müller | Mr Garvey (encampment) |
-| Troops | 5,000 T1 Infantry, no badge | the standard garrison |
-| Heroes | none | Gatot (skills 5, 5, 5); Aisling (skills 1, 1, 4) |
-| Joiner heroes | none | TaMouThee's Mia, level 3 |
-
-Expect: 189 turns and Aisling kills per firing 1.225 times the standard battle's if the 17 October reading holds; 201
-turns and 1.15 times if only the Marksmen's own roll counts.
-This tells us: whether 17 October was a lucky draw (Mia's roll is a chance).
-
-### Test 8D: one Lancer added
+### Test 8D: Mia with one Lancer added
 
 | | Attacker | Defender |
 |---|---|---|
 | Player | Colonel Müller | Mr Garvey (encampment) |
 | Troops | 5,000 T1 Infantry, no badge | the standard garrison and 1 T1 Lancer, no badge |
 | Heroes | none | Gatot (skills 5, 5, 5); Aisling (skills 1, 1, 4) |
-| Joiner heroes | none | none |
+| Joiner heroes | none | TaMouThee's Mia, level 3 |
 
 The Lancer goes in Mr Garvey's own march if he has one, otherwise with A A Ron's or TaMouThee's Infantry; tell me
 whose it is. If nobody has one without a badge, a badge of 1 or 2 is fine. It stands behind the three Infantry and
-takes no damage.
-Expect: no prediction: one T1 Lancer adds very little, and this battle measures it.
-This tells us: the starting point for test 8E.
-
-### Test 8E: the same with Mia
-
-| | Attacker | Defender |
-|---|---|---|
-| Player | Colonel Müller | Mr Garvey (encampment) |
-| Troops | 5,000 T1 Infantry, no badge | the standard garrison and the same 1 T1 Lancer |
-| Heroes | none | Gatot (skills 5, 5, 5); Aisling (skills 1, 1, 4) |
-| Joiner heroes | none | TaMouThee's Mia, level 3 |
-
-Expect: 1.26 times as fast as test 8D (182 turns if 8D lasts 229) and Aisling kills per firing 1.26 times test 8D's if
-the Lancer's roll also counts for the Marksmen's hits; 1.225 times (187 turns) if it does not.
-This tells us: whether every class's roll counts for the rest of the turn: the rule for Mia and for Flora.
-
-### Test 8F: Gatot back on the attacker (test 3A again)
-
-| | Attacker | Defender |
-|---|---|---|
-| Player | Colonel Müller | Mr Garvey (encampment) |
-| Troops | 5,000 T1 Infantry, no badge | the standard garrison |
-| Heroes | Gatot (skills 2, 2, 2) | Gatot (skills 5, 5, 5); Aisling (skills 1, 1, 4) |
-| Joiner heroes | none | none |
-
-Expect: 607 turns and 1.24 Aisling kills per firing, as on 17 October.
-This tells us: the starting point for test 8G.
-
-### Test 8G: the same with Mia
-
-| | Attacker | Defender |
-|---|---|---|
-| Player | Colonel Müller | Mr Garvey (encampment) |
-| Troops | 5,000 T1 Infantry, no badge | the standard garrison |
-| Heroes | Gatot (skills 2, 2, 2) | Gatot (skills 5, 5, 5); Aisling (skills 1, 1, 4) |
-| Joiner heroes | none | TaMouThee's Mia, level 3 |
-
-Expect: Aisling kills per firing 1.225 times test 8F's (1.52) if a hit that Müller's shield blocks still counts for the
-curse; 1.15 times (1.42) if it does not. On 9 October Mia read 1.18 times (1.46) in this set-up, with Gwen or Wayne
-beside her.
-This tells us: why Mia read less on 9 October, and how she works against a Gatot wall.
-
-### Test 9: the standard battle without Aisling
-
-| | Attacker | Defender |
-|---|---|---|
-| Player | Colonel Müller | Mr Garvey (encampment) |
-| Troops | 5,000 T1 Infantry, no badge | the standard garrison |
-| Heroes | none | Gatot (skills 5, 5, 5) |
-| Joiner heroes | none | none |
-
-The stat screen may drop when Aisling leaves (her own stats go with her); the expected turns are then rescaled with
-the screen this report shows.
-Expect: 305 turns if her first two skills are level 1 (4 percent more damage for all troops; 30 percent extra for the
-Marksmen every 3 turns) and nothing else of hers is hidden; about 414 turns if the 9 to 10 October jump sits inside
-her skills.
-This tells us: Aisling's whole share of the standard battle today, and whether the jump is hers.
+takes no damage. Open every player's row in Battle Details: the Lancer's own kills are read from there, so no battle
+without Mia is needed. Mia's curse is a chance, so the result is read as an average.
+Expect: Aisling kills per firing 1.26 times the day's standard battle if the Lancer's roll also counts for the
+Marksmen's hits; 1.225 times, as in test 8A, if it does not.
+This tells us: Mia's value in an army with all three classes, and whether Lancers attack before Marksmen in a turn.
 
 ### Test 1A, battle 2: how hard T11 Marksmen are to kill
 
@@ -498,25 +435,15 @@ This tells us: how much tougher a T11 Marksman is than a T10 one.
 | Heroes | none | Gatot (skills 2, 2, 2) |
 | Joiner heroes | none | none |
 
-Heal Müller back to 5,000 between battles. Müller will lose some troops; that is expected here.
-Expect: no prediction. The first try against Mr Garvey broke his shield; Müller's 5,000 cannot be broken by one troop.
+Heal Müller back to 5,000 between battles. Müller will lose some troops; that is expected here: the report shows how
+many, and the reading allows for it. The Marksman's own chance skills only change how many of Müller's troops it
+takes, so the result is read as an average.
+Not a repeat of round 1: the first try against Mr Garvey's encampment broke his shield and knocked out 7 and then 10 of
+his 13 troops, so its turns cannot be read. Müller's 5,000 cannot be broken by one troop.
+Expect: no prediction.
 This tells us: how much tougher a T12 Marksman is than a T11 one.
 
-### Test 5, redone: Infantry with Crystal Shield as the victims
-
-| | Attacker | Defender |
-|---|---|---|
-| Player | battle 1: Alpaca; battle 2: A A Ron | Colonel Müller (encampment) |
-| Troops | battle 1: 100 T1 Infantry, badge 1; battle 2: 100 T1 Infantry, badge 6 | 5,000 T1 Infantry, no badge |
-| Heroes | none | Gatot (skills 2, 2, 2) |
-| Joiner heroes | none | none |
-
-Heal Müller between battles. If A A Ron has fewer than 100, send what he has and tell me the number.
-Expect: worked out from the two captured panels; battle 2 lasts longer than its panel predicts by what Crystal Shield
-blocked.
-This tells us: the real size of Crystal Shield's protection on an Infantry wall.
-
-### Test 6, unchanged
+### Test 6 (not fought yet)
 
 As written in gap 6 above (whale, 1 T12 Infantry and 1 T12 Marksman, against Müller's 5,000 then 2,500, no hero).
 
@@ -524,27 +451,26 @@ As written in gap 6 above (whale, 1 T12 Infantry and 1 T12 Marksman, against Mü
 
 | Session | Battles | Needs the whale |
 |---|---|---|
-| 4 | standard battle, 8A again, 8D, 8E, 8F, 8G, 9 | no |
-| 5 | 1A battle 2, test 5 (2 battles) | no |
-| 6 | 1D (2 battles), test 6 (2 battles) | yes |
-| any time | the checks | no |
+| 4 | the standard battle (with the boost screenshot), 8D, 1A battle 2 | no |
+| 5 | 1D redone (2 battles), test 6 (2 battles) | yes |
+| any time | the troop information pages | no |
 
-Sessions 4 and 5 can be one sitting; one standard battle then covers both.
+Session 5 needs no standard battle: none of its battles uses Mr Garvey's encampment.
 
 ### What round 2 gets
 
 | Question | Settled by | Still open afterwards |
 |---|---|---|
-| Mia's size | 8A again, 8D, 8E | nothing for Mia alone |
-| Mia against a Gatot wall | 8F, 8G | Mia beside Wayne's extra attacks |
-| The 9 to 10 October jump | the checks and test 9 | if neither shows the cause, the 9 October joiner numbers stay tied to that night |
-| Troops above T10 | 1A battle 2, 1D redone | Lancers; Infantry toughness above T10 |
-| Crystal Shield's size | test 5 redone | nothing |
+| Mia in an army with all three classes | 8D | nothing |
+| The 9 to 10 October jump | the boost screenshot | if no boost is active, it is recorded as part of that night's permanent upgrade |
+| Müller against Alpaca | the troop information pages | the account difference, if the pages match |
+| How hard T11 and T12 Marksmen are to kill | 1A battle 2, 1D redone | Lancers; Infantry above T10 |
 | Starfire | test 6 | Indomitable Wall and Meridian Phalanx in a real 8-member rally |
+| Crystal Shield's size | nothing (dropped) | its size |
 
 ### Please confirm
 
-- Who has one T1 Lancer with no badge (or a badge of 1 or 2) to put in Mr Garvey's encampment for tests 8D and 8E?
+- Who has one T1 Lancer with no badge (or a badge of 1 or 2) for test 8D?
 
 ## OCR agent instruction prompt
 
@@ -562,7 +488,7 @@ Where: the screenshots Martin gives you for one session. Output folder: wos_sim/
 the session>/. File name: <TestId>_<Attacker>_v_<Defender>_<what changed>_<YYYYMMDD_HHMMSS>.json, time from the Battle
 Overview header. TestIds: S0-<session number> for the standard battle; 1A-1, 1A-2, 1B-1, 1B-2, 1C-1, 1C-2, 1C-3, 1D-1,
 1D-2, 2-1, 2-2, 3A, 3B, 3C, 4, 5, 6-1, 6-2, 7 (the immediate repeat of 1C-1), 8A, 8B, 8C; round 2: 1A-2, 1D-R1, 1D-R2,
-5-R1, 5-R2, 8A-R (8A again), 8D, 8E, 8F, 8G, 9.
+8D, 6-1, 6-2 (test 6 was not fought in round 1).
 
 Read every battle in full:
 1. Battle Overview: date-time, both players' names and coordinates, which side is the attacker (swords icon) and which
@@ -586,14 +512,13 @@ Read every battle in full:
 
 Per test, the numbers the analysis needs (check they are captured; if a screen is missing, say which):
 | Test | Must record | Turns are |
-| S0 | turns; Aisling second and third skill triggers and third skill kills; defender injured = 0 | defender Gatot |
+| S0 | turns; Aisling second and third skill triggers and third skill kills; defender injured = 0; in session 4 also the boost screenshot (every active boost and its timer) | defender Gatot |
 | 1A-1, 1A-2 | turns; A A Ron's Marksmen count and injured; any injured on Müller's side | defender Gatot (Müller's) |
 | 1B-1, 1B-2 | turns; Aisling triggers and kills; every troop-skill row under Aisling with its count; kills per player; defender injured = 0 | defender Gatot |
 | 1C-1, 1C-2, 1C-3 | turns; Müller's Injured, Lightly Injured, Survivors; attacker injured = 0 | attacker Gatot (the whale's) |
 | 7 | the defender's Troops in this second report; full report as above | attacker Gatot (the whale's) |
 | 1A-2 | turns; A A Ron's Marksmen count and injured; any injured on Müller's side | defender Gatot (Müller's) |
 | 1D-R1, 1D-R2 | turns; the whale's single Marksman out; Müller's injured and lightly injured | defender Gatot (Müller's) |
-| 5-R1, 5-R2 | turns; the attacker's 12 panel rows and badge; every troop-skill row on the attacker side (Crystal Shield count) | defender Gatot (Müller's) |
 | 6-1, 6-2 | turns; Müller's Injured, Lightly Injured, Survivors; whether it was a rally or a normal attack; the whale's T12 skill levels if shown; attacker injured = 0 | attacker Gatot (the whale's) |
 | 1D-1, 1D-2 | turns; the whale's single Marksman out; defender injured = 0 (safety stop) | defender Gatot |
 | 2-1, 2-2 | both sides' Troops, Losses, Injured, Lightly Injured, Survivors; both stat panels; no hero, so no turn count | none |
@@ -601,14 +526,12 @@ Per test, the numbers the analysis needs (check they are captured; if a screen i
 | 4 | turns; Aisling triggers and kills; the buff line in the special popup; Mr Garvey's 12 panel rows; defender injured = 0 | defender Gatot |
 | 5 | turns; Aisling triggers and kills; Alpaca's 12 panel rows and badge; any troop-skill row on Alpaca's side; defender injured = 0 | defender Gatot |
 | 8A, 8B, 8C | turns; Aisling triggers and kills; every joiner hero and level; defender injured = 0 | defender Gatot |
-| 8A-R, 8D, 8E | turns; Aisling triggers and kills; every joiner hero and level; the Lancer's owner, tier and badge (8D, 8E); defender injured = 0 | defender Gatot |
-| 8F, 8G | turns; Aisling triggers and kills; Müller's Gatot second-skill count as well; Mia's level (8G); defender injured = 0 | defender Gatot |
-| 9 | turns; Mr Garvey's 12 stat rows (they may drop without Aisling); the captain hero cards; defender injured = 0 | defender Gatot |
+| 8D | turns; Aisling triggers and kills; Mia and her level; the Lancer's owner, tier and badge; every player's row opened with per-class kills (the Lancer's own kills); defender injured = 0 | defender Gatot |
 
 Check and flag (write each under suspicions, never fix silently):
 - the side that should take no damage shows any injured;
 - the stat panel differs from the session's standard battle where the test changes nothing on that side;
-- Aisling's second and third skill triggers do not equal the turns divided by 3, rounded down (test 9 has no Aisling);
+- Aisling's second and third skill triggers do not equal the turns divided by 3, rounded down;
 - the participants' kills do not add up to the other side's losses plus injured;
 - the same numbers repeat across two different battles;
 - troops, heroes or levels on screen differ from the sheet's test table.

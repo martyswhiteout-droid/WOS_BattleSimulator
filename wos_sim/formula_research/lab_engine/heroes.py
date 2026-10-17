@@ -408,9 +408,8 @@ TARGET_CURSES = {
                      "186 turns for the clock): the bursts fit to 0.1 sigma, the clock within 1.9 sigma.  Own-class "
                      "coverage (only the Marksmen's own roll, x1.15) REJECTED: 4 sigma on the bursts, about 8 sigma on "
                      "the clock (kept as the branch Options(curse_coverage='own_class')).  Round 2 (sheet "
-                     "EXPERIMENT_GAP_TESTS_2026-10-12.md version 5): 8A again; 8D / 8E (one T1 Lancer added: x1.2625 if "
-                     "the Lancer's roll also covers the Marksmen, x1.225 if not); 8F / 8G (Gatot back on the attacker, "
-                     "then + Mia: x1.225 if a blocked hit still curses, x1.15 if not)"),
+                     "EXPERIMENT_GAP_TESTS_2026-10-12.md version 6): 8D (Mia with one T1 Lancer added: x1.2625 if the "
+                     "Lancer's roll also covers the Marksmen, x1.225 if not)"),
     },
     ("flora", "skill_1"): {
         "text": "'granting all troops a 50% chance of increasing enemies' Damage Taken by 10%/20%/30%/40%/50%'",
@@ -434,7 +433,7 @@ TARGET_CURSES = {
 #:   "own_class"    branch, the 2026-10-10 .. 2026-10-16 reading -- only the rolling class's own hits; REJECTED by 8A
 #: The order of the attacks inside a turn is the army engine's attack-counter order: ASSUMED (GAME_RULES s.4 measures the
 #: ABSORPTION order Infantry -> Lancer -> Marksman, not the order in which the classes attack); 8A supports "Infantry
-#: before Marksmen" only jointly with the cross-class coverage; the Lancers' place is untested (round 2: 8D / 8E).
+#: before Marksmen" only jointly with the cross-class coverage; the Lancers' place is untested (round 2: 8D).
 CURSE_COVERAGES = ("cross_class", "own_class")
 
 #: chance skills whose MEASURED factor departs from the face-value chance arithmetic the engine applies: (hero, slot) ->
@@ -451,11 +450,11 @@ CHANCE_FACE_VALUE_OPEN = {
                         "with Colonel Mueller's Gatot on the attacker: flagged, not fitted.  Candidates: a hit fully "
                         "blocked by the attacker's Gatot shield (the defender's three Infantry made 0 kills in every "
                         "9 October battle with the attacker's Gatot) does not roll or does not curse -- then only the "
-                        "Marksmen's own roll counts, x1.15; Wayne's extra attacks roll too (M07's clock).  Deciding "
-                        "tests: round 2 of the sheet EXPERIMENT_GAP_TESTS_2026-10-12.md version 5 -- 8A again, 8D / 8E "
-                        "(one T1 Lancer added: x1.2625 if its roll also covers the Marksmen, x1.225 if not), 8F / 8G "
-                        "(Gatot back on the attacker, then + Mia: x1.225 if a blocked hit still curses, x1.15 if not); "
-                        "predictions gap_tests_round2_predictions.py",
+                        "Marksmen's own roll counts, x1.15 (Wayne's extra attacks add rolls: they can only raise M07's "
+                        "clock).  Not tested further (sheet EXPERIMENT_GAP_TESTS_2026-10-12.md version 6): a class whose "
+                        "every hit is blocked happens in this small lab set-up, not at army size.  Round 2 tests the "
+                        "three-class case: 8D (one T1 Lancer added: x1.2625 if its roll also covers the Marksmen, "
+                        "x1.225 if not); predictions gap_tests_round2_predictions.py",
 }
 
 #: damage-TAKEN increases ("target takes more") whose form was MEASURED: a permanent factor of its OWN (the product with
@@ -1783,7 +1782,7 @@ class Channels:
                                "GAME_RULES s.4 measures the ABSORPTION order Infantry -> Lancer -> Marksman, not the "
                                "order in which the classes attack; 8A 2026-10-17 (B00024) supports Infantry before "
                                "Marksmen only jointly with the cross-class coverage; the Lancers' place is untested "
-                               "(round 2: 8D / 8E)")
+                               "(round 2: 8D)")
         else:
             self.prov.rule(f"{who}: (branch own_class) a rolled curse covers only the rolling class's own hits on the "
                            "struck class for the rest of the turn -- its normal attack, its extra attack and its bursts",
