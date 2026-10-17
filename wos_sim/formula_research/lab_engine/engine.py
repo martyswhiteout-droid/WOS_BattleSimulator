@@ -18,12 +18,20 @@ copy budget B) was solved with the dealer volley held at its STARTING count; und
 contradicted by its own solve rows (F_MM_33, F_Lan_67, 205v1).  By default a hero-less dealer therefore
 races the plain law into the Gatot unit (a lower bound on its clock) and the answer abstains
 "gatot_shield_mechanism_unknown" whenever that clock decides the battle or kills a unit of the winner.  The
-shield's MECHANISM is a flat per-turn absorb (MEASURED 2026-10-10: with no shield on the dying side the clock ratio
-equals the burst ratio, E02 / E03 x1.2029; design v2.8, test T9d closed); its MAGNITUDE is unmeasured (the Gatot
-shield ladder, c41b128), so the flag keeps its name and the abstain stays: "flat per-turn absorb, magnitude
-unmeasured".  The budget survives only as the branches gatot_budget="start" (replication) and "live".  A capped gate
-adds ZERO damage: stage5_composition's 1/(CAP+1) is a clock marker, counted as damage only in the closed-
-form replication (`cap_sentinel_as_damage`).
+shield's FORM is MEASURED: a flat absorb once per turn (2026-10-10: with no shield on the dying side the clock ratio
+equals the burst ratio, E02 / E03 x1.2029; design v2.8, test T9d closed), for the whole shielded class, not per troop,
+and its size does not depend on the shielded side's troop count (2026-10-17, "Lab tests for the eight open gaps" 3A /
+3B / 3C, B00015 / B00016 / B00018: Colonel Mueller's Gatot L2 on 5,000 T1 Infantry 607 turns, + Hendrik L4 502,
+2,500 Infantry 304 = exactly half; flat absorb about 0.47 T1 Infantry a turn on that instrument -- GAME_RULES s.6v:
+"about 0.45 of a T1-Infantry kill per turn, s = 0.103 of a 9-October normal turn").  Its SIZE LAW is OPEN: the text
+("a shield with protection equal to Attack x 12 % for 1 turn" at L2, 30 % at L5) does not convert into the law's
+units -- the law fixes only the ratio A x L / (D x H), not an absolute damage scale (Crystal Shield's 36 damage has the
+same problem, troops.py) -- and the Crystal Shield conversion (damage / (t_unit x A_d x L_d)) turns Mueller's 12 % x
+Attack 5.91 into 0.00003 of a troop per turn against the ten T5 Marksmen, 1 / 18,000 of the measured absorb (bounded
+probe 2026-10-17, report only).  So no absorb is applied, the flag keeps its name and the abstain stays.  The budget
+survives only as the branches gatot_budget="start" (replication) and "live".  A capped gate adds ZERO damage:
+stage5_composition's 1/(CAP+1) is a clock marker, counted as damage only in the closed-form replication
+(`cap_sentinel_as_damage`).
 
 THE CLOSED FORM AS A SPECIAL CASE.  stage5_composition.predict_battle computes two independent clocks with
 every dealer firing at its starting count and literal sqrt(N) pooling.  `Options.closed_form()` runs this
@@ -74,7 +82,15 @@ T6b decides against the cadence); "stage5" = the R0 / R2 dispatch, exactly stage
 mop-up for every multi-unit side that is not a one-class non-Gatot side; the closed form's reading);
 "hp_limited" = the R0 branch (per-stack overflow in stack order, no class sharing).
 
-CAP (MEASURED, design L16): at the end of turn 1500 with both sides alive the ATTACKER loses.
+CAP (MEASURED, design L16): at the end of turn 1500 with both sides alive the ATTACKER loses.  2026-10-17 (GAME_RULES
+s.6v, "The gap tests of 2026-10-17"): B00007 (1C-1, the whale's FC10 T10 Infantry with Gatot against Colonel Mueller's
+5,000 T1 Infantry) and B00021 (the same without Gatot) stopped at 1,500 turns with both sides alive, the defender
+declared the winner.
+
+ROLES: no attacker / defender term anywhere in the turn loop (MEASURED 2026-10-17: the role-swap pair B00012 / B00014,
+Type 1, Alpaca's FC1 and Colonel Mueller's ordinary T1 Infantry, 1,000 each, no heroes, gives identical casualties in
+both roles).  The engine gets both winners but keeps 253 of Mueller's troops where the reports keep 164: an
+account-level residual, OPEN (ENGINE_REBUILD/LAB_FINDINGS_REGISTER_2026-10.md section D).
 
 TIE.  Both sides wiped on the same turn is a MUTUAL wipe (GAME_RULES 2026-07-02 rule 2: they exist).  The
 closed-form law (and the app) credit it to the attacker; the answer reports "mutual" and SCORES it under
@@ -95,10 +111,16 @@ from wos_sim.models import DamageCategory
 from . import cells, kits, pooling, troops
 from .provenance import Provenance
 
-CAP_TURNS = t6.CAP_TURNS            # 1500, MEASURED (design L16)
+CAP_TURNS = t6.CAP_TURNS            # 1500, MEASURED (design L16; again 2026-10-17: B00007, B00021 -- module docstring)
 EPS_TURNS = lab.EPS                 # the law files' whole-turn float guard (1e-9 turns)
 _EPS = Fraction(EPS_TURNS)
-CLASS_ORDER = comp.ABSORB_ORDER     # Infantry -> Lancer -> Marksman (MEASURED, GAME_RULES s.4)
+#: Infantry -> Lancer -> Marksman.  As the ABSORPTION order (which class takes the hits) MEASURED, GAME_RULES s.4.  As the
+#: order of the ATTACKS inside a turn (the hero channels read it as pvp_turn_engine's ORDER: a TARGET CURSE rolled by an
+#: earlier class covers the later classes' hits, heroes.curse_covered; a next-attack rider lands on the next class; the
+#: attack counters count in it) ASSUMED: GAME_RULES s.4 says nothing about which class attacks first; 8A 2026-10-17
+#: (B00024) supports Infantry before Marksmen only jointly with the cross-class curse coverage; the Lancers' place is
+#: untested (round 2: 8D / 8E).
+CLASS_ORDER = comp.ABSORB_ORDER
 
 COUNT_LAWS = ("linear_unless_gatot", "legacy")
 DEALER_OUTPUT = ("live", "start")
@@ -137,9 +159,9 @@ class Options:
     cells_mode: str = "stage6"               # | "derived_r6" (disabled R6 candidates, branch only)
     gatot_s_curve: bool = False              # the FITTED hero-led S-curve: OFF by default (review 2026-10-02)
     gatot_budget: str = "off"                # the Gatot budget absorb for hero-less dealers: "off" (DEFAULT,
-                                             #   design 4.4: the shield is a flat per-turn absorb of
-                                             #   unmeasured magnitude -> naive lower-bound
-                                             #   clock + monotonicity guard) | "start" (replication: the
+                                             #   design 4.4: the shield is a flat absorb once per turn for
+                                             #   the whole class (form MEASURED), its size law OPEN -> naive
+                                             #   lower-bound clock + monotonicity guard) | "start" (replication: the
                                              #   volley at its STARTING count, the convention B was solved
                                              #   in) | "live" (the volley at its live count)
     cap_sentinel_as_damage: bool = False     # True ONLY in closed-form replication: stage5_composition's
@@ -187,6 +209,12 @@ class Options:
     beyond_table: str = "refuse"             # R4, tiers above the law's tables (T1-T10): "refuse" (raise) |
                                              #   "t10_standin" (REPORT ONLY: the T10 rung's cells stand in, flagged
                                              #   extrapolated -- m(tau) above T10 is unmeasured, design 4.11 T8)
+    curse_coverage: str = "cross_class"      # 2026-10-17 (heroes.CURSE_COVERAGES): how far a TARGET CURSE (Mia S1,
+                                             #   Flora S1) reaches inside its turn: "cross_class" (DEFAULT, SUPPORTED
+                                             #   for Mia by 8A: the struck class is cursed for the rest of the turn,
+                                             #   the rolling class's hits and every later-attacking friendly class's) |
+                                             #   "own_class" (branch, the 2026-10-10 reading, REJECTED by 8A: only the
+                                             #   rolling class's own hits)
 
     @classmethod
     def closed_form(cls, count_law="linear_unless_gatot", gatot_s_curve=True):
@@ -426,7 +454,10 @@ class _Direction:
         answer abstains "gatot_shield_mechanism_unknown" whenever that clock decides the battle or kills a
         unit of the winning side (the closed form's own monotonicity guard, stage5_composition part (i)).  The flag
         keeps its name; its meaning since design v2.8 (2026-10-11): the shield is a flat per-turn absorb (MEASURED,
-        E02 / E03 2026-10-10), its magnitude unmeasured -- so no absorb is applied and the abstain stays.
+        E02 / E03 2026-10-10), once per turn for the whole shielded class whatever its troop count (MEASURED 2026-10-17,
+        3A / 3B / 3C: 607 / 502 / 304 turns; about 0.47 T1 Infantry a turn at Mueller's Gatot L2), its size law OPEN
+        (the text's "Attack x 12 %" does not convert into the law's units: module docstring) -- so no absorb is applied
+        and the abstain stays.
         A Vulcanus-led dealer does the same with "needs_fitted_piece" (the S-curve is FITTED, off).
         Branches: gatot_budget="start" / "live" and gatot_s_curve=True reproduce the frozen kit exactly
         (stage5_composition._gatot_gate_rate and its abstains)."""
@@ -510,9 +541,9 @@ class _Direction:
                 # stacks can only lengthen the side's clock -- the hero-less dealer's lower-bound rule
                 return naive("gatot_shield_mechanism_unknown",
                              "R3: a Gatot-led dealer side of several stacks races the plain law with every stack "
-                             "(a lower bound: the shield -- a flat per-turn absorb, its magnitude unmeasured -- on the "
-                             "stacks without the Gatot lead can only lengthen the clock); the router's frozen rule is "
-                             "unchanged")
+                             "(a lower bound: the shield -- a flat absorb once per turn for the whole class, form "
+                             "MEASURED, size law OPEN -- on the stacks without the Gatot lead can only lengthen the "
+                             "clock); the router's frozen rule is unchanged")
             if not resolved:
                 return frozen_unresolved()
             if len(X.stacks) > 1:                          # the frozen kit's mixed-stack abstain
@@ -529,8 +560,9 @@ class _Direction:
             return naive("gatot_shield_mechanism_unknown",
                          "design 4.4: the budget model (linear volley pooling against B) is model-conditional "
                          "and contradicted under HP mode on F_MM_33, F_Lan_67, 205v1 (eval-R0 M2); no shield "
-                         "is applied -- the shield is a flat per-turn absorb (MEASURED, E02 / E03 2026-10-10) of "
-                         "unmeasured magnitude -- and it can only lengthen the dealer's clock")
+                         "is applied -- the shield is a flat absorb once per turn for the whole class (form MEASURED: "
+                         "E02 / E03 2026-10-10, 3A / 3B / 3C 2026-10-17), its size law OPEN -- and it can only "
+                         "lengthen the dealer's clock")
         if not resolved:
             return frozen_unresolved()
         if frozen_gate("budget") == "stop":
@@ -820,8 +852,10 @@ class _Direction:
         2026-10-09: the normal term is x (1 + the class's extra-damage pile) and, on an extra attack's turn, + X of
         the same term; 2026-10-10 (M09 / G07, MEASURED) the extra attack carries the pile's kill-dash members too, so
         the term is x (1 + P) x (1 + X) (`heroes.Channels.event_weight`: exact; 1 when neither applies).  2026-10-10: x
-        the class's TARGET CURSE on the struck class when it rolled one (`heroes.Channels.curse`, heroes.TARGET_CURSES:
-        Mia S1, and Flora S1 since the wording sweep; exact; 1 otherwise), on the normal term and the packets alike --
+        the TARGET CURSE that covers the class on the struck class (`heroes.Channels.curse`, heroes.TARGET_CURSES:
+        Mia S1, and Flora S1 since the wording sweep; 2026-10-17: covered when the class rolled one or, cross-class,
+        a class attacking before it did -- heroes.curse_covered; exact; 1 otherwise), on the normal term and the
+        packets alike --
         the same factor carries a NEXT-ATTACK RIDER on the class's attack event (the wording sweep, FAMILY 1:
         Gwen S2, Vulcanus S2, heroes.Channels._resolve_riders).  2026-10-11: x the class's PET-FED factor (1 + p + the
         pile) / (1 + p) (`heroes.Channels.pet_fed`, heroes.PET_FED_DAMAGE_ROWS: Sonya S1; exact; 1 otherwise), on the
@@ -859,7 +893,7 @@ class _Direction:
         """R2: the damage packets of the skills that fired this turn onto `target` (exact Fractions, so the split from
         `_channel_inc` changes no sum).  A packet = the skill % x the source class's LAW rate onto the target (the
         clock: the dealer's A x L over the target's D x H) x the SKILLS-channel factor (timed stats, damage dealt,
-        damage taken) x the fold plan -- the normal hit's own terms, a TARGET CURSE the source class rolled included
+        damage taken) x the fold plan -- the normal hit's own terms, the TARGET CURSE covering the source class included
         (2026-10-10, heroes.TARGET_CURSES: Mia S1 reaches the burst, MEASURED on M06 / M07) and the source class's
         PET-FED factor (2026-10-11, heroes.PET_FED_DAMAGE_ROWS: Sonya S1 through the credit rule, ASSUMED; her burst's
         ~4 % lag under her clock OPEN) -- and, for an extra-damage burst, x (1 + the class's other extra-damage rows
@@ -940,8 +974,8 @@ class _Direction:
                         f = chan.factor(X.name, s.cls, target.cls)
                         if f != 1.0:
                             per *= Fraction(f)
-                        c = chan.curse(X.name, s.cls, target.cls)    # 2026-10-10: a target curse rides on every
-                        if c != 1.0:                                 # attack event of the class that turn
+                        c = chan.curse(X.name, s.cls, target.cls)    # 2026-10-10: the target curse covering the
+                        if c != 1.0:                                 # class rides on its every attack event
                             per *= Fraction(c)
                         p = chan.pile(X.name, s.cls)     # 2026-10-09: the extra-damage pile rides on every
                         if p != 1.0:                     # attack event of the class (Volley's, the Ambusher's:
@@ -1005,7 +1039,7 @@ class _Direction:
                     f = chan.factor(X.name, s.cls, target.cls)
                     if f != 1.0:
                         w *= Fraction(f)
-                    c = chan.curse(X.name, s.cls, target.cls)    # 2026-10-10: the turn's roll, not re-rolled
+                    c = chan.curse(X.name, s.cls, target.cls)    # 2026-10-10: the turn's curse, not re-rolled
                     if c != 1.0:
                         w *= Fraction(c)
                     p = chan.pile(X.name, s.cls)
@@ -1412,7 +1446,7 @@ def _hero_channels(A, D, att_kit, def_kit, opt: Options, prov: Provenance):
         for s in army:
             c[s["cls"]] = c.get(s["cls"], 0) + s["count"]
         counts.append(c)
-    chan = heroes.Channels(specs, counts[0], counts[1], prov, seed=opt.seed)
+    chan = heroes.Channels(specs, counts[0], counts[1], prov, seed=opt.seed, curse_coverage=opt.curse_coverage)
     for side, army in (("att", A), ("def", D)):
         for stack in army:
             eff = dict(stack["eff"])
@@ -1462,7 +1496,8 @@ def _troop_layer(att: _Side, dfn: _Side, att_kit, def_kit, opt: Options, prov: P
 # =========================================================================== the simulation
 def _rules_static(prov: Provenance, att: _Side, dfn: _Side, opt: Options):
     prov.rule("cap: 1500 turns, the attacker loses at the cap", "MEASURED",
-              "capped rows end at exactly 1500 Gatot triggers (design L16)")
+              "capped rows end at exactly 1500 Gatot triggers (design L16); 2026-10-17 B00007 and B00021 stopped at "
+              "1,500 turns with both sides alive, the defender declared the winner (GAME_RULES s.6v)")
     prov.rule("simultaneous resolution, casualties removed together", "MEASURED",
               "GAME_RULES s.4 (owner rule, confirmed 2026-07-09)")
     prov.rule("absorption order Infantry -> Lancer -> Marksman", "MEASURED", "GAME_RULES s.4; design G8")

@@ -293,7 +293,7 @@ KNIFE_EDGE = {"LabRat_33v1_T3MMvT1Inf": 186, "LabRat_67v1_T3LanvT1Inf": 310, "Mu
 
 @pytest.mark.parametrize("prefix", sorted(KNIFE_EDGE))
 def test_budget_branches_on_the_knife_edge_rows(rows, prefix):
-    """Default: abstain -- the Gatot shield is a flat per-turn absorb of unmeasured magnitude (design v2.8; the flag
+    """Default: abstain -- the Gatot shield is a flat absorb once per turn, its size law OPEN (design v2.8; the flag
     keeps its name gatot_shield_mechanism_unknown).  The starting-volley branch (the convention B was solved
     in) gives the attacker's win; the LIVE-volley branch, with a capped gate adding ZERO damage, caps the
     battle: the defender wins -- the observed winner is the attacker, so the budget model is contradicted

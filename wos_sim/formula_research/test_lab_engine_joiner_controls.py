@@ -9,11 +9,13 @@ The controls C01-C06 are wos_sim/data/experiments/Joiner_Controls_2026-10-10/ (c
 corpus; C01-C03 carry the E02 panel on the owner's statement, C06 its own panel with the widget's x1.05).
 
   * Sonya S1 "increasing Damage by 4/8/12/16/20 %" is the PET-FED pile (heroes.PET_FED_DAMAGE_ROWS): her points add to a
-    per-class pile that holds one component p of the captain's pet Lethality bonus, the class's damage x (1 + p + x) /
-    (1 + p).  One p per day explains every Sonya clock: 0.075 on 2026-10-09 (G06, M01), about 0.60 on 2026-10-10 (C01-C03,
-    C06).  SUPPORTED; the pile's identity inside the pet bonus OPEN; her credited burst runs ~4 % under her clock
-    (C01 1.084 against 1.122): OPEN, printed, never fitted.  Readings A (the damage-dealt pile) and B (the extra-damage
-    pile, this engine until 2026-10-10) are REJECTED.
+    per-class pile that holds a base p, the class's damage x (1 + p + x) / (1 + p).  One p per day explains every Sonya
+    clock: 0.075 on 2026-10-09 (G06, M01), about 0.60 on 2026-10-10 (C01-C03, C06).  SUPPORTED.  What p IS: OPEN -- read
+    on 2026-10-10 / 11 as one component of the captain's pet Lethality bonus (hence the names), reopened 2026-10-17 (the
+    10 -> 17 October step of the same +53 Marksman Lethality points moved the standard battle exactly as the stat panel
+    predicts; the 9 -> 10 October jump has a cause the panel does not show).  Her credited burst runs ~4 % under her
+    clock (C01 1.084 against 1.122): OPEN, printed, never fitted.  Readings A (the damage-dealt pile) and B (the
+    extra-damage pile, this engine until 2026-10-10) are REJECTED.
   * A captain's widget is a factor on the WHOLE stat (C06: every defender Lethality row = the E02 row x 1.05, the widget
     shown as a Special Bonus), diluting nothing: the engine's widget rows (SkillSource.WIDGET, the special pile) on a
     panel that is NOT final give exactly what the panel shows.
@@ -33,7 +35,7 @@ corpus; C01-C03 carry the E02 panel on the owner's statement, C06 its own panel 
       with one Lancer it counts floor(turns / 5); a turn-cadenced buff without a packet (Gordon S2) is not tied and
       still counts floor(turns / 3), a Lancer strike counter (Gordon S1) counts 0 -- as the recorded reports read;
   (d) the 9 October Sonya battles G06 / M01 with p = 0.075: information only (their attacker carries Gatot L2, whose
-      shield -- a flat per-turn absorb of unmeasured magnitude -- the engine does not model).
+      shield -- a flat absorb once per turn, its size law OPEN -- the engine does not model).
 Not wired: nothing here reaches the app.
 """
 from __future__ import annotations
@@ -52,10 +54,10 @@ from wos_sim.formula_research.lab_engine import Options, heroes, simulate
 from wos_sim.loader import load_skill_book
 from wos_sim.models import CombatContext, SkillSource, TroopType
 
-#: the pet component p of Mr Garvey's Marksmen, one per day (GAME_RULES s.6v, the 2026-10-10 blocks: Sonya adds her points
-#: into a pile that held 0.075 on 2026-10-09 -- G06 L5 and M01 L4 -- and about 0.60 on 2026-10-10 -- C01-C03, C06 -- the
-#: growth = the +53.2 Marksman Lethality points of the pet upgrade): measured INPUTS of these tests, declared on the side
-#: (heroes.SideSpec.pet_component); the engine's code holds no value of p
+#: the pile base p of Mr Garvey's Marksmen, one per day (GAME_RULES s.6v, the 2026-10-10 blocks: Sonya adds her points
+#: into a pile that held 0.075 on 2026-10-09 -- G06 L5 and M01 L4 -- and about 0.60 on 2026-10-10 -- C01-C03, C06; the
+#: growth was read as the +53.2 Marksman Lethality points of the pet upgrade, an identity REOPENED 2026-10-17): measured
+#: INPUTS of these tests, declared on the side (heroes.SideSpec.pet_component); the engine's code holds no value of p
 PET = {"2026-10-09": Fraction(3, 40), "2026-10-10": Fraction(3, 5)}
 
 TESTE = "TestE_Hendrik_2026-10-10"
@@ -118,10 +120,10 @@ def run(extra=(), pet=None, role="rally", widgets_in_panel=True, dealer=None, t1
 
 # =========================================================================== (a) the pet-fed pile, synthetic
 def test_sonya_s1_is_the_pet_fed_pile_on_the_normal_hit_and_the_burst(monkeypatch, v):
-    """With the pet component declared, a Sonya L5 joiner moves every turn -- the normal hit and Aisling S3's credit alike
+    """With the pile base declared, a Sonya L5 joiner moves every turn -- the normal hit and Aisling S3's credit alike
     -- by (1 + p + 0.20) / (1 + p), exactly: x1.125 at p = 0.60 (2026-10-10), x1.186 at p = 0.075 (2026-10-09).  On S2's
     turns the same factor: Sonya multiplies the extra-damage pile, she is not in it (reading B gave the credit (1 + 0.30 +
-    0.20) / 1.30 = x1.154 on both days)."""
+    0.20) / 1.30 = x1.154 on both days).  What p is: OPEN (since 2026-10-17 not shown to be a pet number)."""
     burst, inc = xd.stepped(monkeypatch)
     base = xd.turns_of(burst, inc, run())
     expected = {"2026-10-10": 1.125, "2026-10-09": 1.275 / 1.075}
@@ -142,20 +144,22 @@ def test_sonya_s1_is_the_pet_fed_pile_on_the_normal_hit_and_the_burst(monkeypatc
         member = next(k_ for k_ in prov.rules if k_.startswith("attacker Sonya skill_1: in the PET-FED pile of the "
                                                                "Infantry/Lancer/Marksman"))
         assert prov.rules[member]["status"] == "SUPPORTED" and "register row 13" in prov.rules[member]["source"]
-        assert prov.rules[f"attacker Marksman: the pet-fed pile holds the declared pet component p = {float(p):g}"][
-            "status"] == "SUPPORTED"
-        assert prov.rules["the pet-fed factor is on the class's normal hits (the clock)"]["status"] == "SUPPORTED"
+        declared = prov.rules[f"attacker Marksman: the pet-fed pile holds the declared base p = {float(p):g}"]
+        assert declared["status"] == "SUPPORTED" and "identity OPEN" in declared["source"]
+        clock = prov.rules["the pet-fed factor is on the class's normal hits (the clock)"]
+        assert clock["status"] == "SUPPORTED" and "reopened 2026-10-17" in clock["source"]
+        assert "REOPENED 2026-10-17" in heroes.PET_FED_DAMAGE_ROWS[("sonya", "skill_1")][1]
         lag = prov.rules["the pet-fed factor reaches the class's Kills-row bursts through the credit rule (a burst is its "
                          "% of the event's law damage)"]
         assert lag["status"] == "ASSUMED" and "OPEN, not fitted" in lag["source"]
-        assert not any(f_.startswith("pet component unknown") for f_ in prov.flags)   # Marksmen only on this side
+        assert not any(f_.startswith("pile base unknown") for f_ in prov.flags)   # Marksmen only on this side
         assert not any("Sonya skill_1" in k_ and ("extra-damage pile:" in k_ or "damage-dealt increase" in k_)
                        for k_ in prov.rules)
 
 
 def test_an_unknown_pet_component_is_read_at_p_0_the_upper_bound_and_flagged(monkeypatch, v):
-    """No pet component for the class (none declared, or one for another class only): p = 0 -- Sonya at her full face
-    value x(1 + 0.20), an UPPER bound -- ASSUMED, flagged "pet component unknown ... unvalidated"; no confident headline."""
+    """No pile base for the class (none declared, or one for another class only): p = 0 -- Sonya at her full face
+    value x(1 + 0.20), an UPPER bound -- ASSUMED, flagged "pile base unknown ... unvalidated"; no confident headline."""
     burst, inc = xd.stepped(monkeypatch)
     base = xd.turns_of(burst, inc, run())
     for pet in (None, {"Infantry": PET["2026-10-10"]}):
@@ -167,10 +171,10 @@ def test_an_unknown_pet_component_is_read_at_p_0_the_upper_bound_and_flagged(mon
         for k in son:
             assert son[k] == (base[k][0] * f, base[k][1] * f)
         prov = res.provenance
-        assert "pet component unknown: Sonya S1 upper bound x(1 + 0.2); unvalidated (attacker Marksman)" in prov.flags
-        rule = prov.rules["attacker Marksman: pet component unknown -- p = 0, Sonya S1 at full face value (an UPPER "
+        assert "pile base unknown: Sonya S1 upper bound x(1 + 0.2); unvalidated (attacker Marksman)" in prov.flags
+        rule = prov.rules["attacker Marksman: pile base unknown -- p = 0, Sonya S1 at full face value (an UPPER "
                           "bound, x(1 + 0.2))"]
-        assert rule["status"] == "ASSUMED"
+        assert rule["status"] == "ASSUMED" and "identity OPEN" in rule["source"]
         assert not prov.confident_headline_allowed
 
 
@@ -299,9 +303,9 @@ def _ratios(c):
 
 
 def test_the_controls_abstain_on_the_gatot_shield_and_the_observed_ratios_are_the_briefs(controls):
-    """Both directions: the attacker's naive race into the Gatot-led front abstains (the shield: a flat per-turn absorb of
-    unmeasured magnitude, design v2.8); the one-direction runs have every S3 firing equal.  The observed ratios are the
-    brief's to its three printed decimals."""
+    """Both directions: the attacker's naive race into the Gatot-led front abstains (the shield: a flat absorb once per
+    turn, its size law OPEN -- design v2.8 and the 2026-10-17 tests 3A / 3B / 3C); the one-direction runs have every S3
+    firing equal.  The observed ratios are the brief's to its three printed decimals."""
     assert mj._observed(controls["E02"].row) == (249, 83, 236) and mj._observed(controls["E03"].row) == (207, 69, 236)
     assert {k: mj._observed(controls[k].row) for k in OBSERVED} == OBSERVED          # the folder = the brief's numbers
     for k, c in controls.items():
@@ -342,9 +346,9 @@ def test_the_engine_clocks_come_within_half_a_percent_of_the_observed(controls):
         assert abs(r[k][0] / r[k][2] - 1) <= CLOCK_TOLERANCE, (k, r[k][0], r[k][2])
     for k in ("C01", "C02", "C03", "C06"):
         flags = controls[k].one.provenance.flags
-        assert "pet component unknown: Sonya S1 upper bound x(1 + %g); unvalidated (defender Infantry)" % (
+        assert "pile base unknown: Sonya S1 upper bound x(1 + %g); unvalidated (defender Infantry)" % (
             0.16 if k == "C03" else 0.2) in flags, k
-        assert not any(f.endswith("(defender Marksman)") for f in flags if f.startswith("pet component unknown")), k
+        assert not any(f.endswith("(defender Marksman)") for f in flags if f.startswith("pile base unknown")), k
 
 
 def test_the_c_rows_printed(controls):
@@ -465,9 +469,9 @@ def test_a_turn_cadenced_buff_is_not_tied_and_a_strike_counter_is():
 
 # =========================================================================== (d) the 9 October Sonya battles
 def test_the_9_october_sonya_battles_at_p_0_075_printed():
-    """G06 (Sonya L5 + Hendrik L4, against G01) and M01 (Sonya L4 alone, against M04) with the 9 October pet component
-    p = 0.075 (GAME_RULES s.6v): information only -- their attacker carries Gatot L2, whose shield (a flat per-turn
-    absorb, magnitude unmeasured) the engine does not model, so the observed clocks run ~1.5 % ahead of any engine
+    """G06 (Sonya L5 + Hendrik L4, against G01) and M01 (Sonya L4 alone, against M04) with the 9 October pile base
+    p = 0.075 (GAME_RULES s.6v): information only -- their attacker carries Gatot L2, whose shield (a flat absorb once
+    per turn, its size law OPEN) the engine does not model, so the observed clocks run ~1.5 % ahead of any engine
     clock at x1.2.  The burst is (1 + 0.20 x [G06]) Hendrik x the pet-fed factor; observed G06 1.3695 / clock 1.441, M01
     1.1532 / clock 1.1488."""
     p = PET["2026-10-09"]

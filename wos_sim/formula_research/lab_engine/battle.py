@@ -2,11 +2,13 @@
 side by side.  The default answer never takes a branch's number.
 
 Default reading (2026-10-02 review + eval-R0 applied): HP mode; P(N) measured where measured and the C rule
-beyond (exponent SUPPORTED, normalisation ASSUMED); NO Gatot budget (the shield is a flat per-turn absorb of
-unmeasured magnitude, design v2.8: a naive lower-bound clock under the monotonicity guard); the FITTED hero-led
-S-curve OFF; stage-6.7 averaged folds;
-R3's composition (front-class absorption, HP-limited overflow, the stage-5 tanking / mop-up only in the measured
-duo regime; engine.py "TARGET-SIDE REGIMES"); the stage-6 cells.
+beyond (exponent SUPPORTED, normalisation ASSUMED); NO Gatot budget (the shield is a flat absorb once per turn for
+the whole shielded class -- the form MEASURED, design v2.8 and the 2026-10-17 tests 3A / 3B / 3C -- whose size law is
+OPEN: a naive lower-bound clock under the monotonicity guard); the FITTED hero-led S-curve OFF; stage-6.7 averaged
+folds; R3's composition (front-class absorption, HP-limited overflow, the stage-5 tanking / mop-up only in the
+measured duo regime; engine.py "TARGET-SIDE REGIMES"); the stage-6 cells; target curses cross-class (2026-10-17,
+`Options.curse_coverage`: the own-class reading is a branch the caller may run, never reported here by default --
+8A rejected it).
 
 Branches (each a full re-simulation; only run where it can matter):
   closed_form          stage5_composition.predict_battle replicated EXACTLY (dealers at starting count,

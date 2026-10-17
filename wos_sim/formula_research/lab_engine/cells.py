@@ -110,6 +110,24 @@ def k_cell(dealer_cls: str, target_cls: str, prov, cells_mode: str = "stage6"):
 #: the law's tables end at T10 (docs/TroopStats, stage6_tables): a higher tier has no cell and no base
 TABLE_TOP_TIER = max(t6.G_L["Infantry"])
 
+#: ABOVE T10, RECORD ONLY (2026-10-17, wos_sim/data/experiments/Lab tests for the eight open gaps/; GAME_RULES s.6v "The
+#: gap tests of 2026-10-17", gap 1; nothing below reads these numbers, no cell is moved):
+#:   * dealers, Infantry: the whale's single FC10 Infantry with Gatot against Colonel Mueller's 5,000 T1 Infantry (no
+#:     hero), the same panel (B00007-B00009): kills per turn T10 2.997 (4,496 in the 1,500-turn cap), T11 3.514 (5,000 in
+#:     1,423), T12 4.156 (5,000 in 1,203).  T11 / T10 = 1.172 against the base Attack x Lethality ratio 1.1875 (FC10:
+#:     19 x 18 over 18 x 16); T12 / T11 = 1.183 against 1.351 -- wos_sim.troop_catalog.troop_base_stats makes T12 = T11
+#:     + 3 on every stat (22 x 21 over 19 x 18), so T12's displayed stats over-promise its damage by about 1.14: a
+#:     CONTRADICTION for anything that uses troop_base_stats at T12 (the production engine included, and this package's
+#:     report-only real-battle adapter `adapters.battle_from_real`; recorded in
+#:     ENGINE_REBUILD/LAB_FINDINGS_REGISTER_2026-10.md section D, nothing changed);
+#:   * dealers, Marksmen: ten FC7 Marksmen in A A Ron's encampment (Mr Garvey's panel and heroes lead it, the three FC
+#:     Infantry beside them) against Mueller's 5,000 with no attacker Gatot, so no shield on the dying side (B00005 T11
+#:     / B00006 T10): T11 / T10 = 1.235 on the clock (63 / 51 turns) and 1.167 on Aisling's bursts per firing, against
+#:     the base ratio 1.186 (25 x 24 over 23 x 22);
+#:   * NOT WIRED: a tier law above T10 also needs the toughness rungs (G_l above T10: round 2 of the sheet
+#:     EXPERIMENT_GAP_TESTS_2026-10-12.md version 5, test 1A battle 2 and test 1D redone); `beyond="t10_standin"` stays
+#:     the report-only stand-in.
+
 
 def _beyond(cls: str, tier: int, which: str, prov, beyond: str):
     """R4: a tier above the law's tables.  "refuse" raises; "t10_standin" (REPORT ONLY) answers the top rung's value,
@@ -180,7 +198,12 @@ def g_l_cell(target: dict, prov, cells_mode: str = "stage6", beyond: str = "refu
 
 def t_unit(stack: dict, target: dict, offense_mult: float, k: float, gw: float, gl: float) -> float:
     """The per-unit clock with the SAME float expression order as stage5_composition._dealer_rate
-    (so the turn loop and the closed form start from bit-identical numbers)."""
+    (so the turn loop and the closed form start from bit-identical numbers).
+
+    The product law A x L / (D x H) it carries is MEASURED in the lab (L01-L12 2026-10-07/08, register row 1) and, on
+    2026-10-17, at whale panels: the whale's FC10 T10 Infantry without Gatot (Attack 1,598.7 % / Lethality 1,537.5 %,
+    B00021) killed 2,747 of Colonel Mueller's T1 Infantry in 1,500 turns against 4,496 with Gatot (2,379.3 / 1,735.8 %,
+    B00007): 0.611 = the panels' (1 + A)(1 + L) ratio 0.611 (GAME_RULES s.6v)."""
     return (k * target["eff"]["D"] * target["eff"]["H"]
             / (stack["eff"]["A"] * stack["eff"]["L"] * offense_mult)
             * gw * gl)

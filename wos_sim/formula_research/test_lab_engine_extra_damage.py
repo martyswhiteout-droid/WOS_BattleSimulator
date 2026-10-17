@@ -17,7 +17,7 @@ turn is 0.1 % of the baseline clock):
   * Wayne L3 (an extra attack every 4 turns dealing 60 %) moves the clock x1.14 and leaves the burst alone (x0.988).
 Every damage multiplier over-delivers on the CLOCK by ~1.5 % at x1.2: STRUCTURAL, settled 2026-10-10 (Test E, E02 / E03:
 with no shield on the dying side the clock ratio equals the burst ratio) -- the attacker's Gatot L2 shield, a flat
-per-turn absorb of unmeasured magnitude, which the engine does not model; the clock ratios are printed next to the
+absorb once per turn (its size law OPEN), which the engine does not model; the clock ratios are printed next to the
 observed ones, never asserted; the burst ratios are what the tests hit.
 
   (a) synthetic, exact under Fractions where the arithmetic allows: S3's credit per firing = e3 x (1 + e2) x the normal
@@ -163,9 +163,9 @@ def test_s3_is_credited_e3_times_one_plus_e2_of_the_normal_event(monkeypatch, e)
 def test_sonya_is_outside_the_extra_damage_pile_and_multiplies_beside_s2(monkeypatch, e):
     """2026-10-11 (heroes.PET_FED_DAMAGE_ROWS; reading B -- Sonya adding into the extra-damage pile, 3791ac4 -- REJECTED by
     the Sonya battles of 2026-10-10): Sonya's row is the PET-FED pile, a factor of its own on the class's whole event.
-    With no pet component declared it is read at p = 0, the upper bound x(1 + e_sonya): the normal turns AND the S2 / S3
+    With no pile base declared it is read at p = 0, the upper bound x(1 + e_sonya): the normal turns AND the S2 / S3
     turns move by that one factor (reading B moved the S3 credit by (1 + e2 + e_sonya) / (1 + e2) instead).  The pile
-    itself: test_lab_engine_joiner_controls.py."""
+    itself: test_lab_engine_joiner_controls.py (what its base p is: OPEN since 2026-10-17)."""
     burst, inc = stepped(monkeypatch)
     base = turns_of(burst, inc, run_dealer())
     burst.clear()
@@ -186,7 +186,7 @@ def test_sonya_is_outside_the_extra_damage_pile_and_multiplies_beside_s2(monkeyp
     assert "attacker Sonya skill_1 lifts Aisling skill_3: x (1 + its value) on the turns both are active" not in rules
     # Sonya's row is in neither the damage-dealt pile nor the extra-damage pile
     assert not any("Sonya skill_1" in k and ("damage-dealt increase" in k or "extra-damage pile:" in k) for k in rules)
-    assert "pet component unknown: Sonya S1 upper bound x(1 + 0.2); unvalidated (attacker Marksman)" in \
+    assert "pile base unknown: Sonya S1 upper bound x(1 + 0.2); unvalidated (attacker Marksman)" in \
         res.provenance.flags
 
 
@@ -482,7 +482,7 @@ def test_the_1033_turn_burst_ratios(joiners0909):
     assert float(q["G04"]) == pytest.approx(1.2404, abs=5e-5)
     assert float(q["G03"]) == pytest.approx(float(q["G02"] * q["G04"]), rel=1e-9)
     # Sonya + Hendrik (2026-10-11): the divisor x Sonya's PET-FED factor (1 + p + 0.20) / (1 + p) on the burst too.  The
-    # default run declares no pet component: p = 0, the upper bound x1.20 (reading B's (1 + e2 + 0.20) / (1 + e2) is
+    # default run declares no pile base: p = 0, the upper bound x1.20 (reading B's (1 + e2 + 0.20) / (1 + e2) is
     # REJECTED); with the 9 October p = 0.075 (one pile size per day, GAME_RULES s.6v) see the print below
     assert float(q["G06"]) == pytest.approx((1 + hen) * (1 + son), rel=1e-9)
     assert float(q["G06"]) != pytest.approx((1 + hen) * (1 + e2 + son) / (1 + e2), rel=1e-6)

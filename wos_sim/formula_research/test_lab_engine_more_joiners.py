@@ -15,15 +15,17 @@ What it measured (ratios to M04; clock = the Gatot S2 count, burst = Aisling S3 
     of the extra-damage pile and fires no Kills-row burst: MEASURED (two battles), the packet is now
     (1 + P) x (1 + X) of the normal event (`heroes.Channels.event_weight`);
   * Wayne + Rufus L5 (M10): clock x1.5103, burst x1.2415 -- the extra attack carries the Attack buff (already so);
-  * two Wayne L4 copies (M08): clock x1.3372, the second copy adding 0.75 of the first; the engine ADDS copies
-    (ASSUMED; the 1.75 is not fitted; the test is three copies);
-  * Mia S1 L3 (M06 beside Gwen L4, M07 beside Wayne L4): x1.18 on the burst and ~x1.19 on the clock against the face
-    EV x1.15; Gwen and Mia MULTIPLY (x1.419 = 1.20 x 1.18; one pile x1.35).  2026-10-10: the engine reads it by its
-    text, a TARGET CURSE (heroes.TARGET_CURSES): a class that rolled it (p = 0.5 per turn) curses the struck class and
-    ITS hits on it that turn -- normal attack, extra attack, bursts -- are x (1 + 0.30), a damage-taken factor of its own
-    (was: the army guardrail's +30 % on the normal attack only, x1.000 on the burst).  Form MEASURED, own-class coverage
-    ADOPTED, cross-class coverage OPEN (ASSUMED not), the face value ASSUMED (the 1.18 is not fitted); the CRN replay of
-    M06 / M07 is test_lab_engine_mia_curse.py;
+  * two Wayne L4 copies (M08): clock x1.3372, the second copy adding 0.75 of the first (and 0.725 on 8C, 2026-10-17);
+    the engine ADDS copies (ASSUMED, CONTRADICTED by both; the share is not fitted; the test is three copies);
+  * Mia S1 L3 (M06 beside Gwen L4, M07 beside Wayne L4): x1.18 on the burst and ~x1.19 on the clock; Gwen and Mia
+    MULTIPLY (x1.419 = 1.20 x 1.18; one pile x1.35).  2026-10-10: the engine reads it by its text, a TARGET CURSE
+    (heroes.TARGET_CURSES): a class that rolled it (p = 0.5 per turn) curses the struck class for the rest of the turn,
+    and the hits on it are x (1 + 0.30), a damage-taken factor of its own, normal attack, extra attack, bursts alike
+    (was: the army guardrail's +30 % on the normal attack only, x1.000 on the burst).  2026-10-17 (8A): the coverage is
+    CROSS-CLASS -- the hits of the class that rolled and of every friendly class attacking after it, so the Marksmen
+    behind the three Infantry are cursed on 3 turns in 4, x1.225 (SUPPORTED by 8A; the own-class x1.15 rejected, a
+    branch).  The 9 October x1.18 sits between the two readings: OPEN, flagged, not fitted; the CRN replays of M06 / M07
+    and 8A are test_lab_engine_mia_curse.py;
   * Hendrik L4 (M02) burst x1.1994 (the divisor's x1.20); two Rufus L5 (M11) x1.4957 (x1.50).
 
   (a) synthetic, exact under Fractions: the Wayne L4 extra attack = X x the turn's normal attack, the extra-damage pile
@@ -112,7 +114,7 @@ def test_the_wayne_l4_extra_attack_carries_s2_on_the_turns_it_shares_with_it(mon
 def test_the_extra_attack_carries_a_sonya_row_on_every_turn(monkeypatch, e):
     """2026-10-11: Sonya's row is the PET-FED pile (heroes.PET_FED_DAMAGE_ROWS), a factor of its own on the class's whole
     event; the extra attack carries it (ASSUMED: no battle has Sonya beside an extra attack) beside the kill-dash members
-    of the extra-damage pile (S2 on its turns).  No pet component declared: p = 0, the upper bound x(1 + 0.16)."""
+    of the extra-damage pile (S2 on its turns).  No pile base declared: p = 0, the upper bound x(1 + 0.16)."""
     burst, inc = xd.stepped(monkeypatch)
     son = xd.turns_of(burst, inc, xd.run_dealer((xd.joiner("Sonya", 4),)))
     burst.clear()
@@ -160,8 +162,8 @@ def test_the_troop_layer_extra_attack_carries_the_pile(monkeypatch, e):
 
 def test_two_wayne_copies_add_fully_in_the_engine_assumed(monkeypatch, e):
     """The engine's CURRENT reading of two copies: each launches its extra attack, so the second adds as much as the
-    first -- ASSUMED.  M08 measured 1.75 x one copy (additive 2.00, one shared status 1.00): the 1.75 is NOT fitted;
-    the mechanism is open (test: three copies)."""
+    first -- ASSUMED, CONTRADICTED twice: M08 measured 1.75 x one copy and 8C (2026-10-17, B00026 against B00025 and
+    S0) 1.725 (additive 2.00, one shared status 1.00): NOT fitted; the mechanism is open (test: three copies)."""
     burst, inc = xd.stepped(monkeypatch)
     base = xd.turns_of(burst, inc, xd.run_dealer())
     burst.clear()
@@ -177,8 +179,11 @@ def test_two_wayne_copies_add_fully_in_the_engine_assumed(monkeypatch, e):
     rules = res.provenance.rules
     key = next(k for k in rules if k.startswith("attacker Wayne skill_1: its 2 copies each launch their extra attack"))
     assert rules[key]["status"] == "ASSUMED"
-    assert rules[key]["source"].startswith("Wayne copies: additive (ASSUMED); measured 1.75 x one copy on M08, "
-                                           "mechanism open (test: three copies)")
+    assert rules[key]["source"].startswith("Wayne copies: additive (ASSUMED), CONTRADICTED by two measurements")
+    assert "0.75 of the first on M08" in rules[key]["source"] and "0.725 on 8C" in rules[key]["source"]
+    assert "B00026" in rules[key]["source"] and "mechanism OPEN, never fitted" in rules[key]["source"]
+    # the 8C share from the three clocks the evidence quotes (S0 231, one Wayne 197, two 178): 1.725 x one copy
+    assert (231 / 178 - 1) / (231 / 197 - 1) == pytest.approx(1.725, abs=5e-4)
     # the copies are not one shared status (the timed-skill rule of _rules_static skips an extra attack)
     assert not any(k.lower().startswith("attacker wayne skill_1") and "share ONE status" in k for k in rules)
 
@@ -274,10 +279,10 @@ def test_mia_s1_is_a_target_curse_that_reaches_the_burst(more):
     """Mia S1 L3 ("all troops' attack a 50 % chance of cursing the target, increasing their damage taken by 30 %") read by
     its text (2026-10-10, heroes.TARGET_CURSES): on the seed-0 run every full Aisling S3 firing is M04's credit (x Gwen's
     x1.20 in M06) or that x (1 + 0.30) -- the curse reaches the burst, where the army guardrail's reading (4fcce0d) gave
-    x1.000 / Gwen alone.  Labels: the form MEASURED (M06 / M07), the own-class coverage ADOPTED, cross-class coverage
-    ASSUMED with the OPEN item (the defender attacks with two classes), the face value ASSUMED (the measured x1.18 is not
-    fitted); the extra attack carries the turn's roll (ASSUMED).  Mean and band over CRN seeds:
-    test_lab_engine_mia_curse.py."""
+    x1.000 / Gwen alone.  Labels: the form MEASURED (M06 / M07); the cross-class coverage SUPPORTED (8A 2026-10-17: the
+    defender attacks with two classes, so the Marksmen are covered on 3 turns in 4); the attack order inside a turn
+    ASSUMED; the face value ASSUMED (the 9 October x1.18 fits neither coverage: OPEN, not fitted); the extra attack
+    carries the turn's curse (ASSUMED).  Mean and band over CRN seeds: test_lab_engine_mia_curse.py."""
     r = _ratios(more)
     gwen = xd.value("Gwen", SkillSource.SKILL_1, 4, side="Foe", receiver="Infantry", attribute="Damage Taken")
     mia = xd.value("Mia", SkillSource.SKILL_1, 3, side="Foe", receiver="Target", attribute="Damage Taken")
@@ -296,21 +301,23 @@ def test_mia_s1_is_a_target_curse_that_reaches_the_burst(more):
         "status"] == "ADOPTED"
     form = next(k for k in rules if k.startswith("defender Mia skill_1: a TARGET CURSE"))
     assert rules[form]["status"] == "MEASURED"
-    own = next(k for k in rules if k.startswith("defender Mia skill_1: a rolled curse covers the rolling class's own"))
-    assert rules[own]["status"] == "ADOPTED"
-    cross = next(k for k in rules if k.startswith("defender Mia skill_1: a curse does not cover another class's hits"))
-    assert rules[cross]["status"] == "ASSUMED" and rules[cross]["source"].startswith("OPEN:")
+    cov = next(k for k in rules if k.startswith("defender Mia skill_1: a rolled curse curses the struck class for the "
+                                                "rest of the turn"))
+    assert rules[cov]["status"] == "SUPPORTED" and "8A" in rules[cov]["source"]
+    order = next(k for k in rules if k.startswith("the attacks inside a turn go Infantry -> Lancer -> Marksman"))
+    assert rules[order]["status"] == "ASSUMED"
     face = next(k for k in rules if k.startswith("defender Mia skill_1: the chance arithmetic at face value"))
     assert rules[face]["status"] == "ASSUMED"
-    assert rules[face]["source"].startswith("Mia measured x1.18 at L3 against the face EV x1.15 (M06, M07, 2026-10-09)")
+    assert rules[face]["source"] == heroes.CHANCE_FACE_VALUE_OPEN[("mia", "skill_1")]
     label = [k for k in rules if k.startswith("defender joiner Mia skill_1 L3:")]
-    assert label and all("target curse (per attack)" in k and rules[k]["status"] == "ADOPTED" for k in label)
+    assert label and all("target curse (per attack)" in k and rules[k]["status"] == "SUPPORTED" for k in label)
     reroll = rules["an extra attack does not re-roll a per-attack chance skill: it carries the class's roll of the "
                    "turn (the channel factor, a target curse)"]
     assert reroll["status"] == "ASSUMED" and "M07" in reroll["source"]
+    cross = 1 + (1 - (1 - p) ** 2) * mia                               # the Marksmen behind the Infantry: x1.225
     print(f"\nMia S1 L3, the engine (seed 0): burst M06 x{r['M06'][1]:.4f} (observed x{r['M06'][3]:.4f}; expectation "
-          f"x{(1 + gwen) * (1 + p * mia):.4f}), M07 x{r['M07'][1]:.4f} (observed x{r['M07'][3]:.4f}; expectation "
-          f"x{1 + p * mia:.4f})")
+          f"x{(1 + gwen) * cross:.4f}), M07 x{r['M07'][1]:.4f} (observed x{r['M07'][3]:.4f}; expectation "
+          f"x{cross:.4f}; the own-class branch x{1 + p * mia:.4f})")
     print(f"  clock M06 x{r['M06'][0]:.4f} (observed x{r['M06'][2]:.4f}), M07 x{r['M07'][0]:.4f} (observed "
           f"x{r['M07'][2]:.4f}; Wayne x Mia independent 1.4255-1.4383; the engine's extra attack does not re-roll)")
 
@@ -348,11 +355,12 @@ def test_m05_without_the_attacker_gatot_printed(more):
 
 def test_m01_sonya_and_m03_dominic_under_each_reading_printed(monkeypatch, more):
     """NOT asserted: M01 (Sonya L4 alone, 2026-10-09) under the engine's reading since 2026-10-11 -- the PET-FED pile
-    (heroes.PET_FED_DAMAGE_ROWS) at the 9 October pet component p = 0.075 (GAME_RULES s.6v: one pile size per day), and
-    at p unknown (the default run: p = 0, the upper bound) -- beside the two REJECTED readings (A: the damage-dealt
-    pile; B: the extra-damage pile, this engine 3791ac4 .. 2026-10-10); information only: the M-series attacker carries
-    Gatot L2's shield (a flat per-turn absorb, not modelled).  M03 has a fourth defender Infantry (the C pooling gives
-    the Marksmen sqrt(14 / 13) = x1.038).  Printed: the engine under each reading."""
+    (heroes.PET_FED_DAMAGE_ROWS) at the 9 October pile base p = 0.075 (GAME_RULES s.6v: one pile base per day; what p is
+    stays OPEN since 2026-10-17), and at p unknown (the default run: p = 0, the upper bound) -- beside the two REJECTED
+    readings (A: the damage-dealt pile; B: the extra-damage pile, this engine 3791ac4 .. 2026-10-10); information only:
+    the M-series attacker carries Gatot L2's shield (a flat absorb once per turn, not modelled).  M03 has a fourth
+    defender Infantry (the C pooling gives the Marksmen sqrt(14 / 13) = x1.038).  Printed: the engine under each
+    reading."""
     r = _ratios(more)
     b04 = more["M04"].burst
 
@@ -375,7 +383,7 @@ def test_m01_sonya_and_m03_dominic_under_each_reading_printed(monkeypatch, more)
         return edit
 
     dom_13 = burst_of("M03", thirteen)
-    p09 = Fraction(3, 40)          # Mr Garvey's Marksman pet component on 2026-10-09 (measured input, GAME_RULES s.6v)
+    p09 = Fraction(3, 40)          # Mr Garvey's Marksman pile base on 2026-10-09 (measured input, GAME_RULES s.6v)
     res09, son09 = run_of("M01", pet(p09))
     clock09 = more["M04"].one.wipe_turn["att"] / res09.wipe_turn["att"]
     with monkeypatch.context() as mp:                                  # reading B (rejected): the extra-damage pile
@@ -400,7 +408,7 @@ def test_m01_sonya_and_m03_dominic_under_each_reading_printed(monkeypatch, more)
     print(f"  clock: engine x{r['M03'][0]:.4f} / observed x{r['M03'][2]:.4f}")
     assert ("sonya", "skill_1") in heroes.PET_FED_DAMAGE_ROWS and ("sonya", "skill_1") not in heroes.EXTRA_DAMAGE_ROWS
     assert ("dominic", "skill_1") in heroes.RETAGGED_BOTH
-    # the default run (no pet component declared) is the upper bound x(1 + 0.16), flagged; p = 0.075 reads less
+    # the default run (no pile base declared) is the upper bound x(1 + 0.16), flagged; p = 0.075 reads less
     assert r["M01"][1] > son09 > 1.0
-    assert any(f.startswith("pet component unknown: Sonya S1 upper bound x(1 + 0.16); unvalidated")
+    assert any(f.startswith("pile base unknown: Sonya S1 upper bound x(1 + 0.16); unvalidated")
                for f in more["M01"].one.provenance.flags)

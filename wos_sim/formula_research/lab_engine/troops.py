@@ -46,16 +46,19 @@ rolls (split invariance), and a proc reaches the stacks that have the skill.
       "none": its attacker's Ambusher killed 12,584 in 7 procs against a side that deploys no Marksmen.
   Received-hit procs (Crystal Shield, Incandescent Field) roll for the class an attack event STRIKES; the part of
       an event that flows on to the next class in the same turn (R3 overflow) carries no roll of its own (ASSUMED).
-  Volley (Marksman T7+)   p 0.10 per own Marksman attack event (stream consistent, weak N): a literal SECOND
-      attack event (owner-confirmed, troop_catalog): another normal attack on the front, which re-rolls the
-      Marksman's per-strike proc (Crystal Gunpowder) and advances the hero channels' attack counters.
+  Volley (Marksman T7+)   p 0.10 per own Marksman attack event (stream MEASURED 2026-10-17: one roll per class per
+      turn, not per troop -- STREAMS): a literal SECOND attack event (owner-confirmed, troop_catalog): another normal
+      attack on the front, which re-rolls the Marksman's per-strike proc (Crystal Gunpowder) and advances the hero
+      channels' attack counters.
   Crystal Lance I / II (Lancer FC3 / FC5)   p 0.10 / 0.15 per own Lancer attack event (stream ASSUMED): that
       attack deals double damage (x (1 + 1.0)), its Ambusher strike included.
-  Crystal Gunpowder I / II (Marksman FC3 / FC5)   p 0.20 / 0.30 per own Marksman attack event (ASSUMED): that
-      attack x (1 + 0.5); with Flame Charge's extra (FC8 / FC10: +25 / 37.5 % while Gunpowder is active) x (1 + x)
-      on the same attack (damage increases multiply, A3 ADOPTED).  Gunpowder I exists only in troop_catalog
-      (PROC_CATALOG s.2c divergence 1): flagged.
-  Crystal Shield I / II (Infantry FC3 / FC5)   p 0.25 / 0.375 per RECEIVED attack event (ASSUMED; STAGE7A s.4.6):
+  Crystal Gunpowder I / II (Marksman FC3 / FC5)   p 0.20 / 0.30 per own Marksman attack event (stream MEASURED
+      2026-10-17: one roll per class attack event, not per troop -- STREAMS; its size ASSUMED, the Kills-row clue
+      there): that attack x (1 + 0.5); with Flame Charge's extra (FC8 / FC10: +25 / 37.5 % while Gunpowder is
+      active) x (1 + x) on the same attack (damage increases multiply, A3 ADOPTED).  Gunpowder I exists only in
+      troop_catalog (PROC_CATALOG s.2c divergence 1): flagged.
+  Crystal Shield I / II (Infantry FC3 / FC5)   p 0.25 / 0.375 per RECEIVED attack event (stream MEASURED 2026-10-17
+      against one attacking class: one roll per turn for the whole class, not per troop -- STREAMS):
       offsets 36 DAMAGE (not troops: the army engine took 36 troops, M4).  CONVERSION -- NOT IDENTIFIED BY THE
       LAW: the law fixes only the ratio t_unit = K D_t H_t G_w G_l / (A_d L_d).  This layer reads the numerator
       as a troop's pool in damage units, so 36 damage is 36 / (K D_t H_t G_w G_l) = 36 / (t_unit A_d L_d) of one
@@ -93,16 +96,45 @@ COUNTERS = {"Infantry": ("Master Brawler", "Lancer"), "Lancer": ("Charge", "Mark
 #: the skill families the layer models, by their catalog name prefix
 FAMILIES = ("Master Brawler", "Charge", "Ranged Strike", "Bands of Steel", "Body of Light", "Flame Charge",
             "Ambusher", "Volley", "Crystal Lance", "Crystal Gunpowder", "Crystal Shield", "Incandescent Field")
-#: proc stream and its status (STAGE7A_REPORT s.4.2, PROC_CATALOG s.2a)
+#: proc stream and its status (STAGE7A_REPORT s.4.2, PROC_CATALOG s.2a).  In this layer an "own attack event" is the
+#: CLASS's attack, rolled ONCE per class per turn in `begin_turn` (whatever the class's troop count; Volley's second
+#: event re-rolls Crystal Gunpowder), and a "received attack event" is one dealer CLASS's event striking the class,
+#: rolled once per (dealer class, event) in `received` -- one roll per turn against a single attacking class without
+#: Volley or Ambusher.  2026-10-17 (wos_sim/data/experiments/Lab tests for the eight open gaps/TROOP_SKILL_COUNTERS.csv,
+#: turns = REPORT_INDEX.csv's Gatot clock; GAME_RULES s.6v "The gap tests of 2026-10-17", gap 5) MEASURED that stream for
+#: Volley, Crystal Gunpowder and Crystal Shield: one roll per class attack (or received attack) per turn, not per troop
+#: (five or ten Marksmen, three or one Infantry, the same rate per turn).  Every count is binomially consistent with
+#: the catalog's p (z against p over the battle's rolls; none beyond 3 sigma, so no p is flagged and none changed).
+#: B00010 / B00011 (1D, unusable: turns unknown) and B00021 / B00022 (no Gatot clock) are not tested.
 STREAMS = {
     "Ambusher": ("own attack events", "MEASURED",
                  "STAGE7A s.4.2: 76 triggers over 14 report sides, consistent with 0.20 per own Lancer strike"),
-    "Volley": ("own attack events", "ADOPTED", "STAGE7A s.4.2: consistent (6 triggers, 2 sides; weak N)"),
+    "Volley": ("own attack events", "MEASURED",
+               "one roll per Marksman CLASS attack, i.e. per turn, not per troop (2026-10-17, TROOP_SKILL_COUNTERS.csv; "
+               "p 0.10): B00002 (five FC7 T10 Marksmen) 5 in 67 turns = 0.075 a turn, z -0.69; B00004 (ten) 16 in 153 = "
+               "0.105, z +0.19; B00006 (ten) 5 in 63 = 0.079, z -0.55; pooled 26 in 283 = 0.092, z -0.46; earlier "
+               "STAGE7A s.4.2: consistent (6 triggers, 2 sides; weak N)"),
     "Crystal Lance": ("own attack events", "ASSUMED", "PROC_CATALOG s.2a: own_class_strikes (assumed)"),
-    "Crystal Gunpowder": ("own attack events", "ASSUMED",
-                          "PROC_CATALOG s.2a (assumed); STAGE7A s.4.6 'gun' rows 0.28-0.39 per MM strike, identity open"),
-    "Crystal Shield": ("received attack events", "ASSUMED",
-                       "PROC_CATALOG s.2a (assumed); STAGE7A s.4.6 'fiery gate' rows exceed 1 per turn, identity open"),
+    "Crystal Gunpowder": ("own attack events", "MEASURED",
+                          "one roll per Marksman CLASS attack event -- per turn, plus Volley's second event -- not per "
+                          "troop (2026-10-17, TROOP_SKILL_COUNTERS.csv; Crystal Gunpowder II, p 0.30): B00002 17 in 67 "
+                          "turns (+ 5 Volley events) = 0.254 a turn, z -1.18; B00004 45 in 153 (+ 16) = 0.294, z -0.96; "
+                          "B00006 17 in 63 (+ 5) = 0.270, z -0.90; pooled 79 in 283 turns, z -1.70 with Volley's re-roll "
+                          "and -0.77 without it (the re-roll is not separated).  Magnitude note (no engine change): each "
+                          "proc has its own Kills row, 1.02-1.05 times Aisling S3's kills per firing (B00004 3.956 / 3.863 "
+                          "= 1.024, B00006 9.941 / 9.429 = 1.054); if the row credits the +50 % alone the face value would "
+                          "read 1.20 (32 % x 1.30 for Aisling S3 L4 with S2), 1.32 with S2's pile on its turns: OPEN.  "
+                          "Earlier: PROC_CATALOG s.2a (assumed); STAGE7A s.4.6 'gun' rows 0.28-0.39 per MM strike"),
+    "Crystal Shield": ("received attack events", "MEASURED",
+                       "one roll per RECEIVED attack event of the class, not per troop: against one attacking enemy class "
+                       "(T1 Infantry, no Volley / Ambusher) one roll per turn (2026-10-17, TROOP_SKILL_COUNTERS.csv; "
+                       "Crystal Shield II, p 0.375): Mr Garvey's three FC Infantry 0.37-0.40 a turn in the 17 October "
+                       "standard set-up (S0 B00003 90 in 231, z +0.46; 3A / 3B / 3C 235 / 189 / 118 in 607 / 502 / 304; "
+                       "4 60 in 162; 8A / 8B / 8C 70 / 79 / 67 in 186 / 197 / 178), the whale's one FC10 Infantry "
+                       "565 / 533 / 437 in 1,500 / 1,423 / 1,203 (B00007-B00009); every count of the 15 battles with a "
+                       "turn count within 3 sigma (largest B00004 70 in 153, z +2.11); pooled 2,573 in 6,807 turns = 0.378, "
+                       "z +0.51; two attacking enemy classes (two events a turn) not separated.  Earlier: PROC_CATALOG "
+                       "s.2a (assumed); STAGE7A s.4.6 'fiery gate' rows exceed 1 per turn, identity open"),
     "Incandescent Field": ("received attack events", "ASSUMED", "PROC_CATALOG s.2a (assumed)"),
 }
 T12_SKILL = {"Infantry": "indomitable_wall", "Lancer": "meridian_phalanx", "Marksman": "starfire"}
@@ -273,7 +305,10 @@ class TroopLayer:
         if procs:
             prov.rule("troop procs roll per CLASS attack event (the stacks of a class share it); a received-hit proc "
                       "rolls for the class the event strikes, not for the overflow beyond it", "ASSUMED",
-                      "STAGE7A convention A1 (one attack event per class per turn, strikes-cadence self-checks)")
+                      "STAGE7A convention A1 (one attack event per class per turn, strikes-cadence self-checks); the "
+                      "per-class roll MEASURED 2026-10-17 for Volley, Crystal Gunpowder and Crystal Shield (STREAMS: "
+                      "five or ten Marksmen, three or one Infantry, the same rate per turn); the overflow part and "
+                      "Crystal Lance / Incandescent Field unmeasured")
             prov.flag(f"Type 2: troop procs unlocked ({', '.join(procs)}) -- this run is ONE CRN draw (seed "
                       f"{self.seed}) of a distribution")
         if "Incandescent Field" in seen:
