@@ -42,7 +42,9 @@ Reference output Martin accepted: `wos_sim/formula_research/EXPERIMENT_GAP_TESTS
    and send the report".
 10. **Order the battles into sessions.** The standard battle first in every session; group by which accounts must be
     online; whale battles in their own session; screenshots any time.
-11. **Write it up** (Part 4), save it as `wos_sim/formula_research/EXPERIMENT_<TOPIC>_<YYYY-MM-DD>.md`, commit, and send
+11. **Write the OCR agent instruction prompt** (Part 5) for this experiment: what each test's screens must yield, which
+    numbers the analysis reads, and what to flag. Without it the reports come back missing the one number the test was for.
+12. **Write it up** (Part 4), save it as `wos_sim/formula_research/EXPERIMENT_<TOPIC>_<YYYY-MM-DD>.md`, commit, and send
     it to Martin with SendUserFile. After the battles: ingest with `wos-battlereport-ingestion`, apply the decision rule
     written in the sheet, record the result in GAME_RULES 6v and the findings register.
 
@@ -98,6 +100,7 @@ whale's one-troop march with Gatot attacking an encampment.
 6. "Sessions": a table of session, battles, whether a whale is needed.
 7. "What each gap gets": a table of gap, settled by these tests, still open afterwards.
 8. "Answers recorded" or "Please confirm": owner facts the design relies on, as plain sentences or yes or no questions.
+9. "OCR agent instruction prompt": the filled-in template of Part 5, in one fenced block Martin can paste to the agent.
 
 ### Every test, identical structure
 
@@ -133,11 +136,77 @@ This tells us: confirms the fixed amount against a stronger killer.
 - If a number in the sheet came from a script, the script or its formula is named in a footnote-free line at the top or
   committed beside the sheet.
 
-## Part 5. Checklist before sending
+## Part 5. The OCR agent instruction prompt
+
+Every experiment sheet ends with this prompt, filled in for that experiment, in ONE fenced block. It goes to whichever
+agent reads the screenshots (Codex, Claude). Keep the fixed text; fill the angle-bracket fields; the test table lists
+every test of the sheet with the one or two numbers that test exists to produce. Keep it under about 60 lines.
+
+````
+OCR AGENT INSTRUCTION PROMPT: <experiment title>, sheet <path of the experiment sheet>
+
+You turn Whiteout Survival battle-report screenshots into one JSON file per battle for the WoS Battle Simulator repo
+(E:\WOS\Battle Simulator). Follow .claude/skills/wos-battlereport-ingestion/SKILL.md and references/schema.md exactly
+(schema v2, key order). Never invent a value: anything not on a screen is null and listed in _validation.missing.
+Record what the SCREENS show; where they differ from the sheet's set-up, record the screen and flag the difference.
+
+Where: screenshots in <folder or upload location>. Output folder: wos_sim/data/experiments/<FolderName>/. File name:
+<TestId>_<Attacker>_v_<Defender>_<what changed>_<YYYYMMDD_HHMMSS>.json, time from the Battle Overview header. The
+standard battle of each session has TestId S0 plus the session number (S0-1, S0-2).
+
+Read every battle in full:
+1. Battle Overview: date-time, both players' names and coordinates, which side is the attacker (swords icon) and which
+   the defender (shield icon), VICTORY or DEFEAT and whose mail it is, power loss, and per side Troops, Losses,
+   Injured, Lightly Injured, Survivors. Note whether the defender is a city, an encampment or a building.
+2. Bonus Source (when shown): whose stats each side used.
+3. Troop comparison: every troop icon per side: class, tier (the "Lv" number), Fire Crystal badge number (none if no
+   badge), count.
+4. Stat Bonuses: all 12 rows for both sides, exactly as printed.
+5. Notes on Special Bonuses popup: every line with both sides' values, or "No Special Stats Bonuses". Missing popup:
+   say so.
+6. Skill Details: every hero card on both sides in screen order: hero name, Lv badge, star badge (S number), and for
+   each row its position, Triggered and Kills (a dash is 0, note it). "Vacant" slots are recorded as vacant. A row
+   below a hero's three skills with a different icon is a TROOP skill (Crystal Shield under Gatot; Volley, Gunpowder
+   or Flame Charge under a Marksman hero): record it in the notes and CSVs as a troop-skill count, never as a hero
+   skill. Name it only if the icon or a tooltip proves it.
+7. Battle Details: every player of each side: troops, kills, power loss, the hero portrait(s) shown with Lv and S
+   badges, and every opened row (class, tier, badge, kills, losses, injured, lightly injured, survivors).
+8. Joiner hero levels: take them from the sheet's test table and from any skill-page screenshot; record the source of
+   each level ("sheet" or "skill page").
+
+Per test, the numbers the analysis needs (check they are captured; if a screen is missing, say which):
+| Test | Must record | Turns are |
+<one row per test: id; the observables, e.g. "turns, Aisling third-skill triggers and kills, defender injured = 0";
+ which hero's second-skill count is the turn count, e.g. "defender Gatot" or "the whale's Gatot">
+
+Check and flag (write each under suspicions, never fix silently):
+- the side that should take no damage shows any injured;
+- the stat panel differs from the session's standard battle where the test changes nothing on that side;
+- Aisling's second and third skill triggers do not equal the turns divided by 3, rounded down;
+- the participants' kills do not add up to the other side's losses plus injured;
+- the same numbers repeat across two different battles;
+- troops, heroes or levels on screen differ from the sheet's test table.
+
+Declare type 2 if any troop with a badge of 3 or more, any T7+ Lancer or Marksman, or any chance hero skill is present
+(the side that takes no damage still counts); otherwise type 1. Then validate every file with
+py .claude/skills/wos-battlereport-ingestion/scripts/validate_report.py <file>, write README.md and the CSV index files
+like wos_sim/data/experiments/TestE_Hendrik_2026-10-10/, register the folder in
+wos_sim/data/experiments/_corpus/build_corpus.py, run it, and report: the files, the validator output, every null field,
+and every flag.
+````
+
+How to fill the per-test table: one row per test of the sheet, the standard battle first. "Must record" names only what
+that test is for (turns; Aisling third-skill kills; the troop-skill rows under Aisling; per-player kills; the
+defender's Troops in a second report; the buff line in the special popup), plus "defender injured = 0" or "attacker
+injured = 0" wherever the sheet has a safety stop. "Turns are" names the hero card whose second-skill count is the
+turn count in that test.
+
+## Part 6. Checklist before sending
 
 - Each test changes exactly one thing from the standard battle or from the battle before it in the same ladder.
 - Each test obeys the two chance rules, or says plainly that it is read as an average.
 - Each test respects every row of Part 2 (no city, no whale in a garrison, no upgrade, alliances can fight).
 - Every expected number was computed by a script from measured data and is tied to a named reading.
 - Every table has the four rows and two columns; no cell holds two values.
-- Sessions and "what each gap gets" tables are present; the file is committed and sent.
+- Sessions and "what each gap gets" tables are present; the OCR agent instruction prompt is filled in for every
+  test; the file is committed and sent.
