@@ -1,4 +1,4 @@
-# Lab tests for the eight open gaps (version 3, 2026-10-17)
+# Lab tests for the eight open gaps (version 4, 2026-10-17: round 2 added after the first session)
 
 Written with the skill `.claude/skills/WOS-BattleExperiment-Writing`. This version follows Martin's answers of
 2026-10-17: no battle ever attacks a city, every defender is an encampment; an encampment may have no hero; T10 to T12
@@ -335,6 +335,72 @@ Xue's first skill page at level 5.
 
 ---
 
+## Round 2 (after the session of 17 October)
+
+Results of round 1 are in GAME_RULES section 6v ("The gap tests of 2026-10-17"). Round 2 repeats what failed or was
+not fought, and asks four checks.
+
+### Checks, no battle
+
+| Check | Why |
+|---|---|
+| Was test 4 (the 10 percent buff) fought with the two Wayne joiners still in Mr Garvey's encampment? | its 162 turns equal test 8C's 178 divided by 1.10 |
+| TaMouThee's Mia, first skill page with its level | Mia read 24 percent, more than level 3 gives |
+| Mr Garvey's Aisling, all three skill pages with levels; and anything else changed on Mr Garvey between 9 October evening and 10 October morning | the jump between those days is not explained by the stat panel |
+| The troop information page (stats) of Colonel Müller's T1 Infantry and of Alpaca's T1 Infantry | the engine favours Müller over Alpaca by more than their panels explain |
+
+### Test 1A, battle 2: how hard T11 Marksmen are to kill
+
+| | Attacker | Defender |
+|---|---|---|
+| Player | A A Ron | Colonel Müller (encampment) |
+| Troops | 5 T11 Marksmen | 5,000 T1 Infantry, no badge |
+| Heroes | none | Gatot (skills 2, 2, 2) |
+| Joiner heroes | none | none |
+
+Heal Müller back to 5,000 first.
+Expect: no prediction; battle 1 with 5 T10 Marksmen took 67 turns.
+This tells us: how much tougher a T11 Marksman is than a T10 one.
+
+### Test 1D, redone: how hard T11 and T12 Marksmen are to kill (whale)
+
+| | Attacker | Defender |
+|---|---|---|
+| Player | your whale | Colonel Müller (encampment) |
+| Troops | battle 1: 1 T11 Marksman; battle 2: 1 T12 Marksman | 5,000 T1 Infantry, no badge |
+| Heroes | none | Gatot (skills 2, 2, 2) |
+| Joiner heroes | none | none |
+
+Heal Müller back to 5,000 between battles. Müller will lose some troops; that is expected here.
+Expect: no prediction. The first try against Mr Garvey broke his shield; Müller's 5,000 cannot be broken by one troop.
+This tells us: how much tougher a T12 Marksman is than a T11 one.
+
+### Test 5, redone: Infantry with Crystal Shield as the victims
+
+| | Attacker | Defender |
+|---|---|---|
+| Player | battle 1: Alpaca; battle 2: A A Ron | Colonel Müller (encampment) |
+| Troops | battle 1: 100 T1 Infantry, badge 1; battle 2: 100 T1 Infantry, badge 6 | 5,000 T1 Infantry, no badge |
+| Heroes | none | Gatot (skills 2, 2, 2) |
+| Joiner heroes | none | none |
+
+Heal Müller between battles. If A A Ron has fewer than 100, send what he has and tell me the number.
+Expect: worked out from the two captured panels; battle 2 lasts longer than its panel predicts by what Crystal Shield
+blocked.
+This tells us: the real size of Crystal Shield's protection on an Infantry wall.
+
+### Test 6, unchanged
+
+As written in gap 6 above (whale, 1 T12 Infantry and 1 T12 Marksman, against Müller's 5,000 then 2,500, no hero).
+
+### Round 2 session
+
+| Session | Battles | Needs the whale |
+|---|---|---|
+| 4 | standard battle, 1A battle 2, test 5 (2 battles) | no |
+| 5 | 1D (2 battles), test 6 (2 battles) | yes |
+| any time | the four checks | no |
+
 ## OCR agent instruction prompt
 
 Paste this block to the agent that reads the screenshots.
@@ -350,7 +416,8 @@ Record what the SCREENS show; where they differ from the sheet's set-up, record 
 Where: the screenshots Martin gives you for one session. Output folder: wos_sim/data/experiments/GapTests_<YYYY-MM-DD of
 the session>/. File name: <TestId>_<Attacker>_v_<Defender>_<what changed>_<YYYYMMDD_HHMMSS>.json, time from the Battle
 Overview header. TestIds: S0-<session number> for the standard battle; 1A-1, 1A-2, 1B-1, 1B-2, 1C-1, 1C-2, 1C-3, 1D-1,
-1D-2, 2-1, 2-2, 3A, 3B, 3C, 4, 5, 6-1, 6-2, 7 (the immediate repeat of 1C-1), 8A, 8B, 8C.
+1D-2, 2-1, 2-2, 3A, 3B, 3C, 4, 5, 6-1, 6-2, 7 (the immediate repeat of 1C-1), 8A, 8B, 8C; round 2: 1A-2, 1D-R1, 1D-R2,
+5-R1, 5-R2.
 
 Read every battle in full:
 1. Battle Overview: date-time, both players' names and coordinates, which side is the attacker (swords icon) and which
@@ -379,6 +446,9 @@ Per test, the numbers the analysis needs (check they are captured; if a screen i
 | 1B-1, 1B-2 | turns; Aisling triggers and kills; every troop-skill row under Aisling with its count; kills per player; defender injured = 0 | defender Gatot |
 | 1C-1, 1C-2, 1C-3 | turns; Müller's Injured, Lightly Injured, Survivors; attacker injured = 0 | attacker Gatot (the whale's) |
 | 7 | the defender's Troops in this second report; full report as above | attacker Gatot (the whale's) |
+| 1A-2 | turns; A A Ron's Marksmen count and injured; any injured on Müller's side | defender Gatot (Müller's) |
+| 1D-R1, 1D-R2 | turns; the whale's single Marksman out; Müller's injured and lightly injured | defender Gatot (Müller's) |
+| 5-R1, 5-R2 | turns; the attacker's 12 panel rows and badge; every troop-skill row on the attacker side (Crystal Shield count) | defender Gatot (Müller's) |
 | 6-1, 6-2 | turns; Müller's Injured, Lightly Injured, Survivors; whether it was a rally or a normal attack; the whale's T12 skill levels if shown; attacker injured = 0 | attacker Gatot (the whale's) |
 | 1D-1, 1D-2 | turns; the whale's single Marksman out; defender injured = 0 (safety stop) | defender Gatot |
 | 2-1, 2-2 | both sides' Troops, Losses, Injured, Lightly Injured, Survivors; both stat panels; no hero, so no turn count | none |
