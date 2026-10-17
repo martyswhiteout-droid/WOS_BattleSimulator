@@ -1,0 +1,319 @@
+{
+  "schema_version": 2,
+  "_type": "experiment_count",
+  "type": 2,
+  "battle_date": "2026-10-17 12:39:27",
+  "recommended_filename": "5_Alpaca_v_MrGarvey_Alpaca_FC1_T1Inf_1000_20261017_123927_B00020.json",
+  "setup": "5 Alpaca_FC1_T1Inf_1000: 1000 attacker troops vs 13 encampment defenders.",
+  "outcome": {
+    "winner": "defender",
+    "attacker_result": "defeat",
+    "defender_result": "victory"
+  },
+  "turn_inference": {
+    "turns": 47,
+    "turns_range": [
+      47,
+      47
+    ],
+    "method": "gatot_kings_bestowal_trigger_count",
+    "clock_hero": "Gatot",
+    "cadence": "One Gatot S2 trigger per Infantry attack cycle; requested source is defender.",
+    "trigger_count": 47,
+    "assumptions": [
+      "Gatot counter is a user-defined turn gauge, not a printed duration.",
+      "No multiplication by unit count.",
+      "Observed cadence counts are retained without adjusting outcomes."
+    ]
+  },
+  "attacker": {
+    "name": "[Lab]沃草泥的馬",
+    "state": null,
+    "alliance": "Lab",
+    "coords": "X:765 Y:483",
+    "role": "attacker",
+    "power_loss": -1050,
+    "troops": 1000,
+    "losses": 0,
+    "injured": 350,
+    "lightly_injured": 650,
+    "survivors": 0,
+    "kills": null,
+    "deployed_class": "Infantry",
+    "tier_display": "FC1 Lv.1.0",
+    "t12_skill_levels": null,
+    "stats_pct": {
+      "Infantry": {
+        "Attack": 186.2,
+        "Defense": 179,
+        "Lethality": 119.7,
+        "Health": 111.3
+      },
+      "Lancer": {
+        "Attack": 192.7,
+        "Defense": 173,
+        "Lethality": 145.5,
+        "Health": 136.1
+      },
+      "Marksman": {
+        "Attack": 186.2,
+        "Defense": 176,
+        "Lethality": 139.1,
+        "Health": 134
+      }
+    },
+    "stats_capture": {
+      "attack_defense": "visible",
+      "lethality_health": "visible",
+      "notes": "All 12 displayed percentages on S0003.png read independently for this report; source column left = attacker. No panel values carried from another battle."
+    },
+    "lead_heroes": null,
+    "hero_skills": [],
+    "troop_passives_active": [
+      {
+        "class": "Infantry",
+        "skill": "Master Brawler",
+        "unlock": "T1",
+        "effect": "Increases attack damage to Lancers by 10%.",
+        "applies_in_this_battle": false,
+        "reason": "Opponent has no Lancer. Applies only to group(s): [Lab]沃草泥的馬: 1000 Infantry T1 FC1"
+      }
+    ],
+    "specials": [],
+    "participants": [],
+    "joiner_flags": []
+  },
+  "defender": {
+    "name": "[RTS]Mr Garvey",
+    "state": null,
+    "alliance": "RTS",
+    "coords": "X:769 Y:485",
+    "role": "encampment",
+    "power_loss": 0,
+    "troops": 13,
+    "losses": 0,
+    "injured": 0,
+    "lightly_injured": 0,
+    "survivors": 13,
+    "kills": null,
+    "composition": {
+      "Infantry": {
+        "count": 3,
+        "share": 0.23076923076923078,
+        "fc_badge": null,
+        "tier_level": 1
+      },
+      "Marksman": {
+        "count": 10,
+        "share": 0.7692307692307693,
+        "fc_badge": 0,
+        "tier_level": 5
+      }
+    },
+    "tier_display": "1 Infantry FC8 Lv.1.0; 1 Infantry FC6 Lv.1.0; 1 Infantry FC5 Lv.1.0; 10 Marksman Lv.5.0",
+    "t12_skill_levels": null,
+    "stats_pct": {
+      "Infantry": {
+        "Attack": 1243,
+        "Defense": 1251.5,
+        "Lethality": 417.5,
+        "Health": 373.3
+      },
+      "Lancer": {
+        "Attack": 640.7,
+        "Defense": 585.6,
+        "Lethality": 442.5,
+        "Health": 410.3
+      },
+      "Marksman": {
+        "Attack": 1699,
+        "Defense": 1683.1,
+        "Lethality": 631.9,
+        "Health": 548.9
+      }
+    },
+    "stats_capture": {
+      "attack_defense": "visible",
+      "lethality_health": "visible",
+      "notes": "All 12 displayed percentages on S0003.png read independently for this report; source column right = defender. No panel values carried from another battle."
+    },
+    "lead_heroes": {
+      "Infantry": {
+        "name": "Gatot",
+        "level": 80,
+        "stars": null
+      },
+      "Marksman": {
+        "name": "Aisling",
+        "level": 80,
+        "stars": null
+      }
+    },
+    "hero_skills": [
+      {
+        "hero": "Gatot",
+        "slot": "Skill 1",
+        "name": "Golden Guard",
+        "level": 5,
+        "effect": "Gatot commands his troops with imperial guard tactics, increasing his Infantry’s Defense by 30%.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Gatot",
+        "slot": "Skill 2",
+        "name": "King's Bestowal",
+        "level": 5,
+        "effect": "The great kings blesses Gatot’s Infantry, granting Infantry a Shield with protection equal to Attack* 30% each time they attack, for 1 turn.",
+        "triggers": 47,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Gatot",
+        "slot": "Skill 3",
+        "name": "Royal Legion",
+        "level": 5,
+        "effect": "Gatot’s formidable legion instills fear in enemies, reducing their Attack by 25%.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Aisling",
+        "slot": "Skill 1",
+        "name": "Songs of the Ancestors",
+        "level": 1,
+        "effect": "Aisling's knowledge of the tribal harmonies of nature enthrall her troops, increasing their damage dealt by 4%.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Aisling",
+        "slot": "Skill 2",
+        "name": "Rock Storm",
+        "level": 1,
+        "effect": "An expert in the use of long-range forest warfare, Aisling's Marksmen deal 30% extra damage every 3 turns while exhausted enemies are forced to reduce their damage by 6% for 1 turn.",
+        "triggers": 15,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Aisling",
+        "slot": "Skill 3",
+        "name": "Forest Fury",
+        "level": 4,
+        "effect": "Aisling embodies the fury of the forest at a distance, granting Marksman attacks 32% extra damage against all enemy troops every 3 turns.",
+        "triggers": 15,
+        "kills": 47,
+        "status": "identified"
+      }
+    ],
+    "troop_passives_active": [
+      {
+        "class": "Infantry",
+        "skill": "Master Brawler",
+        "unlock": "T1",
+        "effect": "Increases attack damage to Lancers by 10%.",
+        "applies_in_this_battle": false,
+        "reason": "Opponent has no Lancer. Applies only to group(s): [RTS]Mr Garvey: 1 Infantry T1 FC8; [RTS]A A Ron: 1 Infantry T1 FC6; [RTS]TaMouThee: 1 Infantry T1 FC5"
+      },
+      {
+        "class": "Infantry",
+        "skill": "Crystal Shield II",
+        "unlock": "FC5",
+        "effect": "37.5% chance of offsetting 36 damage (any damage category).",
+        "applies_in_this_battle": true,
+        "reason": "No class-specific opposing target required. Applies only to group(s): [RTS]Mr Garvey: 1 Infantry T1 FC8; [RTS]A A Ron: 1 Infantry T1 FC6; [RTS]TaMouThee: 1 Infantry T1 FC5"
+      },
+      {
+        "class": "Infantry",
+        "skill": "Body of Light I",
+        "unlock": "FC8",
+        "effect": "Infantry Defense +4%; extra 10% damage reduction while Crystal Shield is active.",
+        "applies_in_this_battle": true,
+        "reason": "No class-specific opposing target required. Applies only to group(s): [RTS]Mr Garvey: 1 Infantry T1 FC8"
+      },
+      {
+        "class": "Infantry",
+        "skill": "Body of Light I (reduction)",
+        "unlock": "FC8",
+        "effect": "Extra 10% damage reduction while Crystal Shield is active.",
+        "applies_in_this_battle": true,
+        "reason": "No class-specific opposing target required. Applies only to group(s): [RTS]Mr Garvey: 1 Infantry T1 FC8"
+      },
+      {
+        "class": "Marksman",
+        "skill": "Ranged Strike",
+        "unlock": "T1",
+        "effect": "Increases attack damage to Infantry by 10%.",
+        "applies_in_this_battle": true,
+        "reason": "Opponent fields Infantry. Applies only to group(s): [RTS]minimart: 10 Marksman T5 FC0"
+      }
+    ],
+    "specials": [],
+    "participants": [],
+    "joiner_flags": []
+  },
+  "notes": [
+    "Source collector ID B00020; collector title: Test5. Test ID 5.",
+    "Experimental context source: E:\\WOS\\Battle Simulator\\wos_sim\\data\\experiments\\Lab tests for the eight open gaps\\sources\\snapshots\\test_sheet.md (snapshot of wos_sim/formula_research/EXPERIMENT_GAP_TESTS_2026-10-12.md, user-supplied guide, version 3, 2026-10-17). Intended setup is context, not evidence overriding screenshots.",
+    "S-number hero badges are generation labels, not star counts. Hero level, skill level and FC troop badge are recorded separately.",
+    "All defenders are encampments per explicit user context; never relabelled city/building.",
+    "Visible dashes in skill Kills cells are normalized to zero. Missing or cropped cells remain null. Troop proc rows are not extra hero skills.",
+    "Sheet-provided skill levels retain their level source. Prior SvS max-level-5 instructions do not apply to this lab series.",
+    "Column mapping: left=attacker, right=defender; based on source swords/shield icons, not a global left-is-attacker assumption.",
+    "Alpaca belongs to Lab here, versus RTS in B00012/B00014; the exact stat panels differ and are retained.",
+    "S0002 and S0003 are repeated matching Stat Bonuses panels, not a special-bonus popup.",
+    "Troop group evidence: {\"side\":\"attacker\",\"class\":\"Infantry\",\"tier\":1,\"fc\":1,\"count\":1000,\"display\":\"Lv.1.0\",\"player\":\"[Lab]沃草泥的馬\",\"source\":\"S0002.png\",\"level_basis\":\"screenshot\"}",
+    "Captain skill evidence: {\"side\":\"defender\",\"class\":\"Infantry\",\"name\":\"Gatot\",\"hero_level\":80,\"generation_display\":\"S8\",\"stars\":null,\"source\":\"S0004.png\",\"skills\":[{\"slot\":1,\"level\":5,\"level_source\":\"sheet: EXPERIMENT_GAP_TESTS_2026-10-12.md version 3 (2026-10-17)\",\"triggers\":1,\"kills\":0,\"source\":\"S0004.png\"},{\"slot\":2,\"level\":5,\"level_source\":\"sheet: EXPERIMENT_GAP_TESTS_2026-10-12.md version 3 (2026-10-17)\",\"triggers\":47,\"kills\":0,\"source\":\"S0004.png\"},{\"slot\":3,\"level\":5,\"level_source\":\"sheet: EXPERIMENT_GAP_TESTS_2026-10-12.md version 3 (2026-10-17)\",\"triggers\":1,\"kills\":0,\"source\":\"S0004.png\"}],\"definition_source\":\"https://www.whiteoutsurvival.wiki/heroes/gatot/\",\"catalog\":\"E:\\\\WOS\\\\Battle Simulator\\\\wos_sim\\\\data\\\\skill_display\\\\hero_skills.json\"}",
+    "Captain skill evidence: {\"side\":\"defender\",\"class\":\"Marksman\",\"name\":\"Aisling\",\"hero_level\":80,\"generation_display\":\"S16\",\"stars\":null,\"source\":\"S0004.png\",\"skills\":[{\"slot\":1,\"level\":1,\"level_source\":\"sheet: EXPERIMENT_GAP_TESTS_2026-10-12.md version 3 (2026-10-17)\",\"triggers\":1,\"kills\":0,\"source\":\"S0004.png\"},{\"slot\":2,\"level\":1,\"level_source\":\"sheet: EXPERIMENT_GAP_TESTS_2026-10-12.md version 3 (2026-10-17)\",\"triggers\":15,\"kills\":0,\"source\":\"S0004.png\"},{\"slot\":3,\"level\":4,\"level_source\":\"sheet: EXPERIMENT_GAP_TESTS_2026-10-12.md version 3 (2026-10-17)\",\"triggers\":15,\"kills\":47,\"source\":\"S0004.png\"}],\"definition_source\":\"https://www.whiteoutsurvival.wiki/heroes/aisling/\",\"catalog\":\"E:\\\\WOS\\\\Battle Simulator\\\\wos_sim\\\\data\\\\skill_display\\\\hero_skills.json\"}",
+    "Troop group evidence: {\"side\":\"defender\",\"class\":\"Infantry\",\"tier\":1,\"fc\":8,\"count\":1,\"display\":\"Lv.1.0\",\"player\":\"[RTS]Mr Garvey\",\"source\":\"S0002.png\",\"level_basis\":\"sheet: standard garrison; aggregate only on this screenshot\"}",
+    "Troop group evidence: {\"side\":\"defender\",\"class\":\"Infantry\",\"tier\":1,\"fc\":6,\"count\":1,\"display\":\"Lv.1.0\",\"player\":\"[RTS]A A Ron\",\"source\":\"S0002.png\",\"level_basis\":\"sheet: standard garrison; aggregate only on this screenshot\"}",
+    "Troop group evidence: {\"side\":\"defender\",\"class\":\"Infantry\",\"tier\":1,\"fc\":5,\"count\":1,\"display\":\"Lv.1.0\",\"player\":\"[RTS]TaMouThee\",\"source\":\"S0002.png\",\"level_basis\":\"sheet: standard garrison; aggregate only on this screenshot\"}",
+    "Troop group evidence: {\"side\":\"defender\",\"class\":\"Marksman\",\"tier\":5,\"fc\":0,\"count\":10,\"display\":\"Lv.5.0\",\"player\":\"[RTS]minimart\",\"source\":\"S0002.png\",\"level_basis\":\"screenshot\"}",
+    "Full observed/context-only transcription: E:\\WOS\\Battle Simulator\\wos_sim\\data\\experiments\\Lab tests for the eight open gaps\\sources\\facts\\B00020.json. Source manifest and raw OCR: E:\\WOS\\Battle Simulator\\wos_sim\\data\\experiments\\Lab tests for the eight open gaps\\sources\\ocr\\B00020.json.",
+    "Source image hashes: [{\"path\":\"E:\\\\WOS\\\\Screeenshots\\\\Lab tests for the eight open gaps\\\\B00020 Test5\\\\S0001.png\",\"sha256\":\"38bb0675fd9f8463208f092f6f49b450e7d5fce8c3988cf1627c2187749001bf\"},{\"path\":\"E:\\\\WOS\\\\Screeenshots\\\\Lab tests for the eight open gaps\\\\B00020 Test5\\\\S0002.png\",\"sha256\":\"8db5fd786fd8318531b01373ac1ade0149b3de03c5dc45a7b4234d7ef2c9a8c7\"},{\"path\":\"E:\\\\WOS\\\\Screeenshots\\\\Lab tests for the eight open gaps\\\\B00020 Test5\\\\S0003.png\",\"sha256\":\"8db5fd786fd8318531b01373ac1ade0149b3de03c5dc45a7b4234d7ef2c9a8c7\"},{\"path\":\"E:\\\\WOS\\\\Screeenshots\\\\Lab tests for the eight open gaps\\\\B00020 Test5\\\\S0004.png\",\"sha256\":\"3bf5d0ee891ba6e982925b64baccdb32b31ed526ee7b495d84c9a2a91616ad86\"}]",
+    "Observed troop-skill row: {\"side\":\"right\",\"class\":\"Infantry\",\"name\":\"Crystal Shield II\",\"triggers\":20,\"kills\":0,\"source\":\"S0004.png\",\"row_position\":\"Gatot row 4\",\"identification_basis\":\"Matching catalog icon, separate from three Gatot skills\",\"role\":\"defender\"}",
+    "Statistics source provenance: {\"left\":{\"player\":\"[Lab]沃草泥的馬\",\"source\":\"S0001.png\",\"basis\":\"Matching Bonus Source/overview chief portrait; any cropped caption is not independently transcribed\"},\"right\":{\"player\":\"[RTS]Mr Garvey\",\"source\":\"S0001.png\",\"basis\":\"Matching Bonus Source/overview chief portrait; any cropped caption is not independently transcribed\"}}",
+    "Classification: Type 2 because chance-capable troop/hero skills are present on the field, including an undamaged side; distribution evidence only."
+  ],
+  "source_images": [
+    "E:\\WOS\\Screeenshots\\Lab tests for the eight open gaps\\B00020 Test5\\S0001.png",
+    "E:\\WOS\\Screeenshots\\Lab tests for the eight open gaps\\B00020 Test5\\S0002.png",
+    "E:\\WOS\\Screeenshots\\Lab tests for the eight open gaps\\B00020 Test5\\S0003.png",
+    "E:\\WOS\\Screeenshots\\Lab tests for the eight open gaps\\B00020 Test5\\S0004.png"
+  ],
+  "_extraction": {
+    "extracted_by": "Codex, local RapidOCR plus manual source review",
+    "timestamp": "2026-10-17",
+    "ocr_confidence": "high",
+    "manual_overrides": [
+      "All current manifest screenshots visually reviewed; source role icons, tier/FC badges and skill counts checked.",
+      "User-provided test-sheet context kept separate from observed data. Unknown skill levels and absent dates are not inferred."
+    ]
+  },
+  "_validation": {
+    "arithmetic_checks": "pass",
+    "missing": [
+      "attacker.participants (not supplied)",
+      "defender.participants (not supplied)",
+      "attacker.specials (not supplied)",
+      "defender.specials (not supplied)",
+      "defender.heroes[0].stars",
+      "defender.heroes[1].stars",
+      "attacker.state",
+      "attacker.kills",
+      "defender.composition.Infantry.fc_badge (mixed FC5,FC6,FC8, not a single value; group detail in notes)",
+      "defender.state",
+      "defender.kills",
+      "defender.lead_heroes.Infantry.stars",
+      "defender.lead_heroes.Marksman.stars"
+    ],
+    "suspicions": [
+      "Test5 intended to measure Crystal Shield, but Alpaca visibly has FC1 T1 Infantry: FC1 is below the FC3 shield unlock. No attacker troop-proc row is shown."
+    ]
+  }
+}

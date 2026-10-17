@@ -1,0 +1,10 @@
+{
+  "source": "Martin, direct chat reply on 2026-10-17",
+  "session": "Lab tests for the eight open gaps",
+  "mueller_gatot_skill_levels": [2, 2, 2],
+  "exact_answer": "Use 2/2/2 throughout this session",
+  "scope": "All Colonel Mueller Gatot occurrences in this session, including B00004. Does not assert levels for other players' Gatot.",
+  "b00019_timestamp_answer": "I'll add an uncropped overview",
+  "b00019_policy": "Retain null until a manifest-referenced uncropped overview or an explicit timestamp is actually supplied.",
+  "parallel_review_authorized": true
+}

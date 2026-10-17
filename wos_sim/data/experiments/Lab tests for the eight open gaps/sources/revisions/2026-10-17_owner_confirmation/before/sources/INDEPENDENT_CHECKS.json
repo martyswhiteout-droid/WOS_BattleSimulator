@@ -1,0 +1,222 @@
+[
+  {
+    "report_id": "B00002",
+    "canonical_file": "1A-1_AARon_v_ColonelMueller_Five_FC7_T10MM_vs_5000_T1Inf_20261017_120222_B00002.json",
+    "errors": [],
+    "warnings": [],
+    "source_images": 3,
+    "current_manifest_matches": true,
+    "hashes_verified": true,
+    "flags": 2
+  },
+  {
+    "report_id": "B00003",
+    "canonical_file": "S0-1_ColonelMueller_v_MrGarvey_Standard_NoJoiners_20261017_115558_B00003.json",
+    "errors": [],
+    "warnings": [],
+    "source_images": 5,
+    "current_manifest_matches": true,
+    "hashes_verified": true,
+    "flags": 0
+  },
+  {
+    "report_id": "B00004",
+    "canonical_file": "1B-1_ColonelMueller_v_MrGarvey_FC7_T10MM_With_AttackerGatot_20261017_120648_B00004.json",
+    "errors": [],
+    "warnings": [],
+    "source_images": 5,
+    "current_manifest_matches": true,
+    "hashes_verified": true,
+    "flags": 2
+  },
+  {
+    "report_id": "B00005",
+    "canonical_file": "1B-2_ColonelMueller_v_AARon_FC7_T11MM_No_AttackerGatot_20261017_120808_B00005.json",
+    "errors": [],
+    "warnings": [],
+    "source_images": 4,
+    "current_manifest_matches": true,
+    "hashes_verified": true,
+    "flags": 0
+  },
+  {
+    "report_id": "B00006",
+    "canonical_file": "1B-T10-NoGatot_ColonelMueller_v_AARon_FC7_T10MM_No_AttackerGatot_20261017_120912_B00006.json",
+    "errors": [],
+    "warnings": [],
+    "source_images": 5,
+    "current_manifest_matches": true,
+    "hashes_verified": true,
+    "flags": 0
+  },
+  {
+    "report_id": "B00007",
+    "canonical_file": "1C-1_Marty_v_ColonelMueller_FC10_T10Inf_One_Whale_Attacker_20261017_121535_B00007.json",
+    "errors": [],
+    "warnings": [],
+    "source_images": 3,
+    "current_manifest_matches": true,
+    "hashes_verified": true,
+    "flags": 2
+  },
+  {
+    "report_id": "B00008",
+    "canonical_file": "1C-2_Marty_v_ColonelMueller_FC10_T11Inf_One_Whale_Attacker_20261017_121643_B00008.json",
+    "errors": [],
+    "warnings": [],
+    "source_images": 3,
+    "current_manifest_matches": true,
+    "hashes_verified": true,
+    "flags": 1
+  },
+  {
+    "report_id": "B00009",
+    "canonical_file": "1C-3_Marty_v_ColonelMueller_FC10_T12Inf_One_Whale_Attacker_20261017_121749_B00009.json",
+    "errors": [],
+    "warnings": [],
+    "source_images": 3,
+    "current_manifest_matches": true,
+    "hashes_verified": true,
+    "flags": 1
+  },
+  {
+    "report_id": "B00010",
+    "canonical_file": "1D-1_Marty_v_MrGarvey_FC10_T11MM_One_Whale_Attacker_20261017_122144_B00010.json",
+    "errors": [],
+    "warnings": [],
+    "source_images": 4,
+    "current_manifest_matches": true,
+    "hashes_verified": true,
+    "flags": 4
+  },
+  {
+    "report_id": "B00011",
+    "canonical_file": "1D-2_Marty_v_MrGarvey_FC10_T12MM_One_Whale_Attacker_20261017_122557_B00011.json",
+    "errors": [],
+    "warnings": [],
+    "source_images": 4,
+    "current_manifest_matches": true,
+    "hashes_verified": true,
+    "flags": 4
+  },
+  {
+    "report_id": "B00012",
+    "canonical_file": "2-1_Alpaca_v_ColonelMueller_RoleSwap_1000_T1Inf_FC0_vs_FC1_20261017_125912_B00012.json",
+    "errors": [],
+    "warnings": [],
+    "source_images": 2,
+    "current_manifest_matches": true,
+    "hashes_verified": true,
+    "flags": 1
+  },
+  {
+    "report_id": "B00014",
+    "canonical_file": "2-2_ColonelMueller_v_Alpaca_RoleSwap_1000_T1Inf_FC0_vs_FC1_20261017_130010_B00014.json",
+    "errors": [],
+    "warnings": [],
+    "source_images": 2,
+    "current_manifest_matches": true,
+    "hashes_verified": true,
+    "flags": 1
+  },
+  {
+    "report_id": "B00015",
+    "canonical_file": "3A_ColonelMueller_v_MrGarvey_AttackerGatot_5000T1Inf_20261017_115439_B00015.json",
+    "errors": [],
+    "warnings": [],
+    "source_images": 4,
+    "current_manifest_matches": true,
+    "hashes_verified": true,
+    "flags": 2
+  },
+  {
+    "report_id": "B00016",
+    "canonical_file": "3B_ColonelMueller_v_MrGarvey_AttackerGatot_5000T1Inf_Hendrik4_20261017_123357_B00016.json",
+    "errors": [],
+    "warnings": [],
+    "source_images": 4,
+    "current_manifest_matches": true,
+    "hashes_verified": true,
+    "flags": 1
+  },
+  {
+    "report_id": "B00018",
+    "canonical_file": "3C_ColonelMueller_v_MrGarvey_AttackerGatot_2500T1Inf_20261017_123511_B00018.json",
+    "errors": [],
+    "warnings": [],
+    "source_images": 4,
+    "current_manifest_matches": true,
+    "hashes_verified": true,
+    "flags": 1
+  },
+  {
+    "report_id": "B00019",
+    "canonical_file": "4_ColonelMueller_v_MrGarvey_LethalityItem10_UNKNOWN_TIMESTAMP_B00019.json",
+    "errors": [],
+    "warnings": [],
+    "source_images": 4,
+    "current_manifest_matches": true,
+    "hashes_verified": true,
+    "flags": 1
+  },
+  {
+    "report_id": "B00020",
+    "canonical_file": "5_Alpaca_v_MrGarvey_Alpaca_FC1_T1Inf_1000_20261017_123927_B00020.json",
+    "errors": [],
+    "warnings": [],
+    "source_images": 4,
+    "current_manifest_matches": true,
+    "hashes_verified": true,
+    "flags": 1
+  },
+  {
+    "report_id": "B00021",
+    "canonical_file": "1C-1-linkedTo7_Marty_v_ColonelMueller_NoGatot_FirstHit_20261017_124353_B00021.json",
+    "errors": [],
+    "warnings": [],
+    "source_images": 4,
+    "current_manifest_matches": true,
+    "hashes_verified": true,
+    "flags": 2
+  },
+  {
+    "report_id": "B00022",
+    "canonical_file": "7_Marty_v_ColonelMueller_NoGatot_Unhealed_SecondHit_20261017_124410_B00022.json",
+    "errors": [],
+    "warnings": [],
+    "source_images": 4,
+    "current_manifest_matches": true,
+    "hashes_verified": true,
+    "flags": 2
+  },
+  {
+    "report_id": "B00024",
+    "canonical_file": "8A_ColonelMueller_v_MrGarvey_Mia3_20261017_125132_B00024.json",
+    "errors": [],
+    "warnings": [],
+    "source_images": 6,
+    "current_manifest_matches": true,
+    "hashes_verified": true,
+    "flags": 1
+  },
+  {
+    "report_id": "B00025",
+    "canonical_file": "8B_ColonelMueller_v_MrGarvey_One_Wayne4_20261017_125314_B00025.json",
+    "errors": [],
+    "warnings": [],
+    "source_images": 5,
+    "current_manifest_matches": true,
+    "hashes_verified": true,
+    "flags": 1
+  },
+  {
+    "report_id": "B00026",
+    "canonical_file": "8C_ColonelMueller_v_MrGarvey_Two_Wayne4_20261017_125541_B00026.json",
+    "errors": [],
+    "warnings": [],
+    "source_images": 5,
+    "current_manifest_matches": true,
+    "hashes_verified": true,
+    "flags": 0
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "review_date": "2026-10-17",
+  "method": "Two independently scoped parallel read-only subagent reviews, integrated and validated by the parent",
+  "mueller_gatot": {
+    "reports": ["B00002", "B00004", "B00015", "B00016", "B00018"],
+    "identity": "Gatot Lv51, generation S8",
+    "levels": [2, 2, 2],
+    "level_source": "Martin's direct session-wide confirmation",
+    "observed_s2_counts": [67, 153, 607, 502, 304],
+    "observed_s1_s3_counts": [1, 1],
+    "counter_discrepancies": [],
+    "level_2_effects": ["Infantry Defense +12%", "Attack *12% shield per Infantry attack, one turn", "Enemy Attack -10%"],
+    "retain_flags": ["B00004 attacker Gatot differs from planned no-hero setup", "B00015 occurs before the session standard"]
+  },
+  "b00019_overview": {
+    "added_file": "S0005.png",
+    "battle_date": "2026-10-17 12:56:37",
+    "clock_label": "Local Time; no UTC offset shown",
+    "matches_previous_overview": true,
+    "players": ["[Lab]Colonel Mueller", "[RTS]Mr Garvey"],
+    "troops": [5000, 13],
+    "attacker_injured_lightly_survivors": [1750, 3250, 0],
+    "defender_survivors": 13,
+    "defender_lethality_item_percent": 10,
+    "gatot_s2": 162,
+    "aisling_s2_s3": [54, 54],
+    "old_images_replaced_or_removed": false,
+    "contradictions": []
+  }
+}

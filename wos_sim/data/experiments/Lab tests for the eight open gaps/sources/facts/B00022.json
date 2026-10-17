@@ -1,0 +1,166 @@
+{
+  "report_id": "B00022",
+  "collector_title": "Test7",
+  "date": "2026-10-17 12:44:10",
+  "left_role": "defender",
+  "left_result": "defeat",
+  "overview_source": "S0001.png",
+  "stats_source": "S0003.png",
+  "left": {
+    "name": "[Lab]Colonel Müller",
+    "state": null,
+    "alliance": "Lab",
+    "coords": "X:768 Y:487",
+    "power_loss": -2367,
+    "troops": 2253,
+    "losses": 0,
+    "injured": 789,
+    "lightly_injured": 1464,
+    "survivors": 0,
+    "kills": 0,
+    "stats": {
+      "Infantry": {
+        "Attack": 189.1,
+        "Defense": 189.7,
+        "Lethality": 118.7,
+        "Health": 110.7
+      },
+      "Lancer": {
+        "Attack": 189.1,
+        "Defense": 179.2,
+        "Lethality": 112.1,
+        "Health": 104.6
+      },
+      "Marksman": {
+        "Attack": 189.1,
+        "Defense": 184.2,
+        "Lethality": 127.7,
+        "Health": 123.6
+      }
+    },
+    "groups": [
+      {
+        "class": "Infantry",
+        "tier": 1,
+        "fc": 0,
+        "count": 2253,
+        "display": "Lv.1.0",
+        "player": "[Lab]Colonel Müller",
+        "source": "S0002.png",
+        "level_basis": "screenshot"
+      }
+    ],
+    "heroes": [],
+    "participants": [
+      {
+        "player": "[Lab]Colonel Müller",
+        "is_captain": true,
+        "flag_hero": null,
+        "troops": 2253,
+        "kills": 0,
+        "power_loss": -2367,
+        "losses": 0,
+        "heroes": [],
+        "rows": [],
+        "source": "S0004.png"
+      }
+    ],
+    "specials": []
+  },
+  "right": {
+    "name": "[RFJ]童虎Marty191",
+    "state": null,
+    "alliance": "RFJ",
+    "coords": "X:769 Y:478",
+    "power_loss": 0,
+    "troops": 1,
+    "losses": 0,
+    "injured": 0,
+    "lightly_injured": 0,
+    "survivors": 1,
+    "kills": 789,
+    "stats": {
+      "Infantry": {
+        "Attack": 1598.7,
+        "Defense": 1661.2,
+        "Lethality": 1537.5,
+        "Health": 1587.1
+      },
+      "Lancer": {
+        "Attack": 1464.4,
+        "Defense": 1443.9,
+        "Lethality": 1459,
+        "Health": 1417.4
+      },
+      "Marksman": {
+        "Attack": 1462.9,
+        "Defense": 1452.4,
+        "Lethality": 1503,
+        "Health": 1451.4
+      }
+    },
+    "groups": [
+      {
+        "class": "Infantry",
+        "tier": 10,
+        "fc": 10,
+        "count": 1,
+        "display": "Lv.10.0",
+        "player": "[RFJ]童虎Marty191",
+        "source": "S0002.png",
+        "level_basis": "screenshot"
+      }
+    ],
+    "heroes": [],
+    "participants": [
+      {
+        "player": "[RFJ]童虎Marty191",
+        "is_captain": true,
+        "flag_hero": null,
+        "troops": 1,
+        "kills": 789,
+        "power_loss": 0,
+        "losses": 0,
+        "heroes": [],
+        "rows": [],
+        "source": "S0004.png"
+      }
+    ],
+    "specials": []
+  },
+  "reviewed": true,
+  "test_id": "7",
+  "change": "NoGatot_Unhealed_SecondHit",
+  "clock_side": null,
+  "clock_turns": null,
+  "troop_skill_rows": [
+    {
+      "side": "right",
+      "class": "Infantry",
+      "name": "Crystal Shield II",
+      "triggers": 445,
+      "kills": 0,
+      "source": "S0004.png",
+      "row_position": "only row under Infantry Hero: Vacant",
+      "identification_basis": "Crystal Shield catalog icon; not a Gatot clock"
+    }
+  ],
+  "joiners": [],
+  "stats_sources": {},
+  "missing": [
+    "left.specials (no popup)",
+    "right.specials (no popup)",
+    "clock_turns (Gatot absent)",
+    "left.participants[0].rows (collapsed)",
+    "right.participants[0].rows (collapsed)"
+  ],
+  "flags": [
+    "Actual Skill Details explicitly say Infantry Hero: Vacant on BOTH sides, whereas Test7 sheet expected whale Gatot. No Gatot turn clock is available."
+  ],
+  "notes": [
+    "S0002/S0003 repeat Stat Bonuses; no special popup. Do not carry B00021 popup values as independently observed.",
+    "The only skill row is a stochastic Crystal Shield troop counter. It must not be treated as turns.",
+    "B00021 at 12:43:53 ends with 2253 Mueller survivors; B00022 at 12:44:10 starts with exactly 2253 troops. The source interval is 17 seconds.",
+    "No hero skills on either side are recorded because both slots are visibly vacant."
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "canonical_reports": 22,
+  "type1_reports": 2,
+  "type2_reports": 20,
+  "source_images": 88,
+  "stat_values": 528,
+  "source_manifests_current": true,
+  "source_hashes_verified": true,
+  "all_casualty_arithmetic_pass": true,
+  "canonical_errors": 0,
+  "canonical_warnings": 0,
+  "table_count": 14,
+  "table_rows_verified": {
+    "REPORT_INDEX": 22,
+    "SIDE_TOTALS": 44,
+    "STATS": 132,
+    "SKILLS": 108,
+    "JOINERS": 5,
+    "PARTICIPANTS": 39,
+    "PARTICIPANT_CLASS_ROWS": 15,
+    "TROOP_GROUPS": 86,
+    "TROOP_SKILL_COUNTERS": 31,
+    "SPECIAL_BONUSES": 44,
+    "EXPERIMENT_CHANGES": 42,
+    "FLAGS": 29,
+    "NULL_FIELDS": 275,
+    "SOURCE_IMAGES": 88
+  },
+  "captain_skill_values_match_transcription": true,
+  "output_folder": "E:\\WOS\\Battle Simulator\\wos_sim\\data\\experiments\\Lab tests for the eight open gaps",
+  "revision": "2026-10-17_owner_confirmation",
+  "updated_reports": [
+    "B00002",
+    "B00004",
+    "B00015",
+    "B00016",
+    "B00018",
+    "B00019"
+  ],
+  "mueller_gatot_confirmed_occurrences": 5,
+  "b00019_battle_date": "2026-10-17 12:56:37",
+  "prior_versions_preserved": true,
+  "revision_corpus_before": 304,
+  "revision_corpus_after": 304,
+  "existing_corpus_rows_unchanged": true,
+  "new_type1_collector_ids": [
+    "B00012",
+    "B00014"
+  ],
+  "type2_batch_reports_excluded": 20,
+  "simulator_mechanics_changed": false,
+  "parallel_reviews_completed": 2
+}

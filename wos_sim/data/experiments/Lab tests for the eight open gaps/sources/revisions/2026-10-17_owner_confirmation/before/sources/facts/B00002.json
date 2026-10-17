@@ -1,0 +1,185 @@
+{
+  "report_id": "B00002",
+  "collector_title": "Test1A",
+  "date": "2026-10-17 12:02:22",
+  "left_role": "attacker",
+  "left_result": "defeat",
+  "overview_source": "S0001.png",
+  "stats_source": "S0002.png",
+  "left": {
+    "name": "[Lab]A A Ron",
+    "state": null,
+    "alliance": "Lab",
+    "coords": "X:764 Y:481",
+    "power_loss": -208,
+    "troops": 5,
+    "losses": 0,
+    "injured": 2,
+    "lightly_injured": 3,
+    "survivors": 0,
+    "kills": null,
+    "stats": {
+      "Infantry": {
+        "Attack": 536.2,
+        "Defense": 488.4,
+        "Lethality": 397,
+        "Health": 360.2
+      },
+      "Lancer": {
+        "Attack": 569.8,
+        "Defense": 506,
+        "Lethality": 410.9,
+        "Health": 366
+      },
+      "Marksman": {
+        "Attack": 644.8,
+        "Defense": 554,
+        "Lethality": 479.7,
+        "Health": 414.3
+      }
+    },
+    "groups": [
+      {
+        "class": "Marksman",
+        "tier": 10,
+        "fc": 7,
+        "count": 5,
+        "display": "Lv.10.0",
+        "player": "[Lab]A A Ron",
+        "source": "S0002.png",
+        "level_basis": "screenshot"
+      }
+    ],
+    "heroes": [],
+    "participants": [],
+    "specials": []
+  },
+  "right": {
+    "name": "[RTS]Colonel Müller",
+    "state": null,
+    "alliance": "RTS",
+    "coords": "X:768 Y:487",
+    "power_loss": -123,
+    "troops": 5000,
+    "losses": 0,
+    "injured": 41,
+    "lightly_injured": 74,
+    "survivors": 4885,
+    "kills": null,
+    "stats": {
+      "Infantry": {
+        "Attack": 491,
+        "Defense": 484.7,
+        "Lethality": 112,
+        "Health": 108.7
+      },
+      "Lancer": {
+        "Attack": 189.1,
+        "Defense": 172.2,
+        "Lethality": 105.3,
+        "Health": 102.6
+      },
+      "Marksman": {
+        "Attack": 189.1,
+        "Defense": 177.2,
+        "Lethality": 121.2,
+        "Health": 118.6
+      }
+    },
+    "groups": [
+      {
+        "class": "Infantry",
+        "tier": 1,
+        "fc": 0,
+        "count": 5000,
+        "display": "Lv.1.0",
+        "player": "[RTS]Colonel Müller",
+        "source": "S0002.png",
+        "level_basis": "screenshot"
+      }
+    ],
+    "heroes": [
+      {
+        "class": "Infantry",
+        "name": "Gatot",
+        "hero_level": 51,
+        "generation_display": "S8",
+        "stars": null,
+        "source": "S0003.png",
+        "skills": [
+          {
+            "slot": 1,
+            "level": 2,
+            "level_source": "sheet: EXPERIMENT_GAP_TESTS_2026-10-12.md version 3 (2026-10-17)",
+            "triggers": 1,
+            "kills": 0,
+            "source": "S0003.png"
+          },
+          {
+            "slot": 2,
+            "level": 2,
+            "level_source": "sheet: EXPERIMENT_GAP_TESTS_2026-10-12.md version 3 (2026-10-17)",
+            "triggers": 67,
+            "kills": 0,
+            "source": "S0003.png"
+          },
+          {
+            "slot": 3,
+            "level": 2,
+            "level_source": "sheet: EXPERIMENT_GAP_TESTS_2026-10-12.md version 3 (2026-10-17)",
+            "triggers": 1,
+            "kills": 0,
+            "source": "S0003.png"
+          }
+        ]
+      }
+    ],
+    "participants": [],
+    "specials": []
+  },
+  "reviewed": true,
+  "test_id": "1A-1",
+  "change": "Five_FC7_T10MM_vs_5000_T1Inf",
+  "clock_side": "right",
+  "clock_turns": 67,
+  "troop_skill_rows": [
+    {
+      "side": "left",
+      "class": "Marksman",
+      "name": "Volley",
+      "triggers": 5,
+      "kills": 0,
+      "source": "S0003.png",
+      "row_position": 1,
+      "identification_basis": "Visible catalog icon in vacant Marksman block; FC7 unlock tier."
+    },
+    {
+      "side": "left",
+      "class": "Marksman",
+      "name": "Crystal Gunpowder II",
+      "triggers": 17,
+      "kills": 5,
+      "source": "S0003.png",
+      "row_position": 2,
+      "identification_basis": "Visible catalog icon in vacant Marksman block; FC7 unlock tier."
+    }
+  ],
+  "joiners": [],
+  "stats_sources": {},
+  "missing": [
+    "left.participants (attacker header clipped at image bottom)",
+    "right.participants (not shown)",
+    "right.heroes[0].stars",
+    "left.specials (no popup)",
+    "right.specials (no popup)"
+  ],
+  "flags": [
+    "Mueller Gatot skill level 1: sheet says 2, older user context said 3; pending current-session confirmation."
+  ],
+  "notes": [
+    "Attacker T10 Marksman badge is visibly FC7, not ordinary T10.",
+    "Both Marksman captain slots are vacant; Volley and Crystal Gunpowder are troop rows, not hero skills.",
+    "Gatot levels 2/2/2 are from the test sheet; a direct user clarification is pending because older batches used 3/2/2.",
+    "Muller sustained 41 injured and 74 lightly injured; this requested measurement is not replaced by an assumed undamaged side."
+  ]
+}

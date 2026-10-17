@@ -1,0 +1,75 @@
+=== TYPE1_CORPUS build summary ===
+Total rows: 304
+
+Per-folder counts:
+  NanoMart                         70
+  Lab Rat                          50
+  MuellerAlpaca                    32
+  FarSeerGatot_v3                  18
+  MuellerAlpaca_Gatot_2v2          16
+  MuellerAlpaca_Gatot_v4           15
+  ENIF                             12
+  Lethality_Attack_Joiners_2026-10-07 12
+  Health_Eleanora_Patrick_2026-10-01 11
+  ArmyScale_FullPanel_2026-07      10
+  Norah_Ahmose_2026-09-29          10
+  PvPLadder_v9_2026-07-04          10
+  MuellerAlpaca_Gatot_v5           9
+  Meuller_Alpaca_v5_8_Battle       8
+  Vulcanus_TrueStrike_2026-10-01   6
+  Gwen_TargetDT_2026-10-08         5
+  AlpacaGatot_FC1_T6_LanMM         4
+  Ahmose_ViperFormation_2026-10-02 3
+  Lab tests for the eight open gaps 2
+  legacy                           1
+
+Determinism counts:
+  clean                    185
+  vulcanus_deterministic   101
+  gordon_deterministic     17
+  legacy_unverified        1
+
+Matchup coverage (winner class -> loser class):
+  Infantry   -> Infantry   208
+  Infantry   -> Marksman   29
+  Infantry   -> Lancer     29
+  Marksman   -> Infantry   14
+  Lancer     -> Marksman   7
+  Lancer     -> Lancer     6
+  Lancer     -> Infantry   5
+  Marksman   -> Marksman   4
+  Marksman   -> Lancer     1
+
+Same-class Infantry mirrors (winner T -> loser T):
+  T1 -> T1   98
+  T1 -> T10   1
+  T1 -> T2   1
+  T1 -> T3   1
+  T1 -> T4   1
+  T1 -> T5   1
+  T1 -> T6   1
+  T1 -> T7   2
+  T1 -> T8   1
+  T1 -> T9   1
+  T10 -> T7   10
+  T10 -> T9   11
+  T2 -> T1   3
+  T2 -> T2   1
+  T3 -> T1   9
+  T3 -> T2   1
+  T3 -> T3   1
+  T4 -> T1   2
+  T4 -> T2   1
+  T5 -> T1   2
+  T5 -> T2   1
+  T6 -> T1   19
+  T6 -> T2   2
+  T6 -> T6   17
+  T7 -> T1   20
+
+AMBIGUITIES (1):
+  corrections: match_basename_prefix matched 0 rows: NanoMart_1v1_T1LanvT1Inf_SeoYoonlvl3_Vulcanus
+
+Wrote E:\WOS\Battle Simulator\wos_sim\data\experiments\_corpus\TYPE1_CORPUS.json
+Wrote E:\WOS\Battle Simulator\wos_sim\data\experiments\_corpus\TYPE1_CORPUS.md
+

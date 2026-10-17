@@ -1,0 +1,74 @@
+{
+  "collector_schema_version": 1,
+  "kind": "screenshot_collection_metadata_not_canonical_battle_json",
+  "report_id": "B00024",
+  "title": "Test8a",
+  "title_extraction": null,
+  "created_at": "2026-10-17T05:31:55.929Z",
+  "saved_at": "2026-10-17T05:32:36.548Z",
+  "next_image_serial": 7,
+  "user_authored_comments": "",
+  "user_authored_processing_instructions": "",
+  "screenshots": [
+    {
+      "id": "S0001",
+      "file": "S0001.png",
+      "extension": "png",
+      "order": 1,
+      "width": 469,
+      "height": 751,
+      "sha256": "28e55a98c2ca88ab697a265f00c891c9b8dea3f6cefbe4fa291e28bbc0de6b9c",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0002",
+      "file": "S0002.png",
+      "extension": "png",
+      "order": 2,
+      "width": 469,
+      "height": 751,
+      "sha256": "a8b007682f036c22a3f7487bc14f1d7149475a6cd162563252c937440c6f437d",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0003",
+      "file": "S0003.png",
+      "extension": "png",
+      "order": 3,
+      "width": 469,
+      "height": 751,
+      "sha256": "df7c9f706d6ae4fb0e227c75468f0e0e347a4d4eca02b3db506ded4d55f62dca",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0004",
+      "file": "S0004.png",
+      "extension": "png",
+      "order": 4,
+      "width": 469,
+      "height": 751,
+      "sha256": "4dfc0b2df04f0d7dcc1f7e166fb53a276978916620d693d31182f5894efc94ba",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0005",
+      "file": "S0005.png",
+      "extension": "png",
+      "order": 5,
+      "width": 469,
+      "height": 751,
+      "sha256": "939420302145ed9366534e15781c0c5143be25258f8f6a3f25baaa8a73ec287e",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0006",
+      "file": "S0006.png",
+      "extension": "png",
+      "order": 6,
+      "width": 469,
+      "height": 751,
+      "sha256": "b5dc4c0bb8725dd4845d5174cf3f00bc8260414f9c0da3e98df04fb36c3f558f",
+      "user_authored_anecdote": ""
+    }
+  ]
+}

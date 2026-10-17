@@ -1,0 +1,41 @@
+{
+  "canonical_reports": 22,
+  "type1_reports": 2,
+  "type2_reports": 20,
+  "source_images": 87,
+  "stat_values": 528,
+  "source_manifests_current": true,
+  "source_hashes_verified": true,
+  "all_casualty_arithmetic_pass": true,
+  "canonical_errors": 0,
+  "canonical_warnings": 0,
+  "table_count": 14,
+  "table_rows_verified": {
+    "REPORT_INDEX": 22,
+    "SIDE_TOTALS": 44,
+    "STATS": 132,
+    "SKILLS": 108,
+    "JOINERS": 5,
+    "PARTICIPANTS": 39,
+    "PARTICIPANT_CLASS_ROWS": 15,
+    "TROOP_GROUPS": 86,
+    "TROOP_SKILL_COUNTERS": 31,
+    "SPECIAL_BONUSES": 44,
+    "EXPERIMENT_CHANGES": 42,
+    "FLAGS": 30,
+    "NULL_FIELDS": 282,
+    "SOURCE_IMAGES": 87
+  },
+  "captain_skill_values_match_transcription": true,
+  "output_folder": "E:\\WOS\\Battle Simulator\\wos_sim\\data\\experiments\\Lab tests for the eight open gaps",
+  "existing_reports_overwritten": false,
+  "corpus_before": 302,
+  "corpus_after": 304,
+  "existing_corpus_rows_unchanged": true,
+  "new_type1_collector_ids": [
+    "B00012",
+    "B00014"
+  ],
+  "new_type2_excluded_from_rows": 20,
+  "simulator_mechanics_changed": false
+}

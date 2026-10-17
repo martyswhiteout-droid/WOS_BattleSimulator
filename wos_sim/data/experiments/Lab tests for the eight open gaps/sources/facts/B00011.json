@@ -1,0 +1,372 @@
+{
+  "report_id": "B00011",
+  "collector_title": "Test1D T12",
+  "date": "2026-10-17 12:25:57",
+  "left_role": "defender",
+  "left_result": "victory",
+  "overview_source": "S0001.png",
+  "stats_source": "S0002.png",
+  "left": {
+    "name": "[RTS]Mr Garvey",
+    "state": null,
+    "alliance": "RTS",
+    "coords": "X:769 Y:485",
+    "power_loss": -52,
+    "troops": 13,
+    "losses": 0,
+    "injured": 6,
+    "lightly_injured": 4,
+    "survivors": 3,
+    "kills": null,
+    "stats": {
+      "Infantry": {
+        "Attack": 1243,
+        "Defense": 1251.5,
+        "Lethality": 409.8,
+        "Health": 373.3
+      },
+      "Lancer": {
+        "Attack": 640.7,
+        "Defense": 585.6,
+        "Lethality": 434.5,
+        "Health": 410.3
+      },
+      "Marksman": {
+        "Attack": 1699,
+        "Defense": 1683.1,
+        "Lethality": 621.1,
+        "Health": 548.9
+      }
+    },
+    "groups": [
+      {
+        "class": "Infantry",
+        "tier": 1,
+        "fc": 8,
+        "count": 1,
+        "display": "Lv.1.0",
+        "player": "[RTS]Mr Garvey",
+        "source": "S0002.png",
+        "level_basis": "sheet: standard garrison; aggregate 3 Infantry visible"
+      },
+      {
+        "class": "Infantry",
+        "tier": 1,
+        "fc": 6,
+        "count": 1,
+        "display": "Lv.1.0",
+        "player": "[RTS]A A Ron",
+        "source": "S0002.png",
+        "level_basis": "sheet: standard garrison; aggregate 3 Infantry visible"
+      },
+      {
+        "class": "Infantry",
+        "tier": 1,
+        "fc": 5,
+        "count": 1,
+        "display": "Lv.1.0",
+        "player": "[RTS]TaMouThee",
+        "source": "S0002.png",
+        "level_basis": "sheet: standard garrison; aggregate 3 Infantry visible"
+      },
+      {
+        "class": "Marksman",
+        "tier": 5,
+        "fc": 0,
+        "count": 10,
+        "display": "Lv.5.0",
+        "player": "[RTS]minimart",
+        "source": "S0002.png",
+        "level_basis": "screenshot"
+      }
+    ],
+    "heroes": [
+      {
+        "class": "Infantry",
+        "name": "Gatot",
+        "hero_level": 80,
+        "generation_display": "S8",
+        "stars": null,
+        "source": "S0004.png",
+        "skills": [
+          {
+            "slot": 1,
+            "level": 5,
+            "level_source": "sheet: EXPERIMENT_GAP_TESTS_2026-10-12.md version 3 (2026-10-17)",
+            "triggers": 1,
+            "kills": 0,
+            "source": "S0004.png"
+          },
+          {
+            "slot": 2,
+            "level": 5,
+            "level_source": "sheet: EXPERIMENT_GAP_TESTS_2026-10-12.md version 3 (2026-10-17)",
+            "triggers": 24,
+            "kills": 0,
+            "source": "S0004.png"
+          },
+          {
+            "slot": 3,
+            "level": 5,
+            "level_source": "sheet: EXPERIMENT_GAP_TESTS_2026-10-12.md version 3 (2026-10-17)",
+            "triggers": 1,
+            "kills": 0,
+            "source": "S0004.png"
+          }
+        ]
+      },
+      {
+        "class": "Marksman",
+        "name": "Aisling",
+        "hero_level": 80,
+        "generation_display": "S16",
+        "stars": null,
+        "source": "S0004.png",
+        "skills": [
+          {
+            "slot": 1,
+            "level": 1,
+            "level_source": "sheet: EXPERIMENT_GAP_TESTS_2026-10-12.md version 3 (2026-10-17)",
+            "triggers": 1,
+            "kills": 0,
+            "source": "S0004.png"
+          },
+          {
+            "slot": 2,
+            "level": 1,
+            "level_source": "sheet: EXPERIMENT_GAP_TESTS_2026-10-12.md version 3 (2026-10-17)",
+            "triggers": 11,
+            "kills": 0,
+            "source": "S0004.png"
+          },
+          {
+            "slot": 3,
+            "level": 4,
+            "level_source": "sheet: EXPERIMENT_GAP_TESTS_2026-10-12.md version 3 (2026-10-17)",
+            "triggers": 11,
+            "kills": 0,
+            "source": "S0004.png"
+          }
+        ]
+      }
+    ],
+    "participants": [],
+    "specials": [
+      {
+        "label": "Defender Troops' Defense",
+        "value": 5,
+        "source_kind": null,
+        "stat": "Defense",
+        "applies_to": "own",
+        "source": "S0003.png"
+      },
+      {
+        "label": "Appointment-based Troop's Attack",
+        "value": 0,
+        "source_kind": "appointment",
+        "stat": "Attack",
+        "applies_to": "own",
+        "source": "S0003.png"
+      },
+      {
+        "label": "Appointment-based Troop's Defense",
+        "value": 0,
+        "source_kind": "appointment",
+        "stat": "Defense",
+        "applies_to": "own",
+        "source": "S0003.png"
+      },
+      {
+        "label": "Appointment-based Troop's Lethality",
+        "value": 0,
+        "source_kind": "appointment",
+        "stat": "Lethality",
+        "applies_to": "own",
+        "source": "S0003.png"
+      },
+      {
+        "label": "Appointment-based Troop's Health",
+        "value": 0,
+        "source_kind": "appointment",
+        "stat": "Health",
+        "applies_to": "own",
+        "source": "S0003.png"
+      },
+      {
+        "label": "Enemy Lethality Penalty (Expert Skill)",
+        "value": 0,
+        "source_kind": null,
+        "stat": "Lethality",
+        "applies_to": "enemy",
+        "source": "S0003.png"
+      }
+    ]
+  },
+  "right": {
+    "name": "[RFJ]童虎Marty191",
+    "state": null,
+    "alliance": "RFJ",
+    "coords": "X:769 Y:478",
+    "power_loss": -178,
+    "troops": 1,
+    "losses": 0,
+    "injured": 1,
+    "lightly_injured": 0,
+    "survivors": 0,
+    "kills": null,
+    "stats": {
+      "Infantry": {
+        "Attack": 1598.7,
+        "Defense": 1661.2,
+        "Lethality": 1537.5,
+        "Health": 1587.1
+      },
+      "Lancer": {
+        "Attack": 1464.4,
+        "Defense": 1443.9,
+        "Lethality": 1459,
+        "Health": 1417.4
+      },
+      "Marksman": {
+        "Attack": 1462.9,
+        "Defense": 1452.4,
+        "Lethality": 1503,
+        "Health": 1451.4
+      }
+    },
+    "groups": [
+      {
+        "class": "Marksman",
+        "tier": 12,
+        "fc": 10,
+        "count": 1,
+        "display": "Lv.12.0",
+        "player": "[RFJ]童虎Marty191",
+        "source": "S0002.png",
+        "level_basis": "screenshot"
+      }
+    ],
+    "heroes": [],
+    "participants": [],
+    "specials": [
+      {
+        "label": "Defender Troops' Defense",
+        "value": 0,
+        "source_kind": null,
+        "stat": "Defense",
+        "applies_to": "own",
+        "source": "S0003.png"
+      },
+      {
+        "label": "Appointment-based Troop's Attack",
+        "value": 7.5,
+        "source_kind": "appointment",
+        "stat": "Attack",
+        "applies_to": "own",
+        "source": "S0003.png"
+      },
+      {
+        "label": "Appointment-based Troop's Defense",
+        "value": 7.5,
+        "source_kind": "appointment",
+        "stat": "Defense",
+        "applies_to": "own",
+        "source": "S0003.png"
+      },
+      {
+        "label": "Appointment-based Troop's Lethality",
+        "value": 7.5,
+        "source_kind": "appointment",
+        "stat": "Lethality",
+        "applies_to": "own",
+        "source": "S0003.png"
+      },
+      {
+        "label": "Appointment-based Troop's Health",
+        "value": 7.5,
+        "source_kind": "appointment",
+        "stat": "Health",
+        "applies_to": "own",
+        "source": "S0003.png"
+      },
+      {
+        "label": "Enemy Lethality Penalty (Expert Skill)",
+        "value": -1.5,
+        "source_kind": null,
+        "stat": "Lethality",
+        "applies_to": "enemy",
+        "source": "S0003.png"
+      }
+    ],
+    "t12_skill_levels": {
+      "indomitable_wall": null,
+      "meridian_phalanx": null,
+      "starfire": 3
+    }
+  },
+  "reviewed": true,
+  "test_id": "1D-2",
+  "change": "FC10_T12MM_One_Whale_Attacker",
+  "clock_side": "left",
+  "clock_turns": 24,
+  "troop_skill_rows": [
+    {
+      "side": "left",
+      "class": "Infantry",
+      "name": "Crystal Shield II",
+      "triggers": 13,
+      "kills": 0,
+      "source": "S0004.png",
+      "row_position": "Gatot row 4",
+      "identification_basis": "Visible Crystal Shield icon"
+    },
+    {
+      "side": "right",
+      "class": "Marksman",
+      "name": "Volley",
+      "triggers": 3,
+      "kills": 0,
+      "source": "S0004.png",
+      "row_position": 1,
+      "identification_basis": "Visible matching troop skill icon, not a vacant captain hero skill"
+    },
+    {
+      "side": "right",
+      "class": "Marksman",
+      "name": "Crystal Gunpowder II",
+      "triggers": 7,
+      "kills": 1,
+      "source": "S0004.png",
+      "row_position": 2,
+      "identification_basis": "Visible matching troop skill icon, not a vacant captain hero skill"
+    },
+    {
+      "side": "right",
+      "class": "Marksman",
+      "name": "Starfire",
+      "triggers": 1,
+      "kills": 0,
+      "source": "S0004.png",
+      "row_position": "vacant Marksman block row 3",
+      "identification_basis": "T12 Starfire icon, comparison S0002 displays Lv.3"
+    }
+  ],
+  "joiners": [],
+  "stats_sources": {},
+  "missing": [
+    "left.participants (not supplied)",
+    "right.participants (not supplied)",
+    "left.heroes[0].stars",
+    "left.heroes[1].stars"
+  ],
+  "flags": [
+    "Safety stop failed: defender was expected to take zero injured, but shows 6.",
+    "Clock discrepancy: Gatot S2=24, Aisling S2/S3=11/11; floor(24/3)=8. The Gatot counter may not cover the full battle after Infantry is depleted."
+  ],
+  "notes": [
+    "Actual one-whale-Marksman march has no heroes. Source report retained despite the safety-stop criterion.",
+    "Special popup shows attacker appointment buffs +7.5% and enemy Lethality penalty -1.5%; defender Lethality panels differ from baseline and must not be copied.",
+    "Expert is not a canonical source enum; exact label retained with source null. Generic Defender Defense does not prove item or widget origin.",
+    "Aisling rows are actual counts; not forced to agree with Gatot or used to silently change the recorded clock gauge."
+  ]
+}

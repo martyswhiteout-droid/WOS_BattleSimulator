@@ -1,0 +1,64 @@
+{
+  "collector_schema_version": 1,
+  "kind": "screenshot_collection_metadata_not_canonical_battle_json",
+  "report_id": "B00003",
+  "title": "The standard battle",
+  "title_extraction": null,
+  "created_at": "2026-10-17T05:09:14.677Z",
+  "saved_at": "2026-10-17T05:10:56.586Z",
+  "next_image_serial": 6,
+  "user_authored_comments": "",
+  "user_authored_processing_instructions": "",
+  "screenshots": [
+    {
+      "id": "S0001",
+      "file": "S0001.png",
+      "extension": "png",
+      "order": 1,
+      "width": 469,
+      "height": 751,
+      "sha256": "baab97ad3d2c93730a3f080a8f426abf216490839d4b91404d8579364f92dbb4",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0002",
+      "file": "S0002.png",
+      "extension": "png",
+      "order": 2,
+      "width": 469,
+      "height": 751,
+      "sha256": "f9e03a5dc5ab77a1d786b30899e30bc88d11323090d589e74fbdb2c4cdad9717",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0003",
+      "file": "S0003.png",
+      "extension": "png",
+      "order": 3,
+      "width": 469,
+      "height": 751,
+      "sha256": "3b98bb0ce50089488d860911f887a70e06cae8da0b9d259ee716d4835e6ae474",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0004",
+      "file": "S0004.png",
+      "extension": "png",
+      "order": 4,
+      "width": 469,
+      "height": 751,
+      "sha256": "b5f7214838c72a44bf529bedff75793ad870ad31ac1749b672e33f3b1dc6d5ab",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0005",
+      "file": "S0005.png",
+      "extension": "png",
+      "order": 5,
+      "width": 469,
+      "height": 751,
+      "sha256": "91f6a9ddb39b426c0ec064c9cba13d6b5df8d72e3d5188894812c84f2e9fd4eb",
+      "user_authored_anecdote": ""
+    }
+  ]
+}

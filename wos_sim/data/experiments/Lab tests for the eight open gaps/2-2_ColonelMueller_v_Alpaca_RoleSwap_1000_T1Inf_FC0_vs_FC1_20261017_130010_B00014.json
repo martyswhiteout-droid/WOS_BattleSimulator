@@ -1,0 +1,176 @@
+{
+  "schema_version": 2,
+  "_type": "mirror_encampment",
+  "type": 1,
+  "battle_date": "2026-10-17 13:00:10",
+  "recommended_filename": "2-2_ColonelMueller_v_Alpaca_RoleSwap_1000_T1Inf_FC0_vs_FC1_20261017_130010_B00014.json",
+  "setup": "2-2 RoleSwap_1000_T1Inf_FC0_vs_FC1: 1000 attacker troops vs 1000 encampment defenders.",
+  "outcome": {
+    "winner": "attacker",
+    "attacker_result": "victory",
+    "defender_result": "defeat"
+  },
+  "turn_inference": null,
+  "attacker": {
+    "name": "[Lab]Colonel Müller",
+    "state": null,
+    "alliance": "Lab",
+    "coords": "X:768 Y:487",
+    "role": "attacker",
+    "power_loss": -879,
+    "troops": 1000,
+    "losses": 0,
+    "injured": 293,
+    "lightly_injured": 543,
+    "survivors": 164,
+    "kills": null,
+    "deployed_class": "Infantry",
+    "tier_display": "Lv.1.0",
+    "t12_skill_levels": null,
+    "stats_pct": {
+      "Infantry": {
+        "Attack": 189.1,
+        "Defense": 189.7,
+        "Lethality": 122,
+        "Health": 110.7
+      },
+      "Lancer": {
+        "Attack": 189.1,
+        "Defense": 179.2,
+        "Lethality": 115.3,
+        "Health": 104.6
+      },
+      "Marksman": {
+        "Attack": 189.1,
+        "Defense": 184.2,
+        "Lethality": 131.2,
+        "Health": 123.6
+      }
+    },
+    "stats_capture": {
+      "attack_defense": "visible",
+      "lethality_health": "visible",
+      "notes": "All 12 displayed percentages on S0002.png read independently for this report; source column left = attacker. No panel values carried from another battle."
+    },
+    "lead_heroes": null,
+    "hero_skills": [],
+    "troop_passives_active": [
+      {
+        "class": "Infantry",
+        "skill": "Master Brawler",
+        "unlock": "T1",
+        "effect": "Increases attack damage to Lancers by 10%.",
+        "applies_in_this_battle": false,
+        "reason": "Opponent has no Lancer. Applies only to group(s): [Lab]Colonel Müller: 1000 Infantry T1 FC0"
+      }
+    ],
+    "specials": [],
+    "participants": [],
+    "joiner_flags": []
+  },
+  "defender": {
+    "name": "[RTS]沃草泥的馬",
+    "state": null,
+    "alliance": "RTS",
+    "coords": "X:765 Y:483",
+    "role": "encampment",
+    "power_loss": -1050,
+    "troops": 1000,
+    "losses": 0,
+    "injured": 350,
+    "lightly_injured": 650,
+    "survivors": 0,
+    "kills": null,
+    "deployed_class": "Infantry",
+    "tier_display": "FC1 Lv.1.0",
+    "t12_skill_levels": null,
+    "stats_pct": {
+      "Infantry": {
+        "Attack": 186.2,
+        "Defense": 172,
+        "Lethality": 109.7,
+        "Health": 109.3
+      },
+      "Lancer": {
+        "Attack": 192.7,
+        "Defense": 166,
+        "Lethality": 135.5,
+        "Health": 134.1
+      },
+      "Marksman": {
+        "Attack": 186.2,
+        "Defense": 169,
+        "Lethality": 129.1,
+        "Health": 129
+      }
+    },
+    "stats_capture": {
+      "attack_defense": "visible",
+      "lethality_health": "visible",
+      "notes": "All 12 displayed percentages on S0002.png read independently for this report; source column right = defender. No panel values carried from another battle."
+    },
+    "lead_heroes": null,
+    "hero_skills": [],
+    "troop_passives_active": [
+      {
+        "class": "Infantry",
+        "skill": "Master Brawler",
+        "unlock": "T1",
+        "effect": "Increases attack damage to Lancers by 10%.",
+        "applies_in_this_battle": false,
+        "reason": "Opponent has no Lancer. Applies only to group(s): [RTS]沃草泥的馬: 1000 Infantry T1 FC1"
+      }
+    ],
+    "specials": [],
+    "participants": [],
+    "joiner_flags": []
+  },
+  "notes": [
+    "Source collector ID B00014; collector title: Test2b. Test ID 2-2.",
+    "Experimental context source: E:\\WOS\\Battle Simulator\\wos_sim\\data\\experiments\\Lab tests for the eight open gaps\\sources\\snapshots\\test_sheet.md (snapshot of wos_sim/formula_research/EXPERIMENT_GAP_TESTS_2026-10-12.md, user-supplied guide, version 3, 2026-10-17). Intended setup is context, not evidence overriding screenshots.",
+    "S-number hero badges are generation labels, not star counts. Hero level, skill level and FC troop badge are recorded separately.",
+    "All defenders are encampments per explicit user context; never relabelled city/building.",
+    "Visible dashes in skill Kills cells are normalized to zero. Missing or cropped cells remain null. Troop proc rows are not extra hero skills.",
+    "Sheet-provided skill levels retain their level source. Prior SvS max-level-5 instructions do not apply to this lab series.",
+    "Column mapping: left=attacker, right=defender; based on source swords/shield icons, not a global left-is-attacker assumption.",
+    "Both sides have no heroes according to the explicitly supplied Test 2 sheet context; no turn clock is expected.",
+    "Alpaca badge is FC1, not ordinary T1 and not a chance-proc FC3+ troop.",
+    "Date/time visually verified from source header; no date inferred from current day or other reports.",
+    "Troop group evidence: {\"side\":\"attacker\",\"class\":\"Infantry\",\"tier\":1,\"fc\":0,\"count\":1000,\"display\":\"Lv.1.0\",\"player\":\"[Lab]Colonel Müller\",\"source\":\"S0002.png\",\"level_basis\":\"screenshot\"}",
+    "Troop group evidence: {\"side\":\"defender\",\"class\":\"Infantry\",\"tier\":1,\"fc\":1,\"count\":1000,\"display\":\"Lv.1.0\",\"player\":\"[RTS]沃草泥的馬\",\"source\":\"S0002.png\",\"level_basis\":\"screenshot\"}",
+    "Full observed/context-only transcription: E:\\WOS\\Battle Simulator\\wos_sim\\data\\experiments\\Lab tests for the eight open gaps\\sources\\facts\\B00014.json. Source manifest and raw OCR: E:\\WOS\\Battle Simulator\\wos_sim\\data\\experiments\\Lab tests for the eight open gaps\\sources\\ocr\\B00014.json.",
+    "Source image hashes: [{\"path\":\"E:\\\\WOS\\\\Screeenshots\\\\Lab tests for the eight open gaps\\\\B00014 Test2b\\\\S0001.png\",\"sha256\":\"38cb6a595dba12dba97943e8e8be37cc60b95386d1e47c62f752fdb7deed768c\"},{\"path\":\"E:\\\\WOS\\\\Screeenshots\\\\Lab tests for the eight open gaps\\\\B00014 Test2b\\\\S0002.png\",\"sha256\":\"370071824e5123d23d0e94f55dd7eea49d1cddbe8650a9e19b3ec713d013fd6a\"}]",
+    "Statistics source provenance: {\"left\":{\"player\":\"[Lab]Colonel Müller\",\"source\":\"S0001.png\",\"basis\":\"Matching Bonus Source/overview chief portrait; any cropped caption is not independently transcribed\"},\"right\":{\"player\":\"[RTS]沃草泥的馬\",\"source\":\"S0001.png\",\"basis\":\"Matching Bonus Source/overview chief portrait; any cropped caption is not independently transcribed\"}}",
+    "Classification: Type 1 because the observed FC0/FC1 T1 Infantry and user-confirmed no-hero setup have no chance-proc unlock."
+  ],
+  "source_images": [
+    "E:\\WOS\\Screeenshots\\Lab tests for the eight open gaps\\B00014 Test2b\\S0001.png",
+    "E:\\WOS\\Screeenshots\\Lab tests for the eight open gaps\\B00014 Test2b\\S0002.png"
+  ],
+  "_extraction": {
+    "extracted_by": "Codex, local RapidOCR plus manual source review",
+    "timestamp": "2026-10-17",
+    "ocr_confidence": "high",
+    "manual_overrides": [
+      "All current manifest screenshots visually reviewed; source role icons, tier/FC badges and skill counts checked.",
+      "User-provided test-sheet context kept separate from observed data. Unknown skill levels and absent dates are not inferred."
+    ]
+  },
+  "_validation": {
+    "arithmetic_checks": "pass",
+    "missing": [
+      "attacker.participants (not supplied)",
+      "defender.participants (not supplied)",
+      "attacker.specials (no popup)",
+      "defender.specials (no popup)",
+      "hero absence independently displayed (no Skill Details capture; sheet explicitly says no heroes)",
+      "attacker.state",
+      "attacker.kills",
+      "defender.state",
+      "defender.kills"
+    ],
+    "suspicions": [
+      "The role-reversed pair B00012/B00014 has identical account-side casualties and survivor counts; verified on separate screenshots with distinct timestamps and swapped swords/shield."
+    ]
+  }
+}

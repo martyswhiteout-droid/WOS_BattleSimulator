@@ -1,0 +1,284 @@
+{
+  "report_id": "B00019",
+  "collector_title": "Test4",
+  "date": "2026-10-17 12:56:37",
+  "left_role": "attacker",
+  "left_result": "defeat",
+  "overview_source": "S0005.png",
+  "stats_source": "S0002.png",
+  "left": {
+    "name": "[Lab]Colonel Müller",
+    "state": null,
+    "alliance": "Lab",
+    "coords": "X:768 Y:487",
+    "power_loss": -5250,
+    "troops": 5000,
+    "losses": 0,
+    "injured": 1750,
+    "lightly_injured": 3250,
+    "survivors": 0,
+    "kills": 0,
+    "stats": {
+      "Infantry": {
+        "Attack": 189.1,
+        "Defense": 189.7,
+        "Lethality": 122,
+        "Health": 110.7
+      },
+      "Lancer": {
+        "Attack": 189.1,
+        "Defense": 179.2,
+        "Lethality": 115.3,
+        "Health": 104.6
+      },
+      "Marksman": {
+        "Attack": 189.1,
+        "Defense": 184.2,
+        "Lethality": 131.2,
+        "Health": 123.6
+      }
+    },
+    "groups": [
+      {
+        "class": "Infantry",
+        "tier": 1,
+        "fc": 0,
+        "count": 5000,
+        "display": "Lv.1.0",
+        "player": "[Lab]Colonel Müller",
+        "source": "S0002.png",
+        "level_basis": "screenshot"
+      }
+    ],
+    "heroes": [],
+    "participants": [
+      {
+        "player": "[Lab]Colonel Müller",
+        "is_captain": true,
+        "flag_hero": null,
+        "troops": 5000,
+        "kills": 0,
+        "power_loss": -5250,
+        "losses": 0,
+        "heroes": [],
+        "rows": [],
+        "source": "S0004.png"
+      }
+    ],
+    "specials": [
+      {
+        "label": "Troops' Lethality Bonus",
+        "value": 0,
+        "source_kind": null,
+        "stat": "Lethality",
+        "applies_to": "own",
+        "source": "S0003.png",
+        "source_basis": "user sheet specifies Lethality item; popup confirms amount"
+      },
+      {
+        "label": "Defender Troops' Defense",
+        "value": 0,
+        "source_kind": null,
+        "stat": "Defense",
+        "applies_to": "own",
+        "source": "S0003.png"
+      }
+    ]
+  },
+  "right": {
+    "name": "[RTS]Mr Garvey",
+    "state": null,
+    "alliance": "RTS",
+    "coords": "X:769 Y:485",
+    "power_loss": 0,
+    "troops": 13,
+    "losses": 0,
+    "injured": 0,
+    "lightly_injured": 0,
+    "survivors": 13,
+    "kills": null,
+    "stats": {
+      "Infantry": {
+        "Attack": 1243,
+        "Defense": 1251.5,
+        "Lethality": 469.2,
+        "Health": 373.3
+      },
+      "Lancer": {
+        "Attack": 640.7,
+        "Defense": 585.6,
+        "Lethality": 496.8,
+        "Health": 410.3
+      },
+      "Marksman": {
+        "Attack": 1699,
+        "Defense": 1683.1,
+        "Lethality": 705.1,
+        "Health": 548.9
+      }
+    },
+    "groups": [
+      {
+        "class": "Infantry",
+        "tier": 1,
+        "fc": 8,
+        "count": 1,
+        "display": "Lv.1.0",
+        "player": "[RTS]Mr Garvey",
+        "source": "S0002.png",
+        "level_basis": "sheet: standard garrison; aggregate only on this screenshot"
+      },
+      {
+        "class": "Infantry",
+        "tier": 1,
+        "fc": 6,
+        "count": 1,
+        "display": "Lv.1.0",
+        "player": "[RTS]A A Ron",
+        "source": "S0002.png",
+        "level_basis": "sheet: standard garrison; aggregate only on this screenshot"
+      },
+      {
+        "class": "Infantry",
+        "tier": 1,
+        "fc": 5,
+        "count": 1,
+        "display": "Lv.1.0",
+        "player": "[RTS]TaMouThee",
+        "source": "S0002.png",
+        "level_basis": "sheet: standard garrison; aggregate only on this screenshot"
+      },
+      {
+        "class": "Marksman",
+        "tier": 5,
+        "fc": 0,
+        "count": 10,
+        "display": "Lv.5.0",
+        "player": "[RTS]minimart",
+        "source": "S0002.png",
+        "level_basis": "screenshot"
+      }
+    ],
+    "heroes": [
+      {
+        "class": "Infantry",
+        "name": "Gatot",
+        "hero_level": null,
+        "generation_display": null,
+        "stars": null,
+        "source": "S0004.png",
+        "skills": [
+          {
+            "slot": 1,
+            "level": 5,
+            "level_source": "sheet: EXPERIMENT_GAP_TESTS_2026-10-12.md version 3 (2026-10-17)",
+            "triggers": 1,
+            "kills": 0,
+            "source": "S0004.png"
+          },
+          {
+            "slot": 2,
+            "level": 5,
+            "level_source": "sheet: EXPERIMENT_GAP_TESTS_2026-10-12.md version 3 (2026-10-17)",
+            "triggers": 162,
+            "kills": 0,
+            "source": "S0004.png"
+          },
+          {
+            "slot": 3,
+            "level": 5,
+            "level_source": "sheet: EXPERIMENT_GAP_TESTS_2026-10-12.md version 3 (2026-10-17)",
+            "triggers": 1,
+            "kills": 0,
+            "source": "S0004.png"
+          }
+        ]
+      },
+      {
+        "class": "Marksman",
+        "name": "Aisling",
+        "hero_level": 80,
+        "generation_display": "S16",
+        "stars": null,
+        "source": "S0004.png",
+        "skills": [
+          {
+            "slot": 1,
+            "level": 1,
+            "level_source": "sheet: EXPERIMENT_GAP_TESTS_2026-10-12.md version 3 (2026-10-17)",
+            "triggers": 1,
+            "kills": 0,
+            "source": "S0004.png"
+          },
+          {
+            "slot": 2,
+            "level": 1,
+            "level_source": "sheet: EXPERIMENT_GAP_TESTS_2026-10-12.md version 3 (2026-10-17)",
+            "triggers": 54,
+            "kills": 0,
+            "source": "S0004.png"
+          },
+          {
+            "slot": 3,
+            "level": 4,
+            "level_source": "sheet: EXPERIMENT_GAP_TESTS_2026-10-12.md version 3 (2026-10-17)",
+            "triggers": 54,
+            "kills": 183,
+            "source": "S0004.png"
+          }
+        ]
+      }
+    ],
+    "participants": [],
+    "specials": [
+      {
+        "label": "Troops' Lethality Bonus",
+        "value": 10,
+        "source_kind": "item",
+        "stat": "Lethality",
+        "applies_to": "own",
+        "source": "S0003.png",
+        "source_basis": "user sheet specifies Lethality item; popup confirms amount"
+      },
+      {
+        "label": "Defender Troops' Defense",
+        "value": 5,
+        "source_kind": null,
+        "stat": "Defense",
+        "applies_to": "own",
+        "source": "S0003.png"
+      }
+    ]
+  },
+  "reviewed": true,
+  "test_id": "4",
+  "change": "LethalityItem10",
+  "clock_side": "right",
+  "clock_turns": 162,
+  "troop_skill_rows": [
+    {
+      "side": "right",
+      "class": "Infantry",
+      "name": "Crystal Shield II",
+      "triggers": 60,
+      "kills": 0,
+      "source": "S0004.png",
+      "row_position": "Gatot row 4",
+      "identification_basis": "Matching catalog icon, separate from three Gatot skills"
+    }
+  ],
+  "joiners": [],
+  "stats_sources": {},
+  "missing": [
+    "right.heroes[0].hero_level",
+    "right.heroes[0].generation_display",
+    "right.participants (not supplied)",
+    "right.heroes[0].stars",
+    "right.heroes[1].stars"
+  ],
+  "flags": [],
+  "notes": [
+    "Battle date 2026-10-17 12:56:37 read from newly added S0005.png. The overview matches S0001 casualties, players and outcome; original S0001 timestamp was cropped. All five current manifest images are retained as evidence.",
+    "Gatot header/card is above the captured top edge; identity is supported by all three skill icons and test context, but hero Lv/generation are not supplied in this screenshot."
+  ]
+}

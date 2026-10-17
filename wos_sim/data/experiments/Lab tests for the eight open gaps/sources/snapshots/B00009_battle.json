@@ -1,0 +1,44 @@
+{
+  "collector_schema_version": 1,
+  "kind": "screenshot_collection_metadata_not_canonical_battle_json",
+  "report_id": "B00009",
+  "title": "Test1CT12",
+  "title_extraction": null,
+  "created_at": "2026-10-17T05:18:13.383Z",
+  "saved_at": "2026-10-17T05:18:34.737Z",
+  "next_image_serial": 4,
+  "user_authored_comments": "",
+  "user_authored_processing_instructions": "",
+  "screenshots": [
+    {
+      "id": "S0001",
+      "file": "S0001.png",
+      "extension": "png",
+      "order": 1,
+      "width": 469,
+      "height": 751,
+      "sha256": "e3d0019a77a93e18229280f3e28918ca8667753519de6b7dac16302e52494ca1",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0002",
+      "file": "S0002.png",
+      "extension": "png",
+      "order": 2,
+      "width": 469,
+      "height": 751,
+      "sha256": "af2150343913708745f5f2840b690bd8477d99760d937d0e768aa898e1e8e453",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0003",
+      "file": "S0003.png",
+      "extension": "png",
+      "order": 3,
+      "width": 469,
+      "height": 751,
+      "sha256": "a6984adff0c5a41cddfb388b42fab33970c1593b7e81075bfe9ce50fa5f285b6",
+      "user_authored_anecdote": ""
+    }
+  ]
+}

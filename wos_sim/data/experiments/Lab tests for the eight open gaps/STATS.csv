@@ -1,0 +1,133 @@
+﻿report_id,side,class,Attack,Defense,Lethality,Health,source
+B00002,attacker,Infantry,536.2,488.4,397,360.2,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00002 Test1A\S0002.png
+B00002,attacker,Lancer,569.8,506,410.9,366,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00002 Test1A\S0002.png
+B00002,attacker,Marksman,644.8,554,479.7,414.3,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00002 Test1A\S0002.png
+B00002,defender,Infantry,491,484.7,112,108.7,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00002 Test1A\S0002.png
+B00002,defender,Lancer,189.1,172.2,105.3,102.6,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00002 Test1A\S0002.png
+B00002,defender,Marksman,189.1,177.2,121.2,118.6,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00002 Test1A\S0002.png
+B00003,defender,Infantry,1243,1251.5,417.5,373.3,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00003 The standard battle\S0002.png
+B00003,defender,Lancer,640.7,585.6,442.5,410.3,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00003 The standard battle\S0002.png
+B00003,defender,Marksman,1699,1683.1,631.9,548.9,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00003 The standard battle\S0002.png
+B00003,attacker,Infantry,189.1,189.7,122,110.7,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00003 The standard battle\S0002.png
+B00003,attacker,Lancer,189.1,179.2,115.3,104.6,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00003 The standard battle\S0002.png
+B00003,attacker,Marksman,189.1,184.2,131.2,123.6,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00003 The standard battle\S0002.png
+B00004,defender,Infantry,1243,1251.5,417.5,373.3,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00004 Test1B\S0002.png
+B00004,defender,Lancer,640.7,585.6,442.5,410.3,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00004 Test1B\S0002.png
+B00004,defender,Marksman,1699,1683.1,631.9,548.9,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00004 Test1B\S0002.png
+B00004,attacker,Infantry,491,491.7,122,110.7,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00004 Test1B\S0002.png
+B00004,attacker,Lancer,189.1,179.2,115.3,104.6,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00004 Test1B\S0002.png
+B00004,attacker,Marksman,189.1,184.2,131.2,123.6,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00004 Test1B\S0002.png
+B00005,attacker,Infantry,189.1,189.7,122,110.7,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00005 Test1BT11\S0002.png
+B00005,attacker,Lancer,189.1,179.2,115.3,104.6,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00005 Test1BT11\S0002.png
+B00005,attacker,Marksman,189.1,184.2,131.2,123.6,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00005 Test1BT11\S0002.png
+B00005,defender,Infantry,1243,1251.5,417.5,373.3,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00005 Test1BT11\S0002.png
+B00005,defender,Lancer,640.7,585.6,442.5,410.3,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00005 Test1BT11\S0002.png
+B00005,defender,Marksman,1699,1683.1,631.9,548.9,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00005 Test1BT11\S0002.png
+B00006,attacker,Infantry,189.1,189.7,122,110.7,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00006 Test1BT10 without Gatot\S0002.png
+B00006,attacker,Lancer,189.1,179.2,115.3,104.6,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00006 Test1BT10 without Gatot\S0002.png
+B00006,attacker,Marksman,189.1,184.2,131.2,123.6,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00006 Test1BT10 without Gatot\S0002.png
+B00006,defender,Infantry,1243,1251.5,417.5,373.3,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00006 Test1BT10 without Gatot\S0002.png
+B00006,defender,Lancer,640.7,585.6,442.5,410.3,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00006 Test1BT10 without Gatot\S0002.png
+B00006,defender,Marksman,1699,1683.1,631.9,548.9,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00006 Test1BT10 without Gatot\S0002.png
+B00007,defender,Infantry,189.1,189.7,118.7,110.7,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00007 Test 1CT10\S0002.png
+B00007,defender,Lancer,189.1,179.2,112.1,104.6,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00007 Test 1CT10\S0002.png
+B00007,defender,Marksman,189.1,184.2,127.7,123.6,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00007 Test 1CT10\S0002.png
+B00007,attacker,Infantry,2379.3,2441.8,1735.8,1785.5,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00007 Test 1CT10\S0002.png
+B00007,attacker,Lancer,1464.4,1443.9,1459,1417.4,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00007 Test 1CT10\S0002.png
+B00007,attacker,Marksman,1462.9,1452.4,1503,1451.4,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00007 Test 1CT10\S0002.png
+B00008,defender,Infantry,189.1,189.7,118.7,110.7,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00008 Test 1CT11\S0002.png
+B00008,defender,Lancer,189.1,179.2,112.1,104.6,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00008 Test 1CT11\S0002.png
+B00008,defender,Marksman,189.1,184.2,127.7,123.6,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00008 Test 1CT11\S0002.png
+B00008,attacker,Infantry,2379.3,2441.8,1735.8,1785.5,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00008 Test 1CT11\S0002.png
+B00008,attacker,Lancer,1464.4,1443.9,1459,1417.4,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00008 Test 1CT11\S0002.png
+B00008,attacker,Marksman,1462.9,1452.4,1503,1451.4,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00008 Test 1CT11\S0002.png
+B00009,defender,Infantry,189.1,189.7,118.7,110.7,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00009 Test1CT12\S0002.png
+B00009,defender,Lancer,189.1,179.2,112.1,104.6,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00009 Test1CT12\S0002.png
+B00009,defender,Marksman,189.1,184.2,127.7,123.6,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00009 Test1CT12\S0002.png
+B00009,attacker,Infantry,2379.3,2441.8,1735.8,1785.5,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00009 Test1CT12\S0002.png
+B00009,attacker,Lancer,1464.4,1443.9,1459,1417.4,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00009 Test1CT12\S0002.png
+B00009,attacker,Marksman,1462.9,1452.4,1503,1451.4,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00009 Test1CT12\S0002.png
+B00010,defender,Infantry,1243,1251.5,409.8,373.3,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00010 Test1D T11\S0002.png
+B00010,defender,Lancer,640.7,585.6,434.5,410.3,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00010 Test1D T11\S0002.png
+B00010,defender,Marksman,1699,1683.1,621.1,548.9,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00010 Test1D T11\S0002.png
+B00010,attacker,Infantry,1598.7,1661.2,1537.5,1587.1,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00010 Test1D T11\S0002.png
+B00010,attacker,Lancer,1464.4,1443.9,1459,1417.4,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00010 Test1D T11\S0002.png
+B00010,attacker,Marksman,1462.9,1452.4,1503,1451.4,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00010 Test1D T11\S0002.png
+B00011,defender,Infantry,1243,1251.5,409.8,373.3,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00011 Test1D T12\S0002.png
+B00011,defender,Lancer,640.7,585.6,434.5,410.3,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00011 Test1D T12\S0002.png
+B00011,defender,Marksman,1699,1683.1,621.1,548.9,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00011 Test1D T12\S0002.png
+B00011,attacker,Infantry,1598.7,1661.2,1537.5,1587.1,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00011 Test1D T12\S0002.png
+B00011,attacker,Lancer,1464.4,1443.9,1459,1417.4,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00011 Test1D T12\S0002.png
+B00011,attacker,Marksman,1462.9,1452.4,1503,1451.4,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00011 Test1D T12\S0002.png
+B00012,defender,Infantry,189.1,189.7,122,110.7,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00012 Test2a\S0002.png
+B00012,defender,Lancer,189.1,179.2,115.3,104.6,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00012 Test2a\S0002.png
+B00012,defender,Marksman,189.1,184.2,131.2,123.6,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00012 Test2a\S0002.png
+B00012,attacker,Infantry,186.2,172,109.7,109.3,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00012 Test2a\S0002.png
+B00012,attacker,Lancer,192.7,166,135.5,134.1,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00012 Test2a\S0002.png
+B00012,attacker,Marksman,186.2,169,129.1,129,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00012 Test2a\S0002.png
+B00014,attacker,Infantry,189.1,189.7,122,110.7,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00014 Test2b\S0002.png
+B00014,attacker,Lancer,189.1,179.2,115.3,104.6,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00014 Test2b\S0002.png
+B00014,attacker,Marksman,189.1,184.2,131.2,123.6,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00014 Test2b\S0002.png
+B00014,defender,Infantry,186.2,172,109.7,109.3,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00014 Test2b\S0002.png
+B00014,defender,Lancer,192.7,166,135.5,134.1,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00014 Test2b\S0002.png
+B00014,defender,Marksman,186.2,169,129.1,129,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00014 Test2b\S0002.png
+B00015,attacker,Infantry,491,491.7,122,110.7,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00015 Test3A\S0002.png
+B00015,attacker,Lancer,189.1,179.2,115.3,104.6,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00015 Test3A\S0002.png
+B00015,attacker,Marksman,189.1,184.2,131.2,123.6,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00015 Test3A\S0002.png
+B00015,defender,Infantry,1243,1251.5,417.5,373.3,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00015 Test3A\S0002.png
+B00015,defender,Lancer,640.7,585.6,442.5,410.3,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00015 Test3A\S0002.png
+B00015,defender,Marksman,1699,1683.1,631.9,548.9,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00015 Test3A\S0002.png
+B00016,attacker,Infantry,491,491.7,122,110.7,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00016 Test3B\S0002.png
+B00016,attacker,Lancer,189.1,179.2,115.3,104.6,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00016 Test3B\S0002.png
+B00016,attacker,Marksman,189.1,184.2,131.2,123.6,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00016 Test3B\S0002.png
+B00016,defender,Infantry,1243,1251.5,417.5,373.3,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00016 Test3B\S0002.png
+B00016,defender,Lancer,640.7,585.6,442.5,410.3,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00016 Test3B\S0002.png
+B00016,defender,Marksman,1699,1683.1,631.9,548.9,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00016 Test3B\S0002.png
+B00018,attacker,Infantry,491,491.7,122,110.7,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00018 Test3C\S0003.png
+B00018,attacker,Lancer,189.1,179.2,115.3,104.6,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00018 Test3C\S0003.png
+B00018,attacker,Marksman,189.1,184.2,131.2,123.6,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00018 Test3C\S0003.png
+B00018,defender,Infantry,1243,1251.5,417.5,373.3,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00018 Test3C\S0003.png
+B00018,defender,Lancer,640.7,585.6,442.5,410.3,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00018 Test3C\S0003.png
+B00018,defender,Marksman,1699,1683.1,631.9,548.9,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00018 Test3C\S0003.png
+B00019,attacker,Infantry,189.1,189.7,122,110.7,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00019 Test4\S0002.png
+B00019,attacker,Lancer,189.1,179.2,115.3,104.6,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00019 Test4\S0002.png
+B00019,attacker,Marksman,189.1,184.2,131.2,123.6,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00019 Test4\S0002.png
+B00019,defender,Infantry,1243,1251.5,469.2,373.3,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00019 Test4\S0002.png
+B00019,defender,Lancer,640.7,585.6,496.8,410.3,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00019 Test4\S0002.png
+B00019,defender,Marksman,1699,1683.1,705.1,548.9,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00019 Test4\S0002.png
+B00020,attacker,Infantry,186.2,179,119.7,111.3,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00020 Test5\S0003.png
+B00020,attacker,Lancer,192.7,173,145.5,136.1,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00020 Test5\S0003.png
+B00020,attacker,Marksman,186.2,176,139.1,134,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00020 Test5\S0003.png
+B00020,defender,Infantry,1243,1251.5,417.5,373.3,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00020 Test5\S0003.png
+B00020,defender,Lancer,640.7,585.6,442.5,410.3,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00020 Test5\S0003.png
+B00020,defender,Marksman,1699,1683.1,631.9,548.9,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00020 Test5\S0003.png
+B00021,defender,Infantry,189.1,189.7,118.7,110.7,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00021 Test1c_linkedToTest7\S0002.png
+B00021,defender,Lancer,189.1,179.2,112.1,104.6,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00021 Test1c_linkedToTest7\S0002.png
+B00021,defender,Marksman,189.1,184.2,127.7,123.6,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00021 Test1c_linkedToTest7\S0002.png
+B00021,attacker,Infantry,1598.7,1661.2,1537.5,1587.1,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00021 Test1c_linkedToTest7\S0002.png
+B00021,attacker,Lancer,1464.4,1443.9,1459,1417.4,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00021 Test1c_linkedToTest7\S0002.png
+B00021,attacker,Marksman,1462.9,1452.4,1503,1451.4,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00021 Test1c_linkedToTest7\S0002.png
+B00022,defender,Infantry,189.1,189.7,118.7,110.7,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00022 Test7\S0003.png
+B00022,defender,Lancer,189.1,179.2,112.1,104.6,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00022 Test7\S0003.png
+B00022,defender,Marksman,189.1,184.2,127.7,123.6,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00022 Test7\S0003.png
+B00022,attacker,Infantry,1598.7,1661.2,1537.5,1587.1,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00022 Test7\S0003.png
+B00022,attacker,Lancer,1464.4,1443.9,1459,1417.4,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00022 Test7\S0003.png
+B00022,attacker,Marksman,1462.9,1452.4,1503,1451.4,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00022 Test7\S0003.png
+B00024,attacker,Infantry,189.1,189.7,122,110.7,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00024 Test8a\S0002.png
+B00024,attacker,Lancer,189.1,179.2,115.3,104.6,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00024 Test8a\S0002.png
+B00024,attacker,Marksman,189.1,184.2,131.2,123.6,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00024 Test8a\S0002.png
+B00024,defender,Infantry,1243,1251.5,417.5,373.3,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00024 Test8a\S0002.png
+B00024,defender,Lancer,640.7,585.6,442.5,410.3,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00024 Test8a\S0002.png
+B00024,defender,Marksman,1699,1683.1,631.9,548.9,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00024 Test8a\S0002.png
+B00025,attacker,Infantry,189.1,189.7,122,110.7,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00025 Test8b\S0003.png
+B00025,attacker,Lancer,189.1,179.2,115.3,104.6,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00025 Test8b\S0003.png
+B00025,attacker,Marksman,189.1,184.2,131.2,123.6,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00025 Test8b\S0003.png
+B00025,defender,Infantry,1243,1251.5,417.5,373.3,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00025 Test8b\S0003.png
+B00025,defender,Lancer,640.7,585.6,442.5,410.3,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00025 Test8b\S0003.png
+B00025,defender,Marksman,1699,1683.1,631.9,548.9,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00025 Test8b\S0003.png
+B00026,attacker,Infantry,189.1,189.7,122,110.7,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00026 Test8c\S0003.png
+B00026,attacker,Lancer,189.1,179.2,115.3,104.6,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00026 Test8c\S0003.png
+B00026,attacker,Marksman,189.1,184.2,131.2,123.6,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00026 Test8c\S0003.png
+B00026,defender,Infantry,1243,1251.5,417.5,373.3,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00026 Test8c\S0003.png
+B00026,defender,Lancer,640.7,585.6,442.5,410.3,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00026 Test8c\S0003.png
+B00026,defender,Marksman,1699,1683.1,631.9,548.9,E:\WOS\Screeenshots\Lab tests for the eight open gaps\B00026 Test8c\S0003.png

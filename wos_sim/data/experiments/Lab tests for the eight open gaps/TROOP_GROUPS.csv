@@ -1,0 +1,87 @@
+﻿report_id,side,class,tier,fc,count,display,player,source,level_basis
+B00002,attacker,Marksman,10,7,5,Lv.10.0,[Lab]A A Ron,S0002.png,screenshot
+B00002,defender,Infantry,1,0,5000,Lv.1.0,[RTS]Colonel Müller,S0002.png,screenshot
+B00003,defender,Infantry,1,8,1,Lv.1.0,[RTS]Mr Garvey,S0004.png,screenshot
+B00003,defender,Marksman,5,0,10,Lv.5.0,[RTS]minimart,S0004.png,screenshot
+B00003,defender,Infantry,1,5,1,Lv.1.0,[RTS]TaMouThee,S0005.png,screenshot
+B00003,defender,Infantry,1,6,1,Lv.1.0,[RTS]A A Ron,S0005.png,screenshot
+B00003,attacker,Infantry,1,0,5000,Lv.1.0,[Lab]Colonel Müller,S0002.png,screenshot
+B00004,defender,Infantry,1,8,1,Lv.1.0,[RTS]Mr Garvey,S0005.png,screenshot
+B00004,defender,Marksman,10,7,10,Lv.10.0,[RTS]Mr Garvey,S0005.png,screenshot
+B00004,defender,Infantry,1,6,1,Lv.1.0,[RTS]A A Ron,S0002.png,sheet: standard garrison; individual row not expanded
+B00004,defender,Infantry,1,5,1,Lv.1.0,[RTS]TaMouThee,S0002.png,sheet: standard garrison; individual row not expanded
+B00004,attacker,Infantry,1,0,5000,Lv.1.0,[Lab]Colonel Müller,S0002.png,screenshot
+B00005,attacker,Infantry,1,0,5000,Lv.1.0,[Lab]Colonel Müller,S0002.png,screenshot
+B00005,defender,Infantry,1,8,1,Lv.1.0,[RTS]Mr Garvey,S0004.png,screenshot
+B00005,defender,Marksman,11,7,10,Lv.11.0,[RTS]Mr Garvey,S0004.png,screenshot
+B00005,defender,Infantry,1,6,1,Lv.1.0,[RTS]A A Ron,S0002.png,sheet: standard garrison; individual row not expanded
+B00005,defender,Infantry,1,5,1,Lv.1.0,[RTS]TaMouThee,S0002.png,sheet: standard garrison; individual row not expanded
+B00006,attacker,Infantry,1,0,5000,Lv.1.0,[Lab]Colonel Müller,S0002.png,screenshot
+B00006,defender,Infantry,1,8,1,Lv.1.0,[RTS]Mr Garvey,S0005.png,screenshot
+B00006,defender,Marksman,10,7,10,Lv.10.0,[RTS]Mr Garvey,S0005.png,screenshot
+B00006,defender,Infantry,1,6,1,Lv.1.0,[RTS]A A Ron,S0002.png,sheet: standard garrison; individual row not expanded
+B00006,defender,Infantry,1,5,1,Lv.1.0,[RTS]TaMouThee,S0002.png,sheet: standard garrison; individual row not expanded
+B00007,defender,Infantry,1,0,5000,Lv.1.0,[Lab]Colonel Müller,S0002.png,screenshot
+B00007,attacker,Infantry,10,10,1,Lv.10.0,[RFJ]童虎Marty191,S0002.png,screenshot
+B00008,defender,Infantry,1,0,5000,Lv.1.0,[Lab]Colonel Müller,S0002.png,screenshot
+B00008,attacker,Infantry,11,10,1,Lv.11.0,[RFJ]童虎Marty191,S0002.png,screenshot
+B00009,defender,Infantry,1,0,5000,Lv.1.0,[Lab]Colonel Müller,S0002.png,screenshot
+B00009,attacker,Infantry,12,10,1,Lv.12.0,[RFJ]童虎Marty191,S0002.png,screenshot
+B00010,defender,Infantry,1,8,1,Lv.1.0,[RTS]Mr Garvey,S0002.png,sheet: standard garrison; aggregate 3 Infantry visible
+B00010,defender,Infantry,1,6,1,Lv.1.0,[RTS]A A Ron,S0002.png,sheet: standard garrison; aggregate 3 Infantry visible
+B00010,defender,Infantry,1,5,1,Lv.1.0,[RTS]TaMouThee,S0002.png,sheet: standard garrison; aggregate 3 Infantry visible
+B00010,defender,Marksman,5,0,10,Lv.5.0,[RTS]minimart,S0002.png,screenshot
+B00010,attacker,Marksman,11,10,1,Lv.11.0,[RFJ]童虎Marty191,S0002.png,screenshot
+B00011,defender,Infantry,1,8,1,Lv.1.0,[RTS]Mr Garvey,S0002.png,sheet: standard garrison; aggregate 3 Infantry visible
+B00011,defender,Infantry,1,6,1,Lv.1.0,[RTS]A A Ron,S0002.png,sheet: standard garrison; aggregate 3 Infantry visible
+B00011,defender,Infantry,1,5,1,Lv.1.0,[RTS]TaMouThee,S0002.png,sheet: standard garrison; aggregate 3 Infantry visible
+B00011,defender,Marksman,5,0,10,Lv.5.0,[RTS]minimart,S0002.png,screenshot
+B00011,attacker,Marksman,12,10,1,Lv.12.0,[RFJ]童虎Marty191,S0002.png,screenshot
+B00012,defender,Infantry,1,0,1000,Lv.1.0,[Lab]Colonel Müller,S0002.png,screenshot
+B00012,attacker,Infantry,1,1,1000,Lv.1.0,[RTS]沃草泥的馬,S0002.png,screenshot
+B00014,attacker,Infantry,1,0,1000,Lv.1.0,[Lab]Colonel Müller,S0002.png,screenshot
+B00014,defender,Infantry,1,1,1000,Lv.1.0,[RTS]沃草泥的馬,S0002.png,screenshot
+B00015,attacker,Infantry,1,0,5000,Lv.1.0,[Lab]Colonel Müller,S0002.png,screenshot
+B00015,defender,Infantry,1,8,1,Lv.1.0,[RTS]Mr Garvey,S0002.png,sheet: standard garrison; aggregate only on this screenshot
+B00015,defender,Infantry,1,6,1,Lv.1.0,[RTS]A A Ron,S0002.png,sheet: standard garrison; aggregate only on this screenshot
+B00015,defender,Infantry,1,5,1,Lv.1.0,[RTS]TaMouThee,S0002.png,sheet: standard garrison; aggregate only on this screenshot
+B00015,defender,Marksman,5,0,10,Lv.5.0,[RTS]minimart,S0002.png,screenshot
+B00016,attacker,Infantry,1,0,5000,Lv.1.0,[Lab]Colonel Müller,S0002.png,screenshot
+B00016,defender,Infantry,1,8,1,Lv.1.0,[RTS]Mr Garvey,S0002.png,sheet: standard garrison; aggregate only on this screenshot
+B00016,defender,Infantry,1,6,1,Lv.1.0,[RTS]A A Ron,S0002.png,sheet: standard garrison; aggregate only on this screenshot
+B00016,defender,Infantry,1,5,1,Lv.1.0,[RTS]TaMouThee,S0002.png,sheet: standard garrison; aggregate only on this screenshot
+B00016,defender,Marksman,5,0,10,Lv.5.0,[RTS]minimart,S0002.png,screenshot
+B00018,attacker,Infantry,1,0,2500,Lv.1.0,[Lab]Colonel Müller,S0002.png,screenshot
+B00018,defender,Infantry,1,8,1,Lv.1.0,[RTS]Mr Garvey,S0002.png,sheet: standard garrison; aggregate only on this screenshot
+B00018,defender,Infantry,1,6,1,Lv.1.0,[RTS]A A Ron,S0002.png,sheet: standard garrison; aggregate only on this screenshot
+B00018,defender,Infantry,1,5,1,Lv.1.0,[RTS]TaMouThee,S0002.png,sheet: standard garrison; aggregate only on this screenshot
+B00018,defender,Marksman,5,0,10,Lv.5.0,[RTS]minimart,S0002.png,screenshot
+B00019,attacker,Infantry,1,0,5000,Lv.1.0,[Lab]Colonel Müller,S0002.png,screenshot
+B00019,defender,Infantry,1,8,1,Lv.1.0,[RTS]Mr Garvey,S0002.png,sheet: standard garrison; aggregate only on this screenshot
+B00019,defender,Infantry,1,6,1,Lv.1.0,[RTS]A A Ron,S0002.png,sheet: standard garrison; aggregate only on this screenshot
+B00019,defender,Infantry,1,5,1,Lv.1.0,[RTS]TaMouThee,S0002.png,sheet: standard garrison; aggregate only on this screenshot
+B00019,defender,Marksman,5,0,10,Lv.5.0,[RTS]minimart,S0002.png,screenshot
+B00020,attacker,Infantry,1,1,1000,Lv.1.0,[Lab]沃草泥的馬,S0002.png,screenshot
+B00020,defender,Infantry,1,8,1,Lv.1.0,[RTS]Mr Garvey,S0002.png,sheet: standard garrison; aggregate only on this screenshot
+B00020,defender,Infantry,1,6,1,Lv.1.0,[RTS]A A Ron,S0002.png,sheet: standard garrison; aggregate only on this screenshot
+B00020,defender,Infantry,1,5,1,Lv.1.0,[RTS]TaMouThee,S0002.png,sheet: standard garrison; aggregate only on this screenshot
+B00020,defender,Marksman,5,0,10,Lv.5.0,[RTS]minimart,S0002.png,screenshot
+B00021,defender,Infantry,1,0,5000,Lv.1.0,[Lab]Colonel Müller,S0002.png,screenshot
+B00021,attacker,Infantry,10,10,1,Lv.10.0,[RFJ]童虎Marty191,S0002.png,screenshot
+B00022,defender,Infantry,1,0,2253,Lv.1.0,[Lab]Colonel Müller,S0002.png,screenshot
+B00022,attacker,Infantry,10,10,1,Lv.10.0,[RFJ]童虎Marty191,S0002.png,screenshot
+B00024,attacker,Infantry,1,0,5000,Lv.1.0,[Lab]Colonel Müller,S0002.png,screenshot
+B00024,defender,Infantry,1,8,1,Lv.1.0,[RTS]Mr Garvey,S0005.png,screenshot
+B00024,defender,Marksman,5,0,10,Lv.5.0,[RTS]minimart,S0002.png,screenshot
+B00024,defender,Infantry,1,5,1,Lv.1.0,[RTS]TaMouThee,S0006.png,screenshot
+B00024,defender,Infantry,1,6,1,Lv.1.0,[RTS]A A Ron,S0006.png,screenshot
+B00025,attacker,Infantry,1,0,5000,Lv.1.0,[Lab]Colonel Müller,S0002.png,screenshot
+B00025,defender,Infantry,1,8,1,Lv.1.0,[RTS]Mr Garvey,S0002.png,sheet: standard garrison; aggregate only on this screenshot
+B00025,defender,Infantry,1,6,1,Lv.1.0,[RTS]A A Ron,S0002.png,sheet: standard garrison; aggregate only on this screenshot
+B00025,defender,Infantry,1,5,1,Lv.1.0,[RTS]TaMouThee,S0002.png,sheet: standard garrison; aggregate only on this screenshot
+B00025,defender,Marksman,5,0,10,Lv.5.0,[RTS]minimart,S0002.png,screenshot
+B00026,attacker,Infantry,1,0,5000,Lv.1.0,[Lab]Colonel Müller,S0002.png,screenshot
+B00026,defender,Infantry,1,8,1,Lv.1.0,[RTS]Mr Garvey,S0002.png,sheet: standard garrison; aggregate only on this screenshot
+B00026,defender,Infantry,1,6,1,Lv.1.0,[RTS]A A Ron,S0002.png,sheet: standard garrison; aggregate only on this screenshot
+B00026,defender,Infantry,1,5,1,Lv.1.0,[RTS]TaMouThee,S0002.png,sheet: standard garrison; aggregate only on this screenshot
+B00026,defender,Marksman,5,0,10,Lv.5.0,[RTS]minimart,S0002.png,screenshot

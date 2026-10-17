@@ -1582,6 +1582,53 @@ widget "Defender Troops' Lethality +5 %" 1.05 = 1.776 against 1.766 observed (0.
   component of the pet bonus her pile is (the pet upgraded on the 10th and its own Marksman Lethality contribution,
   ~60 % if it is the pile, would identify it).
 
+**The gap tests of 2026-10-17 (sheet `wos_sim/formula_research/EXPERIMENT_GAP_TESTS_2026-10-12.md` version 3; data
+`wos_sim/data/experiments/Lab tests for the eight open gaps/`, 22 reports B00002-B00026, Codex OCR, validator PASS).**
+Standard battle S0 (11:55): 231 turns, Aisling 77 firings, 237 kills.
+- **Gatot shield (gap 3) CLOSED for its form:** Müller WITH Gatot 2/2/2: 607 turns (flat absorb predicted 601-606, share
+  628); plus Hendrik L4: 502 (predicted 500 from the absorb fitted on 607); 2,500 instead of 5,000: 304 (predicted 303.5
+  = half). Bursts per firing 1.238 / 1.486 / 1.238 = S0 / 2.487, x1.200, same. MEASURED: the shield blocks a fixed amount
+  ONCE PER TURN for the whole Infantry class (not per troop): about 0.45 of a T1-Infantry kill per turn here (s = 0.103 of
+  a 9-October normal turn); its growth with skill level and Attack is ADOPTED from the text (no second level fought).
+- **Buff item (gap 4):** a 10 percent Lethality item multiplies every Lethality row of the panel (Infantry 417.5 -> 469.2,
+  Marksman 631.9 -> 705.1 = (1 + row) x 1.10) and the bursts x1.101: a whole-stat factor like a widget, MEASURED. The
+  clock (162 turns) equals test 8C's 178 / 1.10 = 161.8: the two Wayne joiners were apparently still in the encampment
+  (defender participants not captured): owner to confirm.
+- **The standard moved one pile:** Mr Garvey's Marksman Lethality 578.6 -> 631.9 (and Health +53.3) between 10 and 17
+  October; the clock moved x1.078 and the bursts x1.083 against one-pile panel arithmetic x1.0785. The SAME size of step
+  between 9 and 10 October gave x1.518 (clock) and x1.895 (bursts): that jump is NOT explained by the panel, and the
+  "pet-fed separate pile" reading built on it (Sonya, 10 October) is REOPENED. Burst / clock = 1.25 on that jump = 40/32,
+  Aisling S3 level 4 -> 5. Aisling's levels 1/1/4 have never been read from a skill page: owner to check.
+- **Wayne copies (gap 8):** one Wayne L4 197 turns (predicted 196); two 178: the second adds 0.725 of the first (9 Oct:
+  0.75). MEASURED twice; mechanism open. Bursts untouched (x1.005 / x1.013).
+- **Mia (gap 8):** with TaMouThee's Mia (level 3 per the sheet) 186 turns: x1.242 clock, x1.226 bursts, against face 1.15
+  and 1.18 on 9 October. Fits level 4 (face 1.20). Owner to send the skill page before anything is concluded.
+- **Troops above T10 (gap 1):** the whale's single FC10 Infantry with Gatot against Müller's 5,000 (no hero), same panel:
+  kills per turn T10 2.997 (stopped by the 1,500-turn cap, 4,496 out), T11 3.514, T12 4.156. T11 / T10 = 1.172 (base
+  Attack x Lethality 1.1875); T12 / T11 = 1.183 (base 1.351): MEASURED, T12 gains about half of what its displayed stats
+  promise. Marksmen FC7, ten as killers, no shield on the dying side: T10 x3.667 clock and x3.063 bursts over ten T5;
+  T11 x4.529 and x3.574; T11 / T10 1.235 clock, 1.167 bursts (base 1.186).
+- **Troop chance skills (gap 5):** Crystal Gunpowder II fired 0.25-0.29 per turn and Volley 0.075-0.105 per turn with
+  five or ten Marksmen: ONE roll per Marksman attack per turn, not per troop (MEASURED, three battles). Gunpowder has its
+  own Kills row: 1.02-1.05 times Aisling's third-skill kills per firing per proc. Crystal Shield II on Mr Garvey's three
+  Infantry: 0.37-0.39 per turn (37.5 percent, one roll per turn). Alpaca's Infantry are FC1 (no Crystal Shield): test 5
+  measured none.
+- **Product law at whale panels:** the whale's Infantry without Gatot (Attack 1598.7 / Lethality 1537.5) killed 2,747 in
+  1,500 turns against 4,496 with Gatot (2379.3 / 1735.8): ratio 0.611 = the panels' Attack x Lethality ratio 0.611. MEASURED.
+- **Battle cap:** a battle stops at 1,500 turns and the defender is declared the winner with both sides alive (B00007,
+  B00021). MEASURED.
+- **What survives between hits (gap 7):** a second hit 17 seconds later met 2,253 defenders = the first hit's
+  survivors: injured AND lightly injured stay out. MEASURED for an encampment.
+- **Role (gap 2):** Alpaca (FC1) and Müller (ordinary) T1 Infantry, 1,000 each, no heroes: identical casualties in both
+  roles (Müller keeps 164). NO role term, MEASURED. The lab engine (role-free) gets both winners and keeps 253: the engine
+  favours Müller, as in July; the same direction shows in test 5 (Alpaca's troops 1.7 percent tougher per troop than
+  Müller's on the same killers where the panels say 3.4 percent weaker). An account-level difference, OPEN.
+- **Garrison lead:** in A A Ron's encampment with Mr Garvey's 11 troops and heroes, the stats and heroes were Mr Garvey's
+  (B00005, B00006): the strongest participant leads, not the owner.
+- **Failed or missing:** 1D (whale Marksman against Mr Garvey's garrison) broke the safety stop (5 and 6 defender
+  injured; the Gatot count stopped when the Infantry fell): unusable. 1A battle 2 (T11), test 6 and 1B-2's Marksman
+  troop-skill rows were not captured. 1B-1 was fought with Gatot on the attacker (the T10 control without it is clean).
+
 ## 7. Open items
 
 - Encoding consistency (flagged in audit, not yet resolved): "X deals +N% to

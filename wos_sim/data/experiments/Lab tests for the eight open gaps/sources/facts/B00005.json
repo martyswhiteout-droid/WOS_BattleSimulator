@@ -1,0 +1,308 @@
+{
+  "report_id": "B00005",
+  "collector_title": "Test1BT11",
+  "date": "2026-10-17 12:08:08",
+  "left_role": "attacker",
+  "left_result": "defeat",
+  "overview_source": "S0001.png",
+  "stats_source": "S0002.png",
+  "left": {
+    "name": "[Lab]Colonel Müller",
+    "state": null,
+    "alliance": "Lab",
+    "coords": "X:768 Y:487",
+    "power_loss": -5250,
+    "troops": 5000,
+    "losses": 0,
+    "injured": 1750,
+    "lightly_injured": 3250,
+    "survivors": 0,
+    "kills": null,
+    "stats": {
+      "Infantry": {
+        "Attack": 189.1,
+        "Defense": 189.7,
+        "Lethality": 122,
+        "Health": 110.7
+      },
+      "Lancer": {
+        "Attack": 189.1,
+        "Defense": 179.2,
+        "Lethality": 115.3,
+        "Health": 104.6
+      },
+      "Marksman": {
+        "Attack": 189.1,
+        "Defense": 184.2,
+        "Lethality": 131.2,
+        "Health": 123.6
+      }
+    },
+    "groups": [
+      {
+        "class": "Infantry",
+        "tier": 1,
+        "fc": 0,
+        "count": 5000,
+        "display": "Lv.1.0",
+        "player": "[Lab]Colonel Müller",
+        "source": "S0002.png",
+        "level_basis": "screenshot"
+      }
+    ],
+    "heroes": [],
+    "participants": [],
+    "specials": []
+  },
+  "right": {
+    "name": "[RTS]A A Ron",
+    "state": null,
+    "alliance": "RTS",
+    "coords": "X:764 Y:481",
+    "power_loss": 0,
+    "troops": 13,
+    "losses": 0,
+    "injured": 0,
+    "lightly_injured": 0,
+    "survivors": 13,
+    "kills": null,
+    "stats": {
+      "Infantry": {
+        "Attack": 1243,
+        "Defense": 1251.5,
+        "Lethality": 417.5,
+        "Health": 373.3
+      },
+      "Lancer": {
+        "Attack": 640.7,
+        "Defense": 585.6,
+        "Lethality": 442.5,
+        "Health": 410.3
+      },
+      "Marksman": {
+        "Attack": 1699,
+        "Defense": 1683.1,
+        "Lethality": 631.9,
+        "Health": 548.9
+      }
+    },
+    "groups": [
+      {
+        "class": "Infantry",
+        "tier": 1,
+        "fc": 8,
+        "count": 1,
+        "display": "Lv.1.0",
+        "player": "[RTS]Mr Garvey",
+        "source": "S0004.png",
+        "level_basis": "screenshot"
+      },
+      {
+        "class": "Marksman",
+        "tier": 11,
+        "fc": 7,
+        "count": 10,
+        "display": "Lv.11.0",
+        "player": "[RTS]Mr Garvey",
+        "source": "S0004.png",
+        "level_basis": "screenshot"
+      },
+      {
+        "class": "Infantry",
+        "tier": 1,
+        "fc": 6,
+        "count": 1,
+        "display": "Lv.1.0",
+        "player": "[RTS]A A Ron",
+        "source": "S0002.png",
+        "level_basis": "sheet: standard garrison; individual row not expanded"
+      },
+      {
+        "class": "Infantry",
+        "tier": 1,
+        "fc": 5,
+        "count": 1,
+        "display": "Lv.1.0",
+        "player": "[RTS]TaMouThee",
+        "source": "S0002.png",
+        "level_basis": "sheet: standard garrison; individual row not expanded"
+      }
+    ],
+    "heroes": [
+      {
+        "class": "Infantry",
+        "name": "Gatot",
+        "hero_level": 80,
+        "generation_display": "S8",
+        "stars": null,
+        "source": "S0003.png",
+        "skills": [
+          {
+            "slot": 1,
+            "level": 5,
+            "level_source": "sheet: EXPERIMENT_GAP_TESTS_2026-10-12.md version 3 (2026-10-17)",
+            "triggers": 1,
+            "kills": 0,
+            "source": "S0003.png"
+          },
+          {
+            "slot": 2,
+            "level": 5,
+            "level_source": "sheet: EXPERIMENT_GAP_TESTS_2026-10-12.md version 3 (2026-10-17)",
+            "triggers": 51,
+            "kills": 0,
+            "source": "S0003.png"
+          },
+          {
+            "slot": 3,
+            "level": 5,
+            "level_source": "sheet: EXPERIMENT_GAP_TESTS_2026-10-12.md version 3 (2026-10-17)",
+            "triggers": 1,
+            "kills": 0,
+            "source": "S0003.png"
+          }
+        ]
+      },
+      {
+        "class": "Marksman",
+        "name": "Aisling",
+        "hero_level": 80,
+        "generation_display": "S16",
+        "stars": null,
+        "source": "S0003.png",
+        "skills": [
+          {
+            "slot": 1,
+            "level": 1,
+            "level_source": "sheet: EXPERIMENT_GAP_TESTS_2026-10-12.md version 3 (2026-10-17)",
+            "triggers": 1,
+            "kills": 0,
+            "source": "S0003.png"
+          },
+          {
+            "slot": 2,
+            "level": 1,
+            "level_source": "sheet: EXPERIMENT_GAP_TESTS_2026-10-12.md version 3 (2026-10-17)",
+            "triggers": 17,
+            "kills": 0,
+            "source": "S0003.png"
+          },
+          {
+            "slot": 3,
+            "level": 4,
+            "level_source": "sheet: EXPERIMENT_GAP_TESTS_2026-10-12.md version 3 (2026-10-17)",
+            "triggers": 17,
+            "kills": 187,
+            "source": "S0003.png"
+          }
+        ]
+      }
+    ],
+    "participants": [
+      {
+        "player": "[RTS]A A Ron",
+        "is_captain": true,
+        "flag_hero": null,
+        "troops": 1,
+        "kills": 3,
+        "power_loss": 0,
+        "losses": 0,
+        "heroes": [],
+        "rows": [],
+        "source": "S0004.png"
+      },
+      {
+        "player": "[RTS]TaMouThee",
+        "is_captain": false,
+        "flag_hero": null,
+        "troops": 1,
+        "kills": 2,
+        "power_loss": 0,
+        "losses": 0,
+        "heroes": [],
+        "rows": [],
+        "source": "S0004.png"
+      },
+      {
+        "player": "[RTS]Mr Garvey",
+        "is_captain": false,
+        "flag_hero": null,
+        "troops": 11,
+        "kills": 1745,
+        "power_loss": 0,
+        "losses": 0,
+        "heroes": [],
+        "rows": [
+          {
+            "class": "Infantry",
+            "tier": 1,
+            "fc": 8,
+            "kills": 2,
+            "losses": 0,
+            "injured": 0,
+            "lightly_injured": 0,
+            "survivors": 1,
+            "source": "S0004.png"
+          },
+          {
+            "class": "Marksman",
+            "tier": 11,
+            "fc": 7,
+            "kills": 1743,
+            "losses": 0,
+            "injured": 0,
+            "lightly_injured": 0,
+            "survivors": 10,
+            "source": "S0004.png"
+          }
+        ],
+        "source": "S0004.png"
+      }
+    ],
+    "specials": []
+  },
+  "reviewed": true,
+  "test_id": "1B-2",
+  "change": "FC7_T11MM_No_AttackerGatot",
+  "clock_side": "right",
+  "clock_turns": 51,
+  "troop_skill_rows": [
+    {
+      "side": "right",
+      "class": "Infantry",
+      "name": "Crystal Shield II",
+      "triggers": 20,
+      "kills": 0,
+      "source": "S0003.png",
+      "row_position": "Gatot row 4",
+      "identification_basis": "Catalog icon/FC8-6-5 garrison"
+    }
+  ],
+  "joiners": [],
+  "stats_sources": {
+    "left": {
+      "player": "[Lab]Colonel Müller",
+      "source": "S0001.png",
+      "basis": "Bonus Source matches overview"
+    },
+    "right": {
+      "player": "[RTS]Mr Garvey",
+      "source": "S0001.png",
+      "basis": "User-confirmed B00005 context and matching Bonus Source portrait"
+    }
+  },
+  "missing": [
+    "right.participants[0].rows (not expanded)",
+    "right.participants[1].rows (not expanded)",
+    "left.specials (no popup)",
+    "right.specials (no popup)",
+    "right.Marksman.troop_skill_rows (rows below Aisling not captured)",
+    "left.participants (only cropped tail of attacker header)"
+  ],
+  "flags": [],
+  "notes": [
+    "Overview defender/captain is A A Ron; actual garrison statistics source and displayed captain skill kit are Mr Garvey. These identities are deliberately separate.",
+    "Gatot is absent on ATTACKER, not defender; defender Gatot remains the turn clock.",
+    "A A Ron and TaMouThee badge details use the explicitly specified standard-garrison sheet context where their rows are collapsed."
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "revision": "2026-10-17_owner_confirmation",
+  "report_ids": [
+    "B00002",
+    "B00004",
+    "B00015",
+    "B00016",
+    "B00018",
+    "B00019"
+  ],
+  "mueller_gatot_occurrences": 5,
+  "b00019_battle_date": "2026-10-17 12:56:37",
+  "updates": [
+    {
+      "path": "1A-1_AARon_v_ColonelMueller_Five_FC7_T10MM_vs_5000_T1Inf_20261017_120222_B00002.json",
+      "before_sha256": "f7572e5891cd2e1c6312328325a4399f29cb3b0fa0fad89dcef7e8947927f3ff",
+      "after_sha256": "613a11476ce0000cfd6a9b733dba96bcbf30437938cd8b1a98fdba6866524005"
+    },
+    {
+      "path": "1B-1_ColonelMueller_v_MrGarvey_FC7_T10MM_With_AttackerGatot_20261017_120648_B00004.json",
+      "before_sha256": "526639fe753a05ace5d7a7563d39417f029c9b7c04c9f91b872e8fd7ad0ad9b0",
+      "after_sha256": "4928de10a1bf8864fb1d5f10a9506be5b22fa6b7a2352b2e49408a43a8c7c2be"
+    },
+    {
+      "path": "3A_ColonelMueller_v_MrGarvey_AttackerGatot_5000T1Inf_20261017_115439_B00015.json",
+      "before_sha256": "e3c2439846b7806ba0a59f4109ba73cf89a32a556aa117f5a63f95492acacfea",
+      "after_sha256": "1401922cac6b07e496d4b4c1184c9b9409358a2ef1639550625d428b8f70f2ca"
+    },
+    {
+      "path": "3B_ColonelMueller_v_MrGarvey_AttackerGatot_5000T1Inf_Hendrik4_20261017_123357_B00016.json",
+      "before_sha256": "2ecd2d89e0d745046238561478585980e6399c49c68db9fdd1bf9682017ed75c",
+      "after_sha256": "04c4bb3fc0482fe884f6e0f5300f83b61e404920845485f5b0df73dda2ee73e2"
+    },
+    {
+      "path": "3C_ColonelMueller_v_MrGarvey_AttackerGatot_2500T1Inf_20261017_123511_B00018.json",
+      "before_sha256": "d5c120ebdd28c82fc7a205b02f2ac9d45fea580088e27d5771e7664092633638",
+      "after_sha256": "7b08ffb1be7ee13ff82c818359566ac665b457a7035c17d232eabf62ef17e7e4"
+    },
+    {
+      "path": "4_ColonelMueller_v_MrGarvey_LethalityItem10_20261017_125637_B00019.json",
+      "before_sha256": null,
+      "after_sha256": "fec5b121efa71763034ef7b01e58d1894dee4685c5997fc5ee487249b30540d6"
+    },
+    {
+      "path": "FLAGS.csv",
+      "before_sha256": "53843096dcff9e87209ca40cd7ae17762a02f43bb8869bef1f00cfbc7ff66732",
+      "after_sha256": "0522f08cd5f980847e7533f1ad8b1ba56153cc63f863dea1a1a36e8e34c98c85"
+    },
+    {
+      "path": "NULL_FIELDS.csv",
+      "before_sha256": "0b37d9ac9574c2d51212c30b96e964f7694ee9dfc8c752cb2ba12bb1d2d2406d",
+      "after_sha256": "e140e29a17e25e7e61771e968a872f0b2f805f0f022d2f7fe8236d1e964de234"
+    },
+    {
+      "path": "README.md",
+      "before_sha256": "a1675b5caf256a29da29324649a22d8a64b51134e1173697d5cd30c68effc667",
+      "after_sha256": "f6f5244dbf882797f23fa84b2d75501a765c352840a27d2c54fc98fc93fbd865"
+    },
+    {
+      "path": "REPORT_INDEX.csv",
+      "before_sha256": "62446eb9e4a0e315b197a3e1202c6a3b37ec01b0622a84ab59ff4f1efc12d08f",
+      "after_sha256": "8bfa651302c3e5c4b8c91887826f52f868fb4a0b9b10981be5780dc18365119d"
+    },
+    {
+      "path": "SKILLS.csv",
+      "before_sha256": "08cd6c5fda77513ffd9d7b3221d299b1fe86c548e1e4317c68c10ff8b75e903d",
+      "after_sha256": "d656c5e3f2bc782c18eeb7beb3a0ee5788c51a782319cf1893de58f4bfda7d5e"
+    },
+    {
+      "path": "SOURCE_IMAGES.csv",
+      "before_sha256": "a7fb444607b8b1747779d294acb5aefd1981b1e179013cfe8ad3866d29c5647d",
+      "after_sha256": "a1c852d15df33875c457da23860d0e1bc75e6484494eb35e09612a7894cb6f5b"
+    },
+    {
+      "path": "VALIDATION.txt",
+      "before_sha256": "2d7e2214304455decc93e38db368dcda16025aacabc3e23740443ec75b01d039",
+      "after_sha256": "1ca135c3d3a33a4c896e0218a79a00539c8f948556597c8ea9d5d1a64b384004"
+    },
+    {
+      "path": "sources\\INDEPENDENT_CHECKS.json",
+      "before_sha256": "ccd87d152e97bf5cb1088972ffccc0e9da27fe8e2913015b608cf49a310c5650",
+      "after_sha256": "3bd4428c32bc3c722478f6cb99df92af827a8ad1f91241b75832bfd0dfa63a2e"
+    },
+    {
+      "path": "sources\\facts\\B00002.json",
+      "before_sha256": "f16e7fe99dfeff3f64b0921f1298c676f5c795dc7ec0b8c5755ee856500df044",
+      "after_sha256": "d45b51606c34301ba131a93a222d0ee7faa477aec915e42e726e4f99134edc97"
+    },
+    {
+      "path": "sources\\facts\\B00004.json",
+      "before_sha256": "45e72b4d4562d2a3f7fdb0034c70ad7222ab5da37b1c6c13491d1e33348bd2af",
+      "after_sha256": "daab3e3cc5283d7a95488770b1d1537d6f363d40af3d76a9f3b28aa0d7e0ce5e"
+    },
+    {
+      "path": "sources\\facts\\B00015.json",
+      "before_sha256": "80ea43a0db374a7ccbe94715e666203fbb22248c06a518617f2fa1c56d10224a",
+      "after_sha256": "c71ff238efc7da3a666e0f995c8f2ece54f17cc8576c562a814e0f8c885c80f9"
+    },
+    {
+      "path": "sources\\facts\\B00016.json",
+      "before_sha256": "0b208432282fbe1eb5dce3e28201df28055a149523d1786ca5fa23ef62deddd5",
+      "after_sha256": "f3738456fd82fa7962b0316e29e10e4da9350d95c65dcddb9f64abc45ffc6b53"
+    },
+    {
+      "path": "sources\\facts\\B00018.json",
+      "before_sha256": "b19ca4fe74d618030a52bf6b7f4e204da4557f6ee609a1a4fff3f81c158e3de5",
+      "after_sha256": "97f0d1f06cca54e349762be12246063e8505996c13ced1587a743fef8fa7ea68"
+    },
+    {
+      "path": "sources\\facts\\B00019.json",
+      "before_sha256": "e0f86ed62aa85f88ee4b146ac6d38148f0ceaba20d191923af22fa7cb77b52a2",
+      "after_sha256": "8112af8e91e4e028d222f3f11f4586ec90da3e1ab518f2eafd67155687f107ff"
+    },
+    {
+      "path": "sources\\ocr\\B00019.json",
+      "before_sha256": "7e0cc2d1f28a088012c11d22454f76ef015101ca4ad252d66a37d3343a7d7a19",
+      "after_sha256": "96179626743344ce7d3f3c11c7c576ba498ff19116f09306f37798e62b05e0a4"
+    },
+    {
+      "path": "sources\\reviews\\owner_clarification_review.json",
+      "before_sha256": null,
+      "after_sha256": "a140e738507031033bf855626af60baf8a947c8c32cddab06fb0b7344d098c19"
+    },
+    {
+      "path": "sources\\snapshots\\B00019_battle.json",
+      "before_sha256": "fa31403ad57ee828eae23a64a7f731e67a46a5f078bf0a17e21709821c843607",
+      "after_sha256": "71c5c63aa627a342da7620de0f93add80ecf3013f1cdbaf6714054b1ad14a21c"
+    },
+    {
+      "path": "sources\\snapshots\\owner_clarification_2026-10-17.json",
+      "before_sha256": null,
+      "after_sha256": "51158491cc18b792e5f01846ca28f585060ab8d1c1c713086470a425d55d4e34"
+    },
+    {
+      "path": "sources\\snapshots\\series.json",
+      "before_sha256": "aeef62a7d3e618f6e1e10dd43b5577a264aba01e6917cbeaf3134b45f2678623",
+      "after_sha256": "452b089f92e8135d1c3c2697eb466ed21903d1cc0efdfaf63ff4349da8c4767c"
+    }
+  ],
+  "retired_active_file": "4_ColonelMueller_v_MrGarvey_LethalityItem10_UNKNOWN_TIMESTAMP_B00019.json",
+  "retired_sha256": "0bbb07e557efbd42ef62aa972cb2915d108a2613a676a27c9d41ef77f2045666",
+  "registry_before_sha256": "94dcaba509ac4f2d34790b0a5656c3aec77f52b5f9db4b3983bf901e6d577048",
+  "registry_after_sha256": "a62cc41540273f32b31ebb68c59c006b9c755058873f00c191be17431befbdea",
+  "verification": {
+    "canonical_reports": 22,
+    "type1_reports": 2,
+    "type2_reports": 20,
+    "source_images": 88,
+    "stat_values": 528,
+    "source_manifests_current": true,
+    "source_hashes_verified": true,
+    "all_casualty_arithmetic_pass": true,
+    "canonical_errors": 0,
+    "canonical_warnings": 0,
+    "table_count": 14,
+    "table_rows_verified": {
+      "REPORT_INDEX": 22,
+      "SIDE_TOTALS": 44,
+      "STATS": 132,
+      "SKILLS": 108,
+      "JOINERS": 5,
+      "PARTICIPANTS": 39,
+      "PARTICIPANT_CLASS_ROWS": 15,
+      "TROOP_GROUPS": 86,
+      "TROOP_SKILL_COUNTERS": 31,
+      "SPECIAL_BONUSES": 44,
+      "EXPERIMENT_CHANGES": 42,
+      "FLAGS": 29,
+      "NULL_FIELDS": 275,
+      "SOURCE_IMAGES": 88
+    },
+    "captain_skill_values_match_transcription": true,
+    "output_folder": "E:\\WOS\\Battle Simulator\\wos_sim\\data\\experiments\\Lab tests for the eight open gaps",
+    "revision": "2026-10-17_owner_confirmation",
+    "updated_reports": [
+      "B00002",
+      "B00004",
+      "B00015",
+      "B00016",
+      "B00018",
+      "B00019"
+    ],
+    "mueller_gatot_confirmed_occurrences": 5,
+    "b00019_battle_date": "2026-10-17 12:56:37",
+    "prior_versions_preserved": true,
+    "revision_corpus_before": 304,
+    "revision_corpus_after": 304,
+    "existing_corpus_rows_unchanged": true,
+    "new_type1_collector_ids": [
+      "B00012",
+      "B00014"
+    ],
+    "type2_batch_reports_excluded": 20,
+    "simulator_mechanics_changed": false,
+    "parallel_reviews_completed": 2
+  }
+}

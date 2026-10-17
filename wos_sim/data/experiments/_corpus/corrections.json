@@ -152,6 +152,22 @@
    "date": "2026-07-14",
    "item": "'2 named MM = 3 turns' (suspect_equals_single)",
    "resolution": "GENUINE, Martin screenshot-verified: 1-MM battle 2026-07-13 11:19:36 AND 2-MM battle 11:55:21 both last exactly 3 turns (Gatot S2=3). Wound states (1 injured + 1 lightly injured) show both marksmen took damage concurrently. Both battles now JSON-ingested (..._111936 / ..._115521). NO open suspect flags remain."
+  },
+  {
+   "date": "2026-10-17",
+   "item": "Lab tests for the eight open gaps: Mueller Gatot session confirmation and B00019 timestamp",
+   "resolution": "Martin confirmed Colonel Mueller Gatot SK1/SK2/SK3 = 2/2/2 throughout this session, including B00004. B00002/B00015/B00016/B00018 retain level 2 with owner-confirmed provenance; B00004 null levels/effects become level 2. Added current-manifest B00019/S0005.png supplies 2026-10-17 12:56:37; unknown-timestamp active file is retired to batch revision history. Prior files and before/after hashes are preserved. All six reports remain Type 2; this is documentary history, not a deterministic calibration override.",
+   "verified_by": "Martin direct chat confirmation; two independent read-only source/skill reviews",
+   "report_ids": [
+    "B00002",
+    "B00004",
+    "B00015",
+    "B00016",
+    "B00018",
+    "B00019"
+   ],
+   "history_path": "wos_sim/data/experiments/Lab tests for the eight open gaps/sources/revisions/2026-10-17_owner_confirmation/CHANGELOG.json",
+   "status": "RESOLVED; source JSON and flat tables updated; Type-2 exclusion retained"
   }
  ]
 }

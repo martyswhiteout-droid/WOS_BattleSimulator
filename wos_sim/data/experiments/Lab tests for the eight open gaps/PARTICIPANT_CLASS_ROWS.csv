@@ -1,0 +1,16 @@
+﻿report_id,side,player,class,tier,fc,kills,losses,injured,lightly_injured,survivors,source
+B00003,defender,[RTS]Mr Garvey,Infantry,1,8,13,0,0,0,1,S0004.png
+B00003,defender,[RTS]minimart,Marksman,5,0,1721,0,0,0,10,S0004.png
+B00003,defender,[RTS]TaMouThee,Infantry,1,5,8,0,0,0,1,S0005.png
+B00003,defender,[RTS]A A Ron,Infantry,1,6,8,0,0,0,1,S0005.png
+B00004,defender,[RTS]Mr Garvey,Infantry,1,8,0,0,0,0,1,S0005.png
+B00004,defender,[RTS]Mr Garvey,Marksman,10,7,1750,0,0,0,10,S0005.png
+B00005,defender,[RTS]Mr Garvey,Infantry,1,8,2,0,0,0,1,S0004.png
+B00005,defender,[RTS]Mr Garvey,Marksman,11,7,1743,0,0,0,10,S0004.png
+B00006,defender,[RTS]Mr Garvey,Infantry,1,8,3,0,0,0,1,S0005.png
+B00006,defender,[RTS]Mr Garvey,Marksman,10,7,1741,0,0,0,10,S0005.png
+B00024,defender,[RTS]Mr Garvey,Infantry,1,8,12,0,0,0,1,S0005.png
+B00024,defender,[RTS]TaMouThee,Infantry,1,5,9,0,0,0,1,S0006.png
+B00024,defender,[RTS]A A Ron,Infantry,1,6,9,0,0,0,1,S0006.png
+B00025,defender,[RTS]A A Ron,Infantry,1,6,9,0,0,0,1,S0005.png
+B00026,defender,[RTS]A A Ron,Infantry,1,6,10,0,0,0,1,S0005.png

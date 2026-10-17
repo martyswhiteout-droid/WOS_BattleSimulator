@@ -1,0 +1,32 @@
+﻿report_id,side,class,name,triggers,kills,source,row_position,identification_basis,role
+B00002,left,Marksman,Volley,5,0,S0003.png,1,Visible catalog icon in vacant Marksman block; FC7 unlock tier.,attacker
+B00002,left,Marksman,Crystal Gunpowder II,17,5,S0003.png,2,Visible catalog icon in vacant Marksman block; FC7 unlock tier.,attacker
+B00003,left,Infantry,Crystal Shield II,90,0,S0003.png,"Infantry block row 4, below Gatot S3",Visible troop icon and FC8/6/5 Infantry; not Gatot skill 4.,defender
+B00004,left,Infantry,Crystal Shield II,70,0,S0003.png,Gatot row 4,Catalog icon and deployed FC badge; distinct from captain three skills,defender
+B00004,left,Marksman,Volley,16,0,S0004.png,Aisling row 4,Catalog icon and deployed FC badge; distinct from captain three skills,defender
+B00004,left,Marksman,Crystal Gunpowder II,45,178,S0004.png,Aisling row 5,Catalog icon and deployed FC badge; distinct from captain three skills,defender
+B00005,right,Infantry,Crystal Shield II,20,0,S0003.png,Gatot row 4,Catalog icon/FC8-6-5 garrison,defender
+B00006,right,Infantry,Crystal Shield II,20,0,S0003.png,Gatot row 4,Catalog icon/FC8-6-5 garrison,defender
+B00006,right,Marksman,Volley,5,0,S0004.png,Aisling row 4,Catalog icon/FC7 T10 Marksmen,defender
+B00006,right,Marksman,Crystal Gunpowder II,17,169,S0004.png,Aisling row 5,Catalog icon/FC7 T10 Marksmen,defender
+B00007,right,Infantry,Crystal Shield II,565,0,S0003.png,Gatot row 4,"Visible matching Crystal Shield icon, FC10",attacker
+B00008,right,Infantry,Crystal Shield II,533,0,S0003.png,Gatot row 4,"Visible matching Crystal Shield icon, FC10",attacker
+B00009,right,Infantry,Crystal Shield II,437,0,S0003.png,Gatot row 4,"Visible matching Crystal Shield icon, FC10",attacker
+B00009,right,Infantry,Indomitable Wall,1,0,S0003.png,Gatot row 5,Red T12 Infantry icon also shown at Lv.3 in comparison S0002,attacker
+B00010,left,Infantry,Crystal Shield II,13,0,S0004.png,Gatot row 4,Visible Crystal Shield icon,defender
+B00010,right,Marksman,Volley,1,0,S0004.png,1,"Visible matching troop skill icon, not a vacant captain hero skill",attacker
+B00010,right,Marksman,Crystal Gunpowder II,12,1,S0004.png,2,"Visible matching troop skill icon, not a vacant captain hero skill",attacker
+B00011,left,Infantry,Crystal Shield II,13,0,S0004.png,Gatot row 4,Visible Crystal Shield icon,defender
+B00011,right,Marksman,Volley,3,0,S0004.png,1,"Visible matching troop skill icon, not a vacant captain hero skill",attacker
+B00011,right,Marksman,Crystal Gunpowder II,7,1,S0004.png,2,"Visible matching troop skill icon, not a vacant captain hero skill",attacker
+B00011,right,Marksman,Starfire,1,0,S0004.png,vacant Marksman block row 3,"T12 Starfire icon, comparison S0002 displays Lv.3",attacker
+B00015,right,Infantry,Crystal Shield II,235,0,S0004.png,Gatot row 4,Visible matching catalog icon,defender
+B00016,right,Infantry,Crystal Shield II,189,0,S0004.png,Gatot row 4,Visible matching catalog icon,defender
+B00018,right,Infantry,Crystal Shield II,118,0,S0004.png,Gatot row 4,Visible matching catalog icon,defender
+B00019,right,Infantry,Crystal Shield II,60,0,S0004.png,Gatot row 4,"Matching catalog icon, separate from three Gatot skills",defender
+B00020,right,Infantry,Crystal Shield II,20,0,S0004.png,Gatot row 4,"Matching catalog icon, separate from three Gatot skills",defender
+B00021,right,Infantry,Crystal Shield II,558,0,S0004.png,only row under Infantry Hero: Vacant,Crystal Shield catalog icon; not a Gatot clock,attacker
+B00022,right,Infantry,Crystal Shield II,445,0,S0004.png,only row under Infantry Hero: Vacant,Crystal Shield catalog icon; not a Gatot clock,attacker
+B00024,right,Infantry,Crystal Shield II,70,0,S0004.png,Gatot row 4,Visible catalog Crystal Shield icon,defender
+B00025,right,Infantry,Crystal Shield II,79,0,S0004.png,Gatot row 4,Visible catalog Crystal Shield icon,defender
+B00026,right,Infantry,Crystal Shield II,67,0,S0004.png,Gatot row 4,Visible catalog Crystal Shield icon,defender

@@ -1,0 +1,274 @@
+{
+  "report_id": "B00018",
+  "collector_title": "Test3C",
+  "date": "2026-10-17 12:35:11",
+  "left_role": "attacker",
+  "left_result": "defeat",
+  "overview_source": "S0001.png",
+  "stats_source": "S0003.png",
+  "left": {
+    "name": "[Lab]Colonel Müller",
+    "state": null,
+    "alliance": "Lab",
+    "coords": "X:768 Y:487",
+    "power_loss": -2625,
+    "troops": 2500,
+    "losses": 0,
+    "injured": 875,
+    "lightly_injured": 1625,
+    "survivors": 0,
+    "kills": null,
+    "stats": {
+      "Infantry": {
+        "Attack": 491,
+        "Defense": 491.7,
+        "Lethality": 122,
+        "Health": 110.7
+      },
+      "Lancer": {
+        "Attack": 189.1,
+        "Defense": 179.2,
+        "Lethality": 115.3,
+        "Health": 104.6
+      },
+      "Marksman": {
+        "Attack": 189.1,
+        "Defense": 184.2,
+        "Lethality": 131.2,
+        "Health": 123.6
+      }
+    },
+    "groups": [
+      {
+        "class": "Infantry",
+        "tier": 1,
+        "fc": 0,
+        "count": 2500,
+        "display": "Lv.1.0",
+        "player": "[Lab]Colonel Müller",
+        "source": "S0002.png",
+        "level_basis": "screenshot"
+      }
+    ],
+    "heroes": [
+      {
+        "class": "Infantry",
+        "name": "Gatot",
+        "hero_level": 51,
+        "generation_display": "S8",
+        "stars": null,
+        "source": "S0004.png",
+        "skills": [
+          {
+            "slot": 1,
+            "level": 2,
+            "level_source": "Martin, direct chat confirmation 2026-10-17: Use 2/2/2 throughout this session",
+            "triggers": 1,
+            "kills": 0,
+            "source": "S0004.png"
+          },
+          {
+            "slot": 2,
+            "level": 2,
+            "level_source": "Martin, direct chat confirmation 2026-10-17: Use 2/2/2 throughout this session",
+            "triggers": 304,
+            "kills": 0,
+            "source": "S0004.png"
+          },
+          {
+            "slot": 3,
+            "level": 2,
+            "level_source": "Martin, direct chat confirmation 2026-10-17: Use 2/2/2 throughout this session",
+            "triggers": 1,
+            "kills": 0,
+            "source": "S0004.png"
+          }
+        ]
+      }
+    ],
+    "participants": [],
+    "specials": []
+  },
+  "right": {
+    "name": "[RTS]Mr Garvey",
+    "state": null,
+    "alliance": "RTS",
+    "coords": "X:769 Y:485",
+    "power_loss": 0,
+    "troops": 13,
+    "losses": 0,
+    "injured": 0,
+    "lightly_injured": 0,
+    "survivors": 13,
+    "kills": null,
+    "stats": {
+      "Infantry": {
+        "Attack": 1243,
+        "Defense": 1251.5,
+        "Lethality": 417.5,
+        "Health": 373.3
+      },
+      "Lancer": {
+        "Attack": 640.7,
+        "Defense": 585.6,
+        "Lethality": 442.5,
+        "Health": 410.3
+      },
+      "Marksman": {
+        "Attack": 1699,
+        "Defense": 1683.1,
+        "Lethality": 631.9,
+        "Health": 548.9
+      }
+    },
+    "groups": [
+      {
+        "class": "Infantry",
+        "tier": 1,
+        "fc": 8,
+        "count": 1,
+        "display": "Lv.1.0",
+        "player": "[RTS]Mr Garvey",
+        "source": "S0002.png",
+        "level_basis": "sheet: standard garrison; aggregate only on this screenshot"
+      },
+      {
+        "class": "Infantry",
+        "tier": 1,
+        "fc": 6,
+        "count": 1,
+        "display": "Lv.1.0",
+        "player": "[RTS]A A Ron",
+        "source": "S0002.png",
+        "level_basis": "sheet: standard garrison; aggregate only on this screenshot"
+      },
+      {
+        "class": "Infantry",
+        "tier": 1,
+        "fc": 5,
+        "count": 1,
+        "display": "Lv.1.0",
+        "player": "[RTS]TaMouThee",
+        "source": "S0002.png",
+        "level_basis": "sheet: standard garrison; aggregate only on this screenshot"
+      },
+      {
+        "class": "Marksman",
+        "tier": 5,
+        "fc": 0,
+        "count": 10,
+        "display": "Lv.5.0",
+        "player": "[RTS]minimart",
+        "source": "S0002.png",
+        "level_basis": "screenshot"
+      }
+    ],
+    "heroes": [
+      {
+        "class": "Infantry",
+        "name": "Gatot",
+        "hero_level": 80,
+        "generation_display": "S8",
+        "stars": null,
+        "source": "S0004.png",
+        "skills": [
+          {
+            "slot": 1,
+            "level": 5,
+            "level_source": "sheet: EXPERIMENT_GAP_TESTS_2026-10-12.md version 3 (2026-10-17)",
+            "triggers": 1,
+            "kills": 0,
+            "source": "S0004.png"
+          },
+          {
+            "slot": 2,
+            "level": 5,
+            "level_source": "sheet: EXPERIMENT_GAP_TESTS_2026-10-12.md version 3 (2026-10-17)",
+            "triggers": 304,
+            "kills": 0,
+            "source": "S0004.png"
+          },
+          {
+            "slot": 3,
+            "level": 5,
+            "level_source": "sheet: EXPERIMENT_GAP_TESTS_2026-10-12.md version 3 (2026-10-17)",
+            "triggers": 1,
+            "kills": 0,
+            "source": "S0004.png"
+          }
+        ]
+      },
+      {
+        "class": "Marksman",
+        "name": "Aisling",
+        "hero_level": 80,
+        "generation_display": "S16",
+        "stars": null,
+        "source": "S0004.png",
+        "skills": [
+          {
+            "slot": 1,
+            "level": 1,
+            "level_source": "sheet: EXPERIMENT_GAP_TESTS_2026-10-12.md version 3 (2026-10-17)",
+            "triggers": 1,
+            "kills": 0,
+            "source": "S0004.png"
+          },
+          {
+            "slot": 2,
+            "level": 1,
+            "level_source": "sheet: EXPERIMENT_GAP_TESTS_2026-10-12.md version 3 (2026-10-17)",
+            "triggers": 101,
+            "kills": 0,
+            "source": "S0004.png"
+          },
+          {
+            "slot": 3,
+            "level": 4,
+            "level_source": "sheet: EXPERIMENT_GAP_TESTS_2026-10-12.md version 3 (2026-10-17)",
+            "triggers": 101,
+            "kills": 125,
+            "source": "S0004.png"
+          }
+        ]
+      }
+    ],
+    "participants": [],
+    "specials": []
+  },
+  "reviewed": true,
+  "test_id": "3C",
+  "change": "AttackerGatot_2500T1Inf",
+  "clock_side": "right",
+  "clock_turns": 304,
+  "troop_skill_rows": [
+    {
+      "side": "right",
+      "class": "Infantry",
+      "name": "Crystal Shield II",
+      "triggers": 118,
+      "kills": 0,
+      "source": "S0004.png",
+      "row_position": "Gatot row 4",
+      "identification_basis": "Visible matching catalog icon"
+    }
+  ],
+  "joiners": [],
+  "stats_sources": {},
+  "missing": [
+    "left.specials (no popup)",
+    "right.specials (no popup)",
+    "left.participants (not supplied)",
+    "right.participants (not supplied)",
+    "left.heroes[0].stars",
+    "right.heroes[0].stars",
+    "right.heroes[1].stars"
+  ],
+  "flags": [],
+  "notes": [
+    "S0002 and S0003 repeat the same Stat Bonuses screen; percentages agree. No special-bonus popup is supplied.",
+    "Both Gatot S2 counters are captured separately; requested clock is defender Gatot.",
+    "Standard garrison mixed badge details use explicit sheet context; comparison shows three T1 Infantry at aggregate badge 6 and ten unbadged T5 Marksmen.",
+    "Owner clarification 2026-10-17: Colonel Mueller Gatot Skill 1/2/3 are 2/2/2 throughout this session, including B00004. This supersedes previous-session 3/2/2 context and the original unknown levels in B00004. Source: sources/snapshots/owner_clarification_2026-10-17.json."
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "collector_schema_version": 1,
+  "kind": "screenshot_collection_metadata_not_canonical_battle_json",
+  "report_id": "B00006",
+  "title": "Test1BT10 without Gatot",
+  "title_extraction": null,
+  "created_at": "2026-10-17T05:16:23.234Z",
+  "saved_at": "2026-10-17T05:16:50.102Z",
+  "next_image_serial": 6,
+  "user_authored_comments": "",
+  "user_authored_processing_instructions": "",
+  "screenshots": [
+    {
+      "id": "S0001",
+      "file": "S0001.png",
+      "extension": "png",
+      "order": 1,
+      "width": 469,
+      "height": 751,
+      "sha256": "7d745acbb9815d7a33eb2668de2743cdf5fe0647e2743cb676ff66b8e8de0c05",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0002",
+      "file": "S0002.png",
+      "extension": "png",
+      "order": 2,
+      "width": 469,
+      "height": 751,
+      "sha256": "6ee6e83b0da4fb933a29b93d3b6364905ce258931d250061939f6c640a783595",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0003",
+      "file": "S0003.png",
+      "extension": "png",
+      "order": 3,
+      "width": 469,
+      "height": 751,
+      "sha256": "34152d8ed30e6147df088c6b99e1ae9204a934670e12c40493085821e29148dd",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0004",
+      "file": "S0004.png",
+      "extension": "png",
+      "order": 4,
+      "width": 469,
+      "height": 751,
+      "sha256": "0e3053e19631bc1702e0c6486557e621a242b19bfefc285353dfde748997f206",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0005",
+      "file": "S0005.png",
+      "extension": "png",
+      "order": 5,
+      "width": 469,
+      "height": 751,
+      "sha256": "83e64dc6df8c63a98ee239576fc2e15e19474e2f8cf1b0a0d0c3951115f822df",
+      "user_authored_anecdote": ""
+    }
+  ]
+}

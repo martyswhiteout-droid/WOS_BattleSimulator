@@ -56,6 +56,7 @@ OUT_MD_PATH = HERE / "TYPE1_CORPUS.md"
 # of the 3 prefixes below) -- confirmed by exact prefix-count sanity checks
 # against the task's expected per-folder row counts before writing this.
 FOLDER_PREFIXES = {
+    "Lab tests for the eight open gaps": ("S0-", "1A-", "1B-", "1C-", "1D-", "2-", "3A_", "3B_", "3C_", "4_", "5_", "7_", "8A_", "8B_", "8C_"),  # Only declared Type-1 reports enter rows; Type-2 reports stay distribution evidence.
     "191v182 SvS": ("PvP_",),  # Type-2 SvS evidence only; excluded from calibration rows.
     "Lab Rat": ("FarSeer_1v1_", "LabRat_1v1_", "FarSeer_Beast_1v18_"),
     "MuellerAlpaca": ("MuellerAlpaca_", "MuellerMiniMart_", "Alpaca_", "RFJPlayer_1v1_", "LabRat_"),  # LabRat_ = T3 MM/Lan threshold pairs (32/33v1, 66/67v1) — recovered 2026-07-14; prefix widened from "MuellerAlpaca_1v1_" 2026-07-19 for the 204v1/205v1 B_Alpaca knife-edge (count-style names)

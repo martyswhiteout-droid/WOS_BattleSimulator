@@ -1,0 +1,54 @@
+{
+  "collector_schema_version": 1,
+  "kind": "screenshot_collection_metadata_not_canonical_battle_json",
+  "report_id": "B00010",
+  "title": "Test1D T11",
+  "title_extraction": null,
+  "created_at": "2026-10-17T05:19:04.612Z",
+  "saved_at": "2026-10-17T05:19:48.660Z",
+  "next_image_serial": 5,
+  "user_authored_comments": "",
+  "user_authored_processing_instructions": "",
+  "screenshots": [
+    {
+      "id": "S0001",
+      "file": "S0001.png",
+      "extension": "png",
+      "order": 1,
+      "width": 469,
+      "height": 751,
+      "sha256": "e12ab87857440063b6befda091e4a14ca5da7d71c8f0194683a291e5a43688fa",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0002",
+      "file": "S0002.png",
+      "extension": "png",
+      "order": 2,
+      "width": 469,
+      "height": 751,
+      "sha256": "23d23d132bceaf7ac3d9d0f584a69478ae894ee002ed1c7f8ecf9291f65a22ee",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0003",
+      "file": "S0003.png",
+      "extension": "png",
+      "order": 3,
+      "width": 469,
+      "height": 751,
+      "sha256": "42c7b6ce3376fe73649f940ca104f9f949d1834b45dc92477c150a020b2b0472",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0004",
+      "file": "S0004.png",
+      "extension": "png",
+      "order": 4,
+      "width": 469,
+      "height": 751,
+      "sha256": "db6898b8b1f226107c8e63ab7a05956c8ebaf0058ce2bd5937b7f2eb4c582f7c",
+      "user_authored_anecdote": ""
+    }
+  ]
+}
