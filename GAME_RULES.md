@@ -1630,7 +1630,8 @@ Standard battle S0 (11:55): 231 turns, Aisling 77 firings, 237 kills.
   The 9 October readings (More_Joiner_Tests M06 Gwen + Mia, M07 Wayne + Mia, both with Müller's Gatot on the attacker:
   Mia's burst factor about x1.18) fit NEITHER coverage: flagged, not fitted. Candidates: hits fully blocked by the
   attacker's Gatot shield (the defender's three Infantry made 0 kills in every 9 October battle with the attacker's Gatot)
-  do not roll or do not curse; Wayne's extra attacks roll too. **Lab engine (2026-10-17):** cross-class coverage is the
+  do not roll or do not curse. (Wayne's extra attacks would add rolls: that can only raise M07's clock, it cannot
+  explain the shortfall; M06 has no Wayne.) **Lab engine (2026-10-17):** cross-class coverage is the
   default (`heroes.curse_covered`, `Options.curse_coverage`; SUPPORTED for Mia, ADOPTED by wording for Flora S1), the old
   own-class reading a branch (`curse_coverage="own_class"`); the order of the attacks inside a turn, Infantry -> Lancer ->
   Marksman, is ASSUMED (section 4 measures the ABSORPTION order, not which class attacks first; 8A supports "Infantry

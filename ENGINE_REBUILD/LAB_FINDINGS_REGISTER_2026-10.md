@@ -88,7 +88,7 @@ engine's fitted factors call 7 of 13. Neither number is a calibration target.
 - Mia: cross-class coverage SUPPORTED by 8A (row 7), the engine's default since 2026-10-17. OPEN: the 9 October x1.18
   (M06 Gwen + Mia, M07 Wayne + Mia, both with the attacker's Gatot) fits neither coverage (x1.225 cross-class, x1.15
   own-class) -- candidates: a hit fully blocked by the attacker's Gatot shield (the defender's three Infantry made 0 kills
-  in every 9 October battle with the attacker's Gatot) does not roll or does not curse; Wayne's extra attacks roll too.
+  in every 9 October battle with the attacker's Gatot) does not roll or does not curse (Wayne's extra attacks would add rolls: they can only raise M07's clock, not explain the shortfall; M06 has no Wayne).
   The order of the attacks inside a turn (Infantry -> Lancer -> Marksman) is ASSUMED: GAME_RULES s.4 measures the
   absorption order only. Round 2 (sheet version 5): 8A again; 8D / 8E (one T1 Lancer added, then Mia: x1.2625 if the
   Lancer's roll also covers the Marksmen, x1.225 if not); 8F / 8G (Gatot back on the attacker, then Mia: x1.225 if a
