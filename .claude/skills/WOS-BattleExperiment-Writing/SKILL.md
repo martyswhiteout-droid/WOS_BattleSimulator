@@ -84,8 +84,9 @@ Reference output Martin accepted: `wos_sim/formula_research/EXPERIMENT_GAP_TESTS
 | Heroes | none | Gatot (skills 5, 5, 5); Aisling (skills 1, 1, 4) |
 | Joiner heroes | none | none |
 
-The defender never takes damage, so none of its chance skills matters. Latest result (2026-10-10 11:46): 249 turns,
-Aisling 83 firings and 236 kills. Joiner tests add ONE joiner hero on the defender (sent with that player's 1 T1
+The defender never takes damage, so none of its chance skills matters. Latest result (2026-10-17 11:55): 231 turns,
+Aisling 77 firings and 237 kills (249 / 83 / 236 on 2026-10-10; 378 / 126 / 189 on 2026-10-09 before an unexplained
+jump: never compare across that night without the note in GAME_RULES 6v). Joiner tests add ONE joiner hero on the defender (sent with that player's 1 T1
 Infantry). Other set-ups used so far: Colonel Müller's encampment as the killer (5,000 T1 Infantry with Müller's Gatot), and a
 whale's one-troop march with Gatot attacking an encampment.
 
