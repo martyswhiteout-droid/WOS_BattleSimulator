@@ -1,12 +1,12 @@
-# Lab tests for the eight open gaps (version 8, 2026-10-18: one battle left; everything else is done)
+# Lab tests for the eight open gaps (version 9, 2026-10-18: the last tests; today's first)
 
-Written with the skill `.claude/skills/WOS-BattleExperiment-Writing`. Only the section "To do" asks for anything. Round
-1 was fought on 17 October; its tests are listed under "Done" with one line each and are NOT to be fought again. The
-full round-1 test tables (version 3 of this sheet) are kept in
+Written with the skill `.claude/skills/WOS-BattleExperiment-Writing`. Only the section "To do" asks for anything;
+everything already fought or answered is under "Done" with one line each and is NOT to be fought again. The full
+round-1 test tables (version 3) are kept in
 `wos_sim/data/experiments/Lab tests for the eight open gaps/sources/snapshots/test_sheet.md`. Constraints followed: no
 battle attacks a city; every defender is an encampment; whales only attack with their own small march; no permanent
-upgrades. Expected numbers come from `wos_sim/formula_research/gap_tests_round2_predictions.py`, which reads the
-recorded reports only.
+upgrades. Expected numbers come from `wos_sim/formula_research/gap_tests_round3_predictions.py` and
+`gap_tests_round2_predictions.py`, which read the recorded reports and the troop table only.
 
 ## Words used in this sheet
 
@@ -15,9 +15,10 @@ recorded reports only.
 | Turns | the number next to Gatot's second skill in Skill Details. It counts one per turn, so it is the length of the battle |
 | Aisling kills | the kills next to Aisling's third skill in Skill Details |
 | Aisling kills per firing | Aisling kills divided by the number of times her third skill fired (the count beside it) |
-| Badge | the Fire Crystal number on a troop's icon. No badge means an ordinary troop |
+| Badge | the Fire Crystal number on a troop's icon. No badge means an ordinary troop. Your whale's troops all have badge 10 |
 | The standard garrison | Mr Garvey 1 T1 Infantry, badge 8; A A Ron 1 T1 Infantry, badge 6; TaMouThee 1 T1 Infantry, badge 5; minimart 10 T5 Marksmen, no badge |
-| The five screens | Battle Overview; troop comparison with Stat Bonuses; the Notes on Special Bonuses popup (the ! icon); Skill Details for every hero card on both sides; Battle Details with every player's row opened |
+| The five screens | Battle Overview; troop comparison with Stat Bonuses; the Notes on Special Bonuses popup (the ! icon); Skill Details for every hero card on both sides, with every troop-skill row; Battle Details with every player's row opened |
+| The state buff | the president's Lethality buff of 18 October: plus 10 points on every Lethality row, for 24 hours, the whole state |
 
 ## Rules for every session
 
@@ -35,67 +36,189 @@ recorded reports only.
 | Heroes | none | Gatot (skills 5, 5, 5); Aisling (skills 1, 1, 4) |
 | Joiner heroes | none | none |
 
-Latest result (17 October 11:55): 231 turns, Aisling 77 firings and 237 kills.
+Latest result (17 October 11:55, no state buff): 231 turns, Aisling 77 firings and 237 kills.
 
 ---
 
 # To do
 
-Test 8D was fought on 18 October 14:54:35 (171 turns, Aisling 57 firings and 235 kills; screens saved in
-`wos_sim/data/experiments/Lab tests for the eight open gaps/sources/chat_uploads_2026-10-18/`). Every Lethality row on
-both sides was 10 points higher than on 17 October, so 17 October's standard battle is no longer the reference. Still
-needed: ONE standard battle while that +10 is still active (no joiners, no Lancer). Nothing else.
+| Session | Battles | When | Needs the whale |
+|---|---|---|---|
+| 5 | the standard battle, 1E, 1F (2 battles) | today, while the state buff lasts | yes |
+| 6 | the standard battle, 1G (3 battles), 3D, 8E | any day | yes |
+| 7 | 1H (3 battles), 1I (3 battles) | any day | yes |
+| any time | two screenshots | any day | no |
 
-| Session | What | Needs the whale |
+Session 5 must be today: test 8D and this morning's whale battles (1D redone, test 6) were all fought under the state
+buff, and these four battles are read against them. If today is not possible, fight session 5 on another day and add
+test 8D again right after that day's standard battle.
+
+## Two screenshots, no battle
+
+| Please send | Why |
+|---|---|
+| Alpaca's Bonus Overview, every line from the top | the engine favours Colonel Müller over Alpaca by more than their 12 stat rows explain; a bonus that is not one of the 12 rows would show here |
+| Colonel Müller's Bonus Overview, every line from the top | the same comparison |
+
+## Gap 8: Mia with three classes (test 8D is fought; its reference is missing)
+
+Test 8D (18 October 14:54:35, minimart's T1 Lancer, TaMouThee's Mia) gave 171 turns and Aisling 57 firings and 235
+kills, under the state buff. The standard battle of session 5 is its reference.
+Expect: the standard battle lasts about 228 turns if the state buff works as the stat screen shows, about 210 if it
+works like a 10 percent buff item. Then Mia with one Lancer reads 1.26 times on Aisling kills per firing if the Lancer's
+roll also counts for the Marksmen's hits, 1.225 times if it does not.
+This tells us: Mia's value with all three classes, and how a state buff works.
+
+## Gap 1: troops above T10, what is still missing
+
+Measured: Infantry hitting (T10 to T12), Marksmen hitting (T10 and T11 at badge 7), Marksmen being killed (T10 and T11
+at badge 7; T11 and T12 at badge 10). Missing: Marksmen at badge 10 below T11, Infantry being killed, and Lancers both
+ways. Every ladder below keeps your whale's own stats, so only the tier changes.
+
+### Test 1E: how hard a T10 Marksman is to kill (whale, badge 10)
+
+| | Attacker | Defender |
 |---|---|---|
-| 4 | the standard battle, today | no |
+| Player | your whale | Colonel Müller (encampment) |
+| Troops | 1 T10 Marksman | 5,000 T1 Infantry, no badge |
+| Heroes | none | Gatot (skills 2, 2, 2) |
+| Joiner heroes | none | none |
 
-## Test 8D: Mia with one Lancer added
+The same set-up as this morning's 1D redone, one tier lower. Heal Müller back to 5,000 first. Müller will lose some
+troops; the report shows how many and the reading allows for it. Read as an average (the Marksman's chance skills only
+change how many of Müller's troops it takes).
+Expect: T11 (284 turns this morning) about 1.30 times as hard to kill as T10 if Defense times Health holds, about 1.14
+times if the gain is the smaller one seen so far (1.17 at badge 7). So about 220 or about 250 turns.
+This tells us: the bottom of the badge-10 Marksman ladder, linking it to the engine's T10 table.
+
+### Test 1F: how hard T10 and T11 Marksmen hit (whale, badge 10)
+
+| | Attacker | Defender |
+|---|---|---|
+| Player | your whale | Colonel Müller (encampment) |
+| Troops | battle 1: 1 T12 Infantry and 1 T10 Marksman; battle 2: 1 T12 Infantry and 1 T11 Marksman | battle 1: 5,000 T1 Infantry, no badge; battle 2: the same |
+| Heroes | Gatot (skills 5, 5, 5) | none |
+| Joiner heroes | none | none |
+
+The same set-up as this morning's test 6 battle 1 (158 turns with the T12 Marksman), only the Marksman's tier changes.
+A normal attack, as this morning. Heal Müller between battles. The whale must show 0 injured.
+Expect: with Crystal Gunpowder's own kills and the T12 Infantry's share taken out, the Marksman hits 1.22 times harder
+at T12 than at T11 if its stats hold, about 1.18 times if it follows the T12 Infantry; T11 over T10 1.20 by its stats.
+About 220 and 250 turns.
+This tells us: how hard T12 Marksmen really hit, the main damage of a whale rally.
+
+### Test 1G: how hard T10, T11 and T12 Infantry are to kill (whale)
+
+| | Attacker | Defender |
+|---|---|---|
+| Player | your whale | Mr Garvey (encampment) |
+| Troops | battle 1: 1 T10 Infantry; battle 2: 1 T11 Infantry; battle 3: 1 T12 Infantry | the standard garrison |
+| Heroes | none | Gatot (skills 5, 5, 5); Aisling (skills 1, 1, 4) |
+| Joiner heroes | none | none |
+
+No hero on the whale, so its Infantry gets hit. One Infantry hits far softer than the Marksman that broke Mr Garvey's
+shield in round 1, so his shield should hold. If Mr Garvey's side shows any injured, stop and send the report; the
+ladder then moves to Colonel Müller's encampment. Read as an average (the whale's Infantry has Crystal Shield).
+Expect: about 61, 71 and 87 turns if Defense times Health holds (T11 over T10 1.16, T12 over T11 1.23); about 1.08
+and 1.11 if the gain is the smaller one, as for Marksmen.
+This tells us: how hard Infantry above T10 is to kill, the wall of every whale garrison.
+
+### Test 1H: how hard T10, T11 and T12 Lancers hit (whale)
+
+| | Attacker | Defender |
+|---|---|---|
+| Player | your whale | Colonel Müller (encampment) |
+| Troops | battle 1: 1 T12 Infantry and 1 T10 Lancer; battle 2: 1 T12 Infantry and 1 T11 Lancer; battle 3: 1 T12 Infantry and 1 T12 Lancer | 5,000 T1 Infantry, no badge |
+| Heroes | Gatot (skills 5, 5, 5) | none |
+| Joiner heroes | none | none |
+
+A normal attack. The Infantry in front keeps the Lancer from being hit; the Infantry's own share is known from test 1C.
+Heal Müller between battles. The whale must show 0 injured.
+Expect: T11 over T10 1.17 and T12 over T11 1.24 if the stats hold; about 1.18 for T12 if it follows the T12 Infantry.
+About 600 to 700 turns each.
+This tells us: how hard Lancers above T10 hit.
+
+### Test 1I: how hard T10, T11 and T12 Lancers are to kill (whale)
+
+| | Attacker | Defender |
+|---|---|---|
+| Player | your whale | Colonel Müller (encampment) |
+| Troops | battle 1: 1 T10 Lancer; battle 2: 1 T11 Lancer; battle 3: 1 T12 Lancer | 5,000 T1 Infantry, no badge |
+| Heroes | none | Gatot (skills 2, 2, 2) |
+| Joiner heroes | none | none |
+
+The same set-up as 1D redone with a Lancer. Heal Müller back to 5,000 between battles; Müller will lose some troops,
+and the reading allows for it. Read as an average (the Lancer has chance skills).
+Expect: T11 over T10 1.30 and T12 over T11 1.31 if Defense times Health holds; about 1.14 and 1.15 if the gain is the
+smaller one.
+This tells us: how hard Lancers above T10 are to kill.
+
+## Gap 3: how the size of Gatot's shield grows
+
+Measured: the shape (a fixed amount once per turn for the whole class) and one size, Colonel Müller's Gatot at level 2.
+
+### Test 3D: Gatot at level 3 on Alpaca
+
+| | Attacker | Defender |
+|---|---|---|
+| Player | Alpaca | Mr Garvey (encampment) |
+| Troops | 1,000 T1 Infantry, badge 1 | the standard garrison |
+| Heroes | Gatot (skills 3, 3, 3) | Gatot (skills 5, 5, 5); Aisling (skills 1, 1, 4) |
+| Joiner heroes | none | none |
+
+The same as test 5 (Alpaca without a hero, 47 turns on 17 October) with Alpaca's Gatot added.
+Expect: no fixed number: the shield's text says it blocks 1.5 times as much as Müller's level-2 shield did, times the
+ratio of the two accounts' Infantry Attack on the screens. About 120 turns.
+This tells us: whether the shield grows with its level and the Attack as written.
+
+## Gap 8: a third Wayne
+
+Measured: one Wayne (197 turns) and two (178): the second adds about three quarters of the first.
+
+### Test 8E: three Waynes
 
 | | Attacker | Defender |
 |---|---|---|
 | Player | Colonel Müller | Mr Garvey (encampment) |
-| Troops | 5,000 T1 Infantry, no badge | the standard garrison and 1 T1 Lancer, no badge |
+| Troops | 5,000 T1 Infantry, no badge | the standard garrison |
 | Heroes | none | Gatot (skills 5, 5, 5); Aisling (skills 1, 1, 4) |
-| Joiner heroes | none | TaMouThee's Mia, level 3 |
+| Joiner heroes | none | A A Ron's Wayne, level 4; TaMouThee's Wayne, level 4; minimart's Wayne, level 4 |
 
-New: no Lancer has been in any test so far. The Lancer goes in Mr Garvey's own march if he has one, otherwise with A A
-Ron's or TaMouThee's Infantry; tell me whose it is. If nobody has one without a badge, a badge of 1 or 2 is fine. It
-stands behind the three Infantry and takes no damage. Open every player's row in Battle Details: the Lancer's own kills
-are read from there. Mia's curse is a chance, so the result is read as an average.
-Expect: Aisling kills per firing 1.26 times the day's standard battle if the Lancer's roll also counts for the
-Marksmen's hits; 1.225 times, as in test 8A, if it does not.
-This tells us: Mia's value in an army with all three classes, and whether Lancers attack before Marksmen in a turn.
+Only if minimart (or another account that can join Mr Garvey's encampment) has Wayne at level 4: see "Please confirm".
+Expect: at a 231-turn standard battle, 162 turns if each further Wayne adds three quarters of the first, 166 if each
+adds less again, 152 if copies simply add (what the engine does today).
+This tells us: the rule for several Waynes, so the engine stops over-counting them.
 
 ## Please confirm
 
-- Who has one T1 Lancer with no badge (or a badge of 1 or 2) for test 8D?
+- Does minimart (or another account that can join Mr Garvey's encampment) have Wayne at level 4? If not, test 8E is
+  dropped.
 
 ---
 
 # Done (fought or answered; nothing to do here)
 
-## Round 1 (17 October) and round 2 (18 October)
+## Fought on 17 and 18 October
 
 | Test | What it measured | Result | Status |
 |---|---|---|---|
 | Standard battle | the day's reference | 231 turns, Aisling 77 firings and 237 kills | done |
-| 1A battle 1 | how hard 5 T10 Marksmen are to kill | 67 turns | done |
-| 1A battle 2 | how hard 5 T11 Marksmen are to kill | 79 turns: 1.17 times as hard to kill as T10 (their stats promise 1.36) | done (fought 17 October, sent 18 October) |
+| 1A | how hard 5 T10 and 5 T11 Marksmen are to kill | 67 and 79 turns: T11 1.17 times as hard to kill (stats promise 1.36) | done |
 | 1B | how hard T10 and T11 Marksmen hit | T11 hits 1.235 times as hard on turns, 1.167 on Aisling kills | done |
 | 1C | how hard the whale's T10, T11 and T12 Infantry hit | T11 1.17 times T10; T12 1.18 times T11, about half what its stats promise | done |
-| 1D | how hard T11 and T12 Marksmen are to kill | first try: Mr Garvey's shield broke, unreadable; redone against Müller on 18 October: T12 at most 1.08 times as hard to kill as T11 (stats promise 1.31) | done |
+| 1D | how hard T11 and T12 Marksmen are to kill | redone against Müller on 18 October: T12 at most 1.08 times as hard to kill as T11 (stats promise 1.31) | done |
 | 2 | attacker against defender, Alpaca against Müller | identical in both roles: no attacker or defender bonus | done |
 | 3A, 3B, 3C | the size of Gatot's shield | 607, 502 and 304 turns: it blocks a fixed amount once per turn for the whole class | done |
 | 4 | a 10 percent Lethality buff | it raises the whole stat (162 turns, both Waynes still joined) | done |
-| 5 | Crystal Shield on Alpaca's Infantry | Alpaca's badge-1 Infantry have no Crystal Shield | done; the redo is dropped |
-| 6 | Starfire | fought 18 October as a normal attack, 5,000 then 500: it builds up by 1.5 percent every 5 turns, as written, outside a rally too | done |
+| 5 | Crystal Shield on Alpaca's Infantry | Alpaca's badge-1 Infantry have no Crystal Shield | done |
+| 6 | Starfire | 5,000 then 500, a normal attack: it builds up by 1.5 percent every 5 turns, as written, outside a rally too | done |
 | 7 | what is left for a second hit | only the 2,253 survivors of the first hit | done |
-| 8A | Mia, level 3 | 1.24 times as fast; the Infantry's earlier roll counts for the Marksmen too | done |
+| 8A | Mia, level 3 | the Infantry's earlier roll counts for the Marksmen too: 1.225 times | done |
 | 8B, 8C | one and two Waynes | 197 and 178 turns: the second Wayne adds about three quarters | done |
+| 8D | Mia with one Lancer | 171 turns, Aisling 57 firings and 235 kills | fought; its reference is in session 5 |
 
-All results with their numbers: GAME_RULES.md section 6v, "The gap tests of 2026-10-17"; the reports:
-`wos_sim/data/experiments/Lab tests for the eight open gaps/`.
+All results with their numbers: GAME_RULES.md section 6v, "The gap tests of 2026-10-17" and "Round 2 of the gap
+tests"; the reports: `wos_sim/data/experiments/Lab tests for the eight open gaps/`.
 
 ## Answers recorded
 
@@ -103,44 +226,31 @@ All results with their numbers: GAME_RULES.md section 6v, "The gap tests of 2026
 - An encampment or a building garrison may defend with no hero; a city may not.
 - Mr Garvey's encampment can hold exactly the troops a test names.
 - minimart does not have 2,000 plain T1 Infantry; Alpaca has at least 1,000 T1 Infantry, all with a badge.
-- Test 4 (the 10 percent Lethality buff) was fought with A A Ron's and TaMouThee's Waynes still in Mr Garvey's
-  encampment (17 October).
-- TaMouThee's Mia is level 3 (Bad Luck Streak: a 50 percent chance that the target takes 30 percent more damage;
-  17 October).
+- Test 4 was fought with A A Ron's and TaMouThee's Waynes still in Mr Garvey's encampment (17 October).
+- TaMouThee's Mia is level 3 (Bad Luck Streak: a 50 percent chance that the target takes 30 percent more damage).
 - No hero skills or hero gear changed on Mr Garvey since 9 October; the upgrade between 9 and 10 October was pets, and
   exactly which is unknown (10 October). Aisling's levels 1, 1 and 4 are on the 9 October report tooltips.
 - Colonel Müller's and Alpaca's T1 Infantry have the standard base stats: Attack 1, Defense 4, Health 6, Lethality 1;
-  Alpaca's badge 1 changes nothing at T1 (18 October).
-- Mr Garvey's only bonuses outside the stat rows are his widgets: Gatot's at level 1 ("Defender Troops' Defense +5
-  percent" in the special popup) and Aisling's at level 2; no timed boost (18 October).
-- Test 6 was a normal attack with the whale's Gatot at skills 5, 5, 5; its battle 2 had 500 defenders, not 2,500
+  Alpaca's badge 1 changes nothing at T1. Differences between characters are in their bonuses, never in the troops
   (18 October).
+- Mr Garvey's only bonuses outside the stat rows are his widgets: Gatot's at level 1 ("Defender Troops' Defense +5
+  percent") and Aisling's at level 2; no timed boost (18 October).
+- Test 6 was a normal attack with the whale's Gatot at skills 5, 5, 5; its battle 2 had 500 defenders (18 October).
+- The plus 10 on every Lethality row on 18 October is the president's state buff, for 24 hours (18 October).
 
-## Dropped (not needed)
+## Dropped (not needed or not possible)
 
 | Dropped | Why |
 |---|---|
-| Mia alone again; Gatot back on the attacker again | already fought on 17 October (tests 8A and 3A) |
-| Mia with Gatot on the attacker | it only matters when every hit of a class is blocked, which happens in this small set-up but not in real battles |
-| The standard battle without Aisling | her levels are known and unchanged, so it cannot find the cause of the 9 to 10 October jump |
-| Aisling's skill pages; a list of what was upgraded on 9 and 10 October | already answered (above) |
-| The boost screenshot; the troop information pages | answered on 18 October (above) |
-| Test 5 redone (Crystal Shield's size) | it compares two accounts whose troops already differ by more than the effect it looks for |
-| Round 1 screenshots: Bonus Overview and pet pages of seven accounts, widget tables, Ling Xue's first skill page | no open question needs them now |
+| Repeats of 8A and 3A; Mia with Gatot on the attacker; the standard battle without Aisling | already fought, or it only matters in this small set-up |
+| Indomitable Wall and Meridian Phalanx | they act only in the first 5 turns, at 1.8 and 3 percent for one whale; only a rally of 8 whales with T12 would show them |
+| Crystal Shield's size | no account can switch it off, and comparing two accounts mixes in their own difference |
+| What Sonya's bonus adds into | it would need a pet change, a permanent upgrade |
+| Aisling's skill pages; troop information pages; the boost screenshot | already answered |
+| Round 1 screenshots: pet pages, widget tables, Ling Xue's page | no open question needs them |
 
-## The 9 to 10 October jump, in short
-
-| | 9 October 23:18 | 10 October 11:46 | 17 October 11:55 |
-|---|---|---|---|
-| Turns of the standard battle | 378 | 249 | 231 |
-| Aisling kills per firing | 1.50 | 2.84 | 3.08 |
-| Mr Garvey's Marksman Lethality | 525.4 percent | 578.6 percent | 631.9 percent |
-
-Between 10 and 17 October the Marksman Lethality rose 53 points and the battle ran 1.078 times as fast: exactly what
-53 points give. Between 9 and 10 October the same 53-point rise came with a battle 1.52 times as fast; the other 1.40
-does not show on the stat screen (normal hits 1.36 times and Aisling's kills 1.75 times as strong). No hero changed and
-no timed boost is active (your answers), so it came with that night's permanent upgrade. It is recorded and no longer
-chased; the joiner numbers of 9 October stay tied to that night.
+The 9 to 10 October jump (378 then 249 turns with the same 53-point rise that later gave exactly 1.078 times) is
+recorded as that night's permanent upgrade and no longer chased.
 
 ---
 
@@ -149,16 +259,19 @@ chased; the joiner numbers of 9 October stay tied to that night.
 Paste this block to the agent that reads the screenshots.
 
 ````
-OCR AGENT INSTRUCTION PROMPT: Lab tests for the eight open gaps, round 2, sheet wos_sim/formula_research/EXPERIMENT_GAP_TESTS_2026-10-12.md
+OCR AGENT INSTRUCTION PROMPT: Lab tests for the eight open gaps, round 3, sheet wos_sim/formula_research/EXPERIMENT_GAP_TESTS_2026-10-12.md
 
 You turn Whiteout Survival battle-report screenshots into one JSON file per battle for the WoS Battle Simulator repo
 (E:\WOS\Battle Simulator). Follow .claude/skills/wos-battlereport-ingestion/SKILL.md and references/schema.md exactly
 (schema v2, key order). Never invent a value: anything not on a screen is null and listed in _validation.missing.
 Record what the SCREENS show; where they differ from the sheet's set-up, record the screen and flag the difference.
 
-Where: the screenshots Martin gives you for one session. Output folder: wos_sim/data/experiments/GapTests_<YYYY-MM-DD of
-the session>/. File name: <TestId>_<Attacker>_v_<Defender>_<what changed>_<YYYYMMDD_HHMMSS>.json, time from the Battle
-Overview header. TestIds: S0-4 for the standard battle; 8D.
+Where: the screenshots Martin gives you for one session. Output folder: wos_sim/data/experiments/Lab tests for the
+eight open gaps/ (append; never overwrite the existing reports). File name:
+<TestId>_<Attacker>_v_<Defender>_<what changed>_<YYYYMMDD_HHMMSS>.json, time from the Battle Overview header. TestIds:
+S0-5, S0-6 for the standard battles; 1E; 1F-1, 1F-2; 1G-1, 1G-2, 1G-3; 1H-1, 1H-2, 1H-3; 1I-1, 1I-2, 1I-3; 3D; 8E.
+Also ingest test 8D from wos_sim/data/experiments/Lab tests for the eight open gaps/sources/chat_uploads_2026-10-18/
+(18 October 14:54:35; minimart's mail; TestId 8D).
 
 Read every battle in full:
 1. Battle Overview: date-time, both players' names and coordinates, which side is the attacker (swords icon) and which
@@ -172,9 +285,9 @@ Read every battle in full:
    say so.
 6. Skill Details: every hero card on both sides in screen order: hero name, Lv badge, star badge (S number), and for
    each row its position, Triggered and Kills (a dash is 0, note it). "Vacant" slots are recorded as vacant. A row
-   below a hero's three skills with a different icon is a TROOP skill (Crystal Shield under Gatot; Volley, Gunpowder
-   or Flame Charge under a Marksman hero): record it in the notes and CSVs as a troop-skill count, never as a hero
-   skill. Name it only if the icon or a tooltip proves it.
+   below a hero's three skills with a different icon is a TROOP skill (Crystal Shield under Gatot; Volley, Gunpowder,
+   Crystal Lance or Starfire under a vacant hero): record it in the notes and CSVs as a troop-skill count with its
+   Kills, never as a hero skill. Name it only if the icon or a tooltip proves it.
 7. Battle Details: every player of each side: troops, kills, power loss, the hero portrait(s) shown with Lv and S
    badges, and every opened row (class, tier, badge, kills, losses, injured, lightly injured, survivors).
 8. Joiner hero levels: take them from the sheet's test table and from any skill-page screenshot; record the source of
@@ -182,8 +295,16 @@ Read every battle in full:
 
 Per test, the numbers the analysis needs (check they are captured; if a screen is missing, say which):
 | Test | Must record | Turns are |
-| S0-4 | turns; Aisling second and third skill triggers and third skill kills; defender injured = 0 | defender Gatot |
-| 8D | turns; Aisling triggers and kills; Mia and her level; the Lancer's owner, tier and badge; every player's row opened with per-class kills (the Lancer's own kills); defender injured = 0 | defender Gatot |
+| S0-5, S0-6 | turns; Aisling second and third skill triggers and third skill kills; defender injured = 0; S0-5 is under the state buff (plus 10 on every Lethality row): record the rows as printed | defender Gatot |
+| 8D | turns; Aisling triggers and kills; Mia and her level; the Lancer's owner, tier and badge; defender injured = 0 | defender Gatot |
+| 1E | turns; the whale's single Marksman out; Müller's Injured, Lightly Injured, Survivors; every troop-skill row on the whale's side with Kills | defender Gatot (Müller's) |
+| 1F-1, 1F-2 | turns; Müller's Injured, Lightly Injured, Survivors; every troop-skill row on the whale's side with Triggered and Kills; attacker injured = 0 | attacker Gatot (the whale's) |
+| 1G-1, 1G-2, 1G-3 | turns; the whale's single Infantry out; defender injured = 0 (safety stop) | defender Gatot (Mr Garvey's) |
+| 1H-1, 1H-2, 1H-3 | turns; Müller's Injured, Lightly Injured, Survivors; every troop-skill row on the whale's side with Triggered and Kills; attacker injured = 0 | attacker Gatot (the whale's) |
+| 1I-1, 1I-2, 1I-3 | turns; the whale's single Lancer out; Müller's Injured, Lightly Injured, Survivors; every troop-skill row on the whale's side | defender Gatot (Müller's) |
+| 3D | turns; Aisling triggers and kills; Alpaca's 12 stat rows and her Gatot's hero level and skill levels; Alpaca's Gatot second-skill count; defender injured = 0 | defender Gatot (Mr Garvey's) |
+| 8E | turns; Aisling triggers and kills; every joiner hero and level; defender injured = 0 | defender Gatot |
+The two Bonus Overview screenshots (Alpaca, Colonel Müller) are not battles: transcribe every line into a README note.
 
 Check and flag (write each under suspicions, never fix silently):
 - the side that should take no damage shows any injured;
@@ -195,8 +316,7 @@ Check and flag (write each under suspicions, never fix silently):
 
 Declare type 2 if any troop with a badge of 3 or more, any T7+ Lancer or Marksman, or any chance hero skill is present
 (the side that takes no damage still counts); otherwise type 1. Then validate every file with
-py .claude/skills/wos-battlereport-ingestion/scripts/validate_report.py <file>, write README.md and the CSV index files
-like wos_sim/data/experiments/TestE_Hendrik_2026-10-10/, register the folder in
-wos_sim/data/experiments/_corpus/build_corpus.py, run it, and report: the files, the validator output, every null field,
-and every flag.
+py .claude/skills/wos-battlereport-ingestion/scripts/validate_report.py <file>, update README.md and the CSV index files,
+make sure the folder's prefixes are registered in wos_sim/data/experiments/_corpus/build_corpus.py, run it, and report:
+the files, the validator output, every null field, and every flag.
 ````
