@@ -70,7 +70,7 @@ lab engine's report-only replay calls 5 of 13 winners (2026-10-10 scoreboard [11
 turns in the clock band, after the 2026-10-17 cross-class curse coverage, which moves only the six battles with a Mia or
 Flora captain: the real winner's share of 50 runs T12_03 47 -> 49, T12_04 3 -> 1, RAW_02 49 -> 45, T12_05 / RAW_04 /
 RAW_05 0 / 7 / 0 unchanged; with `curse_coverage="own_class"` they return exactly to the old numbers); the production
-engine's fitted factors call 7 of 13. Neither number is a calibration target.
+engine's fitted factors call 9 of 13 (`py -m wos_sim.backtest` [3], 2026-10-18: T12_05, RAW_01, RAW_03, RAW_07 IMPOSSIBLE). Neither number is a calibration target.
 
 ## D. Open items that this register leaves
 

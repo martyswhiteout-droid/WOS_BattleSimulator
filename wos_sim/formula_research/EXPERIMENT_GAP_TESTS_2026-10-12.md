@@ -41,11 +41,14 @@ Latest result (17 October 11:55): 231 turns, Aisling 77 firings and 237 kills.
 
 # To do
 
-One battle and the standard battle before it, in one session, no whale. Nothing else.
+Test 8D was fought on 18 October 14:54:35 (171 turns, Aisling 57 firings and 235 kills; screens saved in
+`wos_sim/data/experiments/Lab tests for the eight open gaps/sources/chat_uploads_2026-10-18/`). Every Lethality row on
+both sides was 10 points higher than on 17 October, so 17 October's standard battle is no longer the reference. Still
+needed: ONE standard battle while that +10 is still active (no joiners, no Lancer). Nothing else.
 
 | Session | What | Needs the whale |
 |---|---|---|
-| 4 | the standard battle, then test 8D | no |
+| 4 | the standard battle, today | no |
 
 ## Test 8D: Mia with one Lancer added
 
