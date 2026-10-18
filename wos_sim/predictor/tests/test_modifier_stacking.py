@@ -112,11 +112,14 @@ def test_legacy_is_byte_identical(monkeypatch):
     # the garrison's stacked stat cuts bite harder and 4 of the 100 runs no longer
     # hold; the immunity cliff itself (Normal DT exactly -100 %, damage x 0) is
     # untouched and the multiplicative modes still read 0.00.
+    # 2026-10-18: re-measured at 1.00 (n=100, seed=4471). def_k is deleted (no role term,
+    # MEASURED B00012 / B00014; PATCH_NOTES.md), so this garrison fires at the attacker's scale
+    # instead of x0.45 and holds all 100 runs; the immunity cliff itself is untouched.
     if os.path.exists(_GEN15_RALLY_WM):
         o, e = _cliff_scenario()
         fc = api.predict(o, e, n=100, seed=4471,
                          params={"engine": "turn", "modifier_stacking": "legacy"})
-        assert fc.sim_hold_rate.p == pytest.approx(0.96, abs=1e-12), fc.sim_hold_rate.p
+        assert fc.sim_hold_rate.p == pytest.approx(1.00, abs=1e-12), fc.sim_hold_rate.p
 
 
 def test_dt_composes_multiplicatively():
@@ -205,12 +208,18 @@ def test_mode_reaches_engine_through_api():
                                     params={"engine": "turn", "modifier_stacking": mode})
 
     msg = " | ".join(
-        f"{mode}: hold={fc.sim_hold_rate.p:.3f} p_win={fc.p_win.p:.3f}"
+        f"{mode}: hold={fc.sim_hold_rate.p:.3f} p_win={fc.p_win.p:.3f} "
+        f"own_loss={fc.army_losses['own'].mean:.2f}"
         for mode, fc in results.items()
     )
     print(msg)
     assert results["legacy"].sim_hold_rate.p != results["multiplicative"].sim_hold_rate.p, msg
-    assert results["legacy"].sim_hold_rate.p != results["dt_multiplicative"].sim_hold_rate.p, msg
+    # 2026-10-18: with def_k deleted (no role term, MEASURED B00012 / B00014) this garrison fires
+    # at the attacker's scale and holds every run under BOTH legacy and dt_multiplicative (1.00 /
+    # 1.00), so the hold rate no longer separates those two; the garrison's own losses do (legacy's
+    # immune Infantry ~27 % against ~59 %): the mode still reaches the engine and changes the result.
+    assert (results["legacy"].army_losses["own"].mean
+            != pytest.approx(results["dt_multiplicative"].army_losses["own"].mean, rel=1e-3)), msg
 
 
 def test_shipped_default_is_multiplicative():

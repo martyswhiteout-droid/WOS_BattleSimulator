@@ -191,25 +191,25 @@ def main():
     ok &= _check("hero-gen relayer wired into construct (Gen2 inf < Gen13)",
                  g2 < g13 * 0.8, f"gen2 atk {g2:.0f} vs gen13 {g13:.0f}")
 
-    # 12. Turn-engine anchor winners (2026-07-08 recalibration): anchors A1-A4
-    #     must rank ATTACKER as the winner on the production path
-    #     (deterministic seed 0). A5 (Marty vs FxCat, real winner=D) is a
-    #     KNOWN model miss - a near-mirror coin flip the engine cannot call
-    #     (tracked in ENGINE_REBUILD/QA_REPORT.md); it is reported but not
-    #     gated. Magnitudes live in the near-even chaos zone, not asserted.
+    # 12. Turn-engine winners on the real anchors A1-A5 - REPORT ONLY since 2026-10-18.
+    #     Until then this check FAILED unless A1-A4 (real army battles: pvp_t12_report_001 / 002 and
+    #     the two Calibration_Amanda scenarios; Type 2, chance skills, one sample each) were called
+    #     for the attacker - the 2026-07-08 winner lock that def_k = 0.45 was fitted to. CLAUDE.md
+    #     rule 2 (Martin, 2026-10-02: "no fudge factors should exist and that includes anything that
+    #     predates my declaration of no fudge factors") makes real battles report-only and the
+    #     Type-1 lab corpus (check 13) the only blocking target. Converted with the 2026-10-18
+    #     production change that deleted def_k (MEASURED: no role term, B00012 / B00014): the
+    #     winners are printed, never gated. A loading error still fails (the data must stay loadable).
     try:
         from .anchor_eval import anchors as _anchors, run_turn as _run_turn
-        anchor_ok = True
         detail = []
         for _name, _matchup in _anchors():
             _con, _res = _run_turn(_matchup, None, seed=0)
-            if _name != "A5":
-                anchor_ok &= _res.winner == "A"
             detail.append(f"{_name}:{_res.winner}/{_res.turns}t")
-        ok &= _check("turn engine ranks anchors A1-A4 (winner=A; A5 known miss)",
-                     anchor_ok, " ".join(detail))
+        print("  [REPORT] turn engine winners on the real anchors A1-A5 (report only, CLAUDE.md rule 2; "
+              "real winners A1-A4 attacker, A5 defender)  " + " ".join(detail))
     except Exception as exc:                       # anchor data must stay loadable
-        ok &= _check("turn engine ranks anchors A1-A4 (winner=A; A5 known miss)",
+        ok &= _check("turn engine runs the real anchors A1-A5 (report only)",
                      False, f"harness error: {exc}")
 
     # 13. LAB GATE (Martin, 2026-10-02; replaces the 2026-07-08 winner lock on the 13 real army

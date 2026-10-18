@@ -364,17 +364,22 @@ def _unchanged_fixtures():
 
 # Recorded from the engine at HEAD a73a517 (before ANY of this work), seeds 0 / 1 / 2:
 #   fixture -> [(winner, turns, att Inf, att Lan, att Mar, def Inf, def Lan, def Mar)]
-# Lineups with only increases and no stat / cut rows are bit-identical today.
+# Lineups with only increases and no stat / cut rows were bit-identical to it until 2026-10-18.
+# RE-RECORDED 2026-10-18 (PATCH_NOTES.md, the production engine's four measured rules): def_k is
+# deleted, so the defender fires at the attacker's scale (no role term, MEASURED B00012 / B00014);
+# that is the only one of the four rules these lineups reach (no Gatot / Elif / Mia / Flora, five
+# turns at most). The cut-rule property this class pins is unchanged: the increases still compose
+# as before and no stat pile or cut is populated (test_no_stat_pile_and_no_cut_is_populated).
 _HEAD_BATTLES = {
     "dd_only": [
-        ("A", 3, 40057.960291003255, 90000.0, 90000.0, 0.0, 0.0, 0.0),
-        ("A", 3, 40057.960291003255, 90000.0, 90000.0, 0.0, 0.0, 0.0),
-        ("A", 3, 40057.960291003255, 90000.0, 90000.0, 0.0, 0.0, 0.0),
+        ("A", 3, 0.0, 13962.771678462559, 90000.0, 0.0, 0.0, 0.0),
+        ("A", 3, 0.0, 13962.771678462559, 90000.0, 0.0, 0.0, 0.0),
+        ("A", 3, 0.0, 13962.771678462559, 90000.0, 0.0, 0.0, 0.0),
     ],
     "plain": [
-        ("A", 5, 29239.8123500563, 90000.0, 90000.0, 0.0, 0.0, 0.0),
-        ("A", 5, 29239.8123500563, 90000.0, 90000.0, 0.0, 0.0, 0.0),
-        ("A", 5, 29239.8123500563, 90000.0, 90000.0, 0.0, 0.0, 0.0),
+        ("D", 5, 0.0, 0.0, 0.0, 0.0, 0.0, 67563.8742110628),
+        ("D", 5, 0.0, 0.0, 0.0, 0.0, 0.0, 67563.8742110628),
+        ("D", 5, 0.0, 0.0, 0.0, 0.0, 0.0, 67563.8742110628),
     ],
 }
 

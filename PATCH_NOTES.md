@@ -2,6 +2,127 @@
 
 Newest first. Engine changes carry their gate results (`py -m wos_sim.backtest` = G12, `py -m pytest wos_sim`, `py -m wos_sim.regression`).
 
+## 2026-10-18 -- Production engine: four measured rules (no role term; the Gatot / Elif shield has no stat effect at army size; the 1,500-turn cap goes to the defender; Mia / Flora curse the struck class for the rest of the turn)
+
+**The production army engine changed** (`wos_sim/pvp_turn_engine.py`, engine `turn`, reached through
+`wos_sim/predictor/api.py`). Owner approval 2026-10-18: "Yes make the production changes now". Each rule is MEASURED in
+the lab (register `ENGINE_REBUILD/LAB_FINDINGS_REGISTER_2026-10.md` rows 30, 10, 28 and 7; `GAME_RULES.md` section 6v
+"The gap tests of 2026-10-17"); no fitted number is added. Unchanged: the workbook and catalog data, the deterministic
+router and its Gatot kit, the lab engine, the coin-flip labels, the honesty badges and the win % display logic. Not
+deployed.
+
+1. **No role term** (row 30). `TURN_PARAMS["def_k"]` = 0.45 (the defender fired at 0.45 of the attacker's scale; fitted
+   2026-07-08 to the A4 lock, never measured) is deleted, and the turn loop no longer reads it: both sides fire at one
+   scale. Measured: the role swap 2-1 / 2-2 (B00012 / B00014, Type 1, in the corpus) gives identical casualties in both
+   roles. `def_ed` (a defender-only exponent) stays, inert at 1.0. Other readers of a `def_k` are off the production
+   path and untouched: the legacy general engine (`pvp_engine.py`, `proc.py`, `kernel.DEFAULT_PVP_PARAMS`), the old
+   calibration scripts and research scripts under `docs/` and `wos_sim/formula_research/` (a `def_k` they pass to the
+   turn engine is now ignored).
+2. **Gatot S2 and Elif S3 have no stat effect on the army path** (row 10). The catalog codes both shields ("protection
+   equal to Attack x 6-30 % each time they attack, for 1 turn") as Infantry Defense +30 %. Measured 2026-10-17 (3A / 3B
+   / 3C = B00015 / B00016 / B00018: 607 / 502 / 304 turns): a fixed absorb once per turn for the whole class that does
+   not grow with the shielded side's troop count, about 0.47 T1 Infantry a turn at Gatot level 2 -- negligible at army
+   size. `SHIELD_SKILLS` / `_army_shield` in `skill_defs_from_matchup` (the army engine's own skill handling): no Defense
+   bonus and no absorb; the two skills keep their trigger cadence (`SkillDef.cadence_rows`) and their telemetry. Gatot S1
+   (+30 % Infantry Defense) and S3 (enemy Attack -25 %) are unchanged. The display fold (`winprob._joiner_mults`) reads
+   the same skill definitions, so it no longer credits the +30 % either (no winprob code changed).
+3. **The 1,500-turn cap** (row 28). `CAP_TURNS` = 1500 is `simulate_turns`' default (was 4,000), and a battle with both
+   sides alive at the end of the last turn goes to the DEFENDER (was: the side with more troops left). Measured: B00007,
+   B00021. A side wiped on turn 1,500 is not capped. Downstream nothing else was needed: the army engine has no "no
+   winner" result at the cap -- the capped run is a record with winner "D", which `api.predict`, `summary` and `winprob`
+   already count as the defender's win ("mutual", both sides wiped, is unchanged). No real battle and no lab row reaches
+   the cap: the back-test is byte-identical through this step.
+4. **Mia S1 and Flora S1 are target curses** (row 7), no longer the per-attack guardrail's "+x on the rolling class's
+   normal attack, bursts untouched". `TARGET_CURSE_SKILLS`, `_curse_covered`, `_apply_target_curses`,
+   `_Mods.add_curse` / `curse_factor`, read in `_damage_for`: every attacking class rolls p once per turn (the existing
+   CRN rolls, unchanged); a class that rolled curses the struck class (Mia: the enemy front; Flora: the enemy classes her
+   rows name) for the rest of the turn; every hit on it that turn by that class and by every class attacking after it
+   (normal attack, extra attacks, troop and hero skill packets) is x(1 + x), once -- copies and several rolling classes
+   share one curse; a class that does not attack this turn (paused, dead) makes no roll. Labels: the form MEASURED (M06 /
+   M07), the cross-class coverage SUPPORTED (8A = B00024: bursts x1.226, clock x1.242, against x1.225), the own-class
+   reading (x1.15) rejected; the attack order Infantry -> Lancer -> Marksman ASSUMED; Flora ADOPTED by wording; the size
+   is the catalog's level-5 row (the army engine has no skill levels). Reference implementation:
+   `wos_sim/formula_research/lab_engine/heroes.py`.
+
+**Display gap recorded (not changed):** the win % fold still credits Flora S1 at the old expectation (every class
+x(1 + 0.5 u), u = 1 - 0.5^k for k copies), while the engine's average over the three classes is now higher (one copy:
+x1.354 against x1.25; two: x1.445 against x1.375). Mia S1's target row was already outside the fold. Changing the fold is
+a winprob decision for the owner.
+
+**Gates.**
+- `py -m wos_sim.backtest`: **PASS** after every step; ratchet 39 of 39; 39 of 219 scored corpus rows reproduced (unchanged).
+  Misses on the winner among the rows the army engine answers: 47 before, 43 after rule 1, 46 after rule 2 (small lab
+  battles where a Gatot shield matters; all were already not reproduced), 46 after rules 3 and 4.
+- `py -m wos_sim.regression`: ALL GREEN. Check 12 (the attacker must win the real anchors A1-A4) is REPORT ONLY now (see
+  below); it prints A1 A/6, A2 A/13, A3 D/21, A4 D/11, A5 A/12 (before: A1 A/8, A2 A/13, A3 A/20, A4 A/21, A5 A/12; the
+  real winners are the attacker for A1-A4, the defender for A5).
+- `py -m pytest -q`: 1,532 passed, 8 skipped, 21 xfailed (before: 1,515 passed, 8 skipped, 21 xfailed; the 17 new tests
+  are `wos_sim/predictor/tests/test_measured_rules_2026_10_18.py`).
+- `py -m pytest wos_sim/formula_research -q -k lab_engine`: 217 passed, 1 skipped (the lab engine is unchanged).
+
+**The 13 real army battles** (`py -m wos_sim.backtest` section 3; Type 2, report only, 200 runs each). Each cell is the
+real winner's share of the runs, in percent; each column adds one rule to the one before it.
+
+| Battle | Real winner | Before | 1. no role term | 2. + shields | 3. + cap | 4. + curses (now) |
+|---|---|---|---|---|---|---|
+| T12_01 | own | 100.0 | 98.0 | 95.5 | 95.5 | 95.5 |
+| T12_02 | own | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 |
+| T12_03 | own | 100.0 | 6.0 | 6.0 | 6.0 | 25.0 |
+| T12_04 | own | 100.0 | 1.0 | 1.0 | 1.0 | 0.0 |
+| T12_05 | enemy | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| RAW_01 | enemy | 0.0 | 33.5 | 33.5 | 33.5 | 33.5 |
+| RAW_02 | own | 100.0 | 90.5 | 90.5 | 90.5 | 78.5 |
+| RAW_03 | own | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| RAW_04 | enemy | 100.0 | 1.0 | 1.0 | 1.0 | 3.0 |
+| RAW_05 | enemy | 99.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| RAW_06 | own | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 |
+| RAW_07 | own | 0.0 | 59.0 | 59.0 | 59.0 | 59.0 |
+| RAW_08 | own | 100.0 | 92.5 | 92.5 | 92.5 | 92.5 |
+
+Notes:
+- IMPOSSIBLE (the real winner wins none of the 200 runs). Before: T12_05, RAW_01, RAW_03, RAW_07 (the real winner wins
+  at least once in 9 of 13). After rule 1, 2 and 3: T12_05, RAW_03, RAW_05 (10 of 13). Now: T12_04, T12_05, RAW_03,
+  RAW_05 (9 of 13).
+- The real winner wins most of the runs in 9 of 13 before and in 6 of 13 now (T12_01, T12_02, RAW_02, RAW_06, RAW_07,
+  RAW_08).
+- The displayed win % (own side) moves only with rule 1: T12_01 69.1 -> 50.0, T12_02 75.0 -> 57.4, T12_03 57.4 -> 33.8,
+  T12_04 72.1 -> 50.0, T12_05 75.0 -> 57.4, RAW_01 57.4 -> 50.0, RAW_02 75.0 -> 63.2, RAW_03 0.0 -> 20.6, RAW_04 27.9 ->
+  51.5, RAW_05 36.8 -> 57.4, RAW_06 66.2 -> 50.0, RAW_07 33.8 -> 57.4, RAW_08 72.1 -> 54.4. Every battle but RAW_03 is
+  flagged a coin flip before and after; the one confident wrong headline is RAW_03 (0.000 before, 0.206 now).
+- Median turns of the runs the real winner wins, before -> now: T12_01 8 -> 7, T12_02 13 -> 11, T12_03 20 -> 18, RAW_01
+  none -> 12, RAW_02 8 -> 8, RAW_04 22 -> 20, RAW_06 10 -> 10, RAW_07 none -> 16, RAW_08 13 -> 13 (T12_04 19 -> none,
+  RAW_05 23 -> none).
+- Section 4 of the back-test (the four controlled composition matchups, report only), engine survivors before -> now
+  against the real ones: mirror 58.4 -> 7.6 (real 30.2), Infantry over Lancers 49.9 -> 0.0 (45.4), Infantry under
+  Marksmen 55.5 -> 1.0 (4.9), Lancers over Marksmen 72.0 -> 37.9 (42.0).
+- None of these numbers is a calibration target (CLAUDE.md rule 2).
+
+**Tests.**
+- New: `wos_sim/predictor/tests/test_measured_rules_2026_10_18.py` (17): no `def_k`, a perfect mirror and a role swap
+  lose the same troops; the shields keep their cadence with no stat row, Gatot's Infantry Defense pile is S1's +30 % and
+  the display fold the same, Elif S3 counts its triggers; the cap (both alive -> the defender, a wipe on turn 1,500 is not
+  capped, the batch records and the forecast count it as the defender's win); the curse at Mia level 3 (p 0.5, x 0.30): a
+  lone class x1.15, Infantry then Marksmen -> the Marksmen x1.225, three classes x1.2625, exact over the roll outcomes,
+  the coverage cases, a paused class makes no roll, the product with another damage-taken factor, copies share one
+  curse, Flora's three classes, the catalog sweep, and an end-to-end run with the real CRN rolls (x1.225 / x1.15 within 4
+  standard deviations over 1,500 turns).
+- Converted to report only: `wos_sim/regression.py` check 12 -- it failed only because it locked the winners of the
+  real anchors A1-A4 (Type 2 real battles; A3 and A4 now go to the defender); CLAUDE.md rule 2 (2026-10-02) makes real
+  battles report-only. A loading error of the anchor data still fails.
+- Updated because they pinned the replaced behaviour or numbers recorded from the old engine:
+  `test_per_attack_effects.py` (Mia / Flora now pin the curse; the duplicate-copy test reads the coverage; the no-change
+  fingerprints re-recorded with the reason; the Flora display test now pins the fold, the engine's new expectation and
+  the gap), `test_stat_skill_piles.py` (`_HEAD_BATTLES` re-recorded: rule 1 is the only rule those lineups reach),
+  `test_modifier_stacking.py` (the frozen legacy hold 0.96 -> 1.00; the legacy-against-dt_multiplicative check compares
+  the garrison's own losses, 27 % against 59 %, since both modes now hold every run) and `test_pvp_turn_engine.py` (the
+  runtime tests that silenced the defender with `def_k: 0.0` now give it no Attack).
+
+**Docs.** Register rows 7, 10, 28, 30 ("Production engine" column) and section C; `STAGE8R_DESIGN.md` section 1a (F2
+removed from production) with notes on M5 and A1. Left as they were (rule 4, or off the production path): the honesty
+caveat's CSS comment in `prototype/index.html` that still names "the def_k attacker-bias fudge", `kernel.engine_meta`'s
+turn-engine note ("winner correct on all four" anchors; `api.predict` replaces it with its own note) and the opt-in
+`army_router.py` docstring.
+
 ## 2026-10-18 -- round 2 of the gap tests recorded (T11 / T12 Marksmen toughness, T12 Marksmen as dealers, Starfire's build-up in a normal attack); labels only
 
 **No engine arithmetic changed** (labels in `lab_engine/troops.py` -- Starfire ADOPTED -> SUPPORTED -- and the

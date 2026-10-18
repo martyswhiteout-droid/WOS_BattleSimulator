@@ -78,11 +78,14 @@ TURN_PARAMS = {
     # corrected comp that cliff dissolves, and the flat lock below ranks all
     # four decisive anchors with equal/better gates. Kept flat.
     "rate": 168.0,
-    # Defender fires at ~0.45x the attacker's per-capita scale (flat). The
-    # anchor-4 lock; ranks A1-A4 winners correctly. A5 (near-mirror rally that
-    # the defender WON) is a coin-flip the engine cannot call - declared miss.
-    # FITTED, not measured (a suspect attacker-bias fudge, GAME_RULES.md s.4); unchanged.
-    "def_k": 0.45,
+    # NO ROLE TERM (2026-10-18, owner approval "Yes make the production changes
+    # now"): the defender's output factor def_k = 0.45 (FITTED 2026-07-08 to the
+    # A4 lock, never measured) is DELETED - both sides fire at the same scale.
+    # MEASURED: the role swap 2-1 / 2-2 (B00012 / B00014, Type 1, in the corpus;
+    # `wos_sim/data/experiments/Lab tests for the eight open gaps/`) gives
+    # identical casualties in both roles, so the game has no attacker / defender
+    # term (GAME_RULES.md s.6v "The gap tests of 2026-10-17", "Role"; register
+    # row 30). def_ed below is a defender-only exponent that is INERT at 1.0.
     "def_ed": 1.0,
     # Wounded-keep-fighting: stacks fire at STARTING strength until broken
     # (the anchors show constant-in-time absolute casualty rates, not
@@ -188,6 +191,42 @@ class SkillDef:
     start_turn: int = 1
     triggers: int = 0
     kills: float = 0.0
+    # A SHIELD skill (SHIELD_SKILLS, army path only) keeps its catalog rows HERE,
+    # read only for its trigger cadence (_skill_cadence_rows); its `rows` are empty,
+    # so it has no stat effect anywhere (engine mods, display fold). Empty for
+    # every other skill.
+    cadence_rows: tuple[SkillEffect, ...] = ()
+
+
+# =============================================================================
+# SHIELDS - Gatot S2 and Elif S3 have NO stat effect on the army path
+# (2026-10-18, owner approval "Yes make the production changes now").
+# Text: "a Shield with protection equal to Attack x 6/12/18/24/30 % each time
+# they attack, for 1 turn". The catalog codes both as a proxy row, Infantry
+# Defense +30 % (the workbook is NOT edited; lab_engine labels it MISENCODED).
+# shield: flat per-turn absorb, negligible at army size; MEASURED 2026-10-17
+# 3A/3B/3C (B00015 / B00016 / B00018 against the standard battle S0 B00003:
+# 607 / 502 / 304 turns; GAME_RULES.md s.6v "The gap tests of 2026-10-17";
+# register row 10): the shield blocks a FIXED amount ONCE PER TURN for the
+# whole shielded class, and that amount does not grow with the shielded side's
+# troop count (2,500 Infantry instead of 5,000 gave exactly half the turns); at
+# Colonel Mueller's Gatot L2 it is about 0.47 T1 Infantry a turn. At army size
+# (thousands of troops a turn) that is negligible, so the army engine applies NO
+# Defense bonus and NO absorb for these two rows. The skills still exist: their
+# trigger counters and telemetry are unchanged (cadence_rows). Gatot S1
+# (Infantry Defense +30 %, a real stat skill) and S3 (enemy Attack -25 %) stay.
+# Applied in skill_defs_from_matchup only (the army engine's skill handling);
+# the lab engine and the deterministic router keep their own Gatot handling.
+# =============================================================================
+SHIELD_SKILLS = frozenset({("gatot", "skill_2"), ("elif", "skill_3")})
+
+
+def _army_shield(skill: "SkillDef") -> "SkillDef":
+    """A shield skill (SHIELD_SKILLS) on the army path: no stat rows, its catalog
+    rows kept for the trigger cadence only. Every other skill is returned as is."""
+    if (skill.owner.casefold(), skill.slot) not in SHIELD_SKILLS:
+        return skill
+    return replace(skill, rows=(), cadence_rows=tuple(skill.rows))
 
 
 @dataclass
@@ -326,6 +365,33 @@ class _Mods:
     skill_dt_cut: dict[tuple[str, TroopType], float] = field(default_factory=dict)
     normal_dd_target_cut: dict[tuple[str, TroopType, TroopType], float] = field(default_factory=dict)
     skill_dd_target_cut: dict[tuple[str, TroopType, TroopType], float] = field(default_factory=dict)
+    # TARGET CURSES (Mia S1, Flora S1; see TARGET_CURSE_SKILLS, 2026-10-18): per
+    # (dealer side, dealer class, struck class) the product of (1 + x) of the
+    # curses that cover that class's hits on the struck class THIS turn, one
+    # dict per damage channel; read by _damage_for as a factor of its own (a
+    # damage-taken factor, a product with every other one). Empty = no curse.
+    # The same fields and methods as lab_engine's LabMods (which overrides them
+    # with identical code).
+    normal_curse: dict[tuple[str, TroopType, TroopType], float] = field(default_factory=dict)
+    skill_curse: dict[tuple[str, TroopType, TroopType], float] = field(default_factory=dict)
+
+    def add_curse(self, side: str, troop: TroopType, target_troop: TroopType, value: float,
+                  category: DamageCategory = DamageCategory.BOTH):
+        """One target curse covering (side, troop)'s hits on target_troop this
+        turn: x (1 + value) on the row's channels."""
+        key = (side, troop, target_troop)
+        for pre, cats in (("normal", (DamageCategory.BOTH, DamageCategory.NORMAL)),
+                          ("skill", (DamageCategory.BOTH, DamageCategory.SKILLS))):
+            if category in cats:
+                table = getattr(self, f"{pre}_curse")
+                table[key] = table.get(key, 1.0) * (1.0 + value)
+
+    def curse_factor(self, side: str, troop: TroopType, target_troop: TroopType,
+                     channel: DamageCategory = DamageCategory.NORMAL) -> float:
+        """The target curses' factor on (side, troop)'s hits on target_troop in
+        one channel this turn (1.0: none)."""
+        pre = "skill" if channel == DamageCategory.SKILLS else "normal"
+        return getattr(self, f"{pre}_curse").get((side, troop, target_troop), 1.0)
 
     def add_skill_stat(self, side: str, troop: TroopType, stat: StatType, value: float):
         key = (side, troop, stat)
@@ -546,7 +612,8 @@ def _row_is_direct_damage_for_skill(row: SkillEffect,
 
 
 def _skill_cadence_rows(skill: SkillDef) -> tuple[SkillEffect, ...]:
-    rows = tuple(skill.rows)
+    # a SHIELD (SHIELD_SKILLS) has no rows; its cadence is its catalog rows'
+    rows = tuple(skill.rows) or tuple(skill.cadence_rows)
     direct = tuple(row for row in rows if _row_is_direct_damage_for_skill(row, rows))
     if direct:
         return direct
@@ -813,6 +880,10 @@ def _status_key(skill: SkillDef) -> tuple:
 # S2) already behave per attack. The dice are unchanged (same rolls, same
 # trigger counters, same proc display) - only the SCOPE of the effect moved.
 # DO NOT "simplify" this back to a side-wide status.
+# 2026-10-18: Mia S1 and Flora S1 left the guardrail's damage-dealt reading:
+# they are TARGET CURSES (TARGET_CURSE_SKILLS / _apply_target_curses below) -
+# MEASURED to reach the bursts and to cover the struck class for the rest of the
+# turn (8A, M06 / M07). Same rolls, same counters; Reina S2 is unchanged.
 # =============================================================================
 def _is_per_attack_effect(skill: SkillDef) -> bool:
     """True for a hero skill that is rolled PER ATTACKING CLASS and whose effect
@@ -1050,8 +1121,9 @@ def skill_defs_from_matchup(construct, params: dict | None = None) -> list[Skill
                     # contained them, which the Health ladder disproved). The
                     # browser's Final Stats panel carries generation stats, gear,
                     # items, pets and widgets, no skill (ENGINE_INTERFACE.md s.7).
-                    defs.append(_make_hero_skill(hero, source, rows, side, "captain",
-                                                 troop, hero_ordinal))
+                    # SHIELDS (Gatot S2, Elif S3): no stat effect, cadence kept.
+                    defs.append(_army_shield(_make_hero_skill(hero, source, rows, side,
+                                                              "captain", troop, hero_ordinal)))
             ordinal += 1
         for hero in (profile.joiners or [])[:4]:
             if not hero:
@@ -1071,8 +1143,8 @@ def skill_defs_from_matchup(construct, params: dict | None = None) -> list[Skill
             # =====================================================================
             rows = _hero_rows(book, hero, SkillSource.SKILL_1, battle)
             if rows:
-                defs.append(_make_hero_skill(hero, SkillSource.SKILL_1, rows, side,
-                                             "joiner", None, ordinal))
+                defs.append(_army_shield(_make_hero_skill(hero, SkillSource.SKILL_1, rows,
+                                                          side, "joiner", None, ordinal)))
                 ordinal += 1
         quality = profile.quality or {}
         for u in units:
@@ -1106,7 +1178,8 @@ def catalog_classification_report(construct) -> dict:
     for skill in defs:
         if skill.role in ("troop_skill", "t12"):
             continue
-        if not skill.is_passive and not skill.deals_damage and not skill.rows:
+        # a SHIELD (SHIELD_SKILLS) is classified: its rows are its cadence_rows
+        if not skill.is_passive and not skill.deals_damage and not (skill.rows or skill.cadence_rows):
             unclassified.append(skill.source_id)
     return {
         "total": len(defs),
@@ -1274,6 +1347,14 @@ def _apply_per_attack_row_to_mods(mods: _Mods, row: SkillEffect,
     * Any other FOE row keeps the side-wide behaviour of a status row. NONE
       exists in the catalog today; test_per_attack_effects.py's catalog sweep
       fails loudly if a new one appears so it gets a deliberate scope decision.
+
+    2026-10-18: Mia S1 and Flora S1 no longer reach this function on the army
+    path: they are TARGET CURSES (TARGET_CURSE_SKILLS, _apply_target_curses),
+    MEASURED to reach the bursts and to cover the struck class for the rest of
+    the turn. No catalog row reaches the FOE Damage-Taken branch below any more
+    (Mia S1 and Flora S1 are the only per-attack enemy damage-taken rows:
+    test_measured_rules_2026_10_18.py sweeps the catalog); the function stays
+    for Reina S2 and for lab_engine, which calls it for its non-curse rows.
     """
     skill = effect.skill
     procced = effect.procced_classes
@@ -1292,6 +1373,99 @@ def _apply_per_attack_row_to_mods(mods: _Mods, row: SkillEffect,
                                 target_troop=target_troop)
         return
     _apply_row_to_mods(mods, row, skill, a, d)
+
+
+# =============================================================================
+# TARGET CURSES - Mia S1 and Flora S1 (2026-10-18, owner approval "Yes make the
+# production changes now"; replaces, for these two skills, the per-attack
+# guardrail's "+x on the rolling class's NORMAL attack, bursts untouched").
+# Texts: Mia "Grants all troops' attack a 50% chance of cursing the target,
+# increasing their damage taken by 10/20/30/40/50 %"; Flora "granting all troops
+# a 50% chance of increasing enemies' Damage Taken by 10/20/30/40/50 %".
+# * FORM - MEASURED (More_Joiner_Tests M06 / M07, 2026-10-09): the curse reaches
+#   the skill bursts and multiplies with the other damage-taken factors (Gwen x
+#   Mia is a product).
+# * COVERAGE - SUPPORTED (test 8A = B00024 against the standard battle S0 =
+#   B00003, 2026-10-17, Mia L3 confirmed on the owner's skill page; GAME_RULES.md
+#   s.6v; register row 7): every attacking class rolls p once per turn (the
+#   engine's existing per-class rolls, CRN-seeded, unchanged); a class that
+#   rolled curses the STRUCK class (Mia: the enemy front; Flora: the enemy
+#   classes her rows name) for the REST of the turn - every later hit on it that
+#   turn by ANY friendly class (normal attack, extra attacks, troop and hero skill
+#   packets / Kills-row bursts credited to those classes) is x (1 + x), ONCE
+#   (copies, and several classes that rolled, share one curse per turn). With
+#   Infantry attacking before Marksmen the Marksmen's hits are cursed on
+#   1 - (1 - p)^2 = 3 turns in 4 (x1.225 at L3), which matched 8A (bursts x1.226,
+#   clock x1.242); the own-class reading (x1.15) was REJECTED.
+# * ASSUMED: the order of the attacks inside a turn is the engine's class order
+#   ORDER (Infantry -> Lancer -> Marksman); GAME_RULES.md s.4 measures the
+#   ABSORPTION order only. ADOPTED: Flora S1 by wording (Mia's form and coverage).
+#   The size is the catalog row (level 5) like every hero row on this path.
+# * A class that does not attack this turn (paused, dead) makes no roll.
+# Reference implementation: formula_research/lab_engine/heroes.py
+# (TARGET_CURSES, curse_covered, _add_curse, LabMods.curse_factor).
+# =============================================================================
+TARGET_CURSE_SKILLS = frozenset({("mia", "skill_1"), ("flora", "skill_1")})
+
+
+def _is_target_curse(skill: SkillDef, row: SkillEffect) -> bool:
+    """A row of a TARGET CURSE: the FOE damage-taken increase of a per-attack
+    chance skill listed in TARGET_CURSE_SKILLS."""
+    return ((skill.owner.casefold(), skill.slot) in TARGET_CURSE_SKILLS
+            and row.side == AffectingSide.FOE
+            and row.attribute == SkillAttribute.DAMAGE_TAKEN
+            and _row_amount(row) > 0.0
+            and _is_per_attack_effect(skill))
+
+
+def _curse_covered(rolled: Iterable[TroopType],
+                   attacking: Iterable[TroopType]) -> list[TroopType]:
+    """The friendly classes whose hits on the struck class a target curse covers
+    this turn: the first class in the attack order (ORDER, among the classes
+    that attack this turn) that rolled it, and every attacking class after it."""
+    rolled = set(rolled)
+    order = [t for t in ORDER if t in set(attacking)]
+    for i, troop in enumerate(order):
+        if troop in rolled:
+            return order[i:]
+    return []
+
+
+def _apply_target_curses(mods: _Mods, active: list[_ActiveEffect], turn: int, a, d,
+                         attacking: dict[str, list[TroopType]]) -> None:
+    """Put this turn's TARGET CURSES (see the block above) into `mods`: for every
+    live per-attack effect of a listed skill, x (1 + x) on the hits of every
+    covered class (_curse_covered over the classes that rolled - unioned over
+    the copies - and the side's attacking classes) on each struck class (the
+    row's receivers; "the target" = the enemy front), on the row's channels.
+    Called once per turn after _build_mods, which leaves these rows alone."""
+    for effect in active:
+        if not effect.procced_classes:
+            continue
+        if effect.starts_at > turn or effect.expires_after < turn:
+            continue
+        skill = effect.skill
+        covered = _curse_covered(effect.procced_classes, attacking.get(skill.side, ()))
+        if not covered:
+            continue
+        for row in skill.rows:
+            if not _row_active_for_effect(effect, row, turn) or not _is_target_curse(skill, row):
+                continue
+            front = _front(_side_stacks(_target_side_for(row, skill), a, d))
+            for target_troop in _receivers_for(row, front.troop if front else None):
+                if target_troop is None:
+                    continue
+                for dealer in covered:
+                    mods.add_curse(skill.side, dealer, target_troop, _row_amount(row),
+                                   row.damage_category)
+
+
+def _attacking_classes(stacks: dict[TroopType, TypeStack],
+                       paused: set[TroopType]) -> list[TroopType]:
+    """The classes of one side that attack this turn, in the attack order: alive
+    at the start of the turn and not paused (Ahmose S1)."""
+    return [t for t in ORDER
+            if stacks.get(t) is not None and stacks[t].n > EPS and t not in paused]
 
 
 def _apply_troop_skill_to_mods(mods: _Mods, skill: SkillDef, active: list[TroopSkill]):
@@ -1570,6 +1744,8 @@ def _build_mods(base: _Mods, active: list[_ActiveEffect], turn: int, a, d,
         skill_dt_cut=dict(base.skill_dt_cut),
         normal_dd_target_cut=dict(base.normal_dd_target_cut),
         skill_dd_target_cut=dict(base.skill_dd_target_cut),
+        normal_curse=dict(base.normal_curse),
+        skill_curse=dict(base.skill_curse),
     )
     dependents = dependents or {}
     for effect in active:
@@ -1590,6 +1766,10 @@ def _build_mods(base: _Mods, active: list[_ActiveEffect], turn: int, a, d,
             if _row_is_direct_damage_for_skill(row, rows):
                 continue
             if effect.procced_classes:
+                if _is_target_curse(effect.skill, row):
+                    # Mia S1 / Flora S1: a TARGET CURSE, put in by
+                    # _apply_target_curses (it needs the turn's attack order)
+                    continue
                 # per-attack chance effect: scoped to the classes that rolled
                 # the proc (guardrail above _is_per_attack_effect)
                 _apply_per_attack_row_to_mods(mods, row, effect, a, d)
@@ -1648,7 +1828,11 @@ def _damage_for(src: TypeStack, target: TypeStack, own_front: TypeStack | None,
         n_eff = src_v.n + fire_blend * (src_v.n0 - src_v.n)
         src_v = replace(src_v, n=n_eff)
     own_front_v = src_v if own_front is src else own_front
-    return base_strike_damage(src_v, tgt_v, p, own_front=own_front_v, marks_dd=marks_dd)
+    # a TARGET CURSE (Mia S1, Flora S1) covering this class's hits on the struck
+    # class this turn: x (1 + x) on every hit, normal and skill channel alike
+    # (_apply_target_curses); 1.0 without one
+    return (base_strike_damage(src_v, tgt_v, p, own_front=own_front_v, marks_dd=marks_dd)
+            * mods.curse_factor(src_side, src.troop, target.troop, channel))
 
 
 def _is_next_attack_dt_row(row: SkillEffect) -> bool:
@@ -1852,8 +2036,20 @@ def _init_passive_triggers(skills: list[SkillDef]):
             skill.triggers = 1
 
 
+#: THE BATTLE CAP (2026-10-18, owner approval "Yes make the production changes
+#: now"): the battle stops at the END of turn 1,500 with both sides alive and the
+#: DEFENDER is declared the winner. MEASURED: B00007 (1C-1) and B00021 of
+#: `wos_sim/data/experiments/Lab tests for the eight open gaps/` (GAME_RULES.md
+#: s.6v "The gap tests of 2026-10-17", "Battle cap"; register row 28; the lab
+#: engine's CAP_TURNS rule, design L16). A side wiped ON turn 1,500 is not capped.
+#: Until 2026-10-18 the engine ran to 4,000 turns and gave a capped battle to the
+#: side with more troops left. `max_turns` stays a parameter for tests that
+#: truncate a run; whenever the loop ends with both sides alive the defender wins.
+CAP_TURNS = 1500
+
+
 def simulate_turns(a_units, d_units, skills: list[SkillDef], params=None,
-                   rng: random.Random | None = None, max_turns: int = 4000) -> TurnEngineResult:
+                   rng: random.Random | None = None, max_turns: int = CAP_TURNS) -> TurnEngineResult:
     p = dict(BEST_PARAMS)
     p.update(TURN_PARAMS)
     if params:
@@ -1902,11 +2098,17 @@ def simulate_turns(a_units, d_units, skills: list[SkillDef], params=None,
                         starts_at + _skill_duration(companion) - 1))
 
         mods = _build_mods(base_mods, active_effects, t, a, d, dependent_mods)
+        # TARGET CURSES (Mia S1, Flora S1): this turn's, over the classes that attack
+        _apply_target_curses(mods, active_effects, t, a, d, {
+            "attacker": _attacking_classes(a, paused_attacks["attacker"]),
+            "defender": _attacking_classes(d, paused_attacks["defender"]),
+        })
         a_md, a_idt, a_eo = _side_t12(p, "attacker", t)
         d_md, d_idt, d_eo = _side_t12(p, "defender", t)
         rate = float(p.get("rate", 1.0))
+        # role-free (2026-10-18): both sides at the same scale, no def_k (TURN_PARAMS)
         atk_scale = rate
-        def_scale = rate * float(p.get("def_k", 1.0))
+        def_scale = rate
         def_ed = float(p.get("def_ed", 1.0))
         d_fire_count = sum(st.n for st in d.values() if st.n > EPS)
         if def_ed != 1.0 and d_fire_count > 0:
@@ -2010,7 +2212,9 @@ def simulate_turns(a_units, d_units, skills: list[SkillDef], params=None,
             winner = "mutual" if not aa and not da else "D" if not aa else "A"
             break
     else:
-        winner = "A" if _total(a) >= _total(d) else "D"
+        # the cap (CAP_TURNS): both sides alive at the end of the last turn ->
+        # the DEFENDER wins (MEASURED, B00007 / B00021)
+        winner = "D"
 
     if _total(a) > EPS and _total(d) <= EPS:
         winner = "A"

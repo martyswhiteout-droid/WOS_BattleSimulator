@@ -16,9 +16,13 @@ What is pinned here
      effects; Mia S2 is stored as direct damage exactly like Molly S2; the
      multi-turn per-attack statuses (Greg S2, Alonso S2, Rufus S3: "for 2
      turns") are not touched;
-  2. Mia S1 / Flora S1: each class's normal attack carries the +50 % on ~50 % of
-     turns, never because ANOTHER class rolled, and no damage-taken status is
-     ever put on the enemy;
+  2. Mia S1 / Flora S1: since 2026-10-18 TARGET CURSES (pvp_turn_engine.
+     TARGET_CURSE_SKILLS, MEASURED form, cross-class coverage SUPPORTED by 8A):
+     a class that rolled curses the struck class for the rest of the turn, so
+     its hits and those of every class attacking after it carry the +50 % on
+     both damage channels; no damage-taken status is ever put on the enemy and
+     nothing goes into the damage-dealt pile. (2026-10-01 to 2026-10-17: the
+     rolling class's own normal attack only, never because ANOTHER class rolled.)
   3. Reina S2: only a class that rolled the dodge takes no NORMAL damage; the
      skill channel still lands; the front class takes ~80 % of the no-skill
      normal damage;
@@ -26,8 +30,10 @@ What is pinned here
      the classes that rolled are UNIONED, a class's attack is affected once;
   5. no-change proof: lineups without Mia / Flora / Reina (including the
      multi-turn per-attack statuses and the per-attack bursts) reproduce numbers
-     captured from the PRE-change engine (git c41b128) exactly;
-  6. the displayed-win% joiner fold of Flora S1 is the engine's expectation.
+     captured from the engine exactly (re-recorded after each deliberate change,
+     last 2026-10-18; see the comment above the fingerprints);
+  6. the displayed-win% joiner fold of Flora S1: unchanged; since 2026-10-18 it
+     sits below the engine's cross-class expectation (a display gap, recorded).
 
 The dice are NOT touched by the fix: the proc rolls below are checked against
 the raw random stream, so same seed => same rolls => same trigger counters.
@@ -225,9 +231,15 @@ class TestCatalogSweep(unittest.TestCase):
 
 
 class TestCurseSkills(unittest.TestCase):
-    """Mia S1 (TARGET receiver) and Flora S1 (class receivers): +50 % damage
-    taken by the target on a proc -> the class that rolled deals +50 % on its
-    own normal attack; nothing is put on the enemy."""
+    """Mia S1 (TARGET receiver) and Flora S1 (class receivers) are TARGET CURSES since
+    2026-10-18 (pvp_turn_engine.TARGET_CURSE_SKILLS; the form MEASURED on M06 / M07, the
+    cross-class coverage SUPPORTED by 8A = B00024; register row 7): a class that rolled curses
+    the struck class for the REST of the turn - its own hits and those of every class attacking
+    after it (Infantry -> Lancer -> Marksman, ASSUMED) on that class are x1.5 (the catalog's
+    level-5 row), on the normal AND the skill channel, once. Nothing goes into the damage-dealt
+    pile and no status is put on the enemy. Until 2026-10-18 the per-attack guardrail gave +50 %
+    to the rolling class's own NORMAL attack only (bursts untouched); the dice are unchanged.
+    More: test_measured_rules_2026_10_18.py (the L3 factors x1.15 / x1.225 / x1.2625)."""
 
     def _check(self, hero, targets_of):
         skill = _skill(hero, "skill_1")
@@ -244,75 +256,94 @@ class TestCurseSkills(unittest.TestCase):
             rolled_now = rolled[turn][skill.source_id]
             self.assertEqual(rolled_now, expected, f"turn {turn}: dice moved")
             expected_triggers += len(expected)
+            # every class attacks (rate 0): the first class that rolled and every class after it
+            covered = set(te._curse_covered(rolled_now, CLASSES))
             ups = set()
             for cls in CLASSES:
-                r_skill = dmg.ratio(mods, "attacker", cls, SKILLS)
-                self.assertAlmostEqual(r_skill, 1.0, places=9)    # skill channel untouched
                 r_norm = dmg.ratio(mods, "attacker", cls, NORMAL)
+                r_skill = dmg.ratio(mods, "attacker", cls, SKILLS)
+                self.assertAlmostEqual(r_skill, r_norm, places=9)    # the bursts carry it too
                 if abs(r_norm - 1.5) < 1e-9:
                     ups.add(cls)
                 else:
                     self.assertAlmostEqual(r_norm, 1.0, places=9, msg=f"turn {turn} {cls}")
-            # a class's normal attack carries the +50 % iff THAT class rolled
-            self.assertEqual(ups, set(rolled_now), f"turn {turn}")
+            self.assertEqual(ups, covered, f"turn {turn}")
             for cls in ups:
                 boosted[cls] += 1
             partial += 0 < len(ups) < len(CLASSES)
-            # nothing is put on the enemy (the old whole-side status lived here)
+            # nothing is put on the enemy (the old whole-side status lived here) and nothing
+            # goes into the damage-dealt pile (the 2026-10-01 guardrail's reading)
             self.assertEqual(_enemy_dt_status_keys(mods), [], f"turn {turn}")
-            # the extra damage is keyed on the row's receiver(s) only
-            pairs = {(k[1], k[2]) for k in mods.normal_dd_target if k[0] == "attacker"}
-            self.assertEqual(pairs, {(c, t) for c in rolled_now for t in targets_of(mods)})
-            self.assertEqual({k for k in mods.skill_dd_target if k[0] == "attacker"}, set())
+            self.assertEqual(dict(mods.normal_dd_target), {}, f"turn {turn}")
+            self.assertEqual(dict(mods.skill_dd_target), {}, f"turn {turn}")
+            # the curse is keyed on the covered classes and the row's receiver(s) only
+            curses = {(k[1], k[2]) for k in mods.normal_curse if k[0] == "attacker"}
+            self.assertEqual(curses, {(c, t) for c in covered for t in targets_of(mods)})
+            self.assertEqual(set(mods.skill_curse), set(mods.normal_curse))
         self.assertEqual(skill.triggers, expected_triggers)
-        for cls in CLASSES:
-            self.assertAlmostEqual(boosted[cls] / TURNS, 0.5, delta=0.05, msg=str(cls))
-        self.assertGreater(partial / TURNS, 0.65)     # P(some but not all) = 0.75
+        # the k-th class in the attack order is covered on 1 - (1 - p)^k of the turns
+        for k, cls in enumerate(CLASSES, start=1):
+            self.assertAlmostEqual(boosted[cls] / TURNS, 1 - 0.5 ** k, delta=0.05, msg=str(cls))
+        self.assertGreater(partial / TURNS, 0.30)     # P({M} or {L, M} covered) = 0.375
 
-    def test_mia_skill_1_curses_the_enemy_front_per_attacking_class(self):
+    def test_mia_skill_1_curses_the_enemy_front_from_the_first_rolling_class_on(self):
         # TARGET receiver -> the enemy front class (Infantry while it lives)
         self._check("Mia", lambda mods: (INF,))
 
-    def test_flora_skill_1_curses_every_enemy_class_per_attacking_class(self):
+    def test_flora_skill_1_curses_every_enemy_class_from_the_first_rolling_class_on(self):
         self._check("Flora", lambda mods: CLASSES)
+
+    @staticmethod
+    def _stacks():
+        astat = {A: 100.0, D: 100.0, L: 100.0, H: 100.0}
+        own = {t: te.TypeStack(t, 11, 100_000, 100_000, dict(astat), 100.0) for t in CLASSES}
+        enemy = {t: te.TypeStack(t, 11, 100_000, 100_000, dict(astat), 100.0) for t in CLASSES}
+        return own, enemy
+
+    @staticmethod
+    def _turn(effects, own, enemy, base=None):
+        """One turn's mods as simulate_turns builds them: the statuses, then the curses (every
+        alive class attacks)."""
+        mods = te._build_mods(base or te._Mods(), effects, 1, own, enemy)
+        te._apply_target_curses(mods, effects, 1, own, enemy, {
+            "attacker": te._attacking_classes(own, set()),
+            "defender": te._attacking_classes(enemy, set())})
+        return mods
 
     def test_mia_skill_1_target_follows_the_enemy_front_when_infantry_is_dead(self):
         skill = _skill("Mia", "skill_1")
-        astat = {A: 100.0, D: 100.0, L: 100.0, H: 100.0}
-        own = {t: te.TypeStack(t, 11, 100_000, 100_000, dict(astat), 100.0) for t in CLASSES}
-        enemy = {t: te.TypeStack(t, 11, 100_000, 100_000, dict(astat), 100.0) for t in CLASSES}
+        own, enemy = self._stacks()
         enemy[INF].n = 0.0
         effect = te._ActiveEffect(skill, 1, 1, frozenset({MAR}))
-        mods = te._build_mods(te._Mods(), [effect], 1, own, enemy)
-        self.assertEqual(set(mods.normal_dd_target), {("attacker", MAR, LAN)})
-        self.assertAlmostEqual(mods.normal_dd_target[("attacker", MAR, LAN)], 0.5)
+        statuses = te._build_mods(te._Mods(), [effect], 1, own, enemy)
+        self.assertEqual(dict(statuses.normal_curse), {})       # the statuses leave the curse alone
+        mods = self._turn([effect], own, enemy)
+        self.assertEqual(set(mods.normal_curse), {("attacker", MAR, LAN)})
+        self.assertAlmostEqual(mods.normal_curse[("attacker", MAR, LAN)], 1.5)
+        self.assertEqual(dict(mods.normal_dd_target), {})
         self.assertEqual(_enemy_dt_status_keys(mods), [])
 
-    def test_the_proc_composes_multiplicatively_with_other_damage_dealt(self):
+    def test_the_curse_composes_multiplicatively_with_other_damage_dealt(self):
         skill = _skill("Mia", "skill_1")
-        astat = {A: 100.0, D: 100.0, L: 100.0, H: 100.0}
-        own = {t: te.TypeStack(t, 11, 100_000, 100_000, dict(astat), 100.0) for t in CLASSES}
-        enemy = {t: te.TypeStack(t, 11, 100_000, 100_000, dict(astat), 100.0) for t in CLASSES}
+        own, enemy = self._stacks()
         base = te._Mods()
         base.add_dd("attacker", LAN, 0.20)            # a passive +20 % damage dealt
-        with_proc = te._build_mods(
-            base, [te._ActiveEffect(skill, 1, 1, frozenset({LAN}))], 1, own, enemy)
+        with_proc = self._turn([te._ActiveEffect(skill, 1, 1, frozenset({LAN}))], own, enemy, base)
         probe = _Damage()
         self.assertAlmostEqual(probe.ratio(base, "attacker", LAN, NORMAL), 1.20, places=9)
         self.assertAlmostEqual(probe.ratio(with_proc, "attacker", LAN, NORMAL),
                                1.20 * 1.50, places=9)
+        self.assertAlmostEqual(probe.ratio(with_proc, "attacker", LAN, SKILLS),
+                               1.20 * 1.50, places=9)
 
-    def test_a_non_rolling_class_is_not_boosted_even_when_another_class_rolled(self):
+    def test_a_class_attacking_before_the_roll_is_not_cursed_one_after_it_is(self):
         skill = _skill("Flora", "skill_1")
-        astat = {A: 100.0, D: 100.0, L: 100.0, H: 100.0}
-        own = {t: te.TypeStack(t, 11, 100_000, 100_000, dict(astat), 100.0) for t in CLASSES}
-        enemy = {t: te.TypeStack(t, 11, 100_000, 100_000, dict(astat), 100.0) for t in CLASSES}
-        mods = te._build_mods(
-            te._Mods(), [te._ActiveEffect(skill, 1, 1, frozenset({LAN}))], 1, own, enemy)
+        own, enemy = self._stacks()
+        mods = self._turn([te._ActiveEffect(skill, 1, 1, frozenset({LAN}))], own, enemy)
         probe = _Damage()
         self.assertAlmostEqual(probe.ratio(mods, "attacker", LAN, NORMAL), 1.5, places=9)
         self.assertAlmostEqual(probe.ratio(mods, "attacker", INF, NORMAL), 1.0, places=9)
-        self.assertAlmostEqual(probe.ratio(mods, "attacker", MAR, NORMAL), 1.0, places=9)
+        self.assertAlmostEqual(probe.ratio(mods, "attacker", MAR, NORMAL), 1.5, places=9)
 
 
 class TestReinaDodge(unittest.TestCase):
@@ -381,14 +412,17 @@ class TestReinaDodge(unittest.TestCase):
 class TestDuplicateCopies(unittest.TestCase):
     """Several joiners of one hero share ONE status per turn (measured rule,
     Flora ladder 2026-09-30): the classes that rolled are unioned, so per class
-    the chance of the effect is 1-(1-p)^k and it is never applied twice."""
+    the chance of a roll is 1-(1-p)^k and the effect is never applied twice.
+    Since 2026-10-18 Flora S1 is a target curse (TARGET_CURSE_SKILLS): the union
+    is what the cross-class coverage reads (the first class in it and every class
+    after it are covered)."""
 
     def _run(self, copies):
         skills = [_skill("Flora", "skill_1", role="joiner", ordinal=i) for i in range(copies)]
         self.assertEqual(len({te._status_key(s) for s in skills}), 1)    # one shared status
         _res, mods_by_turn, rolled = _run_recorded(skills, TURNS, SEED)
         dmg, raw = _Damage(), random.Random(SEED)
-        boosted, per_copy_triggers = Counter(), [0] * copies
+        boosted, rolled_any, per_copy_triggers = Counter(), Counter(), [0] * copies
         for turn in range(1, TURNS + 1):
             mods = mods_by_turn[turn]
             union = set()
@@ -397,6 +431,8 @@ class TestDuplicateCopies(unittest.TestCase):
                 self.assertEqual(rolled[turn][skill.source_id], expected, f"turn {turn} copy {i}")
                 per_copy_triggers[i] += len(expected)
                 union |= expected
+            for cls in union:
+                rolled_any[cls] += 1
             ups = set()
             for cls in CLASSES:
                 r = dmg.ratio(mods, "attacker", cls, NORMAL)
@@ -405,17 +441,22 @@ class TestDuplicateCopies(unittest.TestCase):
                                 f"turn {turn} {cls}: ratio {r}")
                 if r > 1.25:
                     ups.add(cls)
-            self.assertEqual(ups, union, f"turn {turn}")
+            self.assertEqual(ups, set(te._curse_covered(union, CLASSES)), f"turn {turn}")
             for cls in ups:
                 boosted[cls] += 1
             self.assertEqual(_enemy_dt_status_keys(mods), [], f"turn {turn}")
         # every copy still logs its own triggers
         self.assertEqual([s.triggers for s in skills], per_copy_triggers)
-        return {c: boosted[c] / TURNS for c in CLASSES}
+        return ({c: rolled_any[c] / TURNS for c in CLASSES},
+                {c: boosted[c] / TURNS for c in CLASSES})
 
     def test_two_flora_joiners_give_each_class_a_75_percent_chance_never_twice(self):
-        for cls, share in self._run(2).items():
-            self.assertAlmostEqual(share, 1 - 0.5 ** 2, delta=0.05, msg=str(cls))
+        rolls, covered = self._run(2)
+        u = 1 - 0.5 ** 2                                    # a class's roll: either copy, 75 %
+        for k, cls in enumerate(CLASSES, start=1):
+            self.assertAlmostEqual(rolls[cls], u, delta=0.05, msg=str(cls))
+            # covered when it or a class attacking before it rolled: 1 - (1 - u)^k
+            self.assertAlmostEqual(covered[cls], 1 - (1 - u) ** k, delta=0.05, msg=str(cls))
 
     def test_captain_plus_two_flora_joiners_share_one_status(self):
         # the captain's Skill 1 and the joiners' Skill 1 are the same status key
@@ -513,46 +554,55 @@ class TestDiceAndProcDisplayUnchanged(unittest.TestCase):
 # the same stream, only the damage arithmetic differs.
 # The values below are the engine as of that change; the per-attack no-change
 # property itself is still pinned by the catalog sweep and the other tests here.
+# RE-RECORDED 2026-10-18 (PATCH_NOTES.md, the production engine's four measured
+# rules): def_k is deleted (the defender now fires at the attacker's scale - no
+# role term, MEASURED B00012 / B00014), Gatot S2 and Elif S3 carry no stat effect
+# (a flat shield, negligible at army size, MEASURED 3A / 3B / 3C) and the cap is
+# 1,500 turns with the defender winning. All three lineups move through the first
+# rule (every battle has a defender firing), "statuses_and_bursts_B" and "joiners"
+# also through the second (Gatot, Elif); no run comes near the cap. None of them
+# contains Mia or Flora, so the target-curse rule moves nothing here; the dice,
+# statuses and trigger rules are unchanged (the counts follow the shorter battles).
 _NO_CHANGE_N, _NO_CHANGE_SEED, _NO_CHANGE_RATE = 6, 2026, 10.0
 _ORIGINAL_ENGINE_FINGERPRINTS = {
     "statuses_and_bursts_A": {
-        "wins": {"A": 2, "D": 4}, "turns": 1252, "a_incap": 2875260.1932, "d_incap": 2519509.8639,
+        "wins": {"D": 6}, "turns": 542, "a_incap": 3600000.0, "d_incap": 722583.7412,
         "triggers": {
-            "attacker:Greg:captain:skill_1": 264, "attacker:Greg:captain:skill_2": 778,
+            "attacker:Greg:captain:skill_1": 106, "attacker:Greg:captain:skill_2": 347,
             "attacker:Greg:captain:skill_3": 6, "attacker:Gregory:captain:skill_1": 6,
-            "attacker:Gregory:captain:skill_2": 918, "attacker:Gregory:captain:skill_3": 6,
-            "attacker:Molly:captain:skill_1": 500, "attacker:Molly:captain:skill_2": 1864,
-            "attacker:Molly:captain:skill_3": 6, "defender:Alonso:captain:skill_1": 494,
-            "defender:Alonso:captain:skill_2": 693, "defender:Alonso:captain:skill_3": 1818,
-            "defender:Hector:captain:skill_1": 474, "defender:Hector:captain:skill_2": 6,
-            "defender:Hector:captain:skill_3": 896, "defender:Philly:captain:skill_1": 6,
-            "defender:Philly:captain:skill_2": 883, "defender:Philly:captain:skill_3": 501}},
+            "attacker:Gregory:captain:skill_2": 380, "attacker:Gregory:captain:skill_3": 6,
+            "attacker:Molly:captain:skill_1": 228, "attacker:Molly:captain:skill_2": 807,
+            "attacker:Molly:captain:skill_3": 6, "defender:Alonso:captain:skill_1": 236,
+            "defender:Alonso:captain:skill_2": 305, "defender:Alonso:captain:skill_3": 861,
+            "defender:Hector:captain:skill_1": 196, "defender:Hector:captain:skill_2": 6,
+            "defender:Hector:captain:skill_3": 405, "defender:Philly:captain:skill_1": 6,
+            "defender:Philly:captain:skill_2": 417, "defender:Philly:captain:skill_3": 204}},
     "statuses_and_bursts_B": {
-        "wins": {"A": 6}, "turns": 84, "a_incap": 1711303.2362, "d_incap": 3600000.0,
+        "wins": {"A": 6}, "turns": 96, "a_incap": 2449272.7121, "d_incap": 3600000.0,
         "triggers": {
-            "attacker:Jessie:captain:skill_1": 6, "attacker:Natalia:captain:skill_1": 28,
+            "attacker:Jessie:captain:skill_1": 6, "attacker:Natalia:captain:skill_1": 44,
             "attacker:Natalia:captain:skill_2": 6, "attacker:Natalia:captain:skill_3": 6,
-            "attacker:Rufus:captain:skill_1": 6, "attacker:Rufus:captain:skill_2": 84,
+            "attacker:Rufus:captain:skill_1": 6, "attacker:Rufus:captain:skill_2": 96,
             "attacker:Rufus:captain:skill_3": 42, "defender:Dominic:captain:skill_1": 6,
             "defender:Dominic:captain:skill_2": 60, "defender:Dominic:captain:skill_3": 6,
             "defender:Gatot:captain:skill_1": 6, "defender:Gatot:captain:skill_2": 6,
             "defender:Gatot:captain:skill_3": 6, "defender:Vulcanus:captain:skill_1": 6,
-            "defender:Vulcanus:captain:skill_2": 24, "defender:Vulcanus:captain:skill_3": 24}},
+            "defender:Vulcanus:captain:skill_2": 31, "defender:Vulcanus:captain:skill_3": 32}},
     "joiners": {
-        "wins": {"D": 6}, "turns": 291, "a_incap": 3600000.0, "d_incap": 1361214.8655,
+        "wins": {"D": 6}, "turns": 128, "a_incap": 3600000.0, "d_incap": 758036.6425,
         "triggers": {
-            "attacker:Dominic:captain:skill_1": 6, "attacker:Dominic:captain:skill_2": 212,
+            "attacker:Dominic:captain:skill_1": 6, "attacker:Dominic:captain:skill_2": 92,
             "attacker:Dominic:captain:skill_3": 6, "attacker:Gatot:captain:skill_1": 6,
             "attacker:Gatot:captain:skill_2": 6, "attacker:Gatot:captain:skill_3": 6,
-            "attacker:Greg:joiner:skill_1": 56, "attacker:Gregory:joiner:skill_1": 6,
-            "attacker:Molly:joiner:skill_1": 113, "attacker:Philly:joiner:skill_1": 6,
-            "attacker:Vulcanus:captain:skill_1": 6, "attacker:Vulcanus:captain:skill_2": 108,
-            "attacker:Vulcanus:captain:skill_3": 94, "defender:Alonso:joiner:skill_1": 131,
+            "attacker:Greg:joiner:skill_1": 26, "attacker:Gregory:joiner:skill_1": 6,
+            "attacker:Molly:joiner:skill_1": 51, "attacker:Philly:joiner:skill_1": 6,
+            "attacker:Vulcanus:captain:skill_1": 6, "attacker:Vulcanus:captain:skill_2": 41,
+            "attacker:Vulcanus:captain:skill_3": 40, "defender:Alonso:joiner:skill_1": 54,
             "defender:Cara:captain:skill_1": 6, "defender:Cara:captain:skill_2": 6,
-            "defender:Cara:captain:skill_3": 144, "defender:Elif:captain:skill_1": 6,
-            "defender:Elif:captain:skill_2": 6, "defender:Elif:captain:skill_3": 288,
-            "defender:Hector:joiner:skill_1": 102, "defender:Jessie:captain:skill_1": 6,
-            "defender:Natalia:joiner:skill_1": 122, "defender:Rufus:joiner:skill_1": 6}},
+            "defender:Cara:captain:skill_3": 63, "defender:Elif:captain:skill_1": 6,
+            "defender:Elif:captain:skill_2": 6, "defender:Elif:captain:skill_3": 128,
+            "defender:Hector:joiner:skill_1": 48, "defender:Jessie:captain:skill_1": 6,
+            "defender:Natalia:joiner:skill_1": 55, "defender:Rufus:joiner:skill_1": 6}},
 }
 
 
@@ -625,10 +675,19 @@ class TestNoChangeWithoutMiaFloraReina(unittest.TestCase):
 
 class TestDisplayFoldAgreesWithEngine(unittest.TestCase):
     """winprob._joiner_mults folds a chance joiner row as per-proc amount x union
-    uptime 1-(1-p)^k. After the fix that IS the engine's expectation for Flora S1
-    (a class's normal attack carries +50 % with chance 1-(0.5)^k), so the display
-    layer needs no change. (Mia S1's TARGET-receiver row is skipped by the fold -
-    a pre-existing display gap, reported in PATCH_NOTES.md, not changed here.)"""
+    uptime 1-(1-p)^k on every class. From 2026-10-01 to 2026-10-17 that WAS the
+    engine's expectation for Flora S1 (a class's normal attack carried +50 % with
+    chance 1-(0.5)^k). (Mia S1's TARGET-receiver row is skipped by the fold - a
+    pre-existing display gap, reported in PATCH_NOTES.md, not changed here.)
+
+    2026-10-18 (PATCH_NOTES.md): the engine now carries the MEASURED target curse
+    (TARGET_CURSE_SKILLS, cross-class coverage): a class attacking later in the
+    turn is covered more often (with u = 1-(0.5)^k: the Infantry u, the Lancers
+    1-(1-u)^2, the Marksmen 1-(1-u)^3), on both damage channels. The display fold
+    is NOT changed (winprob's display logic was outside that change), so the
+    engine's mean boost now sits ABOVE the fold - a display gap recorded for the
+    owner. Pinned here: the fold's unchanged value, the engine's exact
+    expectation, and the direction of the gap (the test keeps its old name)."""
 
     def test_flora_skill_1_joiner_fold_equals_the_engines_expected_normal_attack_boost(self):
         for k in (1, 2):
@@ -644,8 +703,11 @@ class TestDisplayFoldAgreesWithEngine(unittest.TestCase):
                 total = sum(dmg.ratio(mods_by_turn[t], "attacker", c, NORMAL)
                             for t in range(1, TURNS + 1) for c in CLASSES)
                 engine_boost = total / (TURNS * len(CLASSES))
-                self.assertAlmostEqual(display_boost, 1.0 + 0.5 * (1 - 0.5 ** k), places=9)
-                self.assertAlmostEqual(engine_boost, display_boost, delta=0.02)
+                u = 1 - 0.5 ** k
+                self.assertAlmostEqual(display_boost, 1.0 + 0.5 * u, places=9)      # the fold, unchanged
+                engine_expected = sum(1.0 + 0.5 * (1 - (1 - u) ** i) for i in (1, 2, 3)) / 3
+                self.assertAlmostEqual(engine_boost, engine_expected, delta=0.02)
+                self.assertGreater(engine_boost, display_boost)                     # the display gap
 
 
 if __name__ == "__main__":

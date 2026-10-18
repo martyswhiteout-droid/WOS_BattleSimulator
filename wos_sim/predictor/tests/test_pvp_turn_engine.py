@@ -72,6 +72,14 @@ def _unit(troop, n=100_000, tier=11.0):
     return Unit(troop, tier, float(n), astat, 100.0)
 
 
+def _silent(troop, n=100_000, tier=11.0):
+    """A target that deals no damage (Attack 0). Replaces the old `def_k: 0.0` parameter these
+    runtime tests used to silence the defender: def_k was deleted on 2026-10-18 (no role term,
+    MEASURED B00012 / B00014), so a silent side is now a side with no Attack."""
+    astat = {A: 0.0, D: 100.0, L: 100.0, H: 100.0}
+    return Unit(troop, tier, float(n), astat, 100.0)
+
+
 def _troop_skill(name):
     return next(s for s in TROOP_SKILL_CATALOG if s.name == name)
 
@@ -1191,8 +1199,8 @@ class TestPacketConservation(unittest.TestCase):
 class TestTroopSkillRuntime(unittest.TestCase):
     def test_no_proc_crystal_lance_does_not_leak_passive_damage(self):
         attacker = [_unit(TroopType.LANCER)]
-        defender = [_unit(TroopType.INFANTRY)]
-        params = {"rate": 20.0, "def_k": 0.0, "crystal_lance_proc": 0.0}
+        defender = [_silent(TroopType.INFANTRY)]
+        params = {"rate": 20.0, "crystal_lance_proc": 0.0}
         base = simulate_turns(attacker, defender, [], params=params,
                               rng=random.Random(1), max_turns=1)
         lance = _make_troop_skill(_troop_skill("Crystal Lance II"), "attacker", 0)
@@ -1209,26 +1217,26 @@ class TestTroopSkillRuntime(unittest.TestCase):
     def test_ambush_proc_zero_suppresses_ambusher(self):
         attacker = [_unit(TroopType.LANCER)]
         defender = [
-            _unit(TroopType.INFANTRY, n=1_000_000),
-            _unit(TroopType.MARKSMAN, n=100_000),
+            _silent(TroopType.INFANTRY, n=1_000_000),
+            _silent(TroopType.MARKSMAN, n=100_000),
         ]
         ambusher = _make_troop_skill(_troop_skill("Ambusher"), "attacker", 0)
         off = simulate_turns(attacker, defender, [ambusher],
-                             params={"rate": 100.0, "def_k": 0.0, "ambush_proc": 0.0},
+                             params={"rate": 100.0, "ambush_proc": 0.0},
                              rng=random.Random(2), max_turns=1)
         self.assertEqual(ambusher.triggers, 0)
         self.assertEqual(off.d_incap[TroopType.MARKSMAN], 0)
 
         ambusher = _make_troop_skill(_troop_skill("Ambusher"), "attacker", 0)
         on = simulate_turns(attacker, defender, [ambusher],
-                            params={"rate": 100.0, "def_k": 0.0, "ambush_proc": 1.0},
+                            params={"rate": 100.0, "ambush_proc": 1.0},
                             rng=random.Random(2), max_turns=1)
         self.assertEqual(ambusher.triggers, 1)
         self.assertGreater(on.d_incap[TroopType.MARKSMAN], 0)
 
     def test_volley_records_second_attack_and_rerolls_marksman_procs(self):
         attacker = [_unit(TroopType.MARKSMAN)]
-        defender = [_unit(TroopType.INFANTRY, n=1_000_000)]
+        defender = [_silent(TroopType.INFANTRY, n=1_000_000)]
         volley = _make_troop_skill(_troop_skill("Volley"), "attacker", 0)
         gunpowder = _make_troop_skill(_troop_skill("Crystal Gunpowder II"),
                                       "attacker", 1)
@@ -1236,7 +1244,6 @@ class TestTroopSkillRuntime(unittest.TestCase):
             attacker, defender, [volley, gunpowder],
             params={
                 "rate": 10.0,
-                "def_k": 0.0,
                 "volley_proc": 1.0,
                 "crystal_gunpowder_proc": 1.0,
             },
@@ -1266,8 +1273,8 @@ class TestHeroSkillRuntime(unittest.TestCase):
         vulcanus = _make_hero_skill("Vulcanus", SkillSource.SKILL_2, rows,
                                     "attacker", "captain", TroopType.MARKSMAN, 0)
         attacker = [_unit(TroopType.MARKSMAN, n=100_000)]
-        defender = [_unit(TroopType.INFANTRY, n=1_000_000)]
-        params = {"rate": 10.0, "def_k": 0.0, "K_skill": 0.0}
+        defender = [_silent(TroopType.INFANTRY, n=1_000_000)]
+        params = {"rate": 10.0, "K_skill": 0.0}
         base = simulate_turns(attacker, defender, [], params=params,
                               rng=random.Random(4), max_turns=5)
         with_skill = simulate_turns(attacker, defender, [vulcanus], params=params,
@@ -1286,12 +1293,12 @@ class TestHeroSkillRuntime(unittest.TestCase):
                                 "captain", TroopType.MARKSMAN, 0)
         attacker = [_unit(TroopType.MARKSMAN)]
         defender = [
-            _unit(TroopType.INFANTRY, n=1_000_000),
-            _unit(TroopType.LANCER, n=1_000_000),
-            _unit(TroopType.MARKSMAN, n=1_000_000),
+            _silent(TroopType.INFANTRY, n=1_000_000),
+            _silent(TroopType.LANCER, n=1_000_000),
+            _silent(TroopType.MARKSMAN, n=1_000_000),
         ]
         res = simulate_turns(attacker, defender, [cara],
-                             params={"rate": 100.0, "def_k": 0.0, "cara_burst": 5.0},
+                             params={"rate": 100.0, "cara_burst": 5.0},
                              rng=random.Random(4), max_turns=2)
         self.assertGreater(res.d_incap[TroopType.MARKSMAN], 0)
         self.assertGreater(res.d_survivors[TroopType.LANCER], 0)
