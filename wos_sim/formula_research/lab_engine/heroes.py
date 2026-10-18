@@ -408,7 +408,7 @@ TARGET_CURSES = {
                      "186 turns for the clock): the bursts fit to 0.1 sigma, the clock within 1.9 sigma.  Own-class "
                      "coverage (only the Marksmen's own roll, x1.15) REJECTED: 4 sigma on the bursts, about 8 sigma on "
                      "the clock (kept as the branch Options(curse_coverage='own_class')).  Round 2 (sheet "
-                     "EXPERIMENT_GAP_TESTS_2026-10-12.md version 7): 8D (Mia with one T1 Lancer added: x1.2625 if the "
+                     "EXPERIMENT_GAP_TESTS_2026-10-12.md version 8): 8D (Mia with one T1 Lancer added: x1.2625 if the "
                      "Lancer's roll also covers the Marksmen, x1.225 if not)"),
     },
     ("flora", "skill_1"): {
@@ -451,7 +451,7 @@ CHANCE_FACE_VALUE_OPEN = {
                         "blocked by the attacker's Gatot shield (the defender's three Infantry made 0 kills in every "
                         "9 October battle with the attacker's Gatot) does not roll or does not curse -- then only the "
                         "Marksmen's own roll counts, x1.15 (Wayne's extra attacks add rolls: they can only raise M07's "
-                        "clock).  Not tested further (sheet EXPERIMENT_GAP_TESTS_2026-10-12.md version 7): a class whose "
+                        "clock).  Not tested further (sheet EXPERIMENT_GAP_TESTS_2026-10-12.md version 8): a class whose "
                         "every hit is blocked happens in this small lab set-up, not at army size.  Round 2 tests the "
                         "three-class case: 8D (one T1 Lancer added: x1.2625 if its roll also covers the Marksmen, "
                         "x1.225 if not); predictions gap_tests_round2_predictions.py",

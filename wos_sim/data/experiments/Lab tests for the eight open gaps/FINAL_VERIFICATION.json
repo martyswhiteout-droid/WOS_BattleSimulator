@@ -1,0 +1,177 @@
+{
+  "ingested_on": "2026-10-18",
+  "scope": [
+    "B00027",
+    "B00028",
+    "B00029",
+    "B00030",
+    "B00031"
+  ],
+  "creation_window_shanghai": [
+    "2026-10-18 08:41:35",
+    "2026-10-18 09:41:35"
+  ],
+  "older_reports_reocr_count": 0,
+  "older_canonical_reports_unchanged": 22,
+  "new_canonical_reports": 5,
+  "active_canonical_reports": 27,
+  "new_source_images": 21,
+  "new_stat_values": 120,
+  "canonical_errors": 0,
+  "canonical_warnings": 0,
+  "new_reports_type2_only": true,
+  "old_comparison_cells_preserved": true,
+  "simulator_mechanics_changed": false,
+  "checks": [
+    {
+      "report_id": "B00027",
+      "canonical_file": "1A-2_AARon_v_ColonelMueller_Five_FC7_T11MM_vs_5000_T1Inf_20261017_120359_B00027.json",
+      "errors": [],
+      "warnings": [],
+      "stat_values_checked_against_local_ocr": 24,
+      "source_images": 4,
+      "missing": [
+        "attacker.participants (complete player headers and expanded rows not captured)",
+        "defender.participants (complete player headers and expanded rows not captured)",
+        "joiners (none planned in sheet; joiner list not independently captured)",
+        "attacker.state",
+        "attacker.kills",
+        "defender.state",
+        "defender.kills",
+        "defender.lead_heroes.Infantry.stars"
+      ],
+      "flags": [
+        "Mueller panels differ from historical session standard B00003; this is a comparison, not an asserted data error. Reference S0-1_ColonelMueller_v_MrGarvey_Standard_NoJoiners_20261017_115558_B00003.json. Deltas [{\"report_id\":\"B00027\",\"role\":\"defender\",\"class\":\"Infantry\",\"stat\":\"Attack\",\"standard\":189.1,\"observed\":491.0,\"difference\":301.9},{\"report_id\":\"B00027\",\"role\":\"defender\",\"class\":\"Infantry\",\"stat\":\"Defense\",\"standard\":189.7,\"observed\":484.7,\"difference\":295.0},{\"report_id\":\"B00027\",\"role\":\"defender\",\"class\":\"Infantry\",\"stat\":\"Lethality\",\"standard\":122,\"observed\":112.0,\"difference\":-10.0},{\"report_id\":\"B00027\",\"role\":\"defender\",\"class\":\"Infantry\",\"stat\":\"Health\",\"standard\":110.7,\"observed\":108.7,\"difference\":-2.0},{\"report_id\":\"B00027\",\"role\":\"defender\",\"class\":\"Lancer\",\"stat\":\"Defense\",\"standard\":179.2,\"observed\":172.2,\"difference\":-7.0},{\"report_id\":\"B00027\",\"role\":\"defender\",\"class\":\"Lancer\",\"stat\":\"Lethality\",\"standard\":115.3,\"observed\":105.3,\"difference\":-10.0},{\"report_id\":\"B00027\",\"role\":\"defender\",\"class\":\"Lancer\",\"stat\":\"Health\",\"standard\":104.6,\"observed\":102.6,\"difference\":-2.0},{\"report_id\":\"B00027\",\"role\":\"defender\",\"class\":\"Marksman\",\"stat\":\"Defense\",\"standard\":184.2,\"observed\":177.2,\"difference\":-7.0},{\"report_id\":\"B00027\",\"role\":\"defender\",\"class\":\"Marksman\",\"stat\":\"Lethality\",\"standard\":131.2,\"observed\":121.2,\"difference\":-10.0},{\"report_id\":\"B00027\",\"role\":\"defender\",\"class\":\"Marksman\",\"stat\":\"Health\",\"standard\":123.6,\"observed\":118.6,\"difference\":-5.0}]"
+      ]
+    },
+    {
+      "report_id": "B00028",
+      "canonical_file": "1D-R1_Marty_v_ColonelMueller_FC10_T11MM_vs_Mueller5000_Gatot222_20261018_093102_B00028.json",
+      "errors": [],
+      "warnings": [],
+      "stat_values_checked_against_local_ocr": 24,
+      "source_images": 4,
+      "missing": [
+        "defender.participants (complete player headers and expanded rows not captured)",
+        "attacker.participants (complete player headers and expanded rows not captured)",
+        "joiners (none planned in sheet; joiner list not independently captured)",
+        "defender.state",
+        "defender.kills",
+        "defender.lead_heroes.Infantry.stars",
+        "defender.specials[4].source (not uniquely identified by generic/Expert label)",
+        "attacker.state",
+        "attacker.kills",
+        "attacker.specials[4].source (not uniquely identified by generic/Expert label)"
+      ],
+      "flags": [
+        "Mueller panels differ from historical session standard B00003; this is a comparison, not an asserted data error. Reference S0-1_ColonelMueller_v_MrGarvey_Standard_NoJoiners_20261017_115558_B00003.json. Deltas [{\"report_id\":\"B00028\",\"role\":\"defender\",\"class\":\"Infantry\",\"stat\":\"Attack\",\"standard\":189.1,\"observed\":491.0,\"difference\":301.9},{\"report_id\":\"B00028\",\"role\":\"defender\",\"class\":\"Infantry\",\"stat\":\"Defense\",\"standard\":189.7,\"observed\":491.7,\"difference\":302.0},{\"report_id\":\"B00028\",\"role\":\"defender\",\"class\":\"Infantry\",\"stat\":\"Lethality\",\"standard\":122,\"observed\":128.6,\"difference\":6.6},{\"report_id\":\"B00028\",\"role\":\"defender\",\"class\":\"Lancer\",\"stat\":\"Lethality\",\"standard\":115.3,\"observed\":121.9,\"difference\":6.6},{\"report_id\":\"B00028\",\"role\":\"defender\",\"class\":\"Marksman\",\"stat\":\"Lethality\",\"standard\":131.2,\"observed\":137.6,\"difference\":6.4},{\"report_id\":\"B00028\",\"role\":\"defender\",\"class\":\"Marksman\",\"stat\":\"Health\",\"standard\":123.6,\"observed\":124.6,\"difference\":1.0}]"
+      ]
+    },
+    {
+      "report_id": "B00029",
+      "canonical_file": "1D-R2_Marty_v_ColonelMueller_FC10_T12MM_vs_Mueller5000_Gatot222_20261018_093240_B00029.json",
+      "errors": [],
+      "warnings": [],
+      "stat_values_checked_against_local_ocr": 24,
+      "source_images": 3,
+      "missing": [
+        "defender.participants (complete player headers and expanded rows not captured)",
+        "attacker.participants (complete player headers and expanded rows not captured)",
+        "joiners (none planned in sheet; joiner list not independently captured)",
+        "defender.specials (no popup captured)",
+        "attacker.specials (no popup captured)",
+        "defender.state",
+        "defender.kills",
+        "defender.lead_heroes.Infantry.stars",
+        "attacker.state",
+        "attacker.kills"
+      ],
+      "flags": [
+        "Both sides have exactly the same 24 displayed stats as B00028. Independently verified against distinct T12 icon, timestamp, casualties and skill counters; not a copied overview. Special-bonus breakdown is not carried from B00028.",
+        "Mueller panels differ from historical session standard B00003; this is a comparison, not an asserted data error. Reference S0-1_ColonelMueller_v_MrGarvey_Standard_NoJoiners_20261017_115558_B00003.json. Deltas [{\"report_id\":\"B00029\",\"role\":\"defender\",\"class\":\"Infantry\",\"stat\":\"Attack\",\"standard\":189.1,\"observed\":491.0,\"difference\":301.9},{\"report_id\":\"B00029\",\"role\":\"defender\",\"class\":\"Infantry\",\"stat\":\"Defense\",\"standard\":189.7,\"observed\":491.7,\"difference\":302.0},{\"report_id\":\"B00029\",\"role\":\"defender\",\"class\":\"Infantry\",\"stat\":\"Lethality\",\"standard\":122,\"observed\":128.6,\"difference\":6.6},{\"report_id\":\"B00029\",\"role\":\"defender\",\"class\":\"Lancer\",\"stat\":\"Lethality\",\"standard\":115.3,\"observed\":121.9,\"difference\":6.6},{\"report_id\":\"B00029\",\"role\":\"defender\",\"class\":\"Marksman\",\"stat\":\"Lethality\",\"standard\":131.2,\"observed\":137.6,\"difference\":6.4},{\"report_id\":\"B00029\",\"role\":\"defender\",\"class\":\"Marksman\",\"stat\":\"Health\",\"standard\":123.6,\"observed\":124.6,\"difference\":1.0}]"
+      ]
+    },
+    {
+      "report_id": "B00030",
+      "canonical_file": "6-1_Marty_v_ColonelMueller_FC10_T12InfPlusMM_Gatot555_NormalAttack_vs_5000_T1Inf_20261018_094914_B00030.json",
+      "errors": [],
+      "warnings": [],
+      "stat_values_checked_against_local_ocr": 24,
+      "source_images": 5,
+      "missing": [
+        "attacker.participants[0].rows (not expanded)",
+        "defender.participants[0].rows (not expanded)",
+        "attacker.T12_skill_tooltips (levels visible, definitions are catalog context)",
+        "joiners (none planned; joiner list not independently captured)",
+        "attacker.state",
+        "attacker.specials[4].source (not uniquely identified by generic/Expert label)",
+        "defender.state",
+        "defender.specials[4].source (not uniquely identified by generic/Expert label)"
+      ],
+      "flags": [
+        "Current manifest replaces S0001-S0004 with S0005-S0009. Superseded no-Gatot battle was not installed as a canonical report.",
+        "Mueller panels differ from historical session standard B00003; this is a comparison, not an asserted data error. Reference S0-1_ColonelMueller_v_MrGarvey_Standard_NoJoiners_20261017_115558_B00003.json. Deltas [{\"report_id\":\"B00030\",\"role\":\"defender\",\"class\":\"Infantry\",\"stat\":\"Lethality\",\"standard\":122,\"observed\":128.6,\"difference\":6.6},{\"report_id\":\"B00030\",\"role\":\"defender\",\"class\":\"Lancer\",\"stat\":\"Lethality\",\"standard\":115.3,\"observed\":121.9,\"difference\":6.6},{\"report_id\":\"B00030\",\"role\":\"defender\",\"class\":\"Marksman\",\"stat\":\"Lethality\",\"standard\":131.2,\"observed\":137.6,\"difference\":6.4},{\"report_id\":\"B00030\",\"role\":\"defender\",\"class\":\"Marksman\",\"stat\":\"Health\",\"standard\":123.6,\"observed\":124.6,\"difference\":1.0}]"
+      ]
+    },
+    {
+      "report_id": "B00031",
+      "canonical_file": "6-2_Marty_v_ColonelMueller_FC10_T12InfPlusMM_Gatot555_NormalAttack_vs_500_T1Inf_20261018_095107_B00031.json",
+      "errors": [],
+      "warnings": [],
+      "stat_values_checked_against_local_ocr": 24,
+      "source_images": 5,
+      "missing": [
+        "attacker.participants[0].rows (not expanded)",
+        "defender.participants[0].rows (not expanded)",
+        "attacker.T12_skill_tooltips (levels visible, definitions are catalog context)",
+        "joiners (none planned; joiner list not independently captured)",
+        "attacker.specials (S0007 repeats stat panel, no popup)",
+        "defender.specials (no popup captured)",
+        "attacker.state",
+        "defender.state"
+      ],
+      "flags": [
+        "Current manifest replaces S0001-S0004 with S0005-S0009. Superseded no-Gatot battle was not installed as a canonical report.",
+        "Test6 battle2 planned 2500 defenders, but both overview and troop icon show 500. Actual count ladder is 5000:500 (10:1), not 2:1.",
+        "All 24 displayed stats match corrected B00030, independently checked. S0006 and S0007 duplicate the stat panel; retain both manifest references. Do not infer the missing special-bonus popup.",
+        "Mueller panels differ from historical session standard B00003; this is a comparison, not an asserted data error. Reference S0-1_ColonelMueller_v_MrGarvey_Standard_NoJoiners_20261017_115558_B00003.json. Deltas [{\"report_id\":\"B00031\",\"role\":\"defender\",\"class\":\"Infantry\",\"stat\":\"Lethality\",\"standard\":122,\"observed\":128.6,\"difference\":6.6},{\"report_id\":\"B00031\",\"role\":\"defender\",\"class\":\"Lancer\",\"stat\":\"Lethality\",\"standard\":115.3,\"observed\":121.9,\"difference\":6.6},{\"report_id\":\"B00031\",\"role\":\"defender\",\"class\":\"Marksman\",\"stat\":\"Lethality\",\"standard\":131.2,\"observed\":137.6,\"difference\":6.4},{\"report_id\":\"B00031\",\"role\":\"defender\",\"class\":\"Marksman\",\"stat\":\"Health\",\"standard\":123.6,\"observed\":124.6,\"difference\":1.0}]"
+      ]
+    }
+  ],
+  "corpus_rows_before": 304,
+  "corpus_rows_after": 304,
+  "all_existing_calibration_rows_unchanged": true,
+  "new_type2_registry_ids": [
+    "1A-2_AARon_v_ColonelMueller_Five_FC7_T11MM_vs_5000_T1Inf_20261017_120359_B00027",
+    "1D-R1_Marty_v_ColonelMueller_FC10_T11MM_vs_Mueller5000_Gatot222_20261018_093102_B00028",
+    "1D-R2_Marty_v_ColonelMueller_FC10_T12MM_vs_Mueller5000_Gatot222_20261018_093240_B00029",
+    "6-1_Marty_v_ColonelMueller_FC10_T12InfPlusMM_Gatot555_NormalAttack_vs_5000_T1Inf_20261018_094914_B00030",
+    "6-2_Marty_v_ColonelMueller_FC10_T12InfPlusMM_Gatot555_NormalAttack_vs_500_T1Inf_20261018_095107_B00031"
+  ],
+  "old_report_sha256": {
+    "1A-1_AARon_v_ColonelMueller_Five_FC7_T10MM_vs_5000_T1Inf_20261017_120222_B00002.json": "613a11476ce0000cfd6a9b733dba96bcbf30437938cd8b1a98fdba6866524005",
+    "1B-1_ColonelMueller_v_MrGarvey_FC7_T10MM_With_AttackerGatot_20261017_120648_B00004.json": "4928de10a1bf8864fb1d5f10a9506be5b22fa6b7a2352b2e49408a43a8c7c2be",
+    "1B-2_ColonelMueller_v_AARon_FC7_T11MM_No_AttackerGatot_20261017_120808_B00005.json": "d11fcd80674d38cf2b3f43f59ca012d27dd3697b4d4c9a472818ea55cd44f439",
+    "1B-T10-NoGatot_ColonelMueller_v_AARon_FC7_T10MM_No_AttackerGatot_20261017_120912_B00006.json": "bf175972a3977989c407114210e0f98eb9333978d7abd13d49aa47de9d7506cb",
+    "1C-1-linkedTo7_Marty_v_ColonelMueller_NoGatot_FirstHit_20261017_124353_B00021.json": "af009e208fbb28e9ffe502efa1f2dbfc01f5240f32c28256cf6f841280b0878e",
+    "1C-1_Marty_v_ColonelMueller_FC10_T10Inf_One_Whale_Attacker_20261017_121535_B00007.json": "02904674b0def4e3026d702e3c1cfb5ea81d34a73ae52b9b8f3445a0769305ca",
+    "1C-2_Marty_v_ColonelMueller_FC10_T11Inf_One_Whale_Attacker_20261017_121643_B00008.json": "c03a4162663ac2537f5e0f10acd4ac26e8cfadfd09f42a50ce2b9bd4531d24a9",
+    "1C-3_Marty_v_ColonelMueller_FC10_T12Inf_One_Whale_Attacker_20261017_121749_B00009.json": "2bed0e3ecef713598b33e7de65c817b1ed0ad1b8855c036e088efb3f728906f5",
+    "1D-1_Marty_v_MrGarvey_FC10_T11MM_One_Whale_Attacker_20261017_122144_B00010.json": "fa90f89ebe2a4d94fe0e64d616bf9846dd175459d32630c9dbca463f3f2b95d7",
+    "1D-2_Marty_v_MrGarvey_FC10_T12MM_One_Whale_Attacker_20261017_122557_B00011.json": "b47d6a2946ea546e075e57a9887f83b83cf669c96c465f8dfc1953aef3b4de62",
+    "2-1_Alpaca_v_ColonelMueller_RoleSwap_1000_T1Inf_FC0_vs_FC1_20261017_125912_B00012.json": "fa7e0d334fa983586ebc0b6720d67e865cfc853c99948af057e70917753c49a0",
+    "2-2_ColonelMueller_v_Alpaca_RoleSwap_1000_T1Inf_FC0_vs_FC1_20261017_130010_B00014.json": "27e6e2ebb56765fa5ba0c1683f77eaf6c5506edeecad4a2b5ab2493627f331e3",
+    "3A_ColonelMueller_v_MrGarvey_AttackerGatot_5000T1Inf_20261017_115439_B00015.json": "1401922cac6b07e496d4b4c1184c9b9409358a2ef1639550625d428b8f70f2ca",
+    "3B_ColonelMueller_v_MrGarvey_AttackerGatot_5000T1Inf_Hendrik4_20261017_123357_B00016.json": "04c4bb3fc0482fe884f6e0f5300f83b61e404920845485f5b0df73dda2ee73e2",
+    "3C_ColonelMueller_v_MrGarvey_AttackerGatot_2500T1Inf_20261017_123511_B00018.json": "7b08ffb1be7ee13ff82c818359566ac665b457a7035c17d232eabf62ef17e7e4",
+    "4_ColonelMueller_v_MrGarvey_LethalityItem10_20261017_125637_B00019.json": "fec5b121efa71763034ef7b01e58d1894dee4685c5997fc5ee487249b30540d6",
+    "5_Alpaca_v_MrGarvey_Alpaca_FC1_T1Inf_1000_20261017_123927_B00020.json": "7bfc2e6d7eddfded691ea5d899dce82d25688e84da4fe723158f621ccf60d8d8",
+    "7_Marty_v_ColonelMueller_NoGatot_Unhealed_SecondHit_20261017_124410_B00022.json": "5a8e4ea1dca7b79eff8a31349bc45e4c544a6a9cd9c69e5729960f220efd13d2",
+    "8A_ColonelMueller_v_MrGarvey_Mia3_20261017_125132_B00024.json": "3f4267047a7d1d3771ac206f5e665df7d8d7b1f85d01bf07ae3bb1ef72b185f4",
+    "8B_ColonelMueller_v_MrGarvey_One_Wayne4_20261017_125314_B00025.json": "16c9a77af6428e1d0db7d9103d6b4e869ec99f7d58445506bd8aa2b419efc045",
+    "8C_ColonelMueller_v_MrGarvey_Two_Wayne4_20261017_125541_B00026.json": "9e6483aebc482acf9fa45cd28b99daed4f0f462588da693f05ba581148d24616",
+    "S0-1_ColonelMueller_v_MrGarvey_Standard_NoJoiners_20261017_115558_B00003.json": "761af551584158e7d001bb04d7f6d717a6f9bbab02544bde3c208b5b9cb3df87"
+  },
+  "analytical_prompt": "E:\\WOS\\Battle Simulator\\wos_sim\\data\\experiments\\Lab tests for the eight open gaps\\ANALYTICAL_AGENT_PROMPT_2026-10-18_094135.md",
+  "previous_versions_archived": "E:\\WOS\\Battle Simulator\\wos_sim\\data\\experiments\\Lab tests for the eight open gaps\\sources\\increments\\2026-10-18_094135\\before"
+}

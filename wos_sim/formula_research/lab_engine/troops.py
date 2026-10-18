@@ -77,7 +77,9 @@ the other cuts of the same channel (M7, A9; as 6a1a208 pooled the hero cuts):
                      GAME_RULES s.6u; the single-cut divide form is MEASURED); own Marksman damage dealt +1 % x L: an
                      increase (product, ADOPTED).
   Indomitable Wall   enemy damage inflicted -0.6 % x L: a cut in the enemy's damage-dealt divisor (ADOPTED).
-  Starfire           own Marksman damage dealt +0.5 % x L per 5-turn tick: an increase (ADOPTED).
+  Starfire           own Marksman damage dealt +0.5 % x L per 5-turn tick: an increase (SUPPORTED 2026-10-18: test 6,
+                     B00030 / B00031, a normal attack -- the long battle's Marksman damage ran x1.204 of the short's
+                     with Crystal Gunpowder's kills out, x1.200 predicted; register row 34).
 With the R2 hero channels the T12 rows go into the channels' modifier sums (heroes.Channels.extra_rows), so they
 pool with the hero cuts; without them the same sums are formed here.
 """

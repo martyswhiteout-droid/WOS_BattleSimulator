@@ -43,3 +43,23 @@ B00021,attacker,Appointment-based Troop's Health,7.5,appointment,Health,own,S000
 B00021,attacker,Enemy Lethality Penalty (Expert Skill),-1.5,,Lethality,enemy,S0003.png,
 B00024,attacker,Defender Troops' Defense,0,,Defense,own,S0003.png,
 B00024,defender,Defender Troops' Defense,5,,Defense,own,S0003.png,
+B00028,defender,Appointment-based Troop's Attack,0,appointment,Attack,own,S0003.png,visible popup label and side column
+B00028,defender,Appointment-based Troop's Defense,0,appointment,Defense,own,S0003.png,visible popup label and side column
+B00028,defender,Appointment-based Troop's Lethality,0,appointment,Lethality,own,S0003.png,visible popup label and side column
+B00028,defender,Appointment-based Troop's Health,0,appointment,Health,own,S0003.png,visible popup label and side column
+B00028,defender,Enemy Lethality Penalty (Expert Skill),0,,Lethality,enemy,S0003.png,visible generic Expert Skill label; specific expert not named
+B00028,attacker,Appointment-based Troop's Attack,7.5,appointment,Attack,own,S0003.png,visible popup label and side column
+B00028,attacker,Appointment-based Troop's Defense,7.5,appointment,Defense,own,S0003.png,visible popup label and side column
+B00028,attacker,Appointment-based Troop's Lethality,7.5,appointment,Lethality,own,S0003.png,visible popup label and side column
+B00028,attacker,Appointment-based Troop's Health,7.5,appointment,Health,own,S0003.png,visible popup label and side column
+B00028,attacker,Enemy Lethality Penalty (Expert Skill),-1.5,,Lethality,enemy,S0003.png,visible generic Expert Skill label; specific expert not named
+B00030,attacker,Appointment-based Troop's Attack,7.5,appointment,Attack,own,S0007.png,visible popup label and side column
+B00030,attacker,Appointment-based Troop's Defense,7.5,appointment,Defense,own,S0007.png,visible popup label and side column
+B00030,attacker,Appointment-based Troop's Lethality,7.5,appointment,Lethality,own,S0007.png,visible popup label and side column
+B00030,attacker,Appointment-based Troop's Health,7.5,appointment,Health,own,S0007.png,visible popup label and side column
+B00030,attacker,Enemy Lethality Penalty (Expert Skill),-1.5,,Lethality,enemy,S0007.png,visible generic Expert Skill label; specific expert not named
+B00030,defender,Appointment-based Troop's Attack,0,appointment,Attack,own,S0007.png,visible popup label and side column
+B00030,defender,Appointment-based Troop's Defense,0,appointment,Defense,own,S0007.png,visible popup label and side column
+B00030,defender,Appointment-based Troop's Lethality,0,appointment,Lethality,own,S0007.png,visible popup label and side column
+B00030,defender,Appointment-based Troop's Health,0,appointment,Health,own,S0007.png,visible popup label and side column
+B00030,defender,Enemy Lethality Penalty (Expert Skill),0,,Lethality,enemy,S0007.png,visible generic Expert Skill label; specific expert not named

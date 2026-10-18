@@ -1,0 +1,10 @@
+{
+  "source": "Direct human replies in this Codex chat on 2026-10-18",
+  "applies_to": ["B00030", "B00031"],
+  "replacement": "I have redone them with Gatot. Please look at this again (new screenshots are in folder)",
+  "whale_gatot_skill_levels": [5, 5, 5],
+  "skill_level_quote": "The Whale's Gatot skill is level 5, level 5 and level 5.",
+  "march_mode": "normal_attack",
+  "march_mode_quote": "Normal attacks",
+  "evidence_policy": "User-authored context. Superseded no-Gatot captures S0001-S0004 are excluded from canonical sources; current manifests reference S0005-S0009."
+}

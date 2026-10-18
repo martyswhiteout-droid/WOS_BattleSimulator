@@ -18,7 +18,7 @@ Data: `wos_sim/data/experiments/<folder>/` (each folder has a README, REPORT_IND
 | Mr Garvey 1,027-turn batch | `More_Joiner_Tests_2026-10-09`, M01-M11 (0e4a408) | Sonya L4, Hendrik L4, Dominic L5, no-Gatot attacker, Gwen + Mia, Wayne + Mia, two Waynes, Wayne, Wayne + Rufus, two Rufus |
 | Test E, Gatot-free attacker | `TestE_Hendrik_2026-10-10`, E01-E03 (39f93cd) | Hendrik L4 pair with its own baseline; no shield on the dying side |
 | Joiner controls 2026-10-10 | `Joiner_Controls_2026-10-10`, C01-C06 (ingestion 2026-10-11) | Sonya L5 alone, L5 + Hendrik, L4 alone; Gwen L4 alone; Gwen + Blanchette L5; the same with Sonya as captain and her widget |
-| Gap tests 2026-10-17 (round 1) | `Lab tests for the eight open gaps`, B00002-B00026, 22 reports (eb21c4f; sheet `wos_sim/formula_research/EXPERIMENT_GAP_TESTS_2026-10-12.md` version 3, round 2 in version 7) | the standard battle S0 (B00003, 231 turns); Gatot back on the attacker 3A / 3B / 3C; a 10 % buff item (4); Mia L3 alone (8A); one and two Wayne L4 (8B / 8C); whale T10-T12 Infantry and FC7 T10 / T11 Marksmen as dealers (1B, 1C); troop proc counters; the role swap (2-1 / 2-2, Type 1); two hits on one encampment (1C-1 linked / 7) |
+| Gap tests 2026-10-17 (round 1) | `Lab tests for the eight open gaps`, B00002-B00026, 22 reports (eb21c4f; sheet `wos_sim/formula_research/EXPERIMENT_GAP_TESTS_2026-10-12.md` version 3, round 2 in version 8) | the standard battle S0 (B00003, 231 turns); Gatot back on the attacker 3A / 3B / 3C; a 10 % buff item (4); Mia L3 alone (8A); one and two Wayne L4 (8B / 8C); whale T10-T12 Infantry and FC7 T10 / T11 Marksmen as dealers (1B, 1C); troop proc counters; the role swap (2-1 / 2-2, Type 1); two hits on one encampment (1C-1 linked / 7) |
 
 ## B. The findings
 
@@ -55,6 +55,9 @@ Data: `wos_sim/data/experiments/<folder>/` (each folder has a README, REPORT_IND
 | 29 | Between two hits on one encampment only the SURVIVORS fight again: a second hit 17 seconds later met 2,253 defenders = the first hit's survivors (injured AND lightly injured stay out) | MEASURED for an encampment | B00021 (first hit) and B00022 (second, test 7) (`wos_sim/data/experiments/Lab tests for the eight open gaps/`) | 6v, the 2026-10-17 block | n/a: every lab-engine battle starts from the counts it is given | none | n/a |
 | 30 | NO role term: Alpaca's FC1 and Colonel Mueller's ordinary T1 Infantry, 1,000 each, no heroes, give identical casualties in both roles (Mueller keeps 164 of 1,000). The lab engine (role-free) gets both winners but keeps 253: it favours Mueller, as in July (test 5 shows the same direction) | MEASURED (no role term); the account-level residual OPEN (section D) | 2-1 / 2-2 = B00012 / B00014, Type 1, in the corpus; test 5 B00020 (`wos_sim/data/experiments/Lab tests for the eight open gaps/`) | 6v, the 2026-10-17 block ("Role") | `engine.py` module docstring (ROLES): no attacker / defender term in the turn loop | the lab gate replays B00012 / B00014 through `api.predict` (`py -m wos_sim.backtest`) | production: its fitted defender factor def_k 0.45 is a role term this measurement says the game does not have (STAGE8R_DESIGN section 1a) |
 | 31 | A garrison is led by its STRONGEST participant, not by its owner: in A A Ron's encampment holding Mr Garvey's 11 troops and heroes, the stats and heroes shown were Mr Garvey's | MEASURED (one encampment) | 1B-2 / 1B T10 = B00005 / B00006 (`wos_sim/data/experiments/Lab tests for the eight open gaps/`) | 6v, the 2026-10-17 block ("Garrison lead") | n/a: the engine reads the panel and heroes the report shows | none | n/a (the app reads the panel the user enters) |
+| 32 | Tiers above T10 as VICTIMS, Marksmen: A A Ron's 5 FC7 Marksmen against Mueller's 5,000 T1 Infantry with Gatot 2/2/2 (identical panels): T10 67 turns, T11 79, Mueller losing 115 / 160 -> T11 / T10 = x1.174 (+-2.8 % rounding) against Defense x Health x1.360 and Defense + Health x1.167. The whale's single FC10 Marksman against the same: T11 284 turns, T12 374 (Mueller losing 1,323 / 3,279) -> T12 / T11 = x1.021 with even losses, x1.080 with losses growing with Starfire, against x1.314 / x1.146 | MEASURED (T11 / T10); SUPPORTED (T12 / T11, attrition-dependent); record only, not wired | 1A-1 / 1A-2 = B00002 / B00027; 1D-R1 / 1D-R2 = B00028 / B00029 (`wos_sim/data/experiments/Lab tests for the eight open gaps/`); `wos_sim/formula_research/gap_tests_round2_analysis.py` | 6v, "Round 2 of the gap tests" | recorded at `cells.py` beside the beyond-table option; `Options.beyond_table` unchanged | none | production: `troop_base_stats` (T12 = T11 + 3) over-promises T12 toughness too (section D) |
+| 33 | T12 Marksmen as DEALERS: with Crystal Gunpowder's own kills out, the whale's T12 Marksman removed x1.849 per turn of the T11's over 374 / 284 turns; if Starfire keeps stacking it averages x1.569 there, leaving x1.179 for the tier itself = the T12 Infantry's x1.183 (row 25); about x1.12 with Mueller's flat shield absorb added back | SUPPORTED (not measured alone) | 1D-R1 / 1D-R2 = B00028 / B00029; TROOP_SKILL_COUNTERS.csv | 6v, "Round 2 of the gap tests" | not wired (beyond-table) | none | as row 25 |
+| 34 | Starfire builds up at its stated rate (level 3: +1.5 % Marksman damage every 5 turns) in a NORMAL attack, outside a rally, with no cap reached in 158 turns: the whale's T12 Infantry + T12 Marksman (Gatot 5/5/5) against Mueller (no hero), 5,000 in 158 turns and 500 in 20; with Crystal Gunpowder's kills (46 / 266; 3 / 14) and the T12 Infantry's 4.16 a turn (1C-3) out, the Marksman's normal damage ran x1.204 longer-over-shorter (x1.167-1.240 for +-0.5 turn) against x1.200 predicted | SUPPORTED | 6-1 / 6-2 = B00030 / B00031; 1C-3 = B00009; `gap_tests_round2_analysis.py` | 6v, "Round 2 of the gap tests"; 6e (the texts) | `troops.py` (Starfire per 5-turn tick, via `wos_sim/t12.py side_mods`): the model the data supports; label raised ADOPTED -> SUPPORTED 2026-10-18 | none | production: `wos_sim/t12.py` (the same model) |
 
 ## C. What the production engine on testing.wostests.com does NOT carry
 
@@ -77,8 +80,9 @@ engine's fitted factors call 7 of 13. Neither number is a calibration target.
   the panel) is not shown to be the pets. The owner's answers of 10 October rule out a hero change (no hero skill or
   gear changed; Aisling 1 / 1 / 4 on the 9 October report tooltips) and name the pets as that night's upgrade (which part
   unknown); a third skill at level 5 would give x1.25 bursts over normal (measured x1.287), so that clue stays
-  unexplained. The round-2 sheet (version 7) asks only for Mr Garvey's boost list before the next standard battle (a
-  timed boost the stat screen does not show).
+  unexplained. Owner 2026-10-18: no timed boost (Mr Garvey's only bonuses outside the stat rows are Gatot's widget
+  level 1 and Aisling's widget level 2), so the jump is recorded as that night's permanent upgrade and no longer chased;
+  the 9 October joiner readings stay tied to the 9 October state.
 - The pet component of the lab accounts whose K cells calibrate the engine (needed before the panel can be re-composed)
   -- since 2026-10-17 not shown to be needed: the 10 -> 17 October step agrees with the one-pile panel (row 14).
 - The Gatot shield's SIZE law: the form is MEASURED (row 10; 3A / 3B / 3C 2026-10-17: once per turn, the whole class,
@@ -92,7 +96,7 @@ engine's fitted factors call 7 of 13. Neither number is a calibration target.
   own-class) -- candidates: a hit fully blocked by the attacker's Gatot shield (the defender's three Infantry made 0 kills
   in every 9 October battle with the attacker's Gatot) does not roll or does not curse (Wayne's extra attacks would add rolls: they can only raise M07's clock, not explain the shortfall; M06 has no Wayne).
   The order of the attacks inside a turn (Infantry -> Lancer -> Marksman) is ASSUMED: GAME_RULES s.4 measures the
-  absorption order only. Round 2 (sheet version 7): 8D (Mia with one T1 Lancer added: x1.2625 if the Lancer's roll
+  absorption order only. Round 2 (sheet version 8): 8D (Mia with one T1 Lancer added: x1.2625 if the Lancer's roll
   also covers the Marksmen, x1.225 if not). The 9 October x1.18 is not tested further: a class whose every hit is
   blocked happens in the small lab set-up, not at army size.
 - Wayne copies: the second copy adds 0.75 of the first (M08, 9 October) and 0.725 (8C, 17 October) against the engine's
@@ -102,11 +106,13 @@ engine's fitted factors call 7 of 13. Neither number is a calibration target.
   1.172 against 1.1875, close). So T12's displayed base over-promises its damage by about 1.14 for anything that uses
   `troop_base_stats` at T12: the production engine (`wos_sim/predictor/construct.py`, `wos_sim/pvp_engine.py`) and the
   lab engine's real-battle adapter (`adapters.battle_from_real`, report only). A CONTRADICTION, recorded only; nothing
-  changed (no T12 toughness rung is measured yet: round 2, 1D redone).
+  changed. Toughness the same way (row 32): T11 / T10 Marksmen x1.174 against Defense x Health x1.360; T12 / T11 x1.02
+  to x1.08 against x1.314.
 - The role-swap residual (row 30): the lab engine keeps 253 of Mueller's 1,000 T1 Infantry where both reports keep 164 --
   it favours Mueller, as in July, and test 5 shows the same direction (Alpaca's troops 1.7 % tougher per troop than
-  Mueller's on the same killers where the panels say 3.4 % weaker). An account-level difference, OPEN; round 2 asks for
-  both accounts' troop information pages.
+  Mueller's on the same killers where the panels say 3.4 % weaker). An account-level difference, OPEN; owner
+  2026-10-18: both accounts' T1 Infantry have the standard base stats (Attack 1, Defense 4, Health 6, Lethality 1; the
+  FC1 badge changes nothing at T1), so it is not a base-stat difference.
 - The Crystal Gunpowder Kills row (row 26): 1.02-1.05 x Aisling S3's kills per firing per proc, against 1.20 or more at
   face value if the row credits the +50 % alone. Magnitude OPEN; the engine applies the face value.
 - The 14th-troop effect (G05 against M03).

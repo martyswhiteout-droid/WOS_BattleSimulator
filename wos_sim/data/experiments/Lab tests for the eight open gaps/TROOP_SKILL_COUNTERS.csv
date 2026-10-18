@@ -30,3 +30,20 @@ B00022,right,Infantry,Crystal Shield II,445,0,S0004.png,only row under Infantry 
 B00024,right,Infantry,Crystal Shield II,70,0,S0004.png,Gatot row 4,Visible catalog Crystal Shield icon,defender
 B00025,right,Infantry,Crystal Shield II,79,0,S0004.png,Gatot row 4,Visible catalog Crystal Shield icon,defender
 B00026,right,Infantry,Crystal Shield II,67,0,S0004.png,Gatot row 4,Visible catalog Crystal Shield icon,defender
+B00027,left,Marksman,Volley,3,0,S0004.png,1,"Visible icon matched to local troop skill asset/catalog; rows under Vacant hero are troop skills, not hero skills",attacker
+B00027,left,Marksman,Crystal Gunpowder II,24,7,S0004.png,2,"Visible icon matched to local troop skill asset/catalog; rows under Vacant hero are troop skills, not hero skills",attacker
+B00028,right,Marksman,Volley,28,0,S0004.png,1,"Visible icon matched to local troop skill asset/catalog; rows under Vacant hero are troop skills, not hero skills",attacker
+B00028,right,Marksman,Crystal Gunpowder II,73,80,S0004.png,2,"Visible icon matched to local troop skill asset/catalog; rows under Vacant hero are troop skills, not hero skills",attacker
+B00029,right,Marksman,Volley,33,0,S0003.png,1,"Visible icon matched to local troop skill asset/catalog; rows under Vacant hero are troop skills, not hero skills",attacker
+B00029,right,Marksman,Crystal Gunpowder II,108,215,S0003.png,2,"Visible icon matched to local troop skill asset/catalog; rows under Vacant hero are troop skills, not hero skills",attacker
+B00029,right,Marksman,Starfire,1,0,S0003.png,3,"Visible icon matched to local troop skill asset/catalog; rows under Vacant hero are troop skills, not hero skills",attacker
+B00030,left,Infantry,Crystal Shield II,51,0,S0008.png,4,"Visible icon matched to local troop skill asset/catalog; rows under Vacant hero are troop skills, not hero skills",attacker
+B00030,left,Infantry,Indomitable Wall,1,0,S0008.png,5,"Visible icon matched to local troop skill asset/catalog; rows under Vacant hero are troop skills, not hero skills",attacker
+B00030,left,Marksman,Volley,20,0,S0009.png,1,"Visible icon matched to local troop skill asset/catalog; rows under Vacant hero are troop skills, not hero skills",attacker
+B00030,left,Marksman,Crystal Gunpowder II,46,266,S0009.png,2,"Visible icon matched to local troop skill asset/catalog; rows under Vacant hero are troop skills, not hero skills",attacker
+B00030,left,Marksman,Starfire,1,0,S0009.png,3,"Visible icon matched to local troop skill asset/catalog; rows under Vacant hero are troop skills, not hero skills",attacker
+B00031,left,Infantry,Crystal Shield II,7,0,S0008.png,4,"Visible icon matched to local troop skill asset/catalog; rows under Vacant hero are troop skills, not hero skills",attacker
+B00031,left,Infantry,Indomitable Wall,1,0,S0008.png,5,"Visible icon matched to local troop skill asset/catalog; rows under Vacant hero are troop skills, not hero skills",attacker
+B00031,left,Marksman,Volley,3,0,S0009.png,1,"Visible icon matched to local troop skill asset/catalog; rows under Vacant hero are troop skills, not hero skills",attacker
+B00031,left,Marksman,Crystal Gunpowder II,3,14,S0009.png,2,"Visible icon matched to local troop skill asset/catalog; rows under Vacant hero are troop skills, not hero skills",attacker
+B00031,left,Marksman,Starfire,1,0,S0009.png,3,"Visible icon matched to local troop skill asset/catalog; rows under Vacant hero are troop skills, not hero skills",attacker

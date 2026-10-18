@@ -1586,7 +1586,7 @@ widget "Defender Troops' Lethality +5 %" 1.05 = 1.776 against 1.766 observed (0.
 
 **The gap tests of 2026-10-17 (sheet `wos_sim/formula_research/EXPERIMENT_GAP_TESTS_2026-10-12.md` version 3; data
 `wos_sim/data/experiments/Lab tests for the eight open gaps/`, 22 reports B00002-B00026, Codex OCR, validator PASS;
-owner confirmations and the lab-engine update the same day, below; round 2: the same sheet, version 7).**
+owner confirmations and the lab-engine update the same day, below; round 2: the same sheet, version 8).**
 Standard battle S0 (11:55): 231 turns, Aisling 77 firings, 237 kills.
 - **Gatot shield (gap 3) CLOSED for its form:** Müller WITH Gatot 2/2/2: 607 turns (flat absorb predicted 601-606, share
   628); plus Hendrik L4: 502 (predicted 500 from the absorb fitted on 607); 2,500 instead of 5,000: 304 (predicted 303.5
@@ -1637,7 +1637,7 @@ Standard battle S0 (11:55): 231 turns, Aisling 77 firings, 237 kills.
   Marksman, is ASSUMED (section 4 measures the ABSORPTION order, not which class attacks first; 8A supports "Infantry
   before Marksmen" only together with the coverage). Replayed over 40 seeds (shield-free, the defender dealing) the
   engine gives 8A x1.2270 on the bursts and x1.2226 on the clock (own-class branch x1.1501 / x1.1495), M07 x1.2245 and
-  M06 x1.4718 on the bursts (observed 1.181 / 1.419). Round 2 (sheet version 7): 8D (Mia with one T1 Lancer added to
+  M06 x1.4718 on the bursts (observed 1.181 / 1.419). Round 2 (sheet version 8): 8D (Mia with one T1 Lancer added to
   the garrison: x1.2625 if the Lancer's roll also covers the Marksmen, x1.225 if not). The 9 October x1.18 is not
   tested further: a class whose every hit is blocked happens in this small lab set-up, not at army size.
 - **Troops above T10 (gap 1):** the whale's single FC10 Infantry with Gatot against Müller's 5,000 (no hero), same panel:
@@ -1674,6 +1674,41 @@ Standard battle S0 (11:55): 231 turns, Aisling 77 firings, 237 kills.
 - **Failed or missing:** 1D (whale Marksman against Mr Garvey's garrison) broke the safety stop (5 and 6 defender
   injured; the Gatot count stopped when the Infantry fell): unusable. 1A battle 2 (T11), test 6 and 1B-2's Marksman
   troop-skill rows were not captured. 1B-1 was fought with Gatot on the attacker (the T10 control without it is clean).
+
+**Round 2 of the gap tests (2026-10-17 / 18; data: the same folder, B00027-B00031, Codex OCR; analysis
+`wos_sim/formula_research/gap_tests_round2_analysis.py`; all Type 2, nothing fitted).**
+- **T11 Marksmen are about 17 % harder to kill than T10 (1A battle 2, B00027, fought 2026-10-17 12:03, against
+  B00002):** A A Ron's 5 FC7 Marksmen against Müller's 5,000 T1 Infantry with Gatot 2/2/2, both panels identical: T10
+  67 turns, T11 79; Müller lost 115 and 160, so the killers' work is x1.174 (one turn of rounding +-2.8 %). Base stats
+  FC7: Defense x Health x1.360, Defense + Health x1.167. MEASURED (the dying Marksmen have no protective chance skill):
+  T11 gains about half of what Defense x Health promises.
+- **T12 Marksmen are barely harder to kill than T11 (1D redone, B00028 / B00029, 2026-10-18 09:31 / 09:32):** the whale's
+  single FC10 Marksman, no hero, against Müller's 5,000 with Gatot 2/2/2, panels identical: T11 284 turns (Müller lost
+  1,323), T12 374 (lost 3,279). T12 / T11 = x1.021 if Müller's losses came evenly, x1.080 if the T12 battle's losses grew
+  with Starfire. Base stats FC10: Defense x Health x1.314, Defense + Health x1.146. SUPPORTED (the reading depends on when
+  the losses came): at most about 8 %.
+- **T12 Marksmen as dealers (the same two battles):** with Crystal Gunpowder's own kills taken out (73 procs / 80 kills;
+  108 / 215) Müller lost 3.85 and 7.12 a turn (x1.849); if Starfire keeps stacking for all 374 turns it averages x1.569,
+  which leaves x1.179 for the T12 Marksman itself -- the T12 Infantry's x1.183 of test 1C (base Attack x Lethality
+  x1.222 Marksmen, x1.351 Infantry). Adding Müller's flat shield absorb back (about 0.47 a turn) gives about x1.12.
+  SUPPORTED, not measured alone.
+- **Starfire builds up at its stated rate in a NORMAL attack (test 6, B00030 / B00031, 2026-10-18 09:49 / 09:51):** the
+  whale's 1 FC10 T12 Infantry and 1 FC10 T12 Marksman with Gatot 5/5/5 (owner), a normal attack, not a rally, against
+  Müller with no hero: 5,000 in 158 turns, then 500 in 20 (the sheet planned 2,500; a 10 to 1 ladder). Per turn 31.65
+  against 25.00, x1.266 (without any build-up the two are equal). Crystal Gunpowder fired 46 times in 158 turns (0.29 a
+  turn, 266 kills) but 3 in 20 (0.15, 14 kills); with its kills and the T12 Infantry's own 4.16 a turn (test 1C-3) taken
+  out, the Marksman's normal damage ran x1.204 in the long battle (x1.167 to x1.240 for 19.5 to 20.5 turns). Starfire
+  level 3, 1.5 % every 5 turns, predicts x1.200 (with either tick convention). SUPPORTED: Starfire works outside a rally
+  and stacks at its stated rate with no cap reached in 158 turns; `wos_sim/t12.py` models it this way (its clamp 24 is
+  on the summed LEVEL of up to 8 members, not on the stacks).
+- **Owner answers (2026-10-18):** Colonel Müller's and Alpaca's T1 Infantry both have the standard base stats Attack 1,
+  Defense 4, Health 6, Lethality 1; Alpaca's FC1 badge changes nothing at T1. So the Alpaca / Müller residual (register
+  row 30) is not a base-stat difference: still OPEN. Mr Garvey's only bonuses outside the stat rows are his widgets:
+  Gatot's at level 1 (the special popup's "Defender Troops' Defense +5 %") and Aisling's at level 2 (not in the popup);
+  no timed boost. So the 9 -> 10 October jump is NOT a timed boost: it stays with that night's permanent upgrade (pets,
+  per the owner), recorded and no longer chased; the 9 October joiner readings stay tied to the 9 October state.
+- **No repeat screenshots needed:** the missing special popups of B00029 / B00031 are covered by their stat panels
+  (identical to B00028 / B00030), and the null participant kills of B00027-B00029 are not used.
 
 ## 7. Open items
 

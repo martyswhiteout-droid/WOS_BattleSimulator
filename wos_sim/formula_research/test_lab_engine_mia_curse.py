@@ -18,7 +18,7 @@ of every 100 kills; Aisling 1/1/4, her S3 Kills row):
     turn curses the struck class for the rest of the turn, so the Marksmen's hits are cursed on 1 - 0.5^2 = 3 turns in
     4: x1.225) fits the bursts and the clock within 1.9 sigma.  The 9 October x1.18 fits neither: OPEN, flagged, not
     fitted (heroes.CHANCE_FACE_VALUE_OPEN: a hit fully blocked by the attacker's Gatot shield may not roll or not curse;
-    Wayne's extra attacks add rolls and can only raise M07's clock); not tested further (sheet version 7: a class whose
+    Wayne's extra attacks add rolls and can only raise M07's clock); not tested further (sheet version 8: a class whose
     every hit is blocked happens only in the small lab set-up).
 
 The engine (heroes.TARGET_CURSES, heroes.curse_covered; the army engine unchanged): each attacking class rolls p = 0.5 on
@@ -379,7 +379,7 @@ def test_m06_m07_mean_burst_ratio_sits_at_the_engines_cross_class_value_printed_
     expectation (Gwen x 1.225 for M06, 1.225 for M07: cross-class coverage) lies inside the band and within the band's
     half width of the mean.  Printed beside it: the observed x1.419 / x1.181 -- the 9 October readings sit BELOW the
     engine (x1.18 against x1.225; the own-class branch's x1.15 below them): they fit neither coverage, OPEN, flagged,
-    never fitted (heroes.CHANCE_FACE_VALUE_OPEN; not tested further: sheet version 7)."""
+    never fitted (heroes.CHANCE_FACE_VALUE_OPEN; not tested further: sheet version 8)."""
     _res4, base = replays["M04"]
     t04 = replays["M04"][0].wipe_turn["att"]
     T0, F0, K0 = mj._observed(replays["rows"]["M04"])

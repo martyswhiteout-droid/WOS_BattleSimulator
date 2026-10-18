@@ -2,6 +2,15 @@
 
 Newest first. Engine changes carry their gate results (`py -m wos_sim.backtest` = G12, `py -m pytest wos_sim`, `py -m wos_sim.regression`).
 
+## 2026-10-18 -- round 2 of the gap tests recorded (T11 / T12 Marksmen toughness, T12 Marksmen as dealers, Starfire's build-up in a normal attack); labels only
+
+**No engine arithmetic changed** (labels in `lab_engine/troops.py` -- Starfire ADOPTED -> SUPPORTED -- and the
+record-only note in `lab_engine/cells.py`). Data: `wos_sim/data/experiments/Lab tests for the eight open gaps/`
+B00027-B00031 (Codex OCR, 2026-10-18); analysis `wos_sim/formula_research/gap_tests_round2_analysis.py`; rules
+`GAME_RULES.md` 6v "Round 2 of the gap tests"; register rows 32-34 and section D. Owner answers of 2026-10-18: Müller's
+and Alpaca's T1 Infantry have the standard base stats (the FC1 badge changes nothing at T1); Mr Garvey has no timed
+boost (his widgets only), so the 9 -> 10 October jump is recorded as that night's permanent upgrade.
+
 ## 2026-10-17 -- Mia's curse covers the struck class for the rest of the turn (cross-class); troop-proc streams measured; the Gatot shield's form measured, its size open; Wayne copies contradicted; Sonya's pile base no longer a pet number (the gap tests of 2026-10-17); lab_engine only
 
 **lab_engine only (`heroes.py`, `engine.py`, `troops.py`, `cells.py`, `battle.py`, `bridge.py`); the catalog, the army
@@ -85,7 +94,7 @@ open gaps/` (B00002-B00026, eb21c4f); register `ENGINE_REBUILD/LAB_FINDINGS_REGI
 - **ASSUMED / OPEN:** the order of the attacks inside a turn (the Lancers' place untested: round 2, 8D); the 9 October
   ×1.18 (not tested further: a fully blocked class happens only in the small lab set-up); the Gatot shield's size law;
   Wayne copies' mechanism; what Sonya's pile base is and the 9 → 10 October jump (the boost-list check in the round-2
-  sheet, `EXPERIMENT_GAP_TESTS_2026-10-12.md` version 7); the Gunpowder
+  sheet, `EXPERIMENT_GAP_TESTS_2026-10-12.md` version 8); the Gunpowder
   Kills-row magnitude; T12's toughness and the tier law above T10 (round 2: 1A battle 2, 1D redone).
 
 ## 2026-10-11 -- Sonya S1 is a pet-fed pile; the Gatot shield is a flat absorb; widgets confirmed; class-tied skills need troops of that class (the joiner controls of 2026-10-10); lab_engine only

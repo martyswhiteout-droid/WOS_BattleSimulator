@@ -1,0 +1,64 @@
+{
+  "collector_schema_version": 1,
+  "kind": "screenshot_collection_metadata_not_canonical_battle_json",
+  "report_id": "B00030",
+  "title": "Test 6Redo A",
+  "title_extraction": null,
+  "created_at": "2026-10-18T01:39:11.222Z",
+  "saved_at": "2026-10-18T01:51:24.103Z",
+  "next_image_serial": 10,
+  "user_authored_comments": "",
+  "user_authored_processing_instructions": "",
+  "screenshots": [
+    {
+      "id": "S0005",
+      "file": "S0005.png",
+      "extension": "png",
+      "order": 1,
+      "width": 515,
+      "height": 855,
+      "sha256": "ba45735bda1ff9cf583d7dc0700a236d66b52c5b9ee6d454f3ad65f3453a6f58",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0006",
+      "file": "S0006.png",
+      "extension": "png",
+      "order": 2,
+      "width": 515,
+      "height": 855,
+      "sha256": "dbfdcc4f1579de1d3b1dab54c22d1e859c6fccff39661091ad09a28f14efed24",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0007",
+      "file": "S0007.png",
+      "extension": "png",
+      "order": 3,
+      "width": 515,
+      "height": 855,
+      "sha256": "d42b172b42a5431cbe7eeb6f50b3ba52e672eef5028ec5dabb20755d6c5aa657",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0008",
+      "file": "S0008.png",
+      "extension": "png",
+      "order": 4,
+      "width": 515,
+      "height": 855,
+      "sha256": "abf8d145ac2c2fcd49bd001e77e62760d21d63a1332c4e82963e418670f02f52",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0009",
+      "file": "S0009.png",
+      "extension": "png",
+      "order": 5,
+      "width": 515,
+      "height": 855,
+      "sha256": "b0bb67290de443327fdcc730bc0aacc41b9ff1ec332b069479e18e1eebca36e0",
+      "user_authored_anecdote": ""
+    }
+  ]
+}

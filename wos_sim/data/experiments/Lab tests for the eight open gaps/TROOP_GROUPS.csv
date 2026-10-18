@@ -85,3 +85,15 @@ B00026,defender,Infantry,1,8,1,Lv.1.0,[RTS]Mr Garvey,S0002.png,sheet: standard g
 B00026,defender,Infantry,1,6,1,Lv.1.0,[RTS]A A Ron,S0002.png,sheet: standard garrison; aggregate only on this screenshot
 B00026,defender,Infantry,1,5,1,Lv.1.0,[RTS]TaMouThee,S0002.png,sheet: standard garrison; aggregate only on this screenshot
 B00026,defender,Marksman,5,0,10,Lv.5.0,[RTS]minimart,S0002.png,screenshot
+B00027,attacker,Marksman,11,7,5,Lv.11.0,[Lab]A A Ron,S0002.png,"visible troop icon, FC badge and count; independently reviewed"
+B00027,defender,Infantry,1,0,5000,Lv.1.0,[RTS]Colonel Müller,S0002.png,"visible troop icon, FC badge and count; independently reviewed"
+B00028,defender,Infantry,1,0,5000,Lv.1.0,[Lab]Colonel Müller,S0002.png,"visible troop icon, FC badge and count; independently reviewed"
+B00028,attacker,Marksman,11,10,1,Lv.11.0,[RFJ]童虎Marty191,S0002.png,"visible troop icon, FC badge and count; independently reviewed"
+B00029,defender,Infantry,1,0,5000,Lv.1.0,[Lab]Colonel Müller,S0002.png,"visible troop icon, FC badge and count; independently reviewed"
+B00029,attacker,Marksman,12,10,1,Lv.12.0,[RFJ]童虎Marty191,S0002.png,"visible troop icon, FC badge and count; independently reviewed"
+B00030,attacker,Infantry,12,10,1,Lv.12.0,[RFJ]童虎Marty191,S0006.png,"visible troop icon, FC badge and count; independently reviewed"
+B00030,attacker,Marksman,12,10,1,Lv.12.0,[RFJ]童虎Marty191,S0006.png,"visible troop icon, FC badge and count; independently reviewed"
+B00030,defender,Infantry,1,0,5000,Lv.1.0,[Lab]Colonel Müller,S0006.png,"visible troop icon, FC badge and count; independently reviewed"
+B00031,attacker,Infantry,12,10,1,Lv.12.0,[RFJ]童虎Marty191,S0006.png,"visible troop icon, FC badge and count; independently reviewed"
+B00031,attacker,Marksman,12,10,1,Lv.12.0,[RFJ]童虎Marty191,S0006.png,"visible troop icon, FC badge and count; independently reviewed"
+B00031,defender,Infantry,1,0,500,Lv.1.0,[Lab]Colonel Müller,S0006.png,"visible troop icon, FC badge and count; independently reviewed"

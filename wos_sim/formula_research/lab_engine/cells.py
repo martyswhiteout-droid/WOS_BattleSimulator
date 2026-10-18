@@ -124,9 +124,12 @@ TABLE_TOP_TIER = max(t6.G_L["Infantry"])
 #:     Infantry beside them) against Mueller's 5,000 with no attacker Gatot, so no shield on the dying side (B00005 T11
 #:     / B00006 T10): T11 / T10 = 1.235 on the clock (63 / 51 turns) and 1.167 on Aisling's bursts per firing, against
 #:     the base ratio 1.186 (25 x 24 over 23 x 22);
-#:   * NOT WIRED: a tier law above T10 also needs the toughness rungs (G_l above T10: round 2 of the sheet
-#:     EXPERIMENT_GAP_TESTS_2026-10-12.md version 7, test 1A battle 2 and test 1D redone); `beyond="t10_standin"` stays
-#:     the report-only stand-in.
+#:   * victims, Marksmen (round 2, 2026-10-17 / 18; register row 32): A A Ron's 5 FC7 Marksmen against Mueller's
+#:     5,000 with Gatot 2/2/2: T11 / T10 = x1.174 (B00027 / B00002) against Defense x Health x1.360 (Defense + Health
+#:     x1.167); the whale's single FC10 Marksman: T12 / T11 = x1.02 to x1.08 (B00029 / B00028, attrition-dependent)
+#:     against x1.314 (x1.146);
+#:   * NOT WIRED: no tier law above T10 is adopted from these single rungs (Lancers and Infantry toughness above T10
+#:     are unmeasured); `beyond="t10_standin"` stays the report-only stand-in.
 
 
 def _beyond(cls: str, tier: int, which: str, prov, beyond: str):

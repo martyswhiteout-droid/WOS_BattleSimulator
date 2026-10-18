@@ -1,0 +1,205 @@
+{
+  "report_id": "B00029",
+  "collector_title": "Test1DRedoB",
+  "test_id": "1D-R2",
+  "change": "FC10_T12MM_vs_Mueller5000_Gatot222",
+  "date": "2026-10-18 09:32:40",
+  "left_role": "defender",
+  "left_result": "victory",
+  "left": {
+    "name": "[Lab]Colonel Müller",
+    "state": null,
+    "alliance": "Lab",
+    "coords": "X:768 Y:487",
+    "power_loss": -3444,
+    "troops": 5000,
+    "losses": 0,
+    "injured": 1148,
+    "lightly_injured": 2131,
+    "survivors": 1721,
+    "kills": null,
+    "stats": {
+      "Infantry": {
+        "Attack": 491.0,
+        "Defense": 491.7,
+        "Lethality": 128.6,
+        "Health": 110.7
+      },
+      "Lancer": {
+        "Attack": 189.1,
+        "Defense": 179.2,
+        "Lethality": 121.9,
+        "Health": 104.6
+      },
+      "Marksman": {
+        "Attack": 189.1,
+        "Defense": 184.2,
+        "Lethality": 137.6,
+        "Health": 124.6
+      }
+    },
+    "groups": [
+      {
+        "class": "Infantry",
+        "tier": 1,
+        "fc": 0,
+        "count": 5000,
+        "display": "Lv.1.0",
+        "player": "[Lab]Colonel Müller",
+        "source": "S0002.png",
+        "level_basis": "visible troop icon, FC badge and count; independently reviewed"
+      }
+    ],
+    "heroes": [
+      {
+        "class": "Infantry",
+        "name": "Gatot",
+        "hero_level": 51,
+        "generation_display": "S8",
+        "stars": null,
+        "source": "S0003.png",
+        "skills": [
+          {
+            "slot": 1,
+            "level": 2,
+            "level_source": "User-provided experiment sheet version 7 (2026-10-18), explicit Test1A-2 / Test1D redo levels 2/2/2; consistent with prior direct session confirmation",
+            "triggers": 1,
+            "kills": 0,
+            "source": "S0003.png"
+          },
+          {
+            "slot": 2,
+            "level": 2,
+            "level_source": "User-provided experiment sheet version 7 (2026-10-18), explicit Test1A-2 / Test1D redo levels 2/2/2; consistent with prior direct session confirmation",
+            "triggers": 374,
+            "kills": 0,
+            "source": "S0003.png"
+          },
+          {
+            "slot": 3,
+            "level": 2,
+            "level_source": "User-provided experiment sheet version 7 (2026-10-18), explicit Test1A-2 / Test1D redo levels 2/2/2; consistent with prior direct session confirmation",
+            "triggers": 1,
+            "kills": 0,
+            "source": "S0003.png"
+          }
+        ]
+      }
+    ],
+    "participants": [],
+    "specials": []
+  },
+  "right": {
+    "name": "[RFJ]童虎Marty191",
+    "state": null,
+    "alliance": "RFJ",
+    "coords": "X:769 Y:478",
+    "power_loss": -178,
+    "troops": 1,
+    "losses": 0,
+    "injured": 1,
+    "lightly_injured": 0,
+    "survivors": 0,
+    "kills": null,
+    "stats": {
+      "Infantry": {
+        "Attack": 1585.4,
+        "Defense": 1650.9,
+        "Lethality": 1546.4,
+        "Health": 1593.2
+      },
+      "Lancer": {
+        "Attack": 1449.4,
+        "Defense": 1431.9,
+        "Lethality": 1466.0,
+        "Health": 1417.3
+      },
+      "Marksman": {
+        "Attack": 1448.9,
+        "Defense": 1440.4,
+        "Lethality": 1516.7,
+        "Health": 1451.0
+      }
+    },
+    "groups": [
+      {
+        "class": "Marksman",
+        "tier": 12,
+        "fc": 10,
+        "count": 1,
+        "display": "Lv.12.0",
+        "player": "[RFJ]童虎Marty191",
+        "source": "S0002.png",
+        "level_basis": "visible troop icon, FC badge and count; independently reviewed"
+      }
+    ],
+    "heroes": [],
+    "participants": [],
+    "specials": [],
+    "t12_skill_levels": {
+      "indomitable_wall": null,
+      "meridian_phalanx": null,
+      "starfire": 3
+    }
+  },
+  "clock_side": "left",
+  "clock_turns": 374,
+  "overview_source": "S0001.png",
+  "stats_source": "S0002.png",
+  "troop_skill_rows": [
+    {
+      "side": "right",
+      "class": "Marksman",
+      "name": "Volley",
+      "triggers": 33,
+      "kills": 0,
+      "source": "S0003.png",
+      "row_position": 1,
+      "identification_basis": "Visible icon matched to local troop skill asset/catalog; rows under Vacant hero are troop skills, not hero skills"
+    },
+    {
+      "side": "right",
+      "class": "Marksman",
+      "name": "Crystal Gunpowder II",
+      "triggers": 108,
+      "kills": 215,
+      "source": "S0003.png",
+      "row_position": 2,
+      "identification_basis": "Visible icon matched to local troop skill asset/catalog; rows under Vacant hero are troop skills, not hero skills"
+    },
+    {
+      "side": "right",
+      "class": "Marksman",
+      "name": "Starfire",
+      "triggers": 1,
+      "kills": 0,
+      "source": "S0003.png",
+      "row_position": 3,
+      "identification_basis": "Visible icon matched to local troop skill asset/catalog; rows under Vacant hero are troop skills, not hero skills"
+    }
+  ],
+  "joiners": [],
+  "stats_sources": {},
+  "missing": [
+    "left.participants (complete player headers and expanded rows not captured)",
+    "right.participants (complete player headers and expanded rows not captured)",
+    "joiners (none planned in sheet; joiner list not independently captured)",
+    "left.specials (no popup captured)",
+    "right.specials (no popup captured)"
+  ],
+  "flags": [
+    "Both sides have exactly the same 24 displayed stats as B00028. Independently verified against distinct T12 icon, timestamp, casualties and skill counters; not a copied overview. Special-bonus breakdown is not carried from B00028."
+  ],
+  "notes": [
+    "This is the round-2 redo against Mueller 5000 ordinary T1 Infantry, not the failed round-1 Mr Garvey 13-unit garrison test.",
+    "Mueller casualties are expected for this redo; do not apply the old Garvey no-injured safety criterion.",
+    "Single whale Marksman has no captain hero. All visible hero skills belong to Mueller defender Gatot (2/2/2); his S2 is the requested turn gauge.",
+    "Both compared battles begin with 5000 Mueller Infantry; healing itself was not independently captured.",
+    "Selection is based on collector creation within 2026-10-18 08:41:35 to 09:41:35 Asia/Shanghai, not on battle occurrence date or recent editing of an older report.",
+    "Hero levels/definitions use explicit lab-sheet context or direct owner confirmation where not printed. Uncertain stars remain null; five clearly visible whale Gatot stars are recorded. No SvS max-level assumptions are imported.",
+    "All 24 Stat Bonuses values were visually read for this battle. Repeated stat arrays in the transcription are independently verified values, not unverified carry-forward.",
+    "No participant kills totals are inferred from opposing casualties. Cropped player headers and unexpanded per-class rows remain missing.",
+    "No joiners are specified by this test setup; no captured joiner list proves their absence. Empty joiner arrays mean none observed, not independently confirmed absence."
+  ],
+  "reviewed": true
+}

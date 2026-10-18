@@ -1,0 +1,289 @@
+{
+  "schema_version": 2,
+  "_type": "experiment_count",
+  "type": 2,
+  "battle_date": "2026-10-18 09:32:40",
+  "recommended_filename": "1D-R2_Marty_v_ColonelMueller_FC10_T12MM_vs_Mueller5000_Gatot222_20261018_093240_B00029.json",
+  "setup": "1D-R2 FC10_T12MM_vs_Mueller5000_Gatot222: 1 attacker troops vs 5000 encampment defenders.",
+  "outcome": {
+    "winner": "defender",
+    "attacker_result": "defeat",
+    "defender_result": "victory"
+  },
+  "turn_inference": {
+    "turns": 374,
+    "turns_range": [
+      374,
+      374
+    ],
+    "method": "gatot_kings_bestowal_trigger_count",
+    "clock_hero": "Gatot",
+    "cadence": "One Gatot S2 trigger per Infantry attack cycle; requested source is defender.",
+    "trigger_count": 374,
+    "assumptions": [
+      "Gatot counter is a user-defined turn gauge, not a printed duration.",
+      "No multiplication by unit count.",
+      "Observed cadence counts are retained without adjusting outcomes."
+    ]
+  },
+  "attacker": {
+    "name": "[RFJ]童虎Marty191",
+    "state": null,
+    "alliance": "RFJ",
+    "coords": "X:769 Y:478",
+    "role": "attacker",
+    "power_loss": -178,
+    "troops": 1,
+    "losses": 0,
+    "injured": 1,
+    "lightly_injured": 0,
+    "survivors": 0,
+    "kills": null,
+    "deployed_class": "Marksman",
+    "tier_display": "FC10 Lv.12.0",
+    "t12_skill_levels": {
+      "indomitable_wall": null,
+      "meridian_phalanx": null,
+      "starfire": 3
+    },
+    "stats_pct": {
+      "Infantry": {
+        "Attack": 1585.4,
+        "Defense": 1650.9,
+        "Lethality": 1546.4,
+        "Health": 1593.2
+      },
+      "Lancer": {
+        "Attack": 1449.4,
+        "Defense": 1431.9,
+        "Lethality": 1466.0,
+        "Health": 1417.3
+      },
+      "Marksman": {
+        "Attack": 1448.9,
+        "Defense": 1440.4,
+        "Lethality": 1516.7,
+        "Health": 1451.0
+      }
+    },
+    "stats_capture": {
+      "attack_defense": "visible",
+      "lethality_health": "visible",
+      "notes": "All 12 displayed percentages on S0002.png read independently for this report; source column right = attacker. No panel values carried from another battle."
+    },
+    "lead_heroes": null,
+    "hero_skills": [],
+    "troop_passives_active": [
+      {
+        "class": "Marksman",
+        "skill": "Ranged Strike",
+        "unlock": "T1",
+        "effect": "Increases attack damage to Infantry by 10%.",
+        "applies_in_this_battle": true,
+        "reason": "Opponent fields Infantry. Applies only to group(s): [RFJ]童虎Marty191: 1 Marksman T12 FC10"
+      },
+      {
+        "class": "Marksman",
+        "skill": "Volley",
+        "unlock": "T7",
+        "effect": "Attacks have a 10% chance to strike twice.",
+        "applies_in_this_battle": true,
+        "reason": "No class-specific opposing target required. Applies only to group(s): [RFJ]童虎Marty191: 1 Marksman T12 FC10"
+      },
+      {
+        "class": "Marksman",
+        "skill": "Crystal Gunpowder II",
+        "unlock": "FC5",
+        "effect": "30% chance of dealing 50% more damage.",
+        "applies_in_this_battle": true,
+        "reason": "No class-specific opposing target required. Applies only to group(s): [RFJ]童虎Marty191: 1 Marksman T12 FC10"
+      },
+      {
+        "class": "Marksman",
+        "skill": "Flame Charge II",
+        "unlock": "FC10",
+        "effect": "Basic attack +6%; extra 37.5% damage while Crystal Gunpowder is active.",
+        "applies_in_this_battle": true,
+        "reason": "No class-specific opposing target required. Applies only to group(s): [RFJ]童虎Marty191: 1 Marksman T12 FC10"
+      },
+      {
+        "class": "Marksman",
+        "skill": "Flame Charge II (extra)",
+        "unlock": "FC10",
+        "effect": "Extra 37.5% damage while Crystal Gunpowder is active.",
+        "applies_in_this_battle": true,
+        "reason": "No class-specific opposing target required. Applies only to group(s): [RFJ]童虎Marty191: 1 Marksman T12 FC10"
+      },
+      {
+        "class": "Marksman",
+        "skill": "Starfire",
+        "unlock": "T12",
+        "effect": "Increases Marksman damage dealt every 5 turns by 0.5% per total level. Displayed total level 3. Local catalog definition, not a captured tooltip or a newly validated mechanic.",
+        "applies_in_this_battle": true,
+        "reason": "Corresponding T12 troop and level icon visible on S0002.png; activation row visible in Skill Details. Actual ramp/formation effect and rally-versus-normal applicability are not proved by this counter."
+      }
+    ],
+    "specials": [],
+    "participants": [],
+    "joiner_flags": []
+  },
+  "defender": {
+    "name": "[Lab]Colonel Müller",
+    "state": null,
+    "alliance": "Lab",
+    "coords": "X:768 Y:487",
+    "role": "encampment",
+    "power_loss": -3444,
+    "troops": 5000,
+    "losses": 0,
+    "injured": 1148,
+    "lightly_injured": 2131,
+    "survivors": 1721,
+    "kills": null,
+    "deployed_class": "Infantry",
+    "tier_display": "Lv.1.0",
+    "t12_skill_levels": null,
+    "stats_pct": {
+      "Infantry": {
+        "Attack": 491.0,
+        "Defense": 491.7,
+        "Lethality": 128.6,
+        "Health": 110.7
+      },
+      "Lancer": {
+        "Attack": 189.1,
+        "Defense": 179.2,
+        "Lethality": 121.9,
+        "Health": 104.6
+      },
+      "Marksman": {
+        "Attack": 189.1,
+        "Defense": 184.2,
+        "Lethality": 137.6,
+        "Health": 124.6
+      }
+    },
+    "stats_capture": {
+      "attack_defense": "visible",
+      "lethality_health": "visible",
+      "notes": "All 12 displayed percentages on S0002.png read independently for this report; source column left = defender. No panel values carried from another battle."
+    },
+    "lead_heroes": {
+      "Infantry": {
+        "name": "Gatot",
+        "level": 51,
+        "stars": null
+      }
+    },
+    "hero_skills": [
+      {
+        "hero": "Gatot",
+        "slot": "Skill 1",
+        "name": "Golden Guard",
+        "level": 2,
+        "effect": "Gatot commands his troops with imperial guard tactics, increasing his Infantry’s Defense by 12%.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Gatot",
+        "slot": "Skill 2",
+        "name": "King's Bestowal",
+        "level": 2,
+        "effect": "The great kings blesses Gatot’s Infantry, granting Infantry a Shield with protection equal to Attack* 12% each time they attack, for 1 turn.",
+        "triggers": 374,
+        "kills": 0,
+        "status": "identified"
+      },
+      {
+        "hero": "Gatot",
+        "slot": "Skill 3",
+        "name": "Royal Legion",
+        "level": 2,
+        "effect": "Gatot’s formidable legion instills fear in enemies, reducing their Attack by 10%.",
+        "triggers": 1,
+        "kills": 0,
+        "status": "identified"
+      }
+    ],
+    "troop_passives_active": [
+      {
+        "class": "Infantry",
+        "skill": "Master Brawler",
+        "unlock": "T1",
+        "effect": "Increases attack damage to Lancers by 10%.",
+        "applies_in_this_battle": false,
+        "reason": "Opponent has no Lancer. Applies only to group(s): [Lab]Colonel Müller: 5000 Infantry T1 FC0"
+      }
+    ],
+    "specials": [],
+    "participants": [],
+    "joiner_flags": []
+  },
+  "notes": [
+    "Source collector ID B00029; collector title: Test1DRedoB. Test ID 1D-R2.",
+    "Experimental context source: E:\\WOS\\Battle Simulator\\wos_sim\\data\\experiments\\Lab tests for the eight open gaps\\sources\\increments\\2026-10-18_094135\\snapshots\\test_sheet_v7.md (snapshot of wos_sim/formula_research/EXPERIMENT_GAP_TESTS_2026-10-12.md, user-supplied guide, version 7, 2026-10-18). Intended setup is context, not evidence overriding screenshots.",
+    "S-number hero badges are generation labels, not star counts. Hero level, skill level and FC troop badge are recorded separately.",
+    "All defenders are encampments per explicit user context; never relabelled city/building.",
+    "Visible dashes in skill Kills cells are normalized to zero. Missing or cropped cells remain null. Troop proc rows are not extra hero skills.",
+    "Sheet-provided skill levels retain their level source. Prior SvS max-level-5 instructions do not apply to this lab series.",
+    "Column mapping: left=defender, right=attacker; based on source swords/shield icons, not a global left-is-attacker assumption.",
+    "This is the round-2 redo against Mueller 5000 ordinary T1 Infantry, not the failed round-1 Mr Garvey 13-unit garrison test.",
+    "Mueller casualties are expected for this redo; do not apply the old Garvey no-injured safety criterion.",
+    "Single whale Marksman has no captain hero. All visible hero skills belong to Mueller defender Gatot (2/2/2); his S2 is the requested turn gauge.",
+    "Both compared battles begin with 5000 Mueller Infantry; healing itself was not independently captured.",
+    "Selection is based on collector creation within 2026-10-18 08:41:35 to 09:41:35 Asia/Shanghai, not on battle occurrence date or recent editing of an older report.",
+    "Hero levels/definitions use explicit lab-sheet context or direct owner confirmation where not printed. Uncertain stars remain null; five clearly visible whale Gatot stars are recorded. No SvS max-level assumptions are imported.",
+    "All 24 Stat Bonuses values were visually read for this battle. Repeated stat arrays in the transcription are independently verified values, not unverified carry-forward.",
+    "No participant kills totals are inferred from opposing casualties. Cropped player headers and unexpanded per-class rows remain missing.",
+    "No joiners are specified by this test setup; no captured joiner list proves their absence. Empty joiner arrays mean none observed, not independently confirmed absence.",
+    "Captain skill evidence: {\"side\":\"defender\",\"class\":\"Infantry\",\"name\":\"Gatot\",\"hero_level\":51,\"generation_display\":\"S8\",\"stars\":null,\"source\":\"S0003.png\",\"skills\":[{\"slot\":1,\"level\":2,\"level_source\":\"User-provided experiment sheet version 7 (2026-10-18), explicit Test1A-2 / Test1D redo levels 2/2/2; consistent with prior direct session confirmation\",\"triggers\":1,\"kills\":0,\"source\":\"S0003.png\"},{\"slot\":2,\"level\":2,\"level_source\":\"User-provided experiment sheet version 7 (2026-10-18), explicit Test1A-2 / Test1D redo levels 2/2/2; consistent with prior direct session confirmation\",\"triggers\":374,\"kills\":0,\"source\":\"S0003.png\"},{\"slot\":3,\"level\":2,\"level_source\":\"User-provided experiment sheet version 7 (2026-10-18), explicit Test1A-2 / Test1D redo levels 2/2/2; consistent with prior direct session confirmation\",\"triggers\":1,\"kills\":0,\"source\":\"S0003.png\"}],\"definition_source\":\"https://www.whiteoutsurvival.wiki/heroes/gatot/\",\"catalog\":\"E:\\\\WOS\\\\Battle Simulator\\\\wos_sim\\\\data\\\\skill_display\\\\hero_skills.json\"}",
+    "Troop group evidence: {\"side\":\"defender\",\"class\":\"Infantry\",\"tier\":1,\"fc\":0,\"count\":5000,\"display\":\"Lv.1.0\",\"player\":\"[Lab]Colonel Müller\",\"source\":\"S0002.png\",\"level_basis\":\"visible troop icon, FC badge and count; independently reviewed\"}",
+    "Troop group evidence: {\"side\":\"attacker\",\"class\":\"Marksman\",\"tier\":12,\"fc\":10,\"count\":1,\"display\":\"Lv.12.0\",\"player\":\"[RFJ]童虎Marty191\",\"source\":\"S0002.png\",\"level_basis\":\"visible troop icon, FC badge and count; independently reviewed\"}",
+    "Full observed/context-only transcription: E:\\WOS\\Battle Simulator\\wos_sim\\data\\experiments\\Lab tests for the eight open gaps\\sources\\increments\\2026-10-18_094135\\facts\\B00029.json. Source manifest and raw OCR: E:\\WOS\\Battle Simulator\\wos_sim\\data\\experiments\\Lab tests for the eight open gaps\\sources\\increments\\2026-10-18_094135\\ocr\\B00029.json.",
+    "Source image hashes: [{\"path\":\"E:\\\\WOS\\\\Screeenshots\\\\Lab tests for the eight open gaps\\\\B00029 Test1DRedoB\\\\S0001.png\",\"sha256\":\"11699b301cd9b96d3284023f6d76a4abe65401655a188c911ecac9a293cc0a08\"},{\"path\":\"E:\\\\WOS\\\\Screeenshots\\\\Lab tests for the eight open gaps\\\\B00029 Test1DRedoB\\\\S0002.png\",\"sha256\":\"7bd87081552e10be724b1e92b852f580c32c2fa73108787a9d3624f54b67b4f1\"},{\"path\":\"E:\\\\WOS\\\\Screeenshots\\\\Lab tests for the eight open gaps\\\\B00029 Test1DRedoB\\\\S0003.png\",\"sha256\":\"4134d2c3e4f799b46ead0fb6a3c06c904404417bad57d2ee38aa3611a1aea0bd\"}]",
+    "Observed troop-skill row: {\"side\":\"right\",\"class\":\"Marksman\",\"name\":\"Volley\",\"triggers\":33,\"kills\":0,\"source\":\"S0003.png\",\"row_position\":1,\"identification_basis\":\"Visible icon matched to local troop skill asset/catalog; rows under Vacant hero are troop skills, not hero skills\",\"role\":\"attacker\"}",
+    "Observed troop-skill row: {\"side\":\"right\",\"class\":\"Marksman\",\"name\":\"Crystal Gunpowder II\",\"triggers\":108,\"kills\":215,\"source\":\"S0003.png\",\"row_position\":2,\"identification_basis\":\"Visible icon matched to local troop skill asset/catalog; rows under Vacant hero are troop skills, not hero skills\",\"role\":\"attacker\"}",
+    "Observed troop-skill row: {\"side\":\"right\",\"class\":\"Marksman\",\"name\":\"Starfire\",\"triggers\":1,\"kills\":0,\"source\":\"S0003.png\",\"row_position\":3,\"identification_basis\":\"Visible icon matched to local troop skill asset/catalog; rows under Vacant hero are troop skills, not hero skills\",\"role\":\"attacker\"}",
+    "Statistics source provenance: {\"left\":{\"player\":\"[Lab]Colonel Müller\",\"source\":\"S0001.png\",\"basis\":\"Matching Bonus Source/overview chief portrait; any cropped caption is not independently transcribed\"},\"right\":{\"player\":\"[RFJ]童虎Marty191\",\"source\":\"S0001.png\",\"basis\":\"Matching Bonus Source/overview chief portrait; any cropped caption is not independently transcribed\"}}",
+    "Classification: Type 2 because chance-capable troop/hero skills are present on the field, including an undamaged side; distribution evidence only.",
+    "Request scope/provenance: E:\\WOS\\Battle Simulator\\wos_sim\\data\\experiments\\Lab tests for the eight open gaps\\sources\\increments\\2026-10-18_094135\\SCOPE.json; current collector manifest: E:\\WOS\\Battle Simulator\\wos_sim\\data\\experiments\\Lab tests for the eight open gaps\\sources\\increments\\2026-10-18_094135\\manifests\\B00029_battle.json.",
+    "EXPERIMENT_CHANGES standard column references existing B00003 attacker Mueller, not an unrecorded new standard battle. No older screenshots reprocessed.",
+    "T12 definition provenance: E:\\WOS\\Battle Simulator\\wos_sim\\data\\skill_display\\troop_skills.json; icon E:\\WOS\\Battle Simulator\\prototype\\assets\\troop_skills\\starfire.png. Starfire level 3 is visible; do not interpret Triggered 1 as a turn clock.",
+    "attacker Infantry and Marksman hero cards are visibly Vacant in Skill Details; no captain skills are asserted."
+  ],
+  "source_images": [
+    "E:\\WOS\\Screeenshots\\Lab tests for the eight open gaps\\B00029 Test1DRedoB\\S0001.png",
+    "E:\\WOS\\Screeenshots\\Lab tests for the eight open gaps\\B00029 Test1DRedoB\\S0002.png",
+    "E:\\WOS\\Screeenshots\\Lab tests for the eight open gaps\\B00029 Test1DRedoB\\S0003.png"
+  ],
+  "_extraction": {
+    "extracted_by": "Codex, local RapidOCR plus manual source review",
+    "timestamp": "2026-10-18",
+    "ocr_confidence": "high",
+    "manual_overrides": [
+      "All current manifest screenshots visually reviewed; source role icons, tier/FC badges and skill counts checked.",
+      "User-provided test-sheet context kept separate from observed data. Unknown skill levels and absent dates are not inferred."
+    ]
+  },
+  "_validation": {
+    "arithmetic_checks": "pass",
+    "missing": [
+      "defender.participants (complete player headers and expanded rows not captured)",
+      "attacker.participants (complete player headers and expanded rows not captured)",
+      "joiners (none planned in sheet; joiner list not independently captured)",
+      "defender.specials (no popup captured)",
+      "attacker.specials (no popup captured)",
+      "defender.state",
+      "defender.kills",
+      "defender.lead_heroes.Infantry.stars",
+      "attacker.state",
+      "attacker.kills"
+    ],
+    "suspicions": [
+      "Both sides have exactly the same 24 displayed stats as B00028. Independently verified against distinct T12 icon, timestamp, casualties and skill counters; not a copied overview. Special-bonus breakdown is not carried from B00028.",
+      "Mueller panels differ from historical session standard B00003; this is a comparison, not an asserted data error. Reference S0-1_ColonelMueller_v_MrGarvey_Standard_NoJoiners_20261017_115558_B00003.json. Deltas [{\"report_id\":\"B00029\",\"role\":\"defender\",\"class\":\"Infantry\",\"stat\":\"Attack\",\"standard\":189.1,\"observed\":491.0,\"difference\":301.9},{\"report_id\":\"B00029\",\"role\":\"defender\",\"class\":\"Infantry\",\"stat\":\"Defense\",\"standard\":189.7,\"observed\":491.7,\"difference\":302.0},{\"report_id\":\"B00029\",\"role\":\"defender\",\"class\":\"Infantry\",\"stat\":\"Lethality\",\"standard\":122,\"observed\":128.6,\"difference\":6.6},{\"report_id\":\"B00029\",\"role\":\"defender\",\"class\":\"Lancer\",\"stat\":\"Lethality\",\"standard\":115.3,\"observed\":121.9,\"difference\":6.6},{\"report_id\":\"B00029\",\"role\":\"defender\",\"class\":\"Marksman\",\"stat\":\"Lethality\",\"standard\":131.2,\"observed\":137.6,\"difference\":6.4},{\"report_id\":\"B00029\",\"role\":\"defender\",\"class\":\"Marksman\",\"stat\":\"Health\",\"standard\":123.6,\"observed\":124.6,\"difference\":1.0}]"
+    ]
+  }
+}

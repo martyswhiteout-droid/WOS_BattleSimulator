@@ -1,0 +1,81 @@
+{
+  "path": "E:\\WOS\\Screeenshots\\Lab tests for the eight open gaps\\B00027 Test1AT11\\S0003.png",
+  "sha256": "4a42347a51de5a6c09b33aa7242ae178b2610667f14611e8e5505deacb2efd72",
+  "width": 515,
+  "height": 855,
+  "engine": "RapidOCR-onnxruntime 1.4.4; 2x scale",
+  "items": [
+    {
+      "text": "Notes on Special Bonuses",
+      "confidence": 0.9865562270085017,
+      "box": [
+        [
+          124.5,
+          190.5
+        ],
+        [
+          392.0,
+          192.5
+        ],
+        [
+          391.5,
+          216.5
+        ],
+        [
+          124.0,
+          214.0
+        ]
+      ],
+      "x": 258.0,
+      "y": 203.375
+    },
+    {
+      "text": "Stats Bonuses include the following Special Bonuses:",
+      "confidence": 0.9724512810890491,
+      "box": [
+        [
+          51.5,
+          251.5
+        ],
+        [
+          463.0,
+          252.5
+        ],
+        [
+          463.0,
+          272.0
+        ],
+        [
+          51.5,
+          271.0
+        ]
+      ],
+      "x": 257.25,
+      "y": 261.75
+    },
+    {
+      "text": "NoSpecial StatsBonuses",
+      "confidence": 0.9860993217338215,
+      "box": [
+        [
+          150.0,
+          500.5
+        ],
+        [
+          364.0,
+          501.5
+        ],
+        [
+          364.0,
+          522.0
+        ],
+        [
+          150.0,
+          520.5
+        ]
+      ],
+      "x": 257.0,
+      "y": 511.125
+    }
+  ]
+}

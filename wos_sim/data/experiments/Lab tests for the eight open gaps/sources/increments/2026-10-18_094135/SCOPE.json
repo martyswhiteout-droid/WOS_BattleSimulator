@@ -1,0 +1,169 @@
+{
+  "anchor_utc": "2026-10-18T01:41:35+00:00",
+  "window_start_utc_inclusive": "2026-10-18T00:41:35+00:00",
+  "basis": "collector created_at; fixed at request intake, not rolling during processing",
+  "reports": [
+    {
+      "report_id": "B00002",
+      "created_at": "2026-10-17T05:08:37.373Z",
+      "process": false,
+      "source_folder": "E:\\WOS\\Screeenshots\\Lab tests for the eight open gaps\\B00002 Test1A"
+    },
+    {
+      "report_id": "B00003",
+      "created_at": "2026-10-17T05:09:14.677Z",
+      "process": false,
+      "source_folder": "E:\\WOS\\Screeenshots\\Lab tests for the eight open gaps\\B00003 The standard battle"
+    },
+    {
+      "report_id": "B00004",
+      "created_at": "2026-10-17T05:11:02.920Z",
+      "process": false,
+      "source_folder": "E:\\WOS\\Screeenshots\\Lab tests for the eight open gaps\\B00004 Test1B"
+    },
+    {
+      "report_id": "B00005",
+      "created_at": "2026-10-17T05:12:05.423Z",
+      "process": false,
+      "source_folder": "E:\\WOS\\Screeenshots\\Lab tests for the eight open gaps\\B00005 Test1BT11"
+    },
+    {
+      "report_id": "B00006",
+      "created_at": "2026-10-17T05:16:23.234Z",
+      "process": false,
+      "source_folder": "E:\\WOS\\Screeenshots\\Lab tests for the eight open gaps\\B00006 Test1BT10 without Gatot"
+    },
+    {
+      "report_id": "B00007",
+      "created_at": "2026-10-17T05:17:12.313Z",
+      "process": false,
+      "source_folder": "E:\\WOS\\Screeenshots\\Lab tests for the eight open gaps\\B00007 Test 1CT10"
+    },
+    {
+      "report_id": "B00008",
+      "created_at": "2026-10-17T05:17:46.330Z",
+      "process": false,
+      "source_folder": "E:\\WOS\\Screeenshots\\Lab tests for the eight open gaps\\B00008 Test 1CT11"
+    },
+    {
+      "report_id": "B00009",
+      "created_at": "2026-10-17T05:18:13.383Z",
+      "process": false,
+      "source_folder": "E:\\WOS\\Screeenshots\\Lab tests for the eight open gaps\\B00009 Test1CT12"
+    },
+    {
+      "report_id": "B00010",
+      "created_at": "2026-10-17T05:19:04.612Z",
+      "process": false,
+      "source_folder": "E:\\WOS\\Screeenshots\\Lab tests for the eight open gaps\\B00010 Test1D T11"
+    },
+    {
+      "report_id": "B00011",
+      "created_at": "2026-10-17T05:19:50.753Z",
+      "process": false,
+      "source_folder": "E:\\WOS\\Screeenshots\\Lab tests for the eight open gaps\\B00011 Test1D T12"
+    },
+    {
+      "report_id": "B00012",
+      "created_at": "2026-10-17T05:20:45.477Z",
+      "process": false,
+      "source_folder": "E:\\WOS\\Screeenshots\\Lab tests for the eight open gaps\\B00012 Test2a"
+    },
+    {
+      "report_id": "B00014",
+      "created_at": "2026-10-17T05:21:33.960Z",
+      "process": false,
+      "source_folder": "E:\\WOS\\Screeenshots\\Lab tests for the eight open gaps\\B00014 Test2b"
+    },
+    {
+      "report_id": "B00015",
+      "created_at": "2026-10-17T05:22:10.607Z",
+      "process": false,
+      "source_folder": "E:\\WOS\\Screeenshots\\Lab tests for the eight open gaps\\B00015 Test3A"
+    },
+    {
+      "report_id": "B00016",
+      "created_at": "2026-10-17T05:22:30.418Z",
+      "process": false,
+      "source_folder": "E:\\WOS\\Screeenshots\\Lab tests for the eight open gaps\\B00016 Test3B"
+    },
+    {
+      "report_id": "B00018",
+      "created_at": "2026-10-17T05:24:24.247Z",
+      "process": false,
+      "source_folder": "E:\\WOS\\Screeenshots\\Lab tests for the eight open gaps\\B00018 Test3C"
+    },
+    {
+      "report_id": "B00019",
+      "created_at": "2026-10-17T05:24:53.629Z",
+      "process": false,
+      "source_folder": "E:\\WOS\\Screeenshots\\Lab tests for the eight open gaps\\B00019 Test4"
+    },
+    {
+      "report_id": "B00020",
+      "created_at": "2026-10-17T05:25:31.464Z",
+      "process": false,
+      "source_folder": "E:\\WOS\\Screeenshots\\Lab tests for the eight open gaps\\B00020 Test5"
+    },
+    {
+      "report_id": "B00021",
+      "created_at": "2026-10-17T05:26:05.267Z",
+      "process": false,
+      "source_folder": "E:\\WOS\\Screeenshots\\Lab tests for the eight open gaps\\B00021 Test1c_linkedToTest7"
+    },
+    {
+      "report_id": "B00022",
+      "created_at": "2026-10-17T05:27:00.863Z",
+      "process": false,
+      "source_folder": "E:\\WOS\\Screeenshots\\Lab tests for the eight open gaps\\B00022 Test7"
+    },
+    {
+      "report_id": "B00024",
+      "created_at": "2026-10-17T05:31:55.929Z",
+      "process": false,
+      "source_folder": "E:\\WOS\\Screeenshots\\Lab tests for the eight open gaps\\B00024 Test8a"
+    },
+    {
+      "report_id": "B00025",
+      "created_at": "2026-10-17T05:32:40.323Z",
+      "process": false,
+      "source_folder": "E:\\WOS\\Screeenshots\\Lab tests for the eight open gaps\\B00025 Test8b"
+    },
+    {
+      "report_id": "B00026",
+      "created_at": "2026-10-17T05:33:16.694Z",
+      "process": false,
+      "source_folder": "E:\\WOS\\Screeenshots\\Lab tests for the eight open gaps\\B00026 Test8c"
+    },
+    {
+      "report_id": "B00027",
+      "created_at": "2026-10-18T01:27:24.224Z",
+      "process": true,
+      "source_folder": "E:\\WOS\\Screeenshots\\Lab tests for the eight open gaps\\B00027 Test1AT11"
+    },
+    {
+      "report_id": "B00028",
+      "created_at": "2026-10-18T01:32:51.609Z",
+      "process": true,
+      "source_folder": "E:\\WOS\\Screeenshots\\Lab tests for the eight open gaps\\B00028 Test1DRedoA"
+    },
+    {
+      "report_id": "B00029",
+      "created_at": "2026-10-18T01:33:54.278Z",
+      "process": true,
+      "source_folder": "E:\\WOS\\Screeenshots\\Lab tests for the eight open gaps\\B00029 Test1DRedoB"
+    },
+    {
+      "report_id": "B00030",
+      "created_at": "2026-10-18T01:39:11.222Z",
+      "process": true,
+      "source_folder": "E:\\WOS\\Screeenshots\\Lab tests for the eight open gaps\\B00030 Test 6Redo A"
+    },
+    {
+      "report_id": "B00031",
+      "created_at": "2026-10-18T01:40:04.631Z",
+      "process": true,
+      "source_folder": "E:\\WOS\\Screeenshots\\Lab tests for the eight open gaps\\B00031 Test 6Redo B"
+    }
+  ]
+}

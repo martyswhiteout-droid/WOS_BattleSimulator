@@ -1,3 +1,41 @@
+# Increment: Five New Lab Reports, 18 October 2026
+
+Only collector records created within the last-hour window fixed at request intake were OCRed: 2026-10-18 08:41:35 through 09:41:35 Asia/Shanghai (00:41:35 through 01:41:35 UTC). Five reports, 21 current-manifest images. B00030/B00031 were replaced during ingestion at the owner's request; only S0005-S0009 are canonical sources for those reports. Older 22 canonical reports are unchanged; older screenshots were not OCRed.
+
+| ID | Test | Battle timestamp | Gatot S2 | Mueller injured / light / survivors |
+|---|---|---|---:|---|
+| B00027 | 1A-2: 5 FC7 T11 MM | 2026-10-17 12:03:59 | 79 | 56 / 104 / 4840 |
+| B00028 | 1D-R1: 1 FC10 T11 MM | 2026-10-18 09:31:02 | 284 | 464 / 859 / 3677 |
+| B00029 | 1D-R2: 1 FC10 T12 MM | 2026-10-18 09:32:40 | 374 | 1148 / 2131 / 1721 |
+| B00030 | 6-1: 1 FC10 T12 Inf + 1 FC10 T12 MM, Gatot, vs 5000 | 2026-10-18 09:49:14 | 158 | 1750 / 3250 / 0 |
+| B00031 | 6-2: same 2 attackers and Gatot vs 500 | 2026-10-18 09:51:07 | 20 | 175 / 325 / 0 |
+
+Mueller is the defender in all five. Test 1A/1D show his Gatot (hero Lv51, generation S8, skills 2/2/2 from explicit version-7 sheet context). Test 6 now shows whale attacker Gatot Lv80, S8, five stars, skills 5/5/5 per direct owner confirmation; Mueller defender has no hero. Each of the three hero skills, its local-catalog level definition and observed counters/kills is recorded. Owner confirms both corrected Test 6 battles were NORMAL ATTACKS, not rallies. Both attacker troops survive with zero injured.
+
+## Limits And Differences
+- B00031 has 500 defenders, not the planned 2500: a 10:1 count ladder. First corrected Test 6 counter 158 meets the >=150-turn gate. Second counter is 20. Do not compare this as a half-count ladder.
+- T12 Starfire Lv3 is visible in B00029-B00031; Indomitable Wall Lv3 in B00030-B00031. Their Triggered 1 displays are not durations or ramp-stack counts. Definitions come from the local display catalog, not a new tooltip. No Lancer/Meridian Phalanx is fielded.
+- B00029 and B00031 have no Special Bonuses popup. Do not copy another report's bonus breakdown. B00031 S0007 repeats the S0006 stats panel; both references are retained.
+- All 24 stats per report were reviewed independently. Repeated panels across 1D and Test 6 pairs are source-verified. Mueller Infantry Attack/Defense drops from 491.0/491.7 with Gatot to 189.1/189.7 in Test 6. REPORT_INDEX change descriptions and raw panel data are authoritative; EXPERIMENT_CHANGES retains the existing B00003 historical session-standard reference.
+- Participant headers/expanded class rows are cropped or absent in B00027-B00029; their side kills stay null. B00030/B00031 S0009 has both headers and kills (1750/0 and 175/0), but per-class rows remain collapsed. States, uncertain Mueller hero stars and unidentified Expert Skill source stay null. Full null paths appear in NULL_FIELDS.csv and missing-source details in each JSON and CANONICAL_CHECKS.json.
+- No joiner list was captured. The sheet specifies none; empty arrays mean none observed, not independently proved absence.
+- All five are Type 2 due to chance-capable FC/T7+ skills. Use distribution evidence only; no new deterministic calibration rows.
+
+## Validation And Provenance
+Canonical validator: five PASS, zero errors, 0 warnings. All flags and missing values are retained, not repaired with assumptions. Source manifests, raw local RapidOCR, manual facts, sheet snapshot and exact scope are in sources/increments/2026-10-18_094135/. Prior indexes/README are archived at installation. Existing CSV cells are preserved and only new rows appended.
+The corpus builder change only adds the missing 6- filename prefix for this already-registered lab folder. No simulator mechanics, test sheet, collector source or production code is changed.
+
+## New Canonical Files
+- 1A-2_AARon_v_ColonelMueller_Five_FC7_T11MM_vs_5000_T1Inf_20261017_120359_B00027.json
+- 1D-R1_Marty_v_ColonelMueller_FC10_T11MM_vs_Mueller5000_Gatot222_20261018_093102_B00028.json
+- 1D-R2_Marty_v_ColonelMueller_FC10_T12MM_vs_Mueller5000_Gatot222_20261018_093240_B00029.json
+- 6-1_Marty_v_ColonelMueller_FC10_T12InfPlusMM_Gatot555_NormalAttack_vs_5000_T1Inf_20261018_094914_B00030.json
+- 6-2_Marty_v_ColonelMueller_FC10_T12InfPlusMM_Gatot555_NormalAttack_vs_500_T1Inf_20261018_095107_B00031.json
+
+## Validator Warnings (Verbatim)
+
+## Previous 22-Report Batch (Unchanged)
+
 # Lab tests for the eight open gaps
 
 22 canonical v2 battle reports, transcribed from the 88 images referenced by the current collector manifests. All 22 pass the canonical validator with no validator warnings. Each side's casualty arithmetic passes. The 29 source/context flags remain in the reports and in FLAGS.csv; validator success does not resolve those flags.
@@ -107,4 +145,4 @@ Where the analysis lives:
 - the rules: `GAME_RULES.md` section 6v, the block "The gap tests of 2026-10-17" (both confirmations, Mia's reading -- the curse covers the struck class for the rest of the turn, x1.225 on the Marksmen, own-class x1.15 rejected --, the troop-skill streams, the Gatot shield's form and why its size stays open, the 9 to 10 October jump);
 - one row per finding: `ENGINE_REBUILD/LAB_FINDINGS_REGISTER_2026-10.md` rows 6, 7, 10, 13, 14, 19 (updated) and 23-31 (new), with the open items and contradictions in its section D;
 - the lab engine: `wos_sim/formula_research/STAGE8R_DESIGN.md` change log v2.9 and `PATCH_NOTES.md` (2026-10-17); the 8A replay is in `wos_sim/formula_research/test_lab_engine_mia_curse.py` (Mia read from this folder's JOINERS.csv);
-- round 2 (8D, 1A battle 2, 1D redone, test 6, and two checks): the sheet `wos_sim/formula_research/EXPERIMENT_GAP_TESTS_2026-10-12.md` version 7, with its predictions in `wos_sim/formula_research/gap_tests_round2_predictions.py`.
+- round 2 (8D, 1A battle 2, 1D redone, test 6, and two checks): the sheet `wos_sim/formula_research/EXPERIMENT_GAP_TESTS_2026-10-12.md` version 8, with its predictions in `wos_sim/formula_research/gap_tests_round2_predictions.py`.

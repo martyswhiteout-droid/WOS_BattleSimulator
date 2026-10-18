@@ -1,0 +1,6 @@
+﻿report_id,test_id,title,created_at,battle_date,attacker,defender,attacker_troops,defender_troops,gatot_count,type,canonical_file
+B00027,1A-2,Test1AT11,2026-10-18T01:27:24.224Z,2026-10-17 12:03:59,[Lab]A A Ron,[RTS]Colonel Müller,5,5000,79,2,1A-2_AARon_v_ColonelMueller_Five_FC7_T11MM_vs_5000_T1Inf_20261017_120359_B00027.json
+B00028,1D-R1,Test1DRedoA,2026-10-18T01:32:51.609Z,2026-10-18 09:31:02,[RFJ]童虎Marty191,[Lab]Colonel Müller,1,5000,284,2,1D-R1_Marty_v_ColonelMueller_FC10_T11MM_vs_Mueller5000_Gatot222_20261018_093102_B00028.json
+B00029,1D-R2,Test1DRedoB,2026-10-18T01:33:54.278Z,2026-10-18 09:32:40,[RFJ]童虎Marty191,[Lab]Colonel Müller,1,5000,374,2,1D-R2_Marty_v_ColonelMueller_FC10_T12MM_vs_Mueller5000_Gatot222_20261018_093240_B00029.json
+B00030,6-1,Test 6Redo A,2026-10-18T01:39:11.222Z,2026-10-18 09:49:14,[RFJ]童虎Marty191,[Lab]Colonel Müller,2,5000,158,2,6-1_Marty_v_ColonelMueller_FC10_T12InfPlusMM_Gatot555_NormalAttack_vs_5000_T1Inf_20261018_094914_B00030.json
+B00031,6-2,Test 6Redo B,2026-10-18T01:40:04.631Z,2026-10-18 09:51:07,[RFJ]童虎Marty191,[Lab]Colonel Müller,2,500,20,2,6-2_Marty_v_ColonelMueller_FC10_T12InfPlusMM_Gatot555_NormalAttack_vs_500_T1Inf_20261018_095107_B00031.json

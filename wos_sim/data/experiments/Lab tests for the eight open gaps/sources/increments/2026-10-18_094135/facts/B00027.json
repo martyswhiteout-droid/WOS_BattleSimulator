@@ -1,0 +1,185 @@
+{
+  "report_id": "B00027",
+  "collector_title": "Test1AT11",
+  "test_id": "1A-2",
+  "change": "Five_FC7_T11MM_vs_5000_T1Inf",
+  "date": "2026-10-17 12:03:59",
+  "left_role": "attacker",
+  "left_result": "defeat",
+  "left": {
+    "name": "[Lab]A A Ron",
+    "state": null,
+    "alliance": "Lab",
+    "coords": "X:764 Y:481",
+    "power_loss": -252,
+    "troops": 5,
+    "losses": 0,
+    "injured": 2,
+    "lightly_injured": 3,
+    "survivors": 0,
+    "kills": null,
+    "stats": {
+      "Infantry": {
+        "Attack": 536.2,
+        "Defense": 488.4,
+        "Lethality": 397.0,
+        "Health": 360.2
+      },
+      "Lancer": {
+        "Attack": 569.8,
+        "Defense": 506.0,
+        "Lethality": 410.9,
+        "Health": 366.0
+      },
+      "Marksman": {
+        "Attack": 644.8,
+        "Defense": 554.0,
+        "Lethality": 479.7,
+        "Health": 414.3
+      }
+    },
+    "groups": [
+      {
+        "class": "Marksman",
+        "tier": 11,
+        "fc": 7,
+        "count": 5,
+        "display": "Lv.11.0",
+        "player": "[Lab]A A Ron",
+        "source": "S0002.png",
+        "level_basis": "visible troop icon, FC badge and count; independently reviewed"
+      }
+    ],
+    "heroes": [],
+    "participants": [],
+    "specials": []
+  },
+  "right": {
+    "name": "[RTS]Colonel Müller",
+    "state": null,
+    "alliance": "RTS",
+    "coords": "X:768 Y:487",
+    "power_loss": -168,
+    "troops": 5000,
+    "losses": 0,
+    "injured": 56,
+    "lightly_injured": 104,
+    "survivors": 4840,
+    "kills": null,
+    "stats": {
+      "Infantry": {
+        "Attack": 491.0,
+        "Defense": 484.7,
+        "Lethality": 112.0,
+        "Health": 108.7
+      },
+      "Lancer": {
+        "Attack": 189.1,
+        "Defense": 172.2,
+        "Lethality": 105.3,
+        "Health": 102.6
+      },
+      "Marksman": {
+        "Attack": 189.1,
+        "Defense": 177.2,
+        "Lethality": 121.2,
+        "Health": 118.6
+      }
+    },
+    "groups": [
+      {
+        "class": "Infantry",
+        "tier": 1,
+        "fc": 0,
+        "count": 5000,
+        "display": "Lv.1.0",
+        "player": "[RTS]Colonel Müller",
+        "source": "S0002.png",
+        "level_basis": "visible troop icon, FC badge and count; independently reviewed"
+      }
+    ],
+    "heroes": [
+      {
+        "class": "Infantry",
+        "name": "Gatot",
+        "hero_level": 51,
+        "generation_display": "S8",
+        "stars": null,
+        "source": "S0004.png",
+        "skills": [
+          {
+            "slot": 1,
+            "level": 2,
+            "level_source": "User-provided experiment sheet version 7 (2026-10-18), explicit Test1A-2 / Test1D redo levels 2/2/2; consistent with prior direct session confirmation",
+            "triggers": 1,
+            "kills": 0,
+            "source": "S0004.png"
+          },
+          {
+            "slot": 2,
+            "level": 2,
+            "level_source": "User-provided experiment sheet version 7 (2026-10-18), explicit Test1A-2 / Test1D redo levels 2/2/2; consistent with prior direct session confirmation",
+            "triggers": 79,
+            "kills": 0,
+            "source": "S0004.png"
+          },
+          {
+            "slot": 3,
+            "level": 2,
+            "level_source": "User-provided experiment sheet version 7 (2026-10-18), explicit Test1A-2 / Test1D redo levels 2/2/2; consistent with prior direct session confirmation",
+            "triggers": 1,
+            "kills": 0,
+            "source": "S0004.png"
+          }
+        ]
+      }
+    ],
+    "participants": [],
+    "specials": []
+  },
+  "clock_side": "right",
+  "clock_turns": 79,
+  "overview_source": "S0001.png",
+  "stats_source": "S0002.png",
+  "troop_skill_rows": [
+    {
+      "side": "left",
+      "class": "Marksman",
+      "name": "Volley",
+      "triggers": 3,
+      "kills": 0,
+      "source": "S0004.png",
+      "row_position": 1,
+      "identification_basis": "Visible icon matched to local troop skill asset/catalog; rows under Vacant hero are troop skills, not hero skills"
+    },
+    {
+      "side": "left",
+      "class": "Marksman",
+      "name": "Crystal Gunpowder II",
+      "triggers": 24,
+      "kills": 7,
+      "source": "S0004.png",
+      "row_position": 2,
+      "identification_basis": "Visible icon matched to local troop skill asset/catalog; rows under Vacant hero are troop skills, not hero skills"
+    }
+  ],
+  "joiners": [],
+  "stats_sources": {},
+  "missing": [
+    "left.participants (complete player headers and expanded rows not captured)",
+    "right.participants (complete player headers and expanded rows not captured)",
+    "joiners (none planned in sheet; joiner list not independently captured)"
+  ],
+  "flags": [],
+  "notes": [
+    "S0003 explicitly states No Special Stats Bonuses for this battle; empty specials arrays are observed absence, not a missing popup.",
+    "Battle date is 17 October, while this collection was created on 18 October. It qualifies for the user-requested creation-time window.",
+    "This is the T11 counterpart to B00002 (1A-1), whose existing canonical JSON may be compared without re-OCR. Gatot is on defender only.",
+    "Selection is based on collector creation within 2026-10-18 08:41:35 to 09:41:35 Asia/Shanghai, not on battle occurrence date or recent editing of an older report.",
+    "Hero levels/definitions use explicit lab-sheet context or direct owner confirmation where not printed. Uncertain stars remain null; five clearly visible whale Gatot stars are recorded. No SvS max-level assumptions are imported.",
+    "All 24 Stat Bonuses values were visually read for this battle. Repeated stat arrays in the transcription are independently verified values, not unverified carry-forward.",
+    "No participant kills totals are inferred from opposing casualties. Cropped player headers and unexpanded per-class rows remain missing.",
+    "No joiners are specified by this test setup; no captured joiner list proves their absence. Empty joiner arrays mean none observed, not independently confirmed absence."
+  ],
+  "reviewed": true
+}

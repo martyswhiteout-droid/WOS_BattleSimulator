@@ -38,3 +38,7 @@ B00026,defender,1,[RTS]Mr Garvey,true,,1,15,0,0,S0005.png
 B00026,defender,2,[RTS]minimart,false,,10,1715,0,0,S0005.png
 B00026,defender,3,[RTS]A A Ron,false,Wayne,1,10,0,0,S0005.png
 B00026,defender,4,[RTS]TaMouThee,false,Wayne,1,10,0,0,S0005.png
+B00030,attacker,1,[RFJ]童虎Marty191,true,,2,1750,0,0,S0009.png
+B00030,defender,1,[Lab]Colonel Müller,true,,5000,0,-5250,0,S0009.png
+B00031,attacker,1,[RFJ]童虎Marty191,true,,2,175,0,0,S0009.png
+B00031,defender,1,[Lab]Colonel Müller,true,,500,0,-525,0,S0009.png
