@@ -1,4 +1,4 @@
-"""Frozen predictions for round 2 of the gap tests (sheet EXPERIMENT_GAP_TESTS_2026-10-12.md, version 6, 2026-10-17).
+"""Frozen predictions for round 2 of the gap tests (sheet EXPERIMENT_GAP_TESTS_2026-10-12.md, version 7, 2026-10-17).
 
 Reads the recorded reports only (no engine, no fitted number):
   * the standard battle on 9 October (M05), 10 October (E02) and 17 October (S0), to size the 9 -> 10 October jump;

@@ -125,7 +125,7 @@ TABLE_TOP_TIER = max(t6.G_L["Infantry"])
 #:     / B00006 T10): T11 / T10 = 1.235 on the clock (63 / 51 turns) and 1.167 on Aisling's bursts per firing, against
 #:     the base ratio 1.186 (25 x 24 over 23 x 22);
 #:   * NOT WIRED: a tier law above T10 also needs the toughness rungs (G_l above T10: round 2 of the sheet
-#:     EXPERIMENT_GAP_TESTS_2026-10-12.md version 6, test 1A battle 2 and test 1D redone); `beyond="t10_standin"` stays
+#:     EXPERIMENT_GAP_TESTS_2026-10-12.md version 7, test 1A battle 2 and test 1D redone); `beyond="t10_standin"` stays
 #:     the report-only stand-in.
 
 

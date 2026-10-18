@@ -18,7 +18,7 @@ Data: `wos_sim/data/experiments/<folder>/` (each folder has a README, REPORT_IND
 | Mr Garvey 1,027-turn batch | `More_Joiner_Tests_2026-10-09`, M01-M11 (0e4a408) | Sonya L4, Hendrik L4, Dominic L5, no-Gatot attacker, Gwen + Mia, Wayne + Mia, two Waynes, Wayne, Wayne + Rufus, two Rufus |
 | Test E, Gatot-free attacker | `TestE_Hendrik_2026-10-10`, E01-E03 (39f93cd) | Hendrik L4 pair with its own baseline; no shield on the dying side |
 | Joiner controls 2026-10-10 | `Joiner_Controls_2026-10-10`, C01-C06 (ingestion 2026-10-11) | Sonya L5 alone, L5 + Hendrik, L4 alone; Gwen L4 alone; Gwen + Blanchette L5; the same with Sonya as captain and her widget |
-| Gap tests 2026-10-17 (round 1) | `Lab tests for the eight open gaps`, B00002-B00026, 22 reports (eb21c4f; sheet `wos_sim/formula_research/EXPERIMENT_GAP_TESTS_2026-10-12.md` version 3, round 2 in version 6) | the standard battle S0 (B00003, 231 turns); Gatot back on the attacker 3A / 3B / 3C; a 10 % buff item (4); Mia L3 alone (8A); one and two Wayne L4 (8B / 8C); whale T10-T12 Infantry and FC7 T10 / T11 Marksmen as dealers (1B, 1C); troop proc counters; the role swap (2-1 / 2-2, Type 1); two hits on one encampment (1C-1 linked / 7) |
+| Gap tests 2026-10-17 (round 1) | `Lab tests for the eight open gaps`, B00002-B00026, 22 reports (eb21c4f; sheet `wos_sim/formula_research/EXPERIMENT_GAP_TESTS_2026-10-12.md` version 3, round 2 in version 7) | the standard battle S0 (B00003, 231 turns); Gatot back on the attacker 3A / 3B / 3C; a 10 % buff item (4); Mia L3 alone (8A); one and two Wayne L4 (8B / 8C); whale T10-T12 Infantry and FC7 T10 / T11 Marksmen as dealers (1B, 1C); troop proc counters; the role swap (2-1 / 2-2, Type 1); two hits on one encampment (1C-1 linked / 7) |
 
 ## B. The findings
 
@@ -77,7 +77,7 @@ engine's fitted factors call 7 of 13. Neither number is a calibration target.
   the panel) is not shown to be the pets. The owner's answers of 10 October rule out a hero change (no hero skill or
   gear changed; Aisling 1 / 1 / 4 on the 9 October report tooltips) and name the pets as that night's upgrade (which part
   unknown); a third skill at level 5 would give x1.25 bursts over normal (measured x1.287), so that clue stays
-  unexplained. The round-2 sheet (version 6) asks only for Mr Garvey's boost list before the next standard battle (a
+  unexplained. The round-2 sheet (version 7) asks only for Mr Garvey's boost list before the next standard battle (a
   timed boost the stat screen does not show).
 - The pet component of the lab accounts whose K cells calibrate the engine (needed before the panel can be re-composed)
   -- since 2026-10-17 not shown to be needed: the 10 -> 17 October step agrees with the one-pile panel (row 14).
@@ -92,7 +92,7 @@ engine's fitted factors call 7 of 13. Neither number is a calibration target.
   own-class) -- candidates: a hit fully blocked by the attacker's Gatot shield (the defender's three Infantry made 0 kills
   in every 9 October battle with the attacker's Gatot) does not roll or does not curse (Wayne's extra attacks would add rolls: they can only raise M07's clock, not explain the shortfall; M06 has no Wayne).
   The order of the attacks inside a turn (Infantry -> Lancer -> Marksman) is ASSUMED: GAME_RULES s.4 measures the
-  absorption order only. Round 2 (sheet version 6): 8D (Mia with one T1 Lancer added: x1.2625 if the Lancer's roll
+  absorption order only. Round 2 (sheet version 7): 8D (Mia with one T1 Lancer added: x1.2625 if the Lancer's roll
   also covers the Marksmen, x1.225 if not). The 9 October x1.18 is not tested further: a class whose every hit is
   blocked happens in the small lab set-up, not at army size.
 - Wayne copies: the second copy adds 0.75 of the first (M08, 9 October) and 0.725 (8C, 17 October) against the engine's
