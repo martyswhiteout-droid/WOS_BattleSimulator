@@ -145,4 +145,18 @@ Where the analysis lives:
 - the rules: `GAME_RULES.md` section 6v, the block "The gap tests of 2026-10-17" (both confirmations, Mia's reading -- the curse covers the struck class for the rest of the turn, x1.225 on the Marksmen, own-class x1.15 rejected --, the troop-skill streams, the Gatot shield's form and why its size stays open, the 9 to 10 October jump);
 - one row per finding: `ENGINE_REBUILD/LAB_FINDINGS_REGISTER_2026-10.md` rows 6, 7, 10, 13, 14, 19 (updated) and 23-31 (new), with the open items and contradictions in its section D;
 - the lab engine: `wos_sim/formula_research/STAGE8R_DESIGN.md` change log v2.9 and `PATCH_NOTES.md` (2026-10-17); the 8A replay is in `wos_sim/formula_research/test_lab_engine_mia_curse.py` (Mia read from this folder's JOINERS.csv);
-- round 2 (8D, 1A battle 2, 1D redone, test 6, and two checks): the sheet `wos_sim/formula_research/EXPERIMENT_GAP_TESTS_2026-10-12.md` version 9, with its predictions in `wos_sim/formula_research/gap_tests_round2_predictions.py`.
+- round 2 (8D, 1A battle 2, 1D redone, test 6, and two checks): the sheet `wos_sim/formula_research/EXPERIMENT_GAP_TESTS_2026-10-12.md` version 10, with its predictions in `wos_sim/formula_research/gap_tests_round2_predictions.py`.
+
+## Owner clarifications (2026-10-18, after ingestion)
+
+- An encampment holds ONE character only. Every report here with defending joiners (the standard battle S0, 1B-1, 3A-3C,
+  4, 5, 8A-8C, and the failed 1D-1 / 1D-2) was fought in the RTS headquarters, the alliance building led by Mr Garvey;
+  where these records say "encampment" for them, read "the RTS headquarters". Colonel Müller's single-character
+  defences are encampments.
+- The +10 points on every Lethality row of both sides on 18 October (B00028-B00031 and test 8D) is the president's
+  24-hour state Lethality buff.
+- Test 8D (18 October 14:54:35, minimart's mail): screenshots in `sources/chat_uploads_2026-10-18/`, not yet ingested;
+  the sheet's OCR prompt (version 10) asks for it.
+- Colonel Müller's and Alpaca's T1 Infantry have the standard base stats (Attack 1, Defense 4, Health 6, Lethality 1);
+  Alpaca's FC1 badge changes nothing at T1. Mr Garvey's only bonuses outside the stat rows are his widgets (Gatot level
+  1: "Defender Troops' Defense +5 %"; Aisling level 2); no timed boost.

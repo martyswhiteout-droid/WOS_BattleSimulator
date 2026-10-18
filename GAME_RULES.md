@@ -1586,7 +1586,7 @@ widget "Defender Troops' Lethality +5 %" 1.05 = 1.776 against 1.766 observed (0.
 
 **The gap tests of 2026-10-17 (sheet `wos_sim/formula_research/EXPERIMENT_GAP_TESTS_2026-10-12.md` version 3; data
 `wos_sim/data/experiments/Lab tests for the eight open gaps/`, 22 reports B00002-B00026, Codex OCR, validator PASS;
-owner confirmations and the lab-engine update the same day, below; round 2: the same sheet, version 8).**
+owner confirmations and the lab-engine update the same day, below; round 2: the same sheet, version 10).**
 Standard battle S0 (11:55): 231 turns, Aisling 77 firings, 237 kills.
 - **Gatot shield (gap 3) CLOSED for its form:** Müller WITH Gatot 2/2/2: 607 turns (flat absorb predicted 601-606, share
   628); plus Hendrik L4: 502 (predicted 500 from the absorb fitted on 607); 2,500 instead of 5,000: 304 (predicted 303.5
@@ -1637,7 +1637,7 @@ Standard battle S0 (11:55): 231 turns, Aisling 77 firings, 237 kills.
   Marksman, is ASSUMED (section 4 measures the ABSORPTION order, not which class attacks first; 8A supports "Infantry
   before Marksmen" only together with the coverage). Replayed over 40 seeds (shield-free, the defender dealing) the
   engine gives 8A x1.2270 on the bursts and x1.2226 on the clock (own-class branch x1.1501 / x1.1495), M07 x1.2245 and
-  M06 x1.4718 on the bursts (observed 1.181 / 1.419). Round 2 (sheet version 8): 8D (Mia with one T1 Lancer added to
+  M06 x1.4718 on the bursts (observed 1.181 / 1.419). Round 2 (sheet version 10): 8D (Mia with one T1 Lancer added to
   the garrison: x1.2625 if the Lancer's roll also covers the Marksmen, x1.225 if not). The 9 October x1.18 is not
   tested further: a class whose every hit is blocked happens in this small lab set-up, not at army size.
 - **Troops above T10 (gap 1):** the whale's single FC10 Infantry with Gatot against Müller's 5,000 (no hero), same panel:
@@ -1707,6 +1707,14 @@ Standard battle S0 (11:55): 231 turns, Aisling 77 firings, 237 kills.
   Gatot's at level 1 (the special popup's "Defender Troops' Defense +5 %") and Aisling's at level 2 (not in the popup);
   no timed boost. So the 9 -> 10 October jump is NOT a timed boost: it stays with that night's permanent upgrade (pets,
   per the owner), recorded and no longer chased; the 9 October joiner readings stay tied to the 9 October state.
+- **Where the joiner battles were fought (owner, 2026-10-18):** an encampment holds ONE character only. The standard
+  battle and every battle with joiners (9, 10, 17 and 18 October) were fought in the RTS headquarters, the alliance
+  building, led by Mr Garvey; reports and rules that say "Mr Garvey's encampment" for those battles mean the RTS
+  headquarters. Single-character defences (Colonel Müller alone) are encampments. Nothing in the analysis changes.
+- **The state buff of 18 October (owner):** the +10 points on every Lethality row of both sides is the president's
+  24-hour Lethality buff for the whole state. The battles of 18 October (1D redone, test 6, test 8D at 14:54:35: 171
+  turns, Aisling 57 firings / 235 kills) compare only with battles of the same day; test 8D's reference is a standard
+  battle under the same buff (about 228 turns if the buff acts as the stat screen shows, about 210 if like a 10 % item).
 - **No repeat screenshots needed:** the missing special popups of B00029 / B00031 are covered by their stat panels
   (identical to B00028 / B00030), and the null participant kills of B00027-B00029 are not used.
 
