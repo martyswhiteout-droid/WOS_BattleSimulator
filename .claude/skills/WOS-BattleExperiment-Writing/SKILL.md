@@ -61,7 +61,9 @@ Reference output Martin accepted: `wos_sim/formula_research/EXPERIMENT_GAP_TESTS
 | Constraint | Consequence for the design |
 |---|---|
 | Never attack any of Martin's own cities | Every defender is an ENCAMPMENT or a building garrison |
-| Encampments and building garrisons may have no hero; a city may not | A defender with "no hero" is always an encampment |
+| An encampment holds ONE character only (Martin, 2026-10-18) | A defender with joiners is always a garrison BUILDING: the RTS headquarters (or a flag). The standard battle and every joiner test so far were fought in the RTS headquarters |
+| Encampments and building garrisons may have no hero; a city may not | A defender with "no hero" is an encampment or a building |
+| Any battle on a day with a state buff (the president's 24-hour Lethality +10, 2026-10-18) | Compare it only with battles of the same buff day; schedule what must chain with it on that day |
 | Whale accounts (all T10 to T12 Infantry, all T12 Marksmen) take over any garrison they join | Whales only ATTACK, with their own small march; never put a whale troop into a garrison |
 | No permanent upgrades for experiments | Use temporary 10 percent buffs or hero gear only; never ask for a pet, charm, gear or skill level-up |
 | One plain value per cell, no jargon, no symbols | See Part 4 |
@@ -77,6 +79,7 @@ Reference output Martin accepted: `wos_sim/formula_research/EXPERIMENT_GAP_TESTS
 | A A Ron | T1 Infantry, badge 6; T10 and T11 Marksmen | Gwen level 4; Sonya level 5; Hendrik level 4; Wayne level 4; Rufus level 5 |
 | TaMouThee | T1 Infantry, badge 5; T10 and T11 Marksmen | Sonya level 4; Hendrik level 4; Jasser level 5; Blanchette level 5; Mia level 3; Wayne level 4; Rufus level 5 |
 | minimart | 10 T5 Marksmen, no badge; NOT 2,000 plain T1 Infantry | none used |
+| A fourth [RTS] character | 1 T1 Infantry, badge 6 or more | Wayne level 4 |
 | Alpaca | at least 1,000 T1 Infantry, with a badge | Gatot (skills 3, 3, 3); Aisling (skills 1, 1, 3) |
 | Whales | T10, T11 and T12 of every class; very high stats | whatever they own; Gatot for a one-troop march |
 
@@ -84,7 +87,7 @@ Reference output Martin accepted: `wos_sim/formula_research/EXPERIMENT_GAP_TESTS
 
 | | Attacker | Defender |
 |---|---|---|
-| Player | Colonel Müller | Mr Garvey (encampment) |
+| Player | Colonel Müller | Mr Garvey, in the RTS headquarters |
 | Troops | 5,000 T1 Infantry, no badge | Mr Garvey 1 T1 Infantry, badge 8; A A Ron 1 T1 Infantry, badge 6; TaMouThee 1 T1 Infantry, badge 5; minimart 10 T5 Marksmen, no badge |
 | Heroes | none | Gatot (skills 5, 5, 5); Aisling (skills 1, 1, 4) |
 | Joiner heroes | none | none |
@@ -92,7 +95,7 @@ Reference output Martin accepted: `wos_sim/formula_research/EXPERIMENT_GAP_TESTS
 The defender never takes damage, so none of its chance skills matters. Latest result (2026-10-17 11:55): 231 turns,
 Aisling 77 firings and 237 kills (249 / 83 / 236 on 2026-10-10; 378 / 126 / 189 on 2026-10-09 before an unexplained
 jump: never compare across that night without the note in GAME_RULES 6v). Joiner tests add ONE joiner hero on the defender (sent with that player's 1 T1
-Infantry). Other set-ups used so far: Colonel Müller's encampment as the killer (5,000 T1 Infantry with Müller's Gatot), and a
+Infantry, all in the RTS headquarters). Other set-ups used so far: Colonel Müller's encampment as the killer (5,000 T1 Infantry with Müller's Gatot), and a
 whale's one-troop march with Gatot attacking an encampment.
 
 ## Part 4. The writing format (copy it exactly)

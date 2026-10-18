@@ -1,11 +1,12 @@
-# Lab tests for the eight open gaps (version 9, 2026-10-18: the last tests; today's first)
+# Lab tests for the eight open gaps (version 10, 2026-10-18: the last tests; today's first)
 
 Written with the skill `.claude/skills/WOS-BattleExperiment-Writing`. Only the section "To do" asks for anything;
 everything already fought or answered is under "Done" with one line each and is NOT to be fought again. The full
 round-1 test tables (version 3) are kept in
 `wos_sim/data/experiments/Lab tests for the eight open gaps/sources/snapshots/test_sheet.md`. Constraints followed: no
-battle attacks a city; every defender is an encampment; whales only attack with their own small march; no permanent
-upgrades. Expected numbers come from `wos_sim/formula_research/gap_tests_round3_predictions.py` and
+battle attacks a city; a defender with one character is that character's encampment, and every test with joiners is
+fought in the RTS headquarters (an encampment holds one character only); whales only attack with their own small march;
+no permanent upgrades. Expected numbers come from `wos_sim/formula_research/gap_tests_round3_predictions.py` and
 `gap_tests_round2_predictions.py`, which read the recorded reports and the troop table only.
 
 ## Words used in this sheet
@@ -19,10 +20,11 @@ upgrades. Expected numbers come from `wos_sim/formula_research/gap_tests_round3_
 | The standard garrison | Mr Garvey 1 T1 Infantry, badge 8; A A Ron 1 T1 Infantry, badge 6; TaMouThee 1 T1 Infantry, badge 5; minimart 10 T5 Marksmen, no badge |
 | The five screens | Battle Overview; troop comparison with Stat Bonuses; the Notes on Special Bonuses popup (the ! icon); Skill Details for every hero card on both sides, with every troop-skill row; Battle Details with every player's row opened |
 | The state buff | the president's Lethality buff of 18 October: plus 10 points on every Lethality row, for 24 hours, the whole state |
+| The RTS headquarters | the alliance building where the standard garrison defends, led by Mr Garvey; all tests with joiners are fought there |
 
 ## Rules for every session
 
-1. Fight the standard battle first in every session that uses Mr Garvey's encampment.
+1. Fight the standard battle first in every session that uses the RTS headquarters.
 2. Capture the five screens for every battle.
 3. If a side that is supposed to take no damage shows any injured, stop and send that report.
 4. Where a test says "heal between battles", bring the troops back to the stated number before the next battle.
@@ -31,7 +33,7 @@ upgrades. Expected numbers come from `wos_sim/formula_research/gap_tests_round3_
 
 | | Attacker | Defender |
 |---|---|---|
-| Player | Colonel Müller | Mr Garvey (encampment) |
+| Player | Colonel Müller | Mr Garvey, in the RTS headquarters |
 | Troops | 5,000 T1 Infantry, no badge | the standard garrison |
 | Heroes | none | Gatot (skills 5, 5, 5); Aisling (skills 1, 1, 4) |
 | Joiner heroes | none | none |
@@ -111,7 +113,7 @@ This tells us: how hard T12 Marksmen really hit, the main damage of a whale rall
 
 | | Attacker | Defender |
 |---|---|---|
-| Player | your whale | Mr Garvey (encampment) |
+| Player | your whale | Mr Garvey, in the RTS headquarters |
 | Troops | battle 1: 1 T10 Infantry; battle 2: 1 T11 Infantry; battle 3: 1 T12 Infantry | the standard garrison |
 | Heroes | none | Gatot (skills 5, 5, 5); Aisling (skills 1, 1, 4) |
 | Joiner heroes | none | none |
@@ -161,7 +163,7 @@ Measured: the shape (a fixed amount once per turn for the whole class) and one s
 
 | | Attacker | Defender |
 |---|---|---|
-| Player | Alpaca | Mr Garvey (encampment) |
+| Player | Alpaca | Mr Garvey, in the RTS headquarters |
 | Troops | 1,000 T1 Infantry, badge 1 | the standard garrison |
 | Heroes | Gatot (skills 3, 3, 3) | Gatot (skills 5, 5, 5); Aisling (skills 1, 1, 4) |
 | Joiner heroes | none | none |
@@ -179,20 +181,16 @@ Measured: one Wayne (197 turns) and two (178): the second adds about three quart
 
 | | Attacker | Defender |
 |---|---|---|
-| Player | Colonel Müller | Mr Garvey (encampment) |
-| Troops | 5,000 T1 Infantry, no badge | the standard garrison |
+| Player | Colonel Müller | Mr Garvey, in the RTS headquarters |
+| Troops | 5,000 T1 Infantry, no badge | the standard garrison and your fourth character's 1 T1 Infantry, badge 6 or more |
 | Heroes | none | Gatot (skills 5, 5, 5); Aisling (skills 1, 1, 4) |
-| Joiner heroes | none | A A Ron's Wayne, level 4; TaMouThee's Wayne, level 4; minimart's Wayne, level 4 |
+| Joiner heroes | none | A A Ron's Wayne, level 4; TaMouThee's Wayne, level 4; your fourth character's Wayne, level 4 |
 
-Only if minimart (or another account that can join Mr Garvey's encampment) has Wayne at level 4: see "Please confirm".
-Expect: at a 231-turn standard battle, 162 turns if each further Wayne adds three quarters of the first, 166 if each
-adds less again, 152 if copies simply add (what the engine does today).
+The fourth character's T1 Infantry stands with the other three and is never hit, so its Crystal Shield never fires; it
+only adds its own small share of kills (about half a percent), which is read from its row in Battle Details.
+Expect: at a 231-turn standard battle, 161 turns if each further Wayne adds three quarters of the first, 165 if each
+adds less again, 151 if copies simply add (what the engine does today).
 This tells us: the rule for several Waynes, so the engine stops over-counting them.
-
-## Please confirm
-
-- Does minimart (or another account that can join Mr Garvey's encampment) have Wayne at level 4? If not, test 8E is
-  dropped.
 
 ---
 
@@ -222,11 +220,15 @@ tests"; the reports: `wos_sim/data/experiments/Lab tests for the eight open gaps
 
 ## Answers recorded
 
-- Colonel Müller, Alpaca and the whales can attack Mr Garvey's encampment. No test attacks a city.
+- Colonel Müller, Alpaca and the whales can attack the RTS headquarters. No test attacks a city.
 - An encampment or a building garrison may defend with no hero; a city may not.
-- Mr Garvey's encampment can hold exactly the troops a test names.
+- An encampment holds one character only. Every test with joiners, the standard battle included, has been fought in
+  the RTS headquarters (18 October); the reports of 9, 10 and 17 October that say "encampment" for those battles mean
+  the RTS headquarters.
+- A fourth character can join the RTS headquarters with 1 T1 Infantry (badge 6 or more) and Wayne at level 4
+  (18 October).
 - minimart does not have 2,000 plain T1 Infantry; Alpaca has at least 1,000 T1 Infantry, all with a badge.
-- Test 4 was fought with A A Ron's and TaMouThee's Waynes still in Mr Garvey's encampment (17 October).
+- Test 4 was fought with A A Ron's and TaMouThee's Waynes still in the RTS headquarters (17 October).
 - TaMouThee's Mia is level 3 (Bad Luck Streak: a 50 percent chance that the target takes 30 percent more damage).
 - No hero skills or hero gear changed on Mr Garvey since 9 October; the upgrade between 9 and 10 October was pets, and
   exactly which is unknown (10 October). Aisling's levels 1, 1 and 4 are on the 9 October report tooltips.
@@ -276,7 +278,8 @@ Also ingest test 8D from wos_sim/data/experiments/Lab tests for the eight open g
 Read every battle in full:
 1. Battle Overview: date-time, both players' names and coordinates, which side is the attacker (swords icon) and which
    the defender (shield icon), VICTORY or DEFEAT and whose mail it is, power loss, and per side Troops, Losses,
-   Injured, Lightly Injured, Survivors. Note whether the defender is a city, an encampment or a building.
+   Injured, Lightly Injured, Survivors. Note whether the defender is a city, an encampment or a building (every
+   battle with joiners is in the RTS headquarters, a building).
 2. Bonus Source (when shown): whose stats each side used.
 3. Troop comparison: every troop icon per side: class, tier (the "Lv" number), Fire Crystal badge number (none if no
    badge), count.
@@ -299,11 +302,11 @@ Per test, the numbers the analysis needs (check they are captured; if a screen i
 | 8D | turns; Aisling triggers and kills; Mia and her level; the Lancer's owner, tier and badge; defender injured = 0 | defender Gatot |
 | 1E | turns; the whale's single Marksman out; Müller's Injured, Lightly Injured, Survivors; every troop-skill row on the whale's side with Kills | defender Gatot (Müller's) |
 | 1F-1, 1F-2 | turns; Müller's Injured, Lightly Injured, Survivors; every troop-skill row on the whale's side with Triggered and Kills; attacker injured = 0 | attacker Gatot (the whale's) |
-| 1G-1, 1G-2, 1G-3 | turns; the whale's single Infantry out; defender injured = 0 (safety stop) | defender Gatot (Mr Garvey's) |
+| 1G-1, 1G-2, 1G-3 | turns; the whale's single Infantry out; defender injured = 0 (safety stop) | defender Gatot (Mr Garvey's, in the RTS headquarters) |
 | 1H-1, 1H-2, 1H-3 | turns; Müller's Injured, Lightly Injured, Survivors; every troop-skill row on the whale's side with Triggered and Kills; attacker injured = 0 | attacker Gatot (the whale's) |
 | 1I-1, 1I-2, 1I-3 | turns; the whale's single Lancer out; Müller's Injured, Lightly Injured, Survivors; every troop-skill row on the whale's side | defender Gatot (Müller's) |
 | 3D | turns; Aisling triggers and kills; Alpaca's 12 stat rows and her Gatot's hero level and skill levels; Alpaca's Gatot second-skill count; defender injured = 0 | defender Gatot (Mr Garvey's) |
-| 8E | turns; Aisling triggers and kills; every joiner hero and level; defender injured = 0 | defender Gatot |
+| 8E | turns; Aisling triggers and kills; every joiner hero and level; the fourth character's row opened (its Infantry's kills and badge); defender injured = 0 | defender Gatot |
 The two Bonus Overview screenshots (Alpaca, Colonel Müller) are not battles: transcribe every line into a README note.
 
 Check and flag (write each under suspicions, never fix silently):
