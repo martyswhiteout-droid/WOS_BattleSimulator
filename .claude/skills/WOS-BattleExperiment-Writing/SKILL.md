@@ -99,6 +99,11 @@ whale's one-troop march with Gatot attacking an encampment.
 
 ### Document order
 
+A follow-up round (round 2 and later) REWRITES the sheet: "To do" first (only what is still needed, with a session
+table), then "Done" with ONE result line per fought test and the recorded answers. Never leave a fought test's full
+table above the new requests: on 2026-10-18 Martin read the old round-1 tables as new requests ("why are you making me
+do Test 1, 2, 3 and 8 again?"). The full old tables live in the data folder's `sources/snapshots/test_sheet.md`.
+
 1. Title with version and date; one paragraph: the constraints this version follows.
 2. "Words used in this sheet": a two-column table defining every game word that is not obvious (Turns, Aisling kills,
    Badge, The five screens). Define a word once; never use a word that is not defined there or plain English.
