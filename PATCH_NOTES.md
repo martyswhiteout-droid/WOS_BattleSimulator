@@ -2,6 +2,64 @@
 
 Newest first. Engine changes carry their gate results (`py -m wos_sim.backtest` = G12, `py -m pytest wos_sim`, `py -m wos_sim.regression`).
 
+## 2026-10-20 -- Tiers above T10 fight on the T10 base and the MEASURED tier step, in both engines (round 3 of the gap tests); Wayne copies confirmed additive in production; round-3 labels in the lab engine
+
+**What the lab measured (2026-10-17 / 19; `wos_sim/data/experiments/Lab tests for the eight open gaps/` B00032-B00049;
+analysis `wos_sim/formula_research/gap_tests_round3_*.py`, each result checked by two independent verifiers; rules
+`GAME_RULES.md` §6v "Round 3 of the gap tests"; register rows 32-39).** Every tier above T10 adds about ×1.17-1.18 to
+how hard a troop hits AND to how hard it is to kill, in all three classes, where the displayed base stats (`troop_catalog`:
+the T11 Fire Crystal ladder, T12 = T11 + 3 on every stat) promise ×1.19-1.36. The one table both engines read is
+`wos_sim/tier_steps.py` (Infantry dealers MEASURED on 1C; the other ten cells SUPPORTED: the Marksman / Lancer cells rest
+on the lab engine's pooling rule C, the Infantry victim cells on Crystal Shield's small block; the alternative readings
+are recorded beside each value, and `tier_steps.CONDITION` names the two settling battles, tests 12 and 13 of
+`EXPERIMENT_GAP_TESTS_2026-10-12.md` version 12).
+
+**Lab engine (`lab_engine/`, 91832d0).** `Options.beyond_table` defaults to `"measured_steps"`: a stack above T10 takes
+the T10 base of its class and Fire Crystal level (`adapters.eff_above_table`), G_w(T) = G_w(10) / the dealer factor and
+G_l(T) = G_l(10) × the victim factor (`cells._step_cell`; statuses `measured_step` / `supported_step`, a SUPPORTED cell
+raises a flag, never an abstain); `"refuse"` and `"t10_standin"` stay as branches. Synthetic clocks reproduce every
+table ratio within 0.2 %; the 1C and 1G replays reproduce the measured STEPS (×1.172 / ×1.183 and ×1.179 / ×1.175) while
+the absolute T10 clocks stay off (1C ×1.15 fast, 1G ×2.1 slow: the T10 cells themselves, not the steps). Scoreboard
+[11c] on the 13 real battles: 5 of 13 called before and after. Labels only: Mia over three classes (8D-R ×1.328, 6-8 σ
+above the three-class coverage, reproduced by the engine only through rule C's side-size term sqrt(14/13): CONFOUNDED,
+OPEN, the settling battle = the standard garrison plus one Lancer with no joiner hero); Wayne copies additive by level,
+levels OPEN until two skill pages are read; rule C's normalisation OPEN; Gatot shield form MEASURED, size SUPPORTED
+(0.41-0.45 at level 2, 0.50 at level 3), growth OPEN; Crystal Gunpowder's re-roll on Volley disfavoured (2.9 σ), p
+unchanged. **Gatot S1** (Infantry Defense +x %) is MEASURED to sit OUTSIDE the panel (the hero block raises Attack and
+Defense by the same points), but applying it on the lab's full path moves every Gatot-led MuellerAlpaca replay away from
+its report (the frozen stage-6 cells were solved on Gatot-led instruments, so S1 is already inside them): the default
+keeps S1 absorbed (ADOPTED, `kits.py` rule, `heroes.GATOT_S1`); `adapters(..., gatot_s1=True)` is the branch (1C-1 clock
+×1.30 at level 5).
+
+**Production engine (5ef49a3, b10935b).** `construct.tier_base` gives every tier above T10 (half tiers included) the T10
+base of its Fire Crystal level; `troop_catalog.held_tier_power` holds the tier-power divisor at T10 (unheld it read 73 at
+T10.5 and 80 at T11 / T11.5 / T12; TIER_POWER[12] = 178 was never reached); `pvp_turn_engine._damage_for` (the one seam
+of every normal, troop-skill and hero-skill packet) multiplies each hit by the dealer's step and divides by the struck
+stack's step (`_tier_step`); `winprob._eff_index` follows. Tiers at or below T10 are byte-identical. Wayne skill 1:
+TRACED, each joiner copy is its own all-direct-damage skill def firing its own packets at turns 4, 8, ... and never
+enters the `_status_key` merge, so copies already ADD (2× / 3×, now pinned by tests); the scout's "one shared status"
+reading was wrong. Gatot S1 is applied on top of the panel (`_passive_mods` → `_apply_row_to_mods`), checked by a test.
+`test_api.test_amanda_omar_final_panel_general_path_no_longer_inverts_winner` is report-only (CLAUDE.md rule 2: a Type-2
+real battle; the engine now gives 0.01 where the lock wanted > 0.95).
+
+**The 13 real battles (report only; the real winner's share of 200 runs / the displayed win %), before → after:**
+T12_01 95.5 → 80.5 / 50.0; T12_02 100 → 91.5 / 57.4 → 54.4; T12_03 25 → 8 / 33.8 → 30.9; T12_04 0 → 1 / 50.0; T12_05 0 →
+0 / 57.4 (IMPOSSIBLE); RAW_01 33.5 → 33.5 / 50.0; RAW_02 78.5 → 80.5 / 63.2; RAW_03 0 → 0.5 / 20.6 → 20.9 (CONFIDENT-WRONG
+stays); RAW_04 3 → 8.5 / 51.5; RAW_05 0 → 0.5 / 57.4; RAW_06 100 → 97.5 / 50.0; RAW_07 59 → 72.5 / 57.4; RAW_08 92.5 →
+83.5 / 54.4 → 51.5. IMPOSSIBLE battles 4 → 1. Coin-flip flags unchanged.
+
+**Known gaps left (recorded, not changed).** Production applies Wayne at 0.15 of an attack per firing (the catalog's
+100 % × the fitted `K_skill` 0.15) where the lab measured about 0.80 for a level-4 copy; `winprob._fold_amount` still
+credits Wayne copies once while the engine adds them; `kernel._strength_index` (the static part of the near-even probe
+behind the coin-flip flag) does not carry the tier steps (CLAUDE.md rule 4 territory); the tier steps were measured at
+Fire Crystal 10 and are applied at every Fire Crystal level (ASSUMED); production joiners carry no skill level, so every
+Wayne copy is catalog level 5.
+
+**Gates on the merged tree (77c2a16).** `py -m wos_sim.backtest` PASS, ratchet 39 / 39, 0 improved, 0 dropped;
+`py -m wos_sim.regression` ALL GREEN (report line A1:A A2:A A3:D A4:D A5:A); `stage6_validate` byte-identical (11 PASS,
+the standing D6 / W6 FAILs); the new and updated test files 103 passed; full `py -m pytest -q` 1579 passed, 7 skipped, 21 xfailed, 400
+subtests.
+
 ## 2026-10-18 -- Production engine: four measured rules (no role term; the Gatot / Elif shield has no stat effect at army size; the 1,500-turn cap goes to the defender; Mia / Flora curse the struck class for the rest of the turn)
 
 **The production army engine changed** (`wos_sim/pvp_turn_engine.py`, engine `turn`, reached through
