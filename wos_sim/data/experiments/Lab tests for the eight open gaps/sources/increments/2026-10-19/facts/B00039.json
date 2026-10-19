@@ -1,0 +1,280 @@
+{
+  "report_id": "B00039",
+  "collector_title": "Test 1G Battle1",
+  "test_id": "1G-1",
+  "change": "FC10_T10Inf_One_Whale_NoHero_vs_Standard_RTS_HQ_Garrison",
+  "date": "2026-10-19 18:01:39",
+  "left_role": "attacker",
+  "left_result": "defeat",
+  "defender_kind": "garrison",
+  "overview_source": "S0001.png",
+  "stats_source": "S0002.png",
+  "left": {
+    "name": "[RFJ]童虎Marty 191",
+    "state": null,
+    "alliance": "RFJ",
+    "coords": "X:769 Y:478",
+    "power_loss": -121,
+    "troops": 1,
+    "losses": 0,
+    "injured": 1,
+    "lightly_injured": 0,
+    "survivors": 0,
+    "kills": null,
+    "stats": {
+      "Infantry": {
+        "Attack": 1597.4,
+        "Defense": 1663.9,
+        "Lethality": 1536.4,
+        "Health": 1593.2
+      },
+      "Lancer": {
+        "Attack": 1461.4,
+        "Defense": 1444.9,
+        "Lethality": 1456,
+        "Health": 1417.3
+      },
+      "Marksman": {
+        "Attack": 1461.9,
+        "Defense": 1453.4,
+        "Lethality": 1507.7,
+        "Health": 1451
+      }
+    },
+    "groups": [
+      {
+        "class": "Infantry",
+        "tier": 10,
+        "fc": 10,
+        "count": 1,
+        "display": "Lv.10.0",
+        "player": "[RFJ]童虎Marty 191",
+        "source": "S0002.png",
+        "level_basis": "Independently visually reviewed class icon, printed Lv tier, FC badge and count in this report."
+      }
+    ],
+    "heroes": [],
+    "participants": [],
+    "specials": []
+  },
+  "right": {
+    "name": "[RTS]Mr Garvey",
+    "state": null,
+    "alliance": "RTS",
+    "coords": "X:765 Y:485",
+    "power_loss": 0,
+    "troops": 13,
+    "losses": 0,
+    "injured": 0,
+    "lightly_injured": 0,
+    "survivors": 13,
+    "kills": null,
+    "stats": {
+      "Infantry": {
+        "Attack": 1243,
+        "Defense": 1251.5,
+        "Lethality": 409.8,
+        "Health": 373.3
+      },
+      "Lancer": {
+        "Attack": 640.7,
+        "Defense": 585.6,
+        "Lethality": 434.5,
+        "Health": 410.3
+      },
+      "Marksman": {
+        "Attack": 1699,
+        "Defense": 1683.1,
+        "Lethality": 621.1,
+        "Health": 548.9
+      }
+    },
+    "groups": [
+      {
+        "class": "Infantry",
+        "tier": 1,
+        "fc": 8,
+        "count": 1,
+        "display": "Lv.1.0",
+        "player": "[RTS]Mr Garvey",
+        "source": "snapshots/test_sheet_v11.md",
+        "level_basis": "Explicit standard-garrison roster and Test 1G table in v11 sheet. S0002.png independently shows 3 total T1 Infantry with aggregate badge 6, not three FC6 troops; no individual row is expanded."
+      },
+      {
+        "class": "Infantry",
+        "tier": 1,
+        "fc": 6,
+        "count": 1,
+        "display": "Lv.1.0",
+        "player": "A A Ron",
+        "source": "snapshots/test_sheet_v11.md",
+        "level_basis": "Explicit standard-garrison roster and Test 1G table in v11 sheet; aggregate S0002.png cannot resolve each participant's badge."
+      },
+      {
+        "class": "Infantry",
+        "tier": 1,
+        "fc": 5,
+        "count": 1,
+        "display": "Lv.1.0",
+        "player": "TaMouThee",
+        "source": "snapshots/test_sheet_v11.md",
+        "level_basis": "Explicit standard-garrison roster and Test 1G table in v11 sheet; aggregate S0002.png cannot resolve each participant's badge."
+      },
+      {
+        "class": "Marksman",
+        "tier": 5,
+        "fc": 0,
+        "count": 10,
+        "display": "Lv.5.0",
+        "player": "minimart",
+        "source": "S0002.png",
+        "level_basis": "Visible ordinary T5 Marksman icon, no FC badge, count 10. Owner minimart comes from the explicit v11 standard-garrison roster; participant rows are not captured."
+      }
+    ],
+    "heroes": [
+      {
+        "class": "Infantry",
+        "name": "Gatot",
+        "hero_level": 80,
+        "generation_display": "S8",
+        "stars": 5,
+        "source": "S0004.png",
+        "skills": [
+          {
+            "slot": 1,
+            "level": 5,
+            "level_source": "Explicit Test 1G table and Answers recorded in sources/snapshots/test_sheet_v11.md: Mr Garvey Gatot 5/5/5 and Aisling 1/1/4; no skill-level tooltip in this manifest.",
+            "triggers": 1,
+            "kills": 0,
+            "source": "S0004.png"
+          },
+          {
+            "slot": 2,
+            "level": 5,
+            "level_source": "Explicit Test 1G table and Answers recorded in sources/snapshots/test_sheet_v11.md: Mr Garvey Gatot 5/5/5 and Aisling 1/1/4; no skill-level tooltip in this manifest.",
+            "triggers": 122,
+            "kills": 0,
+            "source": "S0004.png"
+          },
+          {
+            "slot": 3,
+            "level": 5,
+            "level_source": "Explicit Test 1G table and Answers recorded in sources/snapshots/test_sheet_v11.md: Mr Garvey Gatot 5/5/5 and Aisling 1/1/4; no skill-level tooltip in this manifest.",
+            "triggers": 1,
+            "kills": 0,
+            "source": "S0004.png"
+          }
+        ]
+      },
+      {
+        "class": "Marksman",
+        "name": "Aisling",
+        "hero_level": 80,
+        "generation_display": "S16",
+        "stars": null,
+        "source": "S0004.png",
+        "skills": [
+          {
+            "slot": 1,
+            "level": 1,
+            "level_source": "Explicit Test 1G table and Answers recorded in sources/snapshots/test_sheet_v11.md: Mr Garvey Gatot 5/5/5 and Aisling 1/1/4; no skill-level tooltip in this manifest.",
+            "triggers": 1,
+            "kills": 0,
+            "source": "S0004.png"
+          },
+          {
+            "slot": 2,
+            "level": 1,
+            "level_source": "Explicit Test 1G table and Answers recorded in sources/snapshots/test_sheet_v11.md: Mr Garvey Gatot 5/5/5 and Aisling 1/1/4; no skill-level tooltip in this manifest.",
+            "triggers": 40,
+            "kills": 0,
+            "source": "S0004.png"
+          },
+          {
+            "slot": 3,
+            "level": 4,
+            "level_source": "Explicit Test 1G table and Answers recorded in sources/snapshots/test_sheet_v11.md: Mr Garvey Gatot 5/5/5 and Aisling 1/1/4; no skill-level tooltip in this manifest.",
+            "triggers": 40,
+            "kills": 0,
+            "source": "S0004.png"
+          }
+        ]
+      }
+    ],
+    "participants": [],
+    "specials": []
+  },
+  "clock_side": "right",
+  "clock_turns": 122,
+  "troop_skill_rows": [
+    {
+      "side": "left",
+      "class": "Infantry",
+      "name": "Crystal Shield II",
+      "triggers": 105,
+      "kills": 0,
+      "source": "S0004.png",
+      "row_position": 1,
+      "identification_basis": "Visible icon matched against local wos_sim/data/skill_display/troop_skills.json and prototype/assets/troop_skills; distinct from the hero's three skill rows."
+    },
+    {
+      "side": "right",
+      "class": "Infantry",
+      "name": "Crystal Shield II",
+      "triggers": 54,
+      "kills": 0,
+      "source": "S0004.png",
+      "row_position": 4,
+      "identification_basis": "Visible icon matched against local wos_sim/data/skill_display/troop_skills.json and prototype/assets/troop_skills; distinct from the hero's three skill rows."
+    }
+  ],
+  "joiners": [],
+  "stats_sources": {
+    "left": {
+      "player": "[RFJ]童虎Marty 191",
+      "source": "S0001.png",
+      "basis": "Matching Bonus Source and overview portraits; Bonus Source caption clipped."
+    },
+    "right": {
+      "player": "[RTS]Mr Garvey",
+      "source": "S0001.png",
+      "basis": "Matching Bonus Source and overview portraits; Bonus Source caption clipped. Garrison captain is not replaced by another player's stats."
+    }
+  },
+  "missing": [
+    "left.state (not shown)",
+    "right.state (not shown)",
+    "same_day_standard_reference (owner confirms none is available; Flag missing reference)",
+    "joiner_hero_list (none planned in this test; no independent joiner-list screen)",
+    "left.participants (Battle Details participant section not captured)",
+    "left.kills (no complete readable side/participant kill total)",
+    "right.kills (no side/participant kill total shown)",
+    "right.participants (all four garrison headers and individual troop rows absent)",
+    "left.specials (Notes on Special Bonuses popup not captured)",
+    "right.specials (Notes on Special Bonuses popup not captured)",
+    "right.heroes[1].stars (Aisling star strip not sufficiently clear for exact count)",
+    "right.groups individual FC/count confirmation (FC8/6/5 split and owners are explicit sheet context; individual rows not captured)"
+  ],
+  "flags": [
+    "MISSING_REFERENCE: owner confirms no same-day standard is available. Do not treat the historical 17 October 2026 standard as a current-day reference.",
+    "S0002.png and S0003.png are byte-identical stat-panel captures, not a special-bonus popup.",
+    "The 24 printed stat values repeat across B00039/B00040/B00041; each panel was independently checked. Troop tier, power loss and counters are distinct.",
+    "The right comparison panel's FC6 icon is an aggregate display for 3 Infantry; preserve the sheet's FC8/FC6/FC5 individual garrison composition.",
+    "Special-bonus popup and complete garrison participant details are missing; empty arrays do not prove no bonuses or no participants."
+  ],
+  "notes": [
+    "All current-manifest screenshots were individually visually reviewed, with local RapidOCR as supporting evidence. Every one of the 24 stat values was independently read for this report; repeated arrays were not inferred from another battle.",
+    "Battle date-time is the printed Local Time on S0001.png, not collector creation time. Crossed swords on the left and shield on the right establish attacker/defender; the result banner belongs to the left owner.",
+    "Printed dashes in visible skill Kills columns are recorded as 0. Side kills are not inferred from the opponent's casualties.",
+    "S8 and S16 are generation labels, never star counts. Skill levels with a sheet source are context, not screenshot tooltip readings.",
+    "Type 2: chance-based Crystal troop skills are present; this report is not a deterministic exact-fit calibration target.",
+    "No same-day standard exists for comparison, per owner clarification received during transcription. The sheet's historical standard is dated 17 October 2026 and is not today's reference.",
+    "Defender is Mr Garvey's RTS headquarters garrison under the explicit v11 Test 1G setup and owner instruction, not a single-player encampment. No defender injuries: safety-stop condition is not triggered.",
+    "The whale's Infantry Hero and Marksman Hero slots are visibly Vacant. Garvey has Gatot and Aisling; Aisling kills are printed dashes even though her second and third skills trigger.",
+    "Aisling second/third triggers 40/40 equal floor(122/3).",
+    "Five blue stars are visible on Garvey's Gatot card/remaining strip; Aisling's exact stars are left null. Lancer hero block is not separately captured; no Lancer is deployed in the troop comparison.",
+    "The garrison's explicit sheet troop roster is preserved in groups; it is not fabricated into observed participant headers. Joiner heroes are not planned, but their independent list is uncaptured.",
+    "Specials are empty because the popup is absent, not because this battle is known to have no special bonuses."
+  ],
+  "reviewed": true
+}

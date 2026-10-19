@@ -1,0 +1,8 @@
+{
+  "source": "Direct human replies in this Codex chat on 2026-10-19",
+  "parallel_subagents_authorized": true,
+  "missing_same_day_reference": "Flag missing reference",
+  "B00049_JayKwalynn_Infantry_FC_badge": 8,
+  "FC_answer_quote": "8",
+  "evidence_policy": "FC8 is explicitly user-provided context. Expanded screenshot row remains cropped and is not invented."
+}

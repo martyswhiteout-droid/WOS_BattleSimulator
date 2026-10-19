@@ -1,0 +1,330 @@
+{
+  "report_id": "B00037",
+  "collector_title": "Test 1F Battle2",
+  "test_id": "1F-2",
+  "change": "FC10_T12InfPlusT11MM_Gatot555_vs_5000_T1Inf_NoHero",
+  "date": "2026-10-19 17:57:59",
+  "left_role": "attacker",
+  "left_result": "victory",
+  "defender_kind": "encampment",
+  "overview_source": "S0001.png",
+  "stats_source": "S0002.png",
+  "left": {
+    "name": "[RFJ]童虎Marty 191",
+    "state": null,
+    "alliance": "RFJ",
+    "coords": "X:769 Y:478",
+    "power_loss": 0,
+    "troops": 2,
+    "losses": 0,
+    "injured": 0,
+    "lightly_injured": 0,
+    "survivors": 2,
+    "kills": null,
+    "stats": {
+      "Infantry": {
+        "Attack": 2378.0,
+        "Defense": 2444.5,
+        "Lethality": 1734.7,
+        "Health": 1791.5
+      },
+      "Lancer": {
+        "Attack": 1461.4,
+        "Defense": 1444.9,
+        "Lethality": 1456.0,
+        "Health": 1417.3
+      },
+      "Marksman": {
+        "Attack": 1461.9,
+        "Defense": 1453.4,
+        "Lethality": 1507.7,
+        "Health": 1451.0
+      }
+    },
+    "groups": [
+      {
+        "class": "Infantry",
+        "tier": 12,
+        "fc": 10,
+        "count": 1,
+        "display": "Lv.12.0",
+        "player": "[RFJ]童虎Marty 191",
+        "source": "S0002.png",
+        "level_basis": "Visually read Infantry icon, Lv.12.0, Fire Crystal badge 10 and count 1; lower Lv.3 icon is a skill level, not troop FC."
+      },
+      {
+        "class": "Marksman",
+        "tier": 11,
+        "fc": 10,
+        "count": 1,
+        "display": "Lv.11.0",
+        "player": "[RFJ]童虎Marty 191",
+        "source": "S0002.png",
+        "level_basis": "Visually read Marksman icon, Lv.11.0, Fire Crystal badge 10 and count 1; FC10 also explicit in v11 sheet."
+      }
+    ],
+    "heroes": [
+      {
+        "class": "Infantry",
+        "name": "Gatot",
+        "hero_level": 80,
+        "generation_display": "S8",
+        "stars": 5,
+        "source": "S0004.png",
+        "skills": [
+          {
+            "slot": 1,
+            "level": 5,
+            "level_source": "sources/snapshots/test_sheet_v11.md, Test 1F: whale Gatot 5/5/5; explicit sheet context, not a captured tooltip",
+            "triggers": 1,
+            "kills": 0,
+            "source": "S0004.png"
+          },
+          {
+            "slot": 2,
+            "level": 5,
+            "level_source": "sources/snapshots/test_sheet_v11.md, Test 1F: whale Gatot 5/5/5; explicit sheet context, not a captured tooltip",
+            "triggers": 216,
+            "kills": 0,
+            "source": "S0004.png"
+          },
+          {
+            "slot": 3,
+            "level": 5,
+            "level_source": "sources/snapshots/test_sheet_v11.md, Test 1F: whale Gatot 5/5/5; explicit sheet context, not a captured tooltip",
+            "triggers": 1,
+            "kills": 0,
+            "source": "S0004.png"
+          }
+        ]
+      }
+    ],
+    "participants": [],
+    "specials": [
+      {
+        "label": "Appointment-based Troop's Attack",
+        "value": 7.5,
+        "source_kind": "appointment",
+        "stat": "Attack",
+        "applies_to": "own",
+        "source": "S0003.png",
+        "source_basis": "Visible popup label and left column +7.50%."
+      },
+      {
+        "label": "Appointment-based Troop's Defense",
+        "value": 7.5,
+        "source_kind": "appointment",
+        "stat": "Defense",
+        "applies_to": "own",
+        "source": "S0003.png",
+        "source_basis": "Visible popup label and left column +7.50%."
+      },
+      {
+        "label": "Appointment-based Troop's Lethality",
+        "value": 7.5,
+        "source_kind": "appointment",
+        "stat": "Lethality",
+        "applies_to": "own",
+        "source": "S0003.png",
+        "source_basis": "Visible popup label and left column +7.50%."
+      },
+      {
+        "label": "Appointment-based Troop's Health",
+        "value": 7.5,
+        "source_kind": "appointment",
+        "stat": "Health",
+        "applies_to": "own",
+        "source": "S0003.png",
+        "source_basis": "Visible popup label and left column +7.50%."
+      },
+      {
+        "label": "Enemy Lethality Penalty (Expert Skill)",
+        "value": -1.5,
+        "source_kind": null,
+        "stat": "Lethality",
+        "applies_to": "enemy",
+        "source": "S0003.png",
+        "source_basis": "Visible left column -1.50%; generic Expert Skill label does not identify the expert or a canonical source kind."
+      }
+    ],
+    "t12_skill_levels": {
+      "indomitable_wall": 3,
+      "meridian_phalanx": null,
+      "starfire": null
+    }
+  },
+  "right": {
+    "name": "[Lab]Colonel Müller",
+    "state": null,
+    "alliance": "Lab",
+    "coords": "X:768 Y:487",
+    "power_loss": -5250,
+    "troops": 5000,
+    "losses": 0,
+    "injured": 1750,
+    "lightly_injured": 3250,
+    "survivors": 0,
+    "kills": null,
+    "stats": {
+      "Infantry": {
+        "Attack": 189.1,
+        "Defense": 189.7,
+        "Lethality": 118.7,
+        "Health": 110.7
+      },
+      "Lancer": {
+        "Attack": 189.1,
+        "Defense": 179.2,
+        "Lethality": 112.1,
+        "Health": 104.6
+      },
+      "Marksman": {
+        "Attack": 189.1,
+        "Defense": 184.2,
+        "Lethality": 127.7,
+        "Health": 124.6
+      }
+    },
+    "groups": [
+      {
+        "class": "Infantry",
+        "tier": 1,
+        "fc": 0,
+        "count": 5000,
+        "display": "Lv.1.0",
+        "player": "[Lab]Colonel Müller",
+        "source": "S0002.png",
+        "level_basis": "Visually read Infantry icon, Lv.1.0 and 5,000; no Fire Crystal badge."
+      }
+    ],
+    "heroes": [],
+    "participants": [],
+    "specials": [
+      {
+        "label": "Appointment-based Troop's Attack",
+        "value": 0.0,
+        "source_kind": "appointment",
+        "stat": "Attack",
+        "applies_to": "own",
+        "source": "S0003.png",
+        "source_basis": "Visible popup label and right column +0.00%."
+      },
+      {
+        "label": "Appointment-based Troop's Defense",
+        "value": 0.0,
+        "source_kind": "appointment",
+        "stat": "Defense",
+        "applies_to": "own",
+        "source": "S0003.png",
+        "source_basis": "Visible popup label and right column +0.00%."
+      },
+      {
+        "label": "Appointment-based Troop's Lethality",
+        "value": 0.0,
+        "source_kind": "appointment",
+        "stat": "Lethality",
+        "applies_to": "own",
+        "source": "S0003.png",
+        "source_basis": "Visible popup label and right column +0.00%."
+      },
+      {
+        "label": "Appointment-based Troop's Health",
+        "value": 0.0,
+        "source_kind": "appointment",
+        "stat": "Health",
+        "applies_to": "own",
+        "source": "S0003.png",
+        "source_basis": "Visible popup label and right column +0.00%."
+      },
+      {
+        "label": "Enemy Lethality Penalty (Expert Skill)",
+        "value": 0.0,
+        "source_kind": null,
+        "stat": "Lethality",
+        "applies_to": "enemy",
+        "source": "S0003.png",
+        "source_basis": "Visible right column -0.00%; generic Expert Skill label does not identify the expert or a canonical source kind."
+      }
+    ]
+  },
+  "clock_side": "left",
+  "clock_turns": 216,
+  "troop_skill_rows": [
+    {
+      "side": "left",
+      "class": "Infantry",
+      "name": "Crystal Shield II",
+      "triggers": 85,
+      "kills": 0,
+      "source": "S0004.png",
+      "row_position": 4,
+      "identification_basis": "Visible icon matched to local prototype/assets/troop_skills/crystal_shield.png; FC10 and wos_sim/troop_catalog.py establish II. This is below Gatot's three hero skills."
+    },
+    {
+      "side": "left",
+      "class": "Infantry",
+      "name": "Indomitable Wall",
+      "triggers": 1,
+      "kills": 0,
+      "source": "S0004.png",
+      "row_position": 5,
+      "identification_basis": "Visible red gate icon matched to local prototype/assets/troop_skills/indomitable_wall.png and local troop skill catalog; S0002 shows its Lv.3 icon."
+    },
+    {
+      "side": "left",
+      "class": "Marksman",
+      "name": "Volley",
+      "triggers": 18,
+      "kills": 0,
+      "source": "S0004.png",
+      "row_position": 1,
+      "identification_basis": "Visible icon matched to local prototype/assets/troop_skills/volley.png and local troop skill catalog; row under Vacant Marksman, not a hero skill."
+    },
+    {
+      "side": "left",
+      "class": "Marksman",
+      "name": "Crystal Gunpowder II",
+      "triggers": 65,
+      "kills": 259,
+      "source": "S0004.png",
+      "row_position": 2,
+      "identification_basis": "Visible icon matched to local prototype/assets/troop_skills/crystal_gunpowder.png; II from FC10 badge and wos_sim/troop_catalog.py FC5 unlock."
+    }
+  ],
+  "joiners": [],
+  "stats_sources": {
+    "left": {
+      "player": "[RFJ]童虎Marty 191",
+      "source": "S0001.png",
+      "basis": "Our Bonus Source portrait matches the named left overview owner; source caption itself is cropped."
+    },
+    "right": {
+      "player": "[Lab]Colonel Müller",
+      "source": "S0001.png",
+      "basis": "Enemy Bonus Source portrait matches the named right overview player; source caption itself is cropped."
+    }
+  },
+  "missing": [
+    "left.state; right.state (no explicit state identifiers)",
+    "left.kills; right.kills (no participant totals captured; not inferred from injuries)",
+    "left.participants; right.participants (no headers or expanded class rows captured)",
+    "joiners (none specified by sheet; no captured joiner roster independently proves absence)",
+    "same-day standard battle reference (owner confirms unavailable; flag missing reference)"
+  ],
+  "flags": [
+    "Missing reference: owner confirms no same-day standard battle is available. Do not substitute an older panel or claim session-standard stat verification.",
+    "B00036/B00037/B00038 have identical overview casualty totals and all 24 stat values; independently visually verified. Distinct timestamps, Marksman tiers and skill counters show distinct battles."
+  ],
+  "notes": [
+    "Every current-manifest source visually inspected: S0001.png, S0002.png, S0003.png, S0004.png. Local OCR supports, but does not replace, visual review; all 24 stats independently read for this battle.",
+    "Left swords identify the whale as attacker; right shield identifies Mueller as defender. VICTORY belongs to the left mail owner. Map viewport X:766 Y:480 is not a player coordinate.",
+    "Defender is Mueller's single-character encampment; normal attack is explicit v11 Test 1F context, not a rally inference. No joiners are planned.",
+    "Whale Gatot is Lv80, S8 generation, five visibly filled stars; skills 5/5/5 are explicit v11 context. Right Infantry and both Marksman hero slots visibly Vacant. Lancer hero cards are not shown; none specified by sheet.",
+    "Gatot has exactly three hero skill rows. Subsequent Infantry rows are Crystal Shield and Indomitable Wall. All printed Kills dashes normalize to zero; Gunpowder alone prints 259 kills.",
+    "T12 Infantry Indomitable Wall Lv.3 is printed under its troop icon in S0002; other T12 skill-level nulls are inapplicable to the absent classes. Triggered 1 is one activation, not turns or ramp stacks.",
+    "Attacker Injured 0 and both troops survive: safety gate passes. Mueller Injured 1750 / Lightly Injured 3250 / Survivors 0. Side casualty identities balance; no side kills totals are inferred.",
+    "Popup shows five rows for each side, including explicit zeros. Generic Expert Skill is not assigned a guessed source kind or expert identity. No claim that an absent widget row proves absence of a widget.",
+    "Type 2: FC10 Crystal Shield and Marksman Volley/Gunpowder are chance skills."
+  ],
+  "reviewed": true
+}

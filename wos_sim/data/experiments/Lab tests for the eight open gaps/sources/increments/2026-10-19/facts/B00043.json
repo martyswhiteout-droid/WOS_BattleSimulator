@@ -1,0 +1,335 @@
+{
+  "report_id": "B00043",
+  "collector_title": "Test 1H Battle2",
+  "test_id": "1H-2",
+  "change": "FC10_T12Inf_Plus_T11Lancer_Gatot555_NormalAttack_vs_5000_T1Inf",
+  "date": "2026-10-19 18:10:37",
+  "left_role": "attacker",
+  "left_result": "victory",
+  "defender_kind": "encampment",
+  "overview_source": "S0001.png",
+  "stats_source": "S0002.png",
+  "left": {
+    "name": "[RFJ]童虎Marty 191",
+    "state": null,
+    "alliance": "RFJ",
+    "coords": "X:769 Y:478",
+    "power_loss": 0,
+    "troops": 2,
+    "losses": 0,
+    "injured": 0,
+    "lightly_injured": 0,
+    "survivors": 2,
+    "kills": null,
+    "stats": {
+      "Infantry": {
+        "Attack": 2378,
+        "Defense": 2444.5,
+        "Lethality": 1734.7,
+        "Health": 1791.5
+      },
+      "Lancer": {
+        "Attack": 1461.4,
+        "Defense": 1444.9,
+        "Lethality": 1456,
+        "Health": 1417.3
+      },
+      "Marksman": {
+        "Attack": 1461.9,
+        "Defense": 1453.4,
+        "Lethality": 1507.7,
+        "Health": 1451
+      }
+    },
+    "groups": [
+      {
+        "class": "Infantry",
+        "tier": 12,
+        "fc": 10,
+        "count": 1,
+        "display": "Lv.12.0",
+        "player": "[RFJ]童虎Marty 191",
+        "source": "S0002.png",
+        "level_basis": "Independently visually reviewed class icon, printed Lv tier, FC badge and count in this report."
+      },
+      {
+        "class": "Lancer",
+        "tier": 11,
+        "fc": 10,
+        "count": 1,
+        "display": "Lv.11.0",
+        "player": "[RFJ]童虎Marty 191",
+        "source": "S0002.png",
+        "level_basis": "Independently visually reviewed class icon, printed Lv tier, FC badge and count in this report."
+      }
+    ],
+    "heroes": [
+      {
+        "class": "Infantry",
+        "name": "Gatot",
+        "hero_level": 80,
+        "generation_display": "S8",
+        "stars": 5,
+        "source": "S0004.png",
+        "skills": [
+          {
+            "slot": 1,
+            "level": 5,
+            "level_source": "Explicit Test 1H table in sources/snapshots/test_sheet_v11.md: whale Gatot 5/5/5; no skill-level tooltip in this manifest.",
+            "triggers": 1,
+            "kills": 0,
+            "source": "S0004.png"
+          },
+          {
+            "slot": 2,
+            "level": 5,
+            "level_source": "Explicit Test 1H table in sources/snapshots/test_sheet_v11.md: whale Gatot 5/5/5; no skill-level tooltip in this manifest.",
+            "triggers": 334,
+            "kills": 0,
+            "source": "S0004.png"
+          },
+          {
+            "slot": 3,
+            "level": 5,
+            "level_source": "Explicit Test 1H table in sources/snapshots/test_sheet_v11.md: whale Gatot 5/5/5; no skill-level tooltip in this manifest.",
+            "triggers": 1,
+            "kills": 0,
+            "source": "S0004.png"
+          }
+        ]
+      }
+    ],
+    "participants": [],
+    "specials": [
+      {
+        "label": "Appointment-based Troop's Attack",
+        "value": 7.5,
+        "source_kind": "appointment",
+        "stat": "Attack",
+        "applies_to": "own",
+        "source": "S0003.png",
+        "source_basis": "Independently read visible popup label and this side's printed value; generic Expert Skill does not identify a specific expert."
+      },
+      {
+        "label": "Appointment-based Troop's Defense",
+        "value": 7.5,
+        "source_kind": "appointment",
+        "stat": "Defense",
+        "applies_to": "own",
+        "source": "S0003.png",
+        "source_basis": "Independently read visible popup label and this side's printed value; generic Expert Skill does not identify a specific expert."
+      },
+      {
+        "label": "Appointment-based Troop's Lethality",
+        "value": 7.5,
+        "source_kind": "appointment",
+        "stat": "Lethality",
+        "applies_to": "own",
+        "source": "S0003.png",
+        "source_basis": "Independently read visible popup label and this side's printed value; generic Expert Skill does not identify a specific expert."
+      },
+      {
+        "label": "Appointment-based Troop's Health",
+        "value": 7.5,
+        "source_kind": "appointment",
+        "stat": "Health",
+        "applies_to": "own",
+        "source": "S0003.png",
+        "source_basis": "Independently read visible popup label and this side's printed value; generic Expert Skill does not identify a specific expert."
+      },
+      {
+        "label": "Enemy Lethality Penalty (Expert Skill)",
+        "value": -1.5,
+        "source_kind": null,
+        "stat": "Lethality",
+        "applies_to": "enemy",
+        "source": "S0003.png",
+        "source_basis": "Independently read visible popup label and this side's printed value; generic Expert Skill does not identify a specific expert."
+      }
+    ],
+    "t12_skill_levels": {
+      "indomitable_wall": 3
+    }
+  },
+  "right": {
+    "name": "[Lab]Colonel Müller",
+    "state": null,
+    "alliance": "Lab",
+    "coords": "X:768 Y:487",
+    "power_loss": -5250,
+    "troops": 5000,
+    "losses": 0,
+    "injured": 1750,
+    "lightly_injured": 3250,
+    "survivors": 0,
+    "kills": null,
+    "stats": {
+      "Infantry": {
+        "Attack": 189.1,
+        "Defense": 189.7,
+        "Lethality": 118.7,
+        "Health": 110.7
+      },
+      "Lancer": {
+        "Attack": 189.1,
+        "Defense": 179.2,
+        "Lethality": 112.1,
+        "Health": 104.6
+      },
+      "Marksman": {
+        "Attack": 189.1,
+        "Defense": 184.2,
+        "Lethality": 127.7,
+        "Health": 124.6
+      }
+    },
+    "groups": [
+      {
+        "class": "Infantry",
+        "tier": 1,
+        "fc": 0,
+        "count": 5000,
+        "display": "Lv.1.0",
+        "player": "[Lab]Colonel Müller",
+        "source": "S0002.png",
+        "level_basis": "Independently visually reviewed class icon, printed Lv tier, FC badge and count in this report."
+      }
+    ],
+    "heroes": [],
+    "participants": [],
+    "specials": [
+      {
+        "label": "Appointment-based Troop's Attack",
+        "value": 0,
+        "source_kind": "appointment",
+        "stat": "Attack",
+        "applies_to": "own",
+        "source": "S0003.png",
+        "source_basis": "Independently read visible popup label and this side's printed value; generic Expert Skill does not identify a specific expert."
+      },
+      {
+        "label": "Appointment-based Troop's Defense",
+        "value": 0,
+        "source_kind": "appointment",
+        "stat": "Defense",
+        "applies_to": "own",
+        "source": "S0003.png",
+        "source_basis": "Independently read visible popup label and this side's printed value; generic Expert Skill does not identify a specific expert."
+      },
+      {
+        "label": "Appointment-based Troop's Lethality",
+        "value": 0,
+        "source_kind": "appointment",
+        "stat": "Lethality",
+        "applies_to": "own",
+        "source": "S0003.png",
+        "source_basis": "Independently read visible popup label and this side's printed value; generic Expert Skill does not identify a specific expert."
+      },
+      {
+        "label": "Appointment-based Troop's Health",
+        "value": 0,
+        "source_kind": "appointment",
+        "stat": "Health",
+        "applies_to": "own",
+        "source": "S0003.png",
+        "source_basis": "Independently read visible popup label and this side's printed value; generic Expert Skill does not identify a specific expert."
+      },
+      {
+        "label": "Enemy Lethality Penalty (Expert Skill)",
+        "value": 0,
+        "source_kind": null,
+        "stat": "Lethality",
+        "applies_to": "enemy",
+        "source": "S0003.png",
+        "source_basis": "Independently read visible popup label and this side's printed value; generic Expert Skill does not identify a specific expert."
+      }
+    ]
+  },
+  "clock_side": "left",
+  "clock_turns": 334,
+  "troop_skill_rows": [
+    {
+      "side": "left",
+      "class": "Infantry",
+      "name": "Crystal Shield II",
+      "triggers": 139,
+      "kills": 0,
+      "source": "S0004.png",
+      "row_position": 4,
+      "identification_basis": "Visible icon matched against local wos_sim/data/skill_display/troop_skills.json and prototype/assets/troop_skills; distinct from the hero's three skill rows."
+    },
+    {
+      "side": "left",
+      "class": "Infantry",
+      "name": "Indomitable Wall",
+      "triggers": 1,
+      "kills": 0,
+      "source": "S0004.png",
+      "row_position": 5,
+      "identification_basis": "Visible icon matched against local wos_sim/data/skill_display/troop_skills.json and prototype/assets/troop_skills; distinct from the hero's three skill rows."
+    },
+    {
+      "side": "left",
+      "class": "Lancer",
+      "name": "Ambusher",
+      "triggers": 61,
+      "kills": 0,
+      "source": "S0004.png",
+      "row_position": 1,
+      "identification_basis": "Visible icon matched against local wos_sim/data/skill_display/troop_skills.json and prototype/assets/troop_skills; distinct from the hero's three skill rows."
+    },
+    {
+      "side": "left",
+      "class": "Lancer",
+      "name": "Crystal Lance II",
+      "triggers": 46,
+      "kills": 129,
+      "source": "S0004.png",
+      "row_position": 2,
+      "identification_basis": "Visible icon matched against local wos_sim/data/skill_display/troop_skills.json and prototype/assets/troop_skills; distinct from the hero's three skill rows."
+    }
+  ],
+  "joiners": [],
+  "stats_sources": {
+    "left": {
+      "player": "[RFJ]童虎Marty 191",
+      "source": "S0001.png",
+      "basis": "Matching Bonus Source and overview portraits; Bonus Source caption clipped."
+    },
+    "right": {
+      "player": "[Lab]Colonel Müller",
+      "source": "S0001.png",
+      "basis": "Matching Bonus Source and overview portraits; Bonus Source caption clipped. Garrison captain is not replaced by another player's stats."
+    }
+  },
+  "missing": [
+    "left.state (not shown)",
+    "right.state (not shown)",
+    "same_day_standard_reference (owner confirms none is available; Flag missing reference)",
+    "joiner_hero_list (none planned in this test; no independent joiner-list screen)",
+    "left.kills (no side/participant kill total captured)",
+    "right.kills (no side/participant kill total captured)",
+    "left.participants (participant section not captured)",
+    "right.participants (participant section not captured)"
+  ],
+  "flags": [
+    "MISSING_REFERENCE: owner confirms no same-day standard is available. Do not treat the historical 17 October 2026 standard as a current-day reference.",
+    "The 24 stat values and overview casualty totals repeat across B00042/B00043/B00044; each was independently visually checked. Printed timestamps, Lancer tiers and skill counters differ.",
+    "No same-day standard allows a session-standard stat comparison; repeated ladder panels alone do not establish a current-day baseline."
+  ],
+  "notes": [
+    "All current-manifest screenshots were individually visually reviewed, with local RapidOCR as supporting evidence. Every one of the 24 stat values was independently read for this report; repeated arrays were not inferred from another battle.",
+    "Battle date-time is the printed Local Time on S0001.png, not collector creation time. Crossed swords on the left and shield on the right establish attacker/defender; the result banner belongs to the left owner.",
+    "Printed dashes in visible skill Kills columns are recorded as 0. Side kills are not inferred from the opponent's casualties.",
+    "S8 and S16 are generation labels, never star counts. Skill levels with a sheet source are context, not screenshot tooltip readings.",
+    "Type 2: chance-based Crystal troop skills are present; this report is not a deterministic exact-fit calibration target.",
+    "No same-day standard exists for comparison, per owner clarification received during transcription. The sheet's historical standard is dated 17 October 2026 and is not today's reference.",
+    "Whale Gatot's level 80, generation S8 and five blue stars are visible in S0004.png. Both Lancer hero slots and the defender's Infantry hero slot are explicitly Vacant. No side kill totals are inferred from casualties.",
+    "S0002.png shows Indomitable Wall Lv.3 under the T12 Infantry icon. Triggered 1 is an activation count, not a turn count.",
+    "S0003.png is the actual Notes on Special Bonuses popup: all five rows on both sides are read here. Right Expert penalty is printed -0.00%; stored as numeric zero. No specific Expert identity is printed.",
+    "Normal attack against Colonel Mueller's single-character encampment, per explicit Test 1H setup. Whale injuries are visibly 0: safety-stop condition is not triggered. Defender starts at 5000 and ends at 1750 injured, 3250 lightly injured, 0 survivors.",
+    "Whale Gatot second-skill counter 334 is the clock. Lancer Ambusher 61/0 and Crystal Lance II 46/129 are separate troop-skill trigger/kill rows, not hero skills.",
+    "No defender troop-skill counters are printed in the visible right-hand columns; empty cells are not converted to zero-valued skills. The no-hero defender setup comes from the sheet and the visible vacant slots, not a captured full hero roster."
+  ],
+  "reviewed": true
+}

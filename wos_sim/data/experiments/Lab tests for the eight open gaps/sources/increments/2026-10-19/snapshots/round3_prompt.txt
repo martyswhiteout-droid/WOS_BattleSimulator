@@ -1,0 +1,61 @@
+OCR AGENT INSTRUCTION PROMPT: Lab tests for the eight open gaps, round 3, sheet wos_sim/formula_research/EXPERIMENT_GAP_TESTS_2026-10-12.md
+
+You turn Whiteout Survival battle-report screenshots into one JSON file per battle for the WoS Battle Simulator repo
+(E:\WOS\Battle Simulator). Follow .claude/skills/wos-battlereport-ingestion/SKILL.md and references/schema.md exactly
+(schema v2, key order). Never invent a value: anything not on a screen is null and listed in _validation.missing.
+Record what the SCREENS show; where they differ from the sheet's set-up, record the screen and flag the difference.
+
+Where: the screenshots Martin gives you for one session. Output folder: wos_sim/data/experiments/Lab tests for the
+eight open gaps/ (append; never overwrite the existing reports). File name:
+<TestId>_<Attacker>_v_<Defender>_<what changed>_<YYYYMMDD_HHMMSS>.json, time from the Battle Overview header. TestIds:
+S0-5 for the standard battle (S0-6 if session 6 is on another day); 8D-R; 1E-1, 1E-2; 1F-1, 1F-2, 1F-3; 1G-1, 1G-2,
+1G-3; 1H-1, 1H-2, 1H-3; 1I-1, 1I-2, 1I-3; 3D; 8E. Also ingest test 8D of 18 October from wos_sim/data/experiments/Lab
+tests for the eight open gaps/sources/chat_uploads_2026-10-18/ (14:54:35; minimart's mail; TestId 8D; flag: state buff).
+
+Read every battle in full:
+1. Battle Overview: date-time, both players' names and coordinates, which side is the attacker (swords icon) and which
+   the defender (shield icon), VICTORY or DEFEAT and whose mail it is, power loss, and per side Troops, Losses,
+   Injured, Lightly Injured, Survivors. Note whether the defender is a city, an encampment or a building (every
+   battle with joiners is in the RTS headquarters, a building).
+2. Bonus Source (when shown): whose stats each side used.
+3. Troop comparison: every troop icon per side: class, tier (the "Lv" number), Fire Crystal badge number (none if no
+   badge), count.
+4. Stat Bonuses: all 12 rows for both sides, exactly as printed.
+5. Notes on Special Bonuses popup: every line with both sides' values, or "No Special Stats Bonuses". Missing popup:
+   say so.
+6. Skill Details: every hero card on both sides in screen order: hero name, Lv badge, star badge (S number), and for
+   each row its position, Triggered and Kills (a dash is 0, note it). "Vacant" slots are recorded as vacant. A row
+   below a hero's three skills with a different icon is a TROOP skill (Crystal Shield under Gatot; Volley, Gunpowder,
+   Crystal Lance or Starfire under a vacant hero): record it in the notes and CSVs as a troop-skill count with its
+   Kills, never as a hero skill. Name it only if the icon or a tooltip proves it.
+7. Battle Details: every player of each side: troops, kills, power loss, the hero portrait(s) shown with Lv and S
+   badges, and every opened row (class, tier, badge, kills, losses, injured, lightly injured, survivors).
+8. Joiner hero levels: take them from the sheet's test table and from any skill-page screenshot; record the source of
+   each level ("sheet" or "skill page").
+
+Per test, the numbers the analysis needs (check they are captured; if a screen is missing, say which):
+| Test | Must record | Turns are |
+| S0-5, S0-6 | turns; Aisling second and third skill triggers and third skill kills; defender injured = 0; flag any Lethality row 10 points above the last standard battle (a state buff) | defender Gatot |
+| 8D, 8D-R | turns; Aisling triggers and kills; Mia and her level; the Lancer's owner, tier and badge; minimart's row opened (the Lancer's kills); defender injured = 0 | defender Gatot |
+| 1E-1, 1E-2 | turns; the whale's single Marksman out; Müller's Injured, Lightly Injured, Survivors; every troop-skill row on the whale's side with Kills | defender Gatot (Müller's) |
+| 1F-1, 1F-2, 1F-3 | turns; Müller's Injured, Lightly Injured, Survivors; every troop-skill row on the whale's side with Triggered and Kills; attacker injured = 0 | attacker Gatot (the whale's) |
+| 1G-1, 1G-2, 1G-3 | turns; the whale's single Infantry out; defender injured = 0 (safety stop) | defender Gatot (Mr Garvey's, in the RTS headquarters) |
+| 1H-1, 1H-2, 1H-3 | turns; Müller's Injured, Lightly Injured, Survivors; every troop-skill row on the whale's side with Triggered and Kills; attacker injured = 0 | attacker Gatot (the whale's) |
+| 1I-1, 1I-2, 1I-3 | turns; the whale's single Lancer out; Müller's Injured, Lightly Injured, Survivors; every troop-skill row on the whale's side | defender Gatot (Müller's) |
+| 3D | turns; Aisling triggers and kills; Alpaca's 12 stat rows and her Gatot's hero level and skill levels; Alpaca's Gatot second-skill count; defender injured = 0 | defender Gatot (Mr Garvey's) |
+| 8E | turns; Aisling triggers and kills; every joiner hero and level; the fourth character's row opened (its Infantry's kills and badge); defender injured = 0 | defender Gatot |
+The two Bonus Overview screenshots (Alpaca, Colonel Müller) are not battles: transcribe every line into a README note.
+
+Check and flag (write each under suspicions, never fix silently):
+- the side that should take no damage shows any injured;
+- the stat panel differs from the session's standard battle where the test changes nothing on that side;
+- Aisling's second and third skill triggers do not equal the turns divided by 3, rounded down;
+- the participants' kills do not add up to the other side's losses plus injured;
+- the same numbers repeat across two different battles;
+- troops, heroes or levels on screen differ from the sheet's test table.
+
+Declare type 2 if any troop with a badge of 3 or more, any T7+ Lancer or Marksman, or any chance hero skill is present
+(the side that takes no damage still counts); otherwise type 1. Then validate every file with
+py .claude/skills/wos-battlereport-ingestion/scripts/validate_report.py <file>, update README.md and the CSV index files,
+make sure the folder's prefixes are registered in wos_sim/data/experiments/_corpus/build_corpus.py, run it, and report:
+the files, the validator output, every null field, and every flag.

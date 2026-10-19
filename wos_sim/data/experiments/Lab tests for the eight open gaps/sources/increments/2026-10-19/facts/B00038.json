@@ -1,0 +1,279 @@
+{
+  "report_id": "B00038",
+  "collector_title": "Test 1F Battle3",
+  "test_id": "1F-3",
+  "change": "FC10_T12InfPlusT12MM_Gatot555_vs_5000_T1Inf_NoHero",
+  "date": "2026-10-19 17:58:40",
+  "left_role": "attacker",
+  "left_result": "victory",
+  "defender_kind": "encampment",
+  "overview_source": "S0001.png",
+  "stats_source": "S0002.png",
+  "left": {
+    "name": "[RFJ]童虎Marty 191",
+    "state": null,
+    "alliance": "RFJ",
+    "coords": "X:769 Y:478",
+    "power_loss": 0,
+    "troops": 2,
+    "losses": 0,
+    "injured": 0,
+    "lightly_injured": 0,
+    "survivors": 2,
+    "kills": 1750,
+    "stats": {
+      "Infantry": {
+        "Attack": 2378.0,
+        "Defense": 2444.5,
+        "Lethality": 1734.7,
+        "Health": 1791.5
+      },
+      "Lancer": {
+        "Attack": 1461.4,
+        "Defense": 1444.9,
+        "Lethality": 1456.0,
+        "Health": 1417.3
+      },
+      "Marksman": {
+        "Attack": 1461.9,
+        "Defense": 1453.4,
+        "Lethality": 1507.7,
+        "Health": 1451.0
+      }
+    },
+    "groups": [
+      {
+        "class": "Infantry",
+        "tier": 12,
+        "fc": 10,
+        "count": 1,
+        "display": "Lv.12.0",
+        "player": "[RFJ]童虎Marty 191",
+        "source": "S0002.png",
+        "level_basis": "Visually read Infantry icon, Lv.12.0, Fire Crystal badge 10 and count 1; lower Lv.3 icon is a skill level, not troop FC."
+      },
+      {
+        "class": "Marksman",
+        "tier": 12,
+        "fc": 10,
+        "count": 1,
+        "display": "Lv.12.0",
+        "player": "[RFJ]童虎Marty 191",
+        "source": "S0002.png",
+        "level_basis": "Visually read Marksman icon, Lv.12.0, Fire Crystal badge 10 and count 1; lower Lv.3 icon is a skill level, not troop FC."
+      }
+    ],
+    "heroes": [
+      {
+        "class": "Infantry",
+        "name": "Gatot",
+        "hero_level": 80,
+        "generation_display": "S8",
+        "stars": 5,
+        "source": "S0004.png",
+        "skills": [
+          {
+            "slot": 1,
+            "level": 5,
+            "level_source": "sources/snapshots/test_sheet_v11.md, Test 1F: whale Gatot 5/5/5; explicit sheet context, not a captured tooltip",
+            "triggers": 1,
+            "kills": 0,
+            "source": "S0004.png"
+          },
+          {
+            "slot": 2,
+            "level": 5,
+            "level_source": "sources/snapshots/test_sheet_v11.md, Test 1F: whale Gatot 5/5/5; explicit sheet context, not a captured tooltip",
+            "triggers": 162,
+            "kills": 0,
+            "source": "S0004.png"
+          },
+          {
+            "slot": 3,
+            "level": 5,
+            "level_source": "sources/snapshots/test_sheet_v11.md, Test 1F: whale Gatot 5/5/5; explicit sheet context, not a captured tooltip",
+            "triggers": 1,
+            "kills": 0,
+            "source": "S0004.png"
+          }
+        ]
+      }
+    ],
+    "participants": [
+      {
+        "player": "[RFJ]童虎Marty 191",
+        "is_captain": true,
+        "flag_hero": null,
+        "troops": 2,
+        "kills": 1750,
+        "power_loss": 0,
+        "losses": 0,
+        "heroes": [],
+        "rows": [],
+        "source": "S0005.png"
+      }
+    ],
+    "specials": [],
+    "t12_skill_levels": {
+      "indomitable_wall": 3,
+      "meridian_phalanx": null,
+      "starfire": 3
+    }
+  },
+  "right": {
+    "name": "[Lab]Colonel Müller",
+    "state": null,
+    "alliance": "Lab",
+    "coords": "X:768 Y:487",
+    "power_loss": -5250,
+    "troops": 5000,
+    "losses": 0,
+    "injured": 1750,
+    "lightly_injured": 3250,
+    "survivors": 0,
+    "kills": 0,
+    "stats": {
+      "Infantry": {
+        "Attack": 189.1,
+        "Defense": 189.7,
+        "Lethality": 118.7,
+        "Health": 110.7
+      },
+      "Lancer": {
+        "Attack": 189.1,
+        "Defense": 179.2,
+        "Lethality": 112.1,
+        "Health": 104.6
+      },
+      "Marksman": {
+        "Attack": 189.1,
+        "Defense": 184.2,
+        "Lethality": 127.7,
+        "Health": 124.6
+      }
+    },
+    "groups": [
+      {
+        "class": "Infantry",
+        "tier": 1,
+        "fc": 0,
+        "count": 5000,
+        "display": "Lv.1.0",
+        "player": "[Lab]Colonel Müller",
+        "source": "S0002.png",
+        "level_basis": "Visually read Infantry icon, Lv.1.0 and 5,000; no Fire Crystal badge."
+      }
+    ],
+    "heroes": [],
+    "participants": [
+      {
+        "player": "[Lab]Colonel Müller",
+        "is_captain": true,
+        "flag_hero": null,
+        "troops": 5000,
+        "kills": 0,
+        "power_loss": -5250,
+        "losses": 0,
+        "heroes": [],
+        "rows": [],
+        "source": "S0005.png"
+      }
+    ],
+    "specials": []
+  },
+  "clock_side": "left",
+  "clock_turns": 162,
+  "troop_skill_rows": [
+    {
+      "side": "left",
+      "class": "Infantry",
+      "name": "Crystal Shield II",
+      "triggers": 61,
+      "kills": 0,
+      "source": "S0004.png",
+      "row_position": 4,
+      "identification_basis": "Visible icon matched to local prototype/assets/troop_skills/crystal_shield.png; FC10 and wos_sim/troop_catalog.py establish II. This is below Gatot's three hero skills."
+    },
+    {
+      "side": "left",
+      "class": "Infantry",
+      "name": "Indomitable Wall",
+      "triggers": 1,
+      "kills": 0,
+      "source": "S0004.png",
+      "row_position": 5,
+      "identification_basis": "Visible red gate icon matched to local prototype/assets/troop_skills/indomitable_wall.png and local troop skill catalog; S0002 shows its Lv.3 icon. Overlapping top row in S0005 is the same activation."
+    },
+    {
+      "side": "left",
+      "class": "Marksman",
+      "name": "Volley",
+      "triggers": 14,
+      "kills": 0,
+      "source": "S0005.png",
+      "row_position": 1,
+      "identification_basis": "Visible icon matched to local prototype/assets/troop_skills/volley.png and local troop skill catalog; row under Vacant Marksman. S0004 overlaps the same row, not additive."
+    },
+    {
+      "side": "left",
+      "class": "Marksman",
+      "name": "Crystal Gunpowder II",
+      "triggers": 46,
+      "kills": 266,
+      "source": "S0005.png",
+      "row_position": 2,
+      "identification_basis": "Visible icon matched to local prototype/assets/troop_skills/crystal_gunpowder.png; II from FC10 badge and wos_sim/troop_catalog.py FC5 unlock. S0004 overlaps this same row."
+    },
+    {
+      "side": "left",
+      "class": "Marksman",
+      "name": "Starfire",
+      "triggers": 1,
+      "kills": 0,
+      "source": "S0005.png",
+      "row_position": 3,
+      "identification_basis": "Visible explosion/fist icon matched to local prototype/assets/troop_skills/starfire.png and local troop skill catalog; S0002 shows the T12 Marksman Lv.3 skill icon."
+    }
+  ],
+  "joiners": [],
+  "stats_sources": {
+    "left": {
+      "player": "[RFJ]童虎Marty 191",
+      "source": "S0001.png",
+      "basis": "Our Bonus Source portrait matches the named left overview owner; source caption itself is cropped. S0005 independently names the attacker participant."
+    },
+    "right": {
+      "player": "[Lab]Colonel Müller",
+      "source": "S0001.png",
+      "basis": "Enemy Bonus Source portrait matches the named right overview player; source caption itself is cropped. S0005 independently names the defender participant."
+    }
+  },
+  "missing": [
+    "left.state; right.state (no explicit state identifiers)",
+    "left.participants[0].rows; right.participants[0].rows (headers complete, class rows collapsed)",
+    "left.participants[0].heroes; right.participants[0].heroes (no participant hero-card row captured; captain evidence retained separately)",
+    "left.specials; right.specials (Notes on Special Bonuses popup absent; empty arrays do not mean no bonuses)",
+    "joiners (none specified by sheet; no captured joiner roster independently proves absence)",
+    "same-day standard battle reference (owner confirms unavailable; flag missing reference)"
+  ],
+  "flags": [
+    "Missing reference: owner confirms no same-day standard battle is available. Do not substitute an older panel or claim session-standard stat verification.",
+    "S0002.png and S0003.png are byte-identical in the current manifest (SHA256 720f64bd8173ea7a72328a2ddefc0e0015b00dd695e5a7431e53c778a5f70194); both visually inspected. No Special Bonuses popup is included.",
+    "B00036/B00037/B00038 have identical overview casualty totals and all 24 stat values; independently visually verified. Distinct timestamps, Marksman tiers and skill counters show distinct battles.",
+    "Cross-day linked setup is not a proven state-buff-only change: prior B00030 raw facts show whale Infantry Attack/Defense 2366.0/2431.5; B00038 visibly shows 2378.0/2444.5. Preserve current panel, do not subtract or normalize it."
+  ],
+  "notes": [
+    "Every current-manifest source visually inspected: S0001.png, S0002.png, S0003.png, S0004.png, S0005.png. Local OCR supports, but does not replace, visual review; all 24 stats independently read for this battle.",
+    "Left swords identify the whale as attacker; right shield identifies Mueller as defender. VICTORY belongs to the left mail owner. Map viewport X:766 Y:479 is not a player coordinate.",
+    "Defender is Mueller's single-character encampment; normal attack is explicit v11 Test 1F context, not a rally inference. No joiners are planned.",
+    "Whale Gatot is Lv80, S8 generation, five visibly filled stars; skills 5/5/5 are explicit v11 context. Right Infantry and both Marksman hero slots visibly Vacant. Lancer hero cards are not shown; none specified by sheet.",
+    "Gatot has exactly three hero skill rows. Subsequent Infantry rows are Crystal Shield and Indomitable Wall. All printed Kills dashes normalize to zero. Starfire Triggered 1 is not battle length or a measured ramp-stack count.",
+    "S0004/S0005 overlap on Infantry Wall and Marksman rows: recorded once each. Gunpowder has Triggered 46 / Kills 266. Starfire is visible fully only in S0005, Triggered 1 / Kills dash.",
+    "T12 Infantry Indomitable Wall and T12 Marksman Starfire each show Lv.3 under their troop icons in S0002/S0003. These are skill-level badges, distinct from troop FC10 badges; absent Lancer T12 skill is null/inapplicable.",
+    "S0005 supplies complete participant headers: attacker Troops 2 / Kills 1750 / Power Loss 0 / Losses 0; defender Troops 5000 / Kills 0 / Power Loss -5250 / Losses 0. Losses shield icon is not Survivors. Neither participant class row is expanded.",
+    "Side kills are directly recorded from the sole participant header on each side, not inferred from opposing casualties. Participant kill totals agree with opposing Losses + Injured (1750 and 0).",
+    "Attacker Injured 0 and both troops survive: safety gate passes. Mueller Injured 1750 / Lightly Injured 3250 / Survivors 0; all overview casualty identities balance.",
+    "Type 2: FC10 Crystal Shield and Marksman Volley/Gunpowder are chance skills. No Special Bonuses values have been copied from adjacent rungs."
+  ],
+  "reviewed": true
+}

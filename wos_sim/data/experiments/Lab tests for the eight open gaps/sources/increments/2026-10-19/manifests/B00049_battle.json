@@ -1,0 +1,74 @@
+{
+  "collector_schema_version": 1,
+  "kind": "screenshot_collection_metadata_not_canonical_battle_json",
+  "report_id": "B00049",
+  "title": "Test 8E",
+  "title_extraction": null,
+  "created_at": "2026-10-19T10:37:38.647Z",
+  "saved_at": "2026-10-19T10:38:11.059Z",
+  "next_image_serial": 7,
+  "user_authored_comments": "",
+  "user_authored_processing_instructions": "",
+  "screenshots": [
+    {
+      "id": "S0001",
+      "file": "S0001.png",
+      "extension": "png",
+      "order": 1,
+      "width": 503,
+      "height": 788,
+      "sha256": "c35201b9590cff175208f8422f85d226d03a5dbd1e3ef6f8dc67df1b1e8acd6b",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0002",
+      "file": "S0002.png",
+      "extension": "png",
+      "order": 2,
+      "width": 503,
+      "height": 788,
+      "sha256": "c878e06ed5d0a6b9d5cfd281005a6908fe37d0ee467cb0f1c987c42f68439de5",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0003",
+      "file": "S0003.png",
+      "extension": "png",
+      "order": 3,
+      "width": 503,
+      "height": 788,
+      "sha256": "c878e06ed5d0a6b9d5cfd281005a6908fe37d0ee467cb0f1c987c42f68439de5",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0004",
+      "file": "S0004.png",
+      "extension": "png",
+      "order": 4,
+      "width": 503,
+      "height": 788,
+      "sha256": "7315add88cd0b0558782122f0440d7fa90e724902855d3574b3d4792ba6dba9c",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0005",
+      "file": "S0005.png",
+      "extension": "png",
+      "order": 5,
+      "width": 503,
+      "height": 788,
+      "sha256": "ead2a8542ccd1983e3b8ecb891bd2588d0a095c04cf5ab4d31ad720086e00caf",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0006",
+      "file": "S0006.png",
+      "extension": "png",
+      "order": 6,
+      "width": 503,
+      "height": 788,
+      "sha256": "5ddc04bc01e0530a309d6f334046bc4c0670f97d74c93ed8e9cc45026b97fd2b",
+      "user_authored_anecdote": ""
+    }
+  ]
+}

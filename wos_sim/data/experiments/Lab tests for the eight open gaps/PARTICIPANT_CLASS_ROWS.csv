@@ -14,3 +14,7 @@ B00024,defender,[RTS]TaMouThee,Infantry,1,5,9,0,0,0,1,S0006.png
 B00024,defender,[RTS]A A Ron,Infantry,1,6,9,0,0,0,1,S0006.png
 B00025,defender,[RTS]A A Ron,Infantry,1,6,9,0,0,0,1,S0005.png
 B00026,defender,[RTS]A A Ron,Infantry,1,6,10,0,0,0,1,S0005.png
+B00032,defender,[RTS]TaMouThee,Infantry,1,5,8,0,0,0,1,S0005.png
+B00049,defender,[RTS]minimart,Marksman,5,0,1711,0,0,0,10,S0005.png
+B00049,defender,[RTS]TaMouThee,Infantry,1,5,8,0,0,0,1,S0006.png
+B00049,defender,[RTS]A A Ron,Infantry,1,6,8,0,0,0,1,S0006.png

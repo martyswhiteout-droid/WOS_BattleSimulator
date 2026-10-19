@@ -1,3 +1,89 @@
+# Increment: Round 3, Reports Created 19 October 2026
+
+Scope uses collector battle.json created_at converted to Asia/Shanghai, active series membership and the report IDs listed in the supplied collector prompt. It does not use saved_at, filesystem modification time or the battle timestamp. Seventeen new reports, 73 current-manifest screenshots. The previous 27 canonical JSONs and existing comparison rows remain unchanged. No older screenshots were OCRed.
+
+The attached round-3 instructions and version-11 sheet provide experimental context, not permission to invent a screen value. The 18-October loose chat-upload 8D mentioned there is excluded by the direct today-only request. No Bonus Overview non-battle captures are present among the selected manifests.
+
+| Source ID | Test | Battle timestamp | Gatot counter | Troops attacker / defender |
+|---|---|---|---:|---|
+| B00032 | 8D-R | 2026-10-19 17:47:51 | 174 | 5000 / 14 |
+| B00033 | 1E-1 | 2026-10-19 17:53:36 | 251 | 1 / 5000 |
+| B00035 | 1E-2 | 2026-10-19 17:54:37 | 301 | 1 / 5000 |
+| B00036 | 1F-1 | 2026-10-19 17:57:22 | 241 | 2 / 5000 |
+| B00037 | 1F-2 | 2026-10-19 17:57:59 | 216 | 2 / 5000 |
+| B00038 | 1F-3 | 2026-10-19 17:58:40 | 162 | 2 / 5000 |
+| B00039 | 1G-1 | 2026-10-19 18:01:39 | 122 | 1 / 13 |
+| B00040 | 1G-2 | 2026-10-19 18:03:23 | 144 | 1 / 13 |
+| B00041 | 1G-3 | 2026-10-19 18:04:35 | 169 | 1 / 13 |
+| B00042 | 1H-1 | 2026-10-19 18:09:53 | 368 | 2 / 5000 |
+| B00043 | 1H-2 | 2026-10-19 18:10:37 | 334 | 2 / 5000 |
+| B00044 | 1H-3 | 2026-10-19 18:11:13 | 297 | 2 / 5000 |
+| B00045 | 1I-1 | 2026-10-19 18:18:28 | 311 | 1 / 5000 |
+| B00046 | 1I-2 | 2026-10-19 18:22:34 | 364 | 1 / 5000 |
+| B00047 | 1I-3 | 2026-10-19 18:24:24 | 438 | 1 / 5000 |
+| B00048 | 3D | 2026-10-19 18:14:42 | 153 | 1000 / 13 |
+| B00049 | 8E | 2026-10-19 18:27:35 | 152 | 5000 / 14 |
+
+## Context And Limits
+- The same-day standard/control battle is missing. Martin explicitly requested that this be flagged. A historical B00003 comparison is labeled as 17 October, not substituted as a new control. Do not assume the state buff status from the planned test date alone.
+- Multi-character defenses are RTS headquarters BUILDING GARRISONS, per newest explicit context. Single-character defenses remain encampments. Older canonical location labels are not silently rewritten.
+- Captain/skill context: Mueller Gatot 2/2/2; whale Gatot 5/5/5 in 1F/1H; Garvey Gatot 5/5/5 and Aisling 1/1/4; Alpaca Gatot 3/3/3; Mia first skill 3 and Wayne first skill 4. Each skill level retains its evidence source. S8/S16/S6 are generations, not star counts.
+- B00032 is Mia with an added ordinary T1 Lancer, counter174, Aisling S2/S3=58/58 and S3kills234. The required minimart Lancer expanded row is missing; its kills are not inferred by subtraction. Capture shows TaMouThee Mia hero Lv1, which is distinct from skill level3.
+- B00048 has Alpaca attacker Gatot hero Lv64, skills3/3/3 from sheet, both Gatot counters153; Aisling S2/S3=51/51, S3kills51. B00049 has counter152, Aisling S2/S3=50/50, S3kills162, three separate Wayne4 joiners.
+- JayKwalynn's added T1 Infantry is FC8 per Martin's direct clarification. The screenshot expanded row is still cropped. Header shows1 troop and10kills; per-class row details are not fabricated.
+- B00048/S0003 and B00049/S0003 are intact, readable duplicates of their S0002 stat panels, not special-bonus popups. Exact hashes and original-resolution review confirm this. Both references are retained without inventing popup values.
+- Repeated panels were independently checked. Differences, missing popups, incomplete participant rows, unknown states/stars, generic bonus origins and planned-versus-actual mismatches are preserved in canonical missing/suspicions, FLAGS.csv and NULL_FIELDS.csv.
+- All new battles are Type2 because FC/chance troop skills are present. They enter the non-Type1 registry only, never deterministic exact-fit rows.
+
+## Verification And Files
+Canonical validator: 17 reports, zero errors, 1 warnings. Warnings below are verbatim. Full missing-field lists and every suspicion are in sources/increments/2026-10-19/CANONICAL_CHECKS.json; every null JSON path is in NULL_FIELDS.csv. Source manifests, local RapidOCR, reviewed facts, audits, user clarifications and both instruction attachments are archived in sources/increments/2026-10-19/.
+Existing table cells are preserved; only new rows are appended. Prior README/tables are archived before replacement. Corpus registration is limited to the new filename prefixes and deterministic rows are verified unchanged. No simulator mechanics, production code, collector source or test sheet was modified.
+
+## New Canonical Files
+- 8D-R_ColonelMueller_v_MrGarvey_Mia3_ThreeClasses_Minimart_T1Lancer_20261019_174751_B00032.json
+- 1E-1_Marty_v_ColonelMueller_FC10_T10MM_NoHero_vs_5000_T1Inf_Gatot222_20261019_175336_B00033.json
+- 1E-2_Marty_v_ColonelMueller_FC10_T11MM_NoHero_vs_5000_T1Inf_Gatot222_20261019_175437_B00035.json
+- 1F-1_Marty_v_ColonelMueller_FC10_T12InfPlusT10MM_Gatot555_vs_5000_T1Inf_NoHero_20261019_175722_B00036.json
+- 1F-2_Marty_v_ColonelMueller_FC10_T12InfPlusT11MM_Gatot555_vs_5000_T1Inf_NoHero_20261019_175759_B00037.json
+- 1F-3_Marty_v_ColonelMueller_FC10_T12InfPlusT12MM_Gatot555_vs_5000_T1Inf_NoHero_20261019_175840_B00038.json
+- 1G-1_Marty_v_MrGarvey_FC10_T10Inf_One_Whale_NoHero_vs_Standard_RTS_HQ_Garrison_20261019_180139_B00039.json
+- 1G-2_Marty_v_MrGarvey_FC10_T11Inf_One_Whale_NoHero_vs_Standard_RTS_HQ_Garrison_20261019_180323_B00040.json
+- 1G-3_Marty_v_MrGarvey_FC10_T12Inf_One_Whale_NoHero_vs_Standard_RTS_HQ_Garrison_20261019_180435_B00041.json
+- 1H-1_Marty_v_ColonelMueller_FC10_T12Inf_Plus_T10Lancer_Gatot555_NormalAttack_vs_5000_T1Inf_20261019_180953_B00042.json
+- 1H-2_Marty_v_ColonelMueller_FC10_T12Inf_Plus_T11Lancer_Gatot555_NormalAttack_vs_5000_T1Inf_20261019_181037_B00043.json
+- 1H-3_Marty_v_ColonelMueller_FC10_T12Inf_Plus_T12Lancer_Gatot555_NormalAttack_vs_5000_T1Inf_20261019_181113_B00044.json
+- 1I-1_Marty_v_ColonelMueller_FC10_T10Lancer_NoHero_vs_5000_T1Inf_Gatot222_Killability_20261019_181828_B00045.json
+- 1I-2_Marty_v_ColonelMueller_FC10_T11Lancer_NoHero_vs_5000_T1Inf_Gatot222_Killability_20261019_182234_B00046.json
+- 1I-3_Marty_v_ColonelMueller_FC10_T12Lancer_NoHero_vs_5000_T1Inf_Gatot222_Killability_20261019_182424_B00047.json
+- 3D_Alpaca_v_MrGarvey_Alpaca_FC1_T1Inf1000_Gatot333_20261019_181442_B00048.json
+- 8E_ColonelMueller_v_MrGarvey_Three_Wayne4_Extra_JayKwalynn_T1Inf_20261019_182735_B00049.json
+
+## Validator Warnings (Verbatim)
+B00032: defender: participants troops sum 3 != side troops 14
+
+## Flag And Missing-Field Counts
+| ID | Missing/source gaps | Suspicions |
+|---|---:|---:|
+| B00032 | 14 | 2 |
+| B00033 | 14 | 3 |
+| B00035 | 14 | 4 |
+| B00036 | 10 | 4 |
+| B00037 | 11 | 3 |
+| B00038 | 8 | 5 |
+| B00039 | 18 | 5 |
+| B00040 | 18 | 5 |
+| B00041 | 20 | 5 |
+| B00042 | 14 | 5 |
+| B00043 | 14 | 4 |
+| B00044 | 13 | 5 |
+| B00045 | 16 | 3 |
+| B00046 | 15 | 4 |
+| B00047 | 18 | 5 |
+| B00048 | 12 | 2 |
+| B00049 | 10 | 4 |
+
+## Previous 27 Reports (Unchanged)
+
 # Increment: Five New Lab Reports, 18 October 2026
 
 Only collector records created within the last-hour window fixed at request intake were OCRed: 2026-10-18 08:41:35 through 09:41:35 Asia/Shanghai (00:41:35 through 01:41:35 UTC). Five reports, 21 current-manifest images. B00030/B00031 were replaced during ingestion at the owner's request; only S0005-S0009 are canonical sources for those reports. Older 22 canonical reports are unchanged; older screenshots were not OCRed.

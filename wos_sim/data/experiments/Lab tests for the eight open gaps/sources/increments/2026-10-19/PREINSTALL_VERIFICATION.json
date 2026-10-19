@@ -1,0 +1,549 @@
+{
+  "ingested_on": "2026-10-19",
+  "scope": [
+    "B00032",
+    "B00033",
+    "B00035",
+    "B00036",
+    "B00037",
+    "B00038",
+    "B00039",
+    "B00040",
+    "B00041",
+    "B00042",
+    "B00043",
+    "B00044",
+    "B00045",
+    "B00046",
+    "B00047",
+    "B00048",
+    "B00049"
+  ],
+  "creation_day_shanghai": "2026-10-19",
+  "older_reports_reocr_count": 0,
+  "older_canonical_reports_unchanged": 27,
+  "new_canonical_reports": 17,
+  "active_canonical_reports": 44,
+  "new_source_images": 73,
+  "new_stat_values": 408,
+  "canonical_errors": 0,
+  "canonical_warnings": 1,
+  "new_reports_type2_only": true,
+  "old_comparison_cells_preserved": true,
+  "simulator_mechanics_changed": false,
+  "checks": [
+    {
+      "report_id": "B00032",
+      "canonical_file": "8D-R_ColonelMueller_v_MrGarvey_Mia3_ThreeClasses_Minimart_T1Lancer_20261019_174751_B00032.json",
+      "errors": [],
+      "warnings": [
+        "defender: participants troops sum 3 != side troops 14"
+      ],
+      "stat_values_checked_against_local_ocr": 24,
+      "source_images": 5,
+      "missing": [
+        "attacker.participants (not shown)",
+        "defender.participants.minimart (below captured list)",
+        "defender.participants.minimart.Lancer.kills (required expanded row not captured)",
+        "defender.participants.Garvey.rows (collapsed)",
+        "defender.participants.AARon.rows (cropped below header)",
+        "defender.Lancer_Hero_slot (not captured; no hero per sheet context)",
+        "attacker.state",
+        "attacker.kills",
+        "attacker.specials[0].source (not uniquely identified by generic/Expert label)",
+        "defender.composition.Infantry.fc_badge (mixed FC5,FC6,FC8, not a single value; group detail in notes)",
+        "defender.state",
+        "defender.kills",
+        "defender.lead_heroes.Marksman.stars",
+        "defender.specials[0].source (not uniquely identified by generic/Expert label)"
+      ],
+      "flags": [
+        "Same-day standard/control battle not supplied in listed collection; no contemporaneous no-Mia reference can be asserted.",
+        "Mueller panels differ from historical session standard B00003; this is a comparison, not an asserted data error. Reference S0-1_ColonelMueller_v_MrGarvey_Standard_NoJoiners_20261017_115558_B00003.json. Deltas [{\"report_id\":\"B00032\",\"role\":\"attacker\",\"class\":\"Marksman\",\"stat\":\"Health\",\"standard\":123.6,\"observed\":124.6,\"difference\":1.0}]"
+      ]
+    },
+    {
+      "report_id": "B00033",
+      "canonical_file": "1E-1_Marty_v_ColonelMueller_FC10_T10MM_NoHero_vs_5000_T1Inf_Gatot222_20261019_175336_B00033.json",
+      "errors": [],
+      "warnings": [],
+      "stat_values_checked_against_local_ocr": 24,
+      "source_images": 4,
+      "missing": [
+        "defender.state; attacker.state (no explicit state identifiers)",
+        "defender.kills; attacker.kills (not captured; not inferred from injuries)",
+        "defender.heroes[0].stars (small partially filled star strip; S8 is generation)",
+        "defender.participants[0].troops/kills/power_loss/losses/heroes/rows (only defender name and top of header captured)",
+        "attacker.participants (header and expanded class rows not captured)",
+        "joiners (none specified by sheet; no captured joiner roster independently proves absence)",
+        "same-day standard battle reference (owner confirms unavailable; flag missing reference)",
+        "defender.state",
+        "defender.kills",
+        "defender.lead_heroes.Infantry.stars",
+        "defender.specials[4].source (not uniquely identified by generic/Expert label)",
+        "attacker.state",
+        "attacker.kills",
+        "attacker.specials[4].source (not uniquely identified by generic/Expert label)"
+      ],
+      "flags": [
+        "B00033 and B00035 have identical stat panels and popup values; independently visually verified, not copied. Distinct overview times and Gatot clocks distinguish the battles.",
+        "Missing reference: owner confirms no same-day standard battle is available. Do not substitute an older panel or claim session-standard stat verification.",
+        "Mueller panels differ from historical session standard B00003; this is a comparison, not an asserted data error. Reference S0-1_ColonelMueller_v_MrGarvey_Standard_NoJoiners_20261017_115558_B00003.json. Deltas [{\"report_id\":\"B00033\",\"role\":\"defender\",\"class\":\"Infantry\",\"stat\":\"Attack\",\"standard\":189.1,\"observed\":491.0,\"difference\":301.9},{\"report_id\":\"B00033\",\"role\":\"defender\",\"class\":\"Infantry\",\"stat\":\"Defense\",\"standard\":189.7,\"observed\":491.7,\"difference\":302.0},{\"report_id\":\"B00033\",\"role\":\"defender\",\"class\":\"Infantry\",\"stat\":\"Lethality\",\"standard\":122,\"observed\":118.7,\"difference\":-3.3},{\"report_id\":\"B00033\",\"role\":\"defender\",\"class\":\"Lancer\",\"stat\":\"Lethality\",\"standard\":115.3,\"observed\":112.1,\"difference\":-3.2},{\"report_id\":\"B00033\",\"role\":\"defender\",\"class\":\"Marksman\",\"stat\":\"Lethality\",\"standard\":131.2,\"observed\":127.7,\"difference\":-3.5},{\"report_id\":\"B00033\",\"role\":\"defender\",\"class\":\"Marksman\",\"stat\":\"Health\",\"standard\":123.6,\"observed\":124.6,\"difference\":1.0}]"
+      ]
+    },
+    {
+      "report_id": "B00035",
+      "canonical_file": "1E-2_Marty_v_ColonelMueller_FC10_T11MM_NoHero_vs_5000_T1Inf_Gatot222_20261019_175437_B00035.json",
+      "errors": [],
+      "warnings": [],
+      "stat_values_checked_against_local_ocr": 24,
+      "source_images": 4,
+      "missing": [
+        "defender.state; attacker.state (no explicit state identifiers)",
+        "defender.kills; attacker.kills (not captured; not inferred from injuries)",
+        "defender.heroes[0].stars (small partially filled star strip; S8 is generation)",
+        "defender.participants[0].troops/kills/power_loss/losses/heroes/rows (only defender name and top of header captured)",
+        "attacker.participants (header and expanded class rows not captured)",
+        "joiners (none specified by sheet; no captured joiner roster independently proves absence)",
+        "same-day standard battle reference (owner confirms unavailable; flag missing reference)",
+        "defender.state",
+        "defender.kills",
+        "defender.lead_heroes.Infantry.stars",
+        "defender.specials[4].source (not uniquely identified by generic/Expert label)",
+        "attacker.state",
+        "attacker.kills",
+        "attacker.specials[4].source (not uniquely identified by generic/Expert label)"
+      ],
+      "flags": [
+        "B00035 and B00033 have identical stat panels and popup values; independently visually verified, not copied. Distinct overview times and Gatot clocks distinguish the battles.",
+        "OCR misreads S0001 Lightly Injured as 606; visible value is 909. Retained 909 from visual evidence; 490 + 909 + 3601 = 5000.",
+        "Missing reference: owner confirms no same-day standard battle is available. Do not substitute an older panel or claim session-standard stat verification.",
+        "Mueller panels differ from historical session standard B00003; this is a comparison, not an asserted data error. Reference S0-1_ColonelMueller_v_MrGarvey_Standard_NoJoiners_20261017_115558_B00003.json. Deltas [{\"report_id\":\"B00035\",\"role\":\"defender\",\"class\":\"Infantry\",\"stat\":\"Attack\",\"standard\":189.1,\"observed\":491.0,\"difference\":301.9},{\"report_id\":\"B00035\",\"role\":\"defender\",\"class\":\"Infantry\",\"stat\":\"Defense\",\"standard\":189.7,\"observed\":491.7,\"difference\":302.0},{\"report_id\":\"B00035\",\"role\":\"defender\",\"class\":\"Infantry\",\"stat\":\"Lethality\",\"standard\":122,\"observed\":118.7,\"difference\":-3.3},{\"report_id\":\"B00035\",\"role\":\"defender\",\"class\":\"Lancer\",\"stat\":\"Lethality\",\"standard\":115.3,\"observed\":112.1,\"difference\":-3.2},{\"report_id\":\"B00035\",\"role\":\"defender\",\"class\":\"Marksman\",\"stat\":\"Lethality\",\"standard\":131.2,\"observed\":127.7,\"difference\":-3.5},{\"report_id\":\"B00035\",\"role\":\"defender\",\"class\":\"Marksman\",\"stat\":\"Health\",\"standard\":123.6,\"observed\":124.6,\"difference\":1.0}]"
+      ]
+    },
+    {
+      "report_id": "B00036",
+      "canonical_file": "1F-1_Marty_v_ColonelMueller_FC10_T12InfPlusT10MM_Gatot555_vs_5000_T1Inf_NoHero_20261019_175722_B00036.json",
+      "errors": [],
+      "warnings": [],
+      "stat_values_checked_against_local_ocr": 24,
+      "source_images": 4,
+      "missing": [
+        "attacker.state; defender.state (no explicit state identifiers)",
+        "attacker.kills; defender.kills (no participant totals captured; not inferred from injuries)",
+        "attacker.participants; defender.participants (no headers or expanded class rows captured)",
+        "attacker.specials; defender.specials (Notes on Special Bonuses popup absent; empty arrays do not mean no bonuses)",
+        "joiners (none specified by sheet; no captured joiner roster independently proves absence)",
+        "same-day standard battle reference (owner confirms unavailable; flag missing reference)",
+        "attacker.state",
+        "attacker.kills",
+        "defender.state",
+        "defender.kills"
+      ],
+      "flags": [
+        "Missing reference: owner confirms no same-day standard battle is available. Do not substitute an older panel or claim session-standard stat verification.",
+        "S0002.png and S0003.png are byte-identical in the current manifest (SHA256 b5632e1e58e91a196bfb12037c9c6ad1bec05915a876b876833ad7c2b7a13921); both visually inspected. No Special Bonuses popup is included.",
+        "B00036/B00037/B00038 have identical overview casualty totals and all 24 stat values; independently visually verified. Distinct timestamps, Marksman tiers and skill counters show distinct battles.",
+        "Mueller panels differ from historical session standard B00003; this is a comparison, not an asserted data error. Reference S0-1_ColonelMueller_v_MrGarvey_Standard_NoJoiners_20261017_115558_B00003.json. Deltas [{\"report_id\":\"B00036\",\"role\":\"defender\",\"class\":\"Infantry\",\"stat\":\"Lethality\",\"standard\":122,\"observed\":118.7,\"difference\":-3.3},{\"report_id\":\"B00036\",\"role\":\"defender\",\"class\":\"Lancer\",\"stat\":\"Lethality\",\"standard\":115.3,\"observed\":112.1,\"difference\":-3.2},{\"report_id\":\"B00036\",\"role\":\"defender\",\"class\":\"Marksman\",\"stat\":\"Lethality\",\"standard\":131.2,\"observed\":127.7,\"difference\":-3.5},{\"report_id\":\"B00036\",\"role\":\"defender\",\"class\":\"Marksman\",\"stat\":\"Health\",\"standard\":123.6,\"observed\":124.6,\"difference\":1.0}]"
+      ]
+    },
+    {
+      "report_id": "B00037",
+      "canonical_file": "1F-2_Marty_v_ColonelMueller_FC10_T12InfPlusT11MM_Gatot555_vs_5000_T1Inf_NoHero_20261019_175759_B00037.json",
+      "errors": [],
+      "warnings": [],
+      "stat_values_checked_against_local_ocr": 24,
+      "source_images": 4,
+      "missing": [
+        "attacker.state; defender.state (no explicit state identifiers)",
+        "attacker.kills; defender.kills (no participant totals captured; not inferred from injuries)",
+        "attacker.participants; defender.participants (no headers or expanded class rows captured)",
+        "joiners (none specified by sheet; no captured joiner roster independently proves absence)",
+        "same-day standard battle reference (owner confirms unavailable; flag missing reference)",
+        "attacker.state",
+        "attacker.kills",
+        "attacker.specials[4].source (not uniquely identified by generic/Expert label)",
+        "defender.state",
+        "defender.kills",
+        "defender.specials[4].source (not uniquely identified by generic/Expert label)"
+      ],
+      "flags": [
+        "Missing reference: owner confirms no same-day standard battle is available. Do not substitute an older panel or claim session-standard stat verification.",
+        "B00036/B00037/B00038 have identical overview casualty totals and all 24 stat values; independently visually verified. Distinct timestamps, Marksman tiers and skill counters show distinct battles.",
+        "Mueller panels differ from historical session standard B00003; this is a comparison, not an asserted data error. Reference S0-1_ColonelMueller_v_MrGarvey_Standard_NoJoiners_20261017_115558_B00003.json. Deltas [{\"report_id\":\"B00037\",\"role\":\"defender\",\"class\":\"Infantry\",\"stat\":\"Lethality\",\"standard\":122,\"observed\":118.7,\"difference\":-3.3},{\"report_id\":\"B00037\",\"role\":\"defender\",\"class\":\"Lancer\",\"stat\":\"Lethality\",\"standard\":115.3,\"observed\":112.1,\"difference\":-3.2},{\"report_id\":\"B00037\",\"role\":\"defender\",\"class\":\"Marksman\",\"stat\":\"Lethality\",\"standard\":131.2,\"observed\":127.7,\"difference\":-3.5},{\"report_id\":\"B00037\",\"role\":\"defender\",\"class\":\"Marksman\",\"stat\":\"Health\",\"standard\":123.6,\"observed\":124.6,\"difference\":1.0}]"
+      ]
+    },
+    {
+      "report_id": "B00038",
+      "canonical_file": "1F-3_Marty_v_ColonelMueller_FC10_T12InfPlusT12MM_Gatot555_vs_5000_T1Inf_NoHero_20261019_175840_B00038.json",
+      "errors": [],
+      "warnings": [],
+      "stat_values_checked_against_local_ocr": 24,
+      "source_images": 5,
+      "missing": [
+        "attacker.state; defender.state (no explicit state identifiers)",
+        "attacker.participants[0].rows; defender.participants[0].rows (headers complete, class rows collapsed)",
+        "attacker.participants[0].heroes; defender.participants[0].heroes (no participant hero-card row captured; captain evidence retained separately)",
+        "attacker.specials; defender.specials (Notes on Special Bonuses popup absent; empty arrays do not mean no bonuses)",
+        "joiners (none specified by sheet; no captured joiner roster independently proves absence)",
+        "same-day standard battle reference (owner confirms unavailable; flag missing reference)",
+        "attacker.state",
+        "defender.state"
+      ],
+      "flags": [
+        "Missing reference: owner confirms no same-day standard battle is available. Do not substitute an older panel or claim session-standard stat verification.",
+        "S0002.png and S0003.png are byte-identical in the current manifest (SHA256 720f64bd8173ea7a72328a2ddefc0e0015b00dd695e5a7431e53c778a5f70194); both visually inspected. No Special Bonuses popup is included.",
+        "B00036/B00037/B00038 have identical overview casualty totals and all 24 stat values; independently visually verified. Distinct timestamps, Marksman tiers and skill counters show distinct battles.",
+        "Cross-day linked setup is not a proven state-buff-only change: prior B00030 raw facts show whale Infantry Attack/Defense 2366.0/2431.5; B00038 visibly shows 2378.0/2444.5. Preserve current panel, do not subtract or normalize it.",
+        "Mueller panels differ from historical session standard B00003; this is a comparison, not an asserted data error. Reference S0-1_ColonelMueller_v_MrGarvey_Standard_NoJoiners_20261017_115558_B00003.json. Deltas [{\"report_id\":\"B00038\",\"role\":\"defender\",\"class\":\"Infantry\",\"stat\":\"Lethality\",\"standard\":122,\"observed\":118.7,\"difference\":-3.3},{\"report_id\":\"B00038\",\"role\":\"defender\",\"class\":\"Lancer\",\"stat\":\"Lethality\",\"standard\":115.3,\"observed\":112.1,\"difference\":-3.2},{\"report_id\":\"B00038\",\"role\":\"defender\",\"class\":\"Marksman\",\"stat\":\"Lethality\",\"standard\":131.2,\"observed\":127.7,\"difference\":-3.5},{\"report_id\":\"B00038\",\"role\":\"defender\",\"class\":\"Marksman\",\"stat\":\"Health\",\"standard\":123.6,\"observed\":124.6,\"difference\":1.0}]"
+      ]
+    },
+    {
+      "report_id": "B00039",
+      "canonical_file": "1G-1_Marty_v_MrGarvey_FC10_T10Inf_One_Whale_NoHero_vs_Standard_RTS_HQ_Garrison_20261019_180139_B00039.json",
+      "errors": [],
+      "warnings": [],
+      "stat_values_checked_against_local_ocr": 24,
+      "source_images": 4,
+      "missing": [
+        "attacker.state (not shown)",
+        "defender.state (not shown)",
+        "same_day_standard_reference (owner confirms none is available; Flag missing reference)",
+        "joiner_hero_list (none planned in this test; no independent joiner-list screen)",
+        "attacker.participants (Battle Details participant section not captured)",
+        "attacker.kills (no complete readable side/participant kill total)",
+        "defender.kills (no side/participant kill total shown)",
+        "defender.participants (all four garrison headers and individual troop rows absent)",
+        "attacker.specials (Notes on Special Bonuses popup not captured)",
+        "defender.specials (Notes on Special Bonuses popup not captured)",
+        "defender.heroes[1].stars (Aisling star strip not sufficiently clear for exact count)",
+        "defender.groups individual FC/count confirmation (FC8/6/5 split and owners are explicit sheet context; individual rows not captured)",
+        "attacker.state",
+        "attacker.kills",
+        "defender.composition.Infantry.fc_badge (mixed FC5,FC6,FC8, not a single value; group detail in notes)",
+        "defender.state",
+        "defender.kills",
+        "defender.lead_heroes.Marksman.stars"
+      ],
+      "flags": [
+        "MISSING_REFERENCE: owner confirms no same-day standard is available. Do not treat the historical 17 October 2026 standard as a current-day reference.",
+        "S0002.png and S0003.png are byte-identical stat-panel captures, not a special-bonus popup.",
+        "The 24 printed stat values repeat across B00039/B00040/B00041; each panel was independently checked. Troop tier, power loss and counters are distinct.",
+        "The right comparison panel's FC6 icon is an aggregate display for 3 Infantry; preserve the sheet's FC8/FC6/FC5 individual garrison composition.",
+        "Special-bonus popup and complete garrison participant details are missing; empty arrays do not prove no bonuses or no participants."
+      ]
+    },
+    {
+      "report_id": "B00040",
+      "canonical_file": "1G-2_Marty_v_MrGarvey_FC10_T11Inf_One_Whale_NoHero_vs_Standard_RTS_HQ_Garrison_20261019_180323_B00040.json",
+      "errors": [],
+      "warnings": [],
+      "stat_values_checked_against_local_ocr": 24,
+      "source_images": 4,
+      "missing": [
+        "attacker.state (not shown)",
+        "defender.state (not shown)",
+        "same_day_standard_reference (owner confirms none is available; Flag missing reference)",
+        "joiner_hero_list (none planned in this test; no independent joiner-list screen)",
+        "attacker.participants (Battle Details participant section not captured)",
+        "attacker.kills (no complete readable side/participant kill total)",
+        "defender.kills (no side/participant kill total shown)",
+        "defender.participants (all four garrison headers and individual troop rows absent)",
+        "attacker.specials (Notes on Special Bonuses popup not captured)",
+        "defender.specials (Notes on Special Bonuses popup not captured)",
+        "defender.heroes[1].stars (Aisling star strip not sufficiently clear for exact count)",
+        "defender.groups individual FC/count confirmation (FC8/6/5 split and owners are explicit sheet context; individual rows not captured)",
+        "attacker.state",
+        "attacker.kills",
+        "defender.composition.Infantry.fc_badge (mixed FC5,FC6,FC8, not a single value; group detail in notes)",
+        "defender.state",
+        "defender.kills",
+        "defender.lead_heroes.Marksman.stars"
+      ],
+      "flags": [
+        "MISSING_REFERENCE: owner confirms no same-day standard is available. Do not treat the historical 17 October 2026 standard as a current-day reference.",
+        "S0002.png and S0003.png are byte-identical stat-panel captures, not a special-bonus popup.",
+        "The 24 printed stat values repeat across B00039/B00040/B00041; each panel was independently checked. Troop tier, power loss and counters are distinct.",
+        "The right comparison panel's FC6 icon is an aggregate display for 3 Infantry; preserve the sheet's FC8/FC6/FC5 individual garrison composition.",
+        "Special-bonus popup and complete garrison participant details are missing; empty arrays do not prove no bonuses or no participants."
+      ]
+    },
+    {
+      "report_id": "B00041",
+      "canonical_file": "1G-3_Marty_v_MrGarvey_FC10_T12Inf_One_Whale_NoHero_vs_Standard_RTS_HQ_Garrison_20261019_180435_B00041.json",
+      "errors": [],
+      "warnings": [],
+      "stat_values_checked_against_local_ocr": 24,
+      "source_images": 4,
+      "missing": [
+        "attacker.state (not shown)",
+        "defender.state (not shown)",
+        "same_day_standard_reference (owner confirms none is available; Flag missing reference)",
+        "joiner_hero_list (none planned in this test; no independent joiner-list screen)",
+        "attacker.participants[0].kills,power_loss,losses,flag_hero,heroes,rows (only upper portion of participant header at bottom of S0004.png)",
+        "defender.heroes[0].hero_level,generation_display (Gatot card clipped off top of S0004.png; not copied from B00039/B00040)",
+        "attacker.kills (no complete readable side/participant kill total)",
+        "defender.kills (no side/participant kill total shown)",
+        "defender.participants (all four garrison headers and individual troop rows absent)",
+        "attacker.specials (Notes on Special Bonuses popup not captured)",
+        "defender.specials (Notes on Special Bonuses popup not captured)",
+        "defender.heroes[1].stars (Aisling star strip not sufficiently clear for exact count)",
+        "defender.groups individual FC/count confirmation (FC8/6/5 split and owners are explicit sheet context; individual rows not captured)",
+        "attacker.state",
+        "attacker.kills",
+        "defender.composition.Infantry.fc_badge (mixed FC5,FC6,FC8, not a single value; group detail in notes)",
+        "defender.state",
+        "defender.kills",
+        "defender.lead_heroes.Infantry.level",
+        "defender.lead_heroes.Marksman.stars"
+      ],
+      "flags": [
+        "MISSING_REFERENCE: owner confirms no same-day standard is available. Do not treat the historical 17 October 2026 standard as a current-day reference.",
+        "S0002.png and S0003.png are byte-identical stat-panel captures, not a special-bonus popup.",
+        "The 24 printed stat values repeat across B00039/B00040/B00041; each panel was independently checked. Troop tier, power loss and counters are distinct.",
+        "The right comparison panel's FC6 icon is an aggregate display for 3 Infantry; preserve the sheet's FC8/FC6/FC5 individual garrison composition.",
+        "Special-bonus popup and complete garrison participant details are missing; empty arrays do not prove no bonuses or no participants."
+      ]
+    },
+    {
+      "report_id": "B00042",
+      "canonical_file": "1H-1_Marty_v_ColonelMueller_FC10_T12Inf_Plus_T10Lancer_Gatot555_NormalAttack_vs_5000_T1Inf_20261019_180953_B00042.json",
+      "errors": [],
+      "warnings": [],
+      "stat_values_checked_against_local_ocr": 24,
+      "source_images": 4,
+      "missing": [
+        "attacker.state (not shown)",
+        "defender.state (not shown)",
+        "same_day_standard_reference (owner confirms none is available; Flag missing reference)",
+        "joiner_hero_list (none planned in this test; no independent joiner-list screen)",
+        "attacker.kills (no side/participant kill total captured)",
+        "defender.kills (no side/participant kill total captured)",
+        "attacker.participants (participant section not captured)",
+        "defender.participants (participant section not captured)",
+        "attacker.specials (Notes on Special Bonuses popup not captured)",
+        "defender.specials (Notes on Special Bonuses popup not captured)",
+        "attacker.state",
+        "attacker.kills",
+        "defender.state",
+        "defender.kills"
+      ],
+      "flags": [
+        "MISSING_REFERENCE: owner confirms no same-day standard is available. Do not treat the historical 17 October 2026 standard as a current-day reference.",
+        "S0003.png repeats the stat comparison with a slight scroll change; it is not a special-bonus popup.",
+        "The 24 stat values and overview casualty totals repeat across B00042/B00043/B00044; each was independently visually checked. Printed timestamps, Lancer tiers and skill counters differ.",
+        "No same-day standard allows a session-standard stat comparison; repeated ladder panels alone do not establish a current-day baseline.",
+        "Mueller panels differ from historical session standard B00003; this is a comparison, not an asserted data error. Reference S0-1_ColonelMueller_v_MrGarvey_Standard_NoJoiners_20261017_115558_B00003.json. Deltas [{\"report_id\":\"B00042\",\"role\":\"defender\",\"class\":\"Infantry\",\"stat\":\"Lethality\",\"standard\":122,\"observed\":118.7,\"difference\":-3.3},{\"report_id\":\"B00042\",\"role\":\"defender\",\"class\":\"Lancer\",\"stat\":\"Lethality\",\"standard\":115.3,\"observed\":112.1,\"difference\":-3.2},{\"report_id\":\"B00042\",\"role\":\"defender\",\"class\":\"Marksman\",\"stat\":\"Lethality\",\"standard\":131.2,\"observed\":127.7,\"difference\":-3.5},{\"report_id\":\"B00042\",\"role\":\"defender\",\"class\":\"Marksman\",\"stat\":\"Health\",\"standard\":123.6,\"observed\":124.6,\"difference\":1.0}]"
+      ]
+    },
+    {
+      "report_id": "B00043",
+      "canonical_file": "1H-2_Marty_v_ColonelMueller_FC10_T12Inf_Plus_T11Lancer_Gatot555_NormalAttack_vs_5000_T1Inf_20261019_181037_B00043.json",
+      "errors": [],
+      "warnings": [],
+      "stat_values_checked_against_local_ocr": 24,
+      "source_images": 4,
+      "missing": [
+        "attacker.state (not shown)",
+        "defender.state (not shown)",
+        "same_day_standard_reference (owner confirms none is available; Flag missing reference)",
+        "joiner_hero_list (none planned in this test; no independent joiner-list screen)",
+        "attacker.kills (no side/participant kill total captured)",
+        "defender.kills (no side/participant kill total captured)",
+        "attacker.participants (participant section not captured)",
+        "defender.participants (participant section not captured)",
+        "attacker.state",
+        "attacker.kills",
+        "attacker.specials[4].source (not uniquely identified by generic/Expert label)",
+        "defender.state",
+        "defender.kills",
+        "defender.specials[4].source (not uniquely identified by generic/Expert label)"
+      ],
+      "flags": [
+        "MISSING_REFERENCE: owner confirms no same-day standard is available. Do not treat the historical 17 October 2026 standard as a current-day reference.",
+        "The 24 stat values and overview casualty totals repeat across B00042/B00043/B00044; each was independently visually checked. Printed timestamps, Lancer tiers and skill counters differ.",
+        "No same-day standard allows a session-standard stat comparison; repeated ladder panels alone do not establish a current-day baseline.",
+        "Mueller panels differ from historical session standard B00003; this is a comparison, not an asserted data error. Reference S0-1_ColonelMueller_v_MrGarvey_Standard_NoJoiners_20261017_115558_B00003.json. Deltas [{\"report_id\":\"B00043\",\"role\":\"defender\",\"class\":\"Infantry\",\"stat\":\"Lethality\",\"standard\":122,\"observed\":118.7,\"difference\":-3.3},{\"report_id\":\"B00043\",\"role\":\"defender\",\"class\":\"Lancer\",\"stat\":\"Lethality\",\"standard\":115.3,\"observed\":112.1,\"difference\":-3.2},{\"report_id\":\"B00043\",\"role\":\"defender\",\"class\":\"Marksman\",\"stat\":\"Lethality\",\"standard\":131.2,\"observed\":127.7,\"difference\":-3.5},{\"report_id\":\"B00043\",\"role\":\"defender\",\"class\":\"Marksman\",\"stat\":\"Health\",\"standard\":123.6,\"observed\":124.6,\"difference\":1.0}]"
+      ]
+    },
+    {
+      "report_id": "B00044",
+      "canonical_file": "1H-3_Marty_v_ColonelMueller_FC10_T12Inf_Plus_T12Lancer_Gatot555_NormalAttack_vs_5000_T1Inf_20261019_181113_B00044.json",
+      "errors": [],
+      "warnings": [],
+      "stat_values_checked_against_local_ocr": 24,
+      "source_images": 5,
+      "missing": [
+        "attacker.state (not shown)",
+        "defender.state (not shown)",
+        "same_day_standard_reference (owner confirms none is available; Flag missing reference)",
+        "joiner_hero_list (none planned in this test; no independent joiner-list screen)",
+        "attacker.heroes[0].hero_level,generation_display,stars (Gatot portrait/name card cropped off S0004.png; not copied from B00042/B00043)",
+        "attacker.participants[0].flag_hero,heroes,rows (header captured, row collapsed; avatar is not a hero roster)",
+        "defender.participants[0].flag_hero,heroes,rows (header captured, row collapsed; avatar is not a hero roster)",
+        "attacker.specials (Notes on Special Bonuses popup not captured)",
+        "defender.specials (Notes on Special Bonuses popup not captured)",
+        "attacker.state",
+        "attacker.lead_heroes.Infantry.level",
+        "attacker.lead_heroes.Infantry.stars",
+        "defender.state"
+      ],
+      "flags": [
+        "MISSING_REFERENCE: owner confirms no same-day standard is available. Do not treat the historical 17 October 2026 standard as a current-day reference.",
+        "S0002.png and S0003.png are byte-identical stat-panel captures, not a special-bonus popup.",
+        "The 24 stat values and overview casualty totals repeat across B00042/B00043/B00044; each was independently visually checked. Printed timestamps, Lancer tiers and skill counters differ.",
+        "No same-day standard allows a session-standard stat comparison; repeated ladder panels alone do not establish a current-day baseline.",
+        "Mueller panels differ from historical session standard B00003; this is a comparison, not an asserted data error. Reference S0-1_ColonelMueller_v_MrGarvey_Standard_NoJoiners_20261017_115558_B00003.json. Deltas [{\"report_id\":\"B00044\",\"role\":\"defender\",\"class\":\"Infantry\",\"stat\":\"Lethality\",\"standard\":122,\"observed\":118.7,\"difference\":-3.3},{\"report_id\":\"B00044\",\"role\":\"defender\",\"class\":\"Lancer\",\"stat\":\"Lethality\",\"standard\":115.3,\"observed\":112.1,\"difference\":-3.2},{\"report_id\":\"B00044\",\"role\":\"defender\",\"class\":\"Marksman\",\"stat\":\"Lethality\",\"standard\":131.2,\"observed\":127.7,\"difference\":-3.5},{\"report_id\":\"B00044\",\"role\":\"defender\",\"class\":\"Marksman\",\"stat\":\"Health\",\"standard\":123.6,\"observed\":124.6,\"difference\":1.0}]"
+      ]
+    },
+    {
+      "report_id": "B00045",
+      "canonical_file": "1I-1_Marty_v_ColonelMueller_FC10_T10Lancer_NoHero_vs_5000_T1Inf_Gatot222_Killability_20261019_181828_B00045.json",
+      "errors": [],
+      "warnings": [],
+      "stat_values_checked_against_local_ocr": 24,
+      "source_images": 4,
+      "missing": [
+        "defender.state and attacker.state (not explicitly displayed; no state inferred from player-name suffix)",
+        "defender.kills and attacker.kills (no participant headers or side kill totals captured; not inferred from injuries)",
+        "defender.participants and attacker.participants (headers and opened troop rows not captured)",
+        "defender.heroes[0].stars (small star strip includes partial fill; no unambiguous integer star count)",
+        "hero skill-level tooltips (Gatot 2/2/2 is explicit sheet context only)",
+        "Marksman hero slots (not shown in the captured Skill Details viewport; no heroes planned there)",
+        "joiner list (none planned by the Test 1I sheet, but no captured list independently proves absence)",
+        "full Bonus Source captions (cropped below portrait area)",
+        "same-day standard reference (owner confirms unavailable)",
+        "defender.state",
+        "defender.kills",
+        "defender.lead_heroes.Infantry.stars",
+        "defender.specials[4].source (not uniquely identified by generic/Expert label)",
+        "attacker.state",
+        "attacker.kills",
+        "attacker.specials[4].source (not uniquely identified by generic/Expert label)"
+      ],
+      "flags": [
+        "Missing reference: owner confirms no same-day standard is available. Do not claim a same-day standard stat comparison or infer the state-buff status from the sheet.",
+        "All 24 Stat Bonuses values repeat across B00045/B00046/B00047; each current panel was visually checked independently. These repeated values are retained, not substituted from another battle.",
+        "Mueller panels differ from historical session standard B00003; this is a comparison, not an asserted data error. Reference S0-1_ColonelMueller_v_MrGarvey_Standard_NoJoiners_20261017_115558_B00003.json. Deltas [{\"report_id\":\"B00045\",\"role\":\"defender\",\"class\":\"Infantry\",\"stat\":\"Attack\",\"standard\":189.1,\"observed\":491.0,\"difference\":301.9},{\"report_id\":\"B00045\",\"role\":\"defender\",\"class\":\"Infantry\",\"stat\":\"Defense\",\"standard\":189.7,\"observed\":491.7,\"difference\":302.0},{\"report_id\":\"B00045\",\"role\":\"defender\",\"class\":\"Infantry\",\"stat\":\"Lethality\",\"standard\":122,\"observed\":118.7,\"difference\":-3.3},{\"report_id\":\"B00045\",\"role\":\"defender\",\"class\":\"Lancer\",\"stat\":\"Lethality\",\"standard\":115.3,\"observed\":112.1,\"difference\":-3.2},{\"report_id\":\"B00045\",\"role\":\"defender\",\"class\":\"Marksman\",\"stat\":\"Lethality\",\"standard\":131.2,\"observed\":127.7,\"difference\":-3.5},{\"report_id\":\"B00045\",\"role\":\"defender\",\"class\":\"Marksman\",\"stat\":\"Health\",\"standard\":123.6,\"observed\":124.6,\"difference\":1.0}]"
+      ]
+    },
+    {
+      "report_id": "B00046",
+      "canonical_file": "1I-2_Marty_v_ColonelMueller_FC10_T11Lancer_NoHero_vs_5000_T1Inf_Gatot222_Killability_20261019_182234_B00046.json",
+      "errors": [],
+      "warnings": [],
+      "stat_values_checked_against_local_ocr": 24,
+      "source_images": 4,
+      "missing": [
+        "defender.state and attacker.state (not explicitly displayed; no state inferred from player-name suffix)",
+        "defender.kills and attacker.kills (no participant headers or side kill totals captured; not inferred from injuries)",
+        "defender.participants and attacker.participants (headers and opened troop rows not captured)",
+        "defender.specials and attacker.specials (Notes on Special Bonuses popup absent; [] means uncaptured, not no bonuses)",
+        "defender.heroes[0].stars (small star strip includes partial fill; no unambiguous integer star count)",
+        "hero skill-level tooltips (Gatot 2/2/2 is explicit sheet context only)",
+        "Marksman hero slots (not shown in the captured Skill Details viewport; no heroes planned there)",
+        "joiner list (none planned by the Test 1I sheet, but no captured list independently proves absence)",
+        "full Bonus Source captions (cropped below portrait area)",
+        "same-day standard reference (owner confirms unavailable)",
+        "defender.state",
+        "defender.kills",
+        "defender.lead_heroes.Infantry.stars",
+        "attacker.state",
+        "attacker.kills"
+      ],
+      "flags": [
+        "Missing reference: owner confirms no same-day standard is available. Do not claim a same-day standard stat comparison or infer the state-buff status from the sheet.",
+        "S0002.png and S0003.png are byte-identical in the current manifest (SHA256 ce5f0f3f451f64831d598ad1b957b1805f14ddd774b15bb4f8c7e174ff182ba3). Both were visually inspected; they show Stat Bonuses, not a Notes on Special Bonuses popup.",
+        "All 24 Stat Bonuses values repeat across B00045/B00046/B00047; each current panel was visually checked independently. These repeated values are retained, not substituted from another battle.",
+        "Mueller panels differ from historical session standard B00003; this is a comparison, not an asserted data error. Reference S0-1_ColonelMueller_v_MrGarvey_Standard_NoJoiners_20261017_115558_B00003.json. Deltas [{\"report_id\":\"B00046\",\"role\":\"defender\",\"class\":\"Infantry\",\"stat\":\"Attack\",\"standard\":189.1,\"observed\":491.0,\"difference\":301.9},{\"report_id\":\"B00046\",\"role\":\"defender\",\"class\":\"Infantry\",\"stat\":\"Defense\",\"standard\":189.7,\"observed\":491.7,\"difference\":302.0},{\"report_id\":\"B00046\",\"role\":\"defender\",\"class\":\"Infantry\",\"stat\":\"Lethality\",\"standard\":122,\"observed\":118.7,\"difference\":-3.3},{\"report_id\":\"B00046\",\"role\":\"defender\",\"class\":\"Lancer\",\"stat\":\"Lethality\",\"standard\":115.3,\"observed\":112.1,\"difference\":-3.2},{\"report_id\":\"B00046\",\"role\":\"defender\",\"class\":\"Marksman\",\"stat\":\"Lethality\",\"standard\":131.2,\"observed\":127.7,\"difference\":-3.5},{\"report_id\":\"B00046\",\"role\":\"defender\",\"class\":\"Marksman\",\"stat\":\"Health\",\"standard\":123.6,\"observed\":124.6,\"difference\":1.0}]"
+      ]
+    },
+    {
+      "report_id": "B00047",
+      "canonical_file": "1I-3_Marty_v_ColonelMueller_FC10_T12Lancer_NoHero_vs_5000_T1Inf_Gatot222_Killability_20261019_182424_B00047.json",
+      "errors": [],
+      "warnings": [],
+      "stat_values_checked_against_local_ocr": 24,
+      "source_images": 4,
+      "missing": [
+        "defender.state and attacker.state (not explicitly displayed; no state inferred from player-name suffix)",
+        "attacker.kills (attacker participant header and side kill total not captured; not inferred from injuries)",
+        "defender.participants[0].rows (not opened in the captured viewport)",
+        "defender.participants[0].flag_hero and heroes (no participant hero portraits or flag-hero badge captured)",
+        "attacker.participants (attacker header and opened troop rows not captured)",
+        "defender.specials and attacker.specials (Notes on Special Bonuses popup absent; [] means uncaptured, not no bonuses)",
+        "defender.heroes[0].hero_level, generation_display and stars (hero card and name cropped above S0004.png; not copied from another report)",
+        "hero skill-level tooltips (Gatot identity and 2/2/2 are explicit sheet context only)",
+        "Infantry hero-slot headers and Marksman hero slots (not shown in the captured Skill Details viewport)",
+        "joiner list (none planned by the Test 1I sheet, but no captured list independently proves absence)",
+        "full Bonus Source captions (cropped below portrait area)",
+        "T12 skill tooltip text (Meridian Phalanx Lv.3 is visible on the comparison-panel icon, but its tooltip was not opened)",
+        "same-day standard reference (owner confirms unavailable)",
+        "defender.state",
+        "defender.lead_heroes.Infantry.level",
+        "defender.lead_heroes.Infantry.stars",
+        "attacker.state",
+        "attacker.kills"
+      ],
+      "flags": [
+        "Missing reference: owner confirms no same-day standard is available. Do not claim a same-day standard stat comparison or infer the state-buff status from the sheet.",
+        "S0002.png and S0003.png show the same troop/Stat Bonuses panel, with different manifest hashes, not a Notes on Special Bonuses popup. Both were visually inspected; popup values remain uncaptured.",
+        "S0004.png begins below Gatot's hero card/name. Gatot identity and skill levels are sheet context; hero level, generation and stars remain null rather than carried forward from B00045/B00046.",
+        "All 24 Stat Bonuses values repeat across B00045/B00046/B00047; each current panel was visually checked independently. These repeated values are retained, not substituted from another battle.",
+        "Mueller panels differ from historical session standard B00003; this is a comparison, not an asserted data error. Reference S0-1_ColonelMueller_v_MrGarvey_Standard_NoJoiners_20261017_115558_B00003.json. Deltas [{\"report_id\":\"B00047\",\"role\":\"defender\",\"class\":\"Infantry\",\"stat\":\"Attack\",\"standard\":189.1,\"observed\":491.0,\"difference\":301.9},{\"report_id\":\"B00047\",\"role\":\"defender\",\"class\":\"Infantry\",\"stat\":\"Defense\",\"standard\":189.7,\"observed\":491.7,\"difference\":302.0},{\"report_id\":\"B00047\",\"role\":\"defender\",\"class\":\"Infantry\",\"stat\":\"Lethality\",\"standard\":122,\"observed\":118.7,\"difference\":-3.3},{\"report_id\":\"B00047\",\"role\":\"defender\",\"class\":\"Lancer\",\"stat\":\"Lethality\",\"standard\":115.3,\"observed\":112.1,\"difference\":-3.2},{\"report_id\":\"B00047\",\"role\":\"defender\",\"class\":\"Marksman\",\"stat\":\"Lethality\",\"standard\":131.2,\"observed\":127.7,\"difference\":-3.5},{\"report_id\":\"B00047\",\"role\":\"defender\",\"class\":\"Marksman\",\"stat\":\"Health\",\"standard\":123.6,\"observed\":124.6,\"difference\":1.0}]"
+      ]
+    },
+    {
+      "report_id": "B00048",
+      "canonical_file": "3D_Alpaca_v_MrGarvey_Alpaca_FC1_T1Inf1000_Gatot333_20261019_181442_B00048.json",
+      "errors": [],
+      "warnings": [],
+      "stat_values_checked_against_local_ocr": 24,
+      "source_images": 4,
+      "missing": [
+        "defender.participants (not captured)",
+        "attacker.participants (not captured)",
+        "defender.specials (S0003 duplicates S0002 stat panel, not popup)",
+        "attacker.specials (no popup)",
+        "joiners (none planned; list not captured)",
+        "defender.composition.Infantry.fc_badge (mixed FC5,FC6,FC8, not a single value; group detail in notes)",
+        "defender.state",
+        "defender.kills",
+        "defender.lead_heroes.Marksman.stars",
+        "attacker.state",
+        "attacker.kills",
+        "attacker.lead_heroes.Infantry.stars"
+      ],
+      "flags": [
+        "Same-day standard/control report absent. Compare full panels before using an older no-hero Alpaca battle as reference.",
+        "S0003 is a full readable 503x788 stat panel, byte-identical to S0002. Both source references are retained; no special-bonus popup was captured. Original-resolution reinspection resolved a reduced-preview artifact."
+      ]
+    },
+    {
+      "report_id": "B00049",
+      "canonical_file": "8E_ColonelMueller_v_MrGarvey_Three_Wayne4_Extra_JayKwalynn_T1Inf_20261019_182735_B00049.json",
+      "errors": [],
+      "warnings": [],
+      "stat_values_checked_against_local_ocr": 24,
+      "source_images": 6,
+      "missing": [
+        "defender.participants.JayKwalynn.rows (required row cropped out)",
+        "defender.participants.Garvey.rows (collapsed)",
+        "attacker.participants (offscreen)",
+        "defender.specials (S0003 duplicates S0002 stat panel)",
+        "attacker.specials (no popup)",
+        "defender.composition.Infantry.fc_badge (mixed FC5,FC6,FC8, not a single value; group detail in notes)",
+        "defender.state",
+        "defender.lead_heroes.Marksman.stars",
+        "attacker.state",
+        "attacker.kills"
+      ],
+      "flags": [
+        "Same-day standard/control report absent; third-Wayne comparison lacks a current-day no-joiner reference.",
+        "JayKwalynn participant header shows1 troop and10kills, but class-row badge/individual kills are cropped. Owner explicitly confirms FC8; badge is manual context, not inferred from aggregate badge6.",
+        "S0003 is a full readable 503x788 stat panel, byte-identical to S0002. Both source references are retained; no special-bonus popup was captured. Original-resolution reinspection resolved a reduced-preview artifact.",
+        "Mueller panels differ from historical session standard B00003; this is a comparison, not an asserted data error. Reference S0-1_ColonelMueller_v_MrGarvey_Standard_NoJoiners_20261017_115558_B00003.json. Deltas [{\"report_id\":\"B00049\",\"role\":\"attacker\",\"class\":\"Marksman\",\"stat\":\"Health\",\"standard\":123.6,\"observed\":124.6,\"difference\":1.0}]"
+      ]
+    }
+  ]
+}

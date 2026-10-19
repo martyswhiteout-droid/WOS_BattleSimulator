@@ -63,3 +63,55 @@ B00030,defender,Appointment-based Troop's Defense,0,appointment,Defense,own,S000
 B00030,defender,Appointment-based Troop's Lethality,0,appointment,Lethality,own,S0007.png,visible popup label and side column
 B00030,defender,Appointment-based Troop's Health,0,appointment,Health,own,S0007.png,visible popup label and side column
 B00030,defender,Enemy Lethality Penalty (Expert Skill),0,,Lethality,enemy,S0007.png,visible generic Expert Skill label; specific expert not named
+B00032,attacker,Defender Troops' Defense,0,,Defense,own,S0003.png,visible generic popup label; origin not named
+B00032,defender,Defender Troops' Defense,5,,Defense,own,S0003.png,visible generic popup label; origin not named
+B00033,defender,Appointment-based Troop's Attack,0,appointment,Attack,own,S0004.png,Visible popup label and left column +0.00%.
+B00033,defender,Appointment-based Troop's Defense,0,appointment,Defense,own,S0004.png,Visible popup label and left column +0.00%.
+B00033,defender,Appointment-based Troop's Lethality,0,appointment,Lethality,own,S0004.png,Visible popup label and left column +0.00%.
+B00033,defender,Appointment-based Troop's Health,0,appointment,Health,own,S0004.png,Visible popup label and left column +0.00%.
+B00033,defender,Enemy Lethality Penalty (Expert Skill),0,,Lethality,enemy,S0004.png,Visible left column -0.00%; generic Expert Skill label does not identify the expert or a canonical source kind.
+B00033,attacker,Appointment-based Troop's Attack,7.5,appointment,Attack,own,S0004.png,Visible popup label and right column +7.50%.
+B00033,attacker,Appointment-based Troop's Defense,7.5,appointment,Defense,own,S0004.png,Visible popup label and right column +7.50%.
+B00033,attacker,Appointment-based Troop's Lethality,7.5,appointment,Lethality,own,S0004.png,Visible popup label and right column +7.50%.
+B00033,attacker,Appointment-based Troop's Health,7.5,appointment,Health,own,S0004.png,Visible popup label and right column +7.50%.
+B00033,attacker,Enemy Lethality Penalty (Expert Skill),-1.5,,Lethality,enemy,S0004.png,Visible right column -1.50%; generic Expert Skill label does not identify the expert or a canonical source kind.
+B00035,defender,Appointment-based Troop's Attack,0,appointment,Attack,own,S0003.png,Visible popup label and left column +0.00%.
+B00035,defender,Appointment-based Troop's Defense,0,appointment,Defense,own,S0003.png,Visible popup label and left column +0.00%.
+B00035,defender,Appointment-based Troop's Lethality,0,appointment,Lethality,own,S0003.png,Visible popup label and left column +0.00%.
+B00035,defender,Appointment-based Troop's Health,0,appointment,Health,own,S0003.png,Visible popup label and left column +0.00%.
+B00035,defender,Enemy Lethality Penalty (Expert Skill),0,,Lethality,enemy,S0003.png,Visible left column -0.00%; generic Expert Skill label does not identify the expert or a canonical source kind.
+B00035,attacker,Appointment-based Troop's Attack,7.5,appointment,Attack,own,S0003.png,Visible popup label and right column +7.50%.
+B00035,attacker,Appointment-based Troop's Defense,7.5,appointment,Defense,own,S0003.png,Visible popup label and right column +7.50%.
+B00035,attacker,Appointment-based Troop's Lethality,7.5,appointment,Lethality,own,S0003.png,Visible popup label and right column +7.50%.
+B00035,attacker,Appointment-based Troop's Health,7.5,appointment,Health,own,S0003.png,Visible popup label and right column +7.50%.
+B00035,attacker,Enemy Lethality Penalty (Expert Skill),-1.5,,Lethality,enemy,S0003.png,Visible right column -1.50%; generic Expert Skill label does not identify the expert or a canonical source kind.
+B00037,attacker,Appointment-based Troop's Attack,7.5,appointment,Attack,own,S0003.png,Visible popup label and left column +7.50%.
+B00037,attacker,Appointment-based Troop's Defense,7.5,appointment,Defense,own,S0003.png,Visible popup label and left column +7.50%.
+B00037,attacker,Appointment-based Troop's Lethality,7.5,appointment,Lethality,own,S0003.png,Visible popup label and left column +7.50%.
+B00037,attacker,Appointment-based Troop's Health,7.5,appointment,Health,own,S0003.png,Visible popup label and left column +7.50%.
+B00037,attacker,Enemy Lethality Penalty (Expert Skill),-1.5,,Lethality,enemy,S0003.png,Visible left column -1.50%; generic Expert Skill label does not identify the expert or a canonical source kind.
+B00037,defender,Appointment-based Troop's Attack,0,appointment,Attack,own,S0003.png,Visible popup label and right column +0.00%.
+B00037,defender,Appointment-based Troop's Defense,0,appointment,Defense,own,S0003.png,Visible popup label and right column +0.00%.
+B00037,defender,Appointment-based Troop's Lethality,0,appointment,Lethality,own,S0003.png,Visible popup label and right column +0.00%.
+B00037,defender,Appointment-based Troop's Health,0,appointment,Health,own,S0003.png,Visible popup label and right column +0.00%.
+B00037,defender,Enemy Lethality Penalty (Expert Skill),0,,Lethality,enemy,S0003.png,Visible right column -0.00%; generic Expert Skill label does not identify the expert or a canonical source kind.
+B00043,attacker,Appointment-based Troop's Attack,7.5,appointment,Attack,own,S0003.png,Independently read visible popup label and this side's printed value; generic Expert Skill does not identify a specific expert.
+B00043,attacker,Appointment-based Troop's Defense,7.5,appointment,Defense,own,S0003.png,Independently read visible popup label and this side's printed value; generic Expert Skill does not identify a specific expert.
+B00043,attacker,Appointment-based Troop's Lethality,7.5,appointment,Lethality,own,S0003.png,Independently read visible popup label and this side's printed value; generic Expert Skill does not identify a specific expert.
+B00043,attacker,Appointment-based Troop's Health,7.5,appointment,Health,own,S0003.png,Independently read visible popup label and this side's printed value; generic Expert Skill does not identify a specific expert.
+B00043,attacker,Enemy Lethality Penalty (Expert Skill),-1.5,,Lethality,enemy,S0003.png,Independently read visible popup label and this side's printed value; generic Expert Skill does not identify a specific expert.
+B00043,defender,Appointment-based Troop's Attack,0,appointment,Attack,own,S0003.png,Independently read visible popup label and this side's printed value; generic Expert Skill does not identify a specific expert.
+B00043,defender,Appointment-based Troop's Defense,0,appointment,Defense,own,S0003.png,Independently read visible popup label and this side's printed value; generic Expert Skill does not identify a specific expert.
+B00043,defender,Appointment-based Troop's Lethality,0,appointment,Lethality,own,S0003.png,Independently read visible popup label and this side's printed value; generic Expert Skill does not identify a specific expert.
+B00043,defender,Appointment-based Troop's Health,0,appointment,Health,own,S0003.png,Independently read visible popup label and this side's printed value; generic Expert Skill does not identify a specific expert.
+B00043,defender,Enemy Lethality Penalty (Expert Skill),0,,Lethality,enemy,S0003.png,Independently read visible popup label and this side's printed value; generic Expert Skill does not identify a specific expert.
+B00045,defender,Appointment-based Troop's Attack,0,appointment,Attack,own,S0003.png,Visible popup label and left column +0.00%.
+B00045,defender,Appointment-based Troop's Defense,0,appointment,Defense,own,S0003.png,Visible popup label and left column +0.00%.
+B00045,defender,Appointment-based Troop's Lethality,0,appointment,Lethality,own,S0003.png,Visible popup label and left column +0.00%.
+B00045,defender,Appointment-based Troop's Health,0,appointment,Health,own,S0003.png,Visible popup label and left column +0.00%.
+B00045,defender,Enemy Lethality Penalty (Expert Skill),0,,Lethality,enemy,S0003.png,Visible popup left column -0.00%; generic Expert Skill label does not identify its specific source.
+B00045,attacker,Appointment-based Troop's Attack,7.5,appointment,Attack,own,S0003.png,Visible popup label and right column +7.50%.
+B00045,attacker,Appointment-based Troop's Defense,7.5,appointment,Defense,own,S0003.png,Visible popup label and right column +7.50%.
+B00045,attacker,Appointment-based Troop's Lethality,7.5,appointment,Lethality,own,S0003.png,Visible popup label and right column +7.50%.
+B00045,attacker,Appointment-based Troop's Health,7.5,appointment,Health,own,S0003.png,Visible popup label and right column +7.50%.
+B00045,attacker,Enemy Lethality Penalty (Expert Skill),-1.5,,Lethality,enemy,S0003.png,Visible popup right column -1.50%; generic Expert Skill label does not identify its specific source.

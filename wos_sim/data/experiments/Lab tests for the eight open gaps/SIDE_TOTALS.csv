@@ -53,3 +53,37 @@ B00030,attacker,[RFJ]童虎Marty191,,RFJ,X:769 Y:478,attacker,0,2,0,0,0,2,1750
 B00030,defender,[Lab]Colonel Müller,,Lab,X:768 Y:487,encampment,-5250,5000,0,1750,3250,0,0
 B00031,attacker,[RFJ]童虎Marty191,,RFJ,X:769 Y:478,attacker,0,2,0,0,0,2,175
 B00031,defender,[Lab]Colonel Müller,,Lab,X:768 Y:487,encampment,-525,500,0,175,325,0,0
+B00032,attacker,[Lab]Colonel Müller,,Lab,X:768 Y:487,attacker,-5250,5000,0,1750,3250,0,
+B00032,defender,[RTS]Mr Garvey,,RTS,X:765 Y:485,garrison,0,14,0,0,0,14,
+B00033,defender,[Lab]Colonel Müller,,Lab,X:768 Y:487,encampment,-1056,5000,0,352,652,3996,
+B00033,attacker,[RFJ]童虎Marty 191,,RFJ,X:769 Y:478,attacker,-121,1,0,1,0,0,
+B00035,defender,[Lab]Colonel Müller,,Lab,X:768 Y:487,encampment,-1470,5000,0,490,909,3601,
+B00035,attacker,[RFJ]童虎Marty 191,,RFJ,X:769 Y:478,attacker,-148,1,0,1,0,0,
+B00036,attacker,[RFJ]童虎Marty 191,,RFJ,X:769 Y:478,attacker,0,2,0,0,0,2,
+B00036,defender,[Lab]Colonel Müller,,Lab,X:768 Y:487,encampment,-5250,5000,0,1750,3250,0,
+B00037,attacker,[RFJ]童虎Marty 191,,RFJ,X:769 Y:478,attacker,0,2,0,0,0,2,
+B00037,defender,[Lab]Colonel Müller,,Lab,X:768 Y:487,encampment,-5250,5000,0,1750,3250,0,
+B00038,attacker,[RFJ]童虎Marty 191,,RFJ,X:769 Y:478,attacker,0,2,0,0,0,2,1750
+B00038,defender,[Lab]Colonel Müller,,Lab,X:768 Y:487,encampment,-5250,5000,0,1750,3250,0,0
+B00039,attacker,[RFJ]童虎Marty 191,,RFJ,X:769 Y:478,attacker,-121,1,0,1,0,0,
+B00039,defender,[RTS]Mr Garvey,,RTS,X:765 Y:485,garrison,0,13,0,0,0,13,
+B00040,attacker,[RFJ]童虎Marty 191,,RFJ,X:769 Y:478,attacker,-148,1,0,1,0,0,
+B00040,defender,[RTS]Mr Garvey,,RTS,X:765 Y:485,garrison,0,13,0,0,0,13,
+B00041,attacker,[RFJ]童虎Marty 191,,RFJ,X:769 Y:478,attacker,-178,1,0,1,0,0,
+B00041,defender,[RTS]Mr Garvey,,RTS,X:765 Y:485,garrison,0,13,0,0,0,13,
+B00042,attacker,[RFJ]童虎Marty 191,,RFJ,X:769 Y:478,attacker,0,2,0,0,0,2,
+B00042,defender,[Lab]Colonel Müller,,Lab,X:768 Y:487,encampment,-5250,5000,0,1750,3250,0,
+B00043,attacker,[RFJ]童虎Marty 191,,RFJ,X:769 Y:478,attacker,0,2,0,0,0,2,
+B00043,defender,[Lab]Colonel Müller,,Lab,X:768 Y:487,encampment,-5250,5000,0,1750,3250,0,
+B00044,attacker,[RFJ]童虎Marty 191,,RFJ,X:769 Y:478,attacker,0,2,0,0,0,2,1750
+B00044,defender,[Lab]Colonel Müller,,Lab,X:768 Y:487,encampment,-5250,5000,0,1750,3250,0,0
+B00045,defender,[Lab]Colonel Müller,,Lab,X:768 Y:487,encampment,-693,5000,0,231,429,4340,
+B00045,attacker,[RFJ]童虎Marty 191,,RFJ,X:769 Y:478,attacker,-121,1,0,1,0,0,
+B00046,defender,[Lab]Colonel Müller,,Lab,X:768 Y:487,encampment,-954,5000,0,318,588,4094,
+B00046,attacker,[RFJ]童虎Marty 191,,RFJ,X:769 Y:478,attacker,-148,1,0,1,0,0,
+B00047,defender,[Lab]Colonel Müller,,Lab,X:768 Y:487,encampment,-1362,5000,0,454,842,3704,1
+B00047,attacker,[RFJ]童虎Marty 191,,RFJ,X:769 Y:478,attacker,-178,1,0,1,0,0,
+B00048,defender,[RTS]Mr Garvey,,RTS,X:765 Y:485,garrison,0,13,0,0,0,13,
+B00048,attacker,[Lab]沃草泥的馬,,Lab,X:765 Y:483,attacker,-1050,1000,0,350,650,0,
+B00049,defender,[RTS]Mr Garvey,,RTS,X:765 Y:485,garrison,0,14,0,0,0,14,1750
+B00049,attacker,[Lab]Colonel Müller,,Lab,X:768 Y:487,attacker,-5250,5000,0,1750,3250,0,

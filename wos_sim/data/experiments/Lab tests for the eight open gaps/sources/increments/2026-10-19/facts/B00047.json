@@ -1,0 +1,255 @@
+{
+  "report_id": "B00047",
+  "collector_title": "Test 1I Battle3",
+  "test_id": "1I-3",
+  "change": "FC10_T12Lancer_NoHero_vs_5000_T1Inf_Gatot222_Killability",
+  "date": "2026-10-19 18:24:24",
+  "left_role": "defender",
+  "left_result": "victory",
+  "defender_kind": "encampment",
+  "overview_source": "S0001.png",
+  "stats_source": "S0002.png",
+  "left": {
+    "name": "[Lab]Colonel Müller",
+    "state": null,
+    "alliance": "Lab",
+    "coords": "X:768 Y:487",
+    "power_loss": -1362,
+    "troops": 5000,
+    "losses": 0,
+    "injured": 454,
+    "lightly_injured": 842,
+    "survivors": 3704,
+    "kills": 1,
+    "stats": {
+      "Infantry": {
+        "Attack": 491.0,
+        "Defense": 491.7,
+        "Lethality": 118.7,
+        "Health": 110.7
+      },
+      "Lancer": {
+        "Attack": 189.1,
+        "Defense": 179.2,
+        "Lethality": 112.1,
+        "Health": 104.6
+      },
+      "Marksman": {
+        "Attack": 189.1,
+        "Defense": 184.2,
+        "Lethality": 127.7,
+        "Health": 124.6
+      }
+    },
+    "groups": [
+      {
+        "class": "Infantry",
+        "tier": 1,
+        "fc": 0,
+        "count": 5000,
+        "display": "Lv.1.0",
+        "player": "[Lab]Colonel Müller",
+        "source": "S0002.png",
+        "level_basis": "Visually reviewed Infantry icon, Lv.1.0 and 5,000; no Fire Crystal badge. Independently inspected S0003.png agrees."
+      }
+    ],
+    "heroes": [
+      {
+        "class": "Infantry",
+        "name": "Gatot",
+        "hero_level": null,
+        "generation_display": null,
+        "stars": null,
+        "source": "S0004.png (skill rows); sources/snapshots/test_sheet_v11.md, Test 1I (hero identity context; hero card cropped)",
+        "skills": [
+          {
+            "slot": 1,
+            "level": 2,
+            "level_source": "sources/snapshots/test_sheet_v11.md, Test 1I: defender Colonel Müller's Gatot skills 2/2/2; context, not a visible skill-level tooltip.",
+            "triggers": 1,
+            "kills": 0,
+            "source": "S0004.png"
+          },
+          {
+            "slot": 2,
+            "level": 2,
+            "level_source": "sources/snapshots/test_sheet_v11.md, Test 1I: defender Colonel Müller's Gatot skills 2/2/2; context, not a visible skill-level tooltip.",
+            "triggers": 438,
+            "kills": 0,
+            "source": "S0004.png"
+          },
+          {
+            "slot": 3,
+            "level": 2,
+            "level_source": "sources/snapshots/test_sheet_v11.md, Test 1I: defender Colonel Müller's Gatot skills 2/2/2; context, not a visible skill-level tooltip.",
+            "triggers": 1,
+            "kills": 0,
+            "source": "S0004.png"
+          }
+        ]
+      }
+    ],
+    "participants": [
+      {
+        "player": "[Lab]Colonel Müller",
+        "is_captain": true,
+        "flag_hero": null,
+        "troops": 5000,
+        "kills": 1,
+        "power_loss": -1362,
+        "losses": 0,
+        "heroes": [],
+        "rows": [],
+        "source": "S0004.png"
+      }
+    ],
+    "specials": []
+  },
+  "right": {
+    "name": "[RFJ]童虎Marty 191",
+    "state": null,
+    "alliance": "RFJ",
+    "coords": "X:769 Y:478",
+    "power_loss": -178,
+    "troops": 1,
+    "losses": 0,
+    "injured": 1,
+    "lightly_injured": 0,
+    "survivors": 0,
+    "kills": null,
+    "stats": {
+      "Infantry": {
+        "Attack": 1597.4,
+        "Defense": 1663.9,
+        "Lethality": 1536.4,
+        "Health": 1593.2
+      },
+      "Lancer": {
+        "Attack": 1461.4,
+        "Defense": 1444.9,
+        "Lethality": 1456.0,
+        "Health": 1417.3
+      },
+      "Marksman": {
+        "Attack": 1461.9,
+        "Defense": 1453.4,
+        "Lethality": 1507.7,
+        "Health": 1451.0
+      }
+    },
+    "groups": [
+      {
+        "class": "Lancer",
+        "tier": 12,
+        "fc": 10,
+        "count": 1,
+        "display": "Lv.12.0",
+        "player": "[RFJ]童虎Marty 191",
+        "source": "S0002.png",
+        "level_basis": "Visually reviewed Lancer icon, Lv.12.0, badge 10 and count 1; matches the sheet's third 1I rung. The separate Lv.3 icon below it is a T12 skill level, not a troop tier or FC badge."
+      }
+    ],
+    "heroes": [],
+    "participants": [],
+    "specials": [],
+    "t12_skill_levels": {
+      "indomitable_wall": null,
+      "meridian_phalanx": 3,
+      "starfire": null
+    }
+  },
+  "clock_side": "left",
+  "clock_turns": 438,
+  "troop_skill_rows": [
+    {
+      "side": "right",
+      "class": "Lancer",
+      "name": "Ambusher",
+      "triggers": 93,
+      "kills": 0,
+      "source": "S0004.png",
+      "row_position": 1,
+      "identification_basis": "Blue lunging figure icon visually matched to prototype/assets/troop_skills/ambusher.png; row is below Lancer Hero: Vacant, not a hero skill."
+    },
+    {
+      "side": "right",
+      "class": "Lancer",
+      "name": "Crystal Lance II",
+      "triggers": 69,
+      "kills": 63,
+      "source": "S0004.png",
+      "row_position": 2,
+      "identification_basis": "Lance icon visually matched to prototype/assets/troop_skills/crystal_lance.png; II is the FC10 troop's highest unlocked version in wos_sim/troop_catalog.py, not printed skill text."
+    },
+    {
+      "side": "right",
+      "class": "Lancer",
+      "name": "Incandescent Field II",
+      "triggers": 58,
+      "kills": 0,
+      "source": "S0004.png",
+      "row_position": 3,
+      "identification_basis": "Orange spear icon visually matched to prototype/assets/troop_skills/Incandescent Field.png; II follows the visible FC10 badge and wos_sim/troop_catalog.py, not printed skill text."
+    },
+    {
+      "side": "right",
+      "class": "Lancer",
+      "name": "Meridian Phalanx",
+      "triggers": 1,
+      "kills": 0,
+      "source": "S0004.png",
+      "row_position": 4,
+      "identification_basis": "Red formation icon visually matched to prototype/assets/troop_skills/meridian_phalanx.png and the separate Lv.3 skill icon in S0002.png/S0003.png. Printed Triggered 1 is one activation, not a turn count or stack count."
+    }
+  ],
+  "joiners": [],
+  "stats_sources": {
+    "left": {
+      "player": "[Lab]Colonel Müller",
+      "source": "S0001.png",
+      "basis": "Bonus Source portrait matches the left overview owner's portrait; text under the portrait is cropped."
+    },
+    "right": {
+      "player": "[RFJ]童虎Marty 191",
+      "source": "S0001.png",
+      "basis": "Enemy Bonus Source portrait matches the right overview player's portrait; text under the portrait is cropped."
+    }
+  },
+  "missing": [
+    "left.state and right.state (not explicitly displayed; no state inferred from player-name suffix)",
+    "right.kills (attacker participant header and side kill total not captured; not inferred from injuries)",
+    "left.participants[0].rows (not opened in the captured viewport)",
+    "left.participants[0].flag_hero and heroes (no participant hero portraits or flag-hero badge captured)",
+    "right.participants (attacker header and opened troop rows not captured)",
+    "left.specials and right.specials (Notes on Special Bonuses popup absent; [] means uncaptured, not no bonuses)",
+    "left.heroes[0].hero_level, generation_display and stars (hero card and name cropped above S0004.png; not copied from another report)",
+    "hero skill-level tooltips (Gatot identity and 2/2/2 are explicit sheet context only)",
+    "Infantry hero-slot headers and Marksman hero slots (not shown in the captured Skill Details viewport)",
+    "joiner list (none planned by the Test 1I sheet, but no captured list independently proves absence)",
+    "full Bonus Source captions (cropped below portrait area)",
+    "T12 skill tooltip text (Meridian Phalanx Lv.3 is visible on the comparison-panel icon, but its tooltip was not opened)",
+    "same-day standard reference (owner confirms unavailable)"
+  ],
+  "flags": [
+    "Missing reference: owner confirms no same-day standard is available. Do not claim a same-day standard stat comparison or infer the state-buff status from the sheet.",
+    "S0002.png and S0003.png show the same troop/Stat Bonuses panel, with different manifest hashes, not a Notes on Special Bonuses popup. Both were visually inspected; popup values remain uncaptured.",
+    "S0004.png begins below Gatot's hero card/name. Gatot identity and skill levels are sheet context; hero level, generation and stars remain null rather than carried forward from B00045/B00046.",
+    "All 24 Stat Bonuses values repeat across B00045/B00046/B00047; each current panel was visually checked independently. These repeated values are retained, not substituted from another battle."
+  ],
+  "notes": [
+    "All four current-manifest screenshots S0001.png through S0004.png were visually reviewed after local OCR, including both repeated stat-panel captures; no unlisted screenshot used.",
+    "S0001 shield marks the left player as defender, swords mark the right player as attacker, and VICTORY belongs to the left mail owner. Header local time is the battle date, not collector creation time; the upper map X:767 Y:480 is not either player's coordinate.",
+    "Defender kind encampment is explicit Test 1I sheet context for the single-character defense, not a building label printed in this overview.",
+    "S0004 captures all three left Infantry hero skill rows with triggers 1/438/1 and dash kills, but the hero card/name is above the crop. Test 1I explicitly assigns defender Gatot 2/2/2; the matching three-row icon sequence is consistent with that context. No visible hero level or generation is claimed.",
+    "The whale Gatot 5/5/5 context for 1F/1H does not apply to Test 1I. Both Lancer hero slots are visibly Vacant; the attacker has no hero in the sheet's setup. Infantry hero-slot headings and Marksman slots are not in this cropped viewport.",
+    "Right Lancer troop-row printed kills are dash/63/dash/dash; only printed dashes were converted to 0. Meridian Phalanx's single activation is not the 438-turn clock and is not a ramp-stack measurement.",
+    "Meridian Phalanx Lv.3 is visibly printed beneath the separate T12 skill icon on S0002.png and S0003.png. Infantry Indomitable Wall and Marksman Starfire are not deployed here; their t12_skill_levels entries are null, not inferred levels.",
+    "S0004 shows the complete visible defender participant header: [Lab]Colonel Müller, troops 5,000, kills 1, power loss -1,362, losses 0. Captain status follows the sheet's single-character encampment context; the captured header has no separate captain label. No troop rows are expanded. No attacker participant header is visible.",
+    "Left side kills 1 is taken from that participant header, not inferred from the whale's injury. The header's printed kills agrees with right losses+injured=0+1. Right total kills remains null; Crystal Lance kills 63 is only the skill's own counter.",
+    "No special-bonus values were copied from B00045 or inferred from identical stat percentages. The popup is missing for this report.",
+    "Overview arithmetic: left 0+454+842+3704=5000; right 0+1+0+0=1. The whale's single Lancer is out. Müller's injuries are expected in Test 1I, not the no-damage safety rule used by 1F/1H.",
+    "Type 2 context: the visible FC10 T12 Lancer has chance troop skills. All 24 stats and each skill counter were independently checked; clock 438 is exactly the sheet-designated defender Gatot second-skill counter, with no multiplication or rounding.",
+    "Owner confirmation received during this transcription: no same-day standard is available; flag missing reference. This is context only and does not change any screenshot value."
+  ],
+  "reviewed": true
+}

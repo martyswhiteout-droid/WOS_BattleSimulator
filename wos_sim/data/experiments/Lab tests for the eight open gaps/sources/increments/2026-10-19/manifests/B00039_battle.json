@@ -1,0 +1,54 @@
+{
+  "collector_schema_version": 1,
+  "kind": "screenshot_collection_metadata_not_canonical_battle_json",
+  "report_id": "B00039",
+  "title": "Test 1G Battle1",
+  "title_extraction": null,
+  "created_at": "2026-10-19T10:33:29.962Z",
+  "saved_at": "2026-10-19T10:33:52.070Z",
+  "next_image_serial": 5,
+  "user_authored_comments": "",
+  "user_authored_processing_instructions": "",
+  "screenshots": [
+    {
+      "id": "S0001",
+      "file": "S0001.png",
+      "extension": "png",
+      "order": 1,
+      "width": 503,
+      "height": 788,
+      "sha256": "37556a43e5ec2ccad093124fb5bd14fd0b3409893274fa67e027dbf3623a2e35",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0002",
+      "file": "S0002.png",
+      "extension": "png",
+      "order": 2,
+      "width": 503,
+      "height": 788,
+      "sha256": "b3102520a374e3450ecc47fd835c677b21405447bb81e4cf7d93c1aa4e9a7684",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0003",
+      "file": "S0003.png",
+      "extension": "png",
+      "order": 3,
+      "width": 503,
+      "height": 788,
+      "sha256": "b3102520a374e3450ecc47fd835c677b21405447bb81e4cf7d93c1aa4e9a7684",
+      "user_authored_anecdote": ""
+    },
+    {
+      "id": "S0004",
+      "file": "S0004.png",
+      "extension": "png",
+      "order": 4,
+      "width": 503,
+      "height": 788,
+      "sha256": "26f1b4f04cbccb6662203b13bfef571b573d5ba8ffa9d2877db1b7ac783bb302",
+      "user_authored_anecdote": ""
+    }
+  ]
+}

@@ -1,0 +1,278 @@
+{
+  "report_id": "B00048",
+  "collector_title": "Test 3Dv2",
+  "test_id": "3D",
+  "change": "Alpaca_FC1_T1Inf1000_Gatot333",
+  "date": "2026-10-19 18:14:42",
+  "left_role": "defender",
+  "left_result": "victory",
+  "overview_source": "S0001.png",
+  "stats_source": "S0002.png",
+  "left": {
+    "name": "[RTS]Mr Garvey",
+    "state": null,
+    "alliance": "RTS",
+    "coords": "X:765 Y:485",
+    "power_loss": 0,
+    "troops": 13,
+    "losses": 0,
+    "injured": 0,
+    "lightly_injured": 0,
+    "survivors": 13,
+    "kills": null,
+    "stats": {
+      "Infantry": {
+        "Attack": 1243.0,
+        "Defense": 1251.5,
+        "Lethality": 417.5,
+        "Health": 373.3
+      },
+      "Lancer": {
+        "Attack": 640.7,
+        "Defense": 585.6,
+        "Lethality": 442.5,
+        "Health": 410.3
+      },
+      "Marksman": {
+        "Attack": 1699.0,
+        "Defense": 1683.1,
+        "Lethality": 631.9,
+        "Health": 548.9
+      }
+    },
+    "groups": [
+      {
+        "class": "Infantry",
+        "tier": 1,
+        "fc": 8,
+        "count": 1,
+        "display": "Lv.1.0",
+        "player": "[RTS]Mr Garvey",
+        "source": "S0002.png",
+        "level_basis": "v11 standard-garrison context; aggregate badge6 is not each owner badge"
+      },
+      {
+        "class": "Infantry",
+        "tier": 1,
+        "fc": 6,
+        "count": 1,
+        "display": "Lv.1.0",
+        "player": "[RTS]A A Ron",
+        "source": "S0002.png",
+        "level_basis": "v11 context; individual row where captured"
+      },
+      {
+        "class": "Infantry",
+        "tier": 1,
+        "fc": 5,
+        "count": 1,
+        "display": "Lv.1.0",
+        "player": "[RTS]TaMouThee",
+        "source": "S0002.png",
+        "level_basis": "v11 context and TaMouThee expanded row"
+      },
+      {
+        "class": "Marksman",
+        "tier": 5,
+        "fc": 0,
+        "count": 10,
+        "display": "Lv.5.0",
+        "player": "[RTS]minimart",
+        "source": "S0002.png",
+        "level_basis": "v11 context; visible aggregate icon/count; expanded minimart row if captured"
+      }
+    ],
+    "heroes": [
+      {
+        "class": "Infantry",
+        "name": "Gatot",
+        "hero_level": 80,
+        "generation_display": "S8",
+        "stars": 5,
+        "source": "S0004.png",
+        "skills": [
+          {
+            "slot": 1,
+            "level": 5,
+            "level_source": "User-provided round-3 test sheet v11, 2026-10-19; explicit skill levels, no screenshot tooltip provided",
+            "triggers": 1,
+            "kills": 0,
+            "source": "S0004.png"
+          },
+          {
+            "slot": 2,
+            "level": 5,
+            "level_source": "User-provided round-3 test sheet v11, 2026-10-19; explicit skill levels, no screenshot tooltip provided",
+            "triggers": 153,
+            "kills": 0,
+            "source": "S0004.png"
+          },
+          {
+            "slot": 3,
+            "level": 5,
+            "level_source": "User-provided round-3 test sheet v11, 2026-10-19; explicit skill levels, no screenshot tooltip provided",
+            "triggers": 1,
+            "kills": 0,
+            "source": "S0004.png"
+          }
+        ]
+      },
+      {
+        "class": "Marksman",
+        "name": "Aisling",
+        "hero_level": 80,
+        "generation_display": "S16",
+        "stars": null,
+        "source": "S0004.png",
+        "skills": [
+          {
+            "slot": 1,
+            "level": 1,
+            "level_source": "User-provided round-3 test sheet v11, 2026-10-19; explicit skill levels, no screenshot tooltip provided",
+            "triggers": 1,
+            "kills": 0,
+            "source": "S0004.png"
+          },
+          {
+            "slot": 2,
+            "level": 1,
+            "level_source": "User-provided round-3 test sheet v11, 2026-10-19; explicit skill levels, no screenshot tooltip provided",
+            "triggers": 51,
+            "kills": 0,
+            "source": "S0004.png"
+          },
+          {
+            "slot": 3,
+            "level": 4,
+            "level_source": "User-provided round-3 test sheet v11, 2026-10-19; explicit skill levels, no screenshot tooltip provided",
+            "triggers": 51,
+            "kills": 51,
+            "source": "S0004.png"
+          }
+        ]
+      }
+    ],
+    "participants": [],
+    "specials": []
+  },
+  "right": {
+    "name": "[Lab]沃草泥的馬",
+    "state": null,
+    "alliance": "Lab",
+    "coords": "X:765 Y:483",
+    "power_loss": -1050,
+    "troops": 1000,
+    "losses": 0,
+    "injured": 350,
+    "lightly_injured": 650,
+    "survivors": 0,
+    "kills": null,
+    "stats": {
+      "Infantry": {
+        "Attack": 524.1,
+        "Defense": 516.9,
+        "Lethality": 119.7,
+        "Health": 111.3
+      },
+      "Lancer": {
+        "Attack": 192.7,
+        "Defense": 173.0,
+        "Lethality": 145.5,
+        "Health": 136.1
+      },
+      "Marksman": {
+        "Attack": 186.2,
+        "Defense": 176.0,
+        "Lethality": 139.1,
+        "Health": 135.0
+      }
+    },
+    "groups": [
+      {
+        "class": "Infantry",
+        "tier": 1,
+        "fc": 1,
+        "count": 1000,
+        "display": "Lv.1.0",
+        "player": "[Lab]沃草泥的馬",
+        "source": "S0002.png",
+        "level_basis": "visible icon and count"
+      }
+    ],
+    "heroes": [
+      {
+        "class": "Infantry",
+        "name": "Gatot",
+        "hero_level": 64,
+        "generation_display": "S8",
+        "stars": null,
+        "source": "S0004.png",
+        "skills": [
+          {
+            "slot": 1,
+            "level": 3,
+            "level_source": "User-provided round-3 test sheet v11, 2026-10-19; explicit skill levels, no screenshot tooltip provided",
+            "triggers": 1,
+            "kills": 0,
+            "source": "S0004.png"
+          },
+          {
+            "slot": 2,
+            "level": 3,
+            "level_source": "User-provided round-3 test sheet v11, 2026-10-19; explicit skill levels, no screenshot tooltip provided",
+            "triggers": 153,
+            "kills": 0,
+            "source": "S0004.png"
+          },
+          {
+            "slot": 3,
+            "level": 3,
+            "level_source": "User-provided round-3 test sheet v11, 2026-10-19; explicit skill levels, no screenshot tooltip provided",
+            "triggers": 1,
+            "kills": 0,
+            "source": "S0004.png"
+          }
+        ]
+      }
+    ],
+    "participants": [],
+    "specials": []
+  },
+  "clock_side": "left",
+  "clock_turns": 153,
+  "troop_skill_rows": [
+    {
+      "side": "left",
+      "class": "Infantry",
+      "name": "Crystal Shield II",
+      "triggers": 57,
+      "kills": 0,
+      "source": "S0004.png",
+      "row_position": "Gatot row4 (troop row after three hero skills)",
+      "identification_basis": "Crystal Shield icon matches local asset/catalog; distinct from Gatot skills"
+    }
+  ],
+  "joiners": [],
+  "stats_sources": {},
+  "defender_kind": "garrison",
+  "missing": [
+    "left.participants (not captured)",
+    "right.participants (not captured)",
+    "left.specials (S0003 duplicates S0002 stat panel, not popup)",
+    "right.specials (no popup)",
+    "joiners (none planned; list not captured)"
+  ],
+  "flags": [
+    "Same-day standard/control report absent. Compare full panels before using an older no-hero Alpaca battle as reference.",
+    "S0003 is a full readable 503x788 stat panel, byte-identical to S0002. Both source references are retained; no special-bonus popup was captured. Original-resolution reinspection resolved a reduced-preview artifact."
+  ],
+  "notes": [
+    "Defense is RTS headquarters (building garrison), per explicit round-3 context. This does not rewrite older encampment labels.",
+    "S badges are hero generation, not star counts. Uncertain star counts remain null. Explicit skill levels from v11 sheet are user-provided context.",
+    "All 24 stat percentages independently reviewed for this report, including any repeated panel values.",
+    "Alpaca attacker Gatot hero Lv64 is visible; skills3/3/3 come from v11 context. Both Gatot S2 counters are153. Requested defender Garvey clock153 agrees with Aisling51 firings.",
+    "Defender ordinary T5 Marksmen retain no Volley/Crystal Gunpowder proc row. Extra row under Gatot is Crystal Shield, not Gatot Skill4.",
+    "No joiner heroes in test plan. Individual Infantry FC8/6/5 ownership is contextual because no participant rows captured."
+  ],
+  "reviewed": true
+}

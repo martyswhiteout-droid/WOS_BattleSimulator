@@ -1,0 +1,8 @@
+{
+  "review": "LOCAL_QA.md",
+  "status": "Both actionable findings corrected before installation",
+  "B00048_S0003": "Full readable duplicate of S0002, not a tiny strip; source hash and original-resolution visual inspection confirm",
+  "B00049_S0003": "Full readable duplicate of S0002, not a tiny strip; source hash and original-resolution visual inspection confirm",
+  "remaining_gap": "Special-bonus popup missing in both reports; no popup values invented",
+  "outputs_corrected": ["raw facts", "canonical provenance", "README", "analytical hand-off prompt"]
+}

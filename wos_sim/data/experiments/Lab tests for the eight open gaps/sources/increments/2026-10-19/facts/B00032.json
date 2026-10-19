@@ -1,0 +1,341 @@
+{
+  "report_id": "B00032",
+  "collector_title": "Test 8D_v2",
+  "test_id": "8D-R",
+  "change": "Mia3_ThreeClasses_Minimart_T1Lancer",
+  "date": "2026-10-19 17:47:51",
+  "left_role": "attacker",
+  "left_result": "defeat",
+  "overview_source": "S0001.png",
+  "stats_source": "S0002.png",
+  "left": {
+    "name": "[Lab]Colonel Müller",
+    "state": null,
+    "alliance": "Lab",
+    "coords": "X:768 Y:487",
+    "power_loss": -5250,
+    "troops": 5000,
+    "losses": 0,
+    "injured": 1750,
+    "lightly_injured": 3250,
+    "survivors": 0,
+    "kills": null,
+    "stats": {
+      "Infantry": {
+        "Attack": 189.1,
+        "Defense": 189.7,
+        "Lethality": 122.0,
+        "Health": 110.7
+      },
+      "Lancer": {
+        "Attack": 189.1,
+        "Defense": 179.2,
+        "Lethality": 115.3,
+        "Health": 104.6
+      },
+      "Marksman": {
+        "Attack": 189.1,
+        "Defense": 184.2,
+        "Lethality": 131.2,
+        "Health": 124.6
+      }
+    },
+    "groups": [
+      {
+        "class": "Infantry",
+        "tier": 1,
+        "fc": 0,
+        "count": 5000,
+        "display": "Lv.1.0",
+        "player": "[Lab]Colonel Müller",
+        "source": "S0002.png",
+        "level_basis": "visible icon and count"
+      }
+    ],
+    "heroes": [],
+    "participants": [],
+    "specials": [
+      {
+        "label": "Defender Troops' Defense",
+        "value": 0.0,
+        "source_kind": null,
+        "stat": "Defense",
+        "applies_to": "own",
+        "source": "S0003.png",
+        "source_basis": "visible generic popup label; origin not named"
+      }
+    ]
+  },
+  "right": {
+    "name": "[RTS]Mr Garvey",
+    "state": null,
+    "alliance": "RTS",
+    "coords": "X:765 Y:485",
+    "power_loss": 0,
+    "troops": 14,
+    "losses": 0,
+    "injured": 0,
+    "lightly_injured": 0,
+    "survivors": 14,
+    "kills": null,
+    "stats": {
+      "Infantry": {
+        "Attack": 1243.0,
+        "Defense": 1251.5,
+        "Lethality": 417.5,
+        "Health": 373.3
+      },
+      "Lancer": {
+        "Attack": 640.7,
+        "Defense": 585.6,
+        "Lethality": 442.5,
+        "Health": 410.3
+      },
+      "Marksman": {
+        "Attack": 1699.0,
+        "Defense": 1683.1,
+        "Lethality": 631.9,
+        "Health": 548.9
+      }
+    },
+    "groups": [
+      {
+        "class": "Infantry",
+        "tier": 1,
+        "fc": 8,
+        "count": 1,
+        "display": "Lv.1.0",
+        "player": "[RTS]Mr Garvey",
+        "source": "S0002.png",
+        "level_basis": "v11 standard-garrison context; aggregate badge6 is not each owner badge"
+      },
+      {
+        "class": "Infantry",
+        "tier": 1,
+        "fc": 6,
+        "count": 1,
+        "display": "Lv.1.0",
+        "player": "[RTS]A A Ron",
+        "source": "S0002.png",
+        "level_basis": "v11 context; individual row where captured"
+      },
+      {
+        "class": "Infantry",
+        "tier": 1,
+        "fc": 5,
+        "count": 1,
+        "display": "Lv.1.0",
+        "player": "[RTS]TaMouThee",
+        "source": "S0002.png",
+        "level_basis": "v11 context and TaMouThee expanded row"
+      },
+      {
+        "class": "Marksman",
+        "tier": 5,
+        "fc": 0,
+        "count": 10,
+        "display": "Lv.5.0",
+        "player": "[RTS]minimart",
+        "source": "S0002.png",
+        "level_basis": "v11 context; visible aggregate icon/count; expanded minimart row if captured"
+      },
+      {
+        "class": "Lancer",
+        "tier": 1,
+        "fc": 0,
+        "count": 1,
+        "display": "Lv.1.0",
+        "player": "[RTS]minimart",
+        "source": "S0002.png",
+        "level_basis": "visible unbadged Lv1 count1 icon; ownership minimart from v11 context, his expanded row not captured"
+      }
+    ],
+    "heroes": [
+      {
+        "class": "Infantry",
+        "name": "Gatot",
+        "hero_level": 80,
+        "generation_display": "S8",
+        "stars": 5,
+        "source": "S0004.png",
+        "skills": [
+          {
+            "slot": 1,
+            "level": 5,
+            "level_source": "User-provided round-3 test sheet v11, 2026-10-19; explicit skill levels, no screenshot tooltip provided",
+            "triggers": 1,
+            "kills": 0,
+            "source": "S0004.png"
+          },
+          {
+            "slot": 2,
+            "level": 5,
+            "level_source": "User-provided round-3 test sheet v11, 2026-10-19; explicit skill levels, no screenshot tooltip provided",
+            "triggers": 174,
+            "kills": 0,
+            "source": "S0004.png"
+          },
+          {
+            "slot": 3,
+            "level": 5,
+            "level_source": "User-provided round-3 test sheet v11, 2026-10-19; explicit skill levels, no screenshot tooltip provided",
+            "triggers": 1,
+            "kills": 0,
+            "source": "S0004.png"
+          }
+        ]
+      },
+      {
+        "class": "Marksman",
+        "name": "Aisling",
+        "hero_level": 80,
+        "generation_display": "S16",
+        "stars": null,
+        "source": "S0004.png",
+        "skills": [
+          {
+            "slot": 1,
+            "level": 1,
+            "level_source": "User-provided round-3 test sheet v11, 2026-10-19; explicit skill levels, no screenshot tooltip provided",
+            "triggers": 1,
+            "kills": 0,
+            "source": "S0004.png"
+          },
+          {
+            "slot": 2,
+            "level": 1,
+            "level_source": "User-provided round-3 test sheet v11, 2026-10-19; explicit skill levels, no screenshot tooltip provided",
+            "triggers": 58,
+            "kills": 0,
+            "source": "S0004.png"
+          },
+          {
+            "slot": 3,
+            "level": 4,
+            "level_source": "User-provided round-3 test sheet v11, 2026-10-19; explicit skill levels, no screenshot tooltip provided",
+            "triggers": 58,
+            "kills": 234,
+            "source": "S0004.png"
+          }
+        ]
+      }
+    ],
+    "participants": [
+      {
+        "player": "[RTS]Mr Garvey",
+        "is_captain": true,
+        "flag_hero": null,
+        "troops": 1,
+        "kills": 13,
+        "power_loss": 0,
+        "losses": 0,
+        "heroes": [],
+        "rows": [],
+        "source": "S0005.png"
+      },
+      {
+        "player": "[RTS]TaMouThee",
+        "is_captain": false,
+        "flag_hero": "Mia",
+        "troops": 1,
+        "kills": 8,
+        "power_loss": 0,
+        "losses": 0,
+        "heroes": [
+          {
+            "name": "Mia",
+            "hero_level": 1,
+            "generation_display": "S3",
+            "source": "S0005.png"
+          }
+        ],
+        "rows": [
+          {
+            "class": "Infantry",
+            "tier": 1,
+            "fc": 5,
+            "kills": 8,
+            "losses": 0,
+            "injured": 0,
+            "lightly_injured": 0,
+            "survivors": 1,
+            "source": "S0005.png"
+          }
+        ],
+        "source": "S0005.png"
+      },
+      {
+        "player": "[RTS]A A Ron",
+        "is_captain": false,
+        "flag_hero": null,
+        "troops": 1,
+        "kills": 8,
+        "power_loss": 0,
+        "losses": 0,
+        "heroes": [],
+        "rows": [],
+        "source": "S0005.png"
+      }
+    ],
+    "specials": [
+      {
+        "label": "Defender Troops' Defense",
+        "value": 5.0,
+        "source_kind": null,
+        "stat": "Defense",
+        "applies_to": "own",
+        "source": "S0003.png",
+        "source_basis": "visible generic popup label; origin not named"
+      }
+    ]
+  },
+  "clock_side": "right",
+  "clock_turns": 174,
+  "troop_skill_rows": [
+    {
+      "side": "right",
+      "class": "Infantry",
+      "name": "Crystal Shield II",
+      "triggers": 74,
+      "kills": 0,
+      "source": "S0004.png",
+      "row_position": "Gatot row4 (troop row after three hero skills)",
+      "identification_basis": "Crystal Shield icon matches local asset/catalog; distinct from Gatot skills"
+    }
+  ],
+  "joiners": [
+    {
+      "side": "right",
+      "player": "[RTS]TaMouThee",
+      "hero": "Mia",
+      "hero_level": 1,
+      "skill_level": 3,
+      "level_source": "v11 Test8D-R explicitly specifies Mia first skill level3; hero Lv1 independently visible",
+      "source": "S0005.png",
+      "evidence_status": "visible_icon_and_sheet_level",
+      "notes": "Mia first hero in TaMouThee row; second/third slots vacant. Chance skill, Type2."
+    }
+  ],
+  "stats_sources": {},
+  "defender_kind": "garrison",
+  "missing": [
+    "left.participants (not shown)",
+    "right.participants.minimart (below captured list)",
+    "right.participants.minimart.Lancer.kills (required expanded row not captured)",
+    "right.participants.Garvey.rows (collapsed)",
+    "right.participants.AARon.rows (cropped below header)",
+    "right.Lancer_Hero_slot (not captured; no hero per sheet context)"
+  ],
+  "flags": [
+    "Same-day standard/control battle not supplied in listed collection; no contemporaneous no-Mia reference can be asserted."
+  ],
+  "notes": [
+    "Defense is RTS headquarters (building garrison), per explicit round-3 context. This does not rewrite older encampment labels.",
+    "S badges are hero generation, not star counts. Uncertain star counts remain null. Explicit skill levels from v11 sheet are user-provided context.",
+    "All 24 stat percentages independently reviewed for this report, including any repeated panel values.",
+    "Participant headers show Garvey1/13kills, TaMouThee1/8kills, AARon1/8kills. Minimart11 troops and Lancer ownership are explicit sheet context; missing minimart kills are not derived by subtraction.",
+    "S0005 expanded TaMouThee Infantry shows FC5, kills8, all casualties0, survivor1. Garvey and AARon individual FC8/6 use standard-garrison context.",
+    "Defender aggregate Infantry icon shows badge6 for count3. This aggregate display is preserved as evidence and not used to relabel all three owners FC6."
+  ],
+  "reviewed": true
+}

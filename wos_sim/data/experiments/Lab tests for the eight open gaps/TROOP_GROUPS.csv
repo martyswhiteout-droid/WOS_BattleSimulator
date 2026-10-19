@@ -97,3 +97,63 @@ B00030,defender,Infantry,1,0,5000,Lv.1.0,[Lab]Colonel Müller,S0006.png,"visible
 B00031,attacker,Infantry,12,10,1,Lv.12.0,[RFJ]童虎Marty191,S0006.png,"visible troop icon, FC badge and count; independently reviewed"
 B00031,attacker,Marksman,12,10,1,Lv.12.0,[RFJ]童虎Marty191,S0006.png,"visible troop icon, FC badge and count; independently reviewed"
 B00031,defender,Infantry,1,0,500,Lv.1.0,[Lab]Colonel Müller,S0006.png,"visible troop icon, FC badge and count; independently reviewed"
+B00032,attacker,Infantry,1,0,5000,Lv.1.0,[Lab]Colonel Müller,S0002.png,visible icon and count
+B00032,defender,Infantry,1,8,1,Lv.1.0,[RTS]Mr Garvey,S0002.png,v11 standard-garrison context; aggregate badge6 is not each owner badge
+B00032,defender,Infantry,1,6,1,Lv.1.0,[RTS]A A Ron,S0002.png,v11 context; individual row where captured
+B00032,defender,Infantry,1,5,1,Lv.1.0,[RTS]TaMouThee,S0002.png,v11 context and TaMouThee expanded row
+B00032,defender,Marksman,5,0,10,Lv.5.0,[RTS]minimart,S0002.png,v11 context; visible aggregate icon/count; expanded minimart row if captured
+B00032,defender,Lancer,1,0,1,Lv.1.0,[RTS]minimart,S0002.png,"visible unbadged Lv1 count1 icon; ownership minimart from v11 context, his expanded row not captured"
+B00033,defender,Infantry,1,0,5000,Lv.1.0,[Lab]Colonel Müller,S0002.png,"Visually read Infantry icon, Lv.1.0 and 5,000; no Fire Crystal badge."
+B00033,attacker,Marksman,10,10,1,Lv.10.0,[RFJ]童虎Marty 191,S0002.png,"Visually read Marksman icon, Lv.10.0, separate Fire Crystal badge 10 and count 1; FC10 also explicit in v11 sheet."
+B00035,defender,Infantry,1,0,5000,Lv.1.0,[Lab]Colonel Müller,S0002.png,"Visually read Infantry icon, Lv.1.0 and 5,000; no Fire Crystal badge."
+B00035,attacker,Marksman,11,10,1,Lv.11.0,[RFJ]童虎Marty 191,S0002.png,"Visually read Marksman icon, Lv.11.0, separate Fire Crystal badge 10 and count 1; FC10 also explicit in v11 sheet."
+B00036,attacker,Infantry,12,10,1,Lv.12.0,[RFJ]童虎Marty 191,S0002.png,"Visually read Infantry icon, Lv.12.0, Fire Crystal badge 10 and count 1; lower Lv.3 icon is a skill level, not troop FC."
+B00036,attacker,Marksman,10,10,1,Lv.10.0,[RFJ]童虎Marty 191,S0002.png,"Visually read Marksman icon, Lv.10.0, Fire Crystal badge 10 and count 1; FC10 also explicit in v11 sheet."
+B00036,defender,Infantry,1,0,5000,Lv.1.0,[Lab]Colonel Müller,S0002.png,"Visually read Infantry icon, Lv.1.0 and 5,000; no Fire Crystal badge."
+B00037,attacker,Infantry,12,10,1,Lv.12.0,[RFJ]童虎Marty 191,S0002.png,"Visually read Infantry icon, Lv.12.0, Fire Crystal badge 10 and count 1; lower Lv.3 icon is a skill level, not troop FC."
+B00037,attacker,Marksman,11,10,1,Lv.11.0,[RFJ]童虎Marty 191,S0002.png,"Visually read Marksman icon, Lv.11.0, Fire Crystal badge 10 and count 1; FC10 also explicit in v11 sheet."
+B00037,defender,Infantry,1,0,5000,Lv.1.0,[Lab]Colonel Müller,S0002.png,"Visually read Infantry icon, Lv.1.0 and 5,000; no Fire Crystal badge."
+B00038,attacker,Infantry,12,10,1,Lv.12.0,[RFJ]童虎Marty 191,S0002.png,"Visually read Infantry icon, Lv.12.0, Fire Crystal badge 10 and count 1; lower Lv.3 icon is a skill level, not troop FC."
+B00038,attacker,Marksman,12,10,1,Lv.12.0,[RFJ]童虎Marty 191,S0002.png,"Visually read Marksman icon, Lv.12.0, Fire Crystal badge 10 and count 1; lower Lv.3 icon is a skill level, not troop FC."
+B00038,defender,Infantry,1,0,5000,Lv.1.0,[Lab]Colonel Müller,S0002.png,"Visually read Infantry icon, Lv.1.0 and 5,000; no Fire Crystal badge."
+B00039,attacker,Infantry,10,10,1,Lv.10.0,[RFJ]童虎Marty 191,S0002.png,"Independently visually reviewed class icon, printed Lv tier, FC badge and count in this report."
+B00039,defender,Infantry,1,8,1,Lv.1.0,[RTS]Mr Garvey,snapshots/test_sheet_v11.md,"Explicit standard-garrison roster and Test 1G table in v11 sheet. S0002.png independently shows 3 total T1 Infantry with aggregate badge 6, not three FC6 troops; no individual row is expanded."
+B00039,defender,Infantry,1,6,1,Lv.1.0,A A Ron,snapshots/test_sheet_v11.md,Explicit standard-garrison roster and Test 1G table in v11 sheet; aggregate S0002.png cannot resolve each participant's badge.
+B00039,defender,Infantry,1,5,1,Lv.1.0,TaMouThee,snapshots/test_sheet_v11.md,Explicit standard-garrison roster and Test 1G table in v11 sheet; aggregate S0002.png cannot resolve each participant's badge.
+B00039,defender,Marksman,5,0,10,Lv.5.0,minimart,S0002.png,"Visible ordinary T5 Marksman icon, no FC badge, count 10. Owner minimart comes from the explicit v11 standard-garrison roster; participant rows are not captured."
+B00040,attacker,Infantry,11,10,1,Lv.11.0,[RFJ]童虎Marty 191,S0002.png,"Independently visually reviewed class icon, printed Lv tier, FC badge and count in this report."
+B00040,defender,Infantry,1,8,1,Lv.1.0,[RTS]Mr Garvey,snapshots/test_sheet_v11.md,"Explicit standard-garrison roster and Test 1G table in v11 sheet. S0002.png independently shows 3 total T1 Infantry with aggregate badge 6, not three FC6 troops; no individual row is expanded."
+B00040,defender,Infantry,1,6,1,Lv.1.0,A A Ron,snapshots/test_sheet_v11.md,Explicit standard-garrison roster and Test 1G table in v11 sheet; aggregate S0002.png cannot resolve each participant's badge.
+B00040,defender,Infantry,1,5,1,Lv.1.0,TaMouThee,snapshots/test_sheet_v11.md,Explicit standard-garrison roster and Test 1G table in v11 sheet; aggregate S0002.png cannot resolve each participant's badge.
+B00040,defender,Marksman,5,0,10,Lv.5.0,minimart,S0002.png,"Visible ordinary T5 Marksman icon, no FC badge, count 10. Owner minimart comes from the explicit v11 standard-garrison roster; participant rows are not captured."
+B00041,attacker,Infantry,12,10,1,Lv.12.0,[RFJ]童虎Marty 191,S0002.png,"Independently visually reviewed class icon, printed Lv tier, FC badge and count in this report."
+B00041,defender,Infantry,1,8,1,Lv.1.0,[RTS]Mr Garvey,snapshots/test_sheet_v11.md,"Explicit standard-garrison roster and Test 1G table in v11 sheet. S0002.png independently shows 3 total T1 Infantry with aggregate badge 6, not three FC6 troops; no individual row is expanded."
+B00041,defender,Infantry,1,6,1,Lv.1.0,A A Ron,snapshots/test_sheet_v11.md,Explicit standard-garrison roster and Test 1G table in v11 sheet; aggregate S0002.png cannot resolve each participant's badge.
+B00041,defender,Infantry,1,5,1,Lv.1.0,TaMouThee,snapshots/test_sheet_v11.md,Explicit standard-garrison roster and Test 1G table in v11 sheet; aggregate S0002.png cannot resolve each participant's badge.
+B00041,defender,Marksman,5,0,10,Lv.5.0,minimart,S0002.png,"Visible ordinary T5 Marksman icon, no FC badge, count 10. Owner minimart comes from the explicit v11 standard-garrison roster; participant rows are not captured."
+B00042,attacker,Infantry,12,10,1,Lv.12.0,[RFJ]童虎Marty 191,S0002.png,"Independently visually reviewed class icon, printed Lv tier, FC badge and count in this report."
+B00042,attacker,Lancer,10,10,1,Lv.10.0,[RFJ]童虎Marty 191,S0002.png,"Independently visually reviewed class icon, printed Lv tier, FC badge and count in this report."
+B00042,defender,Infantry,1,0,5000,Lv.1.0,[Lab]Colonel Müller,S0002.png,"Independently visually reviewed class icon, printed Lv tier, FC badge and count in this report."
+B00043,attacker,Infantry,12,10,1,Lv.12.0,[RFJ]童虎Marty 191,S0002.png,"Independently visually reviewed class icon, printed Lv tier, FC badge and count in this report."
+B00043,attacker,Lancer,11,10,1,Lv.11.0,[RFJ]童虎Marty 191,S0002.png,"Independently visually reviewed class icon, printed Lv tier, FC badge and count in this report."
+B00043,defender,Infantry,1,0,5000,Lv.1.0,[Lab]Colonel Müller,S0002.png,"Independently visually reviewed class icon, printed Lv tier, FC badge and count in this report."
+B00044,attacker,Infantry,12,10,1,Lv.12.0,[RFJ]童虎Marty 191,S0002.png,"Independently visually reviewed class icon, printed Lv tier, FC badge and count in this report."
+B00044,attacker,Lancer,12,10,1,Lv.12.0,[RFJ]童虎Marty 191,S0002.png,"Independently visually reviewed class icon, printed Lv tier, FC badge and count in this report."
+B00044,defender,Infantry,1,0,5000,Lv.1.0,[Lab]Colonel Müller,S0002.png,"Independently visually reviewed class icon, printed Lv tier, FC badge and count in this report."
+B00045,defender,Infantry,1,0,5000,Lv.1.0,[Lab]Colonel Müller,S0002.png,"Visually reviewed Infantry icon, Lv.1.0 and 5,000; no Fire Crystal badge."
+B00045,attacker,Lancer,10,10,1,Lv.10.0,[RFJ]童虎Marty 191,S0002.png,"Visually reviewed Lancer icon, Lv.10.0, badge 10 and count 1; matches the sheet's first 1I rung."
+B00046,defender,Infantry,1,0,5000,Lv.1.0,[Lab]Colonel Müller,S0002.png,"Visually reviewed Infantry icon, Lv.1.0 and 5,000; no Fire Crystal badge. Independently inspected duplicate S0003.png agrees."
+B00046,attacker,Lancer,11,10,1,Lv.11.0,[RFJ]童虎Marty 191,S0002.png,"Visually reviewed Lancer icon, Lv.11.0, badge 10 and count 1; matches the sheet's second 1I rung. Independently inspected duplicate S0003.png agrees."
+B00047,defender,Infantry,1,0,5000,Lv.1.0,[Lab]Colonel Müller,S0002.png,"Visually reviewed Infantry icon, Lv.1.0 and 5,000; no Fire Crystal badge. Independently inspected S0003.png agrees."
+B00047,attacker,Lancer,12,10,1,Lv.12.0,[RFJ]童虎Marty 191,S0002.png,"Visually reviewed Lancer icon, Lv.12.0, badge 10 and count 1; matches the sheet's third 1I rung. The separate Lv.3 icon below it is a T12 skill level, not a troop tier or FC badge."
+B00048,defender,Infantry,1,8,1,Lv.1.0,[RTS]Mr Garvey,S0002.png,v11 standard-garrison context; aggregate badge6 is not each owner badge
+B00048,defender,Infantry,1,6,1,Lv.1.0,[RTS]A A Ron,S0002.png,v11 context; individual row where captured
+B00048,defender,Infantry,1,5,1,Lv.1.0,[RTS]TaMouThee,S0002.png,v11 context and TaMouThee expanded row
+B00048,defender,Marksman,5,0,10,Lv.5.0,[RTS]minimart,S0002.png,v11 context; visible aggregate icon/count; expanded minimart row if captured
+B00048,attacker,Infantry,1,1,1000,Lv.1.0,[Lab]沃草泥的馬,S0002.png,visible icon and count
+B00049,defender,Infantry,1,8,1,Lv.1.0,[RTS]Mr Garvey,S0002.png,v11 standard-garrison context; aggregate badge6 is not each owner badge
+B00049,defender,Infantry,1,6,1,Lv.1.0,[RTS]A A Ron,S0002.png,v11 context; individual row where captured
+B00049,defender,Infantry,1,5,1,Lv.1.0,[RTS]TaMouThee,S0002.png,v11 context and TaMouThee expanded row
+B00049,defender,Marksman,5,0,10,Lv.5.0,[RTS]minimart,S0002.png,v11 context; visible aggregate icon/count; expanded minimart row if captured
+B00049,defender,Infantry,1,8,1,Lv.1.0,[RTS]JayKwalynn,S0002.png,"v11 fourth unit T1 Inf; exact FC8 from Martin direct clarification 2026-10-19, not visible cropped row"
+B00049,attacker,Infantry,1,0,5000,Lv.1.0,[Lab]Colonel Müller,S0002.png,visible icon and count
