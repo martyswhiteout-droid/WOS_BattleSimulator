@@ -118,6 +118,17 @@ def interpolated_tier_power(level: float) -> float:
     return TIER_POWER[lo] + (level - int(level)) * (TIER_POWER[hi] - TIER_POWER[lo])
 
 
+def held_tier_power(level: float, hold: float = 10) -> float:
+    """`interpolated_tier_power` held at the T10 value for every tier above T10 (2026-10-19).
+
+    ADOPTED with the MEASURED tier steps (`wos_sim/tier_steps.py`; owner approval 2026-10-19): above T10 the
+    production turn engine takes the T10 base stats and multiplies by the measured net step, so the measured step must
+    be the ONLY tier effect above T10. Unheld, this divisor reads 80 (TIER_POWER[11]) for T11, T11.5 AND T12 (the
+    interpolation clamps at 11, so TIER_POWER[12] = 178 was never reached) and 73 for T10.5; held, all of them read 66
+    (T10). Tiers at or below T10 (half tiers included) are unchanged. The legacy engines keep the unheld function."""
+    return interpolated_tier_power(min(float(level), float(hold)))
+
+
 def parse_tier_label(label: str) -> tuple[int, int]:
     """'FC10 T11' -> (tier=11, fc=10); 'T11' -> (11, 0)."""
     fc, tier = 0, None

@@ -106,6 +106,7 @@ from __future__ import annotations
 
 import math
 
+from wos_sim import tier_steps
 from wos_sim.pvp_engine import StatType as S
 
 # offense = Attack x Lethality ; toughness = Defense x Health ; damage-taken folds
@@ -326,11 +327,20 @@ def _joiner_mults(skill_defs, pools=None):
 
 
 def _eff_index(units, side_mult) -> float:
+    """Per-side strength: n x (offence x toughness)^(1/4) per stack, hero folds applied.
+
+    2026-10-19 (tiers above T10): construct now gives a T11 / T12 stack the T10 base (construct.tier_base), and the turn
+    engine multiplies its hits by the MEASURED net tier step (wos_sim/tier_steps.py, pvp_turn_engine._tier_step).
+    The index follows: offence x tier_steps.factor(class, tier, "dealer"), toughness x factor(class, tier, "victim").
+    Both factors are exactly 1.0 at or below T10, so a T10 matchup is byte-identical."""
     total = 0.0
     for u in units:
         m = side_mult.get(u.troop.value, {"off": 1.0, "tough": 1.0})
         off = u.astat[S.ATTACK] * u.astat[S.LETHALITY] * m["off"]
         tough = u.astat[S.DEFENSE] * u.astat[S.HEALTH] * m["tough"]
+        if u.tier > tier_steps.TABLE_TIER:
+            off *= tier_steps.factor(u.troop.value, u.tier, "dealer")
+            tough *= tier_steps.factor(u.troop.value, u.tier, "victim")
         if off > 0 and tough > 0:
             total += u.n * (off * tough) ** 0.25
     return total

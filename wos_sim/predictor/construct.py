@@ -15,6 +15,7 @@ from wos_sim.assemble import ModifierBoard
 from wos_sim.hero_stats import class_gens_from_names, relayer_panel
 from wos_sim.models import CombatContext, StatType, TroopType
 from wos_sim.pvp_engine import Unit
+from wos_sim.tier_steps import TABLE_TIER
 from wos_sim.troop_catalog import troop_base_stats
 
 from . import skills
@@ -63,7 +64,15 @@ def class_counts(side: SideProfile) -> dict:
 
 
 def tier_base(tier: float, fc: int, troop: TroopType) -> dict:
-    """Base tier stats, linearly interpolated for half-tiers (10.5, 11.5)."""
+    """Base tier stats, linearly interpolated for half-tiers below 10.5 (9.5 and lower).
+
+    Above T10 (2026-10-19; whole and half tiers: 10.5, 11, 11.5, 12) the base is the T10 base of the class at its Fire
+    Crystal level: the displayed T11 / T12 bases over-promise (x1.19 to x1.36 a tier displayed against x1.17 to x1.18
+    measured), and the turn engine multiplies the T10 base by the MEASURED net step of `wos_sim/tier_steps.py` in
+    pvp_turn_engine._damage_for (Infantry dealers MEASURED 1C, B00007-B00009; the other cells SUPPORTED, see
+    tier_steps.CONDITION). Owner approval 2026-10-19 to carry the measured steps in production."""
+    if tier > TABLE_TIER:
+        return dict(troop_base_stats(TABLE_TIER, fc, troop))
     lo, hi = int(math.floor(tier)), int(math.ceil(tier))
     base_lo = troop_base_stats(lo, fc, troop)
     if hi == lo:

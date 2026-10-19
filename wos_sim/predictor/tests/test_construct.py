@@ -24,19 +24,26 @@ class TestEffectiveStats(unittest.TestCase):
             own_buffs={"Attack": 0.20})
         enemy = SideProfile(debuffs_on_enemy={"Attack": 0.10})   # enemy applies -10% attack to us
 
-        base = troop_base_stats(11, 10, TroopType.INFANTRY)[StatType.ATTACK]
+        # 2026-10-19 (wos_sim/tier_steps.py, owner approval): above T10 construct gives the T10 base of the Fire
+        # Crystal level; the measured tier step is applied per hit in the turn engine. (Was the displayed T11 base.)
+        base = troop_base_stats(10, 10, TroopType.INFANTRY)[StatType.ATTACK]
         eff = construct.effective_stats(own, enemy, "Infantry")
         expected = base * (1 + 10.0) * (1 + 0.20) / (1 + 0.10)
         self.assertAlmostEqual(eff[StatType.ATTACK], expected, places=6)
 
     def test_half_tier_interpolates_between_integer_tiers(self):
+        # 2026-10-19 (wos_sim/tier_steps.py): the interpolation is kept BELOW 10.5 (9.5 here); a half tier above T10
+        # (10.5, 11.5) takes the T10 base and the turn engine applies the geometric mean of the measured step.
+        # (Until 2026-10-19 this checked 10.5 as the mean of the displayed T10 / T11 bases.)
         from wos_sim.troop_catalog import troop_base_stats
-        side = SideProfile(quality={"Lancer": ClassQuality(tier=10.5, fc=10)})
+        side = SideProfile(quality={"Lancer": ClassQuality(tier=9.5, fc=10)})
         enemy = SideProfile()
-        lo = troop_base_stats(10, 10, TroopType.LANCER)[StatType.HEALTH]
-        hi = troop_base_stats(11, 10, TroopType.LANCER)[StatType.HEALTH]
+        lo = troop_base_stats(9, 10, TroopType.LANCER)[StatType.HEALTH]
+        hi = troop_base_stats(10, 10, TroopType.LANCER)[StatType.HEALTH]
         eff = construct.effective_stats(side, enemy, "Lancer")
         self.assertAlmostEqual(eff[StatType.HEALTH], (lo + hi) / 2, places=6)
+        above = SideProfile(quality={"Lancer": ClassQuality(tier=10.5, fc=10)})
+        self.assertAlmostEqual(construct.effective_stats(above, enemy, "Lancer")[StatType.HEALTH], hi, places=6)
 
 
 class TestBuild(unittest.TestCase):
@@ -79,7 +86,9 @@ class TestStatsModeAndSkills(unittest.TestCase):
                            panel={("Infantry", "Attack"): 10.0},
                            own_buffs={"Attack": 0.20})              # already in the scouted panel
         enemy = SideProfile(debuffs_on_enemy={"Attack": 0.10})
-        base = troop_base_stats(11, 10, TroopType.INFANTRY)[StatType.ATTACK]
+        # 2026-10-19 (wos_sim/tier_steps.py, owner approval): above T10 construct gives the T10 base of the Fire
+        # Crystal level; the measured tier step is applied per hit in the turn engine. (Was the displayed T11 base.)
+        base = troop_base_stats(10, 10, TroopType.INFANTRY)[StatType.ATTACK]
         eff = construct.effective_stats(side, enemy, "Infantry")
         self.assertAlmostEqual(eff[StatType.ATTACK], base * (1 + 10.0))   # buffs NOT re-added
 
@@ -121,8 +130,10 @@ class TestStatsModeAndSkills(unittest.TestCase):
         con = construct.build(Matchup(own, enemy))
         own_inf = next(u for u in con.attacker_units if u.troop == TroopType.INFANTRY)
         enemy_lan = next(u for u in con.defender_units if u.troop == TroopType.LANCER)
-        own_base = troop_base_stats(12, 10, TroopType.INFANTRY)[StatType.ATTACK]
-        enemy_base = troop_base_stats(12, 10, TroopType.LANCER)[StatType.ATTACK]
+        # 2026-10-19 (wos_sim/tier_steps.py, owner approval): above T10 construct gives the T10 base of the Fire
+        # Crystal level; the measured tier step is applied per hit in the turn engine. (Was the displayed T12 base.)
+        own_base = troop_base_stats(10, 10, TroopType.INFANTRY)[StatType.ATTACK]
+        enemy_base = troop_base_stats(10, 10, TroopType.LANCER)[StatType.ATTACK]
 
         self.assertAlmostEqual(
             own_inf.astat[StatType.ATTACK],
@@ -154,7 +165,9 @@ class TestStatsModeAndSkills(unittest.TestCase):
             apply_legacy_skills=False,
         )
         inf = next(u for u in con.attacker_units if u.troop == TroopType.INFANTRY)
-        base = troop_base_stats(11, 10, TroopType.INFANTRY)[StatType.ATTACK]
+        # 2026-10-19 (wos_sim/tier_steps.py, owner approval): above T10 construct gives the T10 base of the Fire
+        # Crystal level; the measured tier step is applied per hit in the turn engine. (Was the displayed T11 base.)
+        base = troop_base_stats(10, 10, TroopType.INFANTRY)[StatType.ATTACK]
         self.assertAlmostEqual(inf.astat[StatType.ATTACK], base * (1 + 10.0))
         self.assertEqual(inf.dd, 0.0)
 

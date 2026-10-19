@@ -42,8 +42,9 @@ from wos_sim.pvp_engine import (
     Unit,
     base_strike_damage,
 )
+from wos_sim import tier_steps
 from wos_sim.t12 import side_mods as t12_mods
-from wos_sim.troop_catalog import active_troop_skills, gate_chance_for
+from wos_sim.troop_catalog import active_troop_skills, gate_chance_for, held_tier_power
 
 EPS = 1e-9
 SIDE_LABEL = {"attacker": "A", "defender": "D"}
@@ -1831,8 +1832,42 @@ def _damage_for(src: TypeStack, target: TypeStack, own_front: TypeStack | None,
     # a TARGET CURSE (Mia S1, Flora S1) covering this class's hits on the struck
     # class this turn: x (1 + x) on every hit, normal and skill channel alike
     # (_apply_target_curses); 1.0 without one
-    return (base_strike_damage(src_v, tgt_v, p, own_front=own_front_v, marks_dd=marks_dd)
+    return (base_strike_damage(src_v, tgt_v, p, own_front=own_front_v, marks_dd=marks_dd,
+                               tier_power=held_tier_power(src.tier))
+            * _tier_step(src.troop, src.tier, target.troop, target.tier)
             * mods.curse_factor(src_side, src.troop, target.troop, channel))
+
+
+# =============================================================================
+# TIERS ABOVE T10 - the T10 base and the MEASURED net step (2026-10-19, owner
+# approval to carry the measured steps in production).
+# The displayed T11 / T12 base stats over-promise what the troops do in battle
+# (x1.19 to x1.36 per tier displayed, x1.17 to x1.18 measured). Above T10:
+#   * construct.tier_base gives every class the T10 base of its Fire Crystal
+#     level (half tiers above T10 included);
+#   * base_strike_damage's tier-power divisor is held at T10 (held_tier_power);
+#   * here, every hit is x tier_steps.factor(dealer class, dealer tier, "dealer")
+#     and / tier_steps.factor(struck class, struck tier, "victim").
+# So the table in wos_sim/tier_steps.py is the ONLY tier effect above T10.
+# Sources (tier_steps.STEPS): Infantry dealers MEASURED (1C, B00007-B00009,
+# 2026-10-17); Marksman / Lancer dealers (1F B00036-38, 1H B00042-44) and every
+# victim step (1G B00039-41, 1E B00033 / B00035, 1D-R B00028-29, 1I B00045-47)
+# SUPPORTED on the lab engine's rule C (tier_steps.CONDITION names the two
+# settling battles). A half tier (10.5, 11.5) takes the geometric mean of the
+# step it sits in. Lab ratios only - never tuned to the 13 real battles.
+# The seam: _damage_for is the one function every turn-engine damage packet
+# goes through (normal attacks via _base_packets; troop-skill, hero-skill and
+# Volley re-roll packets via _skill_packets), so the step reaches all of them,
+# against whichever stack the packet strikes (the front, or a bypass target).
+# Tiers <= 10: both factors are exactly 1.0 and the held power equals the
+# unheld one, so a T10 battle is byte-identical.
+# =============================================================================
+def _tier_step(src_troop: TroopType, src_tier: float,
+               tgt_troop: TroopType, tgt_tier: float) -> float:
+    if src_tier <= tier_steps.TABLE_TIER and tgt_tier <= tier_steps.TABLE_TIER:
+        return 1.0
+    return (tier_steps.factor(src_troop.value, src_tier, "dealer")
+            / tier_steps.factor(tgt_troop.value, tgt_tier, "victim"))
 
 
 def _is_next_attack_dt_row(row: SkillEffect) -> bool:

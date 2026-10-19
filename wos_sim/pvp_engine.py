@@ -73,12 +73,18 @@ def _front(units):
     return None
 
 
-def base_strike_damage(src, tgt_front, p, own_front=None, marks_dd=1.0):
+def base_strike_damage(src, tgt_front, p, own_front=None, marks_dd=1.0, tier_power=None):
     """Damage one source stack deals into the current enemy front stack.
 
     The unit is the same one used by the legacy engine: incapacitated troops
     before the global per-turn scale.  ``src``/``tgt_front`` only need the Unit
     fields used below, which lets the turn engine pass local stack views.
+
+    ``tier_power`` (2026-10-19): the dealer's tier-power divisor before the
+    ``so`` exponent. None (every legacy caller) keeps
+    ``interpolated_tier_power(src.tier)``; the production turn engine passes
+    ``troop_catalog.held_tier_power(src.tier)`` (held at T10 above T10, where
+    the measured tier steps of ``wos_sim/tier_steps.py`` take over).
     """
     qd, qh, so, pc, cm = p["qd"], p["qh"], p["so"], p["pc"], p["cm"]
     q_off = p.get("q_off", 1.0)     # exponent on the A*L offense product
@@ -96,8 +102,10 @@ def base_strike_damage(src, tgt_front, p, own_front=None, marks_dd=1.0):
     if q_def != 1.0 and defense > 0.0:
         ref_d = p.get("q_def_ref", 400_000.0)
         defense = (defense ** q_def) * (ref_d ** (1.0 - q_def))
+    if tier_power is None:
+        tier_power = interpolated_tier_power(src.tier)
     dmg = (p[_KC[src.troop]] * src.n * offense / defense
-           / interpolated_tier_power(src.tier) ** so
+           / tier_power ** so
            * max(0.0, 1.0 + src.dd) * max(0.0, 1.0 + tgt_front.dt))
     if src.troop == TroopType.MARKSMAN:
         dmg *= marks_dd
