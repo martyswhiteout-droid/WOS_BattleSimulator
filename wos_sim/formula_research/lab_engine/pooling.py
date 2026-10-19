@@ -26,6 +26,17 @@ side, n >= 2 dealers into the composition regime) the rule is
       Graded in two parts after eval-R0: the EXPONENT (sqrt of the own live count, with HP mode) is
       SUPPORTED by 6 out-of-sample rows; the NORMALISATION min(N_a0, N_b0) is ASSUMED (no in-corpus row
       tests it).  It reduces to sqrt(n) against one target.
+      OPEN (2026-10-19, round 3 of the gap tests): the normalisation is the SIDE-SIZE term -- a side of 14
+      troops hits sqrt(14 / 13) = x1.0377 harder per class than one of 13 -- and it is untested against the data.
+      It is CONFOUNDED where it matters: in 8D-R (B00032: the engine's x1.3243 for Mia over three classes comes
+      only through it) and 8E (B00049: the three Waynes' levels L5 or L4 for JayKwalynn depend on it), and in the
+      whale's two-troop marches 1F / 1H (B00036-B00038, B00042-B00044: the Infantry's share 5.87 a turn under
+      rule C against 4.15 as alone -- the SUPPORTED dealer steps of wos_sim/tier_steps.py rest on it).  The two
+      settling battles: (1) the whale's T12 Infantry + one T10 Infantry, Gatot 5/5/5, a normal attack on Colonel
+      Mueller's 5,000 with no hero -- about 495 turns if the second troop lifts both, about 700 if each hits as
+      alone (tier_steps.CONDITION names the same test with a plain T1 Infantry: about 849 / 1,199); (2) the
+      whale's T10 Lancer alone against Mueller's 2,500 with Gatot 2/2/2 -- about 440 turns under the square-root
+      law, about 620 linear.  Nothing is fitted; the rule stays.
 Diagnostics only (printed by the scoreboard, never an answer):
   L     P = n          linear pooling -- REFUTED by the same rows (v9 slopes vs 2.0 / -1.0; SetC 2v2 397,
                        10v10 775)
@@ -90,7 +101,12 @@ def regime_rules(regime: str, branch: str = PRIMARY) -> list:
                  "N v 200 rows are its fit SOURCE (probe03), SetC 2v2 / 10v10 its construction rows (rv04)"),
                 ("pooling: beyond_measured (C) normalisation min(N_a0, N_b0)", "ASSUMED",
                  "no in-corpus row tests it (c = 20, 50 or min(N0) give the same survivors on the gained rows, "
-                 "eval-R0 M4); T1' and the v9 rows after R4b will")]
+                 "eval-R0 M4); T1' and the v9 rows after R4b will.  OPEN 2026-10-19: this side-size term (14 vs 13 "
+                 "troops = x1.0377 per class) is untested against the data and confounded in 8D-R / 8E (B00032 / "
+                 "B00049) and the whale's two-troop marches 1F / 1H (the Infantry's share 5.87 a turn under rule C "
+                 "against 4.15 as alone); settling battles: the whale's T12 + one T10 Infantry, Gatot 5/5/5, on "
+                 "Mueller's 5,000 (about 495 turns vs 700) and the whale's T10 Lancer alone on Mueller's 2,500 with "
+                 "Gatot 2/2/2 (about 440 sqrt vs 620 linear)")]
     if branch == DIAGNOSTIC:
         return [("pooling: beyond_measured (L, diagnostic)", "ASSUMED",
                  "linear pooling P = n: DIAGNOSTIC only (refuted by pvp_ladder_v9 / NanoMart SetC / 10v10)")]

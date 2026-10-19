@@ -1162,7 +1162,8 @@ def _summary(res, real) -> dict:
 
 
 def real_battles(n_main: int, n_branch: int) -> list:
-    """The 13 real battles (REPORT ONLY) through lab_engine: adapters.battle_from_real, Options(beyond_table=
+    """The 13 real battles (REPORT ONLY) through lab_engine: adapters.battle_from_real, the default Options (since
+    2026-10-20 beyond_table="measured_steps": T11 / T12 on the T10 base x wos_sim.tier_steps' net steps; until then
     "t10_standin"), each reading over CRN seeds 0..n-1.  Nothing here is scored or enters any ratchet."""
     from wos_sim.normalize_reports import golden_anchors
     from wos_sim.predictor import serialize
@@ -1189,7 +1190,7 @@ def real_battles(n_main: int, n_branch: int) -> list:
         for name, kw in tuple(R4_REAL_READINGS) + tuple(extra):
             n = n_main if not kw else n_branch
             rec["runs"][name] = [_summary(simulate(b["att_army"], b["def_army"], b["att_kit"], b["def_kit"],
-                                                   Options(seed=s, beyond_table="t10_standin", **kw)), real)
+                                                   Options(seed=s, **kw)), real)
                                  for s in range(n)]
         out.append(rec)
     return out
@@ -1307,8 +1308,10 @@ def r4_section(rows, n_main=REAL_RUNS, n_branch=REAL_RUNS_BRANCH):
     tel = _telemetry()
     clocks = real_clocks(tel)
     print(f"\n[11c] the 13 REAL battles through lab_engine (REPORT ONLY; adapters.battle_from_real: mixed tiers split,")
-    print("      T11/T12 displayed base from troop_catalog, the T10 rung's cells standing in above T10 -- extrapolated,")
-    print(f"      flagged).  n = {n_main} runs (R4 default) / {n_branch} (every other reading), CRN seeds 0..n-1;")
+    print("      T11/T12 on the T10 base of their class and FC, the T10 cells moved by wos_sim.tier_steps' net steps --")
+    print("      Infantry dealers MEASURED, the rest SUPPORTED on pooling rule C, flagged; 2026-10-20, until then the")
+    print("      displayed troop_catalog base with the T10 rung's cells standing in).")
+    print(f"      n = {n_main} runs (R4 default) / {n_branch} (every other reading), CRN seeds 0..n-1;")
     print("      'real' = the share of runs the REAL winner wins; turns = median [p10, p90] of the runs' end turns")
     recs = real_battles(n_main, n_branch)
     called = Counter()
@@ -1444,7 +1447,8 @@ def r4e_confound(recs, tel, clocks):
     shorter = sum(1 for x in ratios if x > 1)
     print("    The Ambusher gap is CONFOUNDED (it cannot yet speak to the strike's size, A12):")
     print(f"      (a) the struck Marksmen's G_l above T{top} is the stage-6 geometric extrapolation: T{top} {g_top:.4f} "
-          f"(last measured) -> T{cells_mod.TABLE_TOP_TIER} {g_t10:.4f}, which stands in for T11 / T12;")
+          f"(last measured) -> T{cells_mod.TABLE_TOP_TIER} {g_t10:.4f}, which T11 / T12 move by the measured victim "
+          "steps (x1.172 / x1.182, tier_steps);")
     print(f"      (b) the army-scale damage rate: without troop skills (R3) the median end turn is SHORTER than the real "
           f"clock in {shorter} of {len(ratios)} RAW battles (real / sim: median {_median(ratios):.2f}x, up to "
           f"{max(ratios):.2f}x) -- the law's army-scale rate is unvalidated.")

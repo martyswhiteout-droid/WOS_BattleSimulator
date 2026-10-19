@@ -4,8 +4,11 @@ Two kinds of entries:
   * CELLS -- a table value the per-unit clock used (K, G_w, G_l, a PAIR cell, a Gatot budget B, the
     S-curve).  Its `status` is the frozen table's own provenance word (stage6_tables.py); `level` folds
     those words into grades:
-        measured                     measured, measured_pair
-        measured_model_conditional   edge_implied (K(Lan->Inf): measured THROUGH the Gatot budget model)
+        measured                     measured, measured_pair, measured_step (a tier above T10: the MEASURED
+                                     tier_steps cell -- the T10 cell it moves is recorded as its own cell)
+        measured_model_conditional   edge_implied (K(Lan->Inf): measured THROUGH the Gatot budget model),
+                                     supported_step (a tier above T10 whose tier_steps cell is SUPPORTED:
+                                     measured THROUGH pooling rule C, tier_steps.CONDITION)
         derived                      factorized, interpolated (stage-6 readings), and the two R6
                                      candidate readings when their disabled branch is switched on
         extrapolated                 extrapolated, fallback_infantry, bounded
@@ -41,7 +44,9 @@ from __future__ import annotations
 CELL_LEVEL = {
     "measured": "measured",
     "measured_pair": "measured",
+    "measured_step": "measured",                                # 2026-10-20: tier_steps, MEASURED cell
     "edge_implied": "measured_model_conditional",
+    "supported_step": "measured_model_conditional",             # 2026-10-20: tier_steps, SUPPORTED cell (rule C)
     "solved_model_conditional": "measured_model_conditional",   # a Gatot budget B (one battle, one copy)
     "factorized": "derived",
     "interpolated": "derived",

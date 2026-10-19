@@ -569,8 +569,6 @@ def _anchor(aid):
 
 def test_the_real_battle_adapter_splits_mixed_tiers_and_reads_t12_levels_as_recorded():
     from wos_sim.formula_research.stage4_common import base_stats
-    from wos_sim.models import StatType, TroopType
-    from wos_sim.troop_catalog import troop_base_stats
     m, _exp = _anchor("T12_05")
     b = adapters.battle_from_real(m)
     dfn = m.enemy if m.own_is_attacker else m.own
@@ -581,8 +579,10 @@ def test_the_real_battle_adapter_splits_mixed_tiers_and_reads_t12_levels_as_reco
     q = dfn.quality["Infantry"]
     pct = dfn.panel[("Infantry", "Attack")] * 100.0
     assert inf[0]["eff"]["A"] == pytest.approx(base_stats("Infantry", 10, q.fc)[0] * (1 + pct / 100.0))
-    assert inf[1]["eff"]["A"] == pytest.approx(troop_base_stats(11, q.fc, TroopType.INFANTRY)[StatType.ATTACK]
-                                               * (1 + pct / 100.0))
+    # 2026-10-20: above T10 the base is held at T10 (the measured tier step is in the cells: cells.py "ABOVE T10");
+    # until then the T11 stack took troop_catalog's displayed T11 base
+    assert inf[1]["eff"]["A"] == pytest.approx(base_stats("Infantry", 10, q.fc)[0] * (1 + pct / 100.0))
+    assert inf[1]["note"] == "T11: base held at T10, the measured step carries the tier"
     m1, _ = _anchor("T12_01")
     b1 = adapters.battle_from_real(m1)
     assert b1["att_kit"]["t12_levels"] and any("read as recorded" in x for x in b1["notes"])
@@ -592,8 +592,8 @@ def test_a_real_battle_runs_through_the_report_only_path_as_a_distribution():
     m, exp = _anchor("RAW_03")
     b = adapters.battle_from_real(m)
     with pytest.raises(ValueError):
-        simulate(b["att_army"], b["def_army"], b["att_kit"], b["def_kit"], Options(seed=0))
-    runs = [simulate(b["att_army"], b["def_army"], b["att_kit"], b["def_kit"],
-                     Options(seed=s, beyond_table="t10_standin")) for s in range(3)]
+        simulate(b["att_army"], b["def_army"], b["att_kit"], b["def_kit"], Options(seed=0, beyond_table="refuse"))
+    # 2026-10-20: the default carries T11 / T12 by the measured tier steps (cells.py "ABOVE T10")
+    runs = [simulate(b["att_army"], b["def_army"], b["att_kit"], b["def_kit"], Options(seed=s)) for s in range(3)]
     assert all(r.troop_triggers and r.damage_by_source for r in runs)
     assert len({(r.winner, r.turns) for r in runs} | {tuple(sorted(r.troop_triggers.items())) for r in runs}) > 1

@@ -87,8 +87,10 @@ What this module adds is only what the lab law needs and the army engine does no
     catalog's flattened row (Damage Dealt +100 %, every 4 turns, Skills) is read this way.  MEASURED at levels 3
     and 4 (G07 2026-10-09: 0.161 of a normal event per turn against 0.150 plain / 0.165 carrying S2; M09
     More_Joiner_Tests 2026-10-09: 0.216 against 0.200 / 0.220; the bursts x0.988 / x0.995, untouched); the other
-    levels by the text's ladder.  Copies ADD (ASSUMED, CONTRADICTED twice: the second copy adds 0.75 of the first on
-    M08 2026-10-09 and 0.725 on 8C 2026-10-17; mechanism OPEN, never fitted).
+    levels by the text's ladder.  Copies ADD BY LEVEL (OPEN): the second copy adds 0.725 / 0.749 of the first (8C
+    B00026 / M08, MEASURED twice), three copies 2.96 x one (8E B00049, 2026-10-19); the one reading that fits all five
+    battles is additive by level with the copies at L4 / L3 / L5 (two levels never read from a skill page;
+    `EXTRA_ATTACK_SKILLS`); never fitted.
   * TARGET CURSES (`TARGET_CURSES`, 2026-10-10): a per-attack chance skill whose text curses THE TARGET ("cursing the
     target, increasing their damage taken by x %": Mia S1) is read by its text -- a target-damage-taken increase --, not
     by the army engine's per-attack guardrail (`pvp_turn_engine._apply_per_attack_row_to_mods`: extra NORMAL damage of
@@ -131,8 +133,10 @@ What this module adds is only what the lab law needs and the army engine does no
 
 FROZEN KITS stay where the channel code would change an answer (see `FROZEN_CAPTAINS`): Gatot (the measured
 cells were solved on Gatot-led instruments and absorb its kit; its shield is a flat absorb once per turn for the
-whole shielded class -- the form MEASURED 2026-10-10 on E02 / E03 and 2026-10-17 on 3A / 3B / 3C --, its size law
-OPEN: engine.py, `_Direction._gatot_setup`), Vulcanus
+whole shielded class -- the form MEASURED 2026-10-10 on E02 / E03 and 2026-10-17 on 3A / 3B / 3C --, its size
+SUPPORTED, about 0.41-0.45 T1 Infantry a turn at level 2 and 0.50 at level 3, applied after Defense, its growth with
+level and Attack OPEN: engine.py, `_Direction._gatot_setup`; its S1 outside the panel but absorbed in the cells:
+`GATOT_S1`), Vulcanus
 (no Vulcanus level is recorded, so the channels take level 5 against the folds' level 1; at level 1 they give
 all but one of the frozen kit's rows -- 19 of 20 at R2, 20 of 21 with V01-V06 --, and four catalog rows disagree with the measured mechanics: VULCANUS_CATALOG_DISCREPANCIES).  Seo-yoon and
 the lab kits (Eleonora, Patrick, Ahmose) go through this module: the channel code gives their frozen
@@ -345,12 +349,18 @@ EXTRA_ATTACK_SKILLS = {
                     "third); G07 Gwen_Joiners 2026-10-09 (level 3) clock x1.144, bursts x0.988 -> 0.161 against "
                     "0.150 / 0.165; G08 with Jasser L5 x1.451 (it multiplies with the damage-dealt pile); M10 with "
                     "Rufus L5 clock x1.5103, burst x1.2415 (it carries the Attack buff) -- GAME_RULES s.6v",
-        "copies": "Wayne copies: additive (ASSUMED), CONTRADICTED by two measurements -- the second copy adds 0.75 of the "
-                  "first on M08 (More_Joiner_Tests 2026-10-09: two Wayne L4 copies, clock x1.3372 against x1.1928 for "
-                  "one, bursts x1.005) and 0.725 on 8C (Lab tests for the eight open gaps 2026-10-17: the standard "
-                  "battle S0 B00003 231 turns, one Wayne L4 B00025 197, two B00026 178 -> (231 / 178 - 1) / (231 / 197 "
-                  "- 1) = 1.725 x one copy, bursts x1.005 / x1.013); additive would be 2.00, one shared status 1.00; "
-                  "mechanism OPEN, never fitted (test: three copies)",
+        "copies": "Wayne copies: additive BY LEVEL (the engine's rule, unchanged), OPEN until two skill pages are read.  "
+                  "MEASURED twice: the second copy adds 0.725 of the first on 8C (Lab tests for the eight open gaps "
+                  "2026-10-17: the standard battle S0 B00003 231 turns, one Wayne B00025 197, two B00026 178 -> "
+                  "(231 / 178 - 1) / (231 / 197 - 1) = 1.725 x one copy, bursts x1.005 / x1.013) and 0.749 on M08 "
+                  "(More_Joiner_Tests 2026-10-09: two copies, clock x1.3372 against x1.1928 for one, bursts x1.005).  "
+                  "Three copies (8E, B00049, 2026-10-19: 152 turns; the added fraction 0.511 after JayKwalynn's "
+                  "Infantry's 0.55 %) add 2.96 x one copy -- the third adds MORE than the first.  Equal-level additive "
+                  "fits 8E only; the second-copy ratio fits neither diminishing rule.  The one reading that fits all "
+                  "five battles (gap_tests_round3_wayne_copies.py) is additive by level with A A Ron L4, TaMouThee L3 "
+                  "and JayKwalynn L5 (or L4 if pooling rule C's side-size term x1.0377 is real: 8E has 14 troops); "
+                  "TaMouThee's and JayKwalynn's Wayne levels were never read from a skill page -> OPEN until the two "
+                  "pages are read; never fitted",
     },
     # 2026-10-10 sweep (FAMILY 5): "her lancers have a 25% chance of performing an extra attack, dealing 120/140/160/180/
     # 200 % damage" -- the catalog's packet (Damage Dealt +200 % per proc, Both) is read as Wayne's extra-attack packet,
@@ -362,7 +372,8 @@ EXTRA_ATTACK_SKILLS = {
                     "180%/200% damage' -- Wayne S1's extra-attack form (MEASURED at levels 3 and 4, G07 / M09 2026-10-09: "
                     "X % of the class's normal event carrying the kill-dash members, no Kills-row burst of its own); "
                     "no Reina S3 battle",
-        "copies": "extra attacks on one class ADD (ASSUMED; Wayne's two copies read 1.75 x one on M08 and 1.725 on 8C, "
+        "copies": "extra attacks on one class ADD (ASSUMED; Wayne's copies add by level, OPEN: two read 1.749 x one on "
+                  "M08 and 1.725 on 8C, three 2.96 on 8E, "
                   "not fitted)",
     },
 }
@@ -409,7 +420,18 @@ TARGET_CURSES = {
                      "coverage (only the Marksmen's own roll, x1.15) REJECTED: 4 sigma on the bursts, about 8 sigma on "
                      "the clock (kept as the branch Options(curse_coverage='own_class')).  Round 2 (sheet "
                      "EXPERIMENT_GAP_TESTS_2026-10-12.md version 10): 8D (Mia with one T1 Lancer added: x1.2625 if the "
-                     "Lancer's roll also covers the Marksmen, x1.225 if not)"),
+                     "Lancer's roll also covers the Marksmen, x1.225 if not).  THREE CLASSES (round 3, "
+                     "gap_tests_round3_mia_three_classes.py): OPEN, CONFOUNDED -- 8D-R (B00032, 2026-10-19) 174 turns "
+                     "against the 17 October standard 231 = x1.328; the 18 October 8D 171 turns under the state buff = "
+                     "x1.333 when the buff is read as the stat screen shows it (the two days together SUPPORT that "
+                     "reading); both sit 6 to 8 sigma ABOVE the three-class cross-class prediction 1 + (1 - 0.5^3) x 0.3 "
+                     "= x1.2625, even after the Lancer's own 1 to 1.8 % share of the normal hits.  The engine reproduces "
+                     "x1.3243 ONLY through pooling rule C's side-size normalisation (a 14-troop side hits sqrt(14 / 13) "
+                     "= x1.0377 harder per class than a 13-troop side), an ASSUMED rule (pooling.py) -- so the "
+                     "three-class coverage, the Lancer's share and the side-size term are confounded.  The two-class 8A "
+                     "stays SUPPORTED (+1.8 sigma); 8D-R and the 18 October 8D are report-only.  Settling battle: the "
+                     "standard garrison plus minimart's T1 Lancer with NO joiner hero (chance-free: about 228-231 turns "
+                     "without a side-size term, about 220 with it).  The engine's rule is unchanged"),
     },
     ("flora", "skill_1"): {
         "text": "'granting all troops a 50% chance of increasing enemies' Damage Taken by 10%/20%/30%/40%/50%'",
@@ -454,7 +476,17 @@ CHANCE_FACE_VALUE_OPEN = {
                         "clock).  Not tested further (sheet EXPERIMENT_GAP_TESTS_2026-10-12.md version 10): a class whose "
                         "every hit is blocked happens in this small lab set-up, not at army size.  Round 2 tests the "
                         "three-class case: 8D (one T1 Lancer added: x1.2625 if its roll also covers the Marksmen, "
-                        "x1.225 if not); predictions gap_tests_round2_predictions.py",
+                        "x1.225 if not); predictions gap_tests_round2_predictions.py.  Round 3 (2026-10-19, "
+                        "gap_tests_round3_mia_three_classes.py): 8D-R (B00032) 174 turns against the 17 October standard "
+                        "231 = x1.328, and the 18 October 8D 171 turns = x1.333 under the state buff read as the stat "
+                        "screen shows it (the two days together SUPPORT that reading): 6 to 8 sigma above the three-class "
+                        "cross-class x1.2625 even after the Lancer's own 1 to 1.8 % share.  The engine gives x1.3243 only "
+                        "through pooling rule C's side-size term (sqrt(14 / 13) = x1.0377 per class for the 14-troop "
+                        "side, ASSUMED), so the three-class coverage, the Lancer's share and the side-size term are "
+                        "CONFOUNDED: OPEN.  8A (two classes) stays SUPPORTED (+1.8 sigma); 8D-R and the 18 October 8D "
+                        "are report-only.  Settling battle: the standard garrison plus minimart's T1 Lancer with NO "
+                        "joiner hero (chance-free; about 228-231 turns without a side-size term, about 220 with it).  "
+                        "Nothing fitted; the rule is unchanged",
 }
 
 #: damage-TAKEN increases ("target takes more") whose form was MEASURED: a permanent factor of its OWN (the product with
@@ -722,15 +754,41 @@ VULCANUS_CATALOG_DISCREPANCIES = (
 #: captains whose FROZEN kit stays (the channel code would change an answer), with the reason
 FROZEN_CAPTAINS = {
     "gatot": "frozen kit: the measured cells were solved on Gatot-led instruments (K(Inf->Inf) is the Lab-Rat "
-             "Gatot mirror battery; Royal Legion is absorbed in the cells) and the Gatot shield is a flat absorb once "
-             "per turn for the whole shielded class (form MEASURED: E02 / E03 2026-10-10, 3A / 3B / 3C 2026-10-17), "
-             "its size law OPEN (budget off, naive lower-bound clock + monotonicity guard)",
+             "Gatot mirror battery; Royal Legion (S3) and S1 are absorbed in the cells: GATOT_S1) and the Gatot shield "
+             "is a flat absorb once per turn for the whole shielded class (form MEASURED: E02 / E03 2026-10-10, 3A / "
+             "3B / 3C 2026-10-17; size SUPPORTED, about 0.41-0.45 T1 Infantry a turn at L2, 0.50 at L3 (3D B00048 "
+             "2026-10-19); growth with level and Attack OPEN: budget off, naive lower-bound clock + monotonicity guard)",
     "vulcanus": "frozen kit: the corpus records no Vulcanus level (all null; the True Strike ladder V01-V06 records "
                 "S3 only), so the channels take level 5 (S1 20 %, S2 +100 %, S3 60 %) while the frozen folds are "
                 "level 1; at level 1 the channels reproduce all but one of the frozen kit's rows (19 of 20 at R2; "
                 "20 of 21 with the True Strike ladder V01-V06; the one loss is a Gatot-guard abstain).  Kept until the "
                 "four catalog discrepancies against the measured mechanics (VULCANUS_CATALOG_DISCREPANCIES) are "
                 "settled in R4 / R5",
+}
+
+#: GATOT S1 AND S3 against the panel (2026-10-19, round 3 of the gap tests, gap_tests_round3_gatot_shield_size.py):
+#:   * S1 ("Infantry Defense +x %") sits OUTSIDE the stat panel -- MEASURED: a Gatot-led attacker's panel rises by the
+#:     SAME points on Attack and on Defense (Colonel Mueller +301.9 / +302.0, Alpaca +337.9 / +337.9): that is the
+#:     hero's own stat block, and S1's +12 / +18 points (L2 / L3) are not in it, so S1 has to be applied on top of the
+#:     panel; S3 (the enemy's Attack -x %) DIVIDES (the stat-cut rule, Test E 2026-10-10), also outside the panel.
+#:   * the lab engine (checked 2026-10-20): a Gatot captain is FROZEN (`FROZEN_CAPTAINS`), so `side_spec_from_corpus` /
+#:     `side_spec_from_profile` skip it and none of its catalog rows reach the channels; the frozen kit applies NO S1 (no
+#:     fold in stage5_composition._hero_folds / kits.fold_plan) and leaves S3 (Royal Legion) "absorbed in the measured
+#:     cells" (kits.fold_rules; stage5_composition._hero_folds' double-count guard).  So neither S1 nor S3 is applied on
+#:     the full path, nor on the one-direction diagnostic run (the same armies and kits).  That is the frozen kit's
+#:     design: the K / G cells were solved on Gatot-led instruments (K(Inf->Inf) is the Lab-Rat Gatot mirror battery),
+#:     so whatever S1 / S3 did there sits in the cells.  Probe 2026-10-20 (the validator path, channels on, every corpus
+#:     row with a Gatot captain, S1 at its recorded level or 5): applying S1 on top moves the 13 MuellerAlpaca 1v1 rows
+#:     (Mueller's Gatot L1, observed 132-237 turns) AWAY from the reports (e.g. 136 -> 144 against 132), flips no
+#:     REPRODUCED row, and turns two abstains into answers (A04 reproduced, manual_ladder_n5_inf not).  So S1 stays
+#:     OFF by default (ADOPTED: absorbed in the cells, the double-count guard) and is a BRANCH: `gatot_s1=True` on the
+#:     adapters sends a frozen Gatot captain's skill 1 alone through the channels' stat-skill rule.  OPEN until a
+#:     Gatot-led instrument whose S1 level differs from the cell-sourcing instrument's separates the two.
+GATOT_S1 = {
+    "panel": "MEASURED outside the panel (Mueller +301.9 / +302.0, Alpaca +337.9 / +337.9 on Attack / Defense)",
+    "default": "not applied: absorbed in the measured cells (frozen Gatot kit; double-count guard) -- ADOPTED",
+    "branch": "adapters gatot_s1=True: skill 1 alone through the channels' stat-skill rule (Infantry Defense x (1 + x) "
+              "at the recorded level, else level 5)",
 }
 
 
@@ -1929,7 +1987,8 @@ class Channels:
         self.prov.rule("an extra attack has no shield interaction and rolls no troop procs of its own (the Gatot "
                        "shield is paid by the normal attack that turn); a paused class (Ahmose S1) makes none",
                        "ASSUMED", "the 2026-10-09 brief; the Gatot shield -- a flat absorb once per turn for the whole "
-                                  "shielded class (form MEASURED 2026-10-10 / 2026-10-17), its size law OPEN -- is not "
+                                  "shielded class (form MEASURED 2026-10-10 / 2026-10-17), its size SUPPORTED (about "
+                                  "0.41-0.45 T1 Infantry a turn at L2, 0.50 at L3), its growth OPEN -- is not "
                                   "modelled (gatot_shield_mechanism_unknown)")
         if any(pte._is_per_attack_effect(o.skill) and o.skill.side == sk.side for o in self.built):
             # 2026-10-10: the extra attack is x the turn's channel factor and the class's target curse (Channels.curse),
@@ -1947,8 +2006,10 @@ class Channels:
         copies = [o for o in self.built if is_extra_attack(o.skill) and o.skill.side == sk.side
                   and (o.skill.owner.casefold(), o.skill.slot) == key]
         if len(copies) > 1:
-            # 2026-10-10: ADOPTED -> ASSUMED (M08 reads 1.75 x one copy); 2026-10-17: CONTRADICTED a second time (8C,
-            # 1.725 x one copy) -- the engine keeps the additive rule, the measured share is never fitted (mechanism OPEN)
+            # 2026-10-10: ADOPTED -> ASSUMED (M08: the second copy adds 0.749 of the first); 2026-10-17: 8C 0.725;
+            # 2026-10-19: 8E (B00049) three copies 2.96 x one -- additive BY LEVEL (copies at L4 / L3 / L5) fits all
+            # five battles, two of the levels unread (OPEN until the skill pages are read); the engine keeps its
+            # additive-by-level rule, nothing fitted
             self.prov.rule(f"{sk.side} {sk.owner} {sk.slot}: its {len(copies)} copies each launch their extra attack "
                            "(additive)", "ASSUMED", spec["copies"])
 
@@ -2294,10 +2355,12 @@ def _level_or_none(v):
 
 
 def side_spec_from_corpus(side_row: dict, role: str, frozen: set, seoyoon_via_channels: bool = True,
-                          **opts) -> tuple:
+                          gatot_s1: bool = False, **opts) -> tuple:
     """(SideSpec | None, notes) from a corpus side's recorded heroes: captains with the skills the report
     lists and their levels (1-5; another number is a hero level, not a skill level), joiners with their skill-1
-    level.  Captains in `frozen` (normalized names whose frozen kit models them) are left to the kit."""
+    level.  Captains in `frozen` (normalized names whose frozen kit models them) are left to the kit -- except, with
+    `gatot_s1=True` (the BRANCH of `GATOT_S1`), a frozen Gatot captain's skill 1 alone, which then goes through the
+    channels' stat-skill rule (Infantry Defense +x % folded into the effective stats at set-up)."""
     from wos_sim import lab_gate
     notes = []
     cap: dict = {}
@@ -2326,6 +2389,9 @@ def side_spec_from_corpus(side_row: dict, role: str, frozen: set, seoyoon_via_ch
     leads = _slots_for(names, deployed)
     for name in names:
         n = norm(name)
+        if gatot_s1 and n == "gatot" and n in frozen and 1 in cap[name]["slots"]:
+            entries.append(HeroEntry(name, "captain", leads.get(name), tuple(cap[name]["levels"]), (1,)))
+            continue
         if n in frozen or (n == "seoyoon" and not seoyoon_via_channels):
             continue
         entries.append(HeroEntry(name, "captain", leads.get(name), tuple(cap[name]["levels"]),
@@ -2356,9 +2422,11 @@ def _slots_for(names: list, deployed: list) -> dict:
     return leads
 
 
-def side_spec_from_profile(side, frozen: set, seoyoon_via_channels: bool = True, **opts) -> SideSpec | None:
+def side_spec_from_profile(side, frozen: set, seoyoon_via_channels: bool = True, gatot_s1: bool = False,
+                           **opts) -> SideSpec | None:
     """SideSpec from an app SideProfile: lead_heroes (class slot -> hero), hero_levels, joiners (no level field:
-    level 5, flagged), widgets in the panel when the panel is final (as the army engine reads it)."""
+    level 5, flagged), widgets in the panel when the panel is final (as the army engine reads it).  `gatot_s1`: as
+    side_spec_from_corpus (the BRANCH of `GATOT_S1`)."""
     from wos_sim import lab_gate
     levels = {}
     for name, lv in (getattr(side, "hero_levels", None) or {}).items():
@@ -2374,6 +2442,9 @@ def side_spec_from_profile(side, frozen: set, seoyoon_via_channels: bool = True,
         except lab_gate.NotExpressible:
             name = hero
         n = norm(name)
+        if gatot_s1 and n == "gatot" and n in frozen:
+            entries.append(HeroEntry(name, "captain", cls, levels.get(n, (None, None, None)), (1,)))
+            continue
         if n in frozen or (n == "seoyoon" and not seoyoon_via_channels):
             continue
         entries.append(HeroEntry(name, "captain", cls, levels.get(n, (None, None, None))))

@@ -3,8 +3,11 @@ side by side.  The default answer never takes a branch's number.
 
 Default reading (2026-10-02 review + eval-R0 applied): HP mode; P(N) measured where measured and the C rule
 beyond (exponent SUPPORTED, normalisation ASSUMED); NO Gatot budget (the shield is a flat absorb once per turn for
-the whole shielded class -- the form MEASURED, design v2.8 and the 2026-10-17 tests 3A / 3B / 3C -- whose size law is
-OPEN: a naive lower-bound clock under the monotonicity guard); the FITTED hero-led S-curve OFF; stage-6.7 averaged
+the whole shielded class -- the form MEASURED, design v2.8 and the 2026-10-17 tests 3A / 3B / 3C; its size SUPPORTED,
+about 0.41-0.45 T1 Infantry a turn at Mueller's level 2 and about 0.50 at Alpaca's level 3 (3D, B00048, 2026-10-19: her
+levels never read from a page, her level-3 burst factor 3-6 % above face value), applied after Defense; its growth with
+level and Attack OPEN (the text-sized x1.58 disfavoured on one instrument, a constant not excluded): a naive lower-bound
+clock under the monotonicity guard, the abstain flag and its name kept); the FITTED hero-led S-curve OFF; stage-6.7 averaged
 folds; R3's composition (front-class absorption, HP-limited overflow, the stage-5 tanking / mop-up only in the
 measured duo regime; engine.py "TARGET-SIDE REGIMES"); the stage-6 cells; target curses cross-class (2026-10-17,
 `Options.curse_coverage`: the own-class reading is a branch the caller may run, never reported here by default --

@@ -133,6 +133,20 @@ def fold_rules(prov, kit_att, kit_def, mode):
     if any(k.get("gatot") for k in kits):
         prov.rule("Royal Legion (Gatot S3) absorbed in the measured cells, not applied", "ADOPTED",
                   "stage5_composition._hero_folds docstring (double-count guard)")
+        # 2026-10-20 (heroes.GATOT_S1): S1 sits outside the panel (MEASURED 2026-10-19), but the frozen kit's cells were
+        # solved on Gatot-led instruments; applying it on top moves the MuellerAlpaca 1v1 rows away from the reports
+        def s1_in_channels(k):
+            spec = k.get("hero_channels")
+            return spec is not None and any(norm(e.hero) == "gatot" and e.role == "captain" for e in spec.entries)
+        if any(k.get("gatot") and not s1_in_channels(k) for k in kits):
+            prov.rule("Gatot S1 (Infantry Defense +x %) absorbed in the measured cells, not applied", "ADOPTED",
+                      "heroes.GATOT_S1: outside the panel (MEASURED 2026-10-19: Mueller +301.9 / +302.0, Alpaca "
+                      "+337.9 / +337.9 on Attack / Defense) but the cells were solved on Gatot-led instruments "
+                      "(double-count guard); branch: adapters gatot_s1=True")
+        if any(k.get("gatot") and s1_in_channels(k) for k in kits):
+            prov.rule("Gatot S1 applied through the channels on top of the frozen kit (branch)", "ASSUMED",
+                      "heroes.GATOT_S1: outside the panel (MEASURED 2026-10-19), applied by the channels' stat-skill "
+                      "rule; may double-count what the cells absorbed on their Gatot-led instruments")
 
 
 def lab_kit_rules(prov, kit):

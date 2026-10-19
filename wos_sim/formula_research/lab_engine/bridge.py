@@ -28,7 +28,10 @@ side whose clock kills first (a tie and the cap as the closed form: the attacker
 past 1500 = the defender at 1500; the cap MEASURED again 2026-10-17, B00007 / B00021), and a Gatot target raced
 NAIVELY (shield-free, a lower bound) abstains when that naive clock is the shorter one (stage5_composition.predict_battle
 part (i)) -- the shield is a flat absorb once per turn for the whole shielded class (form MEASURED 2026-10-10 and on
-3A / 3B / 3C 2026-10-17), its size law OPEN (engine.py), so the abstain "gatot_shield_mechanism_unknown" stays.  The two-sided
+3A / 3B / 3C 2026-10-17), its size SUPPORTED (about 0.41-0.45 T1 Infantry a turn at Mueller's level 2, about 0.50 at
+Alpaca's level 3: 3D, B00048, 2026-10-19, her levels unread and her level-3 burst factor 3-6 % above face value; applied
+after Defense), its growth with level and Attack OPEN (the text's x1.58 disfavoured on one instrument, a constant not
+excluded; engine.py), so the abstain "gatot_shield_mechanism_unknown" stays, under its name.  The two-sided
 battle gives the answer -- winner, turns, survivors, losses -- where it agrees with the clocks, which it
 always does with one unit a side (the router validates nothing else): a unit fires at full strength until
 it dies, so each side's battle clock IS its independent clock.  With several units a side, HP mode makes a

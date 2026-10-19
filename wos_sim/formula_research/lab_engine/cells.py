@@ -110,34 +110,72 @@ def k_cell(dealer_cls: str, target_cls: str, prov, cells_mode: str = "stage6"):
 #: the law's tables end at T10 (docs/TroopStats, stage6_tables): a higher tier has no cell and no base
 TABLE_TOP_TIER = max(t6.G_L["Infantry"])
 
-#: ABOVE T10, RECORD ONLY (2026-10-17, wos_sim/data/experiments/Lab tests for the eight open gaps/; GAME_RULES s.6v "The
-#: gap tests of 2026-10-17", gap 1; nothing below reads these numbers, no cell is moved):
-#:   * dealers, Infantry: the whale's single FC10 Infantry with Gatot against Colonel Mueller's 5,000 T1 Infantry (no
-#:     hero), the same panel (B00007-B00009): kills per turn T10 2.997 (4,496 in the 1,500-turn cap), T11 3.514 (5,000 in
-#:     1,423), T12 4.156 (5,000 in 1,203).  T11 / T10 = 1.172 against the base Attack x Lethality ratio 1.1875 (FC10:
-#:     19 x 18 over 18 x 16); T12 / T11 = 1.183 against 1.351 -- wos_sim.troop_catalog.troop_base_stats makes T12 = T11
-#:     + 3 on every stat (22 x 21 over 19 x 18), so T12's displayed stats over-promise its damage by about 1.14: a
-#:     CONTRADICTION for anything that uses troop_base_stats at T12 (the production engine included, and this package's
-#:     report-only real-battle adapter `adapters.battle_from_real`; recorded in
-#:     ENGINE_REBUILD/LAB_FINDINGS_REGISTER_2026-10.md section D, nothing changed);
-#:   * dealers, Marksmen: ten FC7 Marksmen in A A Ron's encampment (Mr Garvey's panel and heroes lead it, the three FC
-#:     Infantry beside them) against Mueller's 5,000 with no attacker Gatot, so no shield on the dying side (B00005 T11
-#:     / B00006 T10): T11 / T10 = 1.235 on the clock (63 / 51 turns) and 1.167 on Aisling's bursts per firing, against
-#:     the base ratio 1.186 (25 x 24 over 23 x 22);
-#:   * victims, Marksmen (round 2, 2026-10-17 / 18; register row 32): A A Ron's 5 FC7 Marksmen against Mueller's
-#:     5,000 with Gatot 2/2/2: T11 / T10 = x1.174 (B00027 / B00002) against Defense x Health x1.360 (Defense + Health
-#:     x1.167); the whale's single FC10 Marksman: T12 / T11 = x1.02 to x1.08 (B00029 / B00028, attrition-dependent)
-#:     against x1.314 (x1.146);
-#:   * NOT WIRED: no tier law above T10 is adopted from these single rungs (Lancers and Infantry toughness above T10
-#:     are unmeasured); `beyond="t10_standin"` stays the report-only stand-in.
+#: ABOVE T10 -- WIRED 2026-10-20 from `wos_sim.tier_steps` (the one table both engines read; frozen there, never
+#: edited here).  Until that date this block only recorded the first rungs (2026-10-17: B00007-B00009 Infantry dealers,
+#: B00005 / B00006 Marksman dealers, B00027 / B00002 and B00028 / B00029 Marksman victims) and nothing read them.  Now:
+#:   * the BASE of a stack above T10 is held at the T10 base of its class and Fire Crystal level
+#:     (`adapters.eff_above_table`: stage4_common.base_stats(cls, 10, fc) x (1 + panel)); the displayed T11 / T12 bases
+#:     (troop_catalog: the T11 Fire Crystal ladder, T12 = T11 + 3) over-promise the battle by 4-14 % (tier_steps
+#:     docstring), so no engine path reads them any more;
+#:   * the TIER enters through the cells only, `beyond_table="measured_steps"` (the DEFAULT of engine.Options):
+#:         G_w(cls, T) = G_w(cls, 10) / tier_steps.factor(cls, T, "dealer")
+#:         G_l(cls, T) = G_l(cls, 10) x tier_steps.factor(cls, T, "victim")
+#:     t_unit is proportional to G_w x G_l (`t_unit` below), so a dealer that hits x1.172 harder has G_w DIVIDED by
+#:     1.172 (fewer turns) and a victim x1.180 tougher has G_l MULTIPLIED by 1.180 (more turns).  The T10 cell is looked
+#:     up exactly as a T10 stack's (a PAIR cell, the derived_r6 branch, its own status and source, all recorded); a half
+#:     tier (10.5, 11.5) takes tier_steps.factor's geometric mean of the step it sits in;
+#:   * status: "measured_step" where every tier_steps cell used is MEASURED (Infantry dealers: 1C-1 / 1C-2 / 1C-3,
+#:     B00007 / B00008 / B00009), "supported_step" otherwise; the provenance cell carries the step cells (value,
+#:     status, alt, source) and a SUPPORTED one raises a flag (a flag, not an abstain).  The flag names
+#:     `tier_steps.CONDITION` (rule C of pooling.py, the one unsettled assumption) for the Marksman and Lancer cells,
+#:     dealers (the Infantry's share in a two-troop march) and victims (Mueller's output falling as the square root of
+#:     his standing count); the Infantry VICTIM cells (1G, B00039-B00041) do not rest on it -- Mr Garvey's garrison
+#:     loses nothing there -- and are SUPPORTED for the chance element on the instrument (Crystal Shield), which their
+#:     flag says instead;
+#:   * the other readings stay as branches: "refuse" (raise) and "t10_standin" (REPORT ONLY: the T10 rung itself).
+BEYOND_MODES = ("measured_steps", "refuse", "t10_standin")
+#: the (class, role) cells whose SUPPORTED status rests on tier_steps.CONDITION (tier_steps docstring, "SUPPORTED")
+ON_CONDITION = frozenset({("Marksman", "dealer"), ("Lancer", "dealer"), ("Marksman", "victim"), ("Lancer", "victim")})
+
+
+def _step_cell(cls: str, tier, which: str, prov, t10_value: float, t10_status: str):
+    """(value, status) of a cell above T10 under "measured_steps": the T10 cell moved by tier_steps' cumulative step
+    (G_w divided by the dealer factor, G_l multiplied by the victim factor)."""
+    from wos_sim import tier_steps
+    role = "dealer" if which == "G_w" else "victim"
+    f = tier_steps.factor(cls, tier, role)
+    value = t10_value / f if which == "G_w" else t10_value * f
+    used = [dict(tier_steps.provenance(cls, t, role), tier=t)
+            for t in range(TABLE_TOP_TIER + 1, math.ceil(tier) + 1)]
+    supported = [c for c in used if c["status"] != "MEASURED"]
+    status = "supported_step" if supported else "measured_step"
+    src = "; ".join(f"tier_steps {cls} {role} T{c['tier']}: x{c['value']} {c['status']}"
+                    + (f" (alt {c['alt']})" if c.get("alt") is not None else "") + f" -- {c['source']}"
+                    for c in used)
+    prov.cell(which, f"{cls} T{tier}", value, status,
+              f"{which}({cls}, T{TABLE_TOP_TIER}) = {t10_value:.6g} ({t10_status}) "
+              f"{'/' if which == 'G_w' else 'x'} tier_steps.factor {f:.6f}; {src}")
+    if supported and (cls, role) in ON_CONDITION:
+        prov.flag(f"tier step SUPPORTED, not MEASURED: {which} {cls} T{tier} ({role}) rests on tier_steps.CONDITION: "
+                  f"{tier_steps.CONDITION}")
+    elif supported:
+        prov.flag(f"tier step SUPPORTED, not MEASURED: {which} {cls} T{tier} ({role}) -- not on tier_steps.CONDITION "
+                  "(1G: Mr Garvey's garrison loses nothing, so no attrition or pooling reading enters); a chance "
+                  "element on the instrument (Crystal Shield on the whale's FC10 Infantry; T12: its 36-damage block "
+                  "read small, alt 1.119 if it swallows whole hits, OPEN)")
+    return value, status
 
 
 def _beyond(cls: str, tier: int, which: str, prov, beyond: str):
-    """R4: a tier above the law's tables.  "refuse" raises; "t10_standin" (REPORT ONLY) answers the top rung's value,
-    status "extrapolated", flagged -- m(tau) above T10 is unmeasured (design 4.11, test T8)."""
+    """R4: a tier above the law's tables under the two branches.  "refuse" raises; "t10_standin" (REPORT ONLY) answers
+    the top rung's value, status "extrapolated", flagged (design 4.11, test T8).  "measured_steps" (the default since
+    2026-10-20) is handled by the callers, `g_w_cell` / `g_l_cell`."""
+    if beyond not in BEYOND_MODES:
+        raise ValueError(f"unknown beyond_table mode {beyond!r} (one of {BEYOND_MODES})")
     if beyond != "t10_standin":
         raise ValueError(f"{which} {cls} T{tier}: above the law's tables (T1-T{TABLE_TOP_TIER}); "
-                         f"Options(beyond_table='t10_standin') is the report-only stand-in")
+                         f"Options(beyond_table='measured_steps') carries the measured tier steps, "
+                         f"'t10_standin' is the report-only stand-in")
     value, _status = (t6.g_w if which == "G_w" else t6.g_l)(cls, TABLE_TOP_TIER)
     prov.cell(which, f"{cls} T{tier}", value, "extrapolated",
               f"the T{TABLE_TOP_TIER} rung stands in (report only; m(tau) above T{TABLE_TOP_TIER} unmeasured)")
@@ -147,8 +185,12 @@ def _beyond(cls: str, tier: int, which: str, prov, beyond: str):
 
 def g_w_cell(stack: dict, target: dict, dealer_kit, prov, cells_mode: str = "stage6", beyond: str = "refuse"):
     """(value, status) of the dealer-tier factor: a measured PAIR cell when its whole key matches
-    (stage6_tables.g_w_pair -- dealer kit must declare Gatot 3/2/2, one unit each side), else G_w."""
+    (stage6_tables.g_w_pair -- dealer kit must declare Gatot 3/2/2, one unit each side), else G_w.  Above T10:
+    `beyond` ("measured_steps" = the T10 cell / tier_steps' dealer factor; the branches in `_beyond`)."""
     if stack["tier"] > TABLE_TOP_TIER:
+        if beyond == "measured_steps":
+            v10, st10 = g_w_cell({**stack, "tier": TABLE_TOP_TIER}, target, dealer_kit, prov, cells_mode, beyond)
+            return _step_cell(stack["cls"], stack["tier"], "G_w", prov, v10, st10)
         return _beyond(stack["cls"], stack["tier"], "G_w", prov, beyond)
     pair = t6.g_w_pair(stack, target, dealer_kit)
     if pair is not None:
@@ -186,6 +228,9 @@ def g_l_cell(target: dict, prov, cells_mode: str = "stage6", beyond: str = "refu
         prov.flag(f"G_l {cls} T{target['tier']} held at its T{top} value (counterfactual, report only)")
         return value, "extrapolated"
     if target["tier"] > TABLE_TOP_TIER:
+        if beyond == "measured_steps":
+            v10, st10 = g_l_cell({**target, "tier": TABLE_TOP_TIER}, prov, cells_mode, beyond)
+            return _step_cell(target["cls"], target["tier"], "G_l", prov, v10, st10)
         return _beyond(target["cls"], target["tier"], "G_l", prov, beyond)
     value, status = t6.g_l(target["cls"], target["tier"])
     key = f"{target['cls']} T{target['tier']}"

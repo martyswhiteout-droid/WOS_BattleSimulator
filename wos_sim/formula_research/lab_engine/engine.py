@@ -22,13 +22,18 @@ shield's FORM is MEASURED: a flat absorb once per turn (2026-10-10: with no shie
 equals the burst ratio, E02 / E03 x1.2029; design v2.8, test T9d closed), for the whole shielded class, not per troop,
 and its size does not depend on the shielded side's troop count (2026-10-17, "Lab tests for the eight open gaps" 3A /
 3B / 3C, B00015 / B00016 / B00018: Colonel Mueller's Gatot L2 on 5,000 T1 Infantry 607 turns, + Hendrik L4 502,
-2,500 Infantry 304 = exactly half; flat absorb about 0.47 T1 Infantry a turn on that instrument -- GAME_RULES s.6v:
-"about 0.45 of a T1-Infantry kill per turn, s = 0.103 of a 9-October normal turn").  Its SIZE LAW is OPEN: the text
-("a shield with protection equal to Attack x 12 % for 1 turn" at L2, 30 % at L5) does not convert into the law's
+2,500 Infantry 304 = exactly half).  Its SIZE is SUPPORTED (round 3, 2026-10-19, gap_tests_round3_gatot_shield_size.py):
+about 0.41-0.45 T1 Infantry a turn at Mueller's level 2 (3A / 3B / 3C) and about 0.50 at Alpaca's level 3 (3D, B00048;
+her 3/3/3 never read from a skill page, and her level-3 burst factor sits 3-6 % above face value), applied AFTER Defense
+(a number of troops' worth, not damage before the Defense division).  Its GROWTH with level and with Attack is OPEN:
+the text-sized step x1.58 from L2 to L3 is disfavoured on one instrument (the L3 / L2 ratio 1.21 +- 0.12 on the share
+route), a constant absorb is not excluded.  The text ("a shield with protection equal to Attack x 12 % for 1 turn" at
+L2, 30 % at L5) does not convert into the law's
 units -- the law fixes only the ratio A x L / (D x H), not an absolute damage scale (Crystal Shield's 36 damage has the
 same problem, troops.py) -- and the Crystal Shield conversion (damage / (t_unit x A_d x L_d)) turns Mueller's 12 % x
 Attack 5.91 into 0.00003 of a troop per turn against the ten T5 Marksmen, 1 / 18,000 of the measured absorb (bounded
-probe 2026-10-17, report only).  So no absorb is applied, the flag keeps its name and the abstain stays.  The budget
+probe 2026-10-17, report only).  With the growth law OPEN no absorb is applied, the flag
+"gatot_shield_mechanism_unknown" keeps its name and the abstain stays.  The budget
 survives only as the branches gatot_budget="start" (replication) and "live".  A capped gate adds ZERO damage:
 stage5_composition's 1/(CAP+1) is a clock marker, counted as damage only in the closed-form replication
 (`cap_sentinel_as_damage`).
@@ -160,8 +165,10 @@ class Options:
     gatot_s_curve: bool = False              # the FITTED hero-led S-curve: OFF by default (review 2026-10-02)
     gatot_budget: str = "off"                # the Gatot budget absorb for hero-less dealers: "off" (DEFAULT,
                                              #   design 4.4: the shield is a flat absorb once per turn for
-                                             #   the whole class (form MEASURED), its size law OPEN -> naive
-                                             #   lower-bound clock + monotonicity guard) | "start" (replication: the
+                                             #   the whole class (form MEASURED; size SUPPORTED, ~0.41-0.45 T1
+                                             #   Infantry a turn at L2, ~0.50 at L3; growth with level and
+                                             #   Attack OPEN) -> naive lower-bound clock + monotonicity
+                                             #   guard) | "start" (replication: the
                                              #   volley at its STARTING count, the convention B was solved
                                              #   in) | "live" (the volley at its live count)
     cap_sentinel_as_damage: bool = False     # True ONLY in closed-form replication: stage5_composition's
@@ -206,9 +213,13 @@ class Options:
     incandescent: str = "half"               # R4, Incandescent Field's "half damage" (design A11): "half" (the
                                              #   text, x 0.5 on the hit) | "divisor" (branch: a 50 % damage-taken
                                              #   cut inside the one pooled divisor, the army engine's 1 / 1.5)
-    beyond_table: str = "refuse"             # R4, tiers above the law's tables (T1-T10): "refuse" (raise) |
+    beyond_table: str = "measured_steps"     # tiers above the law's tables (T1-T10), 2026-10-20: "measured_steps"
+                                             #   (DEFAULT: the T10 base of the class and FC, the T10 cell divided
+                                             #   (G_w) / multiplied (G_l) by wos_sim.tier_steps' net step -- Infantry
+                                             #   dealers MEASURED, 1C B00007-B00009; the rest SUPPORTED on pooling
+                                             #   rule C, flagged; cells.py "ABOVE T10") | "refuse" (R4: raise) |
                                              #   "t10_standin" (REPORT ONLY: the T10 rung's cells stand in, flagged
-                                             #   extrapolated -- m(tau) above T10 is unmeasured, design 4.11 T8)
+                                             #   extrapolated, design 4.11 T8)
     curse_coverage: str = "cross_class"      # 2026-10-17 (heroes.CURSE_COVERAGES): how far a TARGET CURSE (Mia S1,
                                              #   Flora S1) reaches inside its turn: "cross_class" (DEFAULT, SUPPORTED
                                              #   for Mia by 8A: the struck class is cursed for the rest of the turn,
@@ -455,9 +466,11 @@ class _Direction:
         unit of the winning side (the closed form's own monotonicity guard, stage5_composition part (i)).  The flag
         keeps its name; its meaning since design v2.8 (2026-10-11): the shield is a flat per-turn absorb (MEASURED,
         E02 / E03 2026-10-10), once per turn for the whole shielded class whatever its troop count (MEASURED 2026-10-17,
-        3A / 3B / 3C: 607 / 502 / 304 turns; about 0.47 T1 Infantry a turn at Mueller's Gatot L2), its size law OPEN
-        (the text's "Attack x 12 %" does not convert into the law's units: module docstring) -- so no absorb is applied
-        and the abstain stays.
+        3A / 3B / 3C: 607 / 502 / 304 turns); its size SUPPORTED (about 0.41-0.45 T1 Infantry a turn at Mueller's Gatot
+        L2, about 0.50 at Alpaca's L3, 3D B00048 2026-10-19 -- her levels unread, her L3 burst factor 3-6 % above face
+        value), applied after Defense; its growth with level and Attack OPEN (the text's x1.58 disfavoured on one
+        instrument, a constant not excluded; the text's "Attack x 12 %" does not convert into the law's units: module
+        docstring) -- so no absorb is applied and the abstain stays.
         A Vulcanus-led dealer does the same with "needs_fitted_piece" (the S-curve is FITTED, off).
         Branches: gatot_budget="start" / "live" and gatot_s_curve=True reproduce the frozen kit exactly
         (stage5_composition._gatot_gate_rate and its abstains)."""
@@ -542,7 +555,8 @@ class _Direction:
                 return naive("gatot_shield_mechanism_unknown",
                              "R3: a Gatot-led dealer side of several stacks races the plain law with every stack "
                              "(a lower bound: the shield -- a flat absorb once per turn for the whole class, form "
-                             "MEASURED, size law OPEN -- on the stacks without the Gatot lead can only lengthen the "
+                             "MEASURED, size SUPPORTED, growth with level and Attack OPEN -- on the stacks without "
+                             "the Gatot lead can only lengthen the "
                              "clock); the router's frozen rule is unchanged")
             if not resolved:
                 return frozen_unresolved()
@@ -561,7 +575,9 @@ class _Direction:
                          "design 4.4: the budget model (linear volley pooling against B) is model-conditional "
                          "and contradicted under HP mode on F_MM_33, F_Lan_67, 205v1 (eval-R0 M2); no shield "
                          "is applied -- the shield is a flat absorb once per turn for the whole class (form MEASURED: "
-                         "E02 / E03 2026-10-10, 3A / 3B / 3C 2026-10-17), its size law OPEN -- and it can only "
+                         "E02 / E03 2026-10-10, 3A / 3B / 3C 2026-10-17), its size SUPPORTED (about 0.41-0.45 T1 "
+                         "Infantry a turn at L2, 0.50 at L3: 3D 2026-10-19, applied after Defense), its growth with "
+                         "level and Attack OPEN -- and it can only "
                          "lengthen the dealer's clock")
         if not resolved:
             return frozen_unresolved()
@@ -1563,6 +1579,19 @@ def _rules_static(prov: Provenance, att: _Side, dfn: _Side, opt: Options):
                           "merged stack; no tier order within a class is measured")
 
 
+def _hold_t10_base(army):
+    """A stack above the law's table given by its panel only gets its effective stats from the T10 base of its class
+    and Fire Crystal level (adapters.eff_above_table; cells.py "ABOVE T10": the measured tier step is in the cells).
+    Stacks with `eff`, and stacks at T10 or below, pass unchanged (the list is copied, never mutated)."""
+    from .adapters import eff_above_table
+    out = []
+    for u in army or []:
+        if not u.get("eff") and u.get("tier") is not None and u["tier"] > cells.TABLE_TOP_TIER:
+            u = {**u, "eff": eff_above_table(u["cls"], u["tier"], u.get("fc"), u.get("panel_pct") or u.get("panel"))}
+        out.append(u)
+    return out
+
+
 def simulate(att_army, def_army, att_kit=None, def_kit=None, options: Options | None = None) -> Result:
     """Run one battle (one reading of every branch).  Armies: lists of stage5_composition unit dicts
     {"cls", "tier", "fc", "count", "eff" | "panel", "panel_pct"}; kits: stage5_composition kit dicts
@@ -1571,8 +1600,8 @@ def simulate(att_army, def_army, att_kit=None, def_kit=None, options: Options | 
     if len(opt.directions) == 2 and ((opt.turn_limit and opt.turn_limit > CAP_TURNS) or opt.until_wiped):
         raise ValueError("running past the 1500-turn cap is for one-direction clocks only")
     prov = Provenance()
-    A = comp._norm_army(att_army)
-    D = comp._norm_army(def_army)
+    A = comp._norm_army(_hold_t10_base(att_army))
+    D = comp._norm_army(_hold_t10_base(def_army))
     if not opt.apply_kits:
         att_kit = def_kit = None
     for stack in A:

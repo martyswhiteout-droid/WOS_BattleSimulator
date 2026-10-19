@@ -49,7 +49,9 @@ rolls (split invariance), and a proc reaches the stacks that have the skill.
   Volley (Marksman T7+)   p 0.10 per own Marksman attack event (stream MEASURED 2026-10-17: one roll per class per
       turn, not per troop -- STREAMS): a literal SECOND attack event (owner-confirmed, troop_catalog): another normal
       attack on the front, which re-rolls the Marksman's per-strike proc (Crystal Gunpowder) and advances the hero
-      channels' attack counters.
+      channels' attack counters.  The re-roll is OPEN, disfavoured (2026-10-19, seven Marksman battles: 304 Gunpowder
+      procs in 1,060 turns with 106 Volley procs; -2.9 sigma with the re-roll, -0.9 sigma with one roll a turn, p 0.30;
+      STREAMS); unchanged.
   Crystal Lance I / II (Lancer FC3 / FC5)   p 0.10 / 0.15 per own Lancer attack event (stream ASSUMED): that
       attack deals double damage (x (1 + 1.0)), its Ambusher strike included.
   Crystal Gunpowder I / II (Marksman FC3 / FC5)   p 0.20 / 0.30 per own Marksman attack event (stream MEASURED
@@ -122,7 +124,11 @@ STREAMS = {
                           "troop (2026-10-17, TROOP_SKILL_COUNTERS.csv; Crystal Gunpowder II, p 0.30): B00002 17 in 67 "
                           "turns (+ 5 Volley events) = 0.254 a turn, z -1.18; B00004 45 in 153 (+ 16) = 0.294, z -0.96; "
                           "B00006 17 in 63 (+ 5) = 0.270, z -0.90; pooled 79 in 283 turns, z -1.70 with Volley's re-roll "
-                          "and -0.77 without it (the re-roll is not separated).  Magnitude note (no engine change): each "
+                          "and -0.77 without it (the re-roll is not separated).  Round 3 (2026-10-19, pooled over seven "
+                          "Marksman battles): 304 procs in 1,060 turns with 106 Volley procs -- 0.261 per roll if "
+                          "Volley's second event re-rolls Gunpowder (304 in 1,166 rolls, -2.9 sigma against the "
+                          "catalog's p = 0.30: DISFAVOURED), 0.287 a turn if Gunpowder rolls once per turn (-0.9 sigma: "
+                          "fits); OPEN, the engine's re-roll and p are unchanged.  Magnitude note (no engine change): each "
                           "proc has its own Kills row, 1.02-1.05 times Aisling S3's kills per firing (B00004 3.956 / 3.863 "
                           "= 1.024, B00006 9.941 / 9.429 = 1.054); if the row credits the +50 % alone the face value would "
                           "read 1.20 (32 % x 1.30 for Aisling S3 L4 with S2), 1.32 with S2's pile on its turns: OPEN.  "

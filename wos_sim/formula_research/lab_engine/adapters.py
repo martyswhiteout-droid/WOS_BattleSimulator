@@ -79,17 +79,39 @@ def _deployed(side) -> list:
     return [c for c in CLASSES if counts.get(c, 0) > 0]
 
 
+#: the note a stack above T10 carries (cells.py "ABOVE T10")
+ABOVE_TABLE_NOTE = "T{tier}: base held at T10, the measured step carries the tier"
+
+
+def eff_above_table(cls: str, tier, fc, panel_pct: dict) -> dict:
+    """Effective stats of a stack ABOVE the law's table (2026-10-20, cells.py "ABOVE T10"): the T10 base of its class
+    and Fire Crystal level (stage4_common.base_stats(cls, 10, fc), the FC-aware JSON table) x (1 + panel) -- NOT
+    troop_catalog's displayed T11 / T12 base, which over-promises the battle (wos_sim/tier_steps.py); the tier enters
+    through the cells (`beyond_table="measured_steps"`: tier_steps' net step on G_w / G_l)."""
+    from wos_sim.formula_research.stage4_common import base_stats
+    from .cells import TABLE_TOP_TIER
+    base = base_stats(cls, TABLE_TOP_TIER, fc or 1)
+    p = panel_pct or {}
+    return {letter: base[i] * (1.0 + float(p.get(stat) or 0.0) / 100.0)
+            for i, (letter, stat) in enumerate(zip("ADLH", STATS))}
+
+
 def army_from_profile(side) -> list:
-    """Unit dicts for every deployed class, built like type1_router._army_for_side."""
+    """Unit dicts for every deployed class, built like type1_router._army_for_side.  A class above T10 gets its
+    effective stats here (`eff_above_table`: base held at T10) and a `note` saying so."""
     from wos_sim.predictor import construct
     from wos_sim.predictor.profiles import ClassQuality
+    from .cells import TABLE_TOP_TIER
     counts = construct.class_counts(side)
     army = []
     for cls in _deployed(side):
         q = side.quality.get(cls) or ClassQuality()
         panel_pct = {stat: side.panel.get((cls, stat), 0.0) * 100.0 for stat in STATS}
-        army.append({"cls": cls, "tier": int(q.tier), "fc": q.fc, "count": int(round(counts[cls])),
-                     "panel": panel_pct})
+        unit = {"cls": cls, "tier": int(q.tier), "fc": q.fc, "count": int(round(counts[cls])), "panel": panel_pct}
+        if unit["tier"] > TABLE_TOP_TIER:
+            unit["eff"] = eff_above_table(cls, unit["tier"], q.fc, panel_pct)
+            unit["note"] = ABOVE_TABLE_NOTE.format(tier=unit["tier"])
+        army.append(unit)
     return army
 
 
@@ -98,15 +120,15 @@ def real_army(side, notes: list) -> list:
     the gated paths never need, both flagged in `notes`:
       * a fractional tier tau = k + f (a mixed-tier class) is read as (1 - f) of the class at T_k and f at T_k+1
         (ASSUMED; R3 runs the two stacks of one class);
-      * the displayed base of a tier above the law's table (docs/TroopStats ends at T10) is troop_catalog's
-        (identical to the law's table at T10 for every FC; T12 = T11 + 3 screenshot-verified at FC10,
-        GAME_RULES s.6e).  Effective stats = base x (1 + panel), as stage5_law.eff_stats."""
+      * a tier above the law's table (docs/TroopStats ends at T10) keeps the T10 base of its class and Fire Crystal
+        level (2026-10-20, `eff_above_table`; the measured step carries the tier: cells.py "ABOVE T10",
+        wos_sim/tier_steps.py).  Until 2026-10-19 this read troop_catalog's displayed T11 / T12 base (T12 = T11 + 3,
+        screenshot-verified at FC10, GAME_RULES s.6e), which over-promises the battle by 4-14 %.
+    Effective stats = base x (1 + panel), as stage5_law.eff_stats."""
     import math
     from wos_sim.formula_research.stage4_common import base_stats
-    from wos_sim.models import StatType, TroopType
     from wos_sim.predictor import construct
     from wos_sim.predictor.profiles import ClassQuality
-    from wos_sim.troop_catalog import troop_base_stats
     from .cells import TABLE_TOP_TIER
     counts = construct.class_counts(side)
     army = []
@@ -123,21 +145,23 @@ def real_army(side, notes: list) -> list:
         for tier, cnt in parts:
             if cnt <= 0:
                 continue
+            unit = {"cls": cls, "tier": tier, "fc": q.fc, "count": cnt, "panel_pct": panel_pct}
             if tier <= TABLE_TOP_TIER:
                 base = base_stats(cls, tier, q.fc or 1)
+                unit["eff"] = {letter: base[i] * (1.0 + panel_pct[stat] / 100.0)
+                               for i, (letter, stat) in enumerate(zip("ADLH", STATS))}
             else:
-                b = troop_base_stats(tier, q.fc or 1, TroopType(cls))
-                base = (b[StatType.ATTACK], b[StatType.DEFENSE], b[StatType.LETHALITY], b[StatType.HEALTH])
-                notes.append(f"{cls} T{tier}: displayed base from troop_catalog (the law's table ends at T10)")
-            eff = {letter: base[i] * (1.0 + panel_pct[stat] / 100.0)
-                   for i, (letter, stat) in enumerate(zip("ADLH", STATS))}
-            army.append({"cls": cls, "tier": tier, "fc": q.fc, "count": cnt, "eff": eff, "panel_pct": panel_pct})
+                unit["eff"] = eff_above_table(cls, tier, q.fc, panel_pct)
+                unit["note"] = ABOVE_TABLE_NOTE.format(tier=tier)
+                notes.append(f"{cls} {unit['note']}")
+            army.append(unit)
     return army
 
 
 def battle_from_real(matchup, channels: bool = True, **spec_opts) -> dict:
     """R4, REPORT ONLY: the kits of `battle_from_matchup` (the tiers floored only to build them) and the armies of
-    `real_army`.  Run it with Options(beyond_table="t10_standin")."""
+    `real_army`.  The default Options (beyond_table="measured_steps", 2026-10-20) carry T11 / T12 by the measured
+    steps; "t10_standin" (the T10 rung itself) and "refuse" stay branches."""
     import copy
     import math
     m2 = copy.deepcopy(matchup)

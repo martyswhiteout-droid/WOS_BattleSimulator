@@ -15,8 +15,9 @@ What it measured (ratios to M04; clock = the Gatot S2 count, burst = Aisling S3 
     of the extra-damage pile and fires no Kills-row burst: MEASURED (two battles), the packet is now
     (1 + P) x (1 + X) of the normal event (`heroes.Channels.event_weight`);
   * Wayne + Rufus L5 (M10): clock x1.5103, burst x1.2415 -- the extra attack carries the Attack buff (already so);
-  * two Wayne L4 copies (M08): clock x1.3372, the second copy adding 0.75 of the first (and 0.725 on 8C, 2026-10-17);
-    the engine ADDS copies (ASSUMED, CONTRADICTED by both; the share is not fitted; the test is three copies);
+  * two Wayne L4 copies (M08): clock x1.3372, the second copy adding 0.749 of the first (and 0.725 on 8C, 2026-10-17);
+    three copies (8E, 2026-10-19) 2.96 x one; the engine ADDS copies by level (ASSUMED; additive by level with the
+    copies at L4 / L3 / L5 fits all five battles, two levels unread: OPEN; nothing fitted);
   * Mia S1 L3 (M06 beside Gwen L4, M07 beside Wayne L4): x1.18 on the burst and ~x1.19 on the clock; Gwen and Mia
     MULTIPLY (x1.419 = 1.20 x 1.18; one pile x1.35).  2026-10-10: the engine reads it by its text, a TARGET CURSE
     (heroes.TARGET_CURSES): a class that rolled it (p = 0.5 per turn) curses the struck class for the rest of the turn,
@@ -161,9 +162,11 @@ def test_the_troop_layer_extra_attack_carries_the_pile(monkeypatch, e):
 
 
 def test_two_wayne_copies_add_fully_in_the_engine_assumed(monkeypatch, e):
-    """The engine's CURRENT reading of two copies: each launches its extra attack, so the second adds as much as the
-    first -- ASSUMED, CONTRADICTED twice: M08 measured 1.75 x one copy and 8C (2026-10-17, B00026 against B00025 and
-    S0) 1.725 (additive 2.00, one shared status 1.00): NOT fitted; the mechanism is open (test: three copies)."""
+    """The engine's CURRENT reading of two copies: each launches its extra attack at its own level, so two EQUAL-level
+    copies add twice one -- ASSUMED.  Measured: the second copy adds 0.749 (M08) / 0.725 (8C, 2026-10-17, B00026
+    against B00025 and S0) of the first, three copies 2.96 x one (8E, B00049, 2026-10-19); the one reading that fits
+    all five battles is additive BY LEVEL with the copies at L4 / L3 / L5 (two levels never read from a skill page):
+    OPEN, NOT fitted."""
     burst, inc = xd.stepped(monkeypatch)
     base = xd.turns_of(burst, inc, xd.run_dealer())
     burst.clear()
@@ -179,9 +182,10 @@ def test_two_wayne_copies_add_fully_in_the_engine_assumed(monkeypatch, e):
     rules = res.provenance.rules
     key = next(k for k in rules if k.startswith("attacker Wayne skill_1: its 2 copies each launch their extra attack"))
     assert rules[key]["status"] == "ASSUMED"
-    assert rules[key]["source"].startswith("Wayne copies: additive (ASSUMED), CONTRADICTED by two measurements")
-    assert "0.75 of the first on M08" in rules[key]["source"] and "0.725 on 8C" in rules[key]["source"]
-    assert "B00026" in rules[key]["source"] and "mechanism OPEN, never fitted" in rules[key]["source"]
+    assert rules[key]["source"].startswith("Wayne copies: additive BY LEVEL (the engine's rule, unchanged), OPEN")
+    assert "0.725 of the first on 8C" in rules[key]["source"] and "0.749 on M08" in rules[key]["source"]
+    assert "B00026" in rules[key]["source"] and "B00049" in rules[key]["source"]
+    assert "never fitted" in rules[key]["source"] and "CONTRADICTED" not in rules[key]["source"]
     # the 8C share from the three clocks the evidence quotes (S0 231, one Wayne 197, two 178): 1.725 x one copy
     assert (231 / 178 - 1) / (231 / 197 - 1) == pytest.approx(1.725, abs=5e-4)
     # the copies are not one shared status (the timed-skill rule of _rules_static skips an extra attack)
