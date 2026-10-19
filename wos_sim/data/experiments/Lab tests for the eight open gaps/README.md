@@ -246,3 +246,32 @@ Where the analysis lives:
 - Colonel Müller's and Alpaca's T1 Infantry have the standard base stats (Attack 1, Defense 4, Health 6, Lethality 1);
   Alpaca's FC1 badge changes nothing at T1. Mr Garvey's only bonuses outside the stat rows are his widgets (Gatot level
   1: "Defender Troops' Defense +5 %"; Aisling level 2); no timed boost.
+
+## Analysis and owner facts (2026-10-19)
+
+Round 3 (B00032-B00049, Codex OCR, commit 3cb737d) is analysed; the reports, CSV tables and screenshots of this folder are unchanged. Nothing here is a calibration: every battle is Type 2, nothing was fitted.
+
+Where the analysis lives:
+
+- the rules: `GAME_RULES.md` section 6v, the block "Round 3 of the gap tests (2026-10-19 ...)", and the Marksman T12 / T11 line corrected in "Round 2 of the gap tests";
+- one row per finding: `ENGINE_REBUILD/LAB_FINDINGS_REGISTER_2026-10.md` rows 6, 7, 10, 25, 30 (updated), 32-34 (rewritten) and 35-39 (new), with section D;
+- the analysis modules, each reading the reports only: `wos_sim/formula_research/gap_tests_round3_facts.py`, `_mia_three_classes.py`, `_wayne_copies.py`, `_victim_tiers.py`, `_tier_dealers.py`, `_gatot_shield_size.py`, `_attrition_count_law.py`, `_predictions.py`;
+- the measured tier steps, one table for both engines: `wos_sim/tier_steps.py` (wired into both engines on 2026-10-19; see `PATCH_NOTES.md`);
+- the next sheet: `wos_sim/formula_research/EXPERIMENT_GAP_TESTS_2026-10-12.md` version 12 (tests 10, 11, 12, 13, optional 3E, and three sets of skill pages).
+
+The label of each result (MEASURED = no model assumption touches it; SUPPORTED = fits, one reading not excluded; OPEN = undecided):
+
+| Test | Result in one line | Label |
+|---|---|---|
+| 8D-R (B00032) and the 18 October 8D | with all three classes the clock is x1.3276 over the standard battle (x1.3325 on 18 October), 6 to 8 sigma above the cross-class x1.2625; confounded with the side-size term of rule C; report-only rows | OPEN; the state-buff reading SUPPORTED |
+| 1E (B00033, B00035) | the whale's single Marksman is about 1.17 times as hard to kill per tier (T11 over T10, T12 over T11 about 1.18 with 1D-R) | SUPPORTED (square-root attrition; linear alternative 1.147 and 1.080) |
+| 1F (B00036-B00038) | Marksmen hit about 1.17 times harder per tier, with Crystal Gunpowder's kills and the Infantry's share taken out | SUPPORTED (alternative 1.151 and 1.128) |
+| 1G (B00039-B00041) | Infantry are 1.18 and 1.17 times as hard to kill per tier (no attrition on the whale's single Infantry) | SUPPORTED; Infantry T12 OPEN down to 1.119 |
+| 1H (B00042-B00044) | Lancers hit 1.18 and 1.17 times harder per tier | SUPPORTED (alternative 1.143 and 1.141) |
+| 1I (B00045-B00047) | Lancers are 1.18 times as hard to kill per tier | SUPPORTED (alternative 1.163 and 1.160) |
+| 3D (B00048) | Alpaca's Gatot (the sheet's levels 3, 3, 3): shield about 0.50 troops a turn against 0.41 to 0.45 at level 2; Gatot's first skill is outside the panel | S1 outside the panel MEASURED; sizes SUPPORTED; growth with the level OPEN; Alpaca's levels unverified |
+| 8E (B00049) | three Waynes: 152 turns; second copy 0.725 and 0.749 of the first, the third adds about 1.24 times the first | second copy MEASURED; copies add by their own level (4, 3, 5) SUPPORTED, levels unread |
+| Müller against Alpaca (B00012, B00014 with July rows) | one constant of about 1.07 on Alpaca's side; not the count law; her panel points differ by alliance tag | OPEN (SUPPORTED as a constant, mechanism unknown) |
+| Crystal Gunpowder II (seven dealer reports) | 304 procs in 1,166 rolls, 0.261 a roll against the catalog's 0.30 | OPEN |
+
+Owner facts of 2026-10-19 (recorded in the sheet's "Answers recorded"): the Bonus Overview page equals the stat panel (a battle panel row is Troops' line plus the class line; no bonus outside the 12 rows exists); the Lancer in test 8D is minimart's; JayKwalynn's Infantry is badge 8; 19 October has no state buff; Alpaca's panel differs from her 17 October panel by Defense +7, Lethality +10, Health +2 because of her alliance tag ([Lab] against [RTS]).
