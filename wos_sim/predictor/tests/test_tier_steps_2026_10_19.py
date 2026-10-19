@@ -195,3 +195,65 @@ def test_the_strength_index_carries_the_steps_above_t10():
                                                   apply_legacy_skills=False))
     expected = ((1.172 * 1.183) * (1.180 * 1.174)) ** 0.25
     assert r12 / r10 == pytest.approx(expected, rel=1e-9)
+
+
+# =========================================================================== Wayne S1 copies add
+def _wayne_turn4(k):
+    # T6 troops: no tier-gated troop proc (Ambusher T7+, Volley, Crystal Lance). Every skill draws from the one seeded
+    # stream in skill order (a Wayne copy draws even at p = 1), so with procs present an extra Wayne would shift the
+    # later rolls and the turn-4 difference would carry a proc, not just the copies.
+    rally = _profile("rally", tier=6, joiners=["Wayne"] * k)
+    garrison = _profile("garrison", tier=10, n=10_000_000, panel_over=_WEAK)
+    _c, res = _battle(rally, garrison, max_turns=4)
+    assert len(res.turn_log) == 4
+    return _turn1_kills(res), sum(res.turn_log[3].casualties["defender"].values()), res
+
+
+def test_wayne_s1_copies_add_two_copies_twice_one_three_copies_three_times():
+    base1, t4_0, _r = _wayne_turn4(0)
+    added = []
+    for k in (1, 2, 3):
+        b1, t4, res = _wayne_turn4(k)
+        assert b1 == pytest.approx(base1, rel=1e-12)       # turns 1-3: Wayne has not fired, nothing differs
+        added.append(t4 - t4_0)
+    assert added[0] > 0.0
+    assert added[1] == pytest.approx(2.0 * added[0], rel=1e-9)
+    assert added[2] == pytest.approx(3.0 * added[0], rel=1e-9)
+    # the same as added fractions of the attacker's normal damage on turn 4
+    frac = [a / t4_0 for a in added]
+    assert frac[1] == pytest.approx(2.0 * frac[0], rel=1e-9) and frac[2] == pytest.approx(3.0 * frac[0], rel=1e-9)
+
+
+def test_each_wayne_copy_is_its_own_skill_and_fires_at_turns_4_and_8():
+    rally = _profile("rally", tier=6, joiners=["Wayne"] * 3)
+    con = construct.build(Matchup(rally, _profile("garrison", tier=10, n=10_000_000, panel_over=_WEAK)),
+                          apply_legacy_skills=False)
+    defs = te.skill_defs_from_matchup(con)
+    res = te.simulate_turns(con.attacker_units, con.defender_units, defs, rng=random.Random(11), max_turns=8)
+    assert len(res.turn_log) == 8
+    waynes = [s for s in defs if s.owner == "Wayne"]
+    assert len(waynes) == 3 and len({s.ordinal for s in waynes}) == 3
+    for s in waynes:
+        assert s.deals_damage and not s.is_passive
+        # every row is a direct-damage row, so no copy ever enters the shared-status merge (_status_key)
+        assert not te._skill_has_modifier_rows(s)
+        assert not te._should_track_active_effect(s, {})
+        # turns 4 and 8, one trigger per living class each time (each class fires its own row): 2 x 3
+        assert s.triggers == 6
+        assert s.kills > 0.0
+    kills = [s.kills for s in waynes]
+    assert kills[1] == pytest.approx(kills[0], rel=1e-12) and kills[2] == pytest.approx(kills[0], rel=1e-12)
+
+
+# =========================================================================== Gatot S1 (check only)
+def test_gatot_s1_raises_the_infantry_defense_on_top_of_the_panel():
+    rally = _profile("rally", tier=10, leads={"Infantry": "Gatot"})
+    con = construct.build(Matchup(rally, _profile("garrison", tier=10)), apply_legacy_skills=False)
+    defs = te.skill_defs_from_matchup(con)
+    a, d = te._clone_units(con.attacker_units), te._clone_units(con.defender_units)
+    mods = te._passive_mods(defs, a, d)
+    view = te._stack_view(a[INF], "attacker", mods, modifier_stacking="multiplicative")
+    panel_def = a[INF].astat[StatType.DEFENSE]
+    assert panel_def == pytest.approx(troop_base_stats(10, 0, INF)[StatType.DEFENSE] * 6.0, rel=1e-12)
+    assert view.astat[StatType.DEFENSE] == pytest.approx(panel_def * 1.30, rel=1e-12)
+    assert view.astat[StatType.ATTACK] == pytest.approx(a[INF].astat[StatType.ATTACK], rel=1e-12)
