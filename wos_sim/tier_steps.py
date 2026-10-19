@@ -16,11 +16,13 @@ T11 / T10 and T12 / T11, with the chance rows (Crystal Gunpowder, Crystal Lance 
 out as GAME_RULES 6v records. Labels:
   MEASURED   no chance element and no model assumption touches the ratio (Infantry dealers, test 1C: the whale's single
              Infantry with Gatot against Colonel Mueller's 5,000 T1 Infantry, 1,500 / 1,423 / 1,203 turns).
-  SUPPORTED  the ratio depends on one of two readings the lab has not separated yet (see `CONDITION`): the dealer
-             values on the Infantry's share in a two-troop army (the lab engine's pooling rule C: sqrt(2) x its lone
-             rate; the alternative reading "as alone" is `alt`), the victim values on Mueller's output falling as the
-             SQUARE ROOT of his standing count (rule C again; the alternative "linear" reading is `alt`). The two
-             settling battles are named in `CONDITION`.
+  SUPPORTED  the ratio depends on a reading the lab has not separated yet. Marksman and Lancer cells (see `CONDITION`):
+             the dealer values on the Infantry's share in a two-troop army (the lab engine's pooling rule C: sqrt(2) x
+             its lone rate; the alternative reading "as alone" is `alt`), the victim values on Mueller's output falling
+             as the SQUARE ROOT of his standing count (rule C again; the alternative "linear" reading is `alt`). The
+             Infantry VICTIM cells do not rest on rule C (Mr Garvey's garrison loses nothing in 1G): they are SUPPORTED
+             for the chance element on the whale's Infantry (Crystal Shield's flat block; T12 `alt` 1.119 if it swallows
+             whole hits). The settling battles are named in `CONDITION`.
 No value here is fitted to a real army battle; every number is a lab ratio. Never tune these to the 13 real battles.
 """
 from __future__ import annotations
@@ -33,10 +35,11 @@ TABLE_TIER = 10                 # the last tier whose displayed base the engines
 CONDITION = (
     "rule C of the lab engine (lab_engine/pooling.py): a side's output scales as the square root of its standing count, "
     "normalised to the side's starting total. Settling battles (sheet EXPERIMENT_GAP_TESTS_2026-10-12.md version 12): "
-    "(1) the whale's T12 Infantry with Gatot 5/5/5 PLUS one plain T1 Infantry, a normal attack on Colonel Mueller's "
-    "5,000 with no hero: about 849 turns if the second troop lifts the side (rule C), about 1,199 if not; "
-    "(2) the whale's T10 Lancer alone against Mueller's 2,500 (not 5,000) with Gatot 2/2/2: about 440 turns under the "
-    "square-root law, about 620 under the linear law. Until then the `alt` values are the other reading.")
+    "test 12: the whale's T12 Infantry AND T10 Infantry together with Gatot 5/5/5, a normal attack on Colonel "
+    "Mueller's 5,000 with no hero: about 495 turns if a second troop lifts both (rule C), about 700 if each hits as "
+    "alone (4.16 + 3.00 removed a turn); test 13: the whale's T10 Lancer alone against Mueller's 2,500 (not 5,000) "
+    "with Gatot 2/2/2: about 440 turns under the square-root law, about 620 under the linear law. Until then the "
+    "`alt` values are the other reading.")
 
 #: (class, "dealer" | "victim") -> {tier: {"value": net step over the tier below, "status", "alt": the other reading
 #: (None when there is none), "source": battles and folder}}
