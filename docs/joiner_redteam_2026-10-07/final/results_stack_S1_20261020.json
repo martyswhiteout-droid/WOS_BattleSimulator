@@ -1,0 +1,305 @@
+{
+ "set": "S1",
+ "cfg": {
+  "ampform": "product",
+  "dominic": 0.6,
+  "proc": true
+ },
+ "variants": [
+  "G_S3@5-1-4|stack|own 5-1-4",
+  "G_S3@5-1-4|side|own 5-1-4",
+  "G_S3@4-0-6|stack|own 5-1-4",
+  "G_S3@4-0-6|side|own 5-1-4",
+  "G_S3@5-2-3|stack|own 5-1-4",
+  "G_S3@5-2-3|side|own 5-1-4"
+ ],
+ "rows": [
+  {
+   "flag": "Inf Def+30 Gisela/Gatot",
+   "heroes": [
+    "Gisela",
+    "Gatot"
+   ],
+   "single_ln": 0.1550795829576478,
+   "second_copy_ln": 0.12353598547130362,
+   "single_pct": 16.775089047693893,
+   "second_copy_pct": 13.149072103634541
+  },
+  {
+   "flag": "Gwen target +25 (all-enemy, OPEN)",
+   "heroes": [
+    "Gwen"
+   ],
+   "single_ln": 0.14876020772970322,
+   "second_copy_ln": 0.12156714885150394,
+   "single_pct": 16.039470216480556,
+   "second_copy_pct": 12.926519224000653
+  },
+  {
+   "flag": "Mia L5 target curse (EV x1.25 all damage, lab-based)",
+   "heroes": [
+    "Mia",
+    "Flora"
+   ],
+   "single_ln": 0.14876020772970322,
+   "second_copy_ln": 0.06351280943067406,
+   "single_pct": 16.039470216480556,
+   "second_copy_pct": 6.5573135099249
+  },
+  {
+   "flag": "Reina normal +30 (pooled with DD)",
+   "heroes": [
+    "Reina"
+   ],
+   "single_ln": 0.14318226840802473,
+   "second_copy_ln": 0.1178796050509493,
+   "single_pct": 15.394010932588964,
+   "second_copy_pct": 12.510864581473236
+  },
+  {
+   "flag": "Nora (I+M DT-15, DD+15)",
+   "heroes": [
+    "Nora"
+   ],
+   "single_ln": 0.14285513785114756,
+   "second_copy_ln": 0.12896965300084112,
+   "single_pct": 15.356268199269563,
+   "second_copy_pct": 13.765559920835745
+  },
+  {
+   "flag": "Atk+15 Def+10 Gregory/Philly",
+   "heroes": [
+    "Gregory",
+    "Philly"
+   ],
+   "single_ln": 0.13905137828812886,
+   "second_copy_ln": 0.12590983101461384,
+   "single_pct": 14.918314154942468,
+   "second_copy_pct": 13.417989582174062
+  },
+  {
+   "flag": "DD+25 Jessie/Jasser/Jeronimo",
+   "heroes": [
+    "Jessie",
+    "Jasser",
+    "Jeronimo"
+   ],
+   "single_ln": 0.13881181729029246,
+   "second_copy_ln": 0.11496005075825155,
+   "single_pct": 14.890787506221193,
+   "second_copy_pct": 12.182862047398002
+  },
+  {
+   "flag": "en-Def-25 Ligeia/Hendrik/Estrella",
+   "heroes": [
+    "Ligeia",
+    "Hendrik",
+    "Estrella"
+   ],
+   "single_ln": 0.13489145565138805,
+   "second_copy_ln": 0.11170237424793428,
+   "single_pct": 14.441255809374564,
+   "second_copy_pct": 11.818001194832938
+  },
+  {
+   "flag": "Wayne L5 extra attack (own x1.25 normal-only, lab-based)",
+   "heroes": [
+    "Wayne"
+   ],
+   "single_ln": 0.13034808572451062,
+   "second_copy_ln": 0.08065856323437948,
+   "single_pct": 13.922486222784446,
+   "second_copy_pct": 8.400071567538303
+  },
+  {
+   "flag": "Atk+25 Seo-yoon/Rufus/Magnus/Bradley/Viveca",
+   "heroes": [
+    "Seo-yoon",
+    "Rufus",
+    "Magnus",
+    "Bradley",
+    "Viveca"
+   ],
+   "single_ln": 0.12153789311242025,
+   "second_copy_ln": 0.10278250843829129,
+   "single_pct": 12.92321552354494,
+   "second_copy_pct": 10.825034776365738
+  },
+  {
+   "flag": "HP+25 Eleonora/Patrick/Seigel",
+   "heroes": [
+    "Eleonora",
+    "Patrick",
+    "Seigel"
+   ],
+   "single_ln": 0.12153789311242025,
+   "second_copy_ln": 0.10278250843829162,
+   "single_pct": 12.92321552354494,
+   "second_copy_pct": 10.825034776365783
+  },
+  {
+   "flag": "en-Leth-20 Cara/Lloyd/Fred",
+   "heroes": [
+    "Cara",
+    "Lloyd",
+    "Fred"
+   ],
+   "single_ln": 0.12153789311242025,
+   "second_copy_ln": 0.10278250843829151,
+   "single_pct": 12.92321552354494,
+   "second_copy_pct": 10.825034776365783
+  },
+  {
+   "flag": "en-DD-20 Lumak Bokan/Xura (catalog)",
+   "heroes": [
+    "Lumak Bokan",
+    "Xura"
+   ],
+   "single_ln": 0.12153789311242025,
+   "second_copy_ln": 0.10278250843829151,
+   "single_pct": 12.92321552354494,
+   "second_copy_pct": 10.825034776365783
+  },
+  {
+   "flag": "Leth+25 Hank/Hervor/Blanchette",
+   "heroes": [
+    "Hank",
+    "Hervor",
+    "Blanchette"
+   ],
+   "single_ln": 0.11878263674927392,
+   "second_copy_ln": 0.10096364938091396,
+   "single_pct": 12.612511346814337,
+   "second_copy_pct": 10.623642865350513
+  },
+  {
+   "flag": "Zinman Def+10 HP+10",
+   "heroes": [
+    "Zinman"
+   ],
+   "single_ln": 0.11483250334938477,
+   "second_copy_ln": 0.1056478154367918,
+   "single_pct": 12.16855432650037,
+   "second_copy_pct": 11.143037894833284
+  },
+  {
+   "flag": "Lynn DD+50 40%/turn",
+   "heroes": [
+    "Lynn"
+   ],
+   "single_ln": 0.11320425108126086,
+   "second_copy_ln": 0.05995063938703116,
+   "single_pct": 11.986064233777993,
+   "second_copy_pct": 6.178413493609458
+  },
+  {
+   "flag": "DD+20 Sonya/Dominic/Aisling",
+   "heroes": [
+    "Sonya",
+    "Dominic",
+    "Aisling"
+   ],
+   "single_ln": 0.11320425108126064,
+   "second_copy_ln": 0.09691771319723497,
+   "single_pct": 11.986064233777949,
+   "second_copy_pct": 10.176970878408277
+  },
+  {
+   "flag": "Greg DD+40 3t on 20%/turn",
+   "heroes": [
+    "Greg"
+   ],
+   "single_ln": 0.11074839139325154,
+   "second_copy_ln": 0.05039266110945739,
+   "single_pct": 11.711379604518935,
+   "second_copy_pct": 5.168397070560893
+  },
+  {
+   "flag": "Wu Ming Inf DT-25",
+   "heroes": [
+    "Wu Ming"
+   ],
+   "single_ln": 0.09968845730458908,
+   "second_copy_ln": 0.08693746352817155,
+   "single_pct": 10.482666377668103,
+   "second_copy_pct": 9.082846102189922
+  },
+  {
+   "flag": "en-Atk-25 Elif/Ursar",
+   "heroes": [
+    "Elif",
+    "Ursar"
+   ],
+   "single_ln": 0.09681136912111143,
+   "second_copy_ln": 0.08487042996874183,
+   "single_pct": 10.165254833207161,
+   "second_copy_pct": 8.85760107325455
+  },
+  {
+   "flag": "Alonso Leth+50 40%/turn",
+   "heroes": [
+    "Alonso"
+   ],
+   "single_ln": 0.09674140570547551,
+   "second_copy_ln": 0.051901430384445724,
+   "single_pct": 10.157547565311177,
+   "second_copy_pct": 5.327191678850607
+  },
+  {
+   "flag": "DT-20 Karol/Sergey/Bahiti (= Xura wording)",
+   "heroes": [
+    "Karol",
+    "Sergey",
+    "Bahiti"
+   ],
+   "single_ln": 0.0959930308484328,
+   "second_copy_ln": 0.08370126903324626,
+   "single_pct": 10.075139266395428,
+   "second_copy_pct": 8.730403390318209
+  },
+  {
+   "flag": "Ahmose S1 (DT 2-in-5, pause)",
+   "heroes": [
+    "Ahmose"
+   ],
+   "single_ln": 0.08666423524762634,
+   "second_copy_ln": 0.0,
+   "single_pct": 9.05304565506031,
+   "second_copy_pct": 0.0
+  },
+  {
+   "flag": "DT-50 40%/turn Hector/Molly/Natalia",
+   "heroes": [
+    "Hector",
+    "Molly",
+    "Natalia"
+   ],
+   "single_ln": 0.07868742109519944,
+   "second_copy_ln": 0.07285363037513748,
+   "single_pct": 8.186610069173938,
+   "second_copy_pct": 7.557309416226143
+  },
+  {
+   "flag": "en-Atk-20 Ling Xue/Vulcanus/Freya",
+   "heroes": [
+    "Ling Xue",
+    "Vulcanus",
+    "Freya"
+   ],
+   "single_ln": 0.07851430346387511,
+   "second_copy_ln": 0.07049325617323865,
+   "single_pct": 8.16788268056512,
+   "second_copy_pct": 7.303733302842996
+  },
+  {
+   "flag": "Edith (Lan DD+20, MM DT-20)",
+   "heroes": [
+    "Edith"
+   ],
+   "single_ln": 0.030053948694830246,
+   "second_copy_ln": 0.02907287397813152,
+   "single_pct": 3.0510127130281672,
+   "second_copy_pct": 2.94996154740228
+  }
+ ]
+}
