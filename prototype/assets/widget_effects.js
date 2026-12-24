@@ -23,6 +23,29 @@ window.HERO_WIDGET_EFFECTS = {
       "amount": 0.15
     }
   ],
+  "Aiden": [
+    {
+      "context": "Garrison",
+      "side": "Friend",
+      "receiver": "Infantry",
+      "attribute": "Attack",
+      "amount": 0.15
+    },
+    {
+      "context": "Garrison",
+      "side": "Friend",
+      "receiver": "Lancer",
+      "attribute": "Attack",
+      "amount": 0.15
+    },
+    {
+      "context": "Garrison",
+      "side": "Friend",
+      "receiver": "Marksman",
+      "attribute": "Attack",
+      "amount": 0.15
+    }
+  ],
   "Aisling": [
     {
       "context": "Garrison",
@@ -63,6 +86,29 @@ window.HERO_WIDGET_EFFECTS = {
     },
     {
       "context": "Rally",
+      "side": "Friend",
+      "receiver": "Marksman",
+      "attribute": "Lethality",
+      "amount": 0.15
+    }
+  ],
+  "Bertha": [
+    {
+      "context": "Garrison",
+      "side": "Friend",
+      "receiver": "Infantry",
+      "attribute": "Lethality",
+      "amount": 0.15
+    },
+    {
+      "context": "Garrison",
+      "side": "Friend",
+      "receiver": "Lancer",
+      "attribute": "Lethality",
+      "amount": 0.15
+    },
+    {
+      "context": "Garrison",
       "side": "Friend",
       "receiver": "Marksman",
       "attribute": "Lethality",
@@ -181,6 +227,29 @@ window.HERO_WIDGET_EFFECTS = {
       "side": "Friend",
       "receiver": "Marksman",
       "attribute": "Health",
+      "amount": 0.15
+    }
+  ],
+  "Eleanor": [
+    {
+      "context": "Rally",
+      "side": "Friend",
+      "receiver": "Infantry",
+      "attribute": "Lethality",
+      "amount": 0.15
+    },
+    {
+      "context": "Rally",
+      "side": "Friend",
+      "receiver": "Lancer",
+      "attribute": "Lethality",
+      "amount": 0.15
+    },
+    {
+      "context": "Rally",
+      "side": "Friend",
+      "receiver": "Marksman",
+      "attribute": "Lethality",
       "amount": 0.15
     }
   ],

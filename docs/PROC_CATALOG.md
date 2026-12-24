@@ -137,6 +137,8 @@ Pure chance rows (probability p, no cadence). Effects are per-proc (`amount_per_
 | Greg | S1 | 0.2 | +40% DD, 3 turns | hybrid (chance+duration) | unmeasured | — |
 | Greg | S2 | 0.2 | Foe −50% DD, 2 turns | hybrid | unmeasured | refresh-not-stack canonical test hero |
 | Alonso | S2 | 0.2 | Foe −50% DD, 2 turns | hybrid | unmeasured | — |
+| Aiden (Gen-17) | S1 | 0.4 | Friend ALL +50% Defense (1 turn) | stat-proc | one roll per turn for the whole side (Gisela S2's stream; not measured for Aiden) | Starfire Wall — encoded from wiki text 2026-12-09, Gisela S2 field for field; keeps rolling while any of the side's troops stand; not lab-measured |
+| Eleanor (Gen-17) | S2 | 0.5 | Friend MM +100% DD, and on the same roll a second packet of +40% (the text's "+40 % Marksman damage inflicted for 1 turn") | damage-mult (direct-damage proc, as Viveca S2 / Molly S2) | per Marksman attack (owner rule 2026-10-01); unmeasured | Pierce Caliber — encoded from wiki text 2026-12-09: Viveca S2's row, and for the second clause a second packet on the same roll (the army engine runs a friendly damage-dealt increase lasting one turn as a packet, as it runs Hendrik S3's row; its exceptions, a damage-taken row in the same skill or a hero it names, do not apply here); the reading of the second clause is OPEN, because the owner rule's clause on texts that give a duration points to a one-turn status (`PATCH_NOTES.md` 2026-12-09); not lab-measured |
 
 ## 4. Deterministic-cadence hero skills (NOT chance — the clock instruments)
 
@@ -168,6 +170,10 @@ Martin-confirmed in report_001 notes and triangulated for Vulcanus S3 2026-07-18
 | Ursar (Gen-16) | S3 | every 2 | Strikes (Lan) | Poison Tips — encoded from wiki text 2026-09-28, cadence unvalidated |
 | Aisling (Gen-16) | S2 | every 3 | Turns, Marksman-gated | Rock Storm — encoded from wiki text 2026-09-28, cadence unvalidated |
 | Aisling (Gen-16) | S3 | every 3 | Turns, Marksman-gated | Forest Fury — encoded from wiki text 2026-09-28, cadence unvalidated |
+| Aiden (Gen-17) | S3 | every 2 | Turns | Rush (+50 % Attack, all classes, 1 turn) — encoded from wiki text 2026-12-09, Hendrik S2's form (a stat buff for all troops on a turn cadence), first fire at turn 2; cadence unvalidated |
+| Bertha (Gen-17) | S2 | every 2 | Strikes (Lan) | Vengeance (packet worth 125 % of the attack, plus Marksmen Attack +30 % for 1 turn) — encoded from wiki text 2026-12-09, Ursar S3's packet row and Sonya S2's Attack rows; whether the game lifts that attack at full weight instead is OPEN (`PATCH_NOTES.md` 2026-12-09); cadence unvalidated |
+| Bertha (Gen-17) | S3 | every strike | Strikes (Lan) | Lethal Precision (Lancer damage dealt +60 % on both channels for the strike's turn, a status and not a packet; the struck target takes +25 % damage for 1 turn, both channels) — encoded from wiki text 2026-12-09, Ahmose S3's row and Ursar S3's target row (NOT Dominic S2, whose bonus row is inert in the army engine); which of the template's three older encodings the game runs is OPEN (`PATCH_NOTES.md` 2026-12-09); not lab-measured |
+| Eleanor (Gen-17) | S3 | every 2 | Strikes (Mar) | Trajectoids (extra packet worth 60 % of the attack at enemy Marksmen only, past the front; while none stand it still triggers on its turns and deals nothing) — encoded from wiki text 2026-12-09 in the engine's form for Wayne S2 and Cara S3; that form is unmeasured and the reading OPEN (a redirect of the whole attack is another: `PATCH_NOTES.md` 2026-12-09); cadence unvalidated |
 | display rule | — | — | — | Per-attack continuous skills (freq=1, no chance) display **Triggered=1** (report_001 note 9) — count-1 rows are always uninformative |
 
 ## 5. Stacking / refresh / floor rules (2026-07-07 audit, still binding in the engine)

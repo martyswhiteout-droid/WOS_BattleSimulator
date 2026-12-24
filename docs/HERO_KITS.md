@@ -133,6 +133,56 @@ same provisional status as the rest of the Gen-16 trio, see MINOR-2 in
 
 Encoding: `wos_sim/loader.py` `_SUPPLEMENTAL_SKILL_ROWS` (Ursar block).
 
+## Aiden (Infantry hero, Gen-17)
+
+Wiki kit, level 5 / max (https://whiteoutsurvival.wiki/hero/aiden, captured 2026-12-09; exclusive gear "Burning Fist").
+Lab status: not measured (no Gen-17 battle report exists; nothing in the Type-1 corpus). Per-copy level/star/gear
+variance is unknown; same provisional status as the rest of the Gen-17 trio.
+
+| Slot | Name | Effect (L5) | Engine encoding (2026-12-09) |
+|---|---|---|---|
+| S1 | Starfire Wall | Infantry under Aiden's command have a 40% chance to activate a protective energy field, increasing troops' Defense by 50% for 1 turn | chance-based: one 40 % roll per turn, +50 % Defense on all three classes for that turn (Gisela S2, field for field; the text says "troops'" where Gisela's says "all Troops'", and the catalog stores "troops'" without "all" on all three classes, as for Elif S2 and Wu Ming S3); average 0.20. Keeps rolling while any of the side's troops stand, Infantry or not, as Gisela S2 does |
+| S2 | Scarlet Brigade | Adapted versions of Aiden's arm technology increase troops' Attack by 15% and Defense by 10% | passive Attack +15 % and Defense +10 %, all three classes (Estrella S2, field for field) |
+| S3 | Rush | Every 2 turns, Aiden increases all troops' Attack by 50% for 1 turn | timed: fires on turns 2, 4, 6, ..., +50 % Attack on all three classes for that turn (Hendrik S2's form, a stat buff for all troops on a turn cadence); average 0.25. Goes on without Infantry, as S1 does |
+| Widget | Guardians of Iron | Aiden's resolve boosts Defender troops' Attack by 15% | Garrison-only Attack +15 %, all classes (Estrella widget, field for field) |
+
+Encoding: `wos_sim/loader.py` `_SUPPLEMENTAL_SKILL_ROWS` (Aiden block: S1 3 rows, S2 6, S3 3, Widget 3).
+
+## Bertha (Lancer hero, Gen-17)
+
+Wiki kit, level 5 / max (https://whiteoutsurvival.wiki/hero/bertha, captured 2026-12-09; exclusive gear "Adjudicator").
+Lab status: not measured (no Gen-17 battle report exists; nothing in the Type-1 corpus).
+
+| Slot | Name | Effect (L5) | Engine encoding (2026-12-09) |
+|---|---|---|---|
+| S1 | Dissection | Bertha's sense for weakness increases friendly Squad Lethality by 25% | passive Lethality +25 %, all three classes (Hank S1, field for field) |
+| S2 | Vengeance | Empowers every 2nd Lancer attack, increasing its damage by 125% and granting Marksmen 30% Attack for 1 turn | every 2nd Lancer strike (turns 2, 4, 6, ...): a skill packet worth 125 % of that attack (Ursar S3's packet row) and Marksman Attack +30 % for that turn (Sonya S2's Attack rows); averages 0.625 and 0.15. Never fires without Lancers. OPEN: read word for word ("increasing its damage by 125%"), that attack would deal 2.25 strikes at full weight; as a packet (weighted 0.15) it counts 1.1875, so the word-for-word reading would give the Lancers about 49 % more damage over the two-turn cycle (1.625 against 1.094 strikes a turn). Not measured. The lab engine reads two older texts that way, Ligeia S3's "increasing Marksmen's damage by 20%/40%/60%/80%/100% against the target every 2 attacks" and Sonya S2's "making her Lancers deal 15%/30%/45%/60%/75% more damage every 2 attacks" (`lab_engine.heroes.NORMAL_CHANNEL_ROWS`); the army engine runs Ligeia S3's row as a packet and holds Sonya S2's as a Lancer Attack lift for the turn, a proxy row. `PATCH_NOTES.md` 2026-12-09, four open readings |
+| S3 | Lethal Precision | Her Lancers deal 60% bonus damage per attack and inflict Weakness for 1 turn; weakened targets take 25% increased damage | on every Lancer strike's turn: the Lancers' damage dealt +60 % on BOTH channels, a status and not a packet (Ahmose S3's row, the one row of this game template that works as a damage-dealt increase in the army engine: Dominic S2's row is never applied and Rufus S2's is an Attack row), so it also lifts S2's packet; and the struck target (the enemy front class) takes +25 % damage on both channels for that turn (Ursar S3's target row). A target's damage-taken increase multiplies bursts too: MEASURED on Gwen S1's (G02 / G03, `GAME_RULES.md` section 6v). Never fires without Lancers. OPEN: older heroes carry this game template under three different encodings, and which of them the game runs is not measured (`PATCH_NOTES.md` 2026-12-09, four open readings) |
+| Widget | Antibodies | Increases Defender Troops' Lethality by 15% | Garrison-only Lethality +15 %, all classes (Seigel widget, field for field) |
+
+Encoding: `wos_sim/loader.py` `_SUPPLEMENTAL_SKILL_ROWS` (Bertha block: S1 3 rows, S2 2, S3 2, Widget 3).
+Dominic S2 has the same two figures as S3 (12..60 % per attack, then 5..25 % more damage taken by the target for 1 turn) and the same value labels on the second reference site, but is NOT the model: his bonus row lasts "1 Attacks"
+and the army engine never applies it (`PATCH_NOTES.md` 2026-12-09).
+
+## Eleanor (Marksman hero, Gen-17)
+
+Wiki kit, level 5 / max (https://whiteoutsurvival.wiki/hero/eleanor, captured 2026-12-09; exclusive gear "The Warden").
+Lab status: not measured (no Gen-17 battle report exists; nothing in the Type-1 corpus).
+
+| Slot | Name | Effect (L5) | Engine encoding (2026-12-09) |
+|---|---|---|---|
+| S1 | Theoretical Advantage | Reduces enemy Defense by 25% | enemy Defense -25 %, all three classes (Estrella S1, field for field; a stat cut divides, Test E 2026-10-10) |
+| S2 | Pierce Caliber | Marksmen have a 50% chance of dealing 100% extra damage to targets with each attack and increase Marksman damage inflicted by 40% for 1 turn | one 50 % roll per Marksman attack; on a hit a skill packet worth 100 % of the attack (Viveca S2's row) and a second packet worth 40 % of it on the same roll, because the owner rule of 2026-10-01 makes a per-attack chance of more damage a direct-damage proc (Molly S2); averages 0.50 and 0.20. On a side with no Marksmen of her own it still rolls, and kills nothing, as Viveca S2 does. OPEN: the same rule has a per-attack skill whose text gives a duration last as written, and this skill's rows cannot hold a one-turn status (the army engine runs a friendly damage-dealt increase lasting one turn as a packet, as it runs Hendrik S3's row; its exceptions, a damage-taken row in the same skill or a hero it names, do not apply to this skill); such a status would also lift the first packet and carry no packet weight (`PATCH_NOTES.md` 2026-12-09) |
+| S3 | Trajectoids | Her Marksmen deal 60% increased damage to enemy Marksmen per 2 attacks | every 2nd Marksman strike (turns 2, 4, 6, ...): an extra skill packet worth 60 % of the attack that goes past the front to the enemy Marksmen only, while the normal attack still lands on the front (the engine's form for Wayne S2 and Cara S3, whose rows aim at one enemy class the same way); while no enemy Marksmen stand it still triggers on its turns and deals nothing; average 0.30. Never fires without Marksmen of her own. OPEN: the repository already holds this form to be unmeasured and probably too small for Cara S3 (another reading is a redirect of the whole attack at the stated bonus), and Eleanor S3 inherits that (`PATCH_NOTES.md` 2026-12-09, four open readings) |
+| Widget | Doom Patrol | Increases Rally Squad Lethality by 15% (the wiki's text drops the first letter: "leanor's ...") | Rally-only Lethality +15 %, all classes (Viveca widget, field for field) |
+
+Encoding: `wos_sim/loader.py` `_SUPPLEMENTAL_SKILL_ROWS` (Eleanor block: S1 3 rows, S2 2, S3 1, Widget 3).
+
+**Gen-17 packets in the army engine.** Packet sizes above are the text's. The army engine multiplies every hero damage
+packet by `TURN_PARAMS["K_skill"]` = 0.15 (engine-wide, still fitted), so Bertha S2's packet lands as 0.1875 of a Lancer
+strike, Eleanor S2's two as 0.15 and 0.06 of a Marksman strike, Eleanor S3's as 0.09. Stat rows and Bertha S3's two
+statuses are applied in full. Every hero is weighted this way; nothing is special to Gen-17.
+
 ---
 
 **Maintenance rule:** any new tooltip screenshot or Martin statement about a

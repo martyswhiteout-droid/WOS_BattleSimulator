@@ -3,7 +3,9 @@
 Skips cleanly when fastapi/uvicorn aren't installed (e.g. the engine env), so it
 never breaks test collection there — the other predictor tests are dep-free.
 """
+import json
 import unittest
+from pathlib import Path
 
 try:
     from fastapi.testclient import TestClient
@@ -200,6 +202,94 @@ class TestServer(unittest.TestCase):
         icon = client.get("/assets/troop_skills/Incandescent%20Field.png")
         self.assertEqual(icon.status_code, 200)
         self.assertTrue(icon.content.startswith(b"\x89PNG"))
+
+    def test_gen17_trio_runs_through_predict_battle_and_the_static_mount(self):
+        """Aiden / Bertha / Eleanor through the real HTTP layer and the real engine
+        (nothing stubbed): captains on both sides, the trio again as rally joiners."""
+        leads = {"Infantry": "Aiden", "Lancer": "Bertha", "Marksman": "Eleanor"}
+        formation = {"Infantry": 0.5, "Lancer": 0.2, "Marksman": 0.3}
+        own = {"role": "rally", "troops_total": 600_000, "formation": formation,
+               "lead_heroes": leads, "widgets_in_panel": False,
+               "joiners": ["Aiden", "Bertha", "Eleanor", "Bertha"]}
+        enemy = {"role": "garrison", "troops_total": 600_000, "formation": formation,
+                 "lead_heroes": leads, "widgets_in_panel": False}
+        kit = {   # hero -> (troop, icon folder, the three expedition skill names)
+            "Aiden": ("Infantry", "aiden", ("Starfire Wall", "Scarlet Brigade", "Rush")),
+            "Bertha": ("Lancer", "bertha", ("Dissection", "Vengeance", "Lethal Precision")),
+            "Eleanor": ("Marksman", "eleanor",
+                        ("Theoretical Advantage", "Pierce Caliber", "Trajectoids")),
+        }
+        # the exclusive-gear skill is bound to a role: Eleanor's to a rally,
+        # Aiden's and Bertha's to a garrison
+        widget_owners = {"own": {"Eleanor"}, "enemy": {"Aiden", "Bertha"}}
+        # the nine effect texts as the display cache holds them, read from the file itself
+        cache_path = (Path(__file__).resolve().parents[3] / "wos_sim" / "data" / "skill_display"
+                      / "hero_skills.json")
+        cached = json.loads(cache_path.read_text(encoding="utf-8"))["heroes"]
+        cached_effect = {hero: [next(s["effect"] for s in cached[hero]["skills"]
+                                     if s["slot"] == f"skill_{number}")
+                                for number in (1, 2, 3)]
+                         for hero in kit}
+
+        r = client.post("/api/predict", json={"own": own, "enemy": enemy, "n": 3, "seed": 7})
+        self.assertEqual(r.status_code, 200)
+        telemetry = r.json()["skill_telemetry"]
+        for which in ("own", "enemy"):
+            captains = {row["hero"]: row for row in telemetry[which]
+                        if row["role"] == "captain"}
+            self.assertEqual(set(captains), set(kit))
+            for hero, (troop, folder, names) in kit.items():
+                with self.subTest(side=which, hero=hero):
+                    self.assertEqual(captains[hero]["troop"], troop)
+                    by_slot = {s["slot"]: s for s in captains[hero]["skills"]
+                               if s["source"] == "hero"}
+                    for number, name in enumerate(names, start=1):
+                        skill = by_slot[f"skill_{number}"]
+                        self.assertEqual(skill["name"], name)
+                        self.assertEqual(
+                            skill["icon"], f"assets/hero_skills/{folder}/skill_{number}.png")
+                        self.assertTrue(skill["effect"].strip())
+                        self.assertNotIn("\ufffd", skill["effect"])
+                        # word for word the display cache's text (the server passes it on)
+                        self.assertEqual(skill["effect"], cached_effect[hero][number - 1])
+                    self.assertEqual("widget" in by_slot, hero in widget_owners[which])
+        joiners = [row for row in telemetry["own"] if row["role"] == "joiner"]
+        self.assertEqual([row["hero"] for row in joiners], own["joiners"])
+        for row in joiners:           # a joiner brings Skill 1 and nothing else
+            self.assertEqual([s["slot"] for s in row["skills"]], ["skill_1"])
+            self.assertEqual(row["skills"][0]["name"], kit[row["hero"]][2][0])
+        self.assertEqual([row for row in telemetry["enemy"] if row["role"] == "joiner"], [])
+
+        r = client.post("/api/battle", json={"own": own, "enemy": enemy, "seed": 7, "index": 0})
+        self.assertEqual(r.status_code, 200)
+        timeline = r.json()
+        self.assertGreaterEqual(len(timeline["turns"]), 2)
+        self.assertEqual(len(timeline["procs"]), len(timeline["turns"]))
+        icon_of = {name: f"assets/hero_skills/{folder}/skill_{number}.png"
+                   for _troop, folder, names in kit.values()
+                   for number, name in enumerate(names, start=1)}
+        fired = {}
+        for turn, procs in zip(timeline["turns"], timeline["procs"]):
+            for proc in procs:
+                if proc["name"] in icon_of:
+                    self.assertEqual(proc["icon"], icon_of[proc["name"]])
+                    fired.setdefault((proc["side"], proc["name"]), set()).add(turn)
+        # the every-2 skills fire on turn 2 for both sides and never on turn 1
+        for side in ("own", "enemy"):
+            for name in ("Rush", "Vengeance", "Trajectoids"):
+                with self.subTest(side=side, skill=name):
+                    self.assertIn(2, fired.get((side, name), set()))
+                    self.assertNotIn(1, fired.get((side, name), set()))
+
+        # the portraits and icons the page asks for are served by the same app
+        for hero, (_troop, folder, _names) in kit.items():
+            portrait = client.get(f"/avatars/{hero}.png")
+            self.assertEqual(portrait.status_code, 200)
+            self.assertTrue(portrait.content.startswith(b"\x89PNG"))
+            for number in (1, 2, 3):
+                icon = client.get(f"/assets/hero_skills/{folder}/skill_{number}.png")
+                self.assertEqual(icon.status_code, 200)
+                self.assertTrue(icon.content.startswith(b"\x89PNG"))
 
 
 if __name__ == "__main__":

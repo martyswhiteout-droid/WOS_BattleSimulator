@@ -29,10 +29,14 @@ AVATAR_DIR = ROOT / "prototype" / "avatars"
 AVATAR_MANIFEST = AVATAR_DIR / "manifest.json"
 FRONTEND_JS = ROOT / "prototype" / "assets" / "skill_display.js"
 TROOP_DISPLAY = DATA_DIR / "troop_skills.json"
-BASE_URL = "https://www.whiteoutsurvival.wiki/heroes/{slug}/"
+# The wiki moved its hero pages (seen 2026-12-09): the old
+# https://www.whiteoutsurvival.wiki/heroes/<slug>/ URLs redirect to
+# https://whiteoutsurvival.wiki/hero/<slug> with new markup
+# (<section data-hero-panel="expedition"> holding <article class="hero-skill-row">).
+# Every hero kept its slug in the move but one: see PAGE_SLUG_OVERRIDES.
+BASE_URL = "https://whiteoutsurvival.wiki/hero/{slug}"
 # Wiki typos in skill TITLES, corrected for display (in-game spelling). The
-# effect text stays wiki-verbatim; skill_source_audit keeps the wiki spelling
-# as its live-page anchor via _TITLE_ALIASES.
+# effect text stays wiki-verbatim.
 SKILL_NAME_FIXES = {
     ("Aisling", "skill_2"): "Rock Storm",   # wiki: "Rock Strom"
 }
@@ -44,6 +48,18 @@ SLUG_OVERRIDES = {
     "Seigel": "seigel-6",
     "Viveca": "viveca-2",
 }
+# A slug names the hero's page AND the hero's local icon folder
+# (prototype/assets/hero_skills/<slug>/). One page changed its slug in the
+# move: the old /heroes/gwen/ (Nora's page) redirects to /hero/norah, and
+# /hero/gwen answers 404 (seen 2026-12-10). Nora's icon folder keeps "gwen".
+PAGE_SLUG_OVERRIDES = {
+    "Nora": "norah",
+}
+# Inline markup has no width: "<strong>10%</strong>." reads "10%.". The wiki
+# wraps every level ladder in <strong><span>; replacing those tags with a
+# space, as every other tag is, left "10% ." in the captured text.
+_INLINE_TAG_RE = re.compile(
+    r"</?(?:a|abbr|b|big|em|font|i|mark|s|small|span|strong|sub|sup|u)\b[^>]*>", flags=re.IGNORECASE)
 
 
 def slugify(name: str) -> str:
@@ -54,8 +70,14 @@ def slugify(name: str) -> str:
     return slug
 
 
+def page_url(hero: str) -> str:
+    """The address of the hero's wiki page."""
+    return BASE_URL.format(slug=PAGE_SLUG_OVERRIDES.get(hero, slugify(hero)))
+
+
 def clean_text(raw: str) -> str:
     raw = re.sub(r"<br\s*/?>", " ", raw, flags=re.I)
+    raw = _INLINE_TAG_RE.sub("", raw)
     raw = re.sub(r"<[^>]+>", " ", raw)
     raw = html.unescape(raw)
     return re.sub(r"\s+", " ", raw).strip()
@@ -77,24 +99,32 @@ def fetch_bytes(url: str, *, retries: int = 2) -> bytes:
     raise RuntimeError(f"fetch failed for {url}: {last}")
 
 
-def extract_expedition_skills(page_html: str) -> list[dict]:
+def hero_panel(page_html: str, panel: str) -> str | None:
+    """Inner HTML of the page's <section data-hero-panel=PANEL> block
+    ("exploration", "expedition", "gear", "sources"), or None."""
     match = re.search(
-        r'<div class="tab-pane fade" id="expedition-skills"[^>]*>(.*?)'
-        r'<div class="tab-pane fade" id="special-skills"',
+        r'<section class="hero-data-panel" data-hero-panel="' + re.escape(panel)
+        + r'"[^>]*>(.*?)</section>',
         page_html,
         flags=re.S,
     )
-    if not match:
+    return match.group(1) if match else None
+
+
+# One skill row: icon, then a <div> with the <h3> title and the rich-text body.
+_SKILL_ROW_RE = re.compile(
+    r'<article class="hero-skill-row">\s*<img\s+src="([^"]*)"[^>]*>\s*'
+    r'<div>\s*<h3[^>]*>(.*?)</h3>\s*(.*?)</article>',
+    flags=re.DOTALL,
+)
+
+
+def extract_expedition_skills(page_html: str) -> list[dict]:
+    section = hero_panel(page_html, "expedition")
+    if section is None:
         return []
-    section = match.group(1)
     skills = []
-    for icon_url, name, effect in re.findall(
-        r'<img\s+src="([^"]*)"[^>]*>\s*</div>\s*'
-        r'<div class="col">\s*<h5[^>]*>(.*?)</h5>\s*'
-        r'<p[^>]*>(.*?)</p>',
-        section,
-        flags=re.S,
-    ):
+    for icon_url, name, effect in _SKILL_ROW_RE.findall(section):
         name_text = clean_text(name)
         if not icon_url or not name_text:
             continue
@@ -108,7 +138,10 @@ def extract_expedition_skills(page_html: str) -> list[dict]:
 
 
 def extract_profile_image(page_html: str) -> str | None:
-    match = re.search(r'<img\s+src="([^"]*)"[^>]*alt="post_image"', page_html)
+    match = re.search(
+        r'<div class="hero-detail-portrait">\s*<img\s+src="([^"]*)"', page_html)
+    if not match:  # the social-card image is the same portrait
+        match = re.search(r'<meta property="og:image" content="([^"]*)"', page_html)
     return html.unescape(match.group(1)) if match else None
 
 
@@ -138,7 +171,7 @@ def update_avatar_manifest(hero: str, generation, troop: str, filename: str,
 
 def fetch_hero(hero: str, meta: dict) -> tuple[dict | None, str | None]:
     slug = slugify(hero)
-    url = BASE_URL.format(slug=slug)
+    url = page_url(hero)
     try:
         page = fetch_bytes(url).decode("utf-8", "replace")
     except RuntimeError as exc:
@@ -179,7 +212,7 @@ def fetch_hero(hero: str, meta: dict) -> tuple[dict | None, str | None]:
 
 def _empty_output() -> dict:
     return {
-        "source": "https://www.whiteoutsurvival.wiki/heroes/",
+        "source": "https://whiteoutsurvival.wiki/hero/",
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "level_assumption": "All expedition skills are treated as level 5 / max; effect text keeps the wiki's full level ladder.",
         "heroes": {},

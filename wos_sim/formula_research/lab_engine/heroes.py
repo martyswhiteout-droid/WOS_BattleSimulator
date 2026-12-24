@@ -240,7 +240,9 @@ NORMAL_CHANNEL_ROWS = {
 #:     not lift each other (ASSUMED: each is its own instance; no battle has two).
 #: (hero, slot) -> (status of the membership, evidence).  `MEASURED_LIFTS` labels the lifts a battle read.  NOT
 #: members (same words, another form): Blanchette S3 / Cara S3 / Wayne S2 ("X % extra damage to enemy Lancers and
-#: Y % to enemy Marksmen every 2 strikes": target-class bonuses, the catalog's per-target rows); Ligeia S3
+#: Y % to enemy Marksmen every 2 strikes": target-class bonuses, the catalog's per-target rows) and, in other words,
+#: Eleanor S3 (Gen-17, 2026-12-09: "X % increased damage to enemy Marksmen per 2 attacks", left as the catalog codes
+#: it; where its damage lands, and at what size, is OPEN: PATCH_NOTES 2026-12-09); Ligeia S3
 #: ("increasing Marksmen's damage by X % against the target", a NORMAL-channel row, NORMAL_CHANNEL_ROWS); Magnus S3
 #: ("boosting friendly Marksmen damage by X %"); Cara S2 / Reina S1 ("normal attack damage": normal-only, MEASURED
 #: for Reina, NORMAL_ONLY_MEASURED).  The catalog sweep in test_lab_engine_extra_damage.py fails on a new text of
@@ -558,6 +560,16 @@ TARGET_DT_ROWS = {
     ("ursar", "skill_3"): {"kind": "timed", "status": "ADOPTED",
                            "text": "'increase damage received by targets by 5/10/15/20/25 % for 1 turn'",
                            "note": "the struck target, both channels, its fire turn: as coded"},
+    ("bertha", "skill_3"): {"kind": "timed", "status": "ADOPTED",
+                            "text": "'inflict Weakness for 1 turn. Weakened targets take 5/10/15/20/25 % increased "
+                                    "damage' (Gen-17, added 2026-12-09)",
+                            "note": "the struck target, both channels, its fire turn (every Lancer strike): as coded. "
+                                    "The skill's own '12/24/36/48/60 % bonus damage per attack' row is read as coded too: "
+                                    "the Lancers' damage-dealt pile on both channels on every Lancer attack, as Ahmose "
+                                    "S3's 'damage per attack' row. Its words are nearer Rufus S2's 'extra damage for each "
+                                    "attack' (FAMILY 3, the extra-damage pile): which pile is OPEN, no Gen-17 report. "
+                                    "wosheroes.com (read 2026-12-09) labels the row 'Extra Damage Up 12..60 %', as it "
+                                    "labels Ahmose S3's and Dominic S2's; Rufus S2's is 'Damage Up 12..60 %'"},
     ("dominic", "skill_2"): {"kind": "timed", "status": "ADOPTED", "retag": True,
                              "text": "'Poisoned targets receive 5/10/15/20/25 % more damage for 1 turn'",
                              "note": "the catalog tags the row Normal: read on both channels"},
@@ -707,6 +719,16 @@ WORDING_LEFT = {
     ("hector", "skill_3"): (5, "'a 25% chance of dealing 120..200 % damage on attack': not 'an extra attack'; a chance "
                                "packet as coded"),
     ("sonya", "skill_3"): (5, "'Her Lancers deal 50..250 % damage every 5 turns and stun the target': a packet as coded"),
+    # Gen-17 (2026-12-09): two near misses of FAMILY 3, left as the catalog codes them (no Gen-17 report read)
+    ("bertha", "skill_2"): (3, ("'empowers every 2nd Lancer attack, increasing its damage by 25..125 %': the every-N "
+                               "own-event meaning without the family's words ('extra / additional / more damage'); a "
+                               "packet of its own as coded (Ursar S3's catalog row), pile membership OPEN")),
+    ("eleanor", "skill_2"): (3, ("'a 50% chance of dealing 20..100 % extra damage to targets with each attack': a chance "
+                                "burst (Viveca S2's form), not the 'every N' form; a packet as coded. Its second clause, "
+                                "'increasing Marksman damage inflicted by 8..40 % for 1 turn', is FAMILY 2's meaning in "
+                                "other words on the same per-attack roll: Molly S2's direct-damage proc (the owner rule "
+                                "of 2026-10-01, GAME_RULES s.3), a packet as coded; a one-turn status instead is OPEN (the "
+                                "same rule has a per-attack skill whose text gives a duration last as written)")),
 }
 
 #: CLASS-TIED SKILLS (2026-10-11; ENGINE_REBUILD/LAB_FINDINGS_REGISTER_2026-10.md row 22): a non-passive skill whose trigger

@@ -3,6 +3,10 @@
 "generation": 4,
 "troop": "Infantry"
 },
+"Aiden": {
+"generation": 17,
+"troop": "Infantry"
+},
 "Aisling": {
 "generation": 16,
 "troop": "Marksman"
@@ -14,6 +18,10 @@
 "Bahiti": {
 "generation": "SR",
 "troop": "Marksman"
+},
+"Bertha": {
+"generation": 17,
+"troop": "Lancer"
 },
 "Blanchette": {
 "generation": 10,
@@ -34,6 +42,10 @@
 "Edith": {
 "generation": 7,
 "troop": "Infantry"
+},
+"Eleanor": {
+"generation": 17,
+"troop": "Marksman"
 },
 "Eleonora": {
 "generation": 11,

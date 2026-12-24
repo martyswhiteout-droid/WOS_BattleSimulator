@@ -1003,13 +1003,15 @@ aggregation formula. Module wos_sim/hero_stats.py.
 
 - A LEAD hero's four stat values depend ONLY on its GENERATION (not the hero or
   class). Exact per-gen table (x100 = %; Attack==Defense, Lethality==Health):
+  g17 (23.0184, 5.75; wiki hero page, PROVISIONAL pending a captured Gen-17
+  stat panel, 2026-12-09)
   g16 (21.317, 5.325; wiki hero page, PROVISIONAL pending a captured Gen-16
   stat panel, 2026-09-28) g15 (19.6156, 4.9; wiki-sourced, later confirmed by
   a panel capture) g14 (17.9143, 4.475) g13 (16.2129, 4.05) g12 (14.5116,
   3.625) g11 (12.8102, 3.23) g10 (11.1088, 2.775) g9 (9.4075, 2.32) g8
   (7.8062, 1.93) g7 (6.5052, 1.605) g6 (5.4043, 1.335) g5 (4.4435, 1.11) g4
   (3.7029, 0.925) g3 (2.9023, 0.7) g2 (2.4019, 0.6) g1 (2.0016, 0.5). Verified
-  EXACT for gen 2-14 vs every workbook hero; gen 15-16 have no workbook row
+  EXACT for gen 2-14 vs every workbook hero; gen 15-17 have no workbook row
   (supplemental wiki values -- wos_sim/hero_stats.py GEN_STAT / loader.py
   _SUPPLEMENTAL_HEROES); gen 1 is a mixed SR/legacy bucket (joiner-only, never
   leads).

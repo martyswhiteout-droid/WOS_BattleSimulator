@@ -4,6 +4,19 @@
 > (2) the fitted TURN_PARAMS it locks are now subject to the no-fudge rule (`ENGINE_CHANGE_CHECKLIST.md`,
 > 07-09) and the km fudge was removed at HEAD (`036e4ed`) — current param ground truth is the CODE, not this doc.
 
+> **2026-12-10 (Gen-17 hero add, independent QA gate — `docs/GEN17_QA_GATE.md`):** Aiden, Bertha and Eleanor were added
+> as data only (34 skill rows, one stat block). No engine code changed, the lab back-test output is identical to the commit
+> before, and the CONDITIONAL verdict below is unchanged. Two older points of the army engine were met while the rows were
+> checked and are NOT changed (`PATCH_NOTES.md`, entry of 2026-12-09). A defect: Dominic S2's "+60 % damage dealt per
+> attack" row is never applied (`pvp_turn_engine._row_active_for_effect` skips a modifier row whose duration unit is Attacks
+> or Strikes). And a lab rule the army engine does not apply, as `LAB_FINDINGS_REGISTER_2026-10.md` row 22 already records:
+> on a side without the hero's troop class a chance skill with a damage packet of its own is still counted and shown in the
+> replay while it kills nothing (Viveca S2, and so Eleanor S2). A turn-cadenced buff with no packet of its own goes on
+> there too, as that row has it, MEASURED on Gordon S2 (and so Aiden S3); the lab engine reads a chance buff the same way
+> (`lab_engine.heroes.tied_classes`: Gisela S2, and so Aiden S1), though the reports measured only the turn-cadenced case.
+> Four Gen-17 readings are open and unmeasured (Bertha S2, Bertha S3, Eleanor S2, Eleanor S3), and every hero damage
+> packet still carries the fitted `K_skill` 0.15.
+
 > **2026-09-28 (Gen-16 hero add, independent QA gate — `docs/GEN16_QA_GATE.md`):** the gate found a pre-existing engine
 > defect: `pvp_turn_engine._add_active_effect` keeps the FIRST firing's start when a window refreshes; skills whose cadence
 > equals their duration (Ursar S2, Vulcanus S3, Rufus S2, Dominic S2, Elif S3, Ahmose S3, Logan S1) are dark after their first

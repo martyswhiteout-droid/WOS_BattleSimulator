@@ -1,5 +1,32 @@
 [
   {
+    "hero": "Aiden",
+    "troop_type": "Infantry",
+    "generation": "17",
+    "file": "Aiden.png",
+    "source_media": "https://gof-global-wiki.s3.amazonaws.com/wp-content/uploads/2026/07/hero_headpic_50062.png",
+    "sha1": "15b8902ccaad3f45f4e23dfd1a019dda8e2dc3e7",
+    "bytes": 206474
+  },
+  {
+    "hero": "Bertha",
+    "troop_type": "Lancer",
+    "generation": "17",
+    "file": "Bertha.png",
+    "source_media": "https://gof-global-wiki.s3.amazonaws.com/wp-content/uploads/2026/07/hero_headpic_50063.png",
+    "sha1": "2be477f2d8d5a748e5e62b8ef01e70105b09eb6d",
+    "bytes": 211171
+  },
+  {
+    "hero": "Eleanor",
+    "troop_type": "Marksman",
+    "generation": "17",
+    "file": "Eleanor.png",
+    "source_media": "https://gof-global-wiki.s3.amazonaws.com/wp-content/uploads/2026/07/hero_headpic_50064.png",
+    "sha1": "9c22b2747dcb5b0e52792048c46cd38c56a41471",
+    "bytes": 211097
+  },
+  {
     "hero": "Aisling",
     "troop_type": "Marksman",
     "generation": "16",

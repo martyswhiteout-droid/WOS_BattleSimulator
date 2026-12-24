@@ -299,7 +299,7 @@ def load_hero_profiles(path: Path = WORKBOOK_PATH,
         profiles.setdefault(
             name,
             HeroProfile(name=name, troop_type=troop, generation=gen,
-                        notes="Supplemental Gen-15 profile from official wiki.",
+                        notes=f"Supplemental Gen-{gen} profile from official wiki.",
                         avatar_path=None),
         )
     (avatar_dir / "manifest.json").write_text(json.dumps(manifest, indent=2))
@@ -345,6 +345,24 @@ _SUPPLEMENTAL_HEROES = {
         "16",
         {StatType.ATTACK: 21.317, StatType.DEFENSE: 21.317,
          StatType.LETHALITY: 5.325, StatType.HEALTH: 5.325},
+    ),
+    "Aiden": (
+        TroopType.INFANTRY,
+        "17",
+        {StatType.ATTACK: 23.0184, StatType.DEFENSE: 23.0184,
+         StatType.LETHALITY: 5.75, StatType.HEALTH: 5.75},
+    ),
+    "Bertha": (
+        TroopType.LANCER,
+        "17",
+        {StatType.ATTACK: 23.0184, StatType.DEFENSE: 23.0184,
+         StatType.LETHALITY: 5.75, StatType.HEALTH: 5.75},
+    ),
+    "Eleanor": (
+        TroopType.MARKSMAN,
+        "17",
+        {StatType.ATTACK: 23.0184, StatType.DEFENSE: 23.0184,
+         StatType.LETHALITY: 5.75, StatType.HEALTH: 5.75},
     ),
 }
 _SUPPLEMENTAL_SKILL_ROWS = [
@@ -534,6 +552,232 @@ _SUPPLEMENTAL_SKILL_ROWS = [
         ("Aisling", "Widget", "Garrison", "Friend", troop, "Defense", None,
          0.15, "Stats-based", None, None, None, None, None, None, "Both",
          None, "Defensive")
+        for troop in ("Infantry", "Lancer", "Marksman")
+    ],
+    # ------------------------------------------------------------------
+    # Generation 17 (2026-12-09) - wiki whiteoutsurvival.wiki/hero/<name>.
+    # The Gen-17 effect texts quoted below are the wiki's words and figures
+    # (level ladder kept, the engine takes the level-5 value; apostrophes
+    # straight); quotes of older skills may shorten their ladders.
+    # Every row follows an existing, engine-exercised encoding, named in
+    # its comment. The older skill's words are not always the new text's;
+    # four readings are OPEN and their comments say so (PATCH_NOTES
+    # 2026-12-09).
+    # Sizes are the text's. The army engine multiplies every hero damage
+    # PACKET by TURN_PARAMS["K_skill"] (0.15 today: engine-wide, fitted, not
+    # measured - pvp_turn_engine.TURN_PARAMS), so Bertha S2's 125% packet
+    # lands there as 0.1875 of a Lancer strike, Eleanor S2's as 0.15 and 0.06
+    # of a Marksman strike, Eleanor S3's as 0.09; stat rows and the damage-
+    # dealt / damage-taken statuses (Bertha S3) are applied in full.
+    # ------------------------------------------------------------------
+    # Aiden (Gen-17 Infantry) - wiki whiteoutsurvival.wiki/hero/aiden
+    # S1 "Starfire Wall": "Infantry under Aiden's command have a 40% chance to
+    # activate a protective energy field, increasing troops' Defense by
+    # 10% / 20% / 30% / 40% / 50% for 1 turn."
+    # The text says "troops'" where Gisela's says "all Troops'"; the catalog
+    # stores "troops'" without "all" on all three classes (Elif S2, Wu Ming
+    # S3), and Aiden S2's rows do the same.
+    # Field-for-field Gisela S2 ("Infantry under Gisela's command have a 40%
+    # chance of increasing all Troops' Defense by 10..50% for 1 turn"): one
+    # 40% roll per turn, +50% Defense on all three classes for that turn;
+    # average 0.40 x 0.50 = 0.20. The army engine keeps rolling while any of
+    # the side's troops stand, the Infantry or not, as it does for Gisela S2
+    # (pvp_turn_engine._skill_is_alive). The lab register's row 22 has a buff
+    # with no packet of its own not tied to its class: MEASURED on a turn-
+    # cadenced buff (Gordon S2 fires with no Lancers deployed), and the lab
+    # engine reads a chance buff the same way (heroes.tied_classes).
+    *[
+        ("Aiden", "Skill 1", "All", "Friend", troop, "Defense", None, 0.20,
+         "Chance-based", 0.40, 0.50, None, None, None, None, "Both", None,
+         "Defensive")
+        for troop in ("Infantry", "Lancer", "Marksman")
+    ],
+    # S2 "Scarlet Brigade": "Adapted versions of Aiden's arm technology increase
+    # troops' Attack by 3% / 6% / 9% / 12% / 15% and Defense by
+    # 2% / 4% / 6% / 8% / 10%." Passive stat rows (Estrella S2 pattern).
+    *[
+        ("Aiden", "Skill 2", "All", "Friend", troop, "Attack", None, 0.15,
+         "Stats-based", None, None, None, None, None, None, "Both", None,
+         "Offensive")
+        for troop in ("Infantry", "Lancer", "Marksman")
+    ],
+    *[
+        ("Aiden", "Skill 2", "All", "Friend", troop, "Defense", None, 0.10,
+         "Stats-based", None, None, None, None, None, None, "Both", None,
+         "Defensive")
+        for troop in ("Infantry", "Lancer", "Marksman")
+    ],
+    # S3 "Rush": "The fires of battle call out to Aiden through the fog of war.
+    # Every 2 turns, Aiden increases all troops' Attack by 10% / 20% / 30% /
+    # 40% / 50% for 1 turn."
+    # Cadence stated: every 2 turns, first fire on turn 2 (the house rule Ursar
+    # S2 follows), +50% Attack for 1 turn on all three classes; average
+    # 0.50 x 1 / 2 = 0.25. Hendrik S2's form ("every 4 turns, increasing
+    # their Defense by 6..30% for 2 turns": a stat buff for all troops on a
+    # TURN cadence), with this text's stat, cadence and duration.
+    *[
+        ("Aiden", "Skill 3", "All", "Friend", troop, "Attack", None, 0.25,
+         "Turn-based", 1.0, 0.50, 2.0, "Turns", 1.0, "Turns", "Both", None,
+         "Offensive")
+        for troop in ("Infantry", "Lancer", "Marksman")
+    ],
+    # Widget "Burning Fist" / "Guardians of Iron": "Guardians of Iron :
+    # Aiden's resolve boosts Defender troops' Attack by 15%." Garrison-only
+    # (Estrella widget pattern).
+    *[
+        ("Aiden", "Widget", "Garrison", "Friend", troop, "Attack", None, 0.15,
+         "Stats-based", None, None, None, None, None, None, "Both", None,
+         "Offensive")
+        for troop in ("Infantry", "Lancer", "Marksman")
+    ],
+    # Bertha (Gen-17 Lancer) - wiki whiteoutsurvival.wiki/hero/bertha
+    # S1 "Dissection": "A surgeon in medicine and enemy vulnerability, Bertha's
+    # sense for weakness increases friendly Squad Lethality by 5% / 10% / 15% /
+    # 20% / 25%." The squad = all three classes (Hank S1 pattern).
+    *[
+        ("Bertha", "Skill 1", "All", "Friend", troop, "Lethality", None, 0.25,
+         "Stats-based", None, None, None, None, None, None, "Both", None,
+         "Offensive")
+        for troop in ("Infantry", "Lancer", "Marksman")
+    ],
+    # S2 "Vengeance": "Bertha's hatred for humanity's enemies empowers every 2nd
+    # Lancer attack, increasing its damage by 25% / 50% / 75% / 100% / 125% and
+    # granting Marksmen 6% / 12% / 18% / 24% / 30% Attack for 1 turn."
+    # Every 2nd Lancer strike (Ursar S3 pattern): the increase is a skill
+    # packet worth 125% of that attack; the same strike grants the Marksmen
+    # +30% Attack for 1 turn (Sonya S2's Attack rows: a stat buff on a STRIKE
+    # cadence lasting one turn; a guaranteed skill, so the status is side-wide
+    # and reaches the Marksmen). Neither fires without Lancers (the strike
+    # counter is theirs). Averages 1.25 / 2 = 0.625 and 0.30 x 1 / 2.
+    # UNMEASURED and OPEN (PATCH_NOTES 2026-12-09, four readings): read word
+    # for word, the text lifts that attack itself at full weight (2.25
+    # strikes, not 1.1875), as lab_engine.heroes.NORMAL_CHANNEL_ROWS reads
+    # Ligeia S3's and Sonya S2's damage raised every 2 attacks.
+    ("Bertha", "Skill 2", "All", "Friend", "Lancer", "Damage Dealt", None,
+     0.625, "Turn-based", 1.0, 1.25, 2.0, "Strikes", 1.0, "Turns", "Skills",
+     None, "Damage Dealt"),
+    ("Bertha", "Skill 2", "All", "Friend", "Marksman", "Attack", None, 0.15,
+     "Turn-based", 1.0, 0.30, 2.0, "Strikes", 1.0, "Turns", "Both", None,
+     "Offensive"),
+    # S3 "Lethal Precision": "Bertha's knowledge of the human body lets her
+    # Lancers deal 12% / 24% / 36% / 48% / 60% bonus damage per attack and
+    # inflict Weakness for 1 turn. Weakened targets take 5% / 10% / 15% / 20% /
+    # 25% increased damage."
+    # The game's template of +12..60% per attack with the target taking
+    # +5..25% for 1 turn (Ahmose S3, Dominic S2, Rufus S2), coded as the one
+    # of its three army-engine rows that works as a damage-dealt increase,
+    # Ahmose S3 ("increasing his infantries' damage per attack by 12..60%
+    # and the target's damage taken by 5..25% for 1 turn"; Dominic S2's row
+    # is never applied, Rufus S2's is an Attack row):
+    # * the bonus is a damage-dealt increase on the Lancers on every Lancer
+    #   strike's turn, lasting 1 TURN, channel "Both" - not a packet (paired
+    #   with the curse and under 100%: _row_is_direct_damage_for_skill). Both
+    #   channels because a damage-dealt increase reaches the bursts (MEASURED,
+    #   GAME_RULES s.6v verdict of 2026-10-07/08; Dominic S1 M03), so it lifts
+    #   S2's every-2nd-attack packet as it lifts the normal attack (x1.60 each,
+    #   x2.00 against the weakened front), the way Aisling S2 lifts her S3
+    #   burst (MEASURED x1.30 on two instruments: lab_engine.heroes
+    #   NORMAL_CHANNEL_ROWS). Dominic S2's own row ("Normal", lasting "1
+    #   Attacks") is NOT the model: the army engine never applies a modifier
+    #   row whose duration unit is Attacks or Strikes
+    #   (pvp_turn_engine._row_active_for_effect), so his +60% is inert there
+    #   (pre-existing; lab_engine.heroes.DAMAGE_DEALT_REREAD re-reads it on
+    #   both channels; PATCH_NOTES 2026-12-09).
+    # * the Weakness is a damage-taken increase on the struck target for 1
+    #   turn, applied to the enemy front on the strike's turn as Ursar S3's
+    #   is, channel "Both": a target's damage-taken increase multiplies bursts
+    #   too (MEASURED on Gwen S1's, G02 / G03, GAME_RULES s.6v).
+    # UNMEASURED and OPEN (no Gen-17 report; PATCH_NOTES 2026-12-09, four
+    # readings): the sizes are the text's, the form the template's.
+    ("Bertha", "Skill 3", "All", "Friend", "Lancer", "Damage Dealt", None,
+     0.60, "Turn-based", 1.0, 0.60, 1.0, "Strikes", 1.0, "Turns", "Both",
+     None, "Damage Dealt"),
+    ("Bertha", "Skill 3", "All", "Foe", "Target", "Damage Taken", "Target",
+     0.25, "Turn-based", 1.0, 0.25, 1.0, "Strikes", 1.0, "Turns", "Both",
+     None, "Damage Taken"),
+    # Widget "Adjudicator" / "Antibodies": "Bertha plans her City defense like
+    # an immune system to great effect, increasing Defender Troops' Lethality
+    # by 15%." Garrison-only (Seigel widget pattern).
+    *[
+        ("Bertha", "Widget", "Garrison", "Friend", troop, "Lethality", None,
+         0.15, "Stats-based", None, None, None, None, None, None, "Both",
+         None, "Offensive")
+        for troop in ("Infantry", "Lancer", "Marksman")
+    ],
+    # Eleanor (Gen-17 Marksman) - wiki whiteoutsurvival.wiki/hero/eleanor
+    # S1 "Theoretical Advantage": "Eleanor's talent for deducing enemy
+    # objectives reduces enemy Defense by 5% / 10% / 15% / 20% / 25%."
+    # Enemy stat cut on all three classes (Estrella S1 pattern; a stat cut
+    # divides, Test E 2026-10-10).
+    *[
+        ("Eleanor", "Skill 1", "All", "Foe", troop, "Defense", None, -0.25,
+         "Stats-based", None, None, None, None, None, None, "Both", None,
+         "Defensive")
+        for troop in ("Infantry", "Lancer", "Marksman")
+    ],
+    # S2 "Pierce Caliber": "Eleanor's detective skills are second only to her
+    # aim, giving Marksmen a 50% chance of dealing 20% / 40% / 60% / 80% / 100%
+    # extra damage to targets with each attack and increasing Marksman damage
+    # inflicted by 8% / 16% / 24% / 32% / 40% for 1 turn."
+    # Chance proc on the Marksmen's attack (Viveca S2's "Attacks have a 20%
+    # chance to deal 20..100% extra damage"): one 50% roll per Marksman
+    # attack; on a hit a skill packet worth 100% of the attack, and the +40%
+    # Marksman damage of that turn as a second packet worth 40% of the attack
+    # on the same roll, because the owner rule of 2026-10-01 (GAME_RULES
+    # s.3) makes a per-attack chance of more damage a direct-damage proc
+    # (Molly S2's "a 50% chance of increasing damage dealt by + 10..50%"). The
+    # same rule has a per-attack skill whose text GIVES a duration last as
+    # written (its examples say "for 2 turns"), and this clause gives one
+    # turn; this skill's rows cannot hold that. The army engine runs a
+    # friendly damage-dealt increase lasting one turn as a packet
+    # (pvp_turn_engine._row_is_direct_damage: Hendrik S3's row, with this
+    # row's side, class, channel, 0.40 and one-turn duration, runs so on that
+    # count alone) unless a damage-taken row stands in the skill, the row's
+    # per-trigger value (its stored value when it has none) is under 100%
+    # and it is not on the Skills channel (Bertha S3), or the hero is named
+    # in _row_is_direct_damage_for_skill (Renee S2 / S3, Lynn S1).
+    # At face value a proc turn deals 1 + 1.00 + 0.40 of the attack; the
+    # second packet does not lift the first (a status would: 2.00 x 1.40).
+    # Which of the two the game does is UNMEASURED (OPEN, PATCH_NOTES
+    # 2026-12-09). Averages 0.50 and 0.20.
+    ("Eleanor", "Skill 2", "All", "Friend", "Marksman", "Damage Dealt", None,
+     0.50, "Chance-based", 0.50, 1.0, None, None, None, None, "Skills", None,
+     "Damage Dealt"),
+    ("Eleanor", "Skill 2", "All", "Friend", "Marksman", "Damage Dealt", None,
+     0.20, "Chance-based", 0.50, 0.40, None, None, 1.0, "Turns", "Both", None,
+     "Damage Dealt"),
+    # S3 "Trajectoids": "Eleanor's instinct for ballistics allows her to quickly
+    # pinpoint enemy Marksmen, allowing her Marksmen to deal 12% / 24% / 36% /
+    # 48% / 60% increased damage to enemy Marksmen per 2 attacks."
+    # The army engine's standing form for damage "to enemy <class>" on an
+    # attack cadence (Wayne S2: "On every other attack, his Marksmen deal ...
+    # extra damage to enemy Lancer and ... extra damage to enemy Marksmen";
+    # Cara S3 the same "every two attacks"): on every 2nd Marksman strike an
+    # extra skill packet goes past the front to the enemy Marksmen
+    # (specific_target), worth 60% of the attack; average 0.30. The normal
+    # attack still lands on the front. While no enemy Marksmen stand the skill
+    # still triggers on its turns and the packet is empty. "Per 2 attacks" is
+    # read as the game's "every 2 attacks" (Ursar S3).
+    # The label fields are written as the newer rows write them (Ursar S3's
+    # packet row: "Turn-based", the average, lasting "1 Turns") where Wayne's
+    # and Cara's rows say "Stats-based", the per-trigger value and "1
+    # Attacks"; written their way, none of Eleanor's 156 comparison battles
+    # changes (PATCH_NOTES 2026-12-09, mutation check).
+    # UNMEASURED and OPEN (PATCH_NOTES 2026-12-09, four readings): the
+    # repository already holds this form to be probably too small for Cara S3
+    # (ENGINE_HANDOFF_winprob_surface_what_varies.md, addendum of 2026-09-10:
+    # a redirect of the whole attack at the stated bonus; STAGE8R_DESIGN.md
+    # row A10 "unmeasured; keep, flagged"). Eleanor S3 inherits that.
+    ("Eleanor", "Skill 3", "All", "Friend", "Marksman", "Damage Dealt",
+     "Marksman", 0.30, "Turn-based", 1.0, 0.60, 2.0, "Strikes", 1.0, "Turns",
+     "Skills", None, "Damage Dealt"),
+    # Widget "The Warden" / "Doom Patrol": "[E]leanor's deft combination of
+    # ambush, arms, and analysis increases Rally Squad Lethality by 15%." (the
+    # wiki text starts "leanor's"). Rally-only (Viveca widget pattern).
+    *[
+        ("Eleanor", "Widget", "Rally", "Friend", troop, "Lethality", None,
+         0.15, "Stats-based", None, None, None, None, None, None, "Both",
+         None, "Offensive")
         for troop in ("Infantry", "Lancer", "Marksman")
     ],
 ]

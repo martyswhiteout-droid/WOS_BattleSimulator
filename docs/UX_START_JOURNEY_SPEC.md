@@ -175,8 +175,8 @@ while a run is in flight (observe the attribute; do not fork run logic).
 
 One row at the top of the captain hero block, inside the existing `.duo` grid:
 me cell = `<label class="gen-pick">Generation <select id="genMe"></select></label>`,
-centre label = **Captain heroes**, foe cell mirrors with `#genFoe`. Options: `Gen 16`
-… `Gen 1` (derived from `ROSTER`, newest first — 2026-09-28: now includes Gen 16)
+centre label = **Captain heroes**, foe cell mirrors with `#genFoe`. Options: `Gen 17`
+… `Gen 1` (derived from `ROSTER`, newest first — 2026-09-28: includes Gen 16; 2026-12-09: now includes Gen 17)
 plus a disabled, hidden-from-list `Mixed` state shown only when the three captains
 do not share a generation.
 Change → for each class I/L/M call the existing picker's `setHero(name)` with the

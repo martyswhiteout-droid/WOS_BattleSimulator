@@ -2,13 +2,13 @@
  "version": 1,
  "algorithm": "phash",
  "hash_bits": 64,
- "built": "2026-09-28",
+ "built": "2026-12-09",
  "roots": [
   "prototype/avatars",
   "prototype/assets",
   "wos_sim/data/avatars"
  ],
- "image_count": 367,
+ "image_count": 379,
  "unreadable": [],
  "entries": [
   {
@@ -18,6 +18,10 @@
   {
    "hash": "e9a123fd82daa24e",
    "source": "avatars/Ahmose.png"
+  },
+  {
+   "hash": "ed82d23dd236c94a",
+   "source": "avatars/Aiden.png"
   },
   {
    "hash": "8ac8707b852ceea7",
@@ -34,6 +38,10 @@
   {
    "hash": "f0056d7ba647d322",
    "source": "avatars/Bahiti.png"
+  },
+  {
+   "hash": "cf16f2b1c1c9cd88",
+   "source": "avatars/Bertha.png"
   },
   {
    "hash": "b8d4a5d36f84d246",
@@ -66,6 +74,10 @@
   {
    "hash": "e2fca297689b09d1",
    "source": "avatars/Edith.png"
+  },
+  {
+   "hash": "f96bf46a84e15883",
+   "source": "avatars/Eleanor.png"
   },
   {
    "hash": "ecb00a53c99e74cd",
@@ -340,6 +352,18 @@
    "source": "assets/hero_skills/ahmose/skill_3.png"
   },
   {
+   "hash": "952f4cd031cb9795",
+   "source": "assets/hero_skills/aiden/skill_1.png"
+  },
+  {
+   "hash": "c09f1d61d3d147c6",
+   "source": "assets/hero_skills/aiden/skill_2.png"
+  },
+  {
+   "hash": "c598076b139667d9",
+   "source": "assets/hero_skills/aiden/skill_3.png"
+  },
+  {
    "hash": "9569469643847fd3",
    "source": "assets/hero_skills/aisling/skill_1.png"
   },
@@ -370,6 +394,18 @@
   {
    "hash": "c46d49b373c81e93",
    "source": "assets/hero_skills/bahiti/skill_2.png"
+  },
+  {
+   "hash": "c13d15c21bcb4ec7",
+   "source": "assets/hero_skills/bertha/skill_1.png"
+  },
+  {
+   "hash": "f5bac1e196b44a94",
+   "source": "assets/hero_skills/bertha/skill_2.png"
+  },
+  {
+   "hash": "cdc8343dd3946d98",
+   "source": "assets/hero_skills/bertha/skill_3.png"
   },
   {
    "hash": "ddcd063dc0924bcd",
@@ -430,6 +466,18 @@
   {
    "hash": "cdb63c19c0e54b96",
    "source": "assets/hero_skills/edith/skill_3.png"
+  },
+  {
+   "hash": "aedc5961c1719696",
+   "source": "assets/hero_skills/eleanor/skill_1.png"
+  },
+  {
+   "hash": "8fc5613294cd8f95",
+   "source": "assets/hero_skills/eleanor/skill_2.png"
+  },
+  {
+   "hash": "9f956078c467cbc4",
+   "source": "assets/hero_skills/eleanor/skill_3.png"
   },
   {
    "hash": "d1cb34b5439536c3",
@@ -1037,7 +1085,7 @@
   },
   {
    "hash": "bf8ade70e2c5a908",
-   "source": "assets/troop_skills/crystal_lance.png"
+   "source": "assets/troop_skills/Crystal_lance.png"
   },
   {
    "hash": "8885175ede7aba28",
@@ -1061,7 +1109,7 @@
   },
   {
    "hash": "bf8ade70e2c5a908",
-   "source": "assets/troop_skills/volley.png"
+   "source": "assets/troop_skills/Volley.png"
   },
   {
    "hash": "c4713b666c6e6499",

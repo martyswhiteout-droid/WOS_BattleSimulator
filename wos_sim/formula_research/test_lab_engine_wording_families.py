@@ -55,6 +55,7 @@ F1 = tuple(re.compile(p, re.I) for p in (
     r"(?:increas\w*|amplif\w*)\s+(?:\S+\s+){0,2}damage received",  # Ursar S3, Ligeia S2
     r"(?:receive|take)\s+\S+\s+more damage",                      # Dominic S2, Xura S2
     r"extra damage to the next attack",                           # Gwen S2
+    r"targets take\s+(?:\S+\s+){1,9}increased damage",            # Bertha S3 (Gen-17: the ladder is spaced)
 ))
 #: FAMILY 2: "increasing ... damage dealt by" (and Hank S2's "the damage dealt by ... is increased")
 F2 = tuple(re.compile(p, re.I) for p in (

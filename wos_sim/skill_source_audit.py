@@ -22,12 +22,25 @@ from wos_sim.troop_catalog import TROOP_SKILL_CATALOG
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_REPORT = ROOT / "ENGINE_REBUILD" / "SKILL_SOURCE_AUDIT.md"
-WIKI_BASE = "https://www.whiteoutsurvival.wiki/heroes"
+# hero pages moved to https://whiteoutsurvival.wiki/hero/<slug> (2026-12-09);
+# the old /heroes/<slug>/ addresses redirect there.
+WIKI_BASE = "https://whiteoutsurvival.wiki/hero"
+# pages whose slug is not the hero's plain name (each answered 200 at the new
+# address on 2026-12-10; Nora's page is /hero/norah, /hero/gwen answers 404)
 HERO_SLUG_FIXES = {
+    "Gwen": "gwen-2",
     "Hank": "hank-2",
+    "Ling Xue": "ling-shuang",
+    "Nora": "norah",
     "Seigel": "seigel-6",
     "Viveca": "viveca-2",
 }
+# The hero page keeps each kind of skill in its own panel; the Expedition
+# panel holds one row per battle skill, in slot order.
+_EXPEDITION_PANEL_RE = re.compile(
+    r'<section\b[^>]*\bdata-hero-panel="expedition"[^>]*>(.*?)</section>', re.DOTALL)
+_SKILL_ROW_RE = re.compile(
+    r'<article\b[^>]*\bclass="hero-skill-row"[^>]*>(.*?)</article>', re.DOTALL)
 _NUMBER_WORDS = {
     "one": "1",
     "two": "2",
@@ -72,7 +85,7 @@ def hero_slug(hero: str) -> str:
 
 
 def fetch_hero_page(hero: str, timeout: int = 20) -> str:
-    url = f"{WIKI_BASE}/{hero_slug(hero)}/"
+    url = f"{WIKI_BASE}/{hero_slug(hero)}"
     req = urllib.request.Request(url, headers={"User-Agent": "wos-skill-audit/1.0"})
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return resp.read().decode("utf-8", errors="replace")
@@ -84,6 +97,24 @@ def html_to_text(markup: str) -> str:
     return html.unescape(parser.text())
 
 
+def expedition_skill_texts(page_html: str) -> dict[str, str]:
+    """Slot -> the plain text (title, then effect) of each Expedition skill on a hero page.
+
+    Only the Expedition panel is read, so a slot never takes in the Exploration
+    skills before it or the exclusive gear after it. A row without text (the
+    empty third row of a two-skill hero) is skipped.
+    """
+    panel = _EXPEDITION_PANEL_RE.search(page_html)
+    if panel is None:
+        return {}
+    texts: dict[str, str] = {}
+    for row in _SKILL_ROW_RE.findall(panel.group(1)):
+        text = html_to_text(row)
+        if text:
+            texts[f"skill_{len(texts) + 1}"] = text
+    return texts
+
+
 def _max_percent(value: str) -> str:
     nums = re.findall(r"-?\d+(?:\.\d+)?", value)
     return f"{float(nums[-1]):g}%" if nums else value
@@ -92,6 +123,10 @@ def _max_percent(value: str) -> str:
 def wiki_tokens(text: str) -> set[str]:
     """Normalize the max-level mechanics we care about for QA comparison."""
     text = text.replace("+ ", "+")
+    # a level ladder reads the same tight ("10%/20%/50%", the older heroes'
+    # pages) or spaced ("10% / 20% / 50%", the Gen-17 pages): its first and
+    # last step
+    text = re.sub(r"(?<=[\d%])\s*/\s*(?=-?\d)", "/", text)
     tokens: set[str] = set()
     text = re.sub(r"(\d),(\d)", r"\1.\2", text)
     for word, number in _NUMBER_WORDS.items():
@@ -101,6 +136,14 @@ def wiki_tokens(text: str) -> set[str]:
     for pct in re.findall(r"(?<![\d./])-?\d+(?:\.\d+)?%", text):
         tokens.add(_max_percent(pct))
     for every in re.findall(r"every\s+(\d+(?:\.\d+)?)\s+(turns?|attacks?|strikes?)", text, re.I):
+        tokens.add(f"every {float(every[0]):g} {every[1].lower()}")
+    # the same cadence written as an ordinal ("every 2nd Lancer attack",
+    # Bertha S2) or with "per" ("per 2 attacks", Eleanor S3)
+    for every in re.findall(
+            r"every\s+(\d+)(?:st|nd|rd|th)\s+(?:[A-Za-z]+\s+)?(turn|attack|strike)s?\b",
+            text, re.IGNORECASE):
+        tokens.add(f"every {float(every[0]):g} {every[1].lower()}s")
+    for every in re.findall(r"\bper\s+(\d+(?:\.\d+)?)\s+(turns?|attacks?|strikes?)", text, re.IGNORECASE):
         tokens.add(f"every {float(every[0]):g} {every[1].lower()}")
     for duration in re.findall(r"for\s+(\d+(?:\.\d+)?)\s+(turns?|attacks?|strikes?)", text, re.I):
         tokens.add(f"for {float(duration[0]):g} {duration[1].lower()}")
@@ -143,52 +186,8 @@ def _cached_skill_text(hero: str, slot: str) -> str:
     return ""
 
 
-def _cached_skill_rows(hero: str) -> list[dict]:
-    return skill_display._hero_data().get("heroes", {}).get(hero, {}).get("skills") or []
-
-
-# display title (in-game spelling) -> wiki page spelling, for live-page anchoring
-_TITLE_ALIASES = {"Rock Storm": "Rock Strom"}
-
-
-def _find_skill_title(text: str, title: str) -> int:
-    idx = text.find(title)
-    if idx >= 0:
-        return idx
-    alias = _TITLE_ALIASES.get(title)
-    if alias:
-        idx = text.find(alias)
-        if idx >= 0:
-            return idx
-    base = re.sub(r"\s+Lv\.\d+\s*$", "", title).strip()
-    match = re.search(rf"{re.escape(base)}\s+Lv\.\d+", text)
-    return match.start() if match else -1
-
-
 def _live_skill_text(hero: str) -> dict[str, str]:
-    text = html_to_text(fetch_hero_page(hero))
-    # The wiki renders tab labels before six skill blocks: 3 Exploration, then
-    # 3 Expedition.  Plain-text HTML extraction does not preserve heading tags,
-    # so use the cached display titles only as slot anchors and keep the live
-    # page text as the audited evidence.
-    anchors = []
-    for skill in _cached_skill_rows(hero):
-        slot = skill.get("slot")
-        title = skill.get("name") or ""
-        if not slot or not title:
-            continue
-        idx = _find_skill_title(text, title)
-        if idx >= 0:
-            anchors.append((idx, slot, title))
-    anchors.sort()
-    out: dict[str, str] = {}
-    for i, (start, slot, _title) in enumerate(anchors):
-        special_idx = text.find("\nSpecial", start)
-        end = anchors[i + 1][0] if i + 1 < len(anchors) else special_idx
-        if end < start:
-            end = len(text)
-        out[slot] = text[start:end].strip()
-    return out
+    return expedition_skill_texts(fetch_hero_page(hero))
 
 
 def audit_hero(hero: str, *, live: bool = False) -> list[Finding]:
@@ -201,7 +200,7 @@ def audit_hero(hero: str, *, live: bool = False) -> list[Finding]:
         rows = tuple(e for e in book.for_hero(hero) if e.source == source)
         if not rows:
             continue
-        text = live_text.get(slot) if live_text else _cached_skill_text(hero, slot)
+        text = live_text.get(slot, "") if live else _cached_skill_text(hero, slot)
         if not text:
             findings.append(Finding(hero, slot, "missing_source", "No wiki/display text found."))
             continue

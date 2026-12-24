@@ -45,7 +45,7 @@ def _generations() -> dict:
 
 
 def hero_generation(name: str):
-    """Lead-hero generation (int 1-16) for a hero NAME, or None if the hero is
+    """Lead-hero generation (int 1-17) for a hero NAME, or None if the hero is
     SR/legacy (joiner-only, no lead-stat contribution) or unknown."""
     entry = _generations().get(name)
     gen = entry.get("generation") if entry else None
@@ -64,7 +64,7 @@ def class_gens_from_names(lead_heroes: dict) -> dict:
     return out
 
 # generation -> (Attack==Defense value, Lethality==Health value); x100 = percent.
-# Verified EXACT against every workbook hero for gen 2-14. Gen 15-16 are
+# Verified EXACT against every workbook hero for gen 2-14. Gen 15-17 are
 # supplemental wiki-sourced values (no workbook row; see loader.py
 # _SUPPLEMENTAL_HEROES). Gen 1 is a mixed bucket of SR/legacy heroes with
 # INDIVIDUAL values (e.g. Natalia leth 0.555, Jeronimo atk 2.602); those are
@@ -72,6 +72,12 @@ def class_gens_from_names(lead_heroes: dict) -> dict:
 # stat and the standard value below suffices. If a gen-1 lead is ever needed,
 # look the specific hero up in the HeroRoster instead.
 GEN_STAT: dict[int, tuple[float, float]] = {
+    17: (23.0184, 5.75),  # wiki hero pages whiteoutsurvival.wiki/hero/aiden|bertha|
+                          # eleanor, max-star: Expedition Atk/Def 2301.84%,
+                          # exclusive-gear Troop Leth/HP 575.00% -- the same
+                          # wiki->HERO_GEN_STAT mapping as Gen-15/16 (both figures
+                          # scale 1.0798x over Gen-16). PROVISIONAL until the
+                          # first Gen-17 stat panel is captured (2026-12-09).
     16: (21.317, 5.325),  # wiki hero page, max-star: Expedition Atk/Def 2131.70%,
                           # exclusive-gear Expedition Leth/HP 532.50% -- the same
                           # wiki->HERO_GEN_STAT mapping Gen-15's panel later

@@ -30,6 +30,34 @@
         }
       ]
     },
+    "Aiden": {
+      "source_url": "https://whiteoutsurvival.wiki/hero/aiden",
+      "avatar": "avatars/Aiden.png",
+      "skills": [
+        {
+          "slot": "skill_1",
+          "name": "Starfire Wall",
+          "effect": "Infantry under Aiden’s command have a 40% chance to activate a protective energy field, increasing troops' Defense by 10% / 20% / 30% / 40% / 50% for 1 turn.",
+          "source_icon_url": "https://gof-global-wiki.s3.amazonaws.com/wp-content/uploads/2026/07/hero_skill_icon_500624.png",
+          "icon": "assets/hero_skills/aiden/skill_1.png"
+        },
+        {
+          "slot": "skill_2",
+          "name": "Scarlet Brigade",
+          "effect": "Adapted versions of Aiden’s arm technology increase troops’ Attack by 3% / 6% / 9% / 12% / 15% and Defense by 2% / 4% / 6% / 8% / 10%.",
+          "source_icon_url": "https://gof-global-wiki.s3.amazonaws.com/wp-content/uploads/2026/07/hero_skill_icon_500625.png",
+          "icon": "assets/hero_skills/aiden/skill_2.png"
+        },
+        {
+          "slot": "skill_3",
+          "name": "Rush",
+          "effect": "The fires of battle call out to Aiden through the fog of war. Every 2 turns, Aiden increases all troops’ Attack by 10% / 20% / 30% / 40% / 50% for 1 turn.",
+          "source_icon_url": "https://gof-global-wiki.s3.amazonaws.com/wp-content/uploads/2026/07/hero_skill_icon_500626.png",
+          "icon": "assets/hero_skills/aiden/skill_3.png"
+        }
+      ],
+      "fetched_at": "2026-12-09T18:36:03.681770+00:00"
+    },
     "Aisling": {
       "source_url": "https://www.whiteoutsurvival.wiki/heroes/aisling/",
       "avatar": "avatars/Aisling.png",
@@ -104,6 +132,34 @@
           "icon": "assets/hero_skills/bahiti/skill_2.png"
         }
       ]
+    },
+    "Bertha": {
+      "source_url": "https://whiteoutsurvival.wiki/hero/bertha",
+      "avatar": "avatars/Bertha.png",
+      "skills": [
+        {
+          "slot": "skill_1",
+          "name": "Dissection",
+          "effect": "A surgeon in medicine and enemy vulnerability, Bertha's sense for weakness increases friendly Squad Lethality by 5% / 10% / 15% / 20% / 25%.",
+          "source_icon_url": "https://gof-global-wiki.s3.amazonaws.com/wp-content/uploads/2026/07/hero_skill_icon_500634.png",
+          "icon": "assets/hero_skills/bertha/skill_1.png"
+        },
+        {
+          "slot": "skill_2",
+          "name": "Vengeance",
+          "effect": "Bertha’s hatred for humanity’s enemies empowers every 2nd Lancer attack, increasing its damage by 25% / 50% / 75% / 100% / 125% and granting Marksmen 6% / 12% / 18% / 24% / 30% Attack for 1 turn.",
+          "source_icon_url": "https://gof-global-wiki.s3.amazonaws.com/wp-content/uploads/2026/07/hero_skill_icon_500635.png",
+          "icon": "assets/hero_skills/bertha/skill_2.png"
+        },
+        {
+          "slot": "skill_3",
+          "name": "Lethal Precision",
+          "effect": "Bertha’s knowledge of the human body lets her Lancers deal 12% / 24% / 36% / 48% / 60% bonus damage per attack and inflict Weakness for 1 turn. Weakened targets take 5% / 10% / 15% / 20% / 25% increased damage.",
+          "source_icon_url": "https://gof-global-wiki.s3.amazonaws.com/wp-content/uploads/2026/07/hero_skill_icon_500636.png",
+          "icon": "assets/hero_skills/bertha/skill_3.png"
+        }
+      ],
+      "fetched_at": "2026-12-09T18:36:03.681770+00:00"
     },
     "Blanchette": {
       "source_url": "https://www.whiteoutsurvival.wiki/heroes/blanchette/",
@@ -239,6 +295,34 @@
           "icon": "assets/hero_skills/edith/skill_3.png"
         }
       ]
+    },
+    "Eleanor": {
+      "source_url": "https://whiteoutsurvival.wiki/hero/eleanor",
+      "avatar": "avatars/Eleanor.png",
+      "skills": [
+        {
+          "slot": "skill_1",
+          "name": "Theoretical Advantage",
+          "effect": "Eleanor's talent for deducing enemy objectives reduces enemy Defense by 5% / 10% / 15% / 20% / 25%.",
+          "source_icon_url": "https://gof-global-wiki.s3.amazonaws.com/wp-content/uploads/2026/07/hero_skill_icon_500644.png",
+          "icon": "assets/hero_skills/eleanor/skill_1.png"
+        },
+        {
+          "slot": "skill_2",
+          "name": "Pierce Caliber",
+          "effect": "Eleanor's detective skills are second only to her aim, giving Marksmen a 50% chance of dealing 20% / 40% / 60% / 80% / 100% extra damage to targets with each attack and increasing Marksman damage inflicted by 8% / 16% / 24% / 32% / 40% for 1 turn.",
+          "source_icon_url": "https://gof-global-wiki.s3.amazonaws.com/wp-content/uploads/2026/07/hero_skill_icon_500645.png",
+          "icon": "assets/hero_skills/eleanor/skill_2.png"
+        },
+        {
+          "slot": "skill_3",
+          "name": "Trajectoids",
+          "effect": "Eleanor's instinct for ballistics allows her to quickly pinpoint enemy Marksmen, allowing her Marksmen to deal 12% / 24% / 36% / 48% / 60% increased damage to enemy Marksmen per 2 attacks.",
+          "source_icon_url": "https://gof-global-wiki.s3.amazonaws.com/wp-content/uploads/2026/07/hero_skill_icon_500646.png",
+          "icon": "assets/hero_skills/eleanor/skill_3.png"
+        }
+      ],
+      "fetched_at": "2026-12-09T18:36:03.681770+00:00"
     },
     "Eleonora": {
       "source_url": "https://www.whiteoutsurvival.wiki/heroes/eleonora/",

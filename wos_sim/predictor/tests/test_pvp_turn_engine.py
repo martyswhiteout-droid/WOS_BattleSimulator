@@ -333,6 +333,87 @@ class TestCatalogCoverage(unittest.TestCase):
             self.assertTrue(all(row.attribute == attribute for row in widget_rows))
             self.assertTrue(all(row.amount == 0.15 for row in widget_rows))
 
+    def test_gen17_heroes_are_loaded_with_full_catalog_rows(self):
+        profiles = load_hero_profiles()
+        roster = load_hero_roster()
+        book = load_skill_book()
+        expected = {
+            "Aiden": TroopType.INFANTRY,
+            "Bertha": TroopType.LANCER,
+            "Eleanor": TroopType.MARKSMAN,
+        }
+        for hero, troop in expected.items():
+            self.assertEqual(profiles[hero].generation, "17")
+            self.assertEqual(profiles[hero].troop_type, troop)
+            self.assertEqual(roster.get(hero).troop_type, troop)
+            self.assertEqual(hero_generation(hero), 17)
+            self.assertAlmostEqual(roster.get(hero).get(StatType.ATTACK), 23.0184)
+            self.assertAlmostEqual(roster.get(hero).get(StatType.LETHALITY), 5.75)
+            self.assertAlmostEqual(hero_stat(17, StatType.ATTACK), 23.0184)
+            self.assertAlmostEqual(hero_stat(17, StatType.DEFENSE), 23.0184)
+            self.assertAlmostEqual(hero_stat(17, StatType.LETHALITY), 5.75)
+            self.assertAlmostEqual(hero_stat(17, StatType.HEALTH), 5.75)
+            self.assertEqual(
+                {source for source in (SkillSource.SKILL_1, SkillSource.SKILL_2,
+                                       SkillSource.SKILL_3, SkillSource.WIDGET)
+                 if any(row.source == source for row in book.for_hero(hero))},
+                {SkillSource.SKILL_1, SkillSource.SKILL_2,
+                 SkillSource.SKILL_3, SkillSource.WIDGET},
+            )
+
+        def hero_def(hero, source, troop):
+            rows = tuple(row for row in book.for_hero(hero) if row.source == source)
+            return _make_hero_skill(hero, source, rows, "attacker", "captain", troop, 0)
+
+        bertha_s2 = hero_def("Bertha", SkillSource.SKILL_2, TroopType.LANCER)
+        self.assertEqual(_skill_frequency(bertha_s2), 2.0)
+        self.assertEqual(_skill_trigger_unit(bertha_s2), TriggerUnit.STRIKES)
+        self.assertTrue(bertha_s2.deals_damage)
+        bertha_s3 = hero_def("Bertha", SkillSource.SKILL_3, TroopType.LANCER)
+        self.assertEqual(_skill_frequency(bertha_s3), 1.0)
+        self.assertEqual(_skill_trigger_unit(bertha_s3), TriggerUnit.STRIKES)
+        self.assertFalse(bertha_s3.deals_damage)
+
+        eleanor_s3 = hero_def("Eleanor", SkillSource.SKILL_3, TroopType.MARKSMAN)
+        self.assertEqual(_skill_frequency(eleanor_s3), 2.0)
+        self.assertEqual(_skill_trigger_unit(eleanor_s3), TriggerUnit.STRIKES)
+        self.assertTrue(eleanor_s3.deals_damage)
+        eleanor_s2 = hero_def("Eleanor", SkillSource.SKILL_2, TroopType.MARKSMAN)
+        self.assertTrue(eleanor_s2.deals_damage)
+        self.assertIsNone(_skill_frequency(eleanor_s2))
+        self.assertAlmostEqual(pvp_turn_engine._skill_probability(eleanor_s2), 0.5)
+
+        aiden_s3 = hero_def("Aiden", SkillSource.SKILL_3, TroopType.INFANTRY)
+        self.assertEqual(_skill_frequency(aiden_s3), 2.0)
+        self.assertEqual(_skill_trigger_unit(aiden_s3), TriggerUnit.TURNS)
+        self.assertFalse(aiden_s3.deals_damage)
+        self.assertEqual(aiden_s3.start_turn, 2)
+        aiden_s1 = hero_def("Aiden", SkillSource.SKILL_1, TroopType.INFANTRY)
+        self.assertFalse(aiden_s1.is_passive)
+        self.assertFalse(aiden_s1.deals_damage)
+        self.assertAlmostEqual(pvp_turn_engine._skill_probability(aiden_s1), 0.4)
+
+        self.assertTrue(hero_def("Aiden", SkillSource.SKILL_2, TroopType.INFANTRY).is_passive)
+        self.assertTrue(hero_def("Bertha", SkillSource.SKILL_1, TroopType.LANCER).is_passive)
+        self.assertTrue(hero_def("Eleanor", SkillSource.SKILL_1, TroopType.MARKSMAN).is_passive)
+
+        widget_expect = {
+            "Aiden": (CombatContext.GARRISON, SkillAttribute.ATTACK),
+            "Bertha": (CombatContext.GARRISON, SkillAttribute.LETHALITY),
+            "Eleanor": (CombatContext.RALLY, SkillAttribute.LETHALITY),
+        }
+        for hero, (context, attribute) in widget_expect.items():
+            widget_rows = [row for row in book.for_hero(hero)
+                           if row.source == SkillSource.WIDGET]
+            self.assertEqual(len(widget_rows), 3)
+            self.assertEqual({row.receiver for row in widget_rows},
+                             {EffectReceiver.INFANTRY, EffectReceiver.LANCER,
+                              EffectReceiver.MARKSMAN})
+            self.assertTrue(all(row.side == AffectingSide.FRIEND for row in widget_rows))
+            self.assertTrue(all(row.context == context for row in widget_rows))
+            self.assertTrue(all(row.attribute == attribute for row in widget_rows))
+            self.assertTrue(all(row.amount == 0.15 for row in widget_rows))
+
     def test_source_normalization_fixes_sign_side_and_per_proc(self):
         book = load_skill_book()
 
@@ -1355,6 +1436,24 @@ class TestTurnEngineIntegration(unittest.TestCase):
         for expected_name in ("Armor of Night", "Poison Tips", "Forest Fury"):
             self.assertIn(expected_name, own_skill_names)
 
+    def test_gen17_trio_captains_emit_named_skill_telemetry(self):
+        gen17_leads = {"Infantry": "Aiden", "Lancer": "Bertha", "Marksman": "Eleanor"}
+        fc = api.predict(
+            _side("rally", leads=gen17_leads, widgets_in_panel=False),
+            _side("garrison", leads=gen17_leads, widgets_in_panel=False),
+            n=2, seed=3, params={"engine": "turn", "rate": 50.0},
+        )
+        self.assertEqual(fc.engine_path, "pvp_turn_engine")
+        own_skill_names = {
+            skill["name"]
+            for row in fc.skill_telemetry["own"] if row["kind"] == "hero"
+            for skill in row["skills"]
+        }
+        for expected_name in ("Starfire Wall", "Scarlet Brigade", "Rush",
+                              "Dissection", "Vengeance", "Lethal Precision",
+                              "Theoretical Advantage", "Pierce Caliber", "Trajectoids"):
+            self.assertIn(expected_name, own_skill_names)
+
     def test_t12_anchor_jsons_are_scoreable_from_report_files(self):
         for filename in ("pvp_t12_report_001.json", "pvp_t12_report_002.json"):
             with self.subTest(filename=filename):
@@ -1450,6 +1549,21 @@ class TestSourceAuditHelpers(unittest.TestCase):
         tokens = wiki_tokens("increasing Troops' Attack by 3/6/9/12/15%")
         self.assertIn("15%", tokens)
         self.assertNotIn("5%", tokens)
+
+    def test_wiki_token_parser_reads_every_nth_class_attack_as_a_cadence(self):
+        tokens = wiki_tokens("empowers every 2nd Lancer attack, increasing its damage by "
+                             "25% / 50% / 75% / 100% / 125%")
+        self.assertIn("every 2 attacks", tokens)
+        self.assertIn("125%", tokens)
+        self.assertIn("every 3 turns", wiki_tokens("every 3rd turn"))
+
+    def test_wiki_token_parser_reads_per_n_attacks_as_a_cadence(self):
+        tokens = wiki_tokens("deal 12% / 24% / 36% / 48% / 60% increased damage to enemy "
+                             "Marksmen per 2 attacks")
+        self.assertIn("every 2 attacks", tokens)
+        self.assertIn("60%", tokens)
+        bare = wiki_tokens("deal 12% / 24% / 36% / 48% / 60% bonus damage per attack")
+        self.assertFalse([t for t in bare if t.startswith("every ")])
 
     def test_workbook_tokens_extract_runtime_fields(self):
         row = next(e for e in load_skill_book().for_hero("Alonso")
@@ -1931,6 +2045,654 @@ class TestGen16EngineSemantics(unittest.TestCase):
         self.assertAlmostEqual(mods.normal_dd_mult.get(("attacker", TroopType.MARKSMAN)), 1.20, places=9)
 
 
+
+
+# =============================================================================
+# Gen-17 encoding pin (Aiden / Bertha / Eleanor), 2026-12-09.
+# The table below is the wiki text at level 5 (every row a hand-checked
+# atomic effect); the behaviour tests run the real construct.build ->
+# skill_defs_from_matchup -> simulate_turns seam, so a wiring bug fails here
+# even when the SkillBook rows are right. Reuses the _g16_* helpers above.
+# =============================================================================
+def _g17_ch(source, side, receiver, attribute, probability, per_proc, dmg="Both",
+            duration=None, duration_unit=None):
+    return {"source": source, "context": "All", "side": side, "receiver": receiver,
+            "attribute": attribute, "specific_target": None,
+            "amount": probability * per_proc, "mechanic": "Chance-based",
+            "probability": probability, "amount_per_proc": per_proc,
+            "frequency": None, "trigger_unit": None, "duration": duration,
+            "duration_unit": duration_unit, "damage_category": dmg,
+            "category": _G16_CATEGORY[attribute]}
+
+
+_G17_EXPECTED = {
+    "Aiden": [
+        *[_g17_ch("Skill 1", "Friend", c, "Defense", 0.40, 0.50) for c in _G16_ALL3],
+        *[_g16_sb("Skill 2", "Friend", c, "Attack", 0.15) for c in _G16_ALL3],
+        *[_g16_sb("Skill 2", "Friend", c, "Defense", 0.10) for c in _G16_ALL3],
+        *[_g16_tb("Skill 3", "Friend", c, "Attack", 0.50, 2.0, "Turns", 1.0,
+                  "Turns", "Both") for c in _G16_ALL3],
+        *[_g16_widget("Garrison", "Friend", c, "Attack", 0.15) for c in _G16_ALL3],
+    ],
+    "Bertha": [
+        *[_g16_sb("Skill 1", "Friend", c, "Lethality", 0.25) for c in _G16_ALL3],
+        _g16_tb("Skill 2", "Friend", _G16_L, "Damage Dealt", 1.25, 2.0, "Strikes",
+                1.0, "Turns", "Skills"),
+        _g16_tb("Skill 2", "Friend", _G16_M, "Attack", 0.30, 2.0, "Strikes",
+                1.0, "Turns", "Both"),
+        _g16_tb("Skill 3", "Friend", _G16_L, "Damage Dealt", 0.60, 1.0, "Strikes",
+                1.0, "Turns", "Both"),
+        _g16_tb("Skill 3", "Foe", "Target", "Damage Taken", 0.25, 1.0, "Strikes",
+                1.0, "Turns", "Both", target="Target"),
+        *[_g16_widget("Garrison", "Friend", c, "Lethality", 0.15) for c in _G16_ALL3],
+    ],
+    "Eleanor": [
+        *[_g16_sb("Skill 1", "Foe", c, "Defense", -0.25) for c in _G16_ALL3],
+        _g17_ch("Skill 2", "Friend", _G16_M, "Damage Dealt", 0.50, 1.0, dmg="Skills"),
+        _g17_ch("Skill 2", "Friend", _G16_M, "Damage Dealt", 0.50, 0.40, dmg="Both",
+                duration=1.0, duration_unit="Turns"),
+        _g16_tb("Skill 3", "Friend", _G16_M, "Damage Dealt", 0.60, 2.0, "Strikes",
+                1.0, "Turns", "Skills", target="Marksman"),
+        *[_g16_widget("Rally", "Friend", c, "Lethality", 0.15) for c in _G16_ALL3],
+    ],
+}
+_G17_ROW_COUNTS = {
+    ("Aiden", "Skill 1"): 3, ("Aiden", "Skill 2"): 6, ("Aiden", "Skill 3"): 3,
+    ("Aiden", "Widget"): 3,
+    ("Bertha", "Skill 1"): 3, ("Bertha", "Skill 2"): 2, ("Bertha", "Skill 3"): 2,
+    ("Bertha", "Widget"): 3,
+    ("Eleanor", "Skill 1"): 3, ("Eleanor", "Skill 2"): 2, ("Eleanor", "Skill 3"): 1,
+    ("Eleanor", "Widget"): 3,
+}
+_G17_STATS = {
+    "Aiden": (TroopType.INFANTRY, 23.0184, 5.75),
+    "Bertha": (TroopType.LANCER, 23.0184, 5.75),
+    "Eleanor": (TroopType.MARKSMAN, 23.0184, 5.75),
+}
+
+
+def _g17_assert_rows_match(testcase, book, expected_by_hero):
+    """Match every expected row to exactly one SkillBook row (source, side,
+    receiver, attribute, damage channel are unique for the Gen-17 table) and
+    compare every field; nothing may be left over on either side."""
+    from wos_sim.assemble import expected_amount
+    for hero, expected_rows in expected_by_hero.items():
+        with testcase.subTest(hero=hero):
+            unmatched = list(book.for_hero(hero))
+            testcase.assertEqual(
+                len(unmatched), len(expected_rows),
+                f"{hero}: SkillBook has {len(unmatched)} rows, expected {len(expected_rows)}")
+            for expected in expected_rows:
+                candidates = [
+                    row for row in unmatched
+                    if row.source == expected["source"] and row.side == expected["side"]
+                    and row.receiver == expected["receiver"]
+                    and row.attribute == expected["attribute"]
+                    and row.damage_category == expected["damage_category"]
+                ]
+                testcase.assertEqual(
+                    len(candidates), 1,
+                    f"{hero} {expected['source']} {expected['side']}/"
+                    f"{expected['receiver']}/{expected['attribute']}/"
+                    f"{expected['damage_category']}: {len(candidates)} candidate rows")
+                row = candidates[0]
+                unmatched.remove(row)
+                with testcase.subTest(hero=hero, source=expected["source"],
+                                      side=expected["side"], receiver=expected["receiver"],
+                                      attribute=expected["attribute"],
+                                      channel=expected["damage_category"]):
+                    testcase.assertEqual(row.context, expected["context"])
+                    testcase.assertEqual(row.mechanic, expected["mechanic"])
+                    testcase.assertEqual(row.specific_target, expected["specific_target"])
+                    testcase.assertEqual(row.probability, expected["probability"])
+                    testcase.assertEqual(row.frequency, expected["frequency"])
+                    testcase.assertEqual(row.trigger_unit, expected["trigger_unit"])
+                    testcase.assertEqual(row.duration, expected["duration"])
+                    testcase.assertEqual(row.duration_unit, expected["duration_unit"])
+                    testcase.assertEqual(row.category, expected["category"])
+                    # no Gen-17 row names a scaling basis (workbook column Q)
+                    testcase.assertIsNone(row.multiplier)
+                    if expected["amount_per_proc"] is None:
+                        testcase.assertIsNone(row.amount_per_proc)
+                    else:
+                        testcase.assertAlmostEqual(
+                            row.amount_per_proc, expected["amount_per_proc"], places=6)
+                    # every Gen-17 average is exact, so the stored amount and the
+                    # engine's expected_amount both equal the table to 6 places
+                    testcase.assertAlmostEqual(row.amount, expected["amount"], places=6)
+                    testcase.assertAlmostEqual(
+                        expected_amount(row), expected["amount"], places=6)
+            testcase.assertEqual(unmatched, [], f"{hero}: unexpected extra rows {unmatched}")
+
+
+_G17_TROOPS = (TroopType.INFANTRY, TroopType.LANCER, TroopType.MARKSMAN)
+
+
+def _g17_run(lead_class, hero, seed=103, max_turns=4000, own_formation=None,
+             enemy_formation=None):
+    """Build a 2M-troop rally against a 2M garrison with `hero` leading
+    `lead_class`, then run the real simulate_turns with per-turn recording."""
+    own = _g16_side("rally", {lead_class: hero}, total=2_000_000)
+    enemy = _g16_side("garrison", {}, panel_val=5.01, total=2_000_000)
+    if own_formation is not None:
+        own.formation = own_formation
+    if enemy_formation is not None:
+        enemy.formation = enemy_formation
+    con = _g16_build(own, enemy)
+    defs, merged = _g16_defs(con, {"rate": 3.0})
+    res, rec = _g16_run_recorded(con, defs, merged, seed=seed, max_turns=max_turns)
+    return con, defs, merged, res, rec
+
+
+def _g17_skill(defs, hero, slot):
+    return next(s for s in defs if s.owner == hero and s.slot == slot)
+
+
+def _g17_proc_turns(res, hero, slot):
+    return {r.turn for r in res.turn_log
+            if any(p["name"] == hero and p["slot"] == slot for p in r.procs)}
+
+
+def _g17_kills(res, hero):
+    tel = res.skill_telemetry["attacker"]["heroes"]
+    return {sk["slot"]: sk["kills"]
+            for sk in next(h for h in tel if h["hero"] == hero)["skills"]}
+
+
+def _g17_packet_inputs(con, defs):
+    own_units = pvp_turn_engine._clone_units(con.attacker_units)
+    enemy_units = pvp_turn_engine._clone_units(con.defender_units)
+    mods0 = _g16_passive(con, defs)
+    pp = dict(pvp_turn_engine.BEST_PARAMS)
+    pp.update(pvp_turn_engine.TURN_PARAMS)
+    return own_units, enemy_units, mods0, pp
+
+
+class TestGen17Encoding(unittest.TestCase):
+    """Pin every SkillBook field + the roster stat block for the Gen-17 trio,
+    so a wrong sign/side/receiver/cadence/channel/magnitude in
+    loader._SUPPLEMENTAL_SKILL_ROWS / _SUPPLEMENTAL_HEROES fails here first."""
+
+    def test_row_counts_per_hero_and_source_catch_dropped_rows(self):
+        from wos_sim.loader import _SUPPLEMENTAL_SKILL_ROWS
+        counts = {}
+        for row in _SUPPLEMENTAL_SKILL_ROWS:
+            if row[0] in _G17_EXPECTED:
+                key = (row[0], row[1])
+                counts[key] = counts.get(key, 0) + 1
+        self.assertEqual(counts, _G17_ROW_COUNTS)
+        for hero, expected_rows in _G17_EXPECTED.items():
+            expected_total = sum(n for (h, _s), n in _G17_ROW_COUNTS.items() if h == hero)
+            self.assertEqual(len(expected_rows), expected_total, hero)
+
+    def test_all_34_gen17_rows_match_the_expected_table_field_by_field(self):
+        self.assertEqual(sum(len(rows) for rows in _G17_EXPECTED.values()), 34)
+        _g17_assert_rows_match(self, load_skill_book(), _G17_EXPECTED)
+
+    def test_gen17_supplemental_hero_stats_and_troop_types(self):
+        from wos_sim.loader import _SUPPLEMENTAL_HEROES
+        for hero, (troop, atk_def, leth_hp) in _G17_STATS.items():
+            with self.subTest(hero=hero):
+                actual_troop, gen, values = _SUPPLEMENTAL_HEROES[hero]
+                self.assertEqual(actual_troop, troop)
+                self.assertEqual(gen, "17")
+                self.assertAlmostEqual(values[StatType.ATTACK], atk_def, places=6)
+                self.assertAlmostEqual(values[StatType.DEFENSE], atk_def, places=6)
+                self.assertAlmostEqual(values[StatType.LETHALITY], leth_hp, places=6)
+                self.assertAlmostEqual(values[StatType.HEALTH], leth_hp, places=6)
+
+    def test_a_hero_missing_from_the_generations_file_is_noted_with_its_own_generation(self):
+        # load_hero_profiles falls back on _SUPPLEMENTAL_HEROES for a hero that
+        # hero_generations.json does not list; the fallback's note said "Gen-15" whatever
+        # the hero's generation. The avatar folder is a temporary one: nothing tracked is written.
+        import tempfile
+        from unittest import mock
+
+        from wos_sim import loader
+        with (tempfile.TemporaryDirectory() as scratch,
+              mock.patch.object(loader, "_catalog_heroes", return_value={})):
+            profiles = loader.load_hero_profiles(avatar_dir=Path(scratch))
+        for hero, generation in (("Aiden", "17"), ("Bertha", "17"), ("Eleanor", "17"),
+                                 ("Seigel", "16"), ("Hank", "15")):
+            with self.subTest(hero=hero):
+                self.assertEqual(profiles[hero].generation, generation)
+                self.assertEqual(profiles[hero].notes,
+                                 f"Supplemental Gen-{generation} profile from official wiki.")
+                self.assertIsNone(profiles[hero].avatar_path)
+
+
+class TestGen17EngineSemantics(unittest.TestCase):
+    """Behavioural pin for the Gen-17 passive, chance, timed and strike-count
+    skills through the real build -> skill defs -> simulate_turns seam."""
+
+    # ---- Aiden -----------------------------------------------------------
+    def test_aiden_skill2_is_a_passive_attack_and_defense_buff_on_all_classes(self):
+        con, defs, _merged, _res, _rec = _g17_run("Infantry", "Aiden", max_turns=2)
+        self.assertTrue(_g17_skill(defs, "Aiden", "skill_2").is_passive)
+        mods = _g16_passive(con, defs)
+        for troop in _G17_TROOPS:
+            self.assertAlmostEqual(mods.skill_stat[("attacker", troop, A)], 0.15, places=9)
+            self.assertAlmostEqual(mods.skill_stat[("attacker", troop, D)], 0.10, places=9)
+            self.assertAlmostEqual(mods.stat_increment("defender", troop, A), 0.0, places=12)
+            self.assertAlmostEqual(mods.stat_increment("defender", troop, D), 0.0, places=12)
+
+    def test_aiden_skill3_fires_on_even_turns_only_for_one_turn(self):
+        _con, defs, _merged, res, rec = _g17_run("Infantry", "Aiden")
+        s3 = _g17_skill(defs, "Aiden", "skill_3")
+        self.assertFalse(s3.is_passive)
+        self.assertFalse(s3.deals_damage)
+        self.assertEqual(_skill_frequency(s3), 2.0)
+        self.assertEqual(_skill_trigger_unit(s3), TriggerUnit.TURNS)
+        self.assertEqual(s3.start_turn, 2)
+        last = max(turn for turn, _m, _f in rec)
+        self.assertGreater(last, 4)
+        for turn, mods, _fronts in rec:
+            want = 0.65 if turn % 2 == 0 else 0.15
+            for troop in _G17_TROOPS:
+                with self.subTest(turn=turn, troop=troop):
+                    self.assertAlmostEqual(
+                        mods.skill_stat.get(("attacker", troop, A), 0.0), want, places=9)
+        self.assertEqual(_g17_proc_turns(res, "Aiden", "skill_3"),
+                         set(range(2, last + 1, 2)))
+
+    def test_aiden_skill1_is_one_side_wide_40_percent_roll_for_one_turn(self):
+        _con, defs, _merged, res, rec = _g17_run("Infantry", "Aiden")
+        s1 = _g17_skill(defs, "Aiden", "skill_1")
+        self.assertFalse(s1.is_passive)
+        self.assertFalse(s1.deals_damage)
+        self.assertIsNone(_skill_frequency(s1))
+        self.assertAlmostEqual(pvp_turn_engine._skill_probability(s1), 0.4)
+        self.assertIs(pvp_turn_engine._is_per_attack_effect(s1), False)
+        s1_turns = _g17_proc_turns(res, "Aiden", "skill_1")
+        self.assertTrue(s1_turns)
+        self.assertLess(len(s1_turns), len(rec))
+        for turn, mods, _fronts in rec:
+            want = 0.60 if turn in s1_turns else 0.10
+            for troop in _G17_TROOPS:
+                with self.subTest(turn=turn, troop=troop):
+                    self.assertAlmostEqual(
+                        mods.skill_stat.get(("attacker", troop, D), 0.0), want, places=9)
+            self.assertFalse(any(k[0] == "defender" for k in mods.skill_stat), turn)
+        procs = turns = 0
+        for seed in range(200, 240):
+            _c, _d, _m, res_n, rec_n = _g17_run("Infantry", "Aiden", seed=seed, max_turns=60)
+            procs += len(_g17_proc_turns(res_n, "Aiden", "skill_1"))
+            turns += len(rec_n)
+        self.assertGreater(procs / turns, 0.35)
+        self.assertLess(procs / turns, 0.45)
+
+    def test_aiden_skills_1_and_3_go_on_without_infantry(self):
+        # A buff with no packet of its own needs some of the side's troops to stand,
+        # not the hero's own class: the engine's rule, Gisela S2's as well
+        # (PATCH_NOTES 2026-12-09, "reported, not changed")
+        _con, _defs, _merged, res, rec = _g17_run(
+            "Infantry", "Aiden", max_turns=60,
+            own_formation={"Infantry": 0.0, "Lancer": 0.5, "Marksman": 0.5})
+        last = max(turn for turn, _m, _f in rec)
+        self.assertGreater(last, 4)
+        s1_turns = _g17_proc_turns(res, "Aiden", "skill_1")
+        self.assertTrue(s1_turns)
+        self.assertLess(len(s1_turns), last)
+        self.assertEqual(_g17_proc_turns(res, "Aiden", "skill_3"),
+                         set(range(2, last + 1, 2)))
+        for turn, mods, _fronts in rec:
+            for troop in (TroopType.LANCER, TroopType.MARKSMAN):
+                with self.subTest(turn=turn, troop=troop):
+                    self.assertAlmostEqual(
+                        mods.skill_stat.get(("attacker", troop, D), 0.0),
+                        0.60 if turn in s1_turns else 0.10, places=9)
+                    self.assertAlmostEqual(
+                        mods.skill_stat.get(("attacker", troop, A), 0.0),
+                        0.65 if turn % 2 == 0 else 0.15, places=9)
+
+    # ---- Bertha ----------------------------------------------------------
+    def test_bertha_skill1_is_a_passive_lethality_buff_on_all_classes(self):
+        con, defs, _merged, _res, _rec = _g17_run("Lancer", "Bertha", max_turns=2)
+        self.assertTrue(_g17_skill(defs, "Bertha", "skill_1").is_passive)
+        mods = _g16_passive(con, defs)
+        for troop in _G17_TROOPS:
+            self.assertAlmostEqual(mods.skill_stat[("attacker", troop, L)], 0.25, places=9)
+            self.assertAlmostEqual(mods.stat_increment("defender", troop, L), 0.0, places=12)
+
+    def test_bertha_skill2_packet_every_second_lancer_strike_and_marksman_attack_that_turn(self):
+        con, defs, _merged, res, rec = _g17_run("Lancer", "Bertha")
+        s2 = _g17_skill(defs, "Bertha", "skill_2")
+        self.assertTrue(s2.deals_damage)
+        self.assertEqual(_skill_frequency(s2), 2.0)
+        self.assertEqual(_skill_trigger_unit(s2), TriggerUnit.STRIKES)
+        self.assertEqual(pvp_turn_engine._direct_trigger_troops(s2), [TroopType.LANCER])
+        s2_turns = _g17_proc_turns(res, "Bertha", "skill_2")
+        self.assertTrue(s2_turns)
+        self.assertTrue(all(turn % 2 == 0 for turn in s2_turns))
+        self.assertEqual(sorted(s2_turns)[:3], [2, 4, 6])
+        for turn, mods, _fronts in rec:
+            want = 0.30 if turn in s2_turns else 0.0
+            with self.subTest(turn=turn):
+                self.assertAlmostEqual(
+                    mods.skill_stat.get(("attacker", TroopType.MARKSMAN, A), 0.0), want,
+                    places=9)
+                for troop in (TroopType.INFANTRY, TroopType.LANCER):
+                    self.assertAlmostEqual(
+                        mods.skill_stat.get(("attacker", troop, A), 0.0), 0.0, places=9)
+        kills = _g17_kills(res, "Bertha")
+        self.assertGreater(kills.get("skill_2", 0), 0)
+        self.assertEqual(kills.get("skill_1", 0), 0)
+        self.assertEqual(kills.get("skill_3", 0), 0)
+        own_units, enemy_units, mods0, pp = _g17_packet_inputs(con, defs)
+        p2 = pvp_turn_engine._skill_packets(s2, [TroopType.LANCER], own_units, enemy_units,
+                                            mods0, pp, 1.0, 1.0, 1.0, 1.0)
+        self.assertEqual(len(p2), 1)
+        self.assertEqual(p2[0].source_troop, TroopType.LANCER)
+        self.assertEqual(p2[0].target_mode, "front")
+        base = pvp_turn_engine._base_packets("attacker", own_units, enemy_units, mods0, pp,
+                                             1.0, 1.0, 1.0, 1.0)
+        lancer_base = next(p for p in base if p.source_troop == TroopType.LANCER)
+        self.assertAlmostEqual(p2[0].magnitude / lancer_base.magnitude,
+                               1.25 * pp.get("K_skill", 1.0), places=9)
+
+    def test_bertha_skill3_lifts_lancer_damage_on_both_channels_and_weakens_the_enemy_front_every_turn(self):
+        con, defs, _merged, res, rec = _g17_run("Lancer", "Bertha")
+        s3 = _g17_skill(defs, "Bertha", "skill_3")
+        self.assertFalse(s3.deals_damage)
+        self.assertFalse(s3.is_passive)
+        self.assertEqual(_skill_frequency(s3), 1.0)
+        self.assertEqual(_skill_trigger_unit(s3), TriggerUnit.STRIKES)
+        own_units, enemy_units, mods0, pp = _g17_packet_inputs(con, defs)
+        self.assertEqual(
+            pvp_turn_engine._skill_packets(s3, [TroopType.LANCER], own_units, enemy_units,
+                                           mods0, pp, 1.0, 1.0, 1.0, 1.0), [])
+        fronts_seen = set()
+        for turn, mods, fronts in rec:
+            with self.subTest(turn=turn):
+                lancer = ("attacker", TroopType.LANCER)
+                self.assertAlmostEqual(mods.normal_dd_mult.get(lancer, 1.0), 1.6, places=9)
+                self.assertAlmostEqual(mods.skill_dd_mult.get(lancer, 1.0), 1.6, places=9)
+                for channel in (DamageCategory.NORMAL, DamageCategory.SKILLS):
+                    self.assertAlmostEqual(
+                        mods.dd_factor("attacker", TroopType.LANCER, channel), 1.6, places=9)
+                for troop in (TroopType.INFANTRY, TroopType.MARKSMAN):
+                    self.assertEqual(mods.normal_dd_mult.get(("attacker", troop), 1.0), 1.0)
+                    self.assertEqual(mods.skill_dd_mult.get(("attacker", troop), 1.0), 1.0)
+                front = fronts["defender"]
+                if front is None:
+                    continue
+                fronts_seen.add(front)
+                for troop in _G17_TROOPS:
+                    want = 1.25 if troop == front else 1.0
+                    self.assertAlmostEqual(
+                        mods.normal_dt_mult.get(("defender", troop), 1.0), want, places=9)
+                    self.assertAlmostEqual(
+                        mods.skill_dt_mult.get(("defender", troop), 1.0), want, places=9)
+        self.assertGreater(len(fronts_seen), 1)
+        self.assertEqual(s3.triggers, len(rec))
+        # always on: its triggers are counted, and the replay log never names it
+        # (the display rule for always-on skills, as for Ahmose S3)
+        self.assertEqual(_g17_proc_turns(res, "Bertha", "skill_3"), set())
+        # Skill 3 lifts Skill 2's packet as it lifts the normal attack: under a fire
+        # turn's modifiers each is 1.6 (damage dealt, its own channel) x 1.25 (the
+        # weakened front) of what it is under the passive modifiers alone
+        s2 = _g17_skill(defs, "Bertha", "skill_2")
+        mods_turn1 = next(mods for turn, mods, _fronts in rec if turn == 1)
+
+        def lancer_packet_and_strike(mods):
+            packets = pvp_turn_engine._skill_packets(
+                s2, [TroopType.LANCER], own_units, enemy_units, mods, pp, 1.0, 1.0, 1.0, 1.0)
+            strikes = pvp_turn_engine._base_packets(
+                "attacker", own_units, enemy_units, mods, pp, 1.0, 1.0, 1.0, 1.0)
+            return packets[0].magnitude, next(
+                p.magnitude for p in strikes if p.source_troop == TroopType.LANCER)
+
+        lifted_packet, lifted_strike = lancer_packet_and_strike(mods_turn1)
+        plain_packet, plain_strike = lancer_packet_and_strike(mods0)
+        self.assertAlmostEqual(lifted_packet / plain_packet, 1.6 * 1.25, places=9)
+        self.assertAlmostEqual(lifted_strike / plain_strike, 1.6 * 1.25, places=9)
+
+    def test_bertha_skills_2_and_3_need_lancers(self):
+        _con, _defs, _merged, res, rec = _g17_run(
+            "Lancer", "Bertha", max_turns=60,
+            own_formation={"Infantry": 0.5, "Lancer": 0.0, "Marksman": 0.5})
+        self.assertTrue(rec)
+        self.assertEqual(_g17_proc_turns(res, "Bertha", "skill_2"), set())
+        for turn, mods, fronts in rec:
+            with self.subTest(turn=turn):
+                lancer = ("attacker", TroopType.LANCER)
+                self.assertEqual(mods.normal_dd_mult.get(lancer, 1.0), 1.0)
+                self.assertEqual(mods.skill_dd_mult.get(lancer, 1.0), 1.0)
+                front = fronts["defender"]
+                if front is not None:
+                    self.assertEqual(mods.normal_dt_mult.get(("defender", front), 1.0), 1.0)
+                self.assertAlmostEqual(
+                    mods.skill_stat.get(("attacker", TroopType.MARKSMAN, A), 0.0), 0.0,
+                    places=9)
+                # the passive Skill 1 does not need Lancers
+                self.assertAlmostEqual(
+                    mods.skill_stat.get(("attacker", TroopType.INFANTRY, L), 0.0), 0.25,
+                    places=9)
+
+    # ---- Eleanor ---------------------------------------------------------
+    def test_eleanor_skill1_cuts_enemy_defense_on_all_classes(self):
+        con, defs, _merged, _res, _rec = _g17_run("Marksman", "Eleanor", max_turns=2)
+        self.assertTrue(_g17_skill(defs, "Eleanor", "skill_1").is_passive)
+        mods = _g16_passive(con, defs)
+        for troop in _G17_TROOPS:
+            self.assertAlmostEqual(mods.cut_stat[("defender", troop, D)], 0.25, places=9)
+            self.assertAlmostEqual(
+                mods.stat_increment("defender", troop, D), 1.0 / 1.25 - 1.0, places=9)
+            self.assertNotIn(("attacker", troop, D), mods.cut_stat)
+
+    def test_eleanor_skill2_is_one_50_percent_roll_per_marksman_attack_with_two_packets(self):
+        con, defs, _merged, res, rec = _g17_run("Marksman", "Eleanor")
+        s2 = _g17_skill(defs, "Eleanor", "skill_2")
+        self.assertTrue(s2.deals_damage)
+        self.assertIsNone(_skill_frequency(s2))
+        self.assertAlmostEqual(pvp_turn_engine._skill_probability(s2), 0.5)
+        self.assertEqual(pvp_turn_engine._direct_trigger_troops(s2), [TroopType.MARKSMAN])
+        self.assertIs(pvp_turn_engine._is_per_attack_effect(s2), False)
+        own_units, enemy_units, mods0, pp = _g17_packet_inputs(con, defs)
+        p2 = pvp_turn_engine._skill_packets(s2, [TroopType.MARKSMAN], own_units, enemy_units,
+                                            mods0, pp, 1.0, 1.0, 1.0, 1.0)
+        self.assertEqual(len(p2), 2)
+        for packet in p2:
+            self.assertEqual(packet.source_troop, TroopType.MARKSMAN)
+            self.assertEqual(packet.target_mode, "front")
+        self.assertAlmostEqual(p2[1].magnitude / p2[0].magnitude, 0.4, places=9)
+        strike = pvp_turn_engine._damage_for(
+            own_units[TroopType.MARKSMAN], pvp_turn_engine._front(enemy_units),
+            pvp_turn_engine._front(own_units), "attacker", "defender", mods0, pp, 1.0,
+            DamageCategory.SKILLS)
+        self.assertAlmostEqual(p2[0].magnitude / strike, 1.0 * pp.get("K_skill", 1.0),
+                               places=9)
+        marksman = ("attacker", TroopType.MARKSMAN)
+        for turn, mods, _fronts in rec:
+            with self.subTest(turn=turn):
+                # the second row is a packet, not a damage-dealt status
+                self.assertEqual(mods.normal_dd_mult.get(marksman, 1.0), 1.0)
+                self.assertEqual(mods.skill_dd_mult.get(marksman, 1.0), 1.0)
+        self.assertGreater(_g17_kills(res, "Eleanor").get("skill_2", 0), 0)
+        procs = turns = 0
+        for seed in range(300, 340):
+            _c, _d, _m, res_n, rec_n = _g17_run("Marksman", "Eleanor", seed=seed, max_turns=60)
+            procs += len(_g17_proc_turns(res_n, "Eleanor", "skill_2"))
+            turns += len(rec_n)
+        self.assertGreater(procs / turns, 0.45)
+        self.assertLess(procs / turns, 0.55)
+
+    def test_eleanor_skill3_strikes_enemy_marksmen_every_second_marksman_strike(self):
+        con, defs, _merged, res, rec = _g17_run("Marksman", "Eleanor")
+        s3 = _g17_skill(defs, "Eleanor", "skill_3")
+        self.assertTrue(s3.deals_damage)
+        self.assertEqual(_skill_frequency(s3), 2.0)
+        self.assertEqual(_skill_trigger_unit(s3), TriggerUnit.STRIKES)
+        self.assertEqual(pvp_turn_engine._direct_trigger_troops(s3), [TroopType.MARKSMAN])
+        own_units, enemy_units, mods0, pp = _g17_packet_inputs(con, defs)
+        p3 = pvp_turn_engine._skill_packets(s3, [TroopType.MARKSMAN], own_units, enemy_units,
+                                            mods0, pp, 1.0, 1.0, 1.0, 1.0)
+        self.assertEqual(len(p3), 1)
+        self.assertEqual(p3[0].target_mode, "backline")
+        self.assertEqual(tuple(p3[0].target_types), (TroopType.MARKSMAN,))
+        strike = pvp_turn_engine._damage_for(
+            own_units[TroopType.MARKSMAN], enemy_units[TroopType.MARKSMAN],
+            pvp_turn_engine._front(own_units), "attacker", "defender", mods0, pp, 1.0,
+            DamageCategory.SKILLS)
+        self.assertAlmostEqual(p3[0].magnitude / strike, 0.6 * pp.get("K_skill", 1.0),
+                               places=9)
+        s3_turns = _g17_proc_turns(res, "Eleanor", "skill_3")
+        self.assertTrue(s3_turns)
+        self.assertTrue(all(turn % 2 == 0 for turn in s3_turns))
+        self.assertEqual(sorted(s3_turns)[:3], [2, 4, 6])
+        self.assertGreater(_g17_kills(res, "Eleanor").get("skill_3", 0), 0)
+        turn2_fronts = [fronts for turn, _m, fronts in rec if turn == 2]
+        self.assertEqual(turn2_fronts[0]["defender"], TroopType.INFANTRY)
+
+    def test_eleanor_skill3_deals_nothing_when_the_enemy_has_no_marksmen(self):
+        con, defs, _merged, res, _rec = _g17_run(
+            "Marksman", "Eleanor",
+            enemy_formation={"Infantry": 0.5, "Lancer": 0.5, "Marksman": 0.0})
+        kills = _g17_kills(res, "Eleanor")
+        self.assertEqual(kills.get("skill_3", 0), 0)
+        self.assertGreater(kills.get("skill_2", 0), 0)
+        # the skill still triggers on its turns (counted, and logged for the replay);
+        # only its packet is empty
+        s3_turns = _g17_proc_turns(res, "Eleanor", "skill_3")
+        self.assertTrue(s3_turns)
+        self.assertTrue(all(turn % 2 == 0 for turn in s3_turns))
+        own_units, enemy_units, mods0, pp = _g17_packet_inputs(con, defs)
+        s3 = _g17_skill(defs, "Eleanor", "skill_3")
+        self.assertEqual(
+            pvp_turn_engine._skill_packets(s3, [TroopType.MARKSMAN], own_units, enemy_units,
+                                           mods0, pp, 1.0, 1.0, 1.0, 1.0), [])
+        self.assertEqual(s3.triggers, len(s3_turns))
+
+    def test_eleanor_without_marksmen_skill3_never_triggers_and_skill2_rolls_for_nothing(self):
+        # Skill 3 is counted in Marksman strikes and never triggers without Marksmen.
+        # The chance skill still rolls once a turn: a hero's skill is alive while any
+        # of the side's troops stand (the engine's rule, Viveca S2's as well;
+        # PATCH_NOTES 2026-12-09, "reported, not changed"). Its triggers are counted
+        # and logged for the replay, and it kills nothing.
+        _con, defs, _merged, res, rec = _g17_run(
+            "Marksman", "Eleanor", max_turns=60,
+            own_formation={"Infantry": 0.5, "Lancer": 0.5, "Marksman": 0.0})
+        self.assertTrue(rec)
+        kills = _g17_kills(res, "Eleanor")
+        self.assertEqual(_g17_proc_turns(res, "Eleanor", "skill_3"), set())
+        self.assertEqual(_g17_skill(defs, "Eleanor", "skill_3").triggers, 0)
+        self.assertEqual(kills.get("skill_3", 0), 0)
+        s2_turns = _g17_proc_turns(res, "Eleanor", "skill_2")
+        self.assertTrue(s2_turns)
+        self.assertLess(len(s2_turns), len(rec))
+        self.assertEqual(_g17_skill(defs, "Eleanor", "skill_2").triggers, len(s2_turns))
+        self.assertEqual(kills.get("skill_2", 0), 0)
+        for turn, mods, _fronts in rec:
+            for troop in _G17_TROOPS:
+                with self.subTest(turn=turn, troop=troop):
+                    # the passive Skill 1 does not need Marksmen
+                    self.assertAlmostEqual(
+                        mods.cut_stat.get(("defender", troop, D), 0.0), 0.25, places=9)
+
+    # ---- widgets and joiners ---------------------------------------------
+    def test_gen17_widgets_are_scoped_to_the_right_role_and_attribute(self):
+        cases = [
+            ("Aiden", "Infantry", "garrison", "Attack", A),
+            ("Bertha", "Lancer", "garrison", "Lethality", L),
+            ("Eleanor", "Marksman", "rally", "Lethality", L),
+        ]
+        for hero, cls, own_role, _attr_name, stat_enum in cases:
+            with self.subTest(hero=hero):
+                other_role = "rally" if own_role == "garrison" else "garrison"
+                own = _g16_side(own_role, {cls: hero}, widgets_in_panel=False)
+                enemy = _g16_side(other_role, {}, panel_val=5.01, widgets_in_panel=False)
+                con = _g16_build(own, enemy)
+                defs, _merged = _g16_defs(con)
+                widget_defs = [s for s in defs if s.owner == hero and s.slot == "widget"]
+                self.assertEqual(len(widget_defs), 1)
+                own_side = "attacker" if own_role == "rally" else "defender"
+                mods = _g16_passive(con, defs)
+                for troop in _G17_TROOPS:
+                    # widget rows form the SPECIAL pile (raw profiles only)
+                    self.assertAlmostEqual(
+                        mods.special_stat.get((own_side, troop, stat_enum)), 0.15, places=9)
+
+                # never appears on the opposite role
+                own_wrong = _g16_side(other_role, {cls: hero}, widgets_in_panel=False)
+                enemy_wrong = _g16_side(own_role, {}, panel_val=5.01, widgets_in_panel=False)
+                con_wrong = _g16_build(own_wrong, enemy_wrong)
+                defs_wrong, _ = _g16_defs(con_wrong)
+                self.assertEqual(
+                    [s for s in defs_wrong if s.owner == hero and s.slot == "widget"], [])
+
+                # never a widget def when the widget is folded into the panel
+                own_panel = _g16_side(own_role, {cls: hero}, widgets_in_panel=True)
+                con_panel = _g16_build(own_panel, enemy)
+                defs_panel, _ = _g16_defs(con_panel)
+                self.assertEqual(
+                    [s for s in defs_panel if s.owner == hero and s.slot == "widget"], [])
+
+    def test_gen17_trio_as_joiners_only_emit_skill_1(self):
+        own = _g16_side("rally", {}, ["Aiden", "Bertha", "Eleanor"], widgets_in_panel=False)
+        enemy = _g16_side("garrison", {}, panel_val=5.01)
+        con = _g16_build(own, enemy)
+        defs, _merged = _g16_defs(con)
+        joiner_defs = [(s.owner, s.slot) for s in defs if s.role == "joiner"
+                       and s.owner in ("Aiden", "Bertha", "Eleanor")]
+        self.assertEqual(sorted(joiner_defs),
+                         [("Aiden", "skill_1"), ("Bertha", "skill_1"), ("Eleanor", "skill_1")])
+        mods = _g16_passive(con, defs)
+        for troop in _G17_TROOPS:
+            self.assertAlmostEqual(mods.skill_stat[("attacker", troop, L)], 0.25, places=9)
+            self.assertAlmostEqual(mods.cut_stat[("defender", troop, D)], 0.25, places=9)
+            # Aiden Skill 1 is a chance skill, never a passive Defense entry
+            self.assertNotIn(("attacker", troop, D), mods.skill_stat)
+
+    def test_gen17_skills_act_for_a_garrison_captain_as_for_a_rally_captain(self):
+        """Every Gen-17 skill row is stored for both roles (context All); only the
+        widgets are tied to one. Leading the garrison against the same troops, a
+        captain's three skills hold the rows they hold in a rally, the passive
+        piles and stat cuts sit on the mirrored side, and every skill triggers:
+        the cadence skills on the same turns, the two chance skills on some turns."""
+        mirror = {"attacker": "defender", "defender": "attacker"}
+        chance = {("Aiden", "skill_1"), ("Eleanor", "skill_2")}
+        slots = ("skill_1", "skill_2", "skill_3")
+        for hero, cls in (("Aiden", "Infantry"), ("Bertha", "Lancer"), ("Eleanor", "Marksman")):
+            rally = _g16_build(_g16_side("rally", {cls: hero}, total=2_000_000),
+                               _g16_side("garrison", {}, panel_val=5.01, total=2_000_000))
+            garrison = _g16_build(_g16_side("garrison", {cls: hero}, total=2_000_000),
+                                  _g16_side("rally", {}, panel_val=5.01, total=2_000_000))
+            rally_defs, rally_merged = _g16_defs(rally, {"rate": 3.0})
+            garrison_defs, garrison_merged = _g16_defs(garrison, {"rate": 3.0})
+            for slot in slots:
+                with self.subTest(hero=hero, slot=slot, check="rows"):
+                    attacking = _g17_skill(rally_defs, hero, slot)
+                    defending = _g17_skill(garrison_defs, hero, slot)
+                    self.assertEqual((attacking.side, defending.side), ("attacker", "defender"))
+                    self.assertTrue(attacking.rows)
+                    self.assertEqual(defending.rows, attacking.rows)
+            as_attacker = _g16_passive(rally, rally_defs)
+            as_defender = _g16_passive(garrison, garrison_defs)
+            for pile in ("skill_stat", "cut_stat"):
+                with self.subTest(hero=hero, pile=pile):
+                    self.assertEqual(
+                        getattr(as_defender, pile),
+                        {(mirror[side], troop, stat): value
+                         for (side, troop, stat), value in getattr(as_attacker, pile).items()})
+            self.assertTrue(as_defender.skill_stat or as_defender.cut_stat, hero)
+            rally_res, _rally_rec = _g16_run_recorded(
+                rally, rally_defs, rally_merged, seed=103, max_turns=12)
+            garrison_res, garrison_rec = _g16_run_recorded(
+                garrison, garrison_defs, garrison_merged, seed=103, max_turns=12)
+            self.assertEqual(len(garrison_rec), 12)
+            told = next(h for h in garrison_res.skill_telemetry["defender"]["heroes"]
+                        if h["hero"] == hero)["skills"]
+            self.assertEqual([skill["slot"] for skill in told], list(slots))
+            for skill in told:
+                slot = skill["slot"]
+                with self.subTest(hero=hero, slot=slot, check="triggers"):
+                    self.assertGreaterEqual(skill["triggers"], 1)
+                    turns = _g17_proc_turns(garrison_res, hero, slot)
+                    if (hero, slot) in chance:
+                        self.assertTrue(turns)
+                        self.assertLess(len(turns), 12)
+                    else:
+                        self.assertEqual(turns, _g17_proc_turns(rally_res, hero, slot))
 
 
 class TestAhmoseLadder20260929(unittest.TestCase):
